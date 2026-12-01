@@ -103,6 +103,12 @@ func record_clear(id: String, stars: int, fuel_ratio: float) -> void:
 	_cfg.save(SAVE_PATH)
 
 
+## 진행도 초기화. 테스트(FlowRunner)용.
+func reset_progress() -> void:
+	_cfg = ConfigFile.new()
+	_cfg.save(SAVE_PATH)
+
+
 # --- 씬 전환 ------------------------------------------------------------
 
 func goto_menu() -> void:

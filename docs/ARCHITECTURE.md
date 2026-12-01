@@ -17,6 +17,7 @@ scenes/
   ui/                HUD, 결과 오버레이, 스테이지 선택, 엔딩       (T2~T3)
   startScreen/
   tests/ReplayRunner.tscn                                          (T2)
+  tests/FlowRunner.tscn    시작→선택→Stage1 클리어→해금 흐름 검사    (T3)
   tests/AssetPreview.tscn  모든 SVG 검수용 (T1)
 docs/                루프 문서 (CLAUDE.md에서 시작)
 ```
@@ -81,5 +82,9 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(3600=60초)까지 돈다.
 
 ### 씬 전환
-- 모든 전환은 `GameState`를 거친다: `goto_menu()`, `goto_stage_select()`, `goto_stage(id)`, `goto_next_stage()`.
+- 모든 전환은 `GameState`를 거친다: `goto_menu()`, `goto_stage_select()`, `goto_stage(id)`, `goto_next_stage()`, `goto_ending()`.
+- 흐름: 시작(`startScreen/`) → 선택(`ui/StageSelect`) → 스테이지 → 클리어 패널(다음 / 마지막 칸이면 엔딩 / 그 외 선택) → `ui/Ending` → 메뉴.
+- 선택 화면은 `SLOT_COUNT=5`칸 고정, 칸 i의 id = `stage<i+1>`. `STAGES`(만든 스테이지만, ReplayRunner가 순회)에 없는 칸은 "준비 중". T4~T8은 `STAGES`에 항목만 추가하면 된다.
+- 메뉴·HUD 위젯은 `scenes/ui/UiKit.gd`(정적 헬퍼: label, button, style_button, box, icon, star_row)로 만든다.
+- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 진행도를 지운다.
 - 개별 씬이 `change_scene_to_file`을 직접 호출하지 않는다.
