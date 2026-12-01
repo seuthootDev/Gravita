@@ -5,7 +5,8 @@
 # Usage:  powershell -ExecutionPolicy Bypass -File loop\loop.ps1 [-Rounds N]
 # Stop:   create loop\STOP  (the current round finishes, then the loop exits)
 
-param([int]$Rounds = -1)
+param([int]$Rounds = -1, [string]$TestInstruction = "")
+# -TestInstruction "Reply OK": smoke-test the runner end to end (1 turn) without doing a real round.
 
 $ErrorActionPreference = "Continue"
 . "$PSScriptRoot\env.ps1"
@@ -36,6 +37,8 @@ function Write-LoopLog([string]$msg) {
 $Instruction = "Read loop/PROMPT.md in full and follow it exactly. " +
                "You are a fresh session with no memory of previous rounds; the files are your only context. " +
                "Do exactly one task, then print the report in the format from section 4 and stop."
+
+if ($TestInstruction) { $Instruction = $TestInstruction; $LoopMaxTurns = 1; $LoopSleepSeconds = 1 }
 
 $round = 0
 $fails = 0
@@ -68,13 +71,13 @@ while ($true) {
     if ($LoopMaxBudgetUsd -gt 0) { $cliArgs += @("--max-budget-usd", "$LoopMaxBudgetUsd") }
 
     # Run via Start-Process with file redirection (not a PowerShell pipeline):
-    # - PS 5.1 turns any native stderr line into a terminating error under EAP=Stop
-    #   (this killed the loop after the T2 round);
-    # - a pipeline also waits for every grandchild that inherited stdout.
+    # - a pipeline waits for every grandchild that inherited stdout;
+    # - stderr goes to its own file instead of becoming PowerShell error records.
     $errLog = [System.IO.Path]::ChangeExtension($log, ".stderr.txt")
-    $claudeCmd = (Get-Command claude -ErrorAction Stop).Source
+    $claudeCmd = (Get-Command claude.cmd -ErrorAction Stop).Source  # not "claude": that is the bash shim (not a Win32 app)
     $proc = Start-Process -FilePath $claudeCmd -ArgumentList $cliArgs -NoNewWindow -PassThru `
                           -RedirectStandardOutput $log -RedirectStandardError $errLog
+    $null = $proc.Handle   # PS5.1: cache handle or ExitCode comes back empty
     $proc.WaitForExit()
     $code = $proc.ExitCode
 
