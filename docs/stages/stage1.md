@@ -27,7 +27,19 @@
 - **방치 시 결과:** FAIL(PLANET_COLLISION) — 느린 표류가 중력에 끌려 행성에 떨어진다.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- 스크린샷: (마감 시 작성)
+- 스크린샷: `docs/screenshots/T4-stage1-start.png`(첫 화면), `docs/screenshots/T4-stage1.png`(클리어)
 - 검토한 대안 → 추천안 → 이유:
+  - 넓은 월드 + 카메라 추적 + 화면 밖 Goal 화살표 vs **월드 = 화면 한 장** → 후자. 첫 스테이지는 퍼즐 전체(출발·행성·중력권·Goal)가 한눈에 보여야 이해된다. 화살표는 필요한 스테이지(T5~)에서 만든다.
+  - 짧은 추진(0.3초, 연료 0.6초) vs **느린 표류 + 1.1~1.6초 추진(연료 2.5초)** → 후자. 허용 창이 32프레임으로 넓고, 연료 막대가 눈에 띄게 줄어 "추진=연료"가 읽힌다.
+  - 중력권 점선(r=340)은 화면 높이를 거의 채우지만 "이 원 안에서 끌린다"를 보여 주므로 유지.
 
 ## 구현 결과 (마감 시 작성)
+- **최종 수치:** 설계와 같다. Goal은 `GoalViz` 대신 `Goal/Sprite`(`ui/goal.svg`, 0.59). `GoalViz.gd`는 Sandbox가 아직 쓴다.
+- **ReplayRunner 출력:** `[REPLAY] stage1 WIN frames=149 fuel_left=0.52` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=459` · `DONE all_win=true deterministic=true idle_fails=true`
+- **회귀:** 이전 스테이지 없음. FlowRunner `[FLOW] DONE ok=true`.
+- **스크린샷:** `docs/screenshots/T4-stage1.png`
+- **다음 스테이지가 알아야 할 것:**
+  - 해법은 Python으로 시뮬을 복제해 탐색하면 빠르다(Ship_Player.sim_step + Gravity.accel 그대로, 충돌은 거리 < 반경합). 실제 엔진과 1~2프레임 차이.
+  - 중력이 약하면(기본 9.6e6) 추진 520px/s²가 너무 세서 해법 창이 수 프레임뿐이다. 강도를 올리고(6e7) 출발을 느리게 하면 창이 넓어진다.
+  - 중력권 반경은 `gravity_radius_scale`로 바꾼다(GravityShape 260 공유 리소스를 건드리지 말 것).
+  - 헤드리스 ReplayRunner는 `--quit-after 8000` 이상 줘야 IDLE 줄까지 나온다.
