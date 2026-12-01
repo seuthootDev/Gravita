@@ -1,11 +1,11 @@
 # 진행 상황
 
-**상태:** CHECKPOINT: T1 승인 대기  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T2. 코어 시스템 리팩터 (T1 승인 후)
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** T2. 코어 시스템 리팩터
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
-- [x] T1. SVG 에셋 킷 ⛳ — 2026-12-01 (승인 대기)
+- [x] T1. SVG 에셋 킷 ⛳ — 2026-12-01 (사람 승인 완료)
 - [ ] T2. 코어 시스템 리팩터
 - [ ] T3. 시작 화면 + 스테이지 선택 🔍
 - [ ] T4. Stage 1 — 첫 궤도
@@ -16,7 +16,7 @@
 - [ ] T9. 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- T1 완료, 사람 승인 대기(⛳). 승인 근거 스크린샷: `docs/screenshots/T1-assets.png`, `T1-stage2.png`. 승인되면 사람이 `loop/STOP`을 지운다.
+- T1 아트 스타일은 사람이 승인했다(2026-12-01). 이후 새 에셋도 이 스타일(`docs/screenshots/T1-assets.png`)을 따른다.
 - 아틀라스·키잉 셰이더·행성 프리팹 19개는 삭제됐다. 행성은 `Planet_{Rocky,Gas,Ringed,Volcanic,Ice,Toxic}` 6종.
 - 크기 규약: `scale = 충돌 반경 / R_svg`. 표는 `docs/tasks/T1-assets.md`. 행성은 `body_radius` export 하나로 스프라이트·충돌을 같이 바꾼다.
 - 우주선 스프라이트는 +X를 향하고 회전 보정이 없다. 불꽃은 `BoosterSprite`(flame.svg, (-31,0)).
