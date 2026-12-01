@@ -33,9 +33,21 @@
 - **방치 시 결과:** FAIL(PLANET_COLLISION) — 약 8.8초 표류 뒤 행성A에 떨어진다.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- 스크린샷: (실행 후 채움)
+- 스크린샷: `docs/screenshots/T6-stage3-start.png`(표류 중, 소행성은 이미 화면 밖), `docs/screenshots/T6-stage3.png`(클리어 ★3)
 - 검토한 대안 → 추천안 → 이유:
   - 우주선 초속 70~80 vs **25** → 후자. 70이면 추진 시작 창이 0~0.4초뿐이라 사람이 반응할 틈이 없다. 25면 창이 0.8초로 넓어진다.
   - 소행성: 긴 추진만 막기(탐색 결과 없음) vs **이른 출발 막기** → 후자. 시작 창을 0.27~0.8초로 밀어 반응 시간을 주고, 눈에 보이는 "기다렸다 출발" 타이밍이 생긴다.
+  - 행성A를 반 바퀴 크게 도는 경로 vs **A 아래를 스치며 살짝 들리는 경로** → 후자. 큰 선회 경로는 연료 1.5초 안에서 WIN 창이 안 나왔다. A를 끄면 MAP_OUT이라 연쇄는 성립한다.
+  - 스크린샷 판단: 두 중력권 점선이 겹치지 않고 Goal과도 떨어져 깨끗하다. 소행성(26px, 회색)은 어두운 배경에서 눈에 덜 띈다 → BACKLOG(T9).
 
 ## 구현 결과 (마감 시 작성)
+- **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage3/Stage3.tscn`, `GameState.STAGES`에 stage3 추가.
+- **ReplayRunner 출력:** `[REPLAY] stage3 WIN frames=160 fuel_left=0.22` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=530`
+- **회귀:** stage1 `WIN 149 0.52`, stage2 `WIN 131 0.37`, `DONE all_win=true deterministic=true idle_fails=true`. FlowRunner `[FLOW] DONE ok=true`.
+- **스크린샷:** [클리어](../screenshots/T6-stage3.png), [표류](../screenshots/T6-stage3-start.png)
+- **다음 스테이지가 알아야 할 것:**
+  - `tools/stage_sim/sim3.py` = 행성 N개 + 표류 소행성 일반화 시뮬(`off=(i,)`로 행성 끄기, `ast_on=False`). 엔진과 1프레임 차(시뮬 159 / 엔진 160, Goal 판정 시점) — 창 가운데를 고르면 문제없다.
+  - `explore3.py`(Goal 후보 격자 + 행성 끄기 비교) → `grid3.py`(WIN 지도) → `plot3.py`(궤적 PNG, matplotlib) → `astsearch2.py`(소행성 배치 랜덤 탐색) 순서로 썼다. T7은 `layout()`에 블랙홀을 넣고 `run()`에 코어 충돌을 추가하면 된다.
+  - 우주선 초속이 빠르면 추진 시작 창이 0프레임 근처로 몰린다 → 초속을 25 정도로 낮춰 반응 시간을 확보하라.
+  - Asteroid 프리팹의 `orbit_target`은 `../Planet`이 기본값이다. 행성 이름이 다르면 `NodePath("")`로 덮었다(표류 모드에선 안 쓰임).
+  - Stage3가 `STAGES` 마지막이라 클리어 패널 첫 버튼은 "스테이지 선택"이다. T7에서 stage4를 넣으면 "다음 스테이지"가 된다.

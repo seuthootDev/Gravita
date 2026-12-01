@@ -2,10 +2,10 @@
 import sys,math,json,collections
 from sim3 import *
 def layout(**kw):
-    l=L(); l.ship=(60,560); l.v0=(60,-25); l.fuel=1.5
+    l=L(); l.ship=(40,560); l.v0=(25,0); l.fuel=1.5  # Stage3 최종값
     l.planets=[dict(p=(330,380),r=44,s=1.6e7,rad=200,md=60),
                dict(p=(800,280),r=48,s=2.0e7,rad=210,md=60)]
-    l.asts=[]; l.G=(-9999,-9999)
+    l.asts=[dict(p=(714,416),v=(-24,34))]; l.G=(-9999,-9999)  # Goal 탐색 시 G는 화면 밖. 최종 G=(1000,110)
     for k,v in kw.items(): setattr(l,k,v)
     return l
 def scan(l,S=range(0,120,4),D=range(4,100,4)):
