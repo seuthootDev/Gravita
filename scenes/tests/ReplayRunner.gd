@@ -7,6 +7,8 @@ extends Node
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
 @export var max_frames := 3600
+## 결과가 난 뒤 오버레이를 보여주는 시간(물리 프레임). 화면 확인용.
+@export var hold_frames := 45
 
 var _all_win := true
 var _deterministic := true
@@ -18,10 +20,10 @@ func _ready() -> void:
 	for entry in GameState.STAGES:
 		var id: String = entry.id
 		var a := await _run(entry.path, false)
-		var b := await _run(entry.path, false)
-		var idle := await _run(entry.path, true)
 		print(_fmt(id, a))
+		var b := await _run(entry.path, false)
 		print(_fmt(id, b))
+		var idle := await _run(entry.path, true)
 		print("[REPLAY] %s IDLE %s" % [id, _fmt(id, idle).trim_prefix("[REPLAY] %s " % id)])
 		_all_win = _all_win and a.win and b.win
 		_deterministic = _deterministic and a.frames == b.frames and a.win == b.win
@@ -56,6 +58,8 @@ func _run(path: String, idle: bool) -> Dictionary:
 		await get_tree().physics_frame
 	if not done[0]:
 		result.frames = stage.frame
+	for i in hold_frames:
+		await get_tree().physics_frame
 	stage.queue_free()
 	await get_tree().process_frame
 	return result

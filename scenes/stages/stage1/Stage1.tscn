@@ -17,10 +17,11 @@ stage_id = "stage1"
 display_name = "Stage 1 — 첫 궤도"
 fuel_seconds = 5.0
 world_bounds = Rect2(0, 0, 1304, 648)
-solution_thrust = PackedInt32Array(0, 45, 115, 190)
+solution_thrust = PackedInt32Array(110, 190)
 
 [node name="Ship" parent="." unique_id=1257697871 instance=ExtResource("2")]
 position = Vector2(84, 318)
+initial_velocity = Vector2(200, 0)
 
 [node name="Planet" parent="." unique_id=1980543053 instance=ExtResource("3")]
 position = Vector2(617, 119)

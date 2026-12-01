@@ -21,12 +21,16 @@ scenes/
 docs/                루프 문서 (CLAUDE.md에서 시작)
 ```
 
-## 현재 구조 (T0 시점)
-- `StageBase.gd`는 `$Ship`, `$Planet`(행성 1개), `$Goal`, `$UI/FuelBar`를 하드코딩해서 쓴다.
-- 행성 중력은 StageBase가 직접 계산한다. 블랙홀과 위성은 각각 `black_hole`, `moon_gravity` 그룹에서 `apply_gravity_acceleration(ship)`을 호출한다.
-- 실패하든 클리어하든 즉시 `reload_current_scene()`을 한다.
-- T1 이후: 모든 스프라이트는 `assets/svg/`의 SVG를 쓴다. 행성 프리팹은 6종이고 우주선 스프라이트는 +X를 향한다(회전 보정 없음).
-- 행성 흔들림은 `Time.get_ticks_msec()`, 공전은 `_process(delta)`를 쓴다. **비결정적**이므로 T2에서 고친다.
+## 현재 구조 (T2 이후)
+- `GameState`(오토로드, `scenes/core/GameState.gd`): `STAGES` 목록, 해금·별점(`user://progress.cfg`), 씬 전환, `replay_mode`, 실패 문구 표.
+- `StageBase`가 시뮬 루프의 주인이다. 우주선·이동체는 스스로 `_physics_process`를 돌지 않는다(웜홀 쿨다운만 예외).
+  - 프레임 순서: 입력 → `sim_mover.sim_tick(sim_time)` → `gravity_source` 합산 → `ship.sim_step(DT, thrust, frame)` → 맵 밖 → `frame++`.
+  - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
+  - 우주선은 `move_and_slide` 없이 `position += v*DT`. 막는 충돌체가 없기 때문이다.
+- 충돌·Goal은 Area2D `body_entered` → `stage.game_over(reason)` / `win()`. 결과는 `stage_cleared(stars, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
+- HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
+- 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
+- 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
 
 ## 목표 규약 (T2 이후 필수)
 
@@ -40,9 +44,10 @@ docs/                루프 문서 (CLAUDE.md에서 시작)
 ### 그룹 (문자열 상수는 `GameState` 또는 각 스크립트 상단 const로)
 | 그룹 | 의미 | 필수 메서드 |
 |---|---|---|
-| `stage` | 현재 스테이지 루트 (1개) | `game_over(reason)`, `win()`, `sim_time` |
+| `stage` | 현재 스테이지 루트 (1개) | `game_over(reason)`, `win()`, `sim_time`, `frame` |
 | `player` | 우주선 | `add_external_accel(a)` |
 | `gravity_source` | 중력을 내는 모든 것 (행성, 위성, 블랙홀) | `get_gravity_accel(world_pos) -> Vector2` |
+| `sim_mover` | sim_time으로 움직이는 것 (행성 흔들림, 위성, 장애물) | `sim_tick(t)` |
 | `hazard` | 닿으면 실패 | (Area2D, `death_reason` export) |
 
 ### 실패 사유 코드 → 한국어 문구 (HUD에 표시)
@@ -62,7 +67,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 ├─ Goal (Area2D)
 ├─ <오브젝트들>  (gravity_source / hazard 그룹으로 자동 인식, 이름 자유)
 ├─ BG (CanvasLayer, starfield)
-└─ HUD (scenes/ui/HUD.tscn 인스턴스)
+└─ HUD (scenes/ui/HUD.tscn 인스턴스, 루트의 직접 자식)
 ```
 
 ### 솔루션 리플레이
@@ -72,6 +77,8 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - 리플레이 모드에서는 키보드 입력을 무시한다.
 - 해법을 찾는 방법은 자유다. 수동 플레이 기록, 탐색 스크립트 모두 된다. 다만 최종 값은 스테이지 씬과 스테이지 문서 **양쪽**에 기록한다.
 - ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
+  - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회. 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails=`.
+  - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(3600=60초)까지 돈다.
 
 ### 씬 전환
 - 모든 전환은 `GameState`를 거친다: `goto_menu()`, `goto_stage_select()`, `goto_stage(id)`, `goto_next_stage()`.
