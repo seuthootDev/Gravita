@@ -23,4 +23,5 @@
 ## 도구
 - Godot 에디터는 `godot-ai` MCP로 제어한다: `editor_state`, `project_run`, `logs_read`, `editor_screenshot` 등.
 - MCP는 **에디터가 켜져 있어야** 동작한다.
+- `addons/loop_sync`는 루프가 파일로 고친 씬을 에디터에 자동으로 다시 불러오는 플러그인이다. 사람이 자리에 없어도 "modified outside Godot" 창을 처리한다.
 - 루프 실행·정지 방법은 `README.md`에 있다.

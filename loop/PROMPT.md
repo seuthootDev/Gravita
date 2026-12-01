@@ -63,6 +63,7 @@
     - **`project_run`은 항상 `autosave=false`로 부른다.** 기본값(true)은 에디터 메모리의 옛 씬을 디스크에 저장한다.
     - 에디터는 창 포커스가 없으면 외부 변경을 다시 읽지 않는다. `scene_open` 재열기로 안 되면(`scene_get_hierarchy`로 확인) `scene_save`를 부르지 말고 BLOCKED 처리한다.
     - 왜(두 번째 발생, T2): 옛 Stage1을 한 번 저장하자 삭제된 `atlas_key_remove.gdshader`가 되살아나고 @tool 스크립트 export가 `null`로 저장됐다.
+    - **`addons/loop_sync` 플러그인(2026-12-01~):** 디스크에서 바뀐 열린 씬을 1초 안에 자동으로 다시 불러오고, 외부 수정 창이 뜨면 자동으로 Reload를 누른다. 파일을 직접 고쳤다면 2초 기다린 뒤 `scene_get_hierarchy`나 `node_get_properties`로 반영됐는지 확인한다. 이 플러그인을 끄거나 고치지 않는다.
     - **확인:** 바퀴 시작 시 `git status`가 깨끗하고 `editor_state`가 응답하는데 MCP 쓰기가 막히면, 그 창이 떠 있을 가능성이 높다. ③-9대로 BLOCKED 처리하고 사유를 "Godot 외부 수정 대화상자 — 사람이 Reload from disk 필요"로 적는다.
 
 ## ④ 한 바퀴 도는 순서

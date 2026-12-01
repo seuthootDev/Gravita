@@ -7,7 +7,7 @@
 
 param([int]$Rounds = -1)
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 . "$PSScriptRoot\env.ps1"
 if ($Rounds -ge 0) { $LoopMaxRounds = $Rounds }
 
@@ -55,15 +55,23 @@ while ($true) {
     $head = (git rev-parse --short HEAD) 2>$null
     Write-LoopLog "round $round start (HEAD=$head) -> $log"
 
-    $cliArgs = @("-p", $Instruction,
+    $cliArgs = @("-p", "`"$Instruction`"",
                  "--output-format", "stream-json", "--verbose",
                  "--max-turns", "$LoopMaxTurns",
                  "--permission-mode", $LoopPermissionMode)
     if ($LoopModel)            { $cliArgs += @("--model", $LoopModel) }
     if ($LoopMaxBudgetUsd -gt 0) { $cliArgs += @("--max-budget-usd", "$LoopMaxBudgetUsd") }
 
-    & claude @cliArgs | Out-File -FilePath $log -Encoding utf8
-    $code = $LASTEXITCODE
+    # Run via Start-Process with file redirection (not a PowerShell pipeline):
+    # - PS 5.1 turns any native stderr line into a terminating error under EAP=Stop
+    #   (this killed the loop after the T2 round);
+    # - a pipeline also waits for every grandchild that inherited stdout.
+    $errLog = [System.IO.Path]::ChangeExtension($log, ".stderr.txt")
+    $claudeCmd = (Get-Command claude -ErrorAction Stop).Source
+    $proc = Start-Process -FilePath $claudeCmd -ArgumentList $cliArgs -NoNewWindow -PassThru `
+                          -RedirectStandardOutput $log -RedirectStandardError $errLog
+    $proc.WaitForExit()
+    $code = $proc.ExitCode
 
     # Pull the final report text out of the stream for the summary log.
     $result = ""

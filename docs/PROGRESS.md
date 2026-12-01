@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** BLOCKED: Godot 외부 수정 대화상자 — 사람이 Reload from disk 필요 (Stage1·Stage2·PlanetGravity.gd)  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** T3. 시작 화면 + 스테이지 선택 🔍
 
 ## 태스크 체크리스트
@@ -16,8 +16,7 @@
 - [ ] T9. 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **사람 할 일(BLOCKED 해제):** 에디터 창을 클릭해 "Files modified outside Godot" 창에서 **Reload from disk**. 안 뜨면 에디터 재시작. 그 뒤 `loop/STOP` 삭제.
-  - 확인: Stage1 열고 루트에 `HUD`(UI 아님), Planet 인스펙터에 `bob_amp`가 보이면 정상. 디스크는 커밋된 상태가 맞다.
+- 오케스트레이터가 에디터를 재시작하고 `addons/loop_sync` 플러그인을 설치했다(2026-12-01). 이제 디스크에서 바뀐 열린 씬은 1초 안에 자동으로 다시 불러온다. 외부 수정 창이 떠도 자동으로 Reload를 누른다. 에디터는 커밋된 디스크 상태와 일치한다.
 - T2 완료: GameState 오토로드, 결정적 StageBase(`DT=1/60`, 프레임 순서는 ARCHITECTURE), HUD·결과 패널, ThrustInput, ReplayRunner.
 - 리플레이: `project_run(custom, res://scenes/tests/ReplayRunner.tscn, autosave=false)` → `logs_read(game)`. 현재 stage1 WIN frames=179 ×2, IDLE FAIL(MAP_OUT).
 - 해법 탐색은 Python으로 물리를 옮겨 돌리면 빠르다(공식: Ship.sim_step + Gravity.accel). Godot은 Python보다 1프레임 늦게 판정.
