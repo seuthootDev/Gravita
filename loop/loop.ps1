@@ -24,8 +24,13 @@ $Summary  = Join-Path $LogRoot "loop.log"
 
 function Write-LoopLog([string]$msg) {
     $line = "[{0:yyyy-MM-dd HH:mm:ss}] {1}" -f (Get-Date), $msg
-    Add-Content -Path $Summary -Value $line -Encoding UTF8
     Write-Host $line
+    # Retry: a reader (e.g. a log watcher) can briefly lock the file on Windows.
+    # A failed write must never kill the loop.
+    for ($try = 0; $try -lt 10; $try++) {
+        try { Add-Content -Path $Summary -Value $line -Encoding UTF8 -ErrorAction Stop; return }
+        catch { Start-Sleep -Milliseconds 500 }
+    }
 }
 
 $Instruction = "Read loop/PROMPT.md in full and follow it exactly. " +
