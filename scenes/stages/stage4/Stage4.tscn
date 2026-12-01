@@ -20,17 +20,17 @@ star_thresholds = PackedFloat32Array(0.15, 0.4)
 solution_thrust = PackedInt32Array(162, 195)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(340, 60)
+position = Vector2(420, 60)
 initial_velocity = Vector2(60, 0)
 
 [node name="BlackHole" parent="." instance=ExtResource("3")]
-position = Vector2(620, 330)
+position = Vector2(700, 330)
 gravity_strength = 10000000.0
 gravity_radius = 320.0
 gravity_min_dist = 80.0
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(720, 430)
+position = Vector2(800, 430)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

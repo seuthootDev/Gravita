@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T7. Stage 4 — 사건의 지평선
+**다음 태스크:** T8. Stage 5 — 웜홀 릴레이
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -11,19 +11,19 @@
 - [x] T4. Stage 1 — 첫 궤도 — 2026-12-01
 - [x] T5. Stage 2 — 달의 춤 — 2026-12-01
 - [x] T6. Stage 3 — 연쇄 스윙바이 — 2026-12-01
-- [ ] T7. Stage 4 — 사건의 지평선
+- [x] T7. Stage 4 — 사건의 지평선 — 2026-12-01
 - [ ] T8. Stage 5 — 웜홀 릴레이
 - [ ] T9. 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- T6 완료: Stage3 "연쇄 스윙바이" — 느린 표류 → 0.5초 기다렸다(소행성 통과) 1.17초 추진 → 행성A로 들리고 행성B 뒤를 돌아 Goal. 문서 `docs/stages/stage3.md`.
-- T7는 `docs/stages/stage3.md` "구현 결과"만 읽으면 된다(탐색 도구 순서, 함정 포함).
-- **해법 탐색 도구:** `tools/stage_sim/sim3.py`(행성 N개 + 표류 소행성, 엔진과 1프레임 이내). `explore3.py`의 `layout()`이 Stage3 최종값이다. 블랙홀은 `run()`에 코어 충돌·중력을 추가해야 한다(`scenes/objects/space_objects/BlackHole.gd` 참고).
-- 새 스테이지 = `scenes/stages/stageN/StageN.tscn` + `GameState.STAGES` 항목. Stage3.tscn을 복사해 시작하면 빠르다(Goal 표준·BG·HUD 포함).
-- Stage4를 `STAGES`에 넣으면 Stage3 클리어 패널 첫 버튼이 "다음 스테이지"가 된다.
-- 월드 = 화면 한 장(카메라 고정)을 Stage1~3 모두 썼다. 월드를 넓히면 Goal 화살표(BACKLOG)를 같이 만든다.
+- T7 완료: Stage4 "사건의 지평선" — 표류하다 블랙홀 중력권 안으로 끌려올 때(약 2.7초) 0.55초 추진 → 코어 가장자리를 스쳐 오른쪽 아래 Goal. 문서 `docs/stages/stage4.md`.
+- T8는 `docs/stages/stage4.md` "구현 결과"만 읽으면 된다(블랙홀 시뮬법, 함정 2개 포함).
+- **해법 탐색 도구:** `tools/stage_sim/sim3.py`(행성·블랙홀 N개 + 표류 소행성). 블랙홀 = 행성 항목 r=24. 웜홀은 `run()`에 순간이동(속도 유지)을 추가해야 한다(`scenes/objects/space_objects/`에 웜홀 프리팹이 있는지 먼저 확인).
+- 새 스테이지 = `scenes/stages/stageN/StageN.tscn` + `GameState.STAGES` 항목. Stage4.tscn을 복사해 시작하면 빠르다(Goal 표준·BG·HUD 포함).
+- Stage5를 `STAGES`에 넣으면 Stage4 클리어 패널 첫 버튼이 "다음 스테이지"가 된다. 마지막 칸이라 Stage5 클리어 후는 엔딩 흐름을 FlowRunner로 확인하라.
+- 월드 = 화면 한 장(카메라 고정)을 Stage1~4 모두 썼다. 월드를 넓히면 Goal 화살표(BACKLOG)를 같이 만든다.
 - 회귀: 헤드리스 `Godot_v4.7.2-stable_win64_console.exe --headless --path . res://scenes/tests/ReplayRunner.tscn --quit-after 12000`(T3 문서에 전체 경로), FlowRunner `--quit-after 2000`.
-- 클리어 스크린샷: 임시 씬에 ReplayRunner 인스턴스 `hold_frames=900, only_stage="stageN"` → 찍고 지운다. 첫 `editor_screenshot(game)`은 한 번 타임아웃 → 다시 부른다.
+- 스크린샷: 첫 `editor_screenshot(game)`은 한 번 타임아웃되고 오래 걸린다 → 다시 부른다. 첫 화면·중간 장면은 임시 씬에서 N프레임째 `get_tree().paused=true`로 멈춰 찍고, 클리어는 ReplayRunner 인스턴스 `hold_frames=900, only_stage`로 찍는다. 임시 씬은 지운다.
 - `project_run`은 항상 `autosave=false`.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)

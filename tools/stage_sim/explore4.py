@@ -2,8 +2,8 @@
 import sys,math,json,collections
 from sim3 import *
 def layout(**kw):
-    l=L(); l.ship=(80,110); l.v0=(40,0); l.fuel=2.0
-    l.planets=[dict(p=(560,330),r=24,s=2.6e7,rad=220,md=40)]  # 0 = 블랙홀
+    l=L(); l.ship=(420,60); l.v0=(60,0); l.fuel=1.0  # Stage4 최종값 (G=(800,430))
+    l.planets=[dict(p=(700,330),r=24,s=1.0e7,rad=320,md=80)]  # 0 = 블랙홀
     l.asts=[]; l.G=(-9999,-9999)
     for k,v in kw.items(): setattr(l,k,v)
     return l
