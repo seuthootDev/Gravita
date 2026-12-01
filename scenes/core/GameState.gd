@@ -16,6 +16,7 @@ const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
 const STAGES: Array[Dictionary] = [
 	{"id": "stage1", "name": "Stage 1 — 첫 궤도", "path": "res://scenes/stages/stage1/Stage1.tscn"},
+	{"id": "stage2", "name": "Stage 2 — 달의 춤", "path": "res://scenes/stages/stage2/Stage2.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).

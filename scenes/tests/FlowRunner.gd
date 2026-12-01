@@ -1,6 +1,6 @@
 extends Node
 
-## 메뉴 흐름 테스트: 진행도 초기화 → 선택 화면 → Stage1(해법 입력, 저장 켜짐) → 클리어 패널 첫 버튼 → 선택 화면.
+## 메뉴 흐름 테스트: 진행도 초기화 → 선택 화면 → Stage1(해법 입력, 저장 켜짐) → 클리어 패널 첫 버튼("다음 스테이지") → Stage2 → 선택 화면.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/FlowRunner.tscn", autosave=false) 후 logs_read(source="game").
 ## 주의: user://progress.cfg를 지운다.
@@ -36,11 +36,14 @@ func _ready() -> void:
 	await get_tree().create_timer(0.6).timeout  # HUD.BUTTON_ARM_DELAY(0.4) 이후
 	var btn := _first_button(stage.get_node("HUD"))
 	print("[FLOW] clear panel button: %s" % (btn.text if btn else "none"))
+	_check("clear panel: next stage button", btn != null and btn.text == "다음 스테이지")
 	btn.pressed.emit()
 
-	await _wait_scene("StageSelect")
+	await _wait_scene("Stage2")
 	_check("after clear: stage1 stars > 0", GameState.get_stars("stage1") > 0)
 	_check("after clear: slot2 unlocked", GameState.is_slot_unlocked(1))
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
 	print("[FLOW] DONE ok=%s" % _ok)
 
 
