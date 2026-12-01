@@ -68,5 +68,13 @@ for i in 1 2 3 4 5; do
     || bad "stage$i missing solution_thrust" "unproven stages silently become unsolvable"
 done
 
+# C9 — (after T1) files deleted in T1 must stay deleted. why: a stale Godot editor resurrected
+# materials/atlas_key_remove.gdshader on save in T2 (PROMPT ③-14).
+if done_task T1; then
+  if ls materials/atlas_key_remove.* Gemini_Generated_Image_* node_2d.tscn 2>/dev/null | grep -q .; then
+    bad "T1-deleted files reappeared" "stale editor saved old resources; delete them and reload editor from disk"
+  else pass "T1-deleted files absent"; fi
+fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
