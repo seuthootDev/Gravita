@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://5k5fdfdntne7" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="3"]
 [ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
-[ext_resource type="Script" uid="uid://dwlay1jblrtcf" path="res://scenes/stages/stage1/GoalViz.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
 
@@ -15,26 +15,31 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage1"
 display_name = "Stage 1 — 첫 궤도"
-fuel_seconds = 5.0
-world_bounds = Rect2(0, 0, 1304, 648)
-solution_thrust = PackedInt32Array(110, 190)
+fuel_seconds = 2.5
+world_bounds = Rect2(0, 0, 1152, 648)
+star_thresholds = PackedFloat32Array(0.2, 0.5)
+solution_thrust = PackedInt32Array(30, 102)
 
 [node name="Ship" parent="." unique_id=1257697871 instance=ExtResource("2")]
-position = Vector2(84, 318)
-initial_velocity = Vector2(200, 0)
+position = Vector2(80, 120)
+initial_velocity = Vector2(40, 0)
 
 [node name="Planet" parent="." unique_id=1980543053 instance=ExtResource("3")]
-position = Vector2(617, 119)
+position = Vector2(620, 330)
+gravity_strength = 60000000.0
+gravity_radius_scale = 1.3077
+body_radius = 56.0
 
 [node name="GravityViz" type="Node2D" parent="Planet" unique_id=862176140]
 script = ExtResource("4")
 
 [node name="Goal" type="Area2D" parent="." unique_id=598033445]
-position = Vector2(1047, 115)
+position = Vector2(543, 552)
 collision_layer = 0
 
-[node name="GoalViz" type="Node2D" parent="Goal" unique_id=1826757686]
-script = ExtResource("5")
+[node name="Sprite" type="Sprite2D" parent="Goal" unique_id=1826757686]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
 
 [node name="GoalShape" type="CollisionShape2D" parent="Goal" unique_id=192404110]
 shape = SubResource("CircleShape2D_1")
