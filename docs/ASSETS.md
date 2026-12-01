@@ -1,0 +1,64 @@
+# 에셋 가이드 (SVG)
+
+## 원칙
+- 모든 게임 그래픽은 **텍스트 에디터로 직접 작성한 SVG**다. 래스터 이미지, AI 생성 이미지, 키잉 셰이더를 쓰지 않는다.
+- 배경은 **투명**이다. `<rect>`로 배경을 칠하지 않는다. 그래야 테두리 문제가 원천적으로 생기지 않는다.
+- Godot 임포트 설정: `Texture2D`, `svg/scale`은 필요하면 2.0, 필터는 Linear, 밉맵 off.
+  - 스프라이트 노드의 `texture_filter`는 기본값(Linear)으로 둔다.
+- 쓰지 않는 기능: SVG 필터(`<filter>`, blur)는 Godot의 SVG 렌더러(ThorVG) 지원이 불안정하다.
+  - 글로우는 반투명 원을 겹쳐 흉내 낸다. 그라디언트(linear/radial)는 써도 된다.
+- 파일 상단에 주석으로 `<!-- gravita: <이름>, <크기>, 원점=중심 -->`을 단다.
+
+## 스타일: "플랫 네온 우주"
+- 어두운 배경 위에 **단순한 도형과 1~2단계 음영**을 쓴다.
+  - 하이라이트 원호 1개, 그림자 반달 1개 정도로 입체감을 낸다.
+  - 외곽선 대신 **밝은 림 라이트**(같은 색상 계열의 밝은 2px 스트로크)를 쓴다.
+- 디테일은 적게, 실루엣은 분명하게 한다. 축소해도 형태가 읽혀야 한다(최소 표시 크기 24px).
+- **팔레트**
+
+| 토큰 | 색 | 용도 |
+|---|---|---|
+| `ink` | `#0B1020` | 그림자, 어두운 면 |
+| `hull` | `#D8DEE9` | 우주선 동체 |
+| `accent` | `#4FD1FF` | 우주선 창, 웜홀, UI 강조 |
+| `thrust` | `#FFB547` → `#FF5E3A` | 엔진 불꽃 그라디언트 |
+| `goal` | `#7CFFB2` | 목표 지점 |
+| `danger` | `#FF4D6D` | 장애물 경고 림, 실패 UI |
+| `void` | `#000000` + `#B57BFF` 림 | 블랙홀 |
+| 행성 6종 | 아래 표 | |
+
+## 필수 에셋 목록 (T1 산출물)
+크기는 SVG `viewBox` 기준이다. 원점은 항상 중심이다. 게임 내 크기는 노드 `scale`로 맞춘다.
+**충돌 반경과 시각 반경이 일치**해야 한다. 각 스프라이트 대비 비율을 T1 문서에 기록한다.
+
+| 파일 | viewBox | 설명 |
+|---|---|---|
+| `ship/ship.svg` | 64×40 | 기수가 **+X(오른쪽)**를 향한 소형 우주선. 동체 `hull`, 창 `accent` |
+| `ship/flame.svg` | 48×24 | 엔진 불꽃(왼쪽으로 뻗음). ship 뒤에 붙인다. 깜빡임은 코드로(scale/alpha) |
+| `planets/rocky.svg` | 256×256 | 청록 암석 행성 `#3BA7A0` / `#1E5F6B` |
+| `planets/gas.svg` | 256×256 | 띠 무늬 가스 행성 `#E0A96D` / `#9C5B3B` |
+| `planets/ringed.svg` | 384×256 | 고리 행성 `#8C7BFF`. 고리는 장식이라 충돌 없음 |
+| `planets/volcanic.svg` | 256×256 | 용암 균열 `#3A1E1E` + `#FF6A3D` |
+| `planets/ice.svg` | 256×256 | 얼음 행성 `#BFE9FF` / `#6FA8DC` |
+| `planets/toxic.svg` | 256×256 | 독성 대기 `#9BE15D` / `#3F6B2A` |
+| `space/moon.svg` | 128×128 | 회색 위성. 크레이터 3~4개 |
+| `space/asteroid_a.svg`, `asteroid_b.svg` | 96×96 | 불규칙한 다각형 암석, 서로 다른 실루엣 |
+| `space/debris.svg` | 64×64 | 금속 파편. `danger` 림 |
+| `space/satellite.svg` | 128×96 | 인공위성(본체 + 태양전지판 2장) |
+| `space/blackhole.svg` | 256×256 | 검은 코어 + 보라 강착원반 링(타원). 코어 반경을 문서화 |
+| `space/wormhole.svg` | 128×128 | `accent` 소용돌이 링 3겹. 회전은 코드로 |
+| `ui/goal.svg` | 96×96 | `goal` 색 동심원 비콘 + 깃발/별 마크 |
+| `ui/star_on.svg`, `ui/star_off.svg` | 48×48 | 별점 |
+| `ui/lock.svg` | 48×48 | 잠긴 스테이지 |
+| `ui/arrow.svg` | 32×32 | 화면 밖 Goal 방향 표시 |
+| `ui/logo.svg` | 640×160 | "GRAVITA" 로고. 글자는 `<path>`로 그린다(폰트 의존 금지). 행성 궤도 모티프 |
+
+## 행성 프리팹 매핑 (T1에서 20개를 6개로 축소)
+`Planet_Rocky.tscn`, `Planet_Gas.tscn`, `Planet_Ringed.tscn`, `Planet_Volcanic.tscn`, `Planet_Ice.tscn`, `Planet_Toxic.tscn`.
+모두 `PlanetGravity.gd`를 쓴다. 크기는 인스턴스의 `body_radius` export로 조정한다. 이 export는 T1이나 T2에서 추가한다.
+
+## 검수 체크리스트 (에셋 추가·수정 시)
+- [ ] 투명 배경이고 사각 테두리나 헤일로가 없다 (게임 스크린샷으로 확인)
+- [ ] 원점이 중심이고, 충돌 원과 시각 원이 일치한다
+- [ ] 24px로 축소해도 무엇인지 알 수 있다
+- [ ] 팔레트 토큰을 지켰다

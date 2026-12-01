@@ -1,0 +1,31 @@
+# Gravita loop settings (dot-sourced by loop.ps1)
+
+# Model for each round. Empty string = Claude Code default.
+$LoopModel        = "claude-opus-5-5"
+
+# Max agent turns per round. Tune after reading the first logs:
+# too low -> rounds get cut mid-task; too high -> runaway rounds.
+$LoopMaxTurns     = 120
+
+# Hard spend cap per round in USD (0 = no cap).
+$LoopMaxBudgetUsd = 15
+
+# Seconds to wait between rounds.
+$LoopSleepSeconds = 20
+
+# Stop after this many rounds (0 = unlimited, until loop/STOP appears).
+$LoopMaxRounds    = 0
+
+# Stop the loop after this many consecutive failed rounds (non-zero exit).
+$LoopMaxConsecutiveFailures = 2
+
+# Permission mode for headless rounds: auto | acceptEdits | bypassPermissions
+# "auto" lets Claude Code's safety classifier approve routine actions.
+$LoopPermissionMode = "auto"
+
+# PATH for unattended runs (Task Scheduler does not inherit your terminal PATH).
+$LoopExtraPath = @(
+    "$env:APPDATA\npm",                 # claude CLI
+    "C:\Program Files\Git\cmd",          # git
+    "C:\Program Files\Git\bin"           # bash (used by loop/checks.sh)
+)

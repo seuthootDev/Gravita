@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Gravita machine checks. Run from repo root: bash loop/checks.sh
+# Rule (PROMPT.md ⑥): a problem seen twice becomes a rule; if measurable, it becomes a check here.
+# Each check: name, why, command. Exit non-zero if any check fails.
+
+cd "$(dirname "$0")/.." || exit 2
+fail=0
+pass() { printf '  ✓ %s\n' "$1"; }
+bad()  { printf '  ✗ %s\n    why: %s\n' "$1" "$2"; fail=1; }
+done_task() { grep -qE "^- \[x\] $1\." docs/PROGRESS.md; }
+
+echo "[checks]"
+
+# C1 — HANDOFF ≤ 15 lines. why: docs are the next round's context budget.
+n=$(awk '/^## HANDOFF/{f=1;next} /^## /{f=0} f && NF' docs/PROGRESS.md | wc -l)
+[ "$n" -le 15 ] && pass "HANDOFF ${n}/15 lines" || bad "HANDOFF has $n lines (>15)" "long handoffs don't get read fully"
+
+# C2 — task/stage docs ≤ 150 lines.
+for f in docs/tasks/*.md docs/stages/*.md; do
+  [ -f "$f" ] || continue
+  l=$(wc -l < "$f")
+  [ "$l" -le 150 ] || bad "$f has $l lines (>150)" "keep docs short so rules are read"
+done
+pass "task docs ≤150 lines (checked)"
+
+# C3 — never commit editor cache / logs / STOP.
+if git ls-files | grep -qE '^(\.godot/|logs/|loop/STOP$)'; then
+  bad "tracked cache/log/STOP files" "these are machine-local and break other checkouts"
+else pass "no cache/log/STOP tracked"; fi
+
+# C4 — (after T1) no raster atlas / keying shader references.
+if done_task T1; then
+  if grep -rlE 'Gemini_Generated|atlas_key_remove' scenes ui 2>/dev/null | grep -q .; then
+    bad "atlas/keying references remain" "atlas keying left halos around sprites; SVG only"
+  else pass "no atlas/keying references"; fi
+fi
+
+# C5 — (after T1) SVGs must not use <filter> and must not paint a background rect.
+if done_task T1; then
+  if grep -rl '<filter' assets/svg 2>/dev/null | grep -q .; then
+    bad "SVG uses <filter>" "ThorVG filter support is unreliable in Godot"
+  else pass "no SVG filters"; fi
+fi
+
+# C6 — (after T2) deterministic motion: no wall-clock time in gameplay scripts.
+if done_task T2; then
+  hits=$(grep -rnE 'Time\.get_ticks_(msec|usec)' scenes --include=*.gd | grep -v '^scenes/startScreen/' | grep -v '^scenes/ui/')
+  if [ -n "$hits" ]; then
+    bad "wall-clock time in gameplay: $hits" "replays must be frame-deterministic"
+  else pass "no wall-clock time in gameplay scripts"; fi
+fi
+
+# C7 — (after T2) scene changes go through GameState.
+if done_task T2; then
+  hits=$(grep -rn 'change_scene_to' scenes --include=*.gd | grep -v '^scenes/core/GameState.gd')
+  if [ -n "$hits" ]; then
+    bad "direct scene change: $hits" "unlock/save logic must live in one place"
+  else pass "scene changes via GameState only"; fi
+fi
+
+# C8 — every completed stage scene stores a non-empty solution.
+for i in 1 2 3 4 5; do
+  t=$((i + 3))
+  done_task "T$t" || continue
+  f="scenes/stages/stage$i/Stage$i.tscn"
+  grep -qE '^solution_thrust = PackedInt32Array\([0-9]' "$f" 2>/dev/null \
+    && pass "stage$i has solution_thrust" \
+    || bad "stage$i missing solution_thrust" "unproven stages silently become unsolvable"
+done
+
+[ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
+exit $fail

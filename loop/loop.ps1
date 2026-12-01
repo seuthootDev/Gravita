@@ -1,0 +1,90 @@
+# Gravita autonomous dev loop.
+# Each round starts a FRESH headless Claude Code session (no conversation carry-over).
+# Memory lives in files: loop/PROMPT.md, docs/PROGRESS.md, docs/feedback/INBOX.md.
+#
+# Usage:  powershell -ExecutionPolicy Bypass -File loop\loop.ps1 [-Rounds N]
+# Stop:   create loop\STOP  (the current round finishes, then the loop exits)
+
+param([int]$Rounds = -1)
+
+$ErrorActionPreference = "Stop"
+. "$PSScriptRoot\env.ps1"
+if ($Rounds -ge 0) { $LoopMaxRounds = $Rounds }
+
+$env:PATH = (($LoopExtraPath + ($env:PATH -split ';')) | Where-Object { $_ } | Select-Object -Unique) -join ';'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+
+$Root = Split-Path $PSScriptRoot -Parent
+Set-Location $Root
+$StopFile = Join-Path $PSScriptRoot "STOP"
+$LogRoot  = Join-Path $Root "logs"
+New-Item -ItemType Directory -Force $LogRoot | Out-Null
+$Summary  = Join-Path $LogRoot "loop.log"
+
+function Write-LoopLog([string]$msg) {
+    $line = "[{0:yyyy-MM-dd HH:mm:ss}] {1}" -f (Get-Date), $msg
+    Add-Content -Path $Summary -Value $line -Encoding UTF8
+    Write-Host $line
+}
+
+$Instruction = "Read loop/PROMPT.md in full and follow it exactly. " +
+               "You are a fresh session with no memory of previous rounds; the files are your only context. " +
+               "Do exactly one task, then print the report in the format from section 4 and stop."
+
+$round = 0
+$fails = 0
+Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel)"
+
+while ($true) {
+    if (Test-Path $StopFile) {
+        $reason = (Get-Content $StopFile -Raw -ErrorAction SilentlyContinue)
+        Write-LoopLog "STOP file present -> exit. $reason"
+        break
+    }
+    if ($LoopMaxRounds -gt 0 -and $round -ge $LoopMaxRounds) {
+        Write-LoopLog "reached maxRounds=$LoopMaxRounds -> exit"
+        break
+    }
+
+    $round++
+    $now = Get-Date
+    $dayDir = Join-Path $LogRoot ("{0:yyyy-MM-dd}" -f $now)
+    New-Item -ItemType Directory -Force $dayDir | Out-Null
+    $log = Join-Path $dayDir ("{0:HHmmss}-round{1}.jsonl" -f $now, $round)
+    $head = (git rev-parse --short HEAD) 2>$null
+    Write-LoopLog "round $round start (HEAD=$head) -> $log"
+
+    $cliArgs = @("-p", $Instruction,
+                 "--output-format", "stream-json", "--verbose",
+                 "--max-turns", "$LoopMaxTurns",
+                 "--permission-mode", $LoopPermissionMode)
+    if ($LoopModel)            { $cliArgs += @("--model", $LoopModel) }
+    if ($LoopMaxBudgetUsd -gt 0) { $cliArgs += @("--max-budget-usd", "$LoopMaxBudgetUsd") }
+
+    & claude @cliArgs | Out-File -FilePath $log -Encoding utf8
+    $code = $LASTEXITCODE
+
+    # Pull the final report text out of the stream for the summary log.
+    $result = ""
+    try {
+        $last = Get-Content $log -Encoding UTF8 | Where-Object { $_ -match '"type":"result"' } | Select-Object -Last 1
+        if ($last) {
+            $obj = $last | ConvertFrom-Json
+            $result = ($obj.result -replace "`r?`n", " | ")
+            Write-LoopLog ("round $round cost=`${0:N2} turns={1} subtype={2}" -f $obj.total_cost_usd, $obj.num_turns, $obj.subtype)
+        }
+    } catch { }
+    $newHead = (git rev-parse --short HEAD) 2>$null
+    Write-LoopLog "round $round end (exit=$code, HEAD=$newHead) $result"
+
+    if ($code -ne 0) { $fails++ } else { $fails = 0 }
+    if ($fails -ge $LoopMaxConsecutiveFailures) {
+        Set-Content -Path $StopFile -Value "auto-stop: $fails consecutive failed rounds (see logs)" -Encoding UTF8
+        Write-LoopLog "too many consecutive failures -> wrote STOP"
+        break
+    }
+
+    if (-not (Test-Path $StopFile)) { Start-Sleep -Seconds $LoopSleepSeconds }
+}
+Write-LoopLog "loop exit"

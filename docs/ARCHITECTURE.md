@@ -1,0 +1,76 @@
+# 아키텍처 & 코드 규약
+
+코드에서 바로 읽히는 내용은 적지 않는다. **구조, 규약, 이유**만 적는다.
+
+## 폴더 구조 (목표)
+```
+assets/svg/          손으로 작성한 SVG (docs/ASSETS.md)
+materials/           셰이더 (starfield_bg 유지)
+scenes/
+  core/              GameState 오토로드, ThrustInput 등 공용 스크립트   (T2)
+  objects/ship/      플레이어 우주선
+  objects/planets/   행성 프리팹 6종
+  objects/space_objects/  위성·소행성·잔해·블랙홀·웜홀
+  stages/StageBase.gd     모든 스테이지의 루트 스크립트
+  stages/stageN/          StageN.tscn (+ 스테이지 전용 스크립트)
+  stages/sandbox/         실험용 (스테이지 목록에 없음)          (T3)
+  ui/                HUD, 결과 오버레이, 스테이지 선택, 엔딩       (T2~T3)
+  startScreen/
+  tests/ReplayRunner.tscn                                          (T2)
+docs/                루프 문서 (CLAUDE.md에서 시작)
+```
+
+## 현재 구조 (T0 시점)
+- `StageBase.gd`는 `$Ship`, `$Planet`(행성 1개), `$Goal`, `$UI/FuelBar`를 하드코딩해서 쓴다.
+- 행성 중력은 StageBase가 직접 계산한다. 블랙홀과 위성은 각각 `black_hole`, `moon_gravity` 그룹에서 `apply_gravity_acceleration(ship)`을 호출한다.
+- 실패하든 클리어하든 즉시 `reload_current_scene()`을 한다.
+- 행성 흔들림은 `Time.get_ticks_msec()`, 공전은 `_process(delta)`를 쓴다. **비결정적**이므로 T2에서 고친다.
+
+## 목표 규약 (T2 이후 필수)
+
+### 물리 & 결정성
+- 물리는 60 Hz `_physics_process`로 돈다. 움직이는 모든 오브젝트는 스테이지의 `sim_time`을 쓴다.
+  - `sim_time`은 물리 프레임마다 `+= delta`로 누적한다.
+  - 각 오브젝트는 `get_tree().get_first_node_in_group("stage").sim_time`을 읽거나, 스테이지가 `tick(sim_time)`을 호출해 준다.
+- `Time.get_ticks_*`, `randf()`(시드 없이), 그리고 `_process`에서 하는 위치 변경을 금지한다.
+- 중력 공식은 역제곱이다: `a = dir * strength / max(dist, min_dist)^2`. 영향권(`radius`) 밖에서는 0이다.
+
+### 그룹 (문자열 상수는 `GameState` 또는 각 스크립트 상단 const로)
+| 그룹 | 의미 | 필수 메서드 |
+|---|---|---|
+| `stage` | 현재 스테이지 루트 (1개) | `game_over(reason)`, `win()`, `sim_time` |
+| `player` | 우주선 | `add_external_accel(a)` |
+| `gravity_source` | 중력을 내는 모든 것 (행성, 위성, 블랙홀) | `get_gravity_accel(world_pos) -> Vector2` |
+| `hazard` | 닿으면 실패 | (Area2D, `death_reason` export) |
+
+### 실패 사유 코드 → 한국어 문구 (HUD에 표시)
+| 코드 | 문구 |
+|---|---|
+| `PLANET_COLLISION` | 행성에 충돌했습니다 |
+| `MOON_COLLISION` | 위성에 충돌했습니다 |
+| `HAZARD` | 장애물에 부딪혔습니다 |
+| `BLACK_HOLE` | 블랙홀에 빨려 들어갔습니다 |
+| `MAP_OUT` | 우주 미아가 되었습니다 |
+
+### 스테이지 씬 구조 (필수 노드)
+```
+StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
+                                  world_bounds, star_thresholds, solution_thrust
+├─ Ship (Ship_Player.tscn 인스턴스)
+├─ Goal (Area2D)
+├─ <오브젝트들>  (gravity_source / hazard 그룹으로 자동 인식, 이름 자유)
+├─ BG (CanvasLayer, starfield)
+└─ HUD (scenes/ui/HUD.tscn 인스턴스)
+```
+
+### 솔루션 리플레이
+- `solution_thrust: PackedInt32Array`의 형식은 `[start_frame, end_frame, start_frame, end_frame, ...]`이다.
+  - 프레임은 스테이지 시작 이후의 물리 프레임 번호다.
+  - start는 포함, end는 제외한다.
+- 리플레이 모드에서는 키보드 입력을 무시한다.
+- 해법을 찾는 방법은 자유다. 수동 플레이 기록, 탐색 스크립트 모두 된다. 다만 최종 값은 스테이지 씬과 스테이지 문서 **양쪽**에 기록한다.
+- ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
+
+### 씬 전환
+- 모든 전환은 `GameState`를 거친다: `goto_menu()`, `goto_stage_select()`, `goto_stage(id)`, `goto_next_stage()`.
+- 개별 씬이 `change_scene_to_file`을 직접 호출하지 않는다.
