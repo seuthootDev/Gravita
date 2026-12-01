@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T9. 마감 QA 🔍
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** 없음 — PLAN T0~T9 완료. 다음 목표는 사람이 INBOX/PLAN으로 정한다
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -13,24 +13,22 @@
 - [x] T6. Stage 3 — 연쇄 스윙바이 — 2026-12-01
 - [x] T7. Stage 4 — 사건의 지평선 — 2026-12-01
 - [x] T8. Stage 5 — 웜홀 릴레이 — 2026-12-01
-- [ ] T9. 마감 QA 🔍
+- [x] T9. 마감 QA 🔍 — 2026-12-01
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- T8 완료: Stage5 "웜홀 릴레이" — 웜홀 A로 떨어져 B에서 나온 직후(약 2.6초) 0.67초 추진 → 행성·블랙홀 사이 틈을 지나 행성 아래 Goal. 문서 `docs/stages/stage5.md`.
-- 스테이지 5개가 모두 `STAGES`에 있다. Stage5 클리어 패널 첫 버튼 = "엔딩 보기" → `ui/Ending.tscn` 도착 확인함(FlowRunner에는 엔딩 검사가 없다 — T9에서 FlowRunner에 추가 검토).
-- T9 문서 `docs/tasks/T9-qa.md`는 아직 없다 → `_TEMPLATE.md`로 만든다. PLAN T9 절의 오케스트레이터 지적(Stage3 소행성 재배치)을 잊지 마라.
-- Stage3 소행성을 옮기면 `tools/stage_sim/explore3.py`/`sim3.py`로 다시 탐색하고 stage3.md 해법·리플레이를 갱신한다(충돌 반경 11 유지).
-- 회귀: 헤드리스 `Godot_v4.7.2-stable_win64_console.exe --headless --path . res://scenes/tests/ReplayRunner.tscn --quit-after 12000`(T3 문서에 전체 경로), FlowRunner `--quit-after 2000`.
-- 스크린샷: 첫 `editor_screenshot(game)`은 한 번 타임아웃 → 다시 부른다. 중간 장면은 임시 씬(스테이지를 instantiate, N프레임째 `get_tree().paused=true`, 임시 노드 PROCESS_MODE_ALWAYS)으로 찍고 지운다. 클리어는 replay_mode로 스테이지를 띄우고 약 4초 뒤 찍으면 패널이 남아 있다.
-- 씬 전환 뒤에도 살아 있는 임시 검사 노드는 `get_tree().root`로 옮겨 붙인다(T8 엔딩 확인에 씀).
-- `project_run`은 항상 `autosave=false`.
+- T9 완료 → PLAN 전체 완료(상태 DONE). 루프가 다시 돌지 않게 `loop/STOP`을 만들었다(커밋 안 함).
+- 결과 문서 `docs/tasks/T9-qa.md`: 흐름 스크린샷 체크리스트, BACKLOG 분류표, 리뷰.
+- Stage3 소행성 (867,218)→(53,-22): Goal 진입로를 가로지른다. 해법 [28,98] 그대로. danger 링 추가(프리팹, 새 에셋 `hazard_ring.svg` — 아래 승인 대기).
+- FlowRunner가 Stage5→엔딩과 진행도 유지(`[FLOW] persisted ...`)까지 본다. 회귀: ReplayRunner 5개 WIN, FlowRunner ok=true.
+- SaveFlow 오토로드 제거·saveflow_lite 비활성. 애드온 폴더는 남겼다(삭제는 사람 판단).
+- ⚠ 에디터가 켜진 동안 헤드리스 `--import`(에디터 모드)를 돌리지 마라 — godot-ai MCP 서버가 죽었다. 새 에셋은 MCP `filesystem_manage(op="reimport")`. 죽었으면 T9 문서 "알려진 한계"의 uvx 명령으로 다시 띄운다.
+- 헤드리스 게임 실행(`--path . res://...tscn`)은 문제없다.
+- 다음 목표 후보(사람 결정): 소행성 타이밍 체감 플레이 테스트, 사운드(범위 밖), 6번째 이후 스테이지.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- [T9] `assets/svg/space/hazard_ring.svg` — 소행성(위험물) 뒤 danger 점선 경고 링
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
-- [T2] `saveflow_lite` 플러그인이 켜져 있고 에디터에 setup 경고를 낸다. `project.godot`에 `SaveFlow` 오토로드도 아직 남아 있다(T3 확인 — 플러그인이 다시 넣는 것으로 보임). T9에서 플러그인 비활성화와 함께 정리한다.
-- [T3] 시작 화면 행성 장식(`_planet_base_position`, 0.82,0.30)이 로고 오른쪽 끝에 붙어 보인다. T9에서 위치를 조정한다.
-- [T2] 에디터 로그에 `HUD.gd`/`ReplayRunner.gd` "Identifier not found: GameState"가 남아 있다. 오토로드 등록 전의 기록이고, 실행 시 에러는 0개다.
-- [T4] 화면 밖 Goal 방향 화살표(`ui/arrow.svg`)가 아직 없다. 월드가 화면보다 큰 첫 스테이지에서 HUD에 추가한다(PLAN 공통 수용 기준).
-- [T6] 소행성(`asteroid_a.svg`, 표시 26px, 회색)이 어두운 배경에서 잘 안 보인다. 위험물이므로 `danger` 림이나 약한 헤일로 원을 T9에서 검토한다(충돌 반경 11은 유지해야 리플레이가 안 깨진다).
-- [T8] `tools/stage_sim/__pycache__/`가 추적되거나 미추적으로 남는다(.pyc 2개는 이미 커밋돼 있음). T9에서 `.gitignore`에 넣고 추적 해제한다.
+- (T9에서 모두 분류함 — `docs/tasks/T9-qa.md` "BACKLOG 분류")
+- [T9] `addons/saveflow_lite`, `addons/saveflow_core` 폴더 삭제 여부(비활성 상태).
+- [T9] Stage3 소행성 회피 타이밍(출발 0.3초 차)을 사람이 체감할 수 있는지 플레이 테스트.

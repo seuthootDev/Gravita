@@ -46,8 +46,8 @@ func _on_quit_pressed() -> void:
 
 func _planet_base_position() -> Vector2:
 	var size := get_viewport_rect().size
-	# Matches the old shader planet roughly (0.82, 0.30 of screen).
-	return Vector2(size.x * 0.82, size.y * 0.30)
+	# T9: 로고 오른쪽 끝에 붙어 보이던 (0.82, 0.30)에서 오른쪽 아래로 옮겨 왼쪽 아래 우주선과 대각선 균형을 맞춘다.
+	return Vector2(size.x * 0.84, size.y * 0.66)
 
 func _ship_base_position() -> Vector2:
 	var size := get_viewport_rect().size

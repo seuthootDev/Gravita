@@ -40,6 +40,12 @@
   - 행성A를 반 바퀴 크게 도는 경로 vs **A 아래를 스치며 살짝 들리는 경로** → 후자. 큰 선회 경로는 연료 1.5초 안에서 WIN 창이 안 나왔다. A를 끄면 MAP_OUT이라 연쇄는 성립한다.
   - 스크린샷 판단: 두 중력권 점선이 겹치지 않고 Goal과도 떨어져 깨끗하다. 소행성(26px, 회색)은 어두운 배경에서 눈에 덜 띈다 → BACKLOG(T9).
 
+## T9 변경 (마감 QA)
+- 소행성 재배치: (714,416)→(-24,34) 대신 **(867,218) → (53,-22)/s**. 이제 Goal 진입로를 가로지른다(`tools/stage_sim/astsearch5.py`, 지도 `astgrid3.py`).
+  - 바로 출발(0~12프레임) + 1.17초 추진, 또는 28프레임 출발에 연료를 끝까지 쓰면 Goal 직전에 소행성과 충돌한다(HAZARD). 해법 [28,98]은 그대로 WIN(최소 거리 45, 충돌 29).
+  - 위 설계 절의 "0~14프레임은 소행성에 부딪힌다", "끝까지 누르고 있어도 깨진다"는 이 변경으로 무효다.
+- 시인성: 프리팹에 `danger` 점선 링(`hazard_ring.svg`) + 스프라이트 26→33px. 스크린샷 `docs/screenshots/T9-03-stage3-asteroid.png`.
+
 ## 구현 결과 (마감 시 작성)
 - **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage3/Stage3.tscn`, `GameState.STAGES`에 stage3 추가.
 - **ReplayRunner 출력:** `[REPLAY] stage3 WIN frames=160 fuel_left=0.22` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=530`
