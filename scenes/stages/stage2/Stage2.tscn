@@ -19,8 +19,8 @@ stage_id = "stage2"
 display_name = "Stage 2 — 달의 춤"
 fuel_seconds = 2.0
 world_bounds = Rect2(0, 0, 1152, 648)
-star_thresholds = PackedFloat32Array(0.15, 0.35)
-solution_thrust = PackedInt32Array(24, 96)
+star_thresholds = PackedFloat32Array(0.15, 0.3)
+solution_thrust = PackedInt32Array(28, 104)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(80, 140)
@@ -35,6 +35,15 @@ body_radius = 50.0
 
 [node name="GravityViz" type="Node2D" parent="Planet"]
 script = ExtResource("4")
+
+[node name="MoonOrbit" type="Node2D" parent="Planet"]
+z_index = -1
+script = ExtResource("4")
+radius = 180.0
+dash_color = Color(0.85, 0.87, 0.91, 0.22)
+dash_len = 4.0
+gap_len = 9.0
+width = 1.5
 
 [node name="Moon" parent="." instance=ExtResource("7")]
 orbit_target = NodePath("../Planet")
@@ -52,7 +61,7 @@ orbit_speed = -1.1
 phase_rad = 0.0
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(840, 350)
+position = Vector2(880, 380)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
