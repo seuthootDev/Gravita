@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/objects/space_objects/DriftObstacle.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/ObstacleHazard.gd" id="2"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/debris.svg" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
 radius = 7.0
@@ -20,7 +20,7 @@ script = ExtResource("2")
 death_reason = "DEBRIS"
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazard"]
-scale = Vector2(0.22, 0.22)
+scale = Vector2(0.27, 0.27)
 texture = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]

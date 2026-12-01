@@ -5,9 +5,12 @@ extends Area2D
 @export var partner_path: NodePath
 @export var arrival_offset := Vector2(48.0, 0.0)
 @export var warp_cooldown := 0.65
-@export var portal_tint := Color(0.35, 0.8, 1.0, 1.0)
+@export var portal_tint := Color(1.0, 1.0, 1.0, 1.0)
+## 스프라이트 회전 속도(rad/s). 물리 프레임마다 돌려서 결정적이다.
+@export var spin_speed := 1.6
 
 var _cooldown := 0.0
+var _sprite: Sprite2D
 
 
 func _ready() -> void:
@@ -15,13 +18,15 @@ func _ready() -> void:
 	collision_mask = 1
 	monitorable = false
 	body_entered.connect(_on_body_entered)
-	var sprite := get_node_or_null("Sprite2D") as Sprite2D
-	if sprite:
-		sprite.modulate = portal_tint
+	_sprite = get_node_or_null("Sprite2D") as Sprite2D
+	if _sprite:
+		_sprite.modulate = portal_tint
 
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
+	if _sprite:
+		_sprite.rotation += spin_speed * delta
 
 
 func set_warp_cooldown(seconds: float) -> void:

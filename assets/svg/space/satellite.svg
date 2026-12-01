@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="96" viewBox="0 0 128 96">
+<!-- gravita: satellite, 128x96, 원점=중심, 본체 36x32 -->
+<path d="M38 48 H90" stroke="#8C9AB8" stroke-width="3"/>
+<g stroke="#4FD1FF" stroke-width="2">
+<rect x="6" y="34" width="32" height="28" rx="2" fill="#1F3C78"/>
+<rect x="90" y="34" width="32" height="28" rx="2" fill="#1F3C78"/>
+</g>
+<g stroke="#4FD1FF" stroke-opacity="0.45" stroke-width="1.5">
+<path d="M17 34 V62 M28 34 V62 M6 48 H38"/><path d="M101 34 V62 M112 34 V62 M90 48 H122"/>
+</g>
+<rect x="46" y="32" width="36" height="32" rx="4" fill="#C9A24A" stroke="#F2D58A" stroke-width="2"/>
+<path d="M46 52 H82 V60 A4 4 0 0 1 78 64 H50 A4 4 0 0 1 46 60 Z" fill="#0B1020" fill-opacity="0.3"/>
+<path d="M64 32 V20" stroke="#D8DEE9" stroke-width="2.5"/>
+<path d="M52 20 A12 8 0 0 0 76 20 Z" fill="#D8DEE9" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="74" cy="40" r="4" fill="#FF4D6D" fill-opacity="0.3"/><circle cx="74" cy="40" r="2.2" fill="#FF4D6D"/>
+</svg>

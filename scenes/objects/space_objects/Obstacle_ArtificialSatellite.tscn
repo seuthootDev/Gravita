@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/objects/space_objects/OrbitalObstacle.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/ObstacleHazard.gd" id="2"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/satellite.svg" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
 radius = 12.0

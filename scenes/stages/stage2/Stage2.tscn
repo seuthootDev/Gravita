@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byr5sfwnq2xwy" path="res://scenes/stages/StageBase.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
-[ext_resource type="PackedScene" uid="uid://5k5fdfdntne7" path="res://scenes/objects/planets/Planet_Large.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://5k5fdfdntne7" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="3"]
 [ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
 [ext_resource type="Script" uid="uid://dwlay1jblrtcf" path="res://scenes/stages/stage1/GoalViz.gd" id="5"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]

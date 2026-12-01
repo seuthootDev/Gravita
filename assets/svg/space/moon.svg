@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- gravita: moon, 128x128, 원점=중심, 몸체 반경 R=56 -->
+<defs>
+<radialGradient id="b" cx="0.38" cy="0.34" r="0.75"><stop offset="0" stop-color="#D3D7DE"/><stop offset="0.55" stop-color="#9AA0AA"/><stop offset="1" stop-color="#555B67"/></radialGradient>
+<clipPath id="k"><circle cx="64" cy="64" r="56"/></clipPath>
+</defs>
+<circle cx="64" cy="64" r="62" fill="#9AA0AA" fill-opacity="0.12"/>
+<circle cx="64" cy="64" r="56" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<circle cx="46" cy="48" r="10" fill="#6E7480"/><circle cx="44.5" cy="46.5" r="10" fill="none" stroke="#E4E7EC" stroke-opacity="0.5" stroke-width="1.5"/>
+<circle cx="80" cy="40" r="6" fill="#6E7480"/>
+<circle cx="74" cy="78" r="13" fill="#6E7480"/><circle cx="72.5" cy="76.5" r="13" fill="none" stroke="#E4E7EC" stroke-opacity="0.5" stroke-width="1.5"/>
+<circle cx="40" cy="84" r="5" fill="#6E7480"/>
+<path d="M101.6 22.5 A56 56 0 1 1 16.4 93.5 A56 56 0 0 0 101.6 22.5 Z" fill="#0B1020" fill-opacity="0.4"/>
+</g>
+<circle cx="64" cy="64" r="55" fill="none" stroke="#EEF1F5" stroke-width="2" stroke-opacity="0.85"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: volcanic, 256x256, 원점=중심, 몸체 반경 R=112 -->
+<defs>
+<radialGradient id="b" cx="0.38" cy="0.34" r="0.75"><stop offset="0" stop-color="#5C2E2A"/><stop offset="0.55" stop-color="#3A1E1E"/><stop offset="1" stop-color="#1A0C0E"/></radialGradient>
+<clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="125" fill="#3A1E1E" fill-opacity="0.08"/>
+<circle cx="128" cy="128" r="119" fill="#3A1E1E" fill-opacity="0.16"/>
+<circle cx="128" cy="128" r="112" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 92 L66 104 L84 88 L118 112 L150 98 L190 120 L226 108" stroke="#FF6A3D" stroke-opacity="0.35" stroke-width="12"/>
+<path d="M30 92 L66 104 L84 88 L118 112 L150 98 L190 120 L226 108" stroke="#FF6A3D" stroke-width="4"/>
+<path d="M60 170 L92 158 L112 176 L146 164 L164 184 L196 178" stroke="#FF6A3D" stroke-opacity="0.35" stroke-width="12"/>
+<path d="M60 170 L92 158 L112 176 L146 164 L164 184 L196 178" stroke="#FF6A3D" stroke-width="4"/>
+<path d="M118 112 L124 140 L112 176" stroke="#FFB547" stroke-width="3"/>
+<path d="M150 50 L160 70 L150 98" stroke="#FF6A3D" stroke-width="3"/>
+</g>
+<circle cx="84" cy="88" r="6" fill="#FFB547"/><circle cx="146" cy="164" r="5" fill="#FFB547"/>
+<path d="M203.2 45 A112 112 0 1 1 32.8 187 A112 112 0 0 0 203.2 45 Z" fill="#0B1020" fill-opacity="0.4"/>
+</g>
+<path d="M41.5 96.5 A92 92 0 0 1 96.5 41.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FF6A3D" stroke-width="2.5" stroke-opacity="0.9"/>
+</svg>

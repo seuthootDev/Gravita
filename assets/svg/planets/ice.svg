@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: ice, 256x256, 원점=중심, 몸체 반경 R=112 -->
+<defs>
+<radialGradient id="b" cx="0.38" cy="0.34" r="0.75"><stop offset="0" stop-color="#F2FBFF"/><stop offset="0.55" stop-color="#BFE9FF"/><stop offset="1" stop-color="#6FA8DC"/></radialGradient>
+<clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="125" fill="#BFE9FF" fill-opacity="0.08"/>
+<circle cx="128" cy="128" r="119" fill="#BFE9FF" fill-opacity="0.16"/>
+<circle cx="128" cy="128" r="112" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<path d="M0 0 H256 V44 C200 56 160 40 128 50 C96 60 60 44 0 54 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+<path d="M0 256 H256 V214 C200 204 150 220 120 210 C90 200 50 216 0 206 Z" fill="#FFFFFF" fill-opacity="0.75"/>
+<g fill="none" stroke="#6FA8DC" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.8">
+<path d="M50 110 L90 126 L120 118 L150 140"/><path d="M90 126 L96 160"/><path d="M160 90 L196 100 L214 130"/><path d="M130 170 L170 176 L190 160"/>
+</g>
+<path d="M203.2 45 A112 112 0 1 1 32.8 187 A112 112 0 0 0 203.2 45 Z" fill="#0B1020" fill-opacity="0.4"/>
+</g>
+<path d="M41.5 96.5 A92 92 0 0 1 96.5 41.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.9"/>
+</svg>

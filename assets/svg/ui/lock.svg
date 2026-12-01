@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- gravita: lock, 48x48, 원점=중심 -->
+<path d="M16 22 V16 A8 8 0 0 1 32 16 V22" fill="none" stroke="#8C9AB8" stroke-width="4" stroke-linecap="round"/>
+<rect x="11" y="21" width="26" height="20" rx="4" fill="#4A5570" stroke="#8C9AB8" stroke-width="2"/>
+<circle cx="24" cy="29" r="3" fill="#0B1020"/>
+<rect x="22.5" y="30" width="3" height="6" rx="1.5" fill="#0B1020"/>
+</svg>

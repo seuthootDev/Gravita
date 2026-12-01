@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="256" viewBox="0 0 384 256">
+<!-- gravita: ringed, 384x256, 원점=중심, 몸체 반경 R=112 (고리는 장식, 충돌 없음) -->
+<defs>
+<radialGradient id="b" cx="0.38" cy="0.34" r="0.75"><stop offset="0" stop-color="#C4BBFF"/><stop offset="0.55" stop-color="#8C7BFF"/><stop offset="1" stop-color="#43379A"/></radialGradient>
+<clipPath id="k"><circle cx="192" cy="128" r="112"/></clipPath>
+<clipPath id="front"><rect x="0" y="128" width="384" height="128"/></clipPath>
+</defs>
+<g transform="rotate(-14 192 128)">
+<ellipse cx="192" cy="128" rx="176" ry="38" fill="none" stroke="#C9BFFF" stroke-opacity="0.75" stroke-width="10"/>
+<ellipse cx="192" cy="128" rx="156" ry="31" fill="none" stroke="#8C7BFF" stroke-opacity="0.6" stroke-width="5"/>
+</g>
+<circle cx="192" cy="128" r="125" fill="#8C7BFF" fill-opacity="0.08"/>
+<circle cx="192" cy="128" r="119" fill="#8C7BFF" fill-opacity="0.16"/>
+<circle cx="192" cy="128" r="112" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<path d="M80 92 C140 80 230 100 304 86 L304 104 C230 118 140 98 80 110 Z" fill="#6B5BE0" fill-opacity="0.6"/>
+<path d="M80 150 C150 140 230 160 304 148 L304 160 C230 172 150 152 80 162 Z" fill="#B3A8FF" fill-opacity="0.45"/>
+<path d="M267.2 45 A112 112 0 1 1 96.8 187 A112 112 0 0 0 267.2 45 Z" fill="#0B1020" fill-opacity="0.4"/>
+</g>
+<path d="M105.5 96.5 A92 92 0 0 1 160.5 41.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+<circle cx="192" cy="128" r="111" fill="none" stroke="#D6CFFF" stroke-width="2.5" stroke-opacity="0.9"/>
+<g transform="rotate(-14 192 128)">
+<g clip-path="url(#front)">
+<ellipse cx="192" cy="128" rx="176" ry="38" fill="none" stroke="#C9BFFF" stroke-opacity="0.9" stroke-width="10"/>
+<ellipse cx="192" cy="128" rx="156" ry="31" fill="none" stroke="#8C7BFF" stroke-opacity="0.75" stroke-width="5"/>
+</g>
+</g>
+</svg>

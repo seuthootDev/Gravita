@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/objects/space_objects/NaturalSatellite.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/ObstacleHazard.gd" id="2"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/moon.svg" id="3"]
 [ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4_viz"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
@@ -34,7 +34,7 @@ script = ExtResource("2")
 death_reason = "MOON"
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazard"]
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]

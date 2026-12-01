@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/rocky.svg" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/gas.svg" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/ringed.svg" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/volcanic.svg" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/ice.svg" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/toxic.svg" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/svg/ship/flame.svg" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/svg/ship/ship.svg" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/moon.svg" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/asteroid_a.svg" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/asteroid_b.svg" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/debris.svg" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/satellite.svg" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/blackhole.svg" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/wormhole.svg" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/star_on.svg" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/star_off.svg" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/lock.svg" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/arrow.svg" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/logo.svg" id="t20"]
+
+[node name="AssetPreview" type="Node2D"]
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("bg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="rocky" type="Sprite2D" parent="."]
+position = Vector2(110, 130)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t0")
+
+[node name="gas" type="Sprite2D" parent="."]
+position = Vector2(290, 130)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t1")
+
+[node name="ringed" type="Sprite2D" parent="."]
+position = Vector2(500, 130)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t2")
+
+[node name="volcanic" type="Sprite2D" parent="."]
+position = Vector2(710, 130)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t3")
+
+[node name="ice" type="Sprite2D" parent="."]
+position = Vector2(880, 130)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t4")
+
+[node name="toxic" type="Sprite2D" parent="."]
+position = Vector2(1050, 130)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t5")
+
+[node name="flame" type="Sprite2D" parent="."]
+position = Vector2(39, 330)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("t6")
+
+[node name="ship" type="Sprite2D" parent="."]
+position = Vector2(120, 330)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("t7")
+
+[node name="moon" type="Sprite2D" parent="."]
+position = Vector2(270, 330)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t8")
+
+[node name="asteroid_a" type="Sprite2D" parent="."]
+position = Vector2(400, 330)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t9")
+
+[node name="asteroid_b" type="Sprite2D" parent="."]
+position = Vector2(515, 330)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t10")
+
+[node name="debris" type="Sprite2D" parent="."]
+position = Vector2(625, 330)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("t11")
+
+[node name="satellite" type="Sprite2D" parent="."]
+position = Vector2(760, 330)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t12")
+
+[node name="blackhole" type="Sprite2D" parent="."]
+position = Vector2(940, 330)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("t13")
+
+[node name="wormhole" type="Sprite2D" parent="."]
+position = Vector2(1085, 330)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t14")
+
+[node name="goal" type="Sprite2D" parent="."]
+position = Vector2(80, 540)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t15")
+
+[node name="star_on" type="Sprite2D" parent="."]
+position = Vector2(170, 540)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t16")
+
+[node name="star_off" type="Sprite2D" parent="."]
+position = Vector2(230, 540)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t17")
+
+[node name="lock" type="Sprite2D" parent="."]
+position = Vector2(290, 540)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t18")
+
+[node name="arrow" type="Sprite2D" parent="."]
+position = Vector2(350, 540)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("t19")
+
+[node name="logo" type="Sprite2D" parent="."]
+position = Vector2(760, 540)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("t20")

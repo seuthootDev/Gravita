@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: debris, 64x64, 원점=중심, 몸체 반경 약 R=26 -->
+<path d="M14 20 L30 7 L50 14 L57 31 L44 51 L24 57 L8 42 Z" fill="#FF4D6D" fill-opacity="0.18"/>
+<path d="M16 21 L30 10 L48 16 L54 31 L42 48 L25 54 L11 41 Z" fill="#6B7486" stroke="#FF4D6D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M42 48 L25 54 L11 41 L30 36 Z" fill="#0B1020" fill-opacity="0.35"/>
+<path d="M22 24 L44 22 M20 33 L48 31" stroke="#A9B2C3" stroke-width="2" stroke-linecap="round"/>
+<circle cx="38" cy="40" r="2.5" fill="#D8DEE9"/>
+</svg>
