@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Volcanic.tscn" id="3p"]
 [ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
 [ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
@@ -36,10 +37,15 @@ position = Vector2(680, 110)
 partner_path = NodePath("../WormholeA")
 arrival_offset = Vector2(0, 48)
 
+[node name="WormholeLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../WormholeA")
+b_path = NodePath("../WormholeB")
+
 [node name="BlackHole" parent="." instance=ExtResource("3")]
 position = Vector2(860, 360)
 gravity_strength = 10000000.0
-gravity_radius = 320.0
+gravity_radius = 280.0
 gravity_min_dist = 80.0
 
 [node name="Planet" parent="." instance=ExtResource("3p")]

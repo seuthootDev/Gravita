@@ -33,6 +33,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
+- 웜홀: `WormholeEndpoint`(Area2D) 두 개가 `partner_path`로 서로를 가리킨다. 들어간 끝점의 `arrival_offset`을 짝 위치에 더해 도착하고 속도는 유지한다. 짝 관계는 `WormholeLink`(점선 장식)로 보여 준다.
 
 ## 목표 규약 (T2 이후 필수)
 

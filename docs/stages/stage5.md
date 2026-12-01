@@ -11,4 +11,45 @@
   - 방치하면 실패해야 한다.
 - **추진 2회:** ① 행성 근처에서 A로 들어가는 추진, ② B에서 나온 뒤 블랙홀 중력권 안에서 하는 추진(Stage4 함정 1).
 - **해법 탐색:** `tools/stage_sim/sim5.py` = sim3 + 웜홀(반경 22+18, 도착 = 짝 위치 + arrival_offset, 짝 쿨다운 39프레임, 엔진 감지 지연 `lag` 0/1 모두 WIN인 해법만 채택).
-- **수치·별 기준:** 탐색 후 아래 "해법"과 "구현 결과"에 적는다.
+- **레이아웃 스케치:** 월드 = 화면 한 장(1152×648)
+```
+ S (200,150) ↓ 표류 (0,100)               W_B (680,110) — 도착 = B + (0,48), 아래로
+                                             ↓ (행성·블랙홀 사이 틈)
+ W_A (200,420)                         P 행성 (620,390)        B 블랙홀 (860,360)
+                                       G (600,540)  행성 바로 아래
+```
+- **수치:** world_bounds (0,0,1152,648) · fuel_seconds 1.2 · Ship (200,150) 속도 (0,100)
+  - WormholeA (200,420) ↔ WormholeB (680,110), 둘 다 arrival_offset (0,48). `WormholeLink` 점선이 짝을 잇는다.
+  - BlackHole (860,360): strength 1.0e7, gravity_radius 280, min_dist 80 · Planet_Volcanic (620,390): 9.6e6, 반경 260, min_dist 60, 몸체 46
+  - Goal (600,540) 표준(원 26, `ui/goal.svg` 0.59).
+- **별 기준:** ★3 ≥ 40% · ★2 ≥ 15% · ★1 클리어 → `star_thresholds = [0.15, 0.4]`
+- **탐색 근거 (`tools/stage_sim/final5.py`):** B에서 나온 직선 경로(x=680)는 행성 몸체(중심에서 60px)를 스친다 → 그냥 떨어지면 행성 충돌.
+  블랙홀이 오른쪽으로 끌어 준 뒤(워프 직후) 밀어야 행성 오른쪽 틈을 빠져 Goal에 닿는다.
+  - WIN 창 = 시작 139~176프레임(워프 직후 약 0.6초) · 길이 11프레임 이상 전부(lag 0·1 모두).
+  - 블랙홀 끔 → PLANET, 행성 끔 → MAP_OUT, 웜홀 끔 → MAP_OUT. 처음부터 계속 누름 → 실패(너무 빨라 블랙홀이 못 끌어 줌).
+
+## 해법
+- **solution_thrust:** `[156, 196]` (물리 프레임, 60Hz)
+- **말로 설명:** 웜홀 A로 떨어지기를 기다린다(약 2.3초). B에서 나와 블랙홀 쪽으로 살짝 휘기 시작하면(워프 후 약 0.3초) 0.67초 Space. 행성과 블랙홀 사이 틈을 빠르게 지나 행성 아래 Goal에 닿는다.
+- **연료 사용:** 56% (허용 범위 40~85%) → 남은 44%로 ★3.
+- **방치 시 결과:** FAIL(PLANET_COLLISION) — B에서 나와 그대로 행성에 떨어진다.
+
+## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
+- 스크린샷: `docs/screenshots/T8-stage5-start.png`(첫 화면), `T8-stage5-thread.png`(워프 직후 추진), `T8-stage5.png`(클리어 ★3, "엔딩 보기")
+- 검토한 대안 → 추천안 → 이유:
+  - 행성을 스윙바이해 웜홀 A에 넣는 구조 vs **A로 그냥 떨어지고 B 이후가 퍼즐** → 후자. 전자는 방치 시 1.2초 만에 행성 충돌이라 "바로 눌러라"뿐이었다. 후자는 방치해도 워프를 한 번 보여 줘서 웜홀을 처음 보는 사람이 규칙(속도 유지)을 눈으로 배운다.
+  - Goal 후보(탐색 상위): 행성 아래 (600,540) vs 오른쪽 아래 (1050,570)·(1080,480) → 전자. 창이 넓고(0.6초) 경로가 짧아 "틈을 빠져나간다"는 의도가 한눈에 보인다. 후자는 창이 프레임 단위로 쪼개졌다.
+  - 두 웜홀이 똑같이 생겨 짝이 안 보였다 → **옅은 accent 점선(`WormholeLink.gd`)으로 연결** (대안: 색 다르게 칠하기 — 짝 관계를 못 보여 줌).
+  - 블랙홀 중력권 점선이 반경 320에서 Goal을 관통 → **280으로 줄임**. 시뮬에서 해법·창이 그대로다(경로가 280 밖 영역을 안 쓴다).
+  - 스크린샷 판단: 테두리·헤일로 없음, 행성·강착원반·Goal·웜홀 겹침 없음, HUD(왼쪽 위·아래)와 오브젝트가 떨어져 있다.
+
+## 구현 결과 (마감 시 작성)
+- **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage5/Stage5.tscn`, `GameState.STAGES`에 stage5 추가, 새 스크립트 `scenes/objects/space_objects/WormholeLink.gd`(장식).
+- **ReplayRunner 출력:** `[REPLAY] stage5 WIN frames=199 fuel_left=0.44` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=194` (시뮬 197~198 / 191)
+- **회귀:** stage1 `WIN 149 0.52`, stage2 `WIN 131 0.37`, stage3 `WIN 160 0.22`, stage4 `WIN 212 0.45`, `DONE all_win=true deterministic=true idle_fails=true`. FlowRunner `[FLOW] DONE ok=true`.
+- **엔딩 흐름:** 임시 씬으로 Stage5 리플레이 → 클리어 패널 "엔딩 보기" → `ui/Ending.tscn` 도착 확인(FlowRunner에는 없음).
+- **스크린샷:** [클리어](../screenshots/T8-stage5.png), [첫 화면](../screenshots/T8-stage5-start.png), [워프 직후](../screenshots/T8-stage5-thread.png)
+- **T9가 알아야 할 것:**
+  - 웜홀 시뮬은 `sim5.py`(엔진은 Area 감지가 1프레임 늦다 → `lag=1`도 WIN인 해법만 썼다). 최종 검사는 `final5.py`.
+  - `explore5a~d.py`는 레이아웃 탐색 기록(5a는 실패한 "행성→A" 구조). `wins5.py`는 (시작,길이) WIN 지도, `plot5.py`는 궤적 PNG.
+  - 웜홀은 진행 중 `_physics_process`로 쿨다운·스프라이트 회전을 돈다(ARCHITECTURE의 예외). 위치 이동은 없다.

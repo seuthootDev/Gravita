@@ -3,7 +3,7 @@ import math
 from explore5b import *
 def final():
     return layout(ship=(200,150),v0=(0,100),fuel=1.2,
-      planets=[dict(p=(860,360),r=24,s=1.0e7,rad=320,md=80),      # 0 = 블랙홀
+      planets=[dict(p=(860,360),r=24,s=1.0e7,rad=280,md=80),      # 0 = 블랙홀
                dict(p=(620,390),r=46,s=9.6e6,rad=260,md=60)],     # 1 = 행성
       whs=[dict(p=(200,420),partner=1,off=(0,48)),dict(p=(680,110),partner=0,off=(0,48))],G=(600,540))
 SOL=[156,196]
