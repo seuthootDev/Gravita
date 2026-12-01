@@ -19,6 +19,10 @@ S = Ship, G = Goal, P = Planet, M = Moon, B = BlackHole, W = Wormhole, x = 장�
 - **연료 사용:** <x>% (허용 범위 40~85%)
 - **방치 시 결과:** FAIL(<reason>)
 
+## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
+- 스크린샷: <경로들>
+- 검토한 대안 → 추천안 → 이유:
+
 ## 구현 결과 (마감 시 작성)
 - **최종 수치:** (설계와 달라진 점과 이유)
 - **ReplayRunner 출력:** `[REPLAY] stage<N> WIN frames=<n> fuel_left=<>`

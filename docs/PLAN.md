@@ -20,7 +20,7 @@
 ---
 
 ## 태스크 목록
-⛳ = 체크포인트. 오케스트레이터가 사용자 승인을 받은 뒤 다음으로 넘어간다.
+⛳ = 에셋 체크포인트. 사람이 직접 고르고, 루프는 멈춘다. 🔍 = 자체 리뷰. 스크린샷으로 리뷰하고 추천안으로 진행하며, 멈추지 않는다.
 
 ### T0. 루프 문서 부트스트랩 — (오케스트레이터가 수행)
 CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, ARCHITECTURE, ASSETS, 템플릿 작성.
@@ -65,7 +65,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
   - 같은 리플레이를 2번 돌려도 프레임 수가 같다(결정성).
   - 실패하거나 클리어하면 오버레이가 뜬다.
 
-### T3. 시작 화면 + 스테이지 선택 ⛳
+### T3. 시작 화면 + 스테이지 선택 🔍
 - **문서:** `docs/tasks/T3-menus.md`
 - **시작 화면:** SVG 에셋으로 다시 꾸민다. 타이틀 로고는 SVG 또는 폰트로 만든다. `시작`·`종료` 버튼을 둔다. Options 버튼은 없앤다(범위 밖).
 - **스테이지 선택:** 5칸 그리드로 만든다.
@@ -94,7 +94,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - 첫 화면에서 Goal의 방향을 알 수 있다. 화면에 보이거나 화살표 표시가 있어야 한다.
 - T4는 기존 Stage1을 새 구조와 새 에셋으로 다시 만든다. T2의 임시 해법은 이 태스크에서 정식 해법으로 바꾼다.
 
-### T9. 마감 QA ⛳ (최종)
+### T9. 마감 QA 🔍 (최종)
 - **문서:** `docs/tasks/T9-qa.md`
 - ReplayRunner로 5개 스테이지가 모두 `WIN`인지 확인한다.
 - 실제 키보드 플레이 흐름(시작부터 엔딩까지)을 스크린샷 체크리스트로 남긴다.
