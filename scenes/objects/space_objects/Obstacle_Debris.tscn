@@ -17,7 +17,7 @@ drift_velocity = Vector2(-22, 26)
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("2")
-death_reason = "DEBRIS"
+death_reason = "HAZARD"
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazard"]
 scale = Vector2(0.27, 0.27)

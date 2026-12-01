@@ -12,12 +12,15 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Debris.tscn" id="10"]
 [ext_resource type="PackedScene" uid="uid://84mhxykum7ij" path="res://scenes/objects/space_objects/BlackHole.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_goal"]
 radius = 26.0
 
 [node name="Stage2" type="Node2D" unique_id=744679749]
 script = ExtResource("1")
+display_name = "Sandbox"
+fuel_seconds = 5.0
 world_bounds = Rect2(0, 0, 2048, 648)
 
 [node name="Ship" parent="." unique_id=327125536 instance=ExtResource("2")]
@@ -85,15 +88,4 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=551423472]
-
-[node name="FuelBar" type="ProgressBar" parent="UI" unique_id=1789501177]
-anchors_preset = -1
-anchor_left = 0.02
-anchor_top = 0.04
-anchor_right = 0.28
-anchor_bottom = 0.08
-grow_horizontal = 2
-grow_vertical = 2
-value = 100.0
-show_percentage = false
+[node name="HUD" parent="." instance=ExtResource("hud")]

@@ -8,7 +8,6 @@ extends Control
 @onready var ship_preview_off: Node2D = $ShipPreviewOff
 @onready var ship_preview_on: Node2D = $ShipPreviewOn
 
-const GAME_SCENE_PATH := "res://scenes/stages/stage2/Stage2.tscn"
 
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
@@ -44,7 +43,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_start_pressed()
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file(GAME_SCENE_PATH)
+	# T3에서 스테이지 선택 화면으로 바꾼다.
+	GameState.goto_stage(GameState.STAGES[0].id)
 
 func _on_options_pressed() -> void:
 	options_dialog.dialog_text = "Options는 다음 단계에서 붙일게요.\n\n- 행성 중력 영향권 표시\n- 사운드/화면 설정\n- 튜토리얼"

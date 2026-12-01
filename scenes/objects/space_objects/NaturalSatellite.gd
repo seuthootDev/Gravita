@@ -1,6 +1,6 @@
 extends Node2D
 
-## 천연 위성: 행성 주위 궤도 + 행성보다 약하고 좁은 자체 중력.
+## 천연 위성: 행성 주위 궤도(sim_mover) + 행성보다 약하고 좁은 자체 중력(gravity_source).
 
 @export var orbit_target: NodePath
 @export var orbit_radius := 165.0
@@ -13,37 +13,23 @@ extends Node2D
 
 @onready var _gravity_viz: Node2D = $GravityViz
 
-var _angle := 0.0
-
 
 func _ready() -> void:
-	_angle = phase_rad
-	add_to_group("moon_gravity")
+	add_to_group(Gravity.GROUP)
+	add_to_group("sim_mover")
 	if is_instance_valid(_gravity_viz):
 		_gravity_viz.set("radius", gravity_radius)
 		_gravity_viz.queue_redraw()
+	sim_tick(0.0)
 
 
-func _process(delta: float) -> void:
+func sim_tick(t: float) -> void:
 	var center_node := get_node_or_null(orbit_target) as Node2D
 	if center_node == null:
 		return
-	_angle += orbit_speed * delta
-	var center := center_node.global_position
-	global_position = center + Vector2(cos(_angle), sin(_angle)) * orbit_radius
+	var angle := phase_rad + orbit_speed * t
+	global_position = center_node.global_position + Vector2(cos(angle), sin(angle)) * orbit_radius
 
 
-func apply_gravity_acceleration(player_ship: CharacterBody2D) -> void:
-	if not is_instance_valid(player_ship):
-		return
-	var ship_pos := player_ship.global_position
-	var delta_v := global_position - ship_pos
-	var dist := maxf(delta_v.length(), gravity_min_dist)
-	if dist > gravity_radius:
-		return
-	var dir := delta_v / dist
-	var a := dir * (gravity_strength / (dist * dist))
-	if player_ship.has_method("add_external_accel"):
-		player_ship.call("add_external_accel", a)
-	else:
-		player_ship.velocity += a * get_physics_process_delta_time()
+func get_gravity_accel(world_pos: Vector2) -> Vector2:
+	return Gravity.accel(global_position, world_pos, gravity_strength, gravity_radius, gravity_min_dist)

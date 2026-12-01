@@ -1,7 +1,7 @@
 @tool
 extends Area2D
 
-## `StageBase`가 행성 중력 계산에 사용합니다. 블랙홀과 같이 프리팹에서 조정하세요.
+## 행성: gravity_source(중력) + sim_mover(흔들림) + 몸체 충돌 시 PLANET_COLLISION.
 
 ## 행성 SVG 6종은 모두 몸체 원 반경을 112로 그린다(docs/ASSETS.md). 스프라이트 scale = body_radius / 112.
 const SVG_BODY_RADIUS := 112.0
@@ -16,10 +16,25 @@ const SVG_BODY_RADIUS := 112.0
 		body_radius = maxf(value, 1.0)
 		if is_node_ready():
 			_apply_body_radius()
+## 상하 흔들림(px, rad/s). 스테이지 sim_time으로 움직인다. 0이면 고정.
+@export var bob_amp := 0.0
+@export var bob_speed := 0.9
+
+var _base_pos := Vector2.ZERO
 
 
 func _ready() -> void:
 	_apply_body_radius()
+	if Engine.is_editor_hint():
+		return
+	_base_pos = position
+	add_to_group(Gravity.GROUP)
+	add_to_group("sim_mover")
+	body_entered.connect(_on_body_entered)
+	var viz := get_node_or_null("GravityViz")
+	if viz:
+		viz.set("radius", get_gravity_radius())
+		viz.queue_redraw()
 
 
 func _apply_body_radius() -> void:
@@ -35,12 +50,13 @@ func _apply_body_radius() -> void:
 		col.shape = circle
 
 
-func get_gravity_strength() -> float:
-	return gravity_strength
+func sim_tick(t: float) -> void:
+	if bob_amp != 0.0:
+		position = _base_pos + Vector2(0.0, bob_amp * sin(t * bob_speed))
 
 
-func get_gravity_min_dist() -> float:
-	return gravity_min_dist
+func get_gravity_accel(world_pos: Vector2) -> Vector2:
+	return Gravity.accel(global_position, world_pos, gravity_strength, get_gravity_radius(), gravity_min_dist)
 
 
 func get_gravity_radius() -> float:
@@ -48,3 +64,11 @@ func get_gravity_radius() -> float:
 	if shape and shape.shape is CircleShape2D:
 		return (shape.shape as CircleShape2D).radius * gravity_radius_scale
 	return 260.0 * gravity_radius_scale
+
+
+func _on_body_entered(body: Node) -> void:
+	if not body.is_in_group("player"):
+		return
+	var stage := get_tree().get_first_node_in_group("stage")
+	if stage:
+		stage.game_over("PLANET_COLLISION")

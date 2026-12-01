@@ -31,7 +31,7 @@ width = 1.75
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("2")
-death_reason = "MOON"
+death_reason = "MOON_COLLISION"
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazard"]
 scale = Vector2(0.25, 0.25)
