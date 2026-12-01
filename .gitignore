@@ -3,3 +3,4 @@
 /android/
 logs/
 loop/STOP
+__pycache__/

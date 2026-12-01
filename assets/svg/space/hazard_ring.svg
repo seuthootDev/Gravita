@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: hazard_ring, 64x64, 원점=중심. 위험물 뒤에 겹치는 danger 경고 링(반경 28). 글로우는 반투명 원 겹침 -->
+<circle cx="32" cy="32" r="30" fill="#FF4D6D" fill-opacity="0.08"/>
+<circle cx="32" cy="32" r="26" fill="#FF4D6D" fill-opacity="0.10"/>
+<circle cx="32" cy="32" r="28" fill="none" stroke="#FF4D6D" stroke-width="2.5" stroke-opacity="0.85" stroke-dasharray="7 5"/>
+</svg>

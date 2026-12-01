@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/space_objects/DriftObstacle.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/ObstacleHazard.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/asteroid_a.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/hazard_ring.svg" id="4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
 radius = 11.0
@@ -19,8 +20,12 @@ collision_mask = 1
 script = ExtResource("2")
 death_reason = "HAZARD"
 
+[node name="DangerRing" type="Sprite2D" parent="Hazard"]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4")
+
 [node name="Sprite2D" type="Sprite2D" parent="Hazard"]
-scale = Vector2(0.275, 0.275)
+scale = Vector2(0.34, 0.34)
 texture = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]

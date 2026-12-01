@@ -47,9 +47,9 @@ body_radius = 48.0
 script = ExtResource("4")
 
 [node name="Asteroid" parent="." instance=ExtResource("7")]
-position = Vector2(714, 416)
+position = Vector2(867, 218)
 orbit_target = NodePath("")
-drift_velocity = Vector2(-24, 34)
+drift_velocity = Vector2(53, -22)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(1000, 110)
