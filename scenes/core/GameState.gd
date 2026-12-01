@@ -19,6 +19,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage2", "name": "Stage 2 — 달의 춤", "path": "res://scenes/stages/stage2/Stage2.tscn"},
 	{"id": "stage3", "name": "Stage 3 — 연쇄 스윙바이", "path": "res://scenes/stages/stage3/Stage3.tscn"},
 	{"id": "stage4", "name": "Stage 4 — 사건의 지평선", "path": "res://scenes/stages/stage4/Stage4.tscn"},
+	{"id": "stage5", "name": "Stage 5 — 웜홀 릴레이", "path": "res://scenes/stages/stage5/Stage5.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
