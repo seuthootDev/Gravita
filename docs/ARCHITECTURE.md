@@ -20,6 +20,7 @@ scenes/
   tests/FlowRunner.tscn    시작→선택→Stage1 클리어→해금 흐름 검사    (T3)
   tests/AssetPreview.tscn  모든 SVG 검수용 (T1)
 docs/                루프 문서 (CLAUDE.md에서 시작)
+tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 ```
 
 ## 현재 구조 (T2 이후)
@@ -80,6 +81,8 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
   - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회. 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails=`.
   - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(3600=60초)까지 돈다.
+  - export `only_stage`(id)로 한 스테이지만, `hold_frames`로 결과 패널 유지 시간을 바꾼다(스크린샷용 임시 씬).
+- 해법 탐색용 Python 복제 시뮬: `tools/stage_sim/` (게임 빌드에 포함되지 않는다).
 
 ### 씬 전환
 - 모든 전환은 `GameState`를 거친다: `goto_menu()`, `goto_stage_select()`, `goto_stage(id)`, `goto_next_stage()`, `goto_ending()`.

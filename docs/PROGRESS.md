@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T5. Stage 2 — 달의 춤
+**다음 태스크:** T6. Stage 3 — 연쇄 스윙바이
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -9,21 +9,22 @@
 - [x] T2. 코어 시스템 리팩터 — 2026-12-01
 - [x] T3. 시작 화면 + 스테이지 선택 🔍 — 2026-12-01
 - [x] T4. Stage 1 — 첫 궤도 — 2026-12-01
-- [ ] T5. Stage 2 — 달의 춤
+- [x] T5. Stage 2 — 달의 춤 — 2026-12-01
 - [ ] T6. Stage 3 — 연쇄 스윙바이
 - [ ] T7. Stage 4 — 사건의 지평선
 - [ ] T8. Stage 5 — 웜홀 릴레이
 - [ ] T9. 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- T4 완료: Stage1을 "느린 표류 → 1.2초 추진 → 행성 반 바퀴 → 왼쪽 아래 Goal"로 재설계. 문서 `docs/stages/stage1.md`.
-- T5는 `docs/stages/stage1.md` "구현 결과"만 읽으면 된다(해법 탐색 요령, 중력 강도 튜닝 함정 포함).
-- 새 스테이지 = `scenes/stages/stage2/Stage2.tscn` + `GameState.STAGES`에 항목 추가. 위성/인공위성 프리팹은 `scenes/objects/space_objects/`.
-- Goal 표준: Area2D(원 26) + 자식 `Sprite`(`ui/goal.svg`, scale 0.59). `GoalViz`는 쓰지 않는다.
-- Stage1 월드는 화면 한 장(1152×648)이라 카메라가 고정이다. 월드가 화면보다 크면 Goal 화살표가 필요하다 → BACKLOG.
-- 회귀: ReplayRunner(`[REPLAY] DONE all_win=true ...`), FlowRunner(`[FLOW] DONE ok=true`). 헤드리스 경로는 T3 문서, `--quit-after 8000`.
-- 결과 패널은 45프레임만 떠서 스크린샷이 어렵다: `ReplayRunner.tscn` 인스턴스에 `hold_frames=900`을 준 임시 씬으로 찍고 지운다.
-- `project_run`은 항상 `autosave=false`. 첫 `editor_screenshot(game)`은 한 번 타임아웃 나기 쉽다 → 다시 부른다.
+- T5 완료: Stage2 "달의 춤" — 느린 표류 → 0.5초 뒤 1.3초 추진 → 올라오는 달 뒤를 스쳐 아래로 꺾여 Goal. 문서 `docs/stages/stage2.md`.
+- T6는 `docs/stages/stage2.md` "구현 결과"만 읽으면 된다(탐색 요령, 함정 포함). stage1 문서는 안 읽어도 된다.
+- **해법 탐색 도구:** `tools/stage_sim/`(Python 복제 시뮬, 엔진과 프레임 단위 일치). `layout()`을 새 스테이지 수치로 바꾸고 `fine.py`로 WIN 창 지도를 찍는다. 행성 2개·소행성은 `run()`에 추가해야 한다.
+- 새 스테이지 = `scenes/stages/stageN/StageN.tscn` + `GameState.STAGES` 항목. Stage2.tscn을 복사해 시작하면 빠르다(Goal 표준·BG·HUD 포함).
+- Stage3를 `STAGES`에 넣으면 Stage2 클리어 패널 첫 버튼이 "다음 스테이지"가 된다. FlowRunner는 Stage1→Stage2만 본다(변경 불필요).
+- 월드 = 화면 한 장(카메라 고정)을 Stage1·2 모두 썼다. T6에서 월드를 넓히면 Goal 화살표(BACKLOG)를 같이 만든다.
+- 회귀: 헤드리스 `Godot_v4.7.2-stable_win64_console.exe --headless --path . res://scenes/tests/ReplayRunner.tscn --quit-after 12000`(T3 문서에 전체 경로), FlowRunner `--quit-after 2000`.
+- 클리어 스크린샷: 임시 씬에 ReplayRunner 인스턴스 `hold_frames=900, only_stage="stageN"` → 찍고 지운다. 첫 `editor_screenshot(game)`은 한 번 타임아웃 → 다시 부른다(그사이 게임이 몇 초 진행된다).
+- `project_run`은 항상 `autosave=false`.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 

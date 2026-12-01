@@ -9,6 +9,8 @@ extends Node
 @export var max_frames := 3600
 ## 결과가 난 뒤 오버레이를 보여주는 시간(물리 프레임). 화면 확인용.
 @export var hold_frames := 45
+## 비어 있지 않으면 이 id의 스테이지만 돌린다(스크린샷용 임시 씬에서 쓴다).
+@export var only_stage := ""
 
 var _all_win := true
 var _deterministic := true
@@ -19,6 +21,8 @@ func _ready() -> void:
 	GameState.replay_mode = true
 	for entry in GameState.STAGES:
 		var id: String = entry.id
+		if only_stage != "" and id != only_stage:
+			continue
 		var a := await _run(entry.path, false)
 		print(_fmt(id, a))
 		var b := await _run(entry.path, false)
