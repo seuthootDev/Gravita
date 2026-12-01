@@ -1,11 +1,11 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T1. SVG 에셋 킷 ⛳
+**상태:** CHECKPOINT: T1 승인 대기  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** T2. 코어 시스템 리팩터 (T1 승인 후)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
-- [ ] T1. SVG 에셋 킷 ⛳
+- [x] T1. SVG 에셋 킷 ⛳ — 2026-12-01 (승인 대기)
 - [ ] T2. 코어 시스템 리팩터
 - [ ] T3. 시작 화면 + 스테이지 선택 ⛳
 - [ ] T4. Stage 1 — 첫 궤도
@@ -16,16 +16,18 @@
 - [ ] T9. 마감 QA ⛳
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- T0: 문서와 루프 체계만 만들었고 게임 코드는 그대로다. 태스크 문서는 `docs/tasks/_TEMPLATE.md`로 새로 만든다.
-- 현재 모든 스프라이트는 루트의 `Gemini_Generated_Image_*.png` 아틀라스를 `region_rect`로 잘라 쓴다. 노란 배경은 `materials/atlas_key_remove.tres` 셰이더로 지우는데, 테두리가 남는 문제가 있다. T1에서 전부 SVG로 바꾼다.
-- 아틀라스를 참조하는 곳:
-  - `scenes/objects/**.tscn` 전부
-  - `scenes/startScreen/StartScreen.tscn`
-  - 확인 명령: `grep -rl Gemini_Generated scenes`
-- 배경 `materials/starfield_bg.*`은 셰이더 별밭이고 아틀라스와 무관하다. 유지한다.
-- 우주선 코드는 기수가 **+X(오른쪽)**을 향한다고 가정한다(`Vector2.RIGHT.rotated(rotation)`). 기존 스프라이트는 위를 향해 그려져 있어서 `rotation = 90°`로 보정했다. 새 SVG는 오른쪽을 향하게 그리고 회전 보정을 없앤다.
-- 기본 뷰포트는 1152x648이다(project.godot에 display 설정이 없음).
+- T1 완료, 사람 승인 대기(⛳). 승인 근거 스크린샷: `docs/screenshots/T1-assets.png`, `T1-stage2.png`. 승인되면 사람이 `loop/STOP`을 지운다.
+- 아틀라스·키잉 셰이더·행성 프리팹 19개는 삭제됐다. 행성은 `Planet_{Rocky,Gas,Ringed,Volcanic,Ice,Toxic}` 6종.
+- 크기 규약: `scale = 충돌 반경 / R_svg`. 표는 `docs/tasks/T1-assets.md`. 행성은 `body_radius` export 하나로 스프라이트·충돌을 같이 바꾼다.
+- 우주선 스프라이트는 +X를 향하고 회전 보정이 없다. 불꽃은 `BoosterSprite`(flame.svg, (-31,0)).
+- T2 주의: StageBase는 여전히 `$Planet` 하나만 중력 계산, `_process`+`Time.get_ticks_msec()`로 행성 흔들림. T2에서 `gravity_source` 그룹으로 바꾼다.
+- T2 주의: `PlanetGravity.gd`는 `@tool`이다. 에디터에서 돌면 안 되는 로직은 `Engine.is_editor_hint()`로 막는다.
+- 미사용 에셋(asteroid_b, star_on/off, lock, arrow, logo, goal)은 T2~T4에서 연결한다. AssetPreview 씬에서 볼 수 있다.
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
 - [T0] `project.godot`의 `[autoload] SaveFlow`가 등록돼 있지만 쓰이지 않는다. T2에서 GameState로 대체할 때 제거할지 결정한다.
 - [T0] `StartScreen.gd`의 Options 다이얼로그 — T3에서 제거한다.
+- [T1] Goal이 아직 `GoalViz`(흰 원)다. T4에서 `ui/goal.svg`(scale 0.59)로 바꾼다.
+- [T1] 불꽃 깜빡임 없음. T2 Ship 리팩터에서 물리 프레임 기반 scale/alpha 흔들림을 넣는다.
+- [T1] 연료 ProgressBar가 기본 테마라 회색으로만 보인다. T2 HUD에서 교체한다.
+- [T1] 타이틀이 Label 텍스트다. T3에서 `ui/logo.svg`로 바꾼다.

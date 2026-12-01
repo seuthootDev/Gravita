@@ -17,6 +17,7 @@ scenes/
   ui/                HUD, 결과 오버레이, 스테이지 선택, 엔딩       (T2~T3)
   startScreen/
   tests/ReplayRunner.tscn                                          (T2)
+  tests/AssetPreview.tscn  모든 SVG 검수용 (T1)
 docs/                루프 문서 (CLAUDE.md에서 시작)
 ```
 
@@ -24,6 +25,7 @@ docs/                루프 문서 (CLAUDE.md에서 시작)
 - `StageBase.gd`는 `$Ship`, `$Planet`(행성 1개), `$Goal`, `$UI/FuelBar`를 하드코딩해서 쓴다.
 - 행성 중력은 StageBase가 직접 계산한다. 블랙홀과 위성은 각각 `black_hole`, `moon_gravity` 그룹에서 `apply_gravity_acceleration(ship)`을 호출한다.
 - 실패하든 클리어하든 즉시 `reload_current_scene()`을 한다.
+- T1 이후: 모든 스프라이트는 `assets/svg/`의 SVG를 쓴다. 행성 프리팹은 6종이고 우주선 스프라이트는 +X를 향한다(회전 보정 없음).
 - 행성 흔들림은 `Time.get_ticks_msec()`, 공전은 `_process(delta)`를 쓴다. **비결정적**이므로 T2에서 고친다.
 
 ## 목표 규약 (T2 이후 필수)

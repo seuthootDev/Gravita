@@ -29,7 +29,9 @@
 
 ## 필수 에셋 목록 (T1 산출물)
 크기는 SVG `viewBox` 기준이다. 원점은 항상 중심이다. 게임 내 크기는 노드 `scale`로 맞춘다.
-**충돌 반경과 시각 반경이 일치**해야 한다. 각 스프라이트 대비 비율을 T1 문서에 기록한다.
+**충돌 반경과 시각 반경이 일치**해야 한다. 각 SVG는 "몸체 원 반경" R_svg를 파일 주석에 적고, 노드 `scale = 충돌 반경 / R_svg`로 맞춘다.
+표는 `docs/tasks/T1-assets.md` "튜닝 값". 행성 6종은 모두 R_svg=112(링 행성 포함)이라 `PlanetGravity.body_radius`가 scale을 자동 계산한다.
+새 에셋은 `scenes/tests/AssetPreview.tscn`에 추가해 한 화면에서 검수한다.
 
 | 파일 | viewBox | 설명 |
 |---|---|---|
@@ -55,7 +57,7 @@
 
 ## 행성 프리팹 매핑 (T1에서 20개를 6개로 축소)
 `Planet_Rocky.tscn`, `Planet_Gas.tscn`, `Planet_Ringed.tscn`, `Planet_Volcanic.tscn`, `Planet_Ice.tscn`, `Planet_Toxic.tscn`.
-모두 `PlanetGravity.gd`를 쓴다. 크기는 인스턴스의 `body_radius` export로 조정한다. 이 export는 T1이나 T2에서 추가한다.
+모두 `PlanetGravity.gd`를 쓴다. 크기는 인스턴스의 `body_radius` export로 조정한다(T1에서 추가, 스프라이트·충돌 동시 갱신).
 
 ## 검수 체크리스트 (에셋 추가·수정 시)
 - [ ] 투명 배경이고 사각 테두리나 헤일로가 없다 (게임 스크린샷으로 확인)

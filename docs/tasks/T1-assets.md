@@ -23,7 +23,31 @@
 
 ## 구현 결과 (마감 시 작성)
 - **만든 것·바꾼 것:**
-- **튜닝 값·수치:**
-- **스크린샷:**
-- **DoD:**
-- **알려진 한계·BACKLOG로 보낸 것:**
+  - `assets/svg/` 21개 (ASSETS.md 목록 전부). `<filter>` 없음, 배경 rect 없음. 글로우 = 반투명 원 2~3겹.
+  - 행성 프리팹 6종 `Planet_{Rocky,Gas,Ringed,Volcanic,Ice,Toxic}.tscn`. Rocky는 옛 `Planet_Large`를 `git mv`한 것(uid `5k5fdfdntne7` 유지).
+    Stage1·Stage2는 Rocky, StartScreen은 Ringed를 쓴다. 나머지 19개 행성 프리팹과 `node_2d.tscn` 삭제.
+  - `PlanetGravity.gd`: `@tool`, `body_radius` export → 스프라이트 scale과 BodyCollision(인스턴스별 새 Shape, 런타임만)을 맞춘다.
+  - 우주선 3종 프리팹: ship.svg + flame.svg, 90° 회전 보정 제거, `Marker_Engine`을 (-18,0)으로.
+  - 우주 오브젝트 6종: `icon.svg`/아틀라스 → 각 SVG. 블랙홀 중력 점선을 보라(`void` 림)로.
+  - `WormholeEndpoint.gd`: `spin_speed`로 `_physics_process`에서 스프라이트 회전. 기본 tint 흰색(Stage2의 B만 분홍 tint 유지).
+  - `scenes/tests/AssetPreview.tscn`: 전 에셋 검수용 씬.
+  - 삭제: 아틀라스 PNG(+.import), `materials/atlas_key_remove.*`.
+- **튜닝 값·수치 (시각 반경 R_svg → scale = 충돌 반경 / R_svg):**
+
+  | 프리팹 | 충돌 반경 | R_svg | scale |
+  |---|---|---|---|
+  | 행성 6종 | `body_radius`(기본 46) | 112 | body_radius/112 (자동) |
+  | Ship (원형 충돌 18) | 18 | 동체 길이 64 → 38px | 0.6, flame (-31,0) |
+  | NaturalSatellite(moon) | 14 | 56 | 0.25 |
+  | Asteroid (asteroid_a) | 11 | ~40 | 0.275 |
+  | Debris | 7 | ~26 | 0.27 |
+  | ArtificialSatellite | 12 | 본체 36×32(패널 제외) | 0.35 |
+  | BlackHole 코어(KillZone) | 24 | 40 | 0.6 |
+  | Wormhole | 22 | 56(바깥 링) | 0.393 |
+  | (ui/goal.svg) | Goal 26 | 44(바깥 링) | 0.59 권장 — T4에서 적용 |
+
+  물리 값(중력 세기·영향권·충돌)은 바꾸지 않았다.
+- **스크린샷:** [에셋 미리보기](../screenshots/T1-assets.png), [Stage2 인게임](../screenshots/T1-stage2.png)
+- **DoD:** 검사 ✓ · 실행 ✓ (AssetPreview·Stage1·Stage2·StartScreen, 게임 로그 에러 0) · 스크린샷 ✓ · 리플레이 - · 회귀 -
+- **알려진 한계·BACKLOG로 보낸 것:** Goal은 아직 `GoalViz` 흰 원(T4), 타이틀은 Label 텍스트(T3, `ui/logo.svg` 준비됨),
+  불꽃 깜빡임 없음(T2), `asteroid_b`·star·lock·arrow는 아직 쓰는 곳 없음(T2~T4).
