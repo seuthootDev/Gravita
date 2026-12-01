@@ -17,7 +17,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_goal"]
 radius = 26.0
 
-[node name="Stage2" type="Node2D" unique_id=744679749]
+[node name="Sandbox" type="Node2D" unique_id=744679749]
 script = ExtResource("1")
 display_name = "Sandbox"
 fuel_seconds = 5.0

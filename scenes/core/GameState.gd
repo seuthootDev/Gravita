@@ -5,6 +5,13 @@ extends Node
 
 const SAVE_PATH := "user://progress.cfg"
 const MENU_SCENE := "res://scenes/startScreen/StartScreen.tscn"
+const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
+const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
+
+## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
+## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다.
+const SLOT_COUNT := 5
+const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이"]
 
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
 const STAGES: Array[Dictionary] = [
@@ -38,6 +45,26 @@ func stage_index(id: String) -> int:
 		if STAGES[i].id == id:
 			return i
 	return -1
+
+
+func slot_id(i: int) -> String:
+	return "stage%d" % (i + 1)
+
+
+## 칸 i가 열렸는가: 첫 칸이거나 앞 칸에 별이 있다. (스테이지가 만들어졌는지와 무관)
+func is_slot_unlocked(i: int) -> bool:
+	return i == 0 or get_stars(slot_id(i - 1)) > 0
+
+
+func is_final_stage(id: String) -> bool:
+	return id == slot_id(SLOT_COUNT - 1)
+
+
+func total_stars() -> int:
+	var n := 0
+	for i in SLOT_COUNT:
+		n += get_stars(slot_id(i))
+	return n
 
 
 func is_unlocked(id: String) -> bool:
@@ -83,9 +110,14 @@ func goto_menu() -> void:
 	get_tree().change_scene_to_file(MENU_SCENE)
 
 
-## T3에서 스테이지 선택 화면이 생기기 전까지는 메뉴로 간다.
 func goto_stage_select() -> void:
-	goto_menu()
+	current_stage_id = ""
+	get_tree().change_scene_to_file(SELECT_SCENE)
+
+
+func goto_ending() -> void:
+	current_stage_id = ""
+	get_tree().change_scene_to_file(ENDING_SCENE)
 
 
 func goto_stage(id: String) -> void:

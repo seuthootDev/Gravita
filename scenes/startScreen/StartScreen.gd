@@ -1,9 +1,7 @@
 extends Control
 
 @onready var start_button: Button = %StartButton
-@onready var options_button: Button = %OptionsButton
 @onready var quit_button: Button = %QuitButton
-@onready var options_dialog: AcceptDialog = %OptionsDialog
 @onready var planet_large_preview: Node2D = $PlanetLargePreview
 @onready var ship_preview_off: Node2D = $ShipPreviewOff
 @onready var ship_preview_on: Node2D = $ShipPreviewOn
@@ -11,8 +9,10 @@ extends Control
 
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
-	options_button.pressed.connect(_on_options_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	for b: Button in [start_button, quit_button]:
+		UiKit.style_button(b, 22)
+		b.mouse_entered.connect(b.grab_focus)
 
 	start_button.grab_focus()
 	_position_previews()
@@ -38,17 +38,8 @@ func _process(_delta: float) -> void:
 		ship_preview_on.visible = booster_on
 		ship_preview_off.visible = not booster_on
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		_on_start_pressed()
-
 func _on_start_pressed() -> void:
-	# T3에서 스테이지 선택 화면으로 바꾼다.
-	GameState.goto_stage(GameState.STAGES[0].id)
-
-func _on_options_pressed() -> void:
-	options_dialog.dialog_text = "Options는 다음 단계에서 붙일게요.\n\n- 행성 중력 영향권 표시\n- 사운드/화면 설정\n- 튜토리얼"
-	options_dialog.popup_centered_ratio(0.45)
+	GameState.goto_stage_select()
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

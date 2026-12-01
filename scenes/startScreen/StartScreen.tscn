@@ -1,13 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/startScreen/StartScreen.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ringed.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_BoosterOff.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_BoosterOn.tscn" id="4"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="5"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
-shader = null
+[ext_resource type="Texture2D" path="res://assets/svg/ui/logo.svg" id="6"]
 
 [node name="StartScreen" type="Control"]
 layout_mode = 3
@@ -50,12 +48,12 @@ custom_minimum_size = Vector2(420, 0)
 alignment = 1
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="Center/VBox"]
+[node name="Logo" type="TextureRect" parent="Center/VBox"]
+custom_minimum_size = Vector2(560, 140)
 layout_mode = 2
-text = "GRAVITA"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 52
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Subtitle" type="Label" parent="Center/VBox"]
 layout_mode = 2
@@ -70,23 +68,14 @@ custom_minimum_size = Vector2(0, 18)
 
 [node name="StartButton" type="Button" parent="Center/VBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 50)
 layout_mode = 2
-text = "START"
-theme_override_font_sizes/font_size = 24
-
-[node name="OptionsButton" type="Button" parent="Center/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "OPTIONS"
-theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 4
+text = "시작"
 
 [node name="QuitButton" type="Button" parent="Center/VBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 50)
 layout_mode = 2
-text = "QUIT"
-theme_override_font_sizes/font_size = 20
-
-[node name="OptionsDialog" type="AcceptDialog" parent="."]
-unique_name_in_owner = true
-title = "Options"
-
+size_flags_horizontal = 4
+text = "종료"

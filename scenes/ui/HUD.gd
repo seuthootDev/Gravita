@@ -3,13 +3,11 @@ extends CanvasLayer
 ## 스테이지 HUD + 결과 오버레이. 스테이지 루트의 직접 자식으로 둔다.
 ## UI 노드는 코드로 만든다(색은 docs/ASSETS.md 팔레트 토큰).
 
-const C_INK := Color("#0B1020")
-const C_HULL := Color("#D8DEE9")
-const C_ACCENT := Color("#4FD1FF")
-const C_GOAL := Color("#7CFFB2")
-const C_DANGER := Color("#FF4D6D")
-const TEX_STAR_ON := preload("res://assets/svg/ui/star_on.svg")
-const TEX_STAR_OFF := preload("res://assets/svg/ui/star_off.svg")
+const C_INK := UiKit.C_INK
+const C_HULL := UiKit.C_HULL
+const C_ACCENT := UiKit.C_ACCENT
+const C_GOAL := UiKit.C_GOAL
+const C_DANGER := UiKit.C_DANGER
 ## 결과 패널이 뜬 직후 Space를 누르고 있던 입력이 버튼을 누르지 않게 막는 시간(초).
 const BUTTON_ARM_DELAY := 0.4
 
@@ -71,23 +69,16 @@ func _build_hud() -> void:
 
 func _on_cleared(stars: int, fuel_ratio: float) -> void:
 	var panel := _open_panel("STAGE CLEAR", C_GOAL)
-	var star_row := HBoxContainer.new()
-	star_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	star_row.add_theme_constant_override("separation", 12)
-	for i in 3:
-		var t := TextureRect.new()
-		t.texture = TEX_STAR_ON if i < stars else TEX_STAR_OFF
-		t.custom_minimum_size = Vector2(48, 48)
-		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		star_row.add_child(t)
-	panel.add_child(star_row)
+	panel.add_child(UiKit.star_row(stars, 48))
 	panel.add_child(_label("남은 연료 %d%%" % roundi(fuel_ratio * 100.0), 18, C_HULL, true))
 	var buttons: Array[Button] = []
 	var id := str(_stage.get("stage_id"))
 	if GameState.has_next_stage(id):
 		buttons.append(_button("다음 스테이지", GameState.goto_next_stage))
+	elif GameState.is_final_stage(id):
+		buttons.append(_button("엔딩 보기", GameState.goto_ending))
 	else:
-		buttons.append(_button("메뉴로", GameState.goto_stage_select))
+		buttons.append(_button("스테이지 선택", GameState.goto_stage_select))
 	buttons.append(_button("다시 하기", GameState.restart_stage))
 	_add_buttons(panel, buttons)
 
@@ -142,37 +133,12 @@ func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
 # --- 위젯 헬퍼 -------------------------------------------------------------
 
 func _label(text: String, size: int, color: Color, centered := false) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", color)
-	if centered:
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return l
+	return UiKit.label(text, size, color, centered)
 
 
 func _button(text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(140, 42)
-	b.add_theme_font_size_override("font_size", 18)
-	b.add_theme_color_override("font_color", C_HULL)
-	b.add_theme_color_override("font_focus_color", C_INK)
-	b.add_theme_color_override("font_hover_color", C_INK)
-	b.add_theme_stylebox_override("normal", _box(Color(C_INK, 0.9), Color(C_ACCENT, 0.7), 2, 8))
-	b.add_theme_stylebox_override("hover", _box(C_ACCENT, C_ACCENT, 2, 8))
-	b.add_theme_stylebox_override("focus", _box(C_ACCENT, C_HULL, 2, 8))
-	b.add_theme_stylebox_override("pressed", _box(C_ACCENT.darkened(0.2), C_ACCENT, 2, 8))
-	b.add_theme_stylebox_override("disabled", _box(Color(C_INK, 0.9), Color(C_ACCENT, 0.3), 2, 8))
-	b.pressed.connect(cb)
-	return b
+	return UiKit.button(text, cb)
 
 
 func _box(fill: Color, border: Color, border_w: int, radius: int) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = fill
-	s.border_color = border
-	s.set_border_width_all(border_w)
-	s.set_corner_radius_all(radius)
-	s.anti_aliasing = true
-	return s
+	return UiKit.box(fill, border, border_w, radius)
