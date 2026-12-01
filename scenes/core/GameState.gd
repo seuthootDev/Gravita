@@ -17,6 +17,7 @@ const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바
 const STAGES: Array[Dictionary] = [
 	{"id": "stage1", "name": "Stage 1 — 첫 궤도", "path": "res://scenes/stages/stage1/Stage1.tscn"},
 	{"id": "stage2", "name": "Stage 2 — 달의 춤", "path": "res://scenes/stages/stage2/Stage2.tscn"},
+	{"id": "stage3", "name": "Stage 3 — 연쇄 스윙바이", "path": "res://scenes/stages/stage3/Stage3.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).

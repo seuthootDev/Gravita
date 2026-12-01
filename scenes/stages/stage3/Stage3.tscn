@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://byr5sfwnq2xwy" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="3b"]
+[ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Asteroid.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage3" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage3"
+display_name = "Stage 3 — 연쇄 스윙바이"
+fuel_seconds = 1.5
+world_bounds = Rect2(0, 0, 1152, 648)
+star_thresholds = PackedFloat32Array(0.1, 0.2)
+solution_thrust = PackedInt32Array(28, 98)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(40, 560)
+initial_velocity = Vector2(25, 0)
+
+[node name="PlanetA" parent="." instance=ExtResource("3")]
+position = Vector2(330, 380)
+gravity_strength = 16000000.0
+gravity_min_dist = 60.0
+gravity_radius_scale = 0.7692
+body_radius = 44.0
+
+[node name="GravityViz" type="Node2D" parent="PlanetA"]
+script = ExtResource("4")
+
+[node name="PlanetB" parent="." instance=ExtResource("3b")]
+position = Vector2(800, 280)
+gravity_strength = 20000000.0
+gravity_min_dist = 60.0
+gravity_radius_scale = 0.8077
+body_radius = 48.0
+
+[node name="GravityViz" type="Node2D" parent="PlanetB"]
+script = ExtResource("4")
+
+[node name="Asteroid" parent="." instance=ExtResource("7")]
+position = Vector2(714, 416)
+orbit_target = NodePath("")
+drift_velocity = Vector2(-24, 34)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1000, 110)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
