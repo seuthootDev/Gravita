@@ -27,7 +27,9 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - `GameState`(오토로드, `scenes/core/GameState.gd`): `STAGES` 목록, 칸(`SLOT_COUNT=10`), 진행도(`user://progress.cfg`: 스테이지마다 `cleared`·`star`·`best_fuel`, 1차 `stars` 키는 `load_progress()`가 `cleared=stars>0, star=false`로 옮김), 씬 전환, `replay_mode`, 실패 문구 표.
 - `StageBase`가 시뮬 루프의 주인이다. 우주선·이동체는 스스로 `_physics_process`를 돌지 않는다(웜홀 쿨다운만 예외).
   - 스테이지는 **준비 단계**(`launched=false`)에서 시작한다. `frame`·`sim_time`·`sim_mover`는 돌고, 우주선은 멈춰서 `initial_velocity` 방향을 본다(`Ship.hold()`). 출발은 `StageBase.launch()`(Enter, HUD "출발" 버튼, 리플레이는 `launch_frame`).
-  - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(DT, thrust, frame)` → 맵 밖 → `frame++`.
+  - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(SIM_DT, thrust, frame)` → 맵 밖 → `frame++`, `sim_time = frame * SIM_DT`.
+  - **전역 속도(T13b):** `StageBase.SIM_SPEED = 0.5`, `SIM_DT = DT * SIM_SPEED`. 화면·입력·프레임 번호는 60Hz 그대로, 시뮬 시간만 절반이다. 튜닝 값(중력·`thrust_accel`·`max_speed`·`fuel_seconds`·초기 속도·공전 속도)은 **시뮬 초** 단위다(실제 초 = ×2). 해법 프레임은 화면 프레임이다. 실제 시간 기준인 것은 연출뿐(웜홀 회전). 웜홀 쿨다운은 시뮬 초.
+  - 출발 전 정지 이동체: `DriftObstacle.freeze_until_launch`(Stage3 소행성) → 출발 전 `t=0`, 출발 뒤 `t - launch_sim_time`. 다른 이동체(달·별 연출)는 출발 전에도 돈다.
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
   - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
   - 우주선은 `move_and_slide` 없이 `position += v*DT`. 막는 충돌체가 없기 때문이다.
@@ -42,7 +44,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 
 ### 물리 & 결정성
 - 물리는 60 Hz `_physics_process`로 돈다. 움직이는 모든 오브젝트는 스테이지의 `sim_time`을 쓴다.
-  - `sim_time`은 물리 프레임마다 `+= delta`로 누적한다.
+  - `sim_time = frame * SIM_DT`(물리 프레임마다 시뮬 시간 간격만큼, T13b).
   - 각 오브젝트는 `get_tree().get_first_node_in_group("stage").sim_time`을 읽거나, 스테이지가 `tick(sim_time)`을 호출해 준다.
 - `Time.get_ticks_*`, `randf()`(시드 없이), 그리고 `_process`에서 하는 위치 변경을 금지한다.
 - 중력 공식은 역제곱이다: `a = dir * strength / max(dist, min_dist)^2`. 영향권(`radius`) 밖에서는 0이다.
@@ -87,7 +89,8 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - 해법을 찾는 방법은 자유다. 수동 플레이 기록, 탐색 스크립트 모두 된다. 다만 최종 값은 스테이지 씬과 스테이지 문서 **양쪽**에 기록한다.
 - ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00> star=<bool>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
   - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회. 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails= all_star=`.
-  - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(3600=60초)까지 돈다.
+  - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(7200=120초)까지 돈다.
+  - 빠른 실행(해법 탐색·리플레이): 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/ReplayRunner.tscn`은 실시간 대기 없이 1초 안에 끝난다(T13b). 후보 해법을 여러 개 돌리는 임시 씬도 이렇게 돌리고 지운다. FlowRunner는 헤드리스에서 "restart frame 0" 검사가 타이밍 차로 실패하므로 에디터 `project_run`으로 판정한다.
   - export `only_stage`(id)로 한 스테이지만, `hold_frames`로 결과 패널 유지 시간을 바꾼다(스크린샷용 임시 씬).
 - 해법 탐색용 Python 복제 시뮬: `tools/stage_sim/` (게임 빌드에 포함되지 않는다). 공용 `sim3.run`·`sim5.run`은 `launch_frame`·`max_speed` 인자를 받는다(기본값 = 1차 결과).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
@@ -97,5 +100,5 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - 흐름: 시작(`startScreen/`) → 선택(`ui/StageSelect`) → 스테이지 → 클리어 패널(다음 / 마지막 칸(stage10)이면 엔딩 / 그 외 선택) → `ui/Ending` → 메뉴.
 - 선택 화면은 `SLOT_COUNT=10`칸(5칸 × 2줄), 칸 i의 id = `stage<i+1>`. 해금 = 앞 칸 `cleared`. `STAGES`(만든 스테이지만, ReplayRunner가 순회)에 없는 칸은 "준비 중". 새 스테이지는 `STAGES`에 항목을 넣고 `SLOT_NAMES`의 빈 이름을 채운다.
 - 메뉴·HUD 위젯은 `scenes/ui/UiKit.gd`(정적 헬퍼: label, button, style_button, box, icon, star_icon)로 만든다.
-- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 1차 저장 이전, 10칸, Stage1(씬의 별 획득)→Stage2, Stage5 별 획득, Stage5→"스테이지 선택", 엔딩 화면, 별 먹고 실패·R(Stage3 씬 별을 출발 위치로 옮겨 시험), 그리고 Stage3 준비 단계(Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)를 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
+- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 1차 저장 이전, 10칸, Stage1(씬의 별 획득)→Stage2, Stage5 별 획득, Stage5→"스테이지 선택", 엔딩 화면, 별 먹고 실패·R(Stage3 씬 별을 출발 위치로 옮겨 시험), 그리고 Stage3 준비 단계(소행성 정지·Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)와 Stage3 지연 출발(600프레임 뒤 출발 = 바로 출발 결과, T13b)을 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
 - 개별 씬이 `change_scene_to_file`을 직접 호출하지 않는다.

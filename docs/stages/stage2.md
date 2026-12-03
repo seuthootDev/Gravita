@@ -25,7 +25,7 @@
   인공위성·행성에 떨어진다. **같은 입력에서 달 중력을 끄면 전부 MAP_OUT**(1개 예외) → 달 스윙바이가 필수다.
 
 ## 해법
-- **solution_thrust:** `[28, 104]` (물리 프레임, 60Hz)
+- **solution_thrust:** `[56, 208]` (화면 프레임 60Hz, 시뮬 0.5배 — T13b. 이전 `[28, 104]`)
 - **말로 설명:** 0.5초 뒤부터 1.3초 Space. 행성 위쪽을 스치는 순간 위로 올라오는 달 뒤를 지나며 아래로 꺾여 Goal에 들어간다.
 - **연료 사용:** 63% (허용 범위 40~85%) → 남은 37%로 ★3.
 - **방치 시 결과:** FAIL(PLANET_COLLISION) — 약 9.7초 표류 뒤 행성에 떨어진다.
@@ -53,3 +53,4 @@
   - 궤도 안내선은 `GravityViz.gd`를 다른 이름(`MoonOrbit`)으로 붙이면 된다(이름이 `GravityViz`면 행성이 반경을 덮어쓴다).
   - ReplayRunner에 `only_stage` export가 생겼다. 클리어 스크린샷용 임시 씬: `hold_frames=900, only_stage="stageN"`.
   - Stage2가 `STAGES` 마지막이라 클리어 패널 첫 버튼은 "스테이지 선택"이다. T6에서 stage3를 넣으면 "다음 스테이지"가 된다.
+- **T13b 0.5배 속도(2026-12-03):** 해법 `[56, 208]` → `[REPLAY] stage2 WIN frames=261 fuel_left=0.37 star=true` ×2 · `IDLE FAIL frames=1165`. 아래 "설계 근거"의 프레임 수치는 1배 속도 기준(×2 하면 근사).

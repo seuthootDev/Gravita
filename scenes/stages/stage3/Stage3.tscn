@@ -20,7 +20,7 @@ stage_id = "stage3"
 display_name = "Stage 3 — 연쇄 스윙바이"
 fuel_seconds = 1.5
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(56, 196)
+solution_thrust = PackedInt32Array(50, 190)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(40, 560)
