@@ -1,7 +1,7 @@
 ﻿# 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T15d. HUD 수치 표시: 연료·속도 (+ 결과 패널 기록)
+**다음 태스크:** T16. Stage 8
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -25,7 +25,7 @@
 - [x] T15. Stage 7 — 달맞이 — 2026-12-03
 - [x] T15b. 천체 크기 등급(S/M/L) 고정 물리 + 블랙홀 강화 + Stage 1~7 재설계 🧑 — 2026-12-03 (사람 승인)
 - [x] T15c. 관대한 충돌 판정 🔍 — 2026-12-03
-- [ ] T15d. HUD 수치 표시: 연료·속도 (+ 결과 패널 기록) 🔍
+- [x] T15d. HUD 수치 표시: 연료·속도 (+ 결과 패널 기록) 🔍 — 2026-12-03
 - [ ] T16. Stage 8
 - [ ] T17. Stage 9
 - [ ] T18. Stage 10
@@ -34,14 +34,16 @@
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- 2026-12-03 T15c 완료(`docs/tasks/T15c-hitbox.md`, 우주선 판정은 이미 캡슐) → 다음 T15d HUD 수치(연료·속도), 그다음 T16 Stage 8(블랙홀 근점 추진).
-- **충돌 규약(T15c):** 위험물은 우주선 선체 캡슐(r5·길이 28)만, Goal·별·웜홀은 우주선 `Reach`(Area2D 층 비트 4, 반경 18)를 `area_entered`로 본다. 천체 충돌 = 그림 × `BodyClass.HITBOX_SCALE` 0.85. 새 유리한 Area는 `collision_mask = BodyClass.REACH_LAYER` + `area_entered`. 판정 보기 `scenes/tests/HitboxDebug.tscn`.
+- 2026-12-03 T15d 완료(`docs/tasks/T15d-hud-numbers.md`): HUD 연료 %·초, 속도, 대기/비행 시간 + 결과 패널 "이번 시도"(출발 대기, 부스터 구간 ≤3, 연료 사용, 최고 속도). 게임 로직 불변 → 다음 T16 Stage 8(블랙홀 근점 추진).
+- **HUD 영역 주의(T15d):** 왼쪽 위 x<370, y<100에 우주선 출발 위치를 두지 않는다(Stage 4 (420,60), Stage 1·2·6 y≈120이 한계).
+- **충돌 규약(T15c):** 위험물은 우주선 선체 캡슐(r5·길이 28)만, Goal·별·웜홀은 우주선 `Reach`(Area2D 층 비트 4, 반경 18)를 `area_entered`로 본다. 천체 충돌 = 그림 × `BodyClass.HITBOX_SCALE` 0.85. 판정 보기 `scenes/tests/HitboxDebug.tscn`.
 - **시뮬 주의:** `tools/stage_sim/simb.py`는 옛 판정(우주선 원 18 + 그림 반경)이다. T16 탐색 전에 위험 = 캡슐(근사: 원 5 + 축 ±9) vs 그림×0.85, Goal·별·웜홀 = 18 + 반경으로 맞춘다.
 - **물리 = 등급 표 `scenes/core/BodyClass.gd` 한 곳.** 행성 S/M/L 최대 가속 750/1875/3750(영향권 200/240/280, 몸체 40/50/62), 위성 S/M/L 250/437/687, 블랙홀 11250(영향권 300, 코어 24). 스테이지는 `size_class`만(C10). Stage 8은 `max_speed` 상향 검토.
-- 해법(1~7): 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]`. Replay all true, FlowRunner ok=true(Stage3 위험 위상 348).
+- 해법(1~7): 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]`. Replay all true.
 - **탐색 도구:** `simb.py` + `goalmapb.goalmap` + `evalb.summary/wins`, 이동체 타이밍 `meta7g15.score`. 표를 바꾸면 `simb.py` 상단 표도 바꾼다.
 - **배치 함정:** 영향권 점선이 오른쪽 아래 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게. Large(280)·블랙홀(300)은 화면 아래쪽에 두기 어렵다.
 - **연료 원칙 팁:** 적은 연료 지름길이 있으면 Goal을 옮기기 전에 `fuel_seconds`를 줄여 최소 연료가 70%를 넘게(Stage 6).
+- 스크린샷용 임시 씬: ReplayRunner + `only_stage`·`hold_frames`, 또는 스테이지를 instantiate해 `solution_thrust`를 바꾸고 `replay_mode=true`로 붙이면 원하는 실패 패널을 찍는다(쓰고 지운다).
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15). ReplayRunner 헤드리스는 `--quit-after 20000`. FlowRunner는 에디터 `project_run`(약 4.5분).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)

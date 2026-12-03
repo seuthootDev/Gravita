@@ -17,12 +17,16 @@
 - **검증 방법:** checks.sh, ReplayRunner 헤드리스 all true, FlowRunner ok=true, 스크린샷 3장(준비·비행·실패 패널) 직접 보고 겹침·잘림 확인.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- 스크린샷: (작성 예정)
-- 검토한 대안 → 추천안 → 이유:
+- 스크린샷: `docs/screenshots/T15d-hud-prep.png`(Stage 7 준비), `T15d-hud-flight.png`(Stage 1 비행), [`T15d-hud-numbers.png`](../screenshots/T15d-hud-numbers.png)(Stage 4 실패 패널, 부스터 2구간)
+- 글자 배치: 연료 바 옆에 수치(바 240) → Stage 7 달 궤도선(x≈385)이 "2.00초"를 가로지르고 Stage 4 우주선(420, 60)과 붙음 → **바 180 + 수치 옆, 끝 x≈360**.
+- 가독성: 반투명 상자 받침 → 상자가 Stage 4 우주선을 덮고 Stage 1·2·6 출발 위치(y≈120)에 닿음 → **상자 없이 글자에 ink 외곽선 5** → 화면을 덜 가리고 점선 위에서도 읽힌다.
+- 세로: 3줄(제목·연료·속도/시간)이 Stage 1 우주선 바로 위에 붙음 → **위 12, 줄 간격 3**으로 여유 약 18px.
+- 시간 표기: 준비 "대기 N.N초", 비행 "속도 N · 비행 N.N초"(0.1초), 결과 패널은 0.01초(프레임 조절용) → 그대로.
+- 결과 패널: 별·연료 줄 아래 "이번 시도" 블록(accent 소제목 + 3줄 15px). 실패 패널도 같은 블록 → 패널 380폭 안에서 잘림 없음.
 
 ## 구현 결과 (마감 시 작성)
-- **만든 것·바꾼 것:**
-- **튜닝 값·수치:**
-- **스크린샷:** `docs/screenshots/T15d-hud-numbers.png`
-- **DoD:**
-- **알려진 한계·BACKLOG로 보낸 것:**
+- **만든 것·바꾼 것:** `StageBase.gd` 시도 기록(`launched_at_frame`, `thrust_spans: Array[Vector2i]` 절대 프레임 [start,end), `peak_speed`). 구간은 연료가 실제로 탄 프레임만. `HUD.gd` `_fuel_num`·`_info` 라벨(`_hud_label` = 외곽선), `_attempt_box()`(클리어·실패 공용).
+- **튜닝 값·수치:** 연료 바 180×14, 수치 15px `hull` 0.75(연료 25% 미만이면 `danger`), 외곽선 5. 부스터 구간 최대 3개 + "외 N회". 시간 = `frame × DT`(실시간 아님).
+- **스크린샷:** `docs/screenshots/T15d-hud-numbers.png` 외 2장(위).
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 1~7 all true ✓ · 회귀 FlowRunner (아래)
+- **알려진 한계·BACKLOG로 보낸 것:** 새 스테이지는 우주선 출발 위치를 HUD 영역(x<370, y<100) 밖에 둔다(ARCHITECTURE).

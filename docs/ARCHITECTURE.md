@@ -38,6 +38,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - 위험 → `stage.game_over(reason)`(Area2D `body_entered`), Goal → `win()`(`area_entered`). 결과는 `stage_cleared(star: bool, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
 - 별: `StarPickup.tscn`(Area2D, 물리 영향 없음) → `stage.collect_star()`(출발 전·결과 뒤 무시) → `star_collected`. `win()`이 `record_clear(id, star_collected, ratio)`. 실패·R(씬 재로드)이면 기록 없음. 스테이지당 1개.
 - HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
+  - **수치(T15d):** 왼쪽 위 3줄 = 제목 / 연료 바 + `%·초` / 준비 "대기 N초" 또는 비행 "속도 N · 비행 N초". 상자 없이 ink 외곽선 글자. **이 영역(x<370, y<100)에 우주선 출발 위치를 두지 않는다.** 결과 패널(클리어·실패)의 "이번 시도"는 StageBase 기록(`launched_at_frame`, `thrust_spans`, `peak_speed`)을 읽는다. 기록은 표시 전용이고 시뮬에 영향이 없다.
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
 - **천체 크기 등급(T15b):** 행성·위성은 `size_class`(SMALL/MEDIUM/LARGE)만 고른다. 반경·중력·영향권·최소 거리·링 색은 `scenes/core/BodyClass.gd` 표 한 곳에만 있고, 블랙홀은 한 종류다. 스테이지 씬은 덮어쓰지 않는다(`loop/checks.sh` C10). 등급 비교 화면: `scenes/tests/BodyClassPreview.tscn`.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
