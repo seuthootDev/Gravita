@@ -31,7 +31,7 @@ func _ready() -> void:
 	var col := get_node_or_null("Hazard/CollisionShape2D") as CollisionShape2D
 	if col:
 		var circle := CircleShape2D.new()
-		circle.radius = body_radius
+		circle.radius = BodyClass.hitbox(body_radius)
 		col.shape = circle
 	BodyClass.apply_viz(get_node_or_null("GravityViz"), spec)
 	add_to_group(Gravity.GROUP)

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/satellite.svg" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
-radius = 12.0
+radius = 10.0
 
 [node name="ArtificialSatellite" type="Node2D"]
 script = ExtResource("1")

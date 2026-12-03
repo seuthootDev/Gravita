@@ -10,6 +10,12 @@ var gravity_min_dist: float = BodyClass.BLACK_HOLE["min_dist"]
 
 func _ready() -> void:
 	add_to_group(Gravity.GROUP)
+	# 코어 그림 반경(body) × HITBOX_SCALE. 인스턴스마다 새 Shape(공유 sub_resource를 바꾸지 않는다).
+	var col := get_node_or_null("KillZone/CollisionShape2D") as CollisionShape2D
+	if col:
+		var circle := CircleShape2D.new()
+		circle.radius = BodyClass.hitbox(BodyClass.BLACK_HOLE["body"])
+		col.shape = circle
 	BodyClass.apply_viz(get_node_or_null("GravityViz"), BodyClass.BLACK_HOLE)
 
 

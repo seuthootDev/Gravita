@@ -11,7 +11,8 @@ var _base_scale := Vector2.ONE
 func _ready() -> void:
 	add_to_group("sim_mover")
 	_base_scale = _sprite.scale
-	body_entered.connect(_on_body_entered)
+	collision_mask = BodyClass.REACH_LAYER  # 우주선 Reach Area를 본다(T15c)
+	area_entered.connect(_on_area_entered)
 
 
 func sim_tick(t: float) -> void:
@@ -19,8 +20,8 @@ func sim_tick(t: float) -> void:
 	_sprite.scale = _base_scale * (1.0 + 0.06 * sin(t * 2.0))
 
 
-func _on_body_entered(body: Node) -> void:
+func _on_area_entered(area: Area2D) -> void:
 	var stage := get_tree().get_first_node_in_group("stage")
-	if stage and body == stage.ship and stage.collect_star():
+	if stage and area == stage.ship.reach and stage.collect_star():
 		_sprite.visible = false
 		set_deferred("monitoring", false)

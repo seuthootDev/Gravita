@@ -46,7 +46,9 @@ func _ready() -> void:
 	ship.set_fuel(fuel_seconds)
 	ship.max_speed = max_speed
 	ship.hold()
-	goal.body_entered.connect(_on_goal_body_entered)
+	# Goal은 우주선 몸(선체)이 아니라 Reach Area를 본다(T15c: 선체만 줄이고 유리한 판정은 그대로).
+	goal.collision_mask = BodyClass.REACH_LAYER
+	goal.area_entered.connect(_on_goal_area_entered)
 	_setup_camera_limits()
 
 
@@ -106,8 +108,12 @@ func launch() -> void:
 		if finished:
 			break
 		var ar := area as Area2D
-		if ar.monitoring and ar.overlaps_body(ship):
+		if not ar.monitoring or ar == ship.reach:
+			continue
+		if ar.overlaps_body(ship):
 			ar.body_entered.emit(ship)
+		elif ar.overlaps_area(ship.reach):
+			ar.area_entered.emit(ship.reach)
 
 
 func fuel_ratio() -> float:
@@ -143,6 +149,6 @@ func _finish() -> void:
 	ship.stop_booster()
 
 
-func _on_goal_body_entered(body: Node) -> void:
-	if body == ship:
+func _on_goal_area_entered(area: Area2D) -> void:
+	if area == ship.reach:
 		win()

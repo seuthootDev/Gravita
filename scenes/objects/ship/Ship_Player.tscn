@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" path="res://assets/svg/ship/flame.svg" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
 radius = 18.0
 
 [node name="ShipPlayer" type="CharacterBody2D"]
@@ -24,6 +27,14 @@ texture = ExtResource("2")
 
 [node name="BodyCollision" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_1")
+
+[node name="Reach" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="ReachShape" type="CollisionShape2D" parent="Reach"]
+shape = SubResource("CircleShape2D_reach")
 
 [node name="Marker_Engine" type="Marker2D" parent="."]
 position = Vector2(-18, 0)

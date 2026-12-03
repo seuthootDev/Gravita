@@ -12,6 +12,8 @@ extends CharacterBody2D
 var fuel_remaining := 10.0
 
 @onready var booster_sprite: Sprite2D = $BoosterSprite
+## Goal·별·웜홀이 보는 판정(T15c). 위험물은 몸(BodyCollision = 선체)만 본다.
+@onready var reach: Area2D = $Reach
 
 var accel_external := Vector2.ZERO
 var _booster_base_scale := Vector2.ONE
@@ -23,6 +25,14 @@ func _ready() -> void:
 	rotation = 0.0
 	fuel_remaining = fuel_max
 	_booster_base_scale = booster_sprite.scale
+	_set_circle($BodyCollision, BodyClass.SHIP_HULL_RADIUS)
+	_set_circle($Reach/ReachShape, BodyClass.SHIP_REACH_RADIUS)
+
+
+func _set_circle(col: CollisionShape2D, r: float) -> void:
+	var circle := CircleShape2D.new()
+	circle.radius = r
+	col.shape = circle
 
 
 ## 준비 단계: 출발 위치에 멈춰 있고, 앞으로 날아갈 방향(initial_velocity)을 바라본다.

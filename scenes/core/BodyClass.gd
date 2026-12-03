@@ -7,6 +7,14 @@ extends RefCounted
 
 enum Size { SMALL, MEDIUM, LARGE }
 
+## 관대한 충돌(T15c): 위험 판정은 그림이 확실히 겹칠 때만. 천체 충돌 반경 = 그림 반경 × HITBOX_SCALE.
+const HITBOX_SCALE := 0.85
+## 우주선 선체(위험물이 보는 몸) 반경. 그림 38×24 중 몸통 중심부.
+const SHIP_HULL_RADIUS := 10.0
+## 우주선 Reach(Goal·별·웜홀이 보는 Area, 층 비트 4) 반경. 유리한 판정이라 줄이지 않는다(T15c 전 몸 반경과 같다).
+const SHIP_REACH_RADIUS := 18.0
+const REACH_LAYER := 4
+
 # body: 충돌·시각 반경, radius: 영향권, strength, min_dist, color/width: 링
 const PLANET := {
 	Size.SMALL: {"body": 40.0, "radius": 200.0, "strength": 2_700_000.0, "min_dist": 60.0,
@@ -28,6 +36,10 @@ const MOON := {
 
 const BLACK_HOLE := {"body": 24.0, "radius": 300.0, "strength": 18_000_000.0, "min_dist": 40.0,
 	"color": Color(0.82, 0.45, 1.0, 0.92), "width": 3.0}
+
+
+static func hitbox(body_radius: float) -> float:
+	return body_radius * HITBOX_SCALE
 
 
 static func planet(size: int) -> Dictionary:

@@ -15,9 +15,9 @@ var _sprite: Sprite2D
 
 func _ready() -> void:
 	collision_layer = 0
-	collision_mask = 1
+	collision_mask = BodyClass.REACH_LAYER  # 우주선 Reach Area를 본다(T15c)
 	monitorable = false
-	body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_area_entered)
 	_sprite = get_node_or_null("Sprite2D") as Sprite2D
 	if _sprite:
 		_sprite.modulate = portal_tint
@@ -33,10 +33,11 @@ func set_warp_cooldown(seconds: float) -> void:
 	_cooldown = maxf(_cooldown, seconds)
 
 
-func _on_body_entered(body: Node) -> void:
+func _on_area_entered(area: Area2D) -> void:
 	if _cooldown > 0.0:
 		return
-	if not body.is_in_group("player") or not body is Node2D:
+	var body := area.get_parent() as Node2D
+	if body == null or not body.is_in_group("player"):
 		return
 	var stage := get_tree().get_first_node_in_group("stage")
 	if stage and not stage.get("launched"):

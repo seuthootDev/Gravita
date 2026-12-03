@@ -46,7 +46,7 @@ func _apply_class() -> void:
 		sprite.scale = Vector2(s, s)
 	if not Engine.is_editor_hint():
 		# 인스턴스마다 새 Shape를 만든다. 공유 sub_resource를 바꾸면 같은 프리팹의 다른 행성도 바뀐다.
-		_set_circle("BodyCollision", body_radius)
+		_set_circle("BodyCollision", BodyClass.hitbox(body_radius))
 		_set_circle("GravityField/GravityShape", gravity_radius)
 	BodyClass.apply_viz(get_node_or_null("GravityViz"), spec)
 
