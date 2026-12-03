@@ -16,7 +16,6 @@ stage_id = "stage4"
 display_name = "Stage 4 — 사건의 지평선"
 fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1152, 648)
-star_thresholds = PackedFloat32Array(0.15, 0.4)
 solution_thrust = PackedInt32Array(162, 195)
 
 [node name="Ship" parent="." instance=ExtResource("2")]

@@ -8,6 +8,8 @@ const C_HULL := Color("#D8DEE9")
 const C_ACCENT := Color("#4FD1FF")
 const C_GOAL := Color("#7CFFB2")
 const C_DANGER := Color("#FF4D6D")
+## 별 색 (star_on.svg·star_pickup.svg 채움색).
+const C_STAR := Color("#FFD34D")
 const TEX_STAR_ON := preload("res://assets/svg/ui/star_on.svg")
 const TEX_STAR_OFF := preload("res://assets/svg/ui/star_off.svg")
 const TEX_LOCK := preload("res://assets/svg/ui/lock.svg")
@@ -67,11 +69,6 @@ static func icon(tex: Texture2D, px: int) -> TextureRect:
 	return t
 
 
-static func star_row(stars: int, px: int) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", maxi(2, px / 4))
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for i in 3:
-		row.add_child(icon(TEX_STAR_ON if i < stars else TEX_STAR_OFF, px))
-	return row
+## 스테이지 별 1개(얻음 = star_on, 못 얻음 = star_off).
+static func star_icon(on: bool, px: int) -> TextureRect:
+	return icon(TEX_STAR_ON if on else TEX_STAR_OFF, px)

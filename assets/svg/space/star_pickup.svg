@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: star_pickup, 64x64, 원점=중심, 몸체 반경 R_svg=18 (별 꼭짓점), 글로우는 반투명 원 -->
+<circle cx="32" cy="32" r="30" fill="#FFD34D" fill-opacity="0.07"/>
+<circle cx="32" cy="32" r="24" fill="#FFD34D" fill-opacity="0.12"/>
+<circle cx="32" cy="32" r="24" fill="none" stroke="#FFD34D" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M32 14 L36.41 25.93 L49.12 26.44 L39.13 34.32 L42.58 46.56 L32 39.5 L21.42 46.56 L24.87 34.32 L14.88 26.44 L27.59 25.93 Z" fill="#FFD34D" stroke="#FFF1B8" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 39.5 L42.58 46.56 L39.13 34.32 L49.12 26.44 L32 32 Z" fill="#C98A1E" fill-opacity="0.45"/>
+<circle cx="28.5" cy="24" r="1.6" fill="#FFFFFF" fill-opacity="0.85"/>
+</svg>

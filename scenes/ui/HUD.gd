@@ -115,12 +115,19 @@ func _on_launched() -> void:
 
 # --- 결과 오버레이 ---------------------------------------------------------
 
-func _on_cleared(stars: int, fuel_ratio: float) -> void:
+func _on_cleared(star: bool, fuel_ratio: float) -> void:
 	var panel := _open_panel("STAGE CLEAR", C_GOAL)
-	panel.add_child(UiKit.star_row(stars, 48))
-	panel.add_child(_label("남은 연료 %d%%" % roundi(fuel_ratio * 100.0), 18, C_HULL, true))
-	var buttons: Array[Button] = []
 	var id := str(_stage.get("stage_id"))
+	var star_box := HBoxContainer.new()
+	star_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	star_box.add_theme_constant_override("separation", 12)
+	star_box.add_child(UiKit.star_icon(star, 48))
+	star_box.add_child(_label("별 획득!" if star else "별을 놓쳤습니다", 20, UiKit.C_STAR if star else Color(C_HULL, 0.6)))
+	panel.add_child(star_box)
+	panel.add_child(_label("남은 연료 %d%%" % roundi(fuel_ratio * 100.0), 18, C_HULL, true))
+	var best := maxf(fuel_ratio, GameState.get_best_fuel(id))
+	panel.add_child(_label("최고 기록 %d%%" % roundi(best * 100.0), 15, Color(C_HULL, 0.6), true))
+	var buttons: Array[Button] = []
 	if GameState.has_next_stage(id):
 		buttons.append(_button("다음 스테이지", GameState.goto_next_stage))
 	elif GameState.is_final_stage(id):

@@ -1,6 +1,6 @@
 extends Control
 
-## 엔딩: Stage 5 클리어 후. "ALL CLEAR" + 총 별점 + 메뉴로.
+## 엔딩: 마지막 칸(GameState.SLOT_COUNT) 클리어 후. "ALL CLEAR" + "별 n / 칸 수" + 메뉴로.
 
 
 func _ready() -> void:
@@ -22,7 +22,7 @@ func _ready() -> void:
 	total.alignment = BoxContainer.ALIGNMENT_CENTER
 	total.add_theme_constant_override("separation", 10)
 	total.add_child(UiKit.icon(UiKit.TEX_STAR_ON, 40))
-	total.add_child(UiKit.label("%d / %d" % [GameState.total_stars(), GameState.SLOT_COUNT * 3], 30, UiKit.C_HULL))
+	total.add_child(UiKit.label("별 %d / %d" % [GameState.total_stars(), GameState.SLOT_COUNT], 30, UiKit.C_HULL))
 	v.add_child(total)
 
 	var row := HBoxContainer.new()

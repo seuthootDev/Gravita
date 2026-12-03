@@ -1,7 +1,7 @@
 extends Node
 
-## 메뉴 흐름 테스트: 진행도 초기화 → 선택 화면 → Stage1(해법 입력, 저장 켜짐) → 클리어 패널 첫 버튼("다음 스테이지") → Stage2
-## → Stage5(마지막, 해법 입력) → 클리어 패널 첫 버튼("엔딩 보기") → Ending → 선택 화면.
+## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(10칸) → Stage1(해법 입력, 저장 켜짐, 시험용 별) → 클리어 패널 첫 버튼("다음 스테이지")
+## → Stage2 → Stage5(해법 입력) → 클리어 패널 첫 버튼("스테이지 선택", 마지막 칸이 아니므로) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
 ## 진행도 유지 확인: 시작할 때 직전 실행이 남긴 디스크 기록을 `[FLOW] persisted ...`로 출력한다(초기화 전). 두 번 실행하면 둘째 줄에 true가 나와야 한다.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/FlowRunner.tscn", autosave=false) 후 logs_read(source="game").
@@ -10,6 +10,7 @@ extends Node
 var _ok := true
 var _injected_at := -1
 var _inject_target := "Stage1"
+const STAR := preload("res://scenes/objects/space_objects/StarPickup.tscn")
 
 
 func _ready() -> void:
@@ -18,8 +19,10 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var disk := ConfigFile.new()
 	var loaded := disk.load(GameState.SAVE_PATH) == OK
-	print("[FLOW] persisted from previous run: file=%s stage1_stars=%d stage5_stars=%d slot2_unlocked=%s" % [
-		loaded, disk.get_value("stage1", "stars", 0), disk.get_value("stage5", "stars", 0), GameState.is_slot_unlocked(1)])
+	print("[FLOW] persisted from previous run: file=%s stage1_cleared=%s stage1_star=%s stage5_cleared=%s slot2_unlocked=%s" % [
+		loaded, disk.get_value("stage1", "cleared", false), disk.get_value("stage1", "star", false),
+		disk.get_value("stage5", "cleared", false), GameState.is_slot_unlocked(1)])
+	_check_migration()
 	GameState.reset_progress()
 	_check("fresh: stage2 locked", not GameState.is_slot_unlocked(1))
 
@@ -27,19 +30,28 @@ func _ready() -> void:
 	await _wait_scene("StageSelect")
 	var cell := _first_cell()
 	_check("select: cell1 enabled", cell != null and not cell.disabled)
+	var cells := get_tree().current_scene.find_children("*", "Button", true, false).filter(
+		func(b: Button) -> bool: return b.custom_minimum_size.y >= 100)
+	_check("select: %d slot cells (2 rows)" % cells.size(), cells.size() == GameState.SLOT_COUNT and GameState.SLOT_COUNT == 10
+		and cells[5].global_position.y > cells[0].global_position.y)
 	# 스테이지가 트리에 들어오는 순간(첫 물리 프레임 전) 해법 입력을 꽂는다. replay_mode는 끈 채라 저장이 된다.
 	get_tree().node_added.connect(_on_node_added)
 	cell.pressed.emit()  # 마우스 클릭과 같은 경로
 
 	var stage := await _wait_scene("Stage1")
 	_check("stage1 uses solution input from frame 0", _injected_at == 0)
+	# 시험용 별을 출발 위치에 둔다(Stage 1~5에는 T12 전까지 별이 없다). 출발 직후 먹어야 한다.
+	var pickup := STAR.instantiate() as Area2D
+	pickup.position = stage.ship.position
+	stage.add_child(pickup)
 	var res := [""]
-	stage.stage_cleared.connect(func(s: int, _f: float) -> void: res[0] = "WIN stars=%d" % s)
+	stage.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
 	stage.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
 	while res[0] == "" and stage.frame < 3600:
 		await get_tree().physics_frame
 	print("[FLOW] stage1 %s" % res[0])
-	_check("stage1 cleared", res[0].begins_with("WIN"))
+	_check("stage1 cleared with star", res[0] == "WIN star=true")
+	_check("star pickup hidden after collect", not pickup.get_node("Sprite2D").visible)
 	await get_tree().create_timer(0.6).timeout  # HUD.BUTTON_ARM_DELAY(0.4) 이후
 	var btn := _first_button(stage.get_node("HUD"))
 	print("[FLOW] clear panel button: %s" % (btn.text if btn else "none"))
@@ -47,7 +59,7 @@ func _ready() -> void:
 	btn.pressed.emit()
 
 	await _wait_scene("Stage2")
-	_check("after clear: stage1 stars > 0", GameState.get_stars("stage1") > 0)
+	_check("after clear: stage1 cleared + star saved", GameState.is_cleared("stage1") and GameState.has_star("stage1") and GameState.total_stars() == 1)
 	_check("after clear: slot2 unlocked", GameState.is_slot_unlocked(1))
 
 	# 마지막 스테이지 → 엔딩
@@ -58,19 +70,20 @@ func _ready() -> void:
 	var s5 := await _wait_scene("Stage5")
 	_check("stage5 uses solution input from frame 0", _injected_at == 0)
 	res[0] = ""
-	s5.stage_cleared.connect(func(s: int, _f: float) -> void: res[0] = "WIN stars=%d" % s)
+	s5.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
 	s5.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
 	while res[0] == "" and s5.frame < 3600:
 		await get_tree().physics_frame
 	print("[FLOW] stage5 %s" % res[0])
-	_check("stage5 cleared", res[0].begins_with("WIN"))
+	_check("stage5 cleared (no star placed yet)", res[0] == "WIN star=false")
 	await get_tree().create_timer(0.6).timeout
 	btn = _first_button(s5.get_node("HUD"))
 	print("[FLOW] stage5 clear panel button: %s" % (btn.text if btn else "none"))
-	_check("final clear panel: ending button", btn != null and btn.text == "엔딩 보기")
-	btn.pressed.emit()
+	_check("stage5 is not final (10 slots): select button", btn != null and btn.text == "스테이지 선택")
+	_check("after clear: stage5 cleared, no star", GameState.is_cleared("stage5") and not GameState.has_star("stage5"))
+	_check("final stage is stage10", GameState.is_final_stage("stage10") and not GameState.is_final_stage("stage5"))
+	GameState.goto_ending()
 	_check("ending reached", await _wait_scene("Ending") != null)
-	_check("after clear: stage5 stars saved", GameState.get_stars("stage5") > 0)
 
 	await _check_prep_phase()
 
@@ -125,6 +138,13 @@ func _check_prep_phase() -> void:
 		if mover_at_f.has(st2.frame) and not m2.global_position.is_equal_approx(mover_at_f[st2.frame]):
 			same = false
 	_check("restart: world positions match same frame of first try", same)
+	# 별 먹고 실패(공통 주의점 4): 출발 위치에 시험용 별. 출발 전에는 먹히지 않고, 출발하면 먹힌다.
+	var pickup := STAR.instantiate() as Area2D
+	pickup.position = st2.ship.position
+	st2.add_child(pickup)
+	for i in 3:
+		await get_tree().physics_frame
+	_check("star: not collected before launch", not st2.star_collected and pickup.get_node("Sprite2D").visible)
 	# Enter 연타: 한 번만 출발, 두 번째는 무시.
 	var launches := [0]
 	st2.stage_launched.connect(func() -> void: launches[0] += 1)
@@ -144,6 +164,13 @@ func _check_prep_phase() -> void:
 	for i in 10:
 		await get_tree().physics_frame
 	_check("after launch: planet overlap fails", res[0] == "PLANET_COLLISION")
+	_check("star: collected on launch, not saved after fail", st2.star_collected and not pickup.get_node("Sprite2D").visible
+		and not GameState.has_star("stage3") and not GameState.is_cleared("stage3"))
+	GameState.restart_stage()
+	while get_tree().current_scene == st2 or get_tree().current_scene == null:
+		await get_tree().process_frame
+	var st3 := await _wait_scene("Stage3")
+	_check("star: R resets star_collected", st3 != st2 and not st3.star_collected)
 	# 결과 패널 위 Enter: 다시 출발하거나 결과가 바뀌지 않는다.
 	st2.launch()
 	_key(KEY_ENTER, true)
@@ -151,6 +178,23 @@ func _check_prep_phase() -> void:
 	await get_tree().physics_frame
 	_check("result panel: enter does not relaunch", launches[0] == 1 and res[0] == "PLANET_COLLISION")
 	print("[FLOW] prep phase checked (stage3)")
+
+
+## 2차 공통 주의점 3: 1차 형식(stars 1~3) 저장 파일을 읽으면 cleared=true, star=false로 옮기고 해금이 유지된다.
+func _check_migration() -> void:
+	var old := ConfigFile.new()
+	old.set_value("stage1", "stars", 2)
+	old.set_value("stage1", "best_fuel", 0.5)
+	old.set_value("stage2", "stars", 1)
+	old.save(GameState.SAVE_PATH)
+	GameState.load_progress()
+	var disk := ConfigFile.new()
+	disk.load(GameState.SAVE_PATH)
+	_check("migrate: old stars -> cleared, no star, slot3 unlocked, best kept",
+		GameState.is_cleared("stage1") and GameState.is_cleared("stage2") and not GameState.has_star("stage1")
+		and GameState.is_slot_unlocked(2) and not GameState.is_slot_unlocked(3) and GameState.total_stars() == 0
+		and is_equal_approx(GameState.get_best_fuel("stage1"), 0.5)
+		and not disk.has_section_key("stage1", "stars") and disk.get_value("stage1", "cleared", false) == true)
 
 
 func _key(code: Key, pressed: bool) -> void:

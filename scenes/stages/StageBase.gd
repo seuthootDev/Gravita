@@ -6,7 +6,7 @@ extends Node2D
 ##   → [출발 후에만] gravity_source 합산 → ship.sim_step → 맵 밖 검사 → frame++.
 ## 충돌·Goal은 Area2D 시그널(물리 서버 스텝 뒤)로 game_over()/win()에 들어온다. 출발 전에는 무시한다.
 
-signal stage_cleared(stars: int, fuel_ratio: float)
+signal stage_cleared(star: bool, fuel_ratio: float)
 signal stage_failed(reason: String)
 signal stage_launched
 
@@ -18,8 +18,6 @@ const DT := 1.0 / 60.0
 ## 맵 밖 판정 기준. 실제 판정은 bounds_margin만큼 넓힌 사각형 밖.
 @export var world_bounds := Rect2(0, 0, 2304, 648)
 @export var bounds_margin := 160.0
-## [2성 최소 남은 연료 비율, 3성 최소 남은 연료 비율]. 클리어하면 최소 1성.
-@export var star_thresholds := PackedFloat32Array([0.15, 0.35])
 ## [start, end, start, end, ...] 물리 프레임(start 포함, end 제외).
 @export var solution_thrust := PackedInt32Array()
 ## 해법의 출발 프레임. 리플레이는 이 프레임에 자동 출발한다. 추진 프레임은 스테이지 로드부터 센 절대 프레임이다.
@@ -34,6 +32,8 @@ var sim_time := 0.0
 var frame := 0
 var finished := false
 var launched := false
+## 비행 중 StarPickup에 닿았는가. 먹은 채로 Goal에 닿아야 별이 기록된다.
+var star_collected := false
 var input: ThrustInput = ThrustInput.keyboard()
 
 
@@ -114,13 +114,12 @@ func fuel_ratio() -> float:
 	return ship.fuel_ratio()
 
 
-func stars_for(ratio: float) -> int:
-	var s := 1
-	if star_thresholds.size() > 0 and ratio >= star_thresholds[0]:
-		s = 2
-	if star_thresholds.size() > 1 and ratio >= star_thresholds[1]:
-		s = 3
-	return s
+## StarPickup이 부른다. 출발 전·결과가 난 뒤에는 무시하고 false를 돌려준다.
+func collect_star() -> bool:
+	if not launched or finished or star_collected:
+		return false
+	star_collected = true
+	return true
 
 
 func game_over(reason: String) -> void:
@@ -135,9 +134,8 @@ func win() -> void:
 		return
 	_finish()
 	var ratio := fuel_ratio()
-	var stars := stars_for(ratio)
-	GameState.record_clear(stage_id, stars, ratio)
-	stage_cleared.emit(stars, ratio)
+	GameState.record_clear(stage_id, star_collected, ratio)
+	stage_cleared.emit(star_collected, ratio)
 
 
 func _finish() -> void:

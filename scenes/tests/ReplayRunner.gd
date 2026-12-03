@@ -2,7 +2,8 @@ extends Node
 
 ## GameState.STAGES의 모든 스테이지를 리플레이 모드로 실행해 해법을 검증한다.
 ## 스테이지마다: 해법 리플레이 2회(결정성) + 무추진 1회(방치하면 실패해야 함).
-## 출력: [REPLAY] <id> WIN frames=<n> fuel_left=<0.00> | [REPLAY] <id> FAIL(<reason>) frames=<n>
+## 출력: [REPLAY] <id> WIN frames=<n> fuel_left=<0.00> star=<bool> | [REPLAY] <id> FAIL(<reason>) frames=<n>
+## 마지막 줄: [REPLAY] DONE all_win= deterministic= idle_fails= all_star=(해법 리플레이가 모든 스테이지에서 별을 먹었는가)
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn") 후 logs_read(source="game").
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -15,6 +16,7 @@ extends Node
 var _all_win := true
 var _deterministic := true
 var _idle_fails := true
+var _all_star := true
 
 
 func _ready() -> void:
@@ -32,13 +34,14 @@ func _ready() -> void:
 		_all_win = _all_win and a.win and b.win
 		_deterministic = _deterministic and a.frames == b.frames and a.win == b.win
 		_idle_fails = _idle_fails and not idle.win
-	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s" % [_all_win, _deterministic, _idle_fails])
+		_all_star = _all_star and a.star and b.star
+	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s" % [_all_win, _deterministic, _idle_fails, _all_star])
 	GameState.replay_mode = false
 
 
 func _fmt(id: String, r: Dictionary) -> String:
 	if r.win:
-		return "[REPLAY] %s WIN frames=%d fuel_left=%.2f" % [id, r.frames, r.fuel]
+		return "[REPLAY] %s WIN frames=%d fuel_left=%.2f star=%s" % [id, r.frames, r.fuel, r.star]
 	return "[REPLAY] %s FAIL(%s) frames=%d" % [id, r.reason, r.frames]
 
 
@@ -46,10 +49,11 @@ func _run(path: String, idle: bool) -> Dictionary:
 	var stage: Node = load(path).instantiate()
 	if idle:
 		stage.solution_thrust = PackedInt32Array()
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false}
 	var done := [false]
-	stage.stage_cleared.connect(func(_stars: int, fuel: float) -> void:
+	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
+		result.star = star
 		result.fuel = fuel
 		result.frames = stage.frame
 		done[0] = true)

@@ -19,7 +19,6 @@ stage_id = "stage2"
 display_name = "Stage 2 — 달의 춤"
 fuel_seconds = 2.0
 world_bounds = Rect2(0, 0, 1152, 648)
-star_thresholds = PackedFloat32Array(0.15, 0.3)
 solution_thrust = PackedInt32Array(28, 104)
 
 [node name="Ship" parent="." instance=ExtResource("2")]

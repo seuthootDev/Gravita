@@ -9,9 +9,10 @@ const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
 const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
-## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다.
-const SLOT_COUNT := 5
-const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이"]
+## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸을 클리어하면 엔딩.
+## 이름이 빈 칸은 아직 설계 전이다(Stage 6~10은 T14~T18에서 채운다).
+const SLOT_COUNT := 10
+const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "", "", "", "", ""]
 
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
 const STAGES: Array[Dictionary] = [
@@ -39,7 +40,23 @@ var _cfg := ConfigFile.new()
 
 
 func _ready() -> void:
-	_cfg.load(SAVE_PATH)  # 없으면 빈 상태로 시작한다.
+	load_progress()
+
+
+## 디스크에서 진행도를 읽는다(없으면 빈 상태). 1차 형식(`stars` 1~3)은 `cleared = stars > 0`, `star = false`로 옮긴다.
+func load_progress() -> void:
+	_cfg = ConfigFile.new()
+	_cfg.load(SAVE_PATH)
+	var migrated := false
+	for id in _cfg.get_sections():
+		if _cfg.has_section_key(id, "stars"):
+			var old := int(_cfg.get_value(id, "stars", 0))
+			_cfg.set_value(id, "cleared", is_cleared(id) or old > 0)
+			_cfg.set_value(id, "star", has_star(id))
+			_cfg.erase_section_key(id, "stars")
+			migrated = true
+	if migrated:
+		_cfg.save(SAVE_PATH)
 
 
 # --- 조회 ---------------------------------------------------------------
@@ -55,19 +72,21 @@ func slot_id(i: int) -> String:
 	return "stage%d" % (i + 1)
 
 
-## 칸 i가 열렸는가: 첫 칸이거나 앞 칸에 별이 있다. (스테이지가 만들어졌는지와 무관)
+## 칸 i가 열렸는가: 첫 칸이거나 앞 칸을 클리어했다. (스테이지가 만들어졌는지와 무관)
 func is_slot_unlocked(i: int) -> bool:
-	return i == 0 or get_stars(slot_id(i - 1)) > 0
+	return i == 0 or is_cleared(slot_id(i - 1))
 
 
 func is_final_stage(id: String) -> bool:
 	return id == slot_id(SLOT_COUNT - 1)
 
 
+## 별을 얻은 칸 수 (칸마다 최대 1개).
 func total_stars() -> int:
 	var n := 0
 	for i in SLOT_COUNT:
-		n += get_stars(slot_id(i))
+		if has_star(slot_id(i)):
+			n += 1
 	return n
 
 
@@ -77,11 +96,15 @@ func is_unlocked(id: String) -> bool:
 		return true
 	if i < 0:
 		return false
-	return get_stars(STAGES[i - 1].id) > 0
+	return is_cleared(STAGES[i - 1].id)
 
 
-func get_stars(id: String) -> int:
-	return int(_cfg.get_value(id, "stars", 0))
+func is_cleared(id: String) -> bool:
+	return bool(_cfg.get_value(id, "cleared", false))
+
+
+func has_star(id: String) -> bool:
+	return bool(_cfg.get_value(id, "star", false))
 
 
 func get_best_fuel(id: String) -> float:
@@ -99,10 +122,12 @@ func fail_text(reason: String) -> String:
 
 # --- 기록 ---------------------------------------------------------------
 
-func record_clear(id: String, stars: int, fuel_ratio: float) -> void:
+## 클리어 기록. 별과 최고 남은 연료는 한 번 얻으면 유지된다.
+func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 	if replay_mode or stage_index(id) < 0:
 		return
-	_cfg.set_value(id, "stars", maxi(stars, get_stars(id)))
+	_cfg.set_value(id, "cleared", true)
+	_cfg.set_value(id, "star", star or has_star(id))
 	_cfg.set_value(id, "best_fuel", maxf(fuel_ratio, get_best_fuel(id)))
 	_cfg.save(SAVE_PATH)
 
