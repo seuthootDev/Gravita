@@ -19,7 +19,7 @@
   - PlanetB (Planet_Ice) (800,280): body_radius 48, gravity_strength 2.0e7, gravity_min_dist 60, gravity_radius_scale 0.8077(→210)
   - Asteroid (Obstacle_Asteroid) (714,416): drift_velocity (-24,34), 충돌 11(+우주선 18)
   - Goal (1000,110): 행성B 중력권 바깥(중심 거리 262). Stage1·2와 같은 표준(원 26, `ui/goal.svg` 0.59)
-- **별 기준:** ★3 ≥ 20% · ★2 ≥ 10% · ★1 클리어 → `star_thresholds = [0.1, 0.2]` (연료가 빠듯한 스테이지)
+- **별 위치·별 해법:** (T12에서 배치. 1차 연료 별점 `star_thresholds`는 T11에서 삭제됨)
   - 끝까지 누르고 있어도 깨진다(남은 0% → ★1). ★3은 1.2초 안팎에서 손을 떼야 한다.
 - **설계 근거 (Python 복제 시뮬 `tools/stage_sim/sim3.py`):** WIN 창 = 시작 16~48프레임 · 길이 68~90프레임.
   - 같은 입력에서 행성A를 끄면 MAP_OUT, 행성B를 끄면 MAP_OUT → 두 행성 모두 필수(연쇄).

@@ -24,14 +24,15 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 ```
 
 ## 현재 구조 (T2 이후)
-- `GameState`(오토로드, `scenes/core/GameState.gd`): `STAGES` 목록, 해금·별점(`user://progress.cfg`), 씬 전환, `replay_mode`, 실패 문구 표.
+- `GameState`(오토로드, `scenes/core/GameState.gd`): `STAGES` 목록, 칸(`SLOT_COUNT=10`), 진행도(`user://progress.cfg`: 스테이지마다 `cleared`·`star`·`best_fuel`, 1차 `stars` 키는 `load_progress()`가 `cleared=stars>0, star=false`로 옮김), 씬 전환, `replay_mode`, 실패 문구 표.
 - `StageBase`가 시뮬 루프의 주인이다. 우주선·이동체는 스스로 `_physics_process`를 돌지 않는다(웜홀 쿨다운만 예외).
   - 스테이지는 **준비 단계**(`launched=false`)에서 시작한다. `frame`·`sim_time`·`sim_mover`는 돌고, 우주선은 멈춰서 `initial_velocity` 방향을 본다(`Ship.hold()`). 출발은 `StageBase.launch()`(Enter, HUD "출발" 버튼, 리플레이는 `launch_frame`).
   - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(DT, thrust, frame)` → 맵 밖 → `frame++`.
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
   - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
   - 우주선은 `move_and_slide` 없이 `position += v*DT`. 막는 충돌체가 없기 때문이다.
-- 충돌·Goal은 Area2D `body_entered` → `stage.game_over(reason)` / `win()`. 결과는 `stage_cleared(stars, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
+- 충돌·Goal은 Area2D `body_entered` → `stage.game_over(reason)` / `win()`. 결과는 `stage_cleared(star: bool, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
+- 별: `StarPickup.tscn`(Area2D, 물리 영향 없음) → `stage.collect_star()`(출발 전·결과 뒤 무시) → `star_collected`. `win()`이 `record_clear(id, star_collected, ratio)`. 실패·R(씬 재로드)이면 기록 없음. 스테이지당 1개.
 - HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
@@ -67,10 +68,11 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 ### 스테이지 씬 구조 (필수 노드)
 ```
 StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
-                                  world_bounds, star_thresholds, solution_thrust,
+                                  world_bounds, solution_thrust,
                                   launch_frame(기본 0), max_speed(기본 820, _ready에서 ship에 넣음)
 ├─ Ship (Ship_Player.tscn 인스턴스)
 ├─ Goal (Area2D)
+├─ StarPickup (StarPickup.tscn 인스턴스, T12부터)
 ├─ <오브젝트들>  (gravity_source / hazard 그룹으로 자동 인식, 이름 자유)
 ├─ BG (CanvasLayer, starfield)
 └─ HUD (scenes/ui/HUD.tscn 인스턴스, 루트의 직접 자식)
@@ -83,16 +85,16 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - start는 포함, end는 제외한다.
 - 리플레이 모드에서는 키보드 입력을 무시한다.
 - 해법을 찾는 방법은 자유다. 수동 플레이 기록, 탐색 스크립트 모두 된다. 다만 최종 값은 스테이지 씬과 스테이지 문서 **양쪽**에 기록한다.
-- ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
-  - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회. 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails=`.
+- ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00> star=<bool>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
+  - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회. 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails= all_star=`.
   - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(3600=60초)까지 돈다.
   - export `only_stage`(id)로 한 스테이지만, `hold_frames`로 결과 패널 유지 시간을 바꾼다(스크린샷용 임시 씬).
 - 해법 탐색용 Python 복제 시뮬: `tools/stage_sim/` (게임 빌드에 포함되지 않는다). 공용 `sim3.run`·`sim5.run`은 `launch_frame`·`max_speed` 인자를 받는다(기본값 = 1차 결과).
 
 ### 씬 전환
 - 모든 전환은 `GameState`를 거친다: `goto_menu()`, `goto_stage_select()`, `goto_stage(id)`, `goto_next_stage()`, `goto_ending()`.
-- 흐름: 시작(`startScreen/`) → 선택(`ui/StageSelect`) → 스테이지 → 클리어 패널(다음 / 마지막 칸이면 엔딩 / 그 외 선택) → `ui/Ending` → 메뉴.
-- 선택 화면은 `SLOT_COUNT=5`칸 고정, 칸 i의 id = `stage<i+1>`. `STAGES`(만든 스테이지만, ReplayRunner가 순회)에 없는 칸은 "준비 중". T4~T8은 `STAGES`에 항목만 추가하면 된다.
-- 메뉴·HUD 위젯은 `scenes/ui/UiKit.gd`(정적 헬퍼: label, button, style_button, box, icon, star_row)로 만든다.
-- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. Stage1→Stage2, Stage5→엔딩, 그리고 Stage3 준비 단계(Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)를 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
+- 흐름: 시작(`startScreen/`) → 선택(`ui/StageSelect`) → 스테이지 → 클리어 패널(다음 / 마지막 칸(stage10)이면 엔딩 / 그 외 선택) → `ui/Ending` → 메뉴.
+- 선택 화면은 `SLOT_COUNT=10`칸(5칸 × 2줄), 칸 i의 id = `stage<i+1>`. 해금 = 앞 칸 `cleared`. `STAGES`(만든 스테이지만, ReplayRunner가 순회)에 없는 칸은 "준비 중". 새 스테이지는 `STAGES`에 항목을 넣고 `SLOT_NAMES`의 빈 이름을 채운다.
+- 메뉴·HUD 위젯은 `scenes/ui/UiKit.gd`(정적 헬퍼: label, button, style_button, box, icon, star_icon)로 만든다.
+- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 1차 저장 이전, 10칸, Stage1(시험용 별)→Stage2, Stage5→"스테이지 선택", 엔딩 화면, 별 먹고 실패·R, 그리고 Stage3 준비 단계(Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)를 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
 - 개별 씬이 `change_scene_to_file`을 직접 호출하지 않는다.

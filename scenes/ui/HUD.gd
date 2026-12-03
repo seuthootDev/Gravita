@@ -179,7 +179,11 @@ func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
 	for b in buttons:
 		b.disabled = true
 		row.add_child(b)
-	await get_tree().create_timer(BUTTON_ARM_DELAY).timeout
+	# await 대신 시그널 연결: 0.4초 안에 R로 재시작해 HUD가 해제되면 연결이 끊겨 해제된 객체에서 재개하지 않는다.
+	get_tree().create_timer(BUTTON_ARM_DELAY).timeout.connect(_arm_buttons.bind(buttons))
+
+
+func _arm_buttons(buttons: Array[Button]) -> void:
 	for b in buttons:
 		b.disabled = false
 	buttons[0].grab_focus()

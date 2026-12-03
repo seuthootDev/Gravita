@@ -16,7 +16,7 @@
 - **수치:** world_bounds (0,0,1152,648) · fuel_seconds 2.5 · Ship 시작 (80,120) 속도 (40,0)
   - Planet_Rocky (620,330): body_radius 56, gravity_strength 6.0e7, gravity_radius_scale 1.3077(→340)
   - Goal (543,552): `ui/goal.svg` Sprite scale 0.59, 충돌 원 26
-- **별 기준:** ★3 ≥ 50% · ★2 ≥ 20% · ★1 클리어 (남은 연료 비율) → `star_thresholds = [0.2, 0.5]`
+- **별 위치·별 해법:** (T12에서 배치. 1차 연료 별점 `star_thresholds`는 T11에서 삭제됨)
 - **설계 근거 (Python 복제 시뮬 탐색):** 시작 직후 66~98프레임(1.1~1.6초) 누르면 WIN. 짧으면 행성 충돌,
   60프레임 근처는 행성 궤도에 갇힘(추가 추진으로 탈출 가능), 길면 맵 밖. 시작이 늦어도(40프레임) 창이 넓다.
 

@@ -127,8 +127,7 @@ func _check_prep_phase() -> void:
 	# R: frame 0 준비 단계로, 세계 위치까지 같게.
 	ship.global_position = start
 	GameState.restart_stage()
-	while get_tree().current_scene == st or get_tree().current_scene == null:
-		await get_tree().process_frame
+	await _wait_reload(st.get_instance_id())
 	var st2 := await _wait_scene("Stage3")
 	_check("restart: back to prep at frame 0", st2 != st and not st2.launched and st2.frame <= 1)
 	var m2: Node2D = st2.get_node("Asteroid")
@@ -166,17 +165,17 @@ func _check_prep_phase() -> void:
 	_check("after launch: planet overlap fails", res[0] == "PLANET_COLLISION")
 	_check("star: collected on launch, not saved after fail", st2.star_collected and not pickup.get_node("Sprite2D").visible
 		and not GameState.has_star("stage3") and not GameState.is_cleared("stage3"))
-	GameState.restart_stage()
-	while get_tree().current_scene == st2 or get_tree().current_scene == null:
-		await get_tree().process_frame
-	var st3 := await _wait_scene("Stage3")
-	_check("star: R resets star_collected", st3 != st2 and not st3.star_collected)
 	# 결과 패널 위 Enter: 다시 출발하거나 결과가 바뀌지 않는다.
 	st2.launch()
 	_key(KEY_ENTER, true)
 	_key(KEY_ENTER, false)
 	await get_tree().physics_frame
 	_check("result panel: enter does not relaunch", launches[0] == 1 and res[0] == "PLANET_COLLISION")
+	GameState.restart_stage()
+	var st2_id := st2.get_instance_id()
+	await _wait_reload(st2_id)
+	var st3 := await _wait_scene("Stage3")
+	_check("star: R right after fail resets star_collected", st3.get_instance_id() != st2_id and not st3.star_collected)
 	print("[FLOW] prep phase checked (stage3)")
 
 
@@ -195,6 +194,12 @@ func _check_migration() -> void:
 		and GameState.is_slot_unlocked(2) and not GameState.is_slot_unlocked(3) and GameState.total_stars() == 0
 		and is_equal_approx(GameState.get_best_fuel("stage1"), 0.5)
 		and not disk.has_section_key("stage1", "stars") and disk.get_value("stage1", "cleared", false) == true)
+
+
+## 씬 재로드(R)가 끝날 때까지 기다린다. 옛 씬은 해제되므로 객체 대신 instance id로 비교한다.
+func _wait_reload(old_id: int) -> void:
+	while get_tree().current_scene == null or get_tree().current_scene.get_instance_id() == old_id:
+		await get_tree().process_frame
 
 
 func _key(code: Key, pressed: bool) -> void:

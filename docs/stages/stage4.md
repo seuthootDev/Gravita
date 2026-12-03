@@ -16,7 +16,7 @@
 - **수치:** world_bounds (0,0,1152,648) · fuel_seconds 1.0 · Ship (420,60) 속도 (60,0)
   - BlackHole (700,330): gravity_strength 1.0e7, gravity_radius 320, gravity_min_dist 80, 코어(KillZone) 24
   - Goal (800,430): Stage1~3과 같은 표준(원 26, `ui/goal.svg` 0.59). 블랙홀 그림(반경 약 77)과 겹치지 않는다.
-- **별 기준:** ★3 ≥ 40% · ★2 ≥ 15% · ★1 클리어 → `star_thresholds = [0.15, 0.4]`
+- **별 위치·별 해법:** (T12에서 배치. 1차 연료 별점 `star_thresholds`는 T11에서 삭제됨)
   - 연료가 다 떨어질 때까지 눌러도 깨진다(속도 상한 때문에 길이 21프레임 이상은 거의 같은 궤도) → 남은 ~18%로 ★2. ★3은 0.6초 안에 손을 떼야 한다.
 - **설계 근거 (Python 복제 시뮬 `tools/stage_sim/sim3.py`, 블랙홀 = 행성 항목 r=24):**
   - WIN 창(본 경로) = 시작 147~180프레임(약 0.55초) · 길이 24프레임 이상 전부.

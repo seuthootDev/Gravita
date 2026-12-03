@@ -47,6 +47,7 @@
 | `space/asteroid_a.svg`, `asteroid_b.svg` | 96×96 | 불규칙한 다각형 암석, 서로 다른 실루엣 |
 | `space/debris.svg` | 64×64 | 금속 파편. `danger` 림 |
 | `space/hazard_ring.svg` | 64×64 | 위험물 뒤에 겹치는 `danger` 점선 경고 링(T9, 소행성 프리팹) |
+| `space/star_pickup.svg` | 64×64 | 스테이지 별(T11). `#FFD34D` 별 + 반투명 원 글로우, R_svg=18, 충돌 반경 16 |
 | `space/satellite.svg` | 128×96 | 인공위성(본체 + 태양전지판 2장) |
 | `space/blackhole.svg` | 256×256 | 검은 코어 + 보라 강착원반 링(타원). 코어 반경을 문서화 |
 | `space/wormhole.svg` | 128×128 | `accent` 소용돌이 링 3겹. 회전은 코드로 |

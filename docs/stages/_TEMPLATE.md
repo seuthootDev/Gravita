@@ -11,7 +11,7 @@
 S = Ship, G = Goal, P = Planet, M = Moon, B = BlackHole, W = Wormhole, x = 장애물
 ```
 - **수치:** world_bounds, fuel_seconds, 각 오브젝트의 위치·중력·반경
-- **별 기준:** ★3 ≥ <>% · ★2 ≥ <>% · ★1 클리어 (남은 연료 비율)
+- **별 위치·별 해법:** `StarPickup` 위치 (x, y), 그 별을 먹는 해법(단원 1은 기본 해법이 별을 지난다)
 
 ## 해법
 - **solution_thrust:** `[start, end, ...]` (물리 프레임, 60Hz)

@@ -22,7 +22,7 @@
   - WormholeA (200,420) ↔ WormholeB (680,110), 둘 다 arrival_offset (0,48). `WormholeLink` 점선이 짝을 잇는다.
   - BlackHole (860,360): strength 1.0e7, gravity_radius 280, min_dist 80 · Planet_Volcanic (620,390): 9.6e6, 반경 260, min_dist 60, 몸체 46
   - Goal (600,540) 표준(원 26, `ui/goal.svg` 0.59).
-- **별 기준:** ★3 ≥ 40% · ★2 ≥ 15% · ★1 클리어 → `star_thresholds = [0.15, 0.4]`
+- **별 위치·별 해법:** (T12에서 배치. 1차 연료 별점 `star_thresholds`는 T11에서 삭제됨)
 - **탐색 근거 (`tools/stage_sim/final5.py`):** B에서 나온 직선 경로(x=680)는 행성 몸체(중심에서 60px)를 스친다 → 그냥 떨어지면 행성 충돌.
   블랙홀이 오른쪽으로 끌어 준 뒤(워프 직후) 밀어야 행성 오른쪽 틈을 빠져 Goal에 닿는다.
   - WIN 창 = 시작 139~176프레임(워프 직후 약 0.6초) · 길이 11프레임 이상 전부(lag 0·1 모두).

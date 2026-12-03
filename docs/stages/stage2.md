@@ -19,7 +19,7 @@
   - Satellite (Obstacle_ArtificialSatellite): orbit_radius 100, orbit_speed -1.1, phase_rad 0
   - Goal (880,380): 행성 중력권(r=230) 바깥. Stage1과 같은 표준(원 26, `ui/goal.svg` 0.59)
   - `Planet/MoonOrbit`: GravityViz 재사용, r=180 흐린 점선(달 궤도 안내, 물리 없음)
-- **별 기준:** ★3 ≥ 30% · ★2 ≥ 15% · ★1 클리어 → `star_thresholds = [0.15, 0.3]`
+- **별 위치·별 해법:** (T12에서 배치. 1차 연료 별점 `star_thresholds`는 T11에서 삭제됨)
   - Space를 끝까지 누르고 있어도 깨지지만(남은 17%, ★2) ★3은 달에 잡힌 뒤 손을 떼야 한다.
 - **설계 근거 (Python 복제 시뮬):** 시작 22~36프레임, 길이 ~70프레임 이상이면 WIN. 짧으면 달에 부딪히거나
   인공위성·행성에 떨어진다. **같은 입력에서 달 중력을 끄면 전부 MAP_OUT**(1개 예외) → 달 스윙바이가 필수다.
@@ -39,7 +39,7 @@
   - 인공위성은 안쪽 궤도(r=100)에만 둔다. 추진이 짧아 행성 쪽으로 파고드는 경로를 벌하는 역할로 충분하다. 해법 경로와 겹치면 2번째 스테이지로는 과하다.
 
 ## 구현 결과 (마감 시 작성)
-- **최종 수치:** 설계 절 그대로(Goal·해법·별 기준은 리뷰 반영 후 값). 씬 `scenes/stages/stage2/Stage2.tscn`.
+- **최종 수치:** 설계 절 그대로(Goal·해법은 리뷰 반영 후 값). 씬 `scenes/stages/stage2/Stage2.tscn`.
 - **ReplayRunner 출력:** `[REPLAY] stage2 WIN frames=131 fuel_left=0.37` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=583`
 - **회귀:** stage1 `WIN frames=149 fuel_left=0.52` ×2, `DONE all_win=true deterministic=true idle_fails=true`. FlowRunner `[FLOW] DONE ok=true`(이제 Stage1 클리어 → "다음 스테이지" → Stage2 확인).
 - **탐색 도구:** `tools/stage_sim/` (`sim.py` 복제 시뮬, `scan.py` Stage2 기본값, `fine.py` 창 지도). `cd tools/stage_sim && python fine.py '{}'`.
