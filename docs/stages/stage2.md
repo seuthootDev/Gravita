@@ -39,6 +39,7 @@
   - 인공위성은 안쪽 궤도(r=100)에만 둔다. 추진이 짧아 행성 쪽으로 파고드는 경로를 벌하는 역할로 충분하다. 해법 경로와 겹치면 2번째 스테이지로는 과하다.
 
 ## 구현 결과 (마감 시 작성)
+- **T15b 재설계(2026-12-03):** 행성 = **Medium**, 달 = **Large** 위성. 위치·해법 `[56,208]` 그대로(63%), 엔진 WIN frames=264 star=true.
 - **최종 수치:** 설계 절 그대로(Goal·해법은 리뷰 반영 후 값). 씬 `scenes/stages/stage2/Stage2.tscn`.
 - **ReplayRunner 출력:** `[REPLAY] stage2 WIN frames=131 fuel_left=0.37` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=583`
 - **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage2-star.png). 리뷰: 별이 행성 중력권 점선(반경 ~230) 위에 걸친다. 경로가 그 선을 가로지르는 구간이라 달 궤도(180)·Goal(100 거리) 사이에서 피할 곳이 없다 → 그대로 둠(별 헤일로가 선을 가려 읽힘).

@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="bg"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Gas.tscn" id="gas"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="ice"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_NaturalSatellite.tscn" id="moon"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="bh"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="viz"]
+
+[node name="BodyClassPreview" type="Node2D"]
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("bg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="World" type="Node2D" parent="."]
+scale = Vector2(0.5, 0.5)
+[node name="PlanetS" parent="World" instance=ExtResource("rocky")]
+position = Vector2(330, 380)
+size_class = 0
+
+[node name="GravityViz" type="Node2D" parent="World/PlanetS"]
+z_index = -1
+script = ExtResource("viz")
+
+[node name="PlanetM" parent="World" instance=ExtResource("gas")]
+position = Vector2(900, 380)
+size_class = 1
+
+[node name="GravityViz" type="Node2D" parent="World/PlanetM"]
+z_index = -1
+script = ExtResource("viz")
+
+[node name="PlanetL" parent="World" instance=ExtResource("ice")]
+position = Vector2(1580, 380)
+size_class = 2
+
+[node name="GravityViz" type="Node2D" parent="World/PlanetL"]
+z_index = -1
+script = ExtResource("viz")
+
+[node name="MoonS" parent="World" instance=ExtResource("moon")]
+position = Vector2(260, 1010)
+size_class = 0
+orbit_target = NodePath("")
+
+[node name="MoonM" parent="World" instance=ExtResource("moon")]
+position = Vector2(620, 1010)
+size_class = 1
+orbit_target = NodePath("")
+
+[node name="MoonL" parent="World" instance=ExtResource("moon")]
+position = Vector2(1000, 1010)
+size_class = 2
+orbit_target = NodePath("")
+
+[node name="BlackHole" parent="World" instance=ExtResource("bh")]
+position = Vector2(1700, 960)
+
+[node name="Label0" type="Label" parent="."]
+offset_left = 110.0
+offset_top = 10.0
+text = "행성 Small"
+theme_override_font_sizes/font_size = 22
+
+[node name="Label1" type="Label" parent="."]
+offset_left = 395.0
+offset_top = 10.0
+text = "행성 Medium"
+theme_override_font_sizes/font_size = 22
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 735.0
+offset_top = 10.0
+text = "행성 Large"
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 100.0
+offset_top = 420.0
+text = "위성 S"
+theme_override_font_sizes/font_size = 22
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 280.0
+offset_top = 420.0
+text = "위성 M"
+theme_override_font_sizes/font_size = 22
+
+[node name="Label5" type="Label" parent="."]
+offset_left = 470.0
+offset_top = 420.0
+text = "위성 L"
+theme_override_font_sizes/font_size = 22
+
+[node name="Label6" type="Label" parent="."]
+offset_left = 820.0
+offset_top = 300.0
+text = "블랙홀"
+theme_override_font_sizes/font_size = 22

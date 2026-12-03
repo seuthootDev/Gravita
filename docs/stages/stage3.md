@@ -44,6 +44,7 @@
 - 시인성: 프리팹에 `danger` 점선 링(`hazard_ring.svg`) + 스프라이트 26→33px. 스크린샷 `docs/screenshots/T9-03-stage3-asteroid.png`.
 
 ## 구현 결과 (마감 시 작성)
+- **T15b 재설계(2026-12-03, 옛 수치를 대체):** PlanetA = **Small**, PlanetB = **Medium**(크기 차이를 처음 보여 준다). 위치·소행성 그대로. 해법 `[150,274]`(69%, 시작 150에서 길이 118~130 WIN). 엔진 WIN frames=429 star=true. 시뮬: 390프레임 늦게 출발 → HAZARD, 1848(한 주기) → 같은 WIN(FlowRunner 검사 유지).
 - **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage3/Stage3.tscn`, `GameState.STAGES`에 stage3 추가.
 - **ReplayRunner 출력:** `[REPLAY] stage3 WIN frames=160 fuel_left=0.22` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=530`
 - **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage3-star.png). 리뷰: 별이 행성B 중력권 점선 위다. "B 중력권 진입점"으로 읽혀 오히려 길잡이가 된다 → 그대로 둠.

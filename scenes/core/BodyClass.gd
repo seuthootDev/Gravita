@@ -14,7 +14,7 @@ const PLANET := {
 	Size.MEDIUM: {"body": 50.0, "radius": 240.0, "strength": 6_750_000.0, "min_dist": 60.0,
 		"color": Color(0.33, 0.55, 1.0, 0.92), "width": 2.5},
 	Size.LARGE: {"body": 62.0, "radius": 280.0, "strength": 13_500_000.0, "min_dist": 60.0,
-		"color": Color(0.45, 0.4, 1.0, 0.98), "width": 3.0},
+		"color": Color(0.4, 0.42, 1.0, 0.98), "width": 3.0},
 }
 
 const MOON := {
@@ -27,7 +27,7 @@ const MOON := {
 }
 
 const BLACK_HOLE := {"body": 24.0, "radius": 300.0, "strength": 18_000_000.0, "min_dist": 40.0,
-	"color": Color(0.71, 0.48, 1.0, 0.9), "width": 3.0}
+	"color": Color(0.82, 0.45, 1.0, 0.92), "width": 3.0}
 
 
 static func planet(size: int) -> Dictionary:

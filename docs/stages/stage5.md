@@ -44,6 +44,7 @@
   - 스크린샷 판단: 테두리·헤일로 없음, 행성·강착원반·Goal·웜홀 겹침 없음, HUD(왼쪽 위·아래)와 오브젝트가 떨어져 있다.
 
 ## 구현 결과 (마감 시 작성)
+- **T15b 재설계(2026-12-03, 옛 수치를 대체):** 행성 = **Small**, 블랙홀 고정 값. Goal (760,420)(행성과 블랙홀 사이), 별 (700,255), 해법 `[120,210]`(62%) = **웜홀 A에 들어가기 전에** 밀어 B에서 빠르게 나온다("A에 어떤 속도로 들어가느냐"가 그대로 교훈). 시작 0~184 × 길이 62~142 WIN. 웜홀 없음 → MAP_OUT, 방치 → BLACK_HOLE. 엔진 WIN frames=230 star=true.
 - **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage5/Stage5.tscn`, `GameState.STAGES`에 stage5 추가, 새 스크립트 `scenes/objects/space_objects/WormholeLink.gd`(장식).
 - **ReplayRunner 출력:** `[REPLAY] stage5 WIN frames=199 fuel_left=0.44` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=194` (시뮬 197~198 / 191)
 - **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage5-star.png). 리뷰: 웜홀 B 아래, 행성 오른쪽. 워프 뒤 갈 길을 보여 준다. 무추진 경로도 이 점을 지나지만(뒤에 행성 충돌) 별은 Goal 도착이 있어야 기록된다.

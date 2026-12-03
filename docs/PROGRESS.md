@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 처리 → T15b. 천체 크기 등급(S/M/L) 고정 물리 + 블랙홀 강화 + Stage 1~7 재설계
+**상태:** CHECKPOINT: T15b 플레이 테스트 대기  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** (사람 플레이 테스트 결과 INBOX 대기) → T16. Stage 8
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -23,7 +23,7 @@
 - [x] T13d. 움직이는 물체는 출발 전에도 움직인다 + 반복 운동 🔍 — 2026-12-03
 - [x] T14. Stage 6 — 반환점 — 2026-12-03
 - [x] T15. Stage 7 — 달맞이 — 2026-12-03
-- [ ] T15b. 천체 크기 등급(S/M/L) 고정 물리 + 블랙홀 강화 + Stage 1~7 재설계 🧑
+- [x] T15b. 천체 크기 등급(S/M/L) 고정 물리 + 블랙홀 강화 + Stage 1~7 재설계 🧑 — 2026-12-03 (플레이 테스트 대기)
 - [ ] T16. Stage 8
 - [ ] T17. Stage 9
 - [ ] T18. Stage 10
@@ -32,14 +32,13 @@
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- 2026-12-03 T15 Stage 7 "달맞이" 완료(`docs/stages/stage7.md`). 다음은 T16 Stage 8(블랙홀 근점 추진·오베르트, `max_speed` 상향, PLAN T14–T18 표) + PLAN "2차 스테이지 공통 수용 기준".
-- Stage 7: 느린 달(w 0.3, 주기 21초)이 오른쪽에서 내려올 때 출발. launch_frame 240, 해법 `[240,344]` 87%. 바로 출발·방치·달 제거·중력 끔 모두 실패.
-- 해법(1~7): 1 `[40,220]` 2 `[56,208]` 3 `[66,192]` 4 `[324,390]` 5 `[312,392]` 6 `[36,156]` 7 L240 `[240,344]`. Replay all true. FlowRunner는 `STAGES[-1]`(지금 stage7)로 클리어 패널을 검사.
-- **지름길 함정(T15):** 이동체 타이밍 스테이지는 "바로 출발 + 약한 추진으로 늦게 도착"하거나 "맞는 위상에 출발 후 방치"로 깨지는 길이 잘 생긴다. `tools/stage_sim/goalmap7.py`의 `cheap`(연료 X% 미만 WIN 금지)·`gapmin`(WIN 없는 출발 구간) 필터로 Goal을 고른다.
-- **탐색 방법:** `sim7.py`(numpy 벡터, 행성+공전 달, launch_frame) → `goalmap7`/`meta7*.py`(배치 비교) → `win7.py`(L×길이 창 표) → `plot7.py`(궤적 PNG) → 엔진 임시 씬(`scenes/tests/_tmp/`, instantiate 후 `solution_thrust`·`launch_frame` 바꿔 add_child, `stage_cleared`/`stage_failed` 시그널, 콘솔 exe `--headless --fixed-fps 60`)으로 확정 → 임시 씬 지움. 블랙홀은 `sim7.run`에 소스 추가 필요.
-- **배치 함정:** 중력권 점선이 오른쪽 아래 "출발" 패널(x 690~1128, y 570~632)·왼쪽 아래 조작 안내를 지나지 않게. 비행 중 스크린샷은 임시 씬에서 해법 리플레이를 N프레임에 `set_physics_process(false)`로 멈춰 찍는다.
-- **에디터 동기화 함정(T13d):** export를 새로 넣고 같은 바퀴에 씬 값으로 쓰면 에디터 값이 0으로 남을 수 있다 → `node_get_properties` 확인.
-- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15). ReplayRunner 헤드리스는 `--quit-after 20000`. FlowRunner는 에디터 `project_run`(약 4.5분).
+- 2026-12-03 T15b 완료(`docs/tasks/T15b-bodies.md`) → CHECKPOINT. 사람이 1~7을 해 보고 INBOX에 적으면 T16 Stage 8(블랙홀 근점 추진) + PLAN "2차 스테이지 공통 수용 기준".
+- **물리 = 등급 표 `scenes/core/BodyClass.gd` 한 곳.** 행성 S/M/L 최대 가속 750/1875/3750(영향권 200/240/280, 몸체 40/50/62), 위성 S/M/L 250/437/687, 블랙홀 11250(영향권 300, 코어 24). 스테이지는 `size_class`만 쓴다(C10이 덮어쓰기를 막음). 블랙홀이 이제 매우 세다 → Stage 8은 `max_speed` 상향 검토.
+- 해법(1~7): 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]`. Replay all true, FlowRunner ok=true.
+- **탐색 도구:** `tools/stage_sim/simb.py`(등급 표 값, 행성·위성·블랙홀·소행성·웜홀, 엔진과 1프레임 차) + `goalmapb.goalmap`(Goal 후보) + `evalb.summary/wins`. 이동체 타이밍은 `meta7g15.score`(출발 창 × 누르는 길이 여유). 표를 바꾸면 `simb.py` 상단 표도 바꾼다.
+- **배치 함정:** 영향권 점선이 오른쪽 아래 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게(Stage 1이 Large에서 Medium이 된 이유). Large(280)·블랙홀(300)은 화면 아래쪽에 두기 어렵다.
+- **연료 원칙 팁:** 적은 연료로 닿는 지름길이 있으면 Goal을 옮기기 전에 `fuel_seconds`를 줄여 최소 연료가 70%를 넘게 하는 방법도 있다(Stage 6).
+- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15). ReplayRunner 헤드리스는 `--quit-after 20000`. FlowRunner는 에디터 `project_run`(약 4.5분). 탐색 스크립트도 백그라운드로 돌리지 않는다.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - (없음)
@@ -51,3 +50,7 @@
 - [T13] stage1~5.md "연료 사용 → 남은 N%로 ★3" 문장이 1차 별 규칙 흔적. 정리 필요.
 - [T13c] 에디터 로그에 `loop_sync.gd:72 Failed loading resource: res://assets/svg/space/star_pickup.svg` 1줄(다시 불러오기 시점 문제로 보임). 게임 화면은 정상. **T13d(2회째), T15(3회째)에도 나옴** → 원인 조사 필요(loop_sync는 루프가 고치지 않으므로 사람 확인 요청).
 - [T13d] FlowRunner 첫 실행이 stage3 delay=1848 도중 에러 없이 멈췄다(재실행은 ok=true). 다시 나오면 원인 조사.
+- [T15b] Stage 4·5 블랙홀 영향권(300)이 준비 단계 "출발" 패널 뒤를 지난다(T15 전에도 같음). 패널 위치나 블랙홀 위치 조정 검토.
+- [T15b] Stage 4는 이제 바로 밀어도 깨진다("기다렸다 가장자리에서 민다" 교훈 약화). 플레이 테스트 결과에 따라 Goal 재배치.
+- [T15b] Stage 7 달 궤도선(200)이 Small 행성 영향권(200)과 겹쳐 잘 안 보인다.
+- [T15b] T16 탐색 스크립트(`tools/stage_sim/goalmap8.py`, `meta8.py`, `sim8.py`, `win8.py`, 옛 값, 미추적)를 지우려 했으나 권한이 막았다. 사람이 지워 주세요.

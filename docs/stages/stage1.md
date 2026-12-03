@@ -34,6 +34,7 @@
   - 중력권 점선(r=340)은 화면 높이를 거의 채우지만 "이 원 안에서 끌린다"를 보여 주므로 유지.
 
 ## 구현 결과 (마감 시 작성)
+- **T15b 재설계(2026-12-03, 이 절의 옛 수치를 대체):** 행성 = **Medium**(Rocky 그림) (620,320), Goal (900,220), 별 (745,155). 해법 `[40,220]` 그대로(60%), fuel 5.0. Large는 영향권(280)이 출발 패널을 덮어 버렸다. 엔진 WIN frames=240 star=true · IDLE PLANET.
 - **최종 수치:** 설계와 같다. Goal은 `GoalViz` 대신 `Goal/Sprite`(`ui/goal.svg`, 0.59). `GoalViz.gd`는 Sandbox가 아직 쓴다.
 - **ReplayRunner 출력:** `[REPLAY] stage1 WIN frames=149 fuel_left=0.52` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=459` · `DONE all_win=true deterministic=true idle_fails=true`
 - **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage1-star.png).

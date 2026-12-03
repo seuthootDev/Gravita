@@ -28,7 +28,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - `StageBase`가 시뮬 루프의 주인이다. 우주선·이동체는 스스로 `_physics_process`를 돌지 않는다(웜홀 쿨다운만 예외).
   - 스테이지는 **준비 단계**(`launched=false`)에서 시작한다. `frame`·`sim_time`·`sim_mover`는 돌고, 우주선은 멈춰서 `initial_velocity` 방향을 본다(`Ship.hold()`). 출발은 `StageBase.launch()`(Enter, HUD "출발" 버튼, 리플레이는 `launch_frame`).
   - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(DT, thrust, frame)` → 맵 밖 → `frame++`, `sim_time = frame * DT`.
-  - **물리 값은 직접 튜닝한다(T13c):** 시간 배율 없이 `DT`=1/60, 모든 값은 실제 초 단위다. 기준 값: `thrust_accel` 130, `max_speed` 410, 중력은 1차 값 ×0.225. 1차 값에서의 환산 표는 `docs/tasks/T13c-physics.md`. 튜닝은 앞으로도 값 단위로 한다(SIM_SPEED 같은 전역 배율 금지).
+  - **물리 값은 직접 튜닝한다(T13c):** 시간 배율 없이 `DT`=1/60, 모든 값은 실제 초 단위다. 기준 값: `thrust_accel` 130, `max_speed` 410. 천체 중력은 T15b부터 등급 표(`BodyClass.gd`). 1차 값에서의 환산 표는 `docs/tasks/T13c-physics.md`. 튜닝은 앞으로도 값 단위로 한다(SIM_SPEED 같은 전역 배율 금지).
   - **이동체 규칙(T13d, 고정):** 모든 이동체(달·소행성·잔해·위성·웜홀 연출)는 frame 0부터 `launched`와 상관없이 절대 `sim_time`으로 움직인다. 우주선만 출발 전에 멈춰 있고, 플레이어가 출발 타이밍(위상)을 고른다.
   - 직선 표류(`DriftObstacle`)는 `drift_period`(초)마다 씬 위치로 돌아와 되풀이한다(`drift_phase` = 시작 위상). 경로 양 끝을 화면 밖에 둔다(순간이동이 안 보이게). 출발을 미뤄도 위험물이 사라지지 않는다.
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
@@ -38,6 +38,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - 별: `StarPickup.tscn`(Area2D, 물리 영향 없음) → `stage.collect_star()`(출발 전·결과 뒤 무시) → `star_collected`. `win()`이 `record_clear(id, star_collected, ratio)`. 실패·R(씬 재로드)이면 기록 없음. 스테이지당 1개.
 - HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
+- **천체 크기 등급(T15b):** 행성·위성은 `size_class`(SMALL/MEDIUM/LARGE)만 고른다. 반경·중력·영향권·최소 거리·링 색은 `scenes/core/BodyClass.gd` 표 한 곳에만 있고, 블랙홀은 한 종류다. 스테이지 씬은 덮어쓰지 않는다(`loop/checks.sh` C10). 등급 비교 화면: `scenes/tests/BodyClassPreview.tscn`.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
 - 웜홀: `WormholeEndpoint`(Area2D) 두 개가 `partner_path`로 서로를 가리킨다. 들어간 끝점의 `arrival_offset`을 짝 위치에 더해 도착하고 속도는 유지한다. 짝 관계는 `WormholeLink`(점선 장식)로 보여 준다.
 
@@ -94,6 +95,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - 빠른 실행(해법 탐색·리플레이): 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/ReplayRunner.tscn`은 실시간 대기 없이 1초 안에 끝난다(T13b). 후보 해법을 여러 개 돌리는 임시 씬도 이렇게 돌리고 지운다. FlowRunner는 헤드리스에서 "restart frame 0" 검사가 타이밍 차로 실패하므로 에디터 `project_run`으로 판정한다.
   - export `only_stage`(id)로 한 스테이지만, `hold_frames`로 결과 패널 유지 시간을 바꾼다(스크린샷용 임시 씬).
 - 해법 탐색용 Python 복제 시뮬: `tools/stage_sim/` (게임 빌드에 포함되지 않는다). 공용 `sim3.run`·`sim5.run`은 `launch_frame`·`max_speed` 인자를 받는다(기본값 = 1차 결과).
+  - T15b~: `simb.run`(등급 표 값, 행성·위성·블랙홀·표류 소행성·웜홀을 한 번에) + `goalmapb`(Goal 후보 지도) + `evalb`(WIN 창 요약). 등급 표를 바꾸면 `simb.py` 상단 표도 같이 바꾼다.
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 

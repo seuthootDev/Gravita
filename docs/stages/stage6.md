@@ -37,6 +37,7 @@
   - 행성 종류: 가스 행성(줄무늬, 1~5에서 안 쓴 큰 행성 느낌) 채택. 스크린샷에서 테두리·헤일로 없음, 별·Goal·HUD 겹침 없음, 점선이 아래 조작 안내 끝("Esc 메뉴")과 약 10px 떨어짐.
 
 ## 구현 결과 (마감 시 작성)
+- **T15b 재설계(2026-12-03, 옛 수치를 대체):** 행성 = **Large** 위치 그대로. 고정 값에서 지급 2.5초면 55%로도 닿아 **fuel 2.0**으로 줄였다(최소 77%). 해법 `[100,204]`(87%), 시작 92~110에서 길이 92~114 WIN. 오른쪽으로 크게 돌아 Goal. 중력 끔 → MAP_OUT. 엔진 WIN frames=289 star=true.
 - **최종 수치:** 설계 절(평행이동 후 좌표). 씬 `scenes/stages/stage6/Stage6.tscn`, `GameState.STAGES`·`SLOT_NAMES[5]`="반환점". `max_speed` 410 그대로(속도 상한 근처를 쓰지 않음).
 - **ReplayRunner 출력:** `[REPLAY] stage6 WIN frames=237 fuel_left=0.20 star=true` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=326`
 - **엔진 격자(임시 씬, 헤드리스):** 시작 21~57프레임 × 길이 105~150(연료 바닥까지) WIN. 0~18 시작은 길이 창 4~5프레임. 60~ 시작은 실패. 중력 끔 + 연료 전부 → MAP_OUT. 출발 즉시 연료 전부 → MAP_OUT.
