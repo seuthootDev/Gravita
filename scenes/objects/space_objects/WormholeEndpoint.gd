@@ -9,6 +9,8 @@ extends Area2D
 ## 스프라이트 회전 속도(rad/s). 물리 프레임마다 돌려서 결정적이다.
 @export var spin_speed := 1.6
 
+const _StageBase := preload("res://scenes/stages/StageBase.gd")
+
 var _cooldown := 0.0
 var _sprite: Sprite2D
 
@@ -24,7 +26,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_cooldown = maxf(0.0, _cooldown - delta)
+	# 쿨다운은 시뮬 초(전역 SIM_SPEED 반영), 회전 연출은 실제 시간.
+	_cooldown = maxf(0.0, _cooldown - delta * _StageBase.SIM_SPEED)
 	if _sprite:
 		_sprite.rotation += spin_speed * delta
 

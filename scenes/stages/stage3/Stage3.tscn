@@ -20,7 +20,7 @@ stage_id = "stage3"
 display_name = "Stage 3 — 연쇄 스윙바이"
 fuel_seconds = 1.5
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(28, 98)
+solution_thrust = PackedInt32Array(56, 196)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(40, 560)
@@ -50,6 +50,7 @@ script = ExtResource("4")
 position = Vector2(867, 218)
 orbit_target = NodePath("")
 drift_velocity = Vector2(53, -22)
+freeze_until_launch = true
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(1000, 110)

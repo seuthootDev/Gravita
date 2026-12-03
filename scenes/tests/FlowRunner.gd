@@ -44,7 +44,7 @@ func _ready() -> void:
 	var res := [""]
 	stage.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
 	stage.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
-	while res[0] == "" and stage.frame < 3600:
+	while res[0] == "" and stage.frame < 7200:
 		await get_tree().physics_frame
 	print("[FLOW] stage1 %s" % res[0])
 	_check("stage1 cleared with star", res[0] == "WIN star=true")
@@ -69,7 +69,7 @@ func _ready() -> void:
 	res[0] = ""
 	s5.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
 	s5.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
-	while res[0] == "" and s5.frame < 3600:
+	while res[0] == "" and s5.frame < 7200:
 		await get_tree().physics_frame
 	print("[FLOW] stage5 %s" % res[0])
 	_check("stage5 cleared with star", res[0] == "WIN star=true")
@@ -83,10 +83,54 @@ func _ready() -> void:
 	_check("ending reached", await _wait_scene("Ending") != null)
 
 	await _check_prep_phase()
+	await _check_delayed_launch()
 
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
 	print("[FLOW] DONE ok=%s" % _ok)
+
+
+## T13b: Stage3은 준비 단계에서 오래(600프레임 = 10초) 기다렸다 출발해도 바로 출발한 것과 결과가 같아야 한다.
+## 소행성이 출발 전에 멈춰 있기 때문이다. replay_mode로 해법을 0 / 600프레임 뒤로 밀어 두 번 돌려 비교한다.
+func _check_delayed_launch() -> void:
+	var runs := []
+	for delay in [0, 600]:
+		_delay = delay
+		GameState.replay_mode = true
+		get_tree().node_added.connect(_on_node_added_delay)
+		GameState.goto_stage("stage3")
+		var st := await _wait_scene("Stage3")
+		var r := {"res": "", "fuel": 0.0}
+		st.stage_cleared.connect(func(sc: bool, f: float) -> void:
+			r["res"] = "WIN star=%s" % sc
+			r["fuel"] = f)
+		st.stage_failed.connect(func(why: String) -> void: r["res"] = "FAIL(%s)" % why)
+		var ast_before := Vector2.ZERO
+		while r["res"] == "" and st.frame < 7200 + delay:
+			await get_tree().physics_frame
+			if st.frame == delay + 1:
+				ast_before = (st.get_node("Asteroid") as Node2D).global_position
+		r.frames = st.frame - delay
+		r.ast = ast_before
+		runs.append(r)
+		print("[FLOW] stage3 delay=%d %s frames=%d fuel_left=%.3f asteroid_at_launch=%s" % [delay, r.res, r.frames, r.fuel, ast_before])
+	GameState.replay_mode = false
+	_check("stage3: launch after 10s wait == launch at once (asteroid waits)", runs[0].res == "WIN star=true"
+		and runs[1].res == runs[0].res and runs[1].frames == runs[0].frames and is_equal_approx(runs[1].fuel, runs[0].fuel)
+		and runs[1].ast.is_equal_approx(runs[0].ast))
+
+
+var _delay := 0
+
+
+func _on_node_added_delay(n: Node) -> void:
+	if n.get_parent() == get_tree().root and n.name == "Stage3":
+		var sol := PackedInt32Array()
+		for v in n.solution_thrust:
+			sol.append(v + _delay)
+		n.solution_thrust = sol
+		n.launch_frame += _delay
+		get_tree().node_added.disconnect(_on_node_added_delay)
 
 
 func _on_node_added(n: Node) -> void:
@@ -111,7 +155,8 @@ func _check_prep_phase() -> void:
 		await get_tree().physics_frame
 		mover_at_f[st.frame] = mover.global_position
 	_key(KEY_SPACE, false)
-	_check("prep: world runs (frame advances, asteroid moves)", st.frame >= 40 and mover.global_position != mover_at_f.values()[0])
+	_check("prep: world runs (frame advances), asteroid frozen until launch (T13b)", st.frame >= 40
+		and mover.global_position.is_equal_approx(mover_at_f.values()[0]) and mover.global_position.is_equal_approx(Vector2(867, 218)))
 	_check("prep: ship stays, fuel full, not launched", ship.global_position == start and st.fuel_ratio() == 1.0 and not st.launched)
 	# 행성 몸체와 소행성에 겹쳐 두어도 실패하지 않는다.
 	ship.global_position = st.get_node("PlanetA").global_position

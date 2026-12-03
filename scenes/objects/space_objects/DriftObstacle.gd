@@ -8,6 +8,8 @@ extends Node2D
 @export var orbit_speed := 0.7
 @export var phase_rad := 0.0
 @export var drift_velocity := Vector2(30.0, 12.0)
+## 켜면 준비 단계(출발 전)에는 시작 자리에 멈춰 있고, 출발 순간부터 움직인다(T13b, Stage3).
+@export var freeze_until_launch := false
 
 var _base_pos := Vector2.ZERO
 
@@ -19,6 +21,12 @@ func _ready() -> void:
 
 
 func sim_tick(t: float) -> void:
+	if freeze_until_launch:
+		var stage := get_tree().get_first_node_in_group("stage") if is_inside_tree() else null
+		if stage == null or not stage.get("launched"):
+			t = 0.0
+		else:
+			t -= float(stage.get("launch_sim_time"))
 	if use_orbit:
 		var center_node := get_node_or_null(orbit_target) as Node2D
 		if center_node == null:

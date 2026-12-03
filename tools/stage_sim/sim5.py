@@ -1,16 +1,16 @@
 # Stage5용 복제 시뮬: sim3(행성·블랙홀) + 웜홀. 같은 스텝 순서·상수.
 # launch_frame: 이 프레임 전에는 우주선이 멈춰 있다(준비 단계, T10). max_speed: 속도 상한(StageBase export). 기본값이면 1차와 같은 결과.
 # 웜홀 끝점: dict(p=(x,y), partner=i, off=(dx,dy)) — 들어간 끝점의 off를 짝 위치에 더해 도착(WormholeEndpoint.gd).
-# 감지 반경 22+18. 짝은 39프레임(0.65s) 쿨다운. lag=1이면 겹침 감지 다음 스텝 뒤에 순간이동(엔진 Area 시그널 지연 모델).
+# 감지 반경 22+18. 짝은 78프레임(0.65 시뮬 초, T13b) 쿨다운. lag=1이면 겹침 감지 다음 스텝 뒤에 순간이동(엔진 Area 시그널 지연 모델).
 import math
-DT=1/60
+DT=1/60*0.5  # T13b: StageBase.SIM_DT (SIM_SPEED 0.5)
 def gacc(src,p,s,r,md):
     dx=src[0]-p[0]; dy=src[1]-p[1]; raw=math.hypot(dx,dy)
     if raw>r or raw<=1e-4: return (0,0)
     d=max(raw,md); k=s/(d*d)/raw
     return (dx*k,dy*k)
 class L: pass
-def run(L,thrust,maxf=2400,trace=False,lag=0,wh_on=True,goal_r=44,launch_frame=0,max_speed=820):
+def run(L,thrust,maxf=4800,trace=False,lag=0,wh_on=True,goal_r=44,launch_frame=0,max_speed=820):
     x,y=L.ship; vx,vy=L.v0; rot=math.atan2(vy,vx) if vx*vx+vy*vy>1 else 0.0; fuel=L.fuel; f=0; tr=[]; warps=[]
     cd=[0]*len(L.whs); pend=None
     while f<maxf:
@@ -41,7 +41,7 @@ def run(L,thrust,maxf=2400,trace=False,lag=0,wh_on=True,goal_r=44,launch_frame=0
         if wh_on:
             for j,W in enumerate(L.whs):
                 if cd[j]==0 and math.hypot(x-W['p'][0],y-W['p'][1])<40:
-                    cd[W['partner']]=39
+                    cd[W['partner']]=78  # 0.65 시뮬 초 = 78 화면 프레임(T13b)
                     if lag: pend=j
                     else:
                         x=L.whs[W['partner']]['p'][0]+W['off'][0]; y=L.whs[W['partner']]['p'][1]+W['off'][1]

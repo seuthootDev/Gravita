@@ -11,6 +11,10 @@ signal stage_failed(reason: String)
 signal stage_launched
 
 const DT := 1.0 / 60.0
+## 전역 시뮬레이션 속도(T13b 사람 플레이 테스트: 0.5배 슬로모션). 화면·입력은 60Hz 그대로, 시뮬 시간 간격만 줄인다.
+## 궤도 모양은 같고 실제 시간으로 2배 느리다. 연료·sim_time·이동체는 모두 시뮬 초 기준이다.
+const SIM_SPEED := 0.5
+const SIM_DT := DT * SIM_SPEED
 
 @export var stage_id := ""
 @export var display_name := ""
@@ -32,6 +36,8 @@ var sim_time := 0.0
 var frame := 0
 var finished := false
 var launched := false
+## 출발한 순간의 sim_time. 출발 전 정지 이동체(DriftObstacle.freeze_until_launch)가 쓴다.
+var launch_sim_time := 0.0
 ## 비행 중 StarPickup에 닿았는가. 먹은 채로 Goal에 닿아야 별이 기록된다.
 var star_collected := false
 var input: ThrustInput = ThrustInput.keyboard()
@@ -73,11 +79,11 @@ func _physics_process(_delta: float) -> void:
 		for g in get_tree().get_nodes_in_group(Gravity.GROUP):
 			a += g.get_gravity_accel(ship.global_position)
 		ship.add_external_accel(a)
-		ship.sim_step(DT, thrust, frame)
+		ship.sim_step(SIM_DT, thrust, frame)
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
 	frame += 1
-	sim_time = frame * DT
+	sim_time = frame * SIM_DT
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -99,6 +105,7 @@ func launch() -> void:
 	if launched or finished:
 		return
 	launched = true
+	launch_sim_time = sim_time
 	ship.release()
 	stage_launched.emit()
 	# 출발 순간 이미 겹쳐 있던 Area(장애물·행성·Goal·웜홀)는 body_entered를 다시 보내지 않으므로 직접 알린다.

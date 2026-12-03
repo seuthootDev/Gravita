@@ -3,19 +3,19 @@
 # 행성: dict(p=(x,y), r=몸체, s=strength, rad=중력반경, md=min_dist, on=True)
 # 소행성: dict(p=(x,y), v=(vx,vy), r=충돌반경(11)) — 위치 = p + v*t (t = 스텝 전 sim_time)
 import math
-DT=1/60
+DT=1/60*0.5  # T13b: StageBase.SIM_DT (SIM_SPEED 0.5)
 def gacc(src,p,s,r,md):
     dx=src[0]-p[0]; dy=src[1]-p[1]; raw=math.hypot(dx,dy)
     if raw>r or raw<=1e-4: return (0,0)
     d=max(raw,md); k=s/(d*d)/raw
     return (dx*k,dy*k)
 class L: pass
-def run(L,thrust,off=(),maxf=2400,trace=False,ast_on=True,launch_frame=0,max_speed=820):
+def run(L,thrust,off=(),maxf=4800,trace=False,ast_on=True,launch_frame=0,max_speed=820):
     x,y=L.ship; vx,vy=L.v0; rot=math.atan2(vy,vx) if vx*vx+vy*vy>1 else 0.0; fuel=L.fuel; f=0; tr=[]
     while f<maxf:
         if f<launch_frame:
             f+=1; continue
-        t=f*DT
+        t=(f-launch_frame)*DT  # T13b: Stage3 소행성은 출발 순간부터 움직인다(freeze_until_launch)
         th=any(a<=f<b for a,b in zip(thrust[::2],thrust[1::2]))
         ax=ay=0.0
         for i,P in enumerate(L.planets):

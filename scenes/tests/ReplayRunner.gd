@@ -7,7 +7,7 @@ extends Node
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn") 후 logs_read(source="game").
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
-@export var max_frames := 3600
+@export var max_frames := 7200
 ## 결과가 난 뒤 오버레이를 보여주는 시간(물리 프레임). 화면 확인용.
 @export var hold_frames := 45
 ## 비어 있지 않으면 이 id의 스테이지만 돌린다(스크린샷용 임시 씬에서 쓴다).
