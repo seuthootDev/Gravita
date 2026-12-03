@@ -5,9 +5,9 @@ extends Node2D
 @export var orbit_target: NodePath
 @export var use_orbit := false
 @export var orbit_radius := 180.0
-@export var orbit_speed := 0.7
+@export var orbit_speed := 0.35
 @export var phase_rad := 0.0
-@export var drift_velocity := Vector2(30.0, 12.0)
+@export var drift_velocity := Vector2(15.0, 6.0)
 ## 켜면 준비 단계(출발 전)에는 시작 자리에 멈춰 있고, 출발 순간부터 움직인다(T13b, Stage3).
 @export var freeze_until_launch := false
 

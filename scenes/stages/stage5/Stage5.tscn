@@ -19,13 +19,13 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage5"
 display_name = "Stage 5 — 웜홀 릴레이"
-fuel_seconds = 1.2
+fuel_seconds = 2.4
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(312, 392)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(200, 150)
-initial_velocity = Vector2(0, 100)
+initial_velocity = Vector2(0, 50)
 
 [node name="WormholeA" parent="." instance=ExtResource("4w")]
 position = Vector2(200, 420)
@@ -44,13 +44,13 @@ b_path = NodePath("../WormholeB")
 
 [node name="BlackHole" parent="." instance=ExtResource("3")]
 position = Vector2(860, 360)
-gravity_strength = 10000000.0
+gravity_strength = 2250000.0
 gravity_radius = 280.0
 gravity_min_dist = 80.0
 
 [node name="Planet" parent="." instance=ExtResource("3p")]
 position = Vector2(620, 390)
-gravity_strength = 9600000.0
+gravity_strength = 2160000.0
 gravity_min_dist = 60.0
 body_radius = 46.0
 

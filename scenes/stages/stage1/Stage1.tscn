@@ -16,25 +16,25 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage1"
 display_name = "Stage 1 — 첫 궤도"
-fuel_seconds = 2.5
+fuel_seconds = 5.0
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(48, 192)
+solution_thrust = PackedInt32Array(40, 220)
 
 [node name="Ship" parent="." unique_id=1257697871 instance=ExtResource("2")]
 position = Vector2(80, 120)
-initial_velocity = Vector2(40, 0)
+initial_velocity = Vector2(20, 0)
 
 [node name="Planet" parent="." unique_id=1980543053 instance=ExtResource("3")]
 position = Vector2(620, 330)
-gravity_strength = 60000000.0
-gravity_radius_scale = 1.3077
+gravity_strength = 13500000.0
+gravity_radius_scale = 0.85
 body_radius = 56.0
 
 [node name="GravityViz" type="Node2D" parent="Planet" unique_id=862176140]
 script = ExtResource("4")
 
 [node name="Goal" type="Area2D" parent="." unique_id=598033445]
-position = Vector2(543, 552)
+position = Vector2(880, 260)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal" unique_id=1826757686]
@@ -45,7 +45,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(700, 228)
+position = Vector2(709, 149)
 
 [node name="BG" type="CanvasLayer" parent="." unique_id=252182158]
 layer = -1000

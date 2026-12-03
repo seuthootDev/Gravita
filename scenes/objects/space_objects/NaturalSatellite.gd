@@ -4,10 +4,10 @@ extends Node2D
 
 @export var orbit_target: NodePath
 @export var orbit_radius := 165.0
-@export var orbit_speed := 0.55
+@export var orbit_speed := 0.275
 @export var phase_rad := 0.0
 
-@export var gravity_strength := 1_200_000.0
+@export var gravity_strength := 270_000.0
 @export var gravity_radius := 118.0
 @export var gravity_min_dist := 40.0
 

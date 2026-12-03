@@ -2,7 +2,7 @@ extends Node2D
 
 ## 강한 역제곱 중력(gravity_source). 충돌 사망은 자식 `KillZone`(Area2D + ObstacleHazard)에서 처리.
 
-@export var gravity_strength := 48_000_000.0
+@export var gravity_strength := 10_800_000.0
 @export var gravity_radius := 200.0
 @export var gravity_min_dist := 40.0
 

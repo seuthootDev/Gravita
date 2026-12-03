@@ -20,7 +20,7 @@ radius = 26.0
 [node name="Sandbox" type="Node2D" unique_id=744679749]
 script = ExtResource("1")
 display_name = "Sandbox"
-fuel_seconds = 5.0
+fuel_seconds = 10.0
 world_bounds = Rect2(0, 0, 2048, 648)
 
 [node name="Ship" parent="." unique_id=327125536 instance=ExtResource("2")]
@@ -55,7 +55,7 @@ position = Vector2(877, 268)
 position = Vector2(1024, 280)
 use_orbit = true
 orbit_radius = 210.0
-orbit_speed = 0.45
+orbit_speed = 0.225
 phase_rad = 2.4
 
 [node name="Debris" parent="." unique_id=987610497 instance=ExtResource("10")]

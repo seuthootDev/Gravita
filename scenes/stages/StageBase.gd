@@ -11,14 +11,10 @@ signal stage_failed(reason: String)
 signal stage_launched
 
 const DT := 1.0 / 60.0
-## 전역 시뮬레이션 속도(T13b 사람 플레이 테스트: 0.5배 슬로모션). 화면·입력은 60Hz 그대로, 시뮬 시간 간격만 줄인다.
-## 궤도 모양은 같고 실제 시간으로 2배 느리다. 연료·sim_time·이동체는 모두 시뮬 초 기준이다.
-const SIM_SPEED := 0.5
-const SIM_DT := DT * SIM_SPEED
 
 @export var stage_id := ""
 @export var display_name := ""
-@export var fuel_seconds := 5.0
+@export var fuel_seconds := 10.0
 ## 맵 밖 판정 기준. 실제 판정은 bounds_margin만큼 넓힌 사각형 밖.
 @export var world_bounds := Rect2(0, 0, 2304, 648)
 @export var bounds_margin := 160.0
@@ -26,8 +22,8 @@ const SIM_DT := DT * SIM_SPEED
 @export var solution_thrust := PackedInt32Array()
 ## 해법의 출발 프레임. 리플레이는 이 프레임에 자동 출발한다. 추진 프레임은 스테이지 로드부터 센 절대 프레임이다.
 @export var launch_frame := 0
-## 우주선 속도 상한. Stage 1~5는 820. 블랙홀 가속 스테이지에서만 올린다.
-@export var max_speed := 820.0
+## 우주선 속도 상한. Stage 1~5는 410(T13c). 블랙홀 가속 스테이지에서만 올린다.
+@export var max_speed := 410.0
 
 @onready var ship: CharacterBody2D = $Ship
 @onready var goal: Area2D = $Goal
@@ -79,11 +75,11 @@ func _physics_process(_delta: float) -> void:
 		for g in get_tree().get_nodes_in_group(Gravity.GROUP):
 			a += g.get_gravity_accel(ship.global_position)
 		ship.add_external_accel(a)
-		ship.sim_step(SIM_DT, thrust, frame)
+		ship.sim_step(DT, thrust, frame)
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
 	frame += 1
-	sim_time = frame * SIM_DT
+	sim_time = frame * DT
 
 
 func _unhandled_input(event: InputEvent) -> void:

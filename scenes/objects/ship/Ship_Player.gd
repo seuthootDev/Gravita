@@ -4,12 +4,12 @@ extends CharacterBody2D
 ## 막히는 충돌체가 없으므로 move_and_slide 대신 위치를 직접 적분한다(결정성).
 
 @export var initial_velocity := Vector2.ZERO
-@export var thrust_accel := 520.0
-@export var max_speed := 820.0
+@export var thrust_accel := 130.0
+@export var max_speed := 410.0
 
 ## StageBase가 fuel_seconds로 덮어쓴다.
-@export var fuel_max := 5.0
-var fuel_remaining := 5.0
+@export var fuel_max := 10.0
+var fuel_remaining := 10.0
 
 @onready var booster_sprite: Sprite2D = $BoosterSprite
 

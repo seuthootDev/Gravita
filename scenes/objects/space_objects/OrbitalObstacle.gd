@@ -4,7 +4,7 @@ extends Node2D
 
 @export var orbit_target: NodePath
 @export var orbit_radius := 140.0
-@export var orbit_speed := 0.9
+@export var orbit_speed := 0.45
 @export var phase_rad := 0.0
 
 

@@ -12,9 +12,9 @@ radius = 14.0
 script = ExtResource("1")
 orbit_target = NodePath("../Planet")
 orbit_radius = 165.0
-orbit_speed = 0.55
+orbit_speed = 0.275
 phase_rad = 1.2
-gravity_strength = 1200000.0
+gravity_strength = 270000.0
 gravity_radius = 118.0
 gravity_min_dist = 40.0
 

@@ -18,17 +18,17 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage2"
 display_name = "Stage 2 — 달의 춤"
-fuel_seconds = 2.0
+fuel_seconds = 4.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(56, 208)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(80, 140)
-initial_velocity = Vector2(50, 0)
+initial_velocity = Vector2(25, 0)
 
 [node name="Planet" parent="." instance=ExtResource("3")]
 position = Vector2(600, 360)
-gravity_strength = 30000000.0
+gravity_strength = 6750000.0
 gravity_min_dist = 60.0
 gravity_radius_scale = 0.8846
 body_radius = 50.0
@@ -48,16 +48,16 @@ width = 1.5
 [node name="Moon" parent="." instance=ExtResource("7")]
 orbit_target = NodePath("../Planet")
 orbit_radius = 180.0
-orbit_speed = 0.5
+orbit_speed = 0.25
 phase_rad = 3.14159265
-gravity_strength = 6000000.0
+gravity_strength = 1350000.0
 gravity_radius = 120.0
 gravity_min_dist = 40.0
 
 [node name="Satellite" parent="." instance=ExtResource("8")]
 orbit_target = NodePath("../Planet")
 orbit_radius = 100.0
-orbit_speed = -1.1
+orbit_speed = -0.55
 phase_rad = 0.0
 
 [node name="Goal" type="Area2D" parent="."]

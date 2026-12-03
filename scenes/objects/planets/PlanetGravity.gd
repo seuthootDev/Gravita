@@ -6,7 +6,7 @@ extends Area2D
 ## 행성 SVG 6종은 모두 몸체 원 반경을 112로 그린다(docs/ASSETS.md). 스프라이트 scale = body_radius / 112.
 const SVG_BODY_RADIUS := 112.0
 
-@export var gravity_strength := 9_600_000.0
+@export var gravity_strength := 2_160_000.0
 @export var gravity_min_dist := 60.0
 ## `GravityField/GravityShape` 원 반경에 곱합니다 (물리·시각 일치).
 @export var gravity_radius_scale := 1.0
@@ -18,7 +18,7 @@ const SVG_BODY_RADIUS := 112.0
 			_apply_body_radius()
 ## 상하 흔들림(px, rad/s). 스테이지 sim_time으로 움직인다. 0이면 고정.
 @export var bob_amp := 0.0
-@export var bob_speed := 0.9
+@export var bob_speed := 0.45
 
 var _base_pos := Vector2.ZERO
 

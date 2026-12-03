@@ -1,7 +1,7 @@
 # Gravita 스테이지 해법 탐색용 Python 복제 시뮬 (StageBase/Ship_Player/Gravity와 프레임 단위 일치, T5 검증).
 # 사용: scan.py의 layout()에 스테이지 수치를 넣고 run(l, [start,end,...]) → (결과, 프레임, 남은연료, 달최근접, trace).
 import math
-DT=1/60*0.5  # T13b: StageBase.SIM_DT (SIM_SPEED 0.5)
+DT=1/60  # T13c: 시간 배율 제거. 아래 물리 상수는 1차 값(T13c 값 아님) — 엔진 헤드리스 탐색을 쓴다
 def gacc(src,p,s,r,md):
     dx=src[0]-p[0]; dy=src[1]-p[1]; raw=math.hypot(dx,dy)
     if raw>r or raw<=1e-4: return (0,0)

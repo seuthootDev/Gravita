@@ -15,8 +15,8 @@ func _ready() -> void:
 
 
 func sim_tick(t: float) -> void:
-	_sprite.rotation = t * 0.6
-	_sprite.scale = _base_scale * (1.0 + 0.06 * sin(t * 4.0))
+	_sprite.rotation = t * 0.3
+	_sprite.scale = _base_scale * (1.0 + 0.06 * sin(t * 2.0))
 
 
 func _on_body_entered(body: Node) -> void:

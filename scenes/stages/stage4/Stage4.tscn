@@ -15,17 +15,17 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage4"
 display_name = "Stage 4 — 사건의 지평선"
-fuel_seconds = 1.0
+fuel_seconds = 2.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(324, 390)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(420, 60)
-initial_velocity = Vector2(60, 0)
+initial_velocity = Vector2(30, 0)
 
 [node name="BlackHole" parent="." instance=ExtResource("3")]
 position = Vector2(700, 330)
-gravity_strength = 10000000.0
+gravity_strength = 2250000.0
 gravity_radius = 320.0
 gravity_min_dist = 80.0
 

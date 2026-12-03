@@ -10,7 +10,7 @@ radius = 24.0
 
 [node name="BlackHole" type="Node2D" unique_id=798194698]
 script = ExtResource("1")
-gravity_strength = 26000000.0 
+gravity_strength = 5850000.0
 gravity_radius = 220.0
 
 [node name="GravityViz" type="Node2D" parent="." unique_id=90010001]

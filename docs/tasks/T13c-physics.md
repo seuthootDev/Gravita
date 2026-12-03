@@ -1,0 +1,30 @@
+# T13c. 물리 값 직접 조정 (SIM_SPEED 제거) + 중력 추가 약화 + Stage 1~5 재조정
+
+> PLAN.md의 해당 섹션이 원본 요구사항이다. 이 문서는 **어떻게 했는가**를 기록한다. 150줄 이내로 쓴다.
+
+## 설계 (구현 전에 작성)
+- **목표:** `SIM_SPEED` 없이 시뮬 간격 `DT`(1/60)로 돌리면서 T13b 체감(실제 시간 0.5배)을 값으로 재현하고, 중력만 원래 값 ×0.225(T13b 환산 ×0.25보다 10% 약하게, INBOX 2026-12-03: ×0.2는 너무 약함). Stage 1~5 해법을 다시 맞춰 리플레이 WIN+별.
+- **환산 원리:** 시간 ×2 ⇒ 속도 ×0.5, 가속도(추진·중력 GM) ×0.25, 시간 값 ×2. 이것만 하면 T13b와 같은 궤적이다. 중력만 ×0.225로 더 줄이므로 궤적이 바뀌어 재조정이 필요하다.
+- **변경할 파일:**
+  - `scenes/stages/StageBase.gd` — `SIM_SPEED`·`SIM_DT` 삭제, `DT` 사용. `max_speed` 기본 410.
+  - `scenes/objects/ship/Ship_Player.gd` — `thrust_accel` 130, `max_speed` 410.
+  - 중력 ×0.225: `PlanetGravity.gd`·`BlackHole.gd`·`NaturalSatellite.gd` 기본값, 프리팹 `Planet_*.tscn`(6)·`BlackHole.tscn`·`Obstacle_NaturalSatellite.tscn`, 스테이지 1~5 덮어쓰기.
+  - 속도 ×0.5: `initial_velocity`(스테이지), `orbit_speed`·`drift_velocity`(스크립트 기본·프리팹·스테이지·Sandbox), `bob_speed`, StarPickup 연출 각속도.
+  - 시간 ×2: `fuel_seconds`(스테이지·Sandbox·기본값), `WormholeEndpoint.warp_cooldown` 0.65→1.3(실제 초, `delta` 그대로).
+  - `tools/stage_sim/sim*.py` — `DT=1/60`, 위 값 반영(가능한 범위).
+  - `scenes/stages/stage1~5/*.tscn` — `solution_thrust`·`launch_frame`(필요시 Goal·별 위치) 재탐색.
+- **Stage 1 Goal 이동(INBOX):** Goal을 행성 오른쪽 위로 옮겨 궤도가 20~45°만 꺾이면 들어가게. 해법 창은 Stage 2·3보다 넓게. 중력 끄면 실패, IDLE 실패 유지. 별은 새 경로 위(엔진 궤적).
+- **현황(바퀴 시작 시):** 값 환산만 한 상태에서 리플레이 → stage2·4·5 WIN(프레임 해법 그대로 유효: v×0.5·DT×2라 프레임당 궤적 동일, 중력만 ×0.9), stage1·3 MAP_OUT.
+- **접근 방법:** 해법 탐색은 엔진 헤드리스 임시 씬(후보 격자 → 스테이지 리플레이 → WIN/별/연료 출력, 끝나면 지움). 스테이지 핵심 아이디어(stageN.md 설계)를 지키는 해 중 창 가운데 값을 고른다. 해가 없으면 Goal·별·영향권을 최소로 옮긴다.
+- **검증 방법:** `grep SIM_SPEED` 코드 0건 → checks.sh → ReplayRunner `all_win deterministic idle_fails all_star` true, 연료 사용 40~85% → FlowRunner(에디터) ok=true → Stage 2·3 비행 스크린샷 직접 리뷰. Stage 2·3 해법 창 ≥ 약 24프레임(0.4초).
+
+## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
+- 스크린샷: (작성 예정)
+- 검토한 대안 → 추천안 → 이유:
+
+## 구현 결과 (마감 시 작성)
+- **만든 것·바꾼 것:**
+- **튜닝 값·수치:**
+- **스크린샷:** `docs/screenshots/T13c-physics.png`
+- **DoD:**
+- **알려진 한계·BACKLOG로 보낸 것:**

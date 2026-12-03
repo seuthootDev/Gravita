@@ -3,7 +3,7 @@
 # 행성: dict(p=(x,y), r=몸체, s=strength, rad=중력반경, md=min_dist, on=True)
 # 소행성: dict(p=(x,y), v=(vx,vy), r=충돌반경(11)) — 위치 = p + v*t (t = 스텝 전 sim_time)
 import math
-DT=1/60*0.5  # T13b: StageBase.SIM_DT (SIM_SPEED 0.5)
+DT=1/60  # T13c: 시간 배율 제거. 아래 물리 상수는 1차 값(T13c 값 아님) — 엔진 헤드리스 탐색을 쓴다
 def gacc(src,p,s,r,md):
     dx=src[0]-p[0]; dy=src[1]-p[1]; raw=math.hypot(dx,dy)
     if raw>r or raw<=1e-4: return (0,0)
