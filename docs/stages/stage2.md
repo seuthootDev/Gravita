@@ -19,7 +19,7 @@
   - Satellite (Obstacle_ArtificialSatellite): orbit_radius 100, orbit_speed -1.1, phase_rad 0
   - Goal (880,380): 행성 중력권(r=230) 바깥. Stage1과 같은 표준(원 26, `ui/goal.svg` 0.59)
   - `Planet/MoonOrbit`: GravityViz 재사용, r=180 흐린 점선(달 궤도 안내, 물리 없음)
-- **별 위치·별 해법:** (T12에서 배치. 1차 연료 별점 `star_thresholds`는 T11에서 삭제됨)
+- **별 위치·별 해법:** StarPickup (806,315) = 해법 리플레이의 125프레임 우주선 위치(엔진 궤적 덤프, T12). 해법은 그대로. 달 궤도를 벗어나 Goal로 들어가는 길목. 행성 중심 210, Goal 100, 무추진 경로 200.
   - Space를 끝까지 누르고 있어도 깨지지만(남은 17%, ★2) ★3은 달에 잡힌 뒤 손을 떼야 한다.
 - **설계 근거 (Python 복제 시뮬):** 시작 22~36프레임, 길이 ~70프레임 이상이면 WIN. 짧으면 달에 부딪히거나
   인공위성·행성에 떨어진다. **같은 입력에서 달 중력을 끄면 전부 MAP_OUT**(1개 예외) → 달 스윙바이가 필수다.

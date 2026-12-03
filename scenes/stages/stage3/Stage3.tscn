@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Asteroid.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
@@ -60,6 +61,9 @@ texture = ExtResource("5")
 
 [node name="GoalShape" type="CollisionShape2D" parent="Goal"]
 shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(662, 448)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

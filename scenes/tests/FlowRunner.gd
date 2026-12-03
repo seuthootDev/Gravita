@@ -1,6 +1,6 @@
 extends Node
 
-## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(10칸) → Stage1(해법 입력, 저장 켜짐, 시험용 별) → 클리어 패널 첫 버튼("다음 스테이지")
+## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(10칸) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
 ## → Stage2 → Stage5(해법 입력) → 클리어 패널 첫 버튼("스테이지 선택", 마지막 칸이 아니므로) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
 ## 진행도 유지 확인: 시작할 때 직전 실행이 남긴 디스크 기록을 `[FLOW] persisted ...`로 출력한다(초기화 전). 두 번 실행하면 둘째 줄에 true가 나와야 한다.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
@@ -10,7 +10,6 @@ extends Node
 var _ok := true
 var _injected_at := -1
 var _inject_target := "Stage1"
-const STAR := preload("res://scenes/objects/space_objects/StarPickup.tscn")
 
 
 func _ready() -> void:
@@ -40,10 +39,8 @@ func _ready() -> void:
 
 	var stage := await _wait_scene("Stage1")
 	_check("stage1 uses solution input from frame 0", _injected_at == 0)
-	# 시험용 별을 출발 위치에 둔다(Stage 1~5에는 T12 전까지 별이 없다). 출발 직후 먹어야 한다.
-	var pickup := STAR.instantiate() as Area2D
-	pickup.position = stage.ship.position
-	stage.add_child(pickup)
+	# 씬에 놓인 별(T12)을 해법 경로에서 먹어야 한다.
+	var pickup := stage.get_node("StarPickup") as Area2D
 	var res := [""]
 	stage.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
 	stage.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
@@ -75,12 +72,12 @@ func _ready() -> void:
 	while res[0] == "" and s5.frame < 3600:
 		await get_tree().physics_frame
 	print("[FLOW] stage5 %s" % res[0])
-	_check("stage5 cleared (no star placed yet)", res[0] == "WIN star=false")
+	_check("stage5 cleared with star", res[0] == "WIN star=true")
 	await get_tree().create_timer(0.6).timeout
 	btn = _first_button(s5.get_node("HUD"))
 	print("[FLOW] stage5 clear panel button: %s" % (btn.text if btn else "none"))
 	_check("stage5 is not final (10 slots): select button", btn != null and btn.text == "스테이지 선택")
-	_check("after clear: stage5 cleared, no star", GameState.is_cleared("stage5") and not GameState.has_star("stage5"))
+	_check("after clear: stage5 cleared + star saved", GameState.is_cleared("stage5") and GameState.has_star("stage5"))
 	_check("final stage is stage10", GameState.is_final_stage("stage10") and not GameState.is_final_stage("stage5"))
 	GameState.goto_ending()
 	_check("ending reached", await _wait_scene("Ending") != null)
@@ -137,10 +134,9 @@ func _check_prep_phase() -> void:
 		if mover_at_f.has(st2.frame) and not m2.global_position.is_equal_approx(mover_at_f[st2.frame]):
 			same = false
 	_check("restart: world positions match same frame of first try", same)
-	# 별 먹고 실패(공통 주의점 4): 출발 위치에 시험용 별. 출발 전에는 먹히지 않고, 출발하면 먹힌다.
-	var pickup := STAR.instantiate() as Area2D
-	pickup.position = st2.ship.position
-	st2.add_child(pickup)
+	# 별 먹고 실패(공통 주의점 4): 씬의 별을 출발 위치로 옮긴다. 출발 전에는 먹히지 않고, 출발하면 먹힌다.
+	var pickup := st2.get_node("StarPickup") as Area2D
+	pickup.global_position = st2.ship.global_position
 	for i in 3:
 		await get_tree().physics_frame
 	_check("star: not collected before launch", not st2.star_collected and pickup.get_node("Sprite2D").visible)
