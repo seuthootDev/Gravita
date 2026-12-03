@@ -1,7 +1,7 @@
 extends Node
 
 ## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(10칸) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
-## → Stage2 → Stage5(해법 입력) → 클리어 패널 첫 버튼("스테이지 선택", 마지막 칸이 아니므로) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
+## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(10칸 전에는 "스테이지 선택") → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
 ## 진행도 유지 확인: 시작할 때 직전 실행이 남긴 디스크 기록을 `[FLOW] persisted ...`로 출력한다(초기화 전). 두 번 실행하면 둘째 줄에 true가 나와야 한다.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/FlowRunner.tscn", autosave=false) 후 logs_read(source="game").
@@ -59,25 +59,28 @@ func _ready() -> void:
 	_check("after clear: stage1 cleared + star saved", GameState.is_cleared("stage1") and GameState.has_star("stage1") and GameState.total_stars() == 1)
 	_check("after clear: slot2 unlocked", GameState.is_slot_unlocked(1))
 
-	# 마지막 스테이지 → 엔딩
-	_inject_target = "Stage5"
+	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
+	var last_id: String = GameState.STAGES[-1].id
+	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
+	_inject_target = last_name
 	_injected_at = -1
 	get_tree().node_added.connect(_on_node_added)
-	GameState.goto_stage("stage5")
-	var s5 := await _wait_scene("Stage5")
-	_check("stage5 uses solution input from frame 0", _injected_at == 0)
+	GameState.goto_stage(last_id)
+	var sl := await _wait_scene(last_name)
+	_check("%s uses solution input from frame 0" % last_id, _injected_at == 0)
 	res[0] = ""
-	s5.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
-	s5.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
-	while res[0] == "" and s5.frame < 7200:
+	sl.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
+	sl.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
+	while res[0] == "" and sl.frame < 7200:
 		await get_tree().physics_frame
-	print("[FLOW] stage5 %s" % res[0])
-	_check("stage5 cleared with star", res[0] == "WIN star=true")
+	print("[FLOW] %s %s" % [last_id, res[0]])
+	_check("%s cleared with star" % last_id, res[0] == "WIN star=true")
 	await get_tree().create_timer(0.6).timeout
-	btn = _first_button(s5.get_node("HUD"))
-	print("[FLOW] stage5 clear panel button: %s" % (btn.text if btn else "none"))
-	_check("stage5 is not final (10 slots): select button", btn != null and btn.text == "스테이지 선택")
-	_check("after clear: stage5 cleared + star saved", GameState.is_cleared("stage5") and GameState.has_star("stage5"))
+	btn = _first_button(sl.get_node("HUD"))
+	print("[FLOW] %s clear panel button: %s" % [last_id, btn.text if btn else "none"])
+	var want := "엔딩 보기" if GameState.is_final_stage(last_id) else "스테이지 선택"
+	_check("%s clear panel button: %s" % [last_id, want], btn != null and btn.text == want)
+	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
 	_check("final stage is stage10", GameState.is_final_stage("stage10") and not GameState.is_final_stage("stage5"))
 	GameState.goto_ending()
 	_check("ending reached", await _wait_scene("Ending") != null)

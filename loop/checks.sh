@@ -59,8 +59,8 @@ if done_task T2; then
 fi
 
 # C8 — every completed stage scene stores a non-empty solution.
-for i in 1 2 3 4 5; do
-  t=$((i + 3))
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  if [ "$i" -le 5 ]; then t=$((i + 3)); else t=$((i + 8)); fi  # stage1~5 = T4~T8, stage6~10 = T14~T18
   done_task "T$t" || continue
   f="scenes/stages/stage$i/Stage$i.tscn"
   grep -qE '^solution_thrust = PackedInt32Array\([0-9]' "$f" 2>/dev/null \
