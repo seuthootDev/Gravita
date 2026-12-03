@@ -38,6 +38,9 @@ func _on_body_entered(body: Node) -> void:
 		return
 	if not body.is_in_group("player") or not body is Node2D:
 		return
+	var stage := get_tree().get_first_node_in_group("stage")
+	if stage and not stage.get("launched"):
+		return  # 준비 단계에는 순간이동하지 않는다(출발 순간 겹쳐 있으면 StageBase.launch()가 다시 알린다).
 	var partner := get_node_or_null(partner_path) as Node2D
 	if partner == null:
 		push_warning("Wormhole: partner_path 비어 있거나 잘못됨: %s" % str(partner_path))

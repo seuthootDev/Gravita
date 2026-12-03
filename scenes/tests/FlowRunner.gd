@@ -72,6 +72,8 @@ func _ready() -> void:
 	_check("ending reached", await _wait_scene("Ending") != null)
 	_check("after clear: stage5 stars saved", GameState.get_stars("stage5") > 0)
 
+	await _check_prep_phase()
+
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
 	print("[FLOW] DONE ok=%s" % _ok)
@@ -79,9 +81,83 @@ func _ready() -> void:
 
 func _on_node_added(n: Node) -> void:
 	if n.get_parent() == get_tree().root and n.name == _inject_target:
-		n.input = ThrustInput.replay(n.solution_thrust)
+		n.input = ThrustInput.replay(n.solution_thrust, n.launch_frame)
 		_injected_at = n.frame
 		get_tree().node_added.disconnect(_on_node_added)
+
+
+## 2차 공통 주의점 1·2: 준비 단계(키보드 모드, Stage3)의 충돌·Space·R·Enter 연타.
+func _check_prep_phase() -> void:
+	GameState.goto_stage("stage3")
+	var st := await _wait_scene("Stage3")
+	await get_tree().physics_frame
+	var ship: Node2D = st.ship
+	var start: Vector2 = ship.global_position
+	var mover: Node2D = st.get_node("Asteroid")
+	var mover_at_f := {}
+	# Space를 누르고 있어도 출발·연료 소모가 없어야 한다.
+	_key(KEY_SPACE, true)
+	for i in 40:
+		await get_tree().physics_frame
+		mover_at_f[st.frame] = mover.global_position
+	_key(KEY_SPACE, false)
+	_check("prep: world runs (frame advances, asteroid moves)", st.frame >= 40 and mover.global_position != mover_at_f.values()[0])
+	_check("prep: ship stays, fuel full, not launched", ship.global_position == start and st.fuel_ratio() == 1.0 and not st.launched)
+	# 행성 몸체와 소행성에 겹쳐 두어도 실패하지 않는다.
+	ship.global_position = st.get_node("PlanetA").global_position
+	for i in 20:
+		await get_tree().physics_frame
+	for i in 20:
+		ship.global_position = mover.global_position
+		await get_tree().physics_frame
+	_check("prep: overlap with planet/asteroid does not fail", not st.finished)
+	# R: frame 0 준비 단계로, 세계 위치까지 같게.
+	ship.global_position = start
+	GameState.restart_stage()
+	while get_tree().current_scene == st or get_tree().current_scene == null:
+		await get_tree().process_frame
+	var st2 := await _wait_scene("Stage3")
+	_check("restart: back to prep at frame 0", st2 != st and not st2.launched and st2.frame <= 1)
+	var m2: Node2D = st2.get_node("Asteroid")
+	var same := true
+	for i in 30:
+		await get_tree().physics_frame
+		if mover_at_f.has(st2.frame) and not m2.global_position.is_equal_approx(mover_at_f[st2.frame]):
+			same = false
+	_check("restart: world positions match same frame of first try", same)
+	# Enter 연타: 한 번만 출발, 두 번째는 무시.
+	var launches := [0]
+	st2.stage_launched.connect(func() -> void: launches[0] += 1)
+	_key(KEY_ENTER, true)
+	_key(KEY_ENTER, false)
+	_key(KEY_ENTER, true)
+	_key(KEY_ENTER, false)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	st2.launch()
+	_check("enter: launched once", st2.launched and launches[0] == 1 and st2.ship.velocity.length() > 0.0)
+	# 출발 순간 행성 몸체에 겹쳐 있으면 바로 실패한다(겹침 재통지).
+	var res := [""]
+	st2.stage_failed.connect(func(r: String) -> void: res[0] = r)
+	st2.ship.global_position = st2.get_node("PlanetA").global_position
+	for i in 10:
+		await get_tree().physics_frame
+	_check("after launch: planet overlap fails", res[0] == "PLANET_COLLISION")
+	# 결과 패널 위 Enter: 다시 출발하거나 결과가 바뀌지 않는다.
+	st2.launch()
+	_key(KEY_ENTER, true)
+	_key(KEY_ENTER, false)
+	await get_tree().physics_frame
+	_check("result panel: enter does not relaunch", launches[0] == 1 and res[0] == "PLANET_COLLISION")
+	print("[FLOW] prep phase checked (stage3)")
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var e := InputEventKey.new()
+	e.keycode = code
+	e.physical_keycode = code
+	e.pressed = pressed
+	Input.parse_input_event(e)
 
 
 func _check(what: String, cond: bool) -> void:

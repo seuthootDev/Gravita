@@ -15,6 +15,7 @@ var _stage: Node
 var _fuel_bar: ProgressBar
 var _fuel_fill: StyleBoxFlat
 var _overlay: Control
+var _prep: Control
 
 
 func _ready() -> void:
@@ -24,6 +25,9 @@ func _ready() -> void:
 	if _stage and _stage.has_signal("stage_cleared"):
 		_stage.stage_cleared.connect(_on_cleared)
 		_stage.stage_failed.connect(_on_failed)
+	if _stage and _stage.has_signal("stage_launched") and not _stage.get("launched"):
+		_build_prep()
+		_stage.stage_launched.connect(_on_launched)
 
 
 func _process(_delta: float) -> void:
@@ -59,10 +63,50 @@ func _build_hud() -> void:
 	_fuel_bar.add_theme_stylebox_override("fill", _fuel_fill)
 	row.add_child(_fuel_bar)
 
-	var hint := _label("Space 추진   ·   R 재시작   ·   Esc 메뉴", 15, Color(C_HULL, 0.7))
+	var hint := _label("Enter 출발   ·   Space 추진   ·   R 재시작   ·   Esc 메뉴", 15, Color(C_HULL, 0.7))
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	hint.position = Vector2(24, hint.position.y - 36)
 	add_child(hint)
+
+
+# --- 준비 단계 ---------------------------------------------------------------
+
+## 화면 아래 가운데: "Enter: 출발" 안내 + "출발" 버튼. 출발하면 지운다.
+func _build_prep() -> void:
+	_prep = CenterContainer.new()
+	_prep.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_prep.offset_top = -132
+	_prep.offset_bottom = -64
+	_prep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_prep)
+	var pc := PanelContainer.new()
+	var sb := _box(Color(C_INK, 0.82), Color(C_GOAL, 0.6), 2, 12)
+	sb.content_margin_left = 22
+	sb.content_margin_right = 12
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	pc.add_theme_stylebox_override("panel", sb)
+	_prep.add_child(pc)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 18)
+	pc.add_child(row)
+	var tip := _label("준비 — 때를 보고 출발하세요", 18, C_HULL)
+	tip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(tip)
+	var b := UiKit.button("출발  (Enter)", _stage.launch, Vector2(150, 42))
+	# 포커스를 받지 않는다: 포커스가 있으면 Space(ui_accept)가 버튼을 눌러 출발해 버린다.
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_color_override("font_color", C_GOAL)
+	b.add_theme_stylebox_override("normal", _box(Color(C_INK, 0.9), C_GOAL, 2, 8))
+	b.add_theme_stylebox_override("hover", _box(C_GOAL, C_GOAL, 2, 8))
+	b.add_theme_stylebox_override("pressed", _box(C_GOAL.darkened(0.2), C_GOAL, 2, 8))
+	row.add_child(b)
+
+
+func _on_launched() -> void:
+	if _prep:
+		_prep.queue_free()
+		_prep = null
 
 
 # --- 결과 오버레이 ---------------------------------------------------------

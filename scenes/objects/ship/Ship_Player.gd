@@ -25,6 +25,20 @@ func _ready() -> void:
 	_booster_base_scale = booster_sprite.scale
 
 
+## 준비 단계: 출발 위치에 멈춰 있고, 앞으로 날아갈 방향(initial_velocity)을 바라본다.
+func hold() -> void:
+	velocity = Vector2.ZERO
+	accel_external = Vector2.ZERO
+	if initial_velocity.length_squared() > 1.0:
+		rotation = initial_velocity.angle()
+	stop_booster()
+
+
+## 출발: 이 프레임부터 initial_velocity로 날기 시작한다.
+func release() -> void:
+	velocity = initial_velocity
+
+
 func set_fuel(seconds: float) -> void:
 	fuel_max = seconds
 	fuel_remaining = seconds
