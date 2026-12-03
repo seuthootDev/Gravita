@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** CHECKPOINT: T13 플레이 테스트 대기  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX의 T13 플레이 테스트 결과 처리(보완 태스크가 나오면 T14 앞에 끼움) → T14. Stage 6
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** INBOX 처리 → T13b. 전체 속도 0.5배 + Stage3 소행성 준비 단계 정지
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -17,7 +17,8 @@
 - [x] T10. 준비 단계 + 출발 버튼 + 스테이지별 속도 상한 🔍 — 2026-12-03
 - [x] T11. 별 1개 + 저장 형식 + 화면 (10칸) 🔍 — 2026-12-03
 - [x] T12. Stage 1~5 별 배치 + 문서 정리 — 2026-12-03
-- [x] T13. 사람 플레이 테스트 준비 🧑 — 2026-12-03 (준비물 완료, 사람 결과 대기)
+- [x] T13. 사람 플레이 테스트 준비 🧑 — 2026-12-03 (사람 결과 받음, INBOX)
+- [ ] T13b. 전체 속도 0.5배 + Stage3 소행성 준비 단계 정지 🔍
 - [ ] T14. Stage 6
 - [ ] T15. Stage 7
 - [ ] T16. Stage 8
@@ -37,8 +38,8 @@
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
-- [T11] `assets/svg/space/star_pickup.svg` — 스테이지 별 오브젝트 (보기: `docs/screenshots/T11-star-pickup.png`, `scenes/tests/AssetPreview.tscn`)
-- (참고) [T9] `hazard_ring.svg`는 2026-12-03 사람 승인
+- (없음)
+- (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
 - (T9에서 모두 분류함 — `docs/tasks/T9-qa.md` "BACKLOG 분류")
