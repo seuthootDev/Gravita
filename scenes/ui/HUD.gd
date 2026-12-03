@@ -58,20 +58,24 @@ func _info_text() -> String:
 # --- HUD -----------------------------------------------------------------
 
 func _build_hud() -> void:
+	# 상자 받침은 쓰지 않는다: Stage 1·2·6(y≈120)·4(x≈420, y≈60)의 출발 위치를 가린다(T15d 리뷰).
+	# 대신 글자에 ink 외곽선을 둘러 궤도 점선이 가로질러도 읽히게 한다.
+	# 세 줄을 촘촘히(위 12, 간격 3): Stage 1·2·6 우주선이 y≈120에서 출발한다.
 	var box := VBoxContainer.new()
-	box.position = Vector2(24, 18)
-	box.add_theme_constant_override("separation", 6)
+	box.position = Vector2(24, 12)
+	box.add_theme_constant_override("separation", 3)
 	add_child(box)
 
-	var title := _label(str(_stage.get("display_name")) if _stage else "", 22, C_HULL)
+	var title := _hud_label(str(_stage.get("display_name")) if _stage else "", 22, C_HULL)
 	box.add_child(title)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
-	row.add_child(_label("연료", 16, C_HULL))
+	row.add_child(_hud_label("연료", 16, C_HULL))
 	_fuel_bar = ProgressBar.new()
-	_fuel_bar.custom_minimum_size = Vector2(240, 14)
+	# 180: 수치까지 x≈370 안에 끝나게(Stage 4 출발 위치 x 420).
+	_fuel_bar.custom_minimum_size = Vector2(180, 14)
 	_fuel_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_fuel_bar.show_percentage = false
 	_fuel_bar.value = 100.0
@@ -80,10 +84,10 @@ func _build_hud() -> void:
 	_fuel_bar.add_theme_stylebox_override("background", bg)
 	_fuel_bar.add_theme_stylebox_override("fill", _fuel_fill)
 	row.add_child(_fuel_bar)
-	_fuel_num = _label("", 15, C_NUM)
+	_fuel_num = _hud_label("", 15, C_NUM)
 	_fuel_num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_fuel_num)
-	_info = _label("", 15, C_NUM)
+	_info = _hud_label("", 15, C_NUM)
 	box.add_child(_info)
 
 	var hint := _label("Enter 출발   ·   Space 추진   ·   R 재시작   ·   Esc 메뉴", 15, Color(C_HULL, 0.7))
@@ -238,6 +242,14 @@ func _arm_buttons(buttons: Array[Button]) -> void:
 
 func _label(text: String, size: int, color: Color, centered := false) -> Label:
 	return UiKit.label(text, size, color, centered)
+
+
+## 화면 위 HUD 글자: ink 외곽선으로 배경(점선·천체) 위에서도 읽히게.
+func _hud_label(text: String, size: int, color: Color) -> Label:
+	var l := UiKit.label(text, size, color)
+	l.add_theme_color_override("font_outline_color", C_INK)
+	l.add_theme_constant_override("outline_size", 5)
+	return l
 
 
 func _button(text: String, cb: Callable) -> Button:
