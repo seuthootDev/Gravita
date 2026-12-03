@@ -15,6 +15,12 @@ var _stage: Node
 var _fuel_bar: ProgressBar
 var _fuel_fill: StyleBoxFlat
 var _overlay: Control
+## T15d 수치: 연료 바 옆 "62% · 1.24초", 그 아래 "속도 214 · 비행 3.2초".
+var _fuel_num: Label
+var _info: Label
+## 결과 패널에 보여 줄 부스터 구간 최대 개수.
+const MAX_SPANS_SHOWN := 3
+const C_NUM := Color(UiKit.C_HULL, 0.75)
 var _prep: Control
 
 
@@ -35,6 +41,18 @@ func _process(_delta: float) -> void:
 		var r: float = _stage.fuel_ratio()
 		_fuel_bar.value = r * 100.0
 		_fuel_fill.bg_color = C_DANGER if r < 0.25 else C_ACCENT
+		_fuel_num.text = "%d%%  ·  %.2f초" % [roundi(r * 100.0), _stage.ship.fuel_remaining]
+		_fuel_num.add_theme_color_override("font_color", C_DANGER if r < 0.25 else C_NUM)
+		_info.text = _info_text()
+
+
+## 준비 단계: 스테이지를 연 뒤 지난 시간(출발 타이밍 기억용). 비행 중: 속도 + 출발 뒤 시간.
+func _info_text() -> String:
+	var f: int = _stage.frame
+	var t0: int = _stage.launched_at_frame
+	if t0 < 0:
+		return "대기 %.1f초" % (f * _stage.DT)
+	return "속도 %d  ·  비행 %.1f초" % [roundi(_stage.ship.velocity.length()), (f - t0) * _stage.DT]
 
 
 # --- HUD -----------------------------------------------------------------
@@ -62,6 +80,11 @@ func _build_hud() -> void:
 	_fuel_bar.add_theme_stylebox_override("background", bg)
 	_fuel_bar.add_theme_stylebox_override("fill", _fuel_fill)
 	row.add_child(_fuel_bar)
+	_fuel_num = _label("", 15, C_NUM)
+	_fuel_num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_fuel_num)
+	_info = _label("", 15, C_NUM)
+	box.add_child(_info)
 
 	var hint := _label("Enter 출발   ·   Space 추진   ·   R 재시작   ·   Esc 메뉴", 15, Color(C_HULL, 0.7))
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
@@ -127,6 +150,7 @@ func _on_cleared(star: bool, fuel_ratio: float) -> void:
 	panel.add_child(_label("남은 연료 %d%%" % roundi(fuel_ratio * 100.0), 18, C_HULL, true))
 	var best := maxf(fuel_ratio, GameState.get_best_fuel(id))
 	panel.add_child(_label("최고 기록 %d%%" % roundi(best * 100.0), 15, Color(C_HULL, 0.6), true))
+	panel.add_child(_attempt_box())
 	var buttons: Array[Button] = []
 	if GameState.has_next_stage(id):
 		buttons.append(_button("다음 스테이지", GameState.goto_next_stage))
@@ -141,7 +165,28 @@ func _on_cleared(star: bool, fuel_ratio: float) -> void:
 func _on_failed(reason: String) -> void:
 	var panel := _open_panel("실패", C_DANGER)
 	panel.add_child(_label(GameState.fail_text(reason), 20, C_HULL, true))
+	panel.add_child(_attempt_box())
 	_add_buttons(panel, [_button("다시 하기", GameState.restart_stage)] as Array[Button])
+
+
+## 결과 패널의 "이번 시도" 기록: 다음 시도에서 출발·부스터 타이밍을 조절하게 돕는다.
+func _attempt_box() -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	v.add_child(_label("이번 시도", 14, Color(C_ACCENT, 0.85), true))
+	var dt: float = _stage.DT
+	var t0: int = _stage.launched_at_frame
+	v.add_child(_label("출발  %.2f초 대기 후" % (t0 * dt), 15, C_NUM, true))
+	var spans: Array[Vector2i] = _stage.thrust_spans
+	var parts: PackedStringArray = []
+	for i in mini(spans.size(), MAX_SPANS_SHOWN):
+		parts.append("%.2f–%.2f초" % [(spans[i].x - t0) * dt, (spans[i].y - t0) * dt])
+	var txt := "없음" if spans.is_empty() else "  ·  ".join(parts)
+	if spans.size() > MAX_SPANS_SHOWN:
+		txt += "  외 %d회" % (spans.size() - MAX_SPANS_SHOWN)
+	v.add_child(_label("부스터  " + txt, 15, C_NUM, true))
+	v.add_child(_label("연료 사용 %d%%  ·  최고 속도 %d" % [roundi((1.0 - _stage.fuel_ratio()) * 100.0), roundi(_stage.peak_speed)], 15, C_NUM, true))
+	return v
 
 
 func _open_panel(title: String, color: Color) -> VBoxContainer:

@@ -35,6 +35,11 @@ var launched := false
 ## 비행 중 StarPickup에 닿았는가. 먹은 채로 Goal에 닿아야 별이 기록된다.
 var star_collected := false
 var input: ThrustInput = ThrustInput.keyboard()
+## 이번 시도 기록(T15d, HUD 표시용. 시뮬에 영향 없음).
+## 출발한 프레임(-1 = 아직), 연료가 실제로 탄 구간 [start, end) 프레임(절대), 최고 속력.
+var launched_at_frame := -1
+var thrust_spans: Array[Vector2i] = []
+var peak_speed := 0.0
 
 
 func _ready() -> void:
@@ -75,7 +80,9 @@ func _physics_process(_delta: float) -> void:
 		for g in get_tree().get_nodes_in_group(Gravity.GROUP):
 			a += g.get_gravity_accel(ship.global_position)
 		ship.add_external_accel(a)
+		_record_thrust(thrust and ship.fuel_remaining > 0.0)
 		ship.sim_step(DT, thrust, frame)
+		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
 	frame += 1
@@ -101,7 +108,9 @@ func launch() -> void:
 	if launched or finished:
 		return
 	launched = true
+	launched_at_frame = frame
 	ship.release()
+	peak_speed = ship.velocity.length()
 	stage_launched.emit()
 	# 출발 순간 이미 겹쳐 있던 Area(장애물·행성·Goal·웜홀)는 body_entered를 다시 보내지 않으므로 직접 알린다.
 	for area in find_children("*", "Area2D", true, false):
@@ -114,6 +123,16 @@ func launch() -> void:
 			ar.body_entered.emit(ship)
 		elif ar.overlaps_area(ship.reach):
 			ar.area_entered.emit(ship.reach)
+
+
+## 연료가 탄 프레임이면 구간을 열거나 늘인다.
+func _record_thrust(burning: bool) -> void:
+	if not burning:
+		return
+	if thrust_spans.size() > 0 and thrust_spans[-1].y == frame:
+		thrust_spans[-1] = Vector2i(thrust_spans[-1].x, frame + 1)
+	else:
+		thrust_spans.append(Vector2i(frame, frame + 1))
 
 
 func fuel_ratio() -> float:
