@@ -25,10 +25,8 @@ position = Vector2(80, 120)
 initial_velocity = Vector2(20, 0)
 
 [node name="Planet" parent="." unique_id=1980543053 instance=ExtResource("3")]
+size_class = 2
 position = Vector2(620, 330)
-gravity_strength = 13500000.0
-gravity_radius_scale = 0.85
-body_radius = 56.0
 
 [node name="GravityViz" type="Node2D" parent="Planet" unique_id=862176140]
 script = ExtResource("4")

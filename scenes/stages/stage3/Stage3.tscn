@@ -27,21 +27,15 @@ position = Vector2(40, 560)
 initial_velocity = Vector2(12.5, 0)
 
 [node name="PlanetA" parent="." instance=ExtResource("3")]
+size_class = 0
 position = Vector2(330, 380)
-gravity_strength = 3600000.0
-gravity_min_dist = 60.0
-gravity_radius_scale = 0.7692
-body_radius = 44.0
 
 [node name="GravityViz" type="Node2D" parent="PlanetA"]
 script = ExtResource("4")
 
 [node name="PlanetB" parent="." instance=ExtResource("3b")]
+size_class = 0
 position = Vector2(800, 280)
-gravity_strength = 4500000.0
-gravity_min_dist = 60.0
-gravity_radius_scale = 0.8077
-body_radius = 48.0
 
 [node name="GravityViz" type="Node2D" parent="PlanetB"]
 script = ExtResource("4")

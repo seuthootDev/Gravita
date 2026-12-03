@@ -27,11 +27,8 @@ position = Vector2(90, 450)
 initial_velocity = Vector2(50, 0)
 
 [node name="Planet" parent="." instance=ExtResource("3")]
+size_class = 0
 position = Vector2(600, 240)
-gravity_strength = 2000000.0
-gravity_min_dist = 60.0
-gravity_radius_scale = 0.5
-body_radius = 45.0
 
 [node name="GravityViz" type="Node2D" parent="Planet"]
 script = ExtResource("4")
@@ -46,13 +43,11 @@ gap_len = 9.0
 width = 1.5
 
 [node name="Moon" parent="." instance=ExtResource("7")]
+size_class = 2
 orbit_target = NodePath("../Planet")
 orbit_radius = 190.0
 orbit_speed = 0.3
 phase_rad = 4.58159
-gravity_strength = 4000000.0
-gravity_radius = 150.0
-gravity_min_dist = 40.0
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(960, 360)

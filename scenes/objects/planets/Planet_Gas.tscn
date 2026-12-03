@@ -13,9 +13,6 @@ radius = 260.0
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("pg_script")
-gravity_strength = 2700000.0
-gravity_min_dist = 70.0
-body_radius = 46.0
 
 [node name="Sprite" type="Sprite2D" parent="."]
 scale = Vector2(0.4107, 0.4107)

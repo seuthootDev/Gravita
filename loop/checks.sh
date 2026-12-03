@@ -76,5 +76,15 @@ if done_task T1; then
   else pass "T1-deleted files absent"; fi
 fi
 
+# C10 — (T15b) stage scenes pick body size classes only; physics values and ring colors live in
+# scenes/core/BodyClass.gd. why: players learn "this size pulls this much" only if a class is the same
+# in every stage (human, 2026-12-03). MoonOrbit (orbit path line) may set its own dash_color.
+hits=$(awk 'FNR==1{node=""} /^\[node /{match($0,/name="[^"]*"/); node=substr($0,RSTART+6,RLENGTH-7)}
+  /^(gravity_strength|gravity_min_dist|gravity_radius_scale|gravity_radius|body_radius) = /{print FILENAME": "node": "$1}
+  /^dash_color = / && node!="MoonOrbit"{print FILENAME": "node": dash_color"}' scenes/stages/stage*/*.tscn)
+if [ -n "$hits" ]; then
+  bad "stage scene overrides body physics/ring color: $hits" "physics is fixed per size class (BodyClass.gd)"
+else pass "stage scenes use size classes only"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail

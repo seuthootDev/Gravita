@@ -44,15 +44,10 @@ b_path = NodePath("../WormholeB")
 
 [node name="BlackHole" parent="." instance=ExtResource("3")]
 position = Vector2(860, 360)
-gravity_strength = 2250000.0
-gravity_radius = 280.0
-gravity_min_dist = 80.0
 
 [node name="Planet" parent="." instance=ExtResource("3p")]
+size_class = 0
 position = Vector2(620, 390)
-gravity_strength = 2160000.0
-gravity_min_dist = 60.0
-body_radius = 46.0
 
 [node name="GravityViz" type="Node2D" parent="Planet"]
 script = ExtResource("4")

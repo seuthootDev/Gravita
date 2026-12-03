@@ -1,0 +1,49 @@
+class_name BodyClass
+extends RefCounted
+
+## 천체 크기 등급 = 고정 물리 (PLAN 게임 규칙, T15b). 물리 값과 중력장 링 색의 유일한 출처.
+## 스테이지는 등급만 고른다. 값을 덮어쓰지 않는다(loop/checks.sh C10).
+## 최대 가속 = strength / min_dist². 링 색: 약함 흰색 → 파랑 → 남색 → 보라(블랙홀).
+
+enum Size { SMALL, MEDIUM, LARGE }
+
+# body: 충돌·시각 반경, radius: 영향권, strength, min_dist, color/width: 링
+const PLANET := {
+	Size.SMALL: {"body": 40.0, "radius": 200.0, "strength": 2_700_000.0, "min_dist": 60.0,
+		"color": Color(0.55, 0.85, 1.0, 0.85), "width": 2.0},
+	Size.MEDIUM: {"body": 50.0, "radius": 240.0, "strength": 6_750_000.0, "min_dist": 60.0,
+		"color": Color(0.33, 0.55, 1.0, 0.92), "width": 2.5},
+	Size.LARGE: {"body": 62.0, "radius": 280.0, "strength": 13_500_000.0, "min_dist": 60.0,
+		"color": Color(0.45, 0.4, 1.0, 0.98), "width": 3.0},
+}
+
+const MOON := {
+	Size.SMALL: {"body": 10.0, "radius": 90.0, "strength": 400_000.0, "min_dist": 40.0,
+		"color": Color(0.9, 0.92, 0.96, 0.45), "width": 1.5},
+	Size.MEDIUM: {"body": 14.0, "radius": 110.0, "strength": 700_000.0, "min_dist": 40.0,
+		"color": Color(0.93, 0.95, 1.0, 0.65), "width": 1.75},
+	Size.LARGE: {"body": 18.0, "radius": 130.0, "strength": 1_100_000.0, "min_dist": 40.0,
+		"color": Color(1.0, 1.0, 1.0, 0.85), "width": 2.0},
+}
+
+const BLACK_HOLE := {"body": 24.0, "radius": 300.0, "strength": 18_000_000.0, "min_dist": 40.0,
+	"color": Color(0.71, 0.48, 1.0, 0.9), "width": 3.0}
+
+
+static func planet(size: int) -> Dictionary:
+	return PLANET[size]
+
+
+static func moon(size: int) -> Dictionary:
+	return MOON[size]
+
+
+## 중력장 링(GravityViz)에 등급 값을 넣는다.
+static func apply_viz(viz: Node, spec: Dictionary) -> void:
+	if viz == null:
+		return
+	viz.set("radius", spec["radius"])
+	viz.set("dash_color", spec["color"])
+	viz.set("width", spec["width"])
+	if viz is CanvasItem:
+		(viz as CanvasItem).queue_redraw()
