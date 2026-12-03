@@ -34,7 +34,8 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
   - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
   - 우주선은 `move_and_slide` 없이 `position += v*DT`. 막는 충돌체가 없기 때문이다.
-- 충돌·Goal은 Area2D `body_entered` → `stage.game_over(reason)` / `win()`. 결과는 `stage_cleared(star: bool, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
+- **충돌 판정(T15c, 관대함):** 위험물(층 2, 마스크 1)은 우주선 몸 `BodyCollision` = 선체 반경 `BodyClass.SHIP_HULL_RADIUS`(10)만 본다. Goal·별·웜홀은 우주선 자식 `Reach`(Area2D, 층 비트 `REACH_LAYER`=4, 반경 18)를 마스크 4 + `area_entered`로 본다(스크립트가 마스크를 넣으니 스테이지 Goal은 그대로 둔다). 천체 충돌 반경 = 그림 반경 × `BodyClass.HITBOX_SCALE`(0.85, 코드가 넣음). 장애물 프리팹 반경은 그림의 약 0.85로 tscn에 손으로 둔다. 판정 원 보기: `scenes/tests/HitboxDebug.tscn`.
+- 위험 → `stage.game_over(reason)`(Area2D `body_entered`), Goal → `win()`(`area_entered`). 결과는 `stage_cleared(star: bool, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
 - 별: `StarPickup.tscn`(Area2D, 물리 영향 없음) → `stage.collect_star()`(출발 전·결과 뒤 무시) → `star_collected`. `win()`이 `record_clear(id, star_collected, ratio)`. 실패·R(씬 재로드)이면 기록 없음. 스테이지당 1개.
 - HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
@@ -104,5 +105,5 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - 흐름: 시작(`startScreen/`) → 선택(`ui/StageSelect`) → 스테이지 → 클리어 패널(다음 / 마지막 칸(stage10)이면 엔딩 / 그 외 선택) → `ui/Ending` → 메뉴.
 - 선택 화면은 `SLOT_COUNT=10`칸(5칸 × 2줄), 칸 i의 id = `stage<i+1>`. 해금 = 앞 칸 `cleared`. `STAGES`(만든 스테이지만, ReplayRunner가 순회)에 없는 칸은 "준비 중". 새 스테이지는 `STAGES`에 항목을 넣고 `SLOT_NAMES`의 빈 이름을 채운다.
 - 메뉴·HUD 위젯은 `scenes/ui/UiKit.gd`(정적 헬퍼: label, button, style_button, box, icon, star_icon)로 만든다.
-- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 1차 저장 이전, 10칸, Stage1(씬의 별 획득)→Stage2, 마지막으로 만든 스테이지(`STAGES[-1]`) 별 획득·클리어 패널(10칸 전 "스테이지 선택", stage10이면 "엔딩 보기"), 엔딩 화면, 별 먹고 실패·R(Stage3 씬 별을 출발 위치로 옮겨 시험), 그리고 Stage3 준비 단계(소행성이 출발 전에도 움직임·Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)와 Stage3 출발 위상(한 주기 1848프레임 뒤 출발 = 바로 출발 결과, 위험 위상 390프레임 출발 = HAZARD, T13d)을 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
+- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 1차 저장 이전, 10칸, Stage1(씬의 별 획득)→Stage2, 마지막으로 만든 스테이지(`STAGES[-1]`) 별 획득·클리어 패널(10칸 전 "스테이지 선택", stage10이면 "엔딩 보기"), 엔딩 화면, 별 먹고 실패·R(Stage3 씬 별을 출발 위치로 옮겨 시험), 그리고 Stage3 준비 단계(소행성이 출발 전에도 움직임·Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)와 Stage3 출발 위상(한 주기 1848프레임 뒤 출발 = 바로 출발 결과, 위험 위상 348프레임 출발 = HAZARD, T13d·T15c)을 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
 - 개별 씬이 `change_scene_to_file`을 직접 호출하지 않는다.

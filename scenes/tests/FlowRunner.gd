@@ -94,10 +94,10 @@ func _ready() -> void:
 
 
 ## T13d: Stage3 소행성은 출발 전에도 움직이고 STAGE3_PERIOD_FRAMES마다 되풀이한다.
-## replay_mode로 해법을 0 / 한 주기 / 위험 위상(390)만큼 밀어 돌린다:
+## replay_mode로 해법을 0 / 한 주기 / 위험 위상(STAGE3_BAD_LAUNCH)만큼 밀어 돌린다:
 ## 한 주기 뒤 같은 위상에서 출발하면 바로 출발과 결과가 같고, 위험 위상에서 출발하면 소행성에 맞는다.
 const STAGE3_PERIOD_FRAMES := 1848
-const STAGE3_BAD_LAUNCH := 390
+const STAGE3_BAD_LAUNCH := 348  # T15c: 관대한 판정 뒤 위험 창 324~372의 가운데(옛 390)
 
 
 func _check_delayed_launch() -> void:
