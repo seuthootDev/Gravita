@@ -220,7 +220,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - **수용 기준:** `grep SIM_SPEED`가 코드에 0건, 리플레이 1~5 `all_win deterministic idle_fails all_star` true, FlowRunner ok=true, Stage 2·3 비행 스크린샷 자체 리뷰.
 - **마감:** (2026-12-03 사람 결정) 체크포인트 없이 T13d로 간다. 플레이 테스트 체크포인트는 T13d 끝에 둔다.
 
-### T13d. 움직이는 물체는 출발 전에도 움직인다 (소행성 포함) + 반복 운동 🧑
+### T13d. 움직이는 물체는 출발 전에도 움직인다 (소행성 포함) + 반복 운동 🔍
 - **사람 지시(2026-12-03):** 소행성도 출발 전에 움직이게 한다. **원래 움직이는 것들은 출발 전에도 계속 움직이고, 사용자가 출발 타이밍을 고르는 것**이 규칙이다. T13b의 "준비 단계에서 소행성 정지"를 되돌린다.
 - **게임 규칙(고정, ARCHITECTURE에도 적는다):** 모든 움직이는 물체(달·소행성·잔해·인공위성·웜홀 연출 등)는 frame 0부터 `launched`와 상관없이 움직인다. 우주선만 출발 전에 멈춰 있다.
 - **반복 운동:** 출발을 미루면 위험물이 화면 밖으로 사라져 버리면 안 된다. 직선 표류 물체(`DriftObstacle`)는 **주기적으로 되풀이**되게 한다(예: 화면 밖으로 나가면 시작점으로 돌아오는 주기 경로, 또는 왕복). 방법은 빌더가 고르고 이유를 적는다. 출발 전 모든 상호작용(충돌 등)은 지금처럼 무시한다.
@@ -228,7 +228,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - **다른 스테이지:** 1~5 중 표류 물체를 쓰는 곳이 있으면 같은 규칙을 적용한다. Stage 6~10도 이 규칙으로 만든다.
 - **문서:** `docs/tasks/T13d-moving.md`, ARCHITECTURE(규칙), PLAN 2차 공통 주의점 1 문구 확인, stage3.md, T13-playtest.md 정답 표.
 - **수용 기준:** 리플레이 1~5 `all_win deterministic idle_fails all_star` true, FlowRunner ok=true, 위 Stage 3 확인, 준비 단계 스크린샷 2장(출발 직후·한 주기 뒤) 자체 리뷰.
-- **마감:** 상태를 `CHECKPOINT: T13d 플레이 테스트 대기`로 바꾸고 `loop/STOP`을 만든다. 사람이 T13c 값(중력 ×0.225, Stage 1 Goal)과 T13d를 해 보고 INBOX에 적으면 T14로 간다(Stage 6~10은 이 값·규칙을 기준으로 만든다).
+- **마감:** (2026-12-03 사람 결정) 체크포인트 없이 T14로 간다. 사람이 T13c 값(중력 ×0.225, Stage 1 Goal)을 해 보고 승인했다. Stage 6~10은 이 값·규칙을 기준으로 만든다.
 
 ### T14–T18. Stage 6–10 (단원 1 후반)
 각 스테이지는 `docs/stages/stageN.md`, `_TEMPLATE.md`로 만든다. 위 "2차 스테이지 공통 수용 기준"을 따른다. 메커니즘 배치는 추천안이다. 탐색 결과에 따라 루프가 바꾸고 이유를 문서에 적는다.
