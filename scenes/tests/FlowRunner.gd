@@ -90,11 +90,16 @@ func _ready() -> void:
 	print("[FLOW] DONE ok=%s" % _ok)
 
 
-## T13b: Stage3은 준비 단계에서 오래(600프레임 = 10초) 기다렸다 출발해도 바로 출발한 것과 결과가 같아야 한다.
-## 소행성이 출발 전에 멈춰 있기 때문이다. replay_mode로 해법을 0 / 600프레임 뒤로 밀어 두 번 돌려 비교한다.
+## T13d: Stage3 소행성은 출발 전에도 움직이고 STAGE3_PERIOD_FRAMES마다 되풀이한다.
+## replay_mode로 해법을 0 / 한 주기 / 위험 위상(390)만큼 밀어 돌린다:
+## 한 주기 뒤 같은 위상에서 출발하면 바로 출발과 결과가 같고, 위험 위상에서 출발하면 소행성에 맞는다.
+const STAGE3_PERIOD_FRAMES := 1848
+const STAGE3_BAD_LAUNCH := 390
+
+
 func _check_delayed_launch() -> void:
 	var runs := []
-	for delay in [0, 600]:
+	for delay in [0, STAGE3_PERIOD_FRAMES, STAGE3_BAD_LAUNCH]:
 		_delay = delay
 		GameState.replay_mode = true
 		get_tree().node_added.connect(_on_node_added_delay)
@@ -115,9 +120,10 @@ func _check_delayed_launch() -> void:
 		runs.append(r)
 		print("[FLOW] stage3 delay=%d %s frames=%d fuel_left=%.3f asteroid_at_launch=%s" % [delay, r.res, r.frames, r.fuel, ast_before])
 	GameState.replay_mode = false
-	_check("stage3: launch after 10s wait == launch at once (asteroid waits)", runs[0].res == "WIN star=true"
+	_check("stage3: launch one period later == launch at once (same asteroid phase)", runs[0].res == "WIN star=true"
 		and runs[1].res == runs[0].res and runs[1].frames == runs[0].frames and is_equal_approx(runs[1].fuel, runs[0].fuel)
 		and runs[1].ast.is_equal_approx(runs[0].ast))
+	_check("stage3: launch at bad phase hits asteroid", runs[2].res == "FAIL(HAZARD)")
 
 
 var _delay := 0
@@ -155,8 +161,8 @@ func _check_prep_phase() -> void:
 		await get_tree().physics_frame
 		mover_at_f[st.frame] = mover.global_position
 	_key(KEY_SPACE, false)
-	_check("prep: world runs (frame advances), asteroid frozen until launch (T13b)", st.frame >= 40
-		and mover.global_position.is_equal_approx(mover_at_f.values()[0]) and mover.global_position.is_equal_approx(Vector2(867, 218)))
+	_check("prep: world runs (frame advances), asteroid moves before launch (T13d)", st.frame >= 40
+		and mover.global_position.x > mover_at_f.values()[0].x + 20.0)
 	_check("prep: ship stays, fuel full, not launched", ship.global_position == start and st.fuel_ratio() == 1.0 and not st.launched)
 	# 행성 몸체와 소행성에 겹쳐 두어도 실패하지 않는다.
 	ship.global_position = st.get_node("PlanetA").global_position

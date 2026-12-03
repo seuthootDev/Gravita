@@ -32,8 +32,6 @@ var sim_time := 0.0
 var frame := 0
 var finished := false
 var launched := false
-## 출발한 순간의 sim_time. 출발 전 정지 이동체(DriftObstacle.freeze_until_launch)가 쓴다.
-var launch_sim_time := 0.0
 ## 비행 중 StarPickup에 닿았는가. 먹은 채로 Goal에 닿아야 별이 기록된다.
 var star_collected := false
 var input: ThrustInput = ThrustInput.keyboard()
@@ -101,7 +99,6 @@ func launch() -> void:
 	if launched or finished:
 		return
 	launched = true
-	launch_sim_time = sim_time
 	ship.release()
 	stage_launched.emit()
 	# 출발 순간 이미 겹쳐 있던 Area(장애물·행성·Goal·웜홀)는 body_entered를 다시 보내지 않으므로 직접 알린다.
