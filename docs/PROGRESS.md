@@ -1,7 +1,7 @@
-# 진행 상황
+﻿# 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 처리 → T15c. 관대한 충돌 판정
+**다음 태스크:** T15d. HUD 수치 표시: 연료·속도 (+ 결과 패널 기록)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -24,7 +24,8 @@
 - [x] T14. Stage 6 — 반환점 — 2026-12-03
 - [x] T15. Stage 7 — 달맞이 — 2026-12-03
 - [x] T15b. 천체 크기 등급(S/M/L) 고정 물리 + 블랙홀 강화 + Stage 1~7 재설계 🧑 — 2026-12-03 (사람 승인)
-- [ ] T15c. 관대한 충돌 판정 🔍
+- [x] T15c. 관대한 충돌 판정 🔍 — 2026-12-03
+- [ ] T15d. HUD 수치 표시: 연료·속도 (+ 결과 패널 기록) 🔍
 - [ ] T16. Stage 8
 - [ ] T17. Stage 9
 - [ ] T18. Stage 10
@@ -33,13 +34,15 @@
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- 2026-12-03 T15b 완료(`docs/tasks/T15b-bodies.md`) → CHECKPOINT. 사람이 1~7을 해 보고 INBOX에 적으면 T16 Stage 8(블랙홀 근점 추진) + PLAN "2차 스테이지 공통 수용 기준".
-- **물리 = 등급 표 `scenes/core/BodyClass.gd` 한 곳.** 행성 S/M/L 최대 가속 750/1875/3750(영향권 200/240/280, 몸체 40/50/62), 위성 S/M/L 250/437/687, 블랙홀 11250(영향권 300, 코어 24). 스테이지는 `size_class`만 쓴다(C10이 덮어쓰기를 막음). 블랙홀이 이제 매우 세다 → Stage 8은 `max_speed` 상향 검토.
-- 해법(1~7): 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]`. Replay all true, FlowRunner ok=true.
-- **탐색 도구:** `tools/stage_sim/simb.py`(등급 표 값, 행성·위성·블랙홀·소행성·웜홀, 엔진과 1프레임 차) + `goalmapb.goalmap`(Goal 후보) + `evalb.summary/wins`. 이동체 타이밍은 `meta7g15.score`(출발 창 × 누르는 길이 여유). 표를 바꾸면 `simb.py` 상단 표도 바꾼다.
-- **배치 함정:** 영향권 점선이 오른쪽 아래 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게(Stage 1이 Large에서 Medium이 된 이유). Large(280)·블랙홀(300)은 화면 아래쪽에 두기 어렵다.
-- **연료 원칙 팁:** 적은 연료로 닿는 지름길이 있으면 Goal을 옮기기 전에 `fuel_seconds`를 줄여 최소 연료가 70%를 넘게 하는 방법도 있다(Stage 6).
-- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15). ReplayRunner 헤드리스는 `--quit-after 20000`. FlowRunner는 에디터 `project_run`(약 4.5분). 탐색 스크립트도 백그라운드로 돌리지 않는다.
+- 2026-12-03 T15c 완료(`docs/tasks/T15c-hitbox.md`, 우주선 판정은 이미 캡슐) → 다음 T15d HUD 수치(연료·속도), 그다음 T16 Stage 8(블랙홀 근점 추진).
+- **충돌 규약(T15c):** 위험물은 우주선 선체 캡슐(r5·길이 28)만, Goal·별·웜홀은 우주선 `Reach`(Area2D 층 비트 4, 반경 18)를 `area_entered`로 본다. 천체 충돌 = 그림 × `BodyClass.HITBOX_SCALE` 0.85. 새 유리한 Area는 `collision_mask = BodyClass.REACH_LAYER` + `area_entered`. 판정 보기 `scenes/tests/HitboxDebug.tscn`.
+- **시뮬 주의:** `tools/stage_sim/simb.py`는 옛 판정(우주선 원 18 + 그림 반경)이다. T16 탐색 전에 위험 = 캡슐(근사: 원 5 + 축 ±9) vs 그림×0.85, Goal·별·웜홀 = 18 + 반경으로 맞춘다.
+- **물리 = 등급 표 `scenes/core/BodyClass.gd` 한 곳.** 행성 S/M/L 최대 가속 750/1875/3750(영향권 200/240/280, 몸체 40/50/62), 위성 S/M/L 250/437/687, 블랙홀 11250(영향권 300, 코어 24). 스테이지는 `size_class`만(C10). Stage 8은 `max_speed` 상향 검토.
+- 해법(1~7): 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]`. Replay all true, FlowRunner ok=true(Stage3 위험 위상 348).
+- **탐색 도구:** `simb.py` + `goalmapb.goalmap` + `evalb.summary/wins`, 이동체 타이밍 `meta7g15.score`. 표를 바꾸면 `simb.py` 상단 표도 바꾼다.
+- **배치 함정:** 영향권 점선이 오른쪽 아래 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게. Large(280)·블랙홀(300)은 화면 아래쪽에 두기 어렵다.
+- **연료 원칙 팁:** 적은 연료 지름길이 있으면 Goal을 옮기기 전에 `fuel_seconds`를 줄여 최소 연료가 70%를 넘게(Stage 6).
+- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15). ReplayRunner 헤드리스는 `--quit-after 20000`. FlowRunner는 에디터 `project_run`(약 4.5분).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - (없음)
@@ -55,3 +58,4 @@
 - [T15b] Stage 4는 이제 바로 밀어도 깨진다("기다렸다 가장자리에서 민다" 교훈 약화). 플레이 테스트 결과에 따라 Goal 재배치.
 - [T15b] Stage 7 달 궤도선(200)이 Small 행성 영향권(200)과 겹쳐 잘 안 보인다.
 - [T15b] T16 탐색 스크립트(`tools/stage_sim/goalmap8.py`, `meta8.py`, `sim8.py`, `win8.py`, 옛 값, 미추적)를 지우려 했으나 권한이 막았다. 사람이 지워 주세요.
+- [T15c] Stage3 소행성 위험 창이 관대한 판정으로 약 1초×2(주기 1848프레임 중)로 좁아졌다. 위협감이 약하면 소행성 크기·경로 조정 검토.

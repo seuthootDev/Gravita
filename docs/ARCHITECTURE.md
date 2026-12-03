@@ -34,7 +34,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
   - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
   - 우주선은 `move_and_slide` 없이 `position += v*DT`. 막는 충돌체가 없기 때문이다.
-- **충돌 판정(T15c, 관대함):** 위험물(층 2, 마스크 1)은 우주선 몸 `BodyCollision` = 선체 반경 `BodyClass.SHIP_HULL_RADIUS`(10)만 본다. Goal·별·웜홀은 우주선 자식 `Reach`(Area2D, 층 비트 `REACH_LAYER`=4, 반경 18)를 마스크 4 + `area_entered`로 본다(스크립트가 마스크를 넣으니 스테이지 Goal은 그대로 둔다). 천체 충돌 반경 = 그림 반경 × `BodyClass.HITBOX_SCALE`(0.85, 코드가 넣음). 장애물 프리팹 반경은 그림의 약 0.85로 tscn에 손으로 둔다. 판정 원 보기: `scenes/tests/HitboxDebug.tscn`.
+- **충돌 판정(T15c, 관대함):** 위험물(층 2, 마스크 1)은 우주선 몸 `BodyCollision` = 선체 **캡슐**(`BodyClass.SHIP_HULL_*`, 반지름 5·길이 28, 앞코-꼬리 축, 우주선 회전을 따라감)만 본다. Goal·별·웜홀은 우주선 자식 `Reach`(Area2D, 층 비트 `REACH_LAYER`=4, 반경 18)를 마스크 4 + `area_entered`로 본다(스크립트가 마스크를 넣으니 스테이지 Goal은 그대로 둔다). 천체 충돌 반경 = 그림 반경 × `BodyClass.HITBOX_SCALE`(0.85, 코드가 넣음). 장애물 프리팹 반경은 그림의 약 0.85로 tscn에 손으로 둔다. 판정 보기: `scenes/tests/HitboxDebug.tscn`(`stage_path`로 스테이지 선택).
 - 위험 → `stage.game_over(reason)`(Area2D `body_entered`), Goal → `win()`(`area_entered`). 결과는 `stage_cleared(star: bool, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
 - 별: `StarPickup.tscn`(Area2D, 물리 영향 없음) → `stage.collect_star()`(출발 전·결과 뒤 무시) → `star_collected`. `win()`이 `record_clear(id, star_collected, ratio)`. 실패·R(씬 재로드)이면 기록 없음. 스테이지당 1개.
 - HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
