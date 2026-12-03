@@ -1,7 +1,7 @@
 # Gravita
 
 연료가 부족한 우주선을 행성·위성·블랙홀의 중력에 태워 목표 지점까지 보내는 2D 물리 퍼즐 게임입니다. Godot 4.7로 만듭니다.
-**조작:** `Space` 추진 · `R` 재시작 · `Esc` 메뉴
+**조작:** `Enter` 출발 · `Space` 추진 · `R` 재시작 · `Esc` 메뉴 (Enter 출발은 T10부터)
 
 ## 자율 개발 루프
 한 바퀴마다 **새 headless Claude Code 세션**을 열고, `loop/PROMPT.md`를 따라 태스크 하나를 처리합니다. 바퀴 사이에 대화는 이어지지 않습니다. 기억은 파일에만 남습니다.
@@ -34,6 +34,7 @@ git log --oneline -10                           # 바퀴별 커밋
 | 상황 | PROGRESS 상태 | 사람이 할 일 |
 |---|---|---|
 | ⛳ 에셋 체크포인트 완료 (에셋만 사람이 고름, 나머지는 루프가 스크린샷 리뷰 후 추천안으로 진행) | `CHECKPOINT: T<n> 승인 대기` | 결과 확인. 수정할 점은 INBOX에 적고, 상태를 `ACTIVE`로 바꾼 뒤 STOP 삭제 |
+| 🧑 플레이 테스트 체크포인트 | `CHECKPOINT: T<n> 플레이 테스트 대기` | 직접 플레이하고 결과를 INBOX에 적은 뒤, 상태를 `ACTIVE`로 바꾸고 STOP 삭제 |
 | 같은 문제로 2번 실패 / 에디터 미연결 | `BLOCKED: <이유>` | 원인 해결 후 상태 `ACTIVE`, STOP 삭제 |
 | 바퀴가 연속 2번 비정상 종료 | (변경 없음) | `logs/` 확인 |
 | 전체 완료 | `DONE` | — |
@@ -51,7 +52,7 @@ git log --oneline -10                           # 바퀴별 커밋
 | `loop/PROMPT.md` | 루프 지시서 (합격 기준, 읽을 문서, 규칙+근거, 순서, 커밋, QA) |
 | `loop/loop.ps1`, `loop/env.ps1` | 루프 본체, 설정 |
 | `loop/checks.sh` | 기계 검사 |
-| `docs/PLAN.md` | 전체 계획 (T0~T9) |
+| `docs/PLAN.md` | 전체 계획 (1차 T0~T9 완료, 2차 T10~T21) |
 | `docs/PROGRESS.md` | 진행 상태, HANDOFF, BACKLOG |
 | `docs/feedback/INBOX.md` | 사람 → 루프 지시 |
 | `docs/ARCHITECTURE.md`, `docs/ASSETS.md` | 코드 규약, SVG 아트 가이드 |

@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** 없음 — PLAN T0~T9 완료. 다음 목표는 사람이 INBOX/PLAN으로 정한다
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** T10. 준비 단계 + 출발 버튼 + 스테이지별 속도 상한
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -14,20 +14,30 @@
 - [x] T7. Stage 4 — 사건의 지평선 — 2026-12-01
 - [x] T8. Stage 5 — 웜홀 릴레이 — 2026-12-01
 - [x] T9. 마감 QA 🔍 — 2026-12-01
+- [ ] T10. 준비 단계 + 출발 버튼 + 스테이지별 속도 상한 🔍
+- [ ] T11. 별 1개 + 저장 형식 + 화면 (10칸) 🔍
+- [ ] T12. Stage 1~5 별 배치 + 문서 정리
+- [ ] T13. 사람 플레이 테스트 준비 🧑
+- [ ] T14. Stage 6
+- [ ] T15. Stage 7
+- [ ] T16. Stage 8
+- [ ] T17. Stage 9
+- [ ] T18. Stage 10
+- [ ] T19. 아이템 코어
+- [ ] T20. 아이템 사용 화면 🔍
+- [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- T9 완료 → PLAN 전체 완료(상태 DONE). 루프가 다시 돌지 않게 `loop/STOP`을 만들었다(커밋 안 함).
-- 결과 문서 `docs/tasks/T9-qa.md`: 흐름 스크린샷 체크리스트, BACKLOG 분류표, 리뷰.
-- Stage3 소행성 (867,218)→(53,-22): Goal 진입로를 가로지른다. 해법 [28,98] 그대로. danger 링 추가(프리팹, 새 에셋 `hazard_ring.svg` — 2026-12-03 승인).
-- FlowRunner가 Stage5→엔딩과 진행도 유지(`[FLOW] persisted ...`)까지 본다. 회귀: ReplayRunner 5개 WIN, FlowRunner ok=true.
-- SaveFlow 오토로드 제거·saveflow_lite 비활성. 애드온 폴더는 2026-12-03 사람 지시로 삭제.
-- ⚠ 에디터가 켜진 동안 헤드리스 `--import`(에디터 모드)를 돌리지 마라 — godot-ai MCP 서버가 죽었다. 새 에셋은 MCP `filesystem_manage(op="reimport")`. 죽었으면 T9 문서 "알려진 한계"의 uvx 명령으로 다시 띄운다.
-- 헤드리스 게임 실행(`--path . res://...tscn`)은 문제없다.
-- 다음 목표 후보(사람 결정): 소행성 타이밍 체감 플레이 테스트, 사운드(범위 밖), 6번째 이후 스테이지.
+- 2026-12-03 사람 세션: 2차 목표 확정. 원본 설계 `docs/superpowers/specs/2026-12-03-gravita-roadmap-design.md`, 태스크는 PLAN "2차 목표 태스크"(T10~T21).
+- 핵심 변경: 준비 단계(Enter 출발, 세계는 계속 움직임), 별 1개(연료 비율 별 폐지), Stage 6~10(연료 부족·블랙홀 가속), 아이템(Stage 10 보상).
+- T10 기준 수치(Stage 1~5 리플레이): stage1 149/0.52 · stage2 131/0.37 · stage3 160/0.22 · stage4 212/0.45 · stage5 199/0.44 (2026-12-03 Movie Maker 녹화로 재확인).
+- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
+- 새 체크포인트 🧑(PROMPT ③-11): T13에서 사람 플레이 테스트를 위해 멈춘다.
+- SaveFlow 애드온 폴더 삭제됨, `hazard_ring.svg` 승인됨(2026-12-03).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - (없음) — [T9] `hazard_ring.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
 - (T9에서 모두 분류함 — `docs/tasks/T9-qa.md` "BACKLOG 분류")
-- [T9] Stage3 소행성 회피 타이밍(출발 0.3초 차)을 사람이 체감할 수 있는지 플레이 테스트.
+- [T9] Stage3 소행성 회피 타이밍 체감 → T13 플레이 테스트 항목으로 옮김.
