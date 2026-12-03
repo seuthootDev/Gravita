@@ -19,8 +19,9 @@
 - **검증 방법:** `grep SIM_SPEED` 코드 0건 → checks.sh → ReplayRunner `all_win deterministic idle_fails all_star` true, 연료 사용 40~85% → FlowRunner(에디터) ok=true → Stage 2·3 비행 스크린샷 직접 리뷰. Stage 2·3 해법 창 ≥ 약 24프레임(0.4초).
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- 스크린샷: (작성 예정)
-- 검토한 대안 → 추천안 → 이유:
+- 스크린샷: [Stage 1 준비 화면](../screenshots/T13c-physics.png). FlowRunner 중 Stage 3·5 화면도 직접 봄(테두리·겹침·글자 잘림 없음).
+- Stage 1 Goal 위치: 행성 왼쪽 아래(반 바퀴, 옛 위치) / 오른쪽 위 영향권 안 / **오른쪽 위 영향권 밖 (880,260)** → 추천안: 영향권 밖. 이유: 사람 지시(살짝 휨), Goal이 점선과 겹치지 않아 "중력권을 지나 휘어 들어간다"가 화면에서 읽힌다. 창이 넓어(140프레임 이상이면 WIN) 튜토리얼에 맞다.
+- 영향권 340 유지 / **221로 축소** → 추천안: 축소. 340이면 90° 넘게 꺾여 행성 아래로 떨어진다(살짝 휨이 불가).
 
 ## 구현 결과 (마감 시 작성)
 - **만든 것·바꾼 것:** `SIM_SPEED`·`SIM_DT` 삭제(시뮬 = `DT` 1/60). 값 직접 환산. Stage 1 Goal 이동·영향권 축소·별 이동·해법, Stage 3 해법. Stage 2·4·5는 해법 그대로 WIN. 탐색은 엔진 헤드리스 임시 씬(격자, 지움).
@@ -40,5 +41,5 @@
 - **해법:** S1 `[40,220]` 60% · S2 `[56,208]` 63% · S3 `[66,192]` 70% · S4 `[324,390]` 55% · S5 `[312,392]` 56% (연료 사용). 창은 stage1·2·3.md T13c 줄.
 - **ReplayRunner(헤드리스):** WIN 241/0.40 · 264/0.37 · 343/0.30 · 428/0.45 · 398/0.44, 모두 star=true, `DONE all_win=true deterministic=true idle_fails=true all_star=true`. 메커니즘 끄기(S1 행성, S2 달, S3 A·B, S4 BH, S5 웜홀) 모두 실패.
 - **스크린샷:** `docs/screenshots/T13c-physics.png`
-- **DoD:** (아래 마감 때 채움)
+- **DoD (2026-12-03 마감 바퀴):** checks PASS · ReplayRunner(헤드리스) `all_win deterministic idle_fails all_star` true · FlowRunner(에디터) `DONE ok=true`(stage3 600프레임 지연 출발 = 바로 출발) · 스크린샷 직접 리뷰 ✓ · game 로그 에러 0. editor 로그에 `loop_sync` star_pickup.svg 로드 실패 1줄(재임포트 중 일시, 게임 화면 정상 → BACKLOG).
 - **알려진 한계·BACKLOG로 보낸 것:** `tools/stage_sim/*.py`의 물리 상수는 1차 값 그대로다(DT만 1/60). 엔진 헤드리스 탐색을 쓴다.
