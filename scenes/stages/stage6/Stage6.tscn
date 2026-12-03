@@ -16,9 +16,9 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage6"
 display_name = "Stage 6 — 반환점"
-fuel_seconds = 2.5
+fuel_seconds = 2.0
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(36, 156)
+solution_thrust = PackedInt32Array(100, 204)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(90, 120)
