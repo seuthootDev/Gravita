@@ -20,7 +20,7 @@
 - 결과 문서 `docs/tasks/T9-qa.md`: 흐름 스크린샷 체크리스트, BACKLOG 분류표, 리뷰.
 - Stage3 소행성 (867,218)→(53,-22): Goal 진입로를 가로지른다. 해법 [28,98] 그대로. danger 링 추가(프리팹, 새 에셋 `hazard_ring.svg` — 2026-12-03 승인).
 - FlowRunner가 Stage5→엔딩과 진행도 유지(`[FLOW] persisted ...`)까지 본다. 회귀: ReplayRunner 5개 WIN, FlowRunner ok=true.
-- SaveFlow 오토로드 제거·saveflow_lite 비활성. 애드온 폴더는 남겼다(삭제는 사람 판단).
+- SaveFlow 오토로드 제거·saveflow_lite 비활성. 애드온 폴더는 2026-12-03 사람 지시로 삭제.
 - ⚠ 에디터가 켜진 동안 헤드리스 `--import`(에디터 모드)를 돌리지 마라 — godot-ai MCP 서버가 죽었다. 새 에셋은 MCP `filesystem_manage(op="reimport")`. 죽었으면 T9 문서 "알려진 한계"의 uvx 명령으로 다시 띄운다.
 - 헤드리스 게임 실행(`--path . res://...tscn`)은 문제없다.
 - 다음 목표 후보(사람 결정): 소행성 타이밍 체감 플레이 테스트, 사운드(범위 밖), 6번째 이후 스테이지.
@@ -30,5 +30,4 @@
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
 - (T9에서 모두 분류함 — `docs/tasks/T9-qa.md` "BACKLOG 분류")
-- [T9] `addons/saveflow_lite`, `addons/saveflow_core` 폴더 삭제 여부(비활성 상태).
 - [T9] Stage3 소행성 회피 타이밍(출발 0.3초 차)을 사람이 체감할 수 있는지 플레이 테스트.
