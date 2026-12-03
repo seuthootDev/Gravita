@@ -21,11 +21,11 @@ world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(36, 156)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(200, 120)
+position = Vector2(90, 120)
 initial_velocity = Vector2(50, 0)
 
 [node name="Planet" parent="." instance=ExtResource("3")]
-position = Vector2(620, 330)
+position = Vector2(510, 330)
 gravity_strength = 14000000.0
 gravity_min_dist = 70.0
 gravity_radius_scale = 1.15
@@ -35,7 +35,7 @@ body_radius = 60.0
 script = ExtResource("4")
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(580, 560)
+position = Vector2(470, 560)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -46,7 +46,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(744, 345)
+position = Vector2(634, 345)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

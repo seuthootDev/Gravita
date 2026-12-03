@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T14. Stage 6
+**다음 태스크:** T15. Stage 7
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -21,7 +21,7 @@
 - [x] T13b. 전체 속도 0.5배 + Stage3 소행성 준비 단계 정지 🔍 — 2026-12-03
 - [x] T13c. 물리 값 직접 조정 (SIM_SPEED 제거) + 중력 추가 약화 + Stage 1~5 재조정 — 2026-12-03
 - [x] T13d. 움직이는 물체는 출발 전에도 움직인다 + 반복 운동 🔍 — 2026-12-03
-- [ ] T14. Stage 6
+- [x] T14. Stage 6 — 반환점 — 2026-12-03
 - [ ] T15. Stage 7
 - [ ] T16. Stage 8
 - [ ] T17. Stage 9
@@ -31,14 +31,14 @@
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- 2026-12-03 T13d 완료(체크포인트 없음, 사람 결정). 다음은 T14 Stage 6: PLAN "2차 스테이지 공통 수용 기준"(연료 70~95%, 중력 끄면 실패, launch_frame 해법) + T13c 값(추진 130, 상한 410, 중력 1차 ×0.225).
-- **이동체 규칙:** 모든 이동체는 frame 0부터 절대 `sim_time`으로 움직인다(출발과 무관). 직선 표류는 `DriftObstacle.drift_period`(초)·`drift_phase`로 되풀이, 경로 양 끝은 화면 밖. 플레이어가 출발 위상을 고른다. 6~10도 이 규칙.
-- Stage3: 소행성 2개가 Goal 앞 차선 y=175를 40px/s, 주기 30.8초(1848프레임). 위험 출발 L 360~438·1284~1362. 해법 그대로 `launch_frame` 0 `[66,192]`.
-- 해법(1~5): 1 `[40,220]` 2 `[56,208]` 3 `[66,192]` 4 `[324,390]` 5 `[312,392]`. Replay all true. FlowRunner ok=true(에디터 약 4.5분).
-- **출발 위상 스캔 방법:** 임시 씬에서 스테이지를 instantiate → `solution_thrust`·`launch_frame`에 L을 더해 add_child → 결과 출력. 콘솔 exe `--headless --fixed-fps 60`으로 주기 전체를 몇 분 안에 훑는다. 임시 씬은 `scenes/tests/_tmp/`에 두고 커밋 전에 지운다.
-- **에디터 동기화 함정(T13d):** 스크립트에 export를 새로 넣고 같은 바퀴에 씬 값으로 쓰면 에디터 메모리의 값이 0으로 남을 수 있다. `node_get_properties`로 확인하고, 틀리면 `touch <씬.tscn>` → 3초 뒤 다시 확인(loop_sync가 다시 읽는다). `scene_open` 재열기로는 안 풀렸다.
-- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15). ReplayRunner 헤드리스는 `--quit-after 20000`.
-- Python `tools/stage_sim` 상수는 1차 값이다. 엔진 헤드리스 탐색이 더 정확하다.
+- 2026-12-03 T14 Stage 6 "반환점" 완료(`docs/stages/stage6.md`). 다음은 T15 Stage 7(달 위상 기다렸다 출발, PLAN T14–T18 표) + PLAN "2차 스테이지 공통 수용 기준"(연료 70~95%, 중력 끄면 실패, launch_frame 해법).
+- Stage 6: 가스 행성 반 바퀴, 연료 2.5초, 해법 `[36,156]` 80%. 창 = 시작 21~57 × 길이 105~(연료 바닥). 넓은 창 비결 = **추진하면서 중력권에 들어가게** 배치.
+- 해법(1~6): 1 `[40,220]` 2 `[56,208]` 3 `[66,192]` 4 `[324,390]` 5 `[312,392]` 6 `[36,156]`. Replay all true. FlowRunner는 이제 `STAGES[-1]`(마지막으로 만든 스테이지)로 클리어 패널을 검사한다 → 새 스테이지 해법이 별을 먹어야 FlowRunner도 통과.
+- **이동체 규칙:** 모든 이동체는 frame 0부터 절대 `sim_time`으로 움직인다(출발과 무관). Stage 7은 달 위상 = 출발 타이밍이므로 `launch_frame`을 0이 아닌 값으로 두고, 한 공전 주기 뒤 같은 위상 출발이 같은 결과인지 확인한다(T13d Stage3 방식).
+- **탐색 방법:** `tools/stage_sim/sim6.py`(T13c 값, 행성만 — 달은 추가 필요)로 레이아웃 → 엔진 임시 씬(`scenes/tests/_tmp/`, instantiate 후 `solution_thrust` 바꿔 add_child, 콘솔 exe `--headless --fixed-fps 60`)으로 격자 확정 → 임시 씬 지움.
+- **배치 함정:** 중력권 점선이 오른쪽 아래 "출발" 패널(x 690~1128, y 570~632)·왼쪽 아래 조작 안내를 지나지 않게. 비행 중 스크린샷은 임시 씬에서 해법 리플레이를 N프레임에 `set_physics_process(false)`로 멈춰 찍는다.
+- **에디터 동기화 함정(T13d):** export를 새로 넣고 같은 바퀴에 씬 값으로 쓰면 에디터 값이 0으로 남을 수 있다 → `node_get_properties` 확인, 틀리면 `touch <씬>` 3초 뒤 재확인.
+- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15). ReplayRunner 헤드리스는 `--quit-after 20000`. FlowRunner는 에디터 `project_run`(약 4.5분).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - (없음)
