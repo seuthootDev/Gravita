@@ -215,6 +215,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - **Stage 1~5 재조정:** 중력이 추진 대비 약해져 궤도 모양이 바뀐다. 스테이지마다 핵심 아이디어(stageN.md 설계 절)와 별 위치 의도는 지키되, 해법·`launch_frame`·필요하면 천체/Goal/별 위치·영향권을 시뮬로 다시 맞춘다. 
   - 1~5 수용 기준은 그대로: 해법 연료 40~85%, 메커니즘 "끄면 실패", IDLE 실패, 리플레이 WIN + star.
   - 타이밍 허용 폭: Stage 2·3 해법 창이 T13b 수준(실제 시간 약 0.4초) 이상이어야 한다. 태스크 문서에 창 크기를 적는다.
+  - **Stage 1 Goal 이동(사람 지시 2026-12-03):** 지금 Goal(543,552)은 행성(620,330) 왼쪽 아래라 거의 반 바퀴를 돌아야 해서 어렵다. Goal을 **행성 오른쪽 위**로 옮겨 **살짝만 휘면** 들어가게 한다(궤도가 꺾이는 각도 약 20~45°). 첫 스테이지이므로 해법 창을 넉넉히(Stage 2·3보다 넓게). 중력을 끄면 실패해야 한다는 기준은 유지한다. 별도 새 경로 위로 옮긴다. stage1.md 설계 절을 고친다.
 - **문서:** `docs/tasks/T13c-physics.md`, ARCHITECTURE(SIM_SPEED 설명 제거, 기준 값), stage1~5.md, T13-playtest.md 정답 표, ASSETS 영향 없음.
 - **수용 기준:** `grep SIM_SPEED`가 코드에 0건, 리플레이 1~5 `all_win deterministic idle_fails all_star` true, FlowRunner ok=true, Stage 2·3 비행 스크린샷 자체 리뷰.
 - **마감:** 상태를 `CHECKPOINT: T13c 플레이 테스트 대기`로 바꾸고 `loop/STOP`을 만든다. 사람이 새 체감을 확인하고 INBOX에 적으면 T14로 간다(Stage 6~10은 이 값을 기준으로 만든다).
