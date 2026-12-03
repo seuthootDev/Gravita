@@ -9,8 +9,11 @@ enum Size { SMALL, MEDIUM, LARGE }
 
 ## 관대한 충돌(T15c): 위험 판정은 그림이 확실히 겹칠 때만. 천체 충돌 반경 = 그림 반경 × HITBOX_SCALE.
 const HITBOX_SCALE := 0.85
-## 우주선 선체(위험물이 보는 몸) 반경. 그림 38×24 중 몸통 중심부.
-const SHIP_HULL_RADIUS := 10.0
+## 우주선 선체(위험물이 보는 몸) = 캡슐(사람 결정 2026-12-03). 축 = 앞코-꼬리(우주선 회전을 따라감).
+## 선체 그림(0.6배)은 x -13.8~17.4, y ±5.7 → 살짝 작게: 반지름 5, 전체 길이 28, 중심 x +1.5(앞코 쪽).
+const SHIP_HULL_RADIUS := 5.0
+const SHIP_HULL_LENGTH := 28.0
+const SHIP_HULL_OFFSET_X := 1.5
 ## 우주선 Reach(Goal·별·웜홀이 보는 Area, 층 비트 4) 반경. 유리한 판정이라 줄이지 않는다(T15c 전 몸 반경과 같다).
 const SHIP_REACH_RADIUS := 18.0
 const REACH_LAYER := 4

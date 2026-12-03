@@ -25,8 +25,18 @@ func _ready() -> void:
 	rotation = 0.0
 	fuel_remaining = fuel_max
 	_booster_base_scale = booster_sprite.scale
-	_set_circle($BodyCollision, BodyClass.SHIP_HULL_RADIUS)
+	_set_hull_capsule($BodyCollision)
 	_set_circle($Reach/ReachShape, BodyClass.SHIP_REACH_RADIUS)
+
+
+## 선체 캡슐: CapsuleShape2D는 세로(y)축이라 90° 돌려 앞코-꼬리(x)축에 맞춘다.
+func _set_hull_capsule(col: CollisionShape2D) -> void:
+	var cap := CapsuleShape2D.new()
+	cap.radius = BodyClass.SHIP_HULL_RADIUS
+	cap.height = BodyClass.SHIP_HULL_LENGTH
+	col.shape = cap
+	col.position = Vector2(BodyClass.SHIP_HULL_OFFSET_X, 0.0)
+	col.rotation = PI / 2.0
 
 
 func _set_circle(col: CollisionShape2D, r: float) -> void:
