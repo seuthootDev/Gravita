@@ -28,5 +28,5 @@
 - **만든 것·바꾼 것:** `StageBase.gd` 시도 기록(`launched_at_frame`, `thrust_spans: Array[Vector2i]` 절대 프레임 [start,end), `peak_speed`). 구간은 연료가 실제로 탄 프레임만. `HUD.gd` `_fuel_num`·`_info` 라벨(`_hud_label` = 외곽선), `_attempt_box()`(클리어·실패 공용).
 - **튜닝 값·수치:** 연료 바 180×14, 수치 15px `hull` 0.75(연료 25% 미만이면 `danger`), 외곽선 5. 부스터 구간 최대 3개 + "외 N회". 시간 = `frame × DT`(실시간 아님).
 - **스크린샷:** `docs/screenshots/T15d-hud-numbers.png` 외 2장(위).
-- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 1~7 all true ✓ · 회귀 FlowRunner (아래)
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 1~7 all true ✓ · 회귀 FlowRunner ok=true ✓ (에디터 로그는 기존 BACKLOG `loop_sync` star_pickup 1줄뿐)
 - **알려진 한계·BACKLOG로 보낸 것:** 새 스테이지는 우주선 출발 위치를 HUD 영역(x<370, y<100) 밖에 둔다(ARCHITECTURE).
