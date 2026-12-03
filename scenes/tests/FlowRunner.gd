@@ -134,6 +134,7 @@ func _check_prep_phase() -> void:
 	_key(KEY_ENTER, false)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	_check("enter key launches", st2.launched)
 	st2.launch()
 	_check("enter: launched once", st2.launched and launches[0] == 1 and st2.ship.velocity.length() > 0.0)
 	# 출발 순간 행성 몸체에 겹쳐 있으면 바로 실패한다(겹침 재통지).

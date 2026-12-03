@@ -71,22 +71,26 @@ func _build_hud() -> void:
 
 # --- 준비 단계 ---------------------------------------------------------------
 
-## 화면 아래 가운데: "Enter: 출발" 안내 + "출발" 버튼. 출발하면 지운다.
+## 화면 오른쪽 아래: 준비 안내 + "출발" 버튼. 출발하면 지운다.
+## 가운데 아래는 Stage1·5 Goal을 가린다(T10 리뷰). 오른쪽 아래 모서리는 Stage 1~5 모두 비어 있다.
 func _build_prep() -> void:
-	_prep = CenterContainer.new()
-	_prep.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_prep.offset_top = -132
-	_prep.offset_bottom = -64
-	_prep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_prep)
 	var pc := PanelContainer.new()
+	_prep = pc
+	pc.anchor_left = 1.0
+	pc.anchor_right = 1.0
+	pc.anchor_top = 1.0
+	pc.anchor_bottom = 1.0
+	pc.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	pc.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	pc.offset_right = -24
+	pc.offset_bottom = -16
+	add_child(pc)
 	var sb := _box(Color(C_INK, 0.82), Color(C_GOAL, 0.6), 2, 12)
 	sb.content_margin_left = 22
 	sb.content_margin_right = 12
 	sb.content_margin_top = 10
 	sb.content_margin_bottom = 10
 	pc.add_theme_stylebox_override("panel", sb)
-	_prep.add_child(pc)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
 	pc.add_child(row)

@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T10. 준비 단계 + 출발 버튼 + 스테이지별 속도 상한
+**다음 태스크:** T11. 별 1개 + 저장 형식 + 화면 (10칸)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -14,7 +14,7 @@
 - [x] T7. Stage 4 — 사건의 지평선 — 2026-12-01
 - [x] T8. Stage 5 — 웜홀 릴레이 — 2026-12-01
 - [x] T9. 마감 QA 🔍 — 2026-12-01
-- [ ] T10. 준비 단계 + 출발 버튼 + 스테이지별 속도 상한 🔍
+- [x] T10. 준비 단계 + 출발 버튼 + 스테이지별 속도 상한 🔍 — 2026-12-03
 - [ ] T11. 별 1개 + 저장 형식 + 화면 (10칸) 🔍
 - [ ] T12. Stage 1~5 별 배치 + 문서 정리
 - [ ] T13. 사람 플레이 테스트 준비 🧑
@@ -28,12 +28,13 @@
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- 2026-12-03 사람 세션: 2차 목표 확정. 원본 설계 `docs/superpowers/specs/2026-12-03-gravita-roadmap-design.md`, 태스크는 PLAN "2차 목표 태스크"(T10~T21).
-- 핵심 변경: 준비 단계(Enter 출발, 세계는 계속 움직임), 별 1개(연료 비율 별 폐지), Stage 6~10(연료 부족·블랙홀 가속), 아이템(Stage 10 보상).
-- T10 기준 수치(Stage 1~5 리플레이): stage1 149/0.52 · stage2 131/0.37 · stage3 160/0.22 · stage4 212/0.45 · stage5 199/0.44 (2026-12-03 Movie Maker 녹화로 재확인).
+- 2026-12-03 T10 완료: 준비 단계 + Enter/"출발" 버튼 + `launch_frame`·`max_speed` export. 상세 `docs/tasks/T10-launch.md`.
+- 리플레이 수치 1차와 동일(149/131/160/212/199), FlowRunner에 준비 단계 검사 추가(`ok=true`).
+- T11 할 일: 별 1개 오브젝트 + 저장 형식(`cleared/star/best_fuel`) + 선택 화면 10칸. 원본 설계 `docs/superpowers/specs/2026-12-03-gravita-roadmap-design.md` 6절 "별 1개"·"스테이지 수 확장".
+- T11 주의: `star_thresholds`·`stars_for()`·`stage_cleared(stars, ...)`·`UiKit.star_row`·FlowRunner `get_stars`가 1~3성 전제다. 함께 바꾼다. 별 Area는 출발 전 `win()`처럼 무시해야 한다(`launched` 확인).
+- 별 SVG는 새 에셋 → 승인 스타일로 만들고 "에셋 선택 대기"에 올린다.
+- HUD 준비 패널은 오른쪽 아래. Stage 6~10은 Ship·Goal을 그 모서리(x>690, y>570)에 두지 않는다.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
-- 새 체크포인트 🧑(PROMPT ③-11): T13에서 사람 플레이 테스트를 위해 멈춘다.
-- SaveFlow 애드온 폴더 삭제됨, `hazard_ring.svg` 승인됨(2026-12-03).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - (없음) — [T9] `hazard_ring.svg`는 2026-12-03 사람 승인
