@@ -55,3 +55,4 @@
   - `explore5a~d.py`는 레이아웃 탐색 기록(5a는 실패한 "행성→A" 구조). `wins5.py`는 (시작,길이) WIN 지도, `plot5.py`는 궤적 PNG.
   - 웜홀은 진행 중 `_physics_process`로 쿨다운·스프라이트 회전을 돈다(ARCHITECTURE의 예외). 위치 이동은 없다.
 - **T13b 0.5배 속도(2026-12-03):** 해법 `[312, 392]` → `[REPLAY] stage5 WIN frames=395 fuel_left=0.44 star=true` ×2 · `IDLE FAIL frames=383`. 아래 "설계 근거"의 프레임 수치는 1배 속도 기준(×2 하면 근사).
+- **T13c 물리 값 직접 조정(2026-12-03):** 해법 `[312, 392]` 그대로. 웜홀 끄면(monitoring off) MAP_OUT. 웜홀 쿨다운 1.3초(실제 초). `[REPLAY] stage5 WIN frames=398 fuel_left=0.44 star=true` ×2 · `IDLE FAIL frames=387`.

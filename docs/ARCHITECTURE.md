@@ -27,8 +27,8 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - `GameState`(오토로드, `scenes/core/GameState.gd`): `STAGES` 목록, 칸(`SLOT_COUNT=10`), 진행도(`user://progress.cfg`: 스테이지마다 `cleared`·`star`·`best_fuel`, 1차 `stars` 키는 `load_progress()`가 `cleared=stars>0, star=false`로 옮김), 씬 전환, `replay_mode`, 실패 문구 표.
 - `StageBase`가 시뮬 루프의 주인이다. 우주선·이동체는 스스로 `_physics_process`를 돌지 않는다(웜홀 쿨다운만 예외).
   - 스테이지는 **준비 단계**(`launched=false`)에서 시작한다. `frame`·`sim_time`·`sim_mover`는 돌고, 우주선은 멈춰서 `initial_velocity` 방향을 본다(`Ship.hold()`). 출발은 `StageBase.launch()`(Enter, HUD "출발" 버튼, 리플레이는 `launch_frame`).
-  - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(SIM_DT, thrust, frame)` → 맵 밖 → `frame++`, `sim_time = frame * SIM_DT`.
-  - **전역 속도(T13b):** `StageBase.SIM_SPEED = 0.5`, `SIM_DT = DT * SIM_SPEED`. 화면·입력·프레임 번호는 60Hz 그대로, 시뮬 시간만 절반이다. 튜닝 값(중력·`thrust_accel`·`max_speed`·`fuel_seconds`·초기 속도·공전 속도)은 **시뮬 초** 단위다(실제 초 = ×2). 해법 프레임은 화면 프레임이다. 실제 시간 기준인 것은 연출뿐(웜홀 회전). 웜홀 쿨다운은 시뮬 초.
+  - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(DT, thrust, frame)` → 맵 밖 → `frame++`, `sim_time = frame * DT`.
+  - **물리 값은 직접 튜닝한다(T13c):** 시간 배율 없이 `DT`=1/60, 모든 값은 실제 초 단위다. 기준 값: `thrust_accel` 130, `max_speed` 410, 중력은 1차 값 ×0.225. 1차 값에서의 환산 표는 `docs/tasks/T13c-physics.md`. 튜닝은 앞으로도 값 단위로 한다(SIM_SPEED 같은 전역 배율 금지).
   - 출발 전 정지 이동체: `DriftObstacle.freeze_until_launch`(Stage3 소행성) → 출발 전 `t=0`, 출발 뒤 `t - launch_sim_time`. 다른 이동체(달·별 연출)는 출발 전에도 돈다.
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
   - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
@@ -44,7 +44,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 
 ### 물리 & 결정성
 - 물리는 60 Hz `_physics_process`로 돈다. 움직이는 모든 오브젝트는 스테이지의 `sim_time`을 쓴다.
-  - `sim_time = frame * SIM_DT`(물리 프레임마다 시뮬 시간 간격만큼, T13b).
+  - `sim_time = frame * DT`(물리 프레임마다 1/60초).
   - 각 오브젝트는 `get_tree().get_first_node_in_group("stage").sim_time`을 읽거나, 스테이지가 `tick(sim_time)`을 호출해 준다.
 - `Time.get_ticks_*`, `randf()`(시드 없이), 그리고 `_process`에서 하는 위치 변경을 금지한다.
 - 중력 공식은 역제곱이다: `a = dir * strength / max(dist, min_dist)^2`. 영향권(`radius`) 밖에서는 0이다.
@@ -71,7 +71,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 ```
 StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
                                   world_bounds, solution_thrust,
-                                  launch_frame(기본 0), max_speed(기본 820, _ready에서 ship에 넣음)
+                                  launch_frame(기본 0), max_speed(기본 410, _ready에서 ship에 넣음)
 ├─ Ship (Ship_Player.tscn 인스턴스)
 ├─ Goal (Area2D)
 ├─ StarPickup (StarPickup.tscn 인스턴스, T12부터)

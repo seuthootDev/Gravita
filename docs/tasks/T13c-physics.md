@@ -23,8 +23,22 @@
 - 검토한 대안 → 추천안 → 이유:
 
 ## 구현 결과 (마감 시 작성)
-- **만든 것·바꾼 것:**
-- **튜닝 값·수치:**
+- **만든 것·바꾼 것:** `SIM_SPEED`·`SIM_DT` 삭제(시뮬 = `DT` 1/60). 값 직접 환산. Stage 1 Goal 이동·영향권 축소·별 이동·해법, Stage 3 해법. Stage 2·4·5는 해법 그대로 WIN. 탐색은 엔진 헤드리스 임시 씬(격자, 지움).
+- **튜닝 값 표 (1차 값 → T13c 값, 다음 튜닝 참고):**
+  | 항목 | 1차 | T13c |
+  |---|---|---|
+  | `thrust_accel` / `max_speed` 기본(Ship, StageBase) | 520 / 820 | 130 / 410 |
+  | `fuel_seconds` 기본 · S1·S2·S3·S4·S5 · Sandbox | 5 · 2.5·2·1.5·1·1.2 · 5 | 10 · 5·4·3·2·2.4 · 10 |
+  | 중력 기본: PlanetGravity · BlackHole · NaturalSatellite | 9.6e6 · 4.8e7 · 1.2e6 | 2.16e6 · 1.08e7 · 2.7e5 |
+  | 행성 프리팹 Gas·Ice·Ringed·Rocky·Toxic·Volcanic | 1.2e7·9e6·9.6e6·9.6e6·1.15e7·1.05e7 | ×0.225 (2.7e6·2.025e6·2.16e6·2.16e6·2.5875e6·2.3625e6) |
+  | BlackHole.tscn · Obstacle_NaturalSatellite.tscn | 2.6e7 · 1.2e6 | 5.85e6 · 2.7e5 |
+  | 스테이지 덮어쓰기: S1 행성 · S2 행성/달 · S3 A/B · S4 BH · S5 BH/행성 | 6e7 · 3e7/6e6 · 1.6e7/2e7 · 1e7 · 1e7/9.6e6 | ×0.225 (1.35e7 · 6.75e6/1.35e6 · 3.6e6/4.5e6 · 2.25e6 · 2.25e6/2.16e6) |
+  | 초기 속도 S1·S2·S3·S4·S5 | (40,0)·(50,0)·(25,0)·(60,0)·(0,100) | ×0.5 |
+  | `orbit_speed`/`drift_velocity`/`bob_speed`(스크립트·프리팹·S2·S3·Sandbox), 별 연출 각속도 | — | ×0.5 |
+  | `WormholeEndpoint.warp_cooldown` | 0.65 (시뮬 초) | 1.3 (실제 초) |
+  | Stage 1 영향권 `gravity_radius_scale` | 1.3077 (340) | 0.85 (221) |
+- **해법:** S1 `[40,220]` 60% · S2 `[56,208]` 63% · S3 `[66,192]` 70% · S4 `[324,390]` 55% · S5 `[312,392]` 56% (연료 사용). 창은 stage1·2·3.md T13c 줄.
+- **ReplayRunner(헤드리스):** WIN 241/0.40 · 264/0.37 · 343/0.30 · 428/0.45 · 398/0.44, 모두 star=true, `DONE all_win=true deterministic=true idle_fails=true all_star=true`. 메커니즘 끄기(S1 행성, S2 달, S3 A·B, S4 BH, S5 웜홀) 모두 실패.
 - **스크린샷:** `docs/screenshots/T13c-physics.png`
-- **DoD:**
-- **알려진 한계·BACKLOG로 보낸 것:**
+- **DoD:** (아래 마감 때 채움)
+- **알려진 한계·BACKLOG로 보낸 것:** `tools/stage_sim/*.py`의 물리 상수는 1차 값 그대로다(DT만 1/60). 엔진 헤드리스 탐색을 쓴다.

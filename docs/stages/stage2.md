@@ -54,3 +54,4 @@
   - ReplayRunner에 `only_stage` export가 생겼다. 클리어 스크린샷용 임시 씬: `hold_frames=900, only_stage="stageN"`.
   - Stage2가 `STAGES` 마지막이라 클리어 패널 첫 버튼은 "스테이지 선택"이다. T6에서 stage3를 넣으면 "다음 스테이지"가 된다.
 - **T13b 0.5배 속도(2026-12-03):** 해법 `[56, 208]` → `[REPLAY] stage2 WIN frames=261 fuel_left=0.37 star=true` ×2 · `IDLE FAIL frames=1165`. 아래 "설계 근거"의 프레임 수치는 1배 속도 기준(×2 하면 근사).
+- **T13c 물리 값 직접 조정(2026-12-03):** 해법 `[56, 208]` 그대로(값 환산 뒤 프레임 궤적 동일, 중력만 ×0.9). 창(엔진 격자): 길이 152에서 시작 48~92(44프레임). 달 끄면 99개 입력 모두 실패. `[REPLAY] stage2 WIN frames=264 fuel_left=0.37 star=true` ×2 · `IDLE FAIL frames=1169`.

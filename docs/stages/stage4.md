@@ -53,3 +53,4 @@
   - 첫 `editor_screenshot(game)`은 오래 걸려 무추진 스테이지는 이미 끝나 있다. 첫 화면은 임시 씬에서 `get_tree().paused`로 N프레임째 멈춰 찍었다(스테이지 노드는 PAUSABLE, 임시 노드는 ALWAYS).
   - Stage4가 `STAGES` 마지막이라 클리어 패널 첫 버튼은 "스테이지 선택"이다. T8에서 stage5를 넣으면 "다음 스테이지"가 된다.
 - **T13b 0.5배 속도(2026-12-03):** 해법 `[324, 390]` → `[REPLAY] stage4 WIN frames=422 fuel_left=0.45 star=true` ×2 · `IDLE FAIL frames=431`. 아래 "설계 근거"의 프레임 수치는 1배 속도 기준(×2 하면 근사).
+- **T13c 물리 값 직접 조정(2026-12-03):** 해법 `[324, 390]` 그대로. 블랙홀 끄면 MAP_OUT. `[REPLAY] stage4 WIN frames=428 fuel_left=0.45 star=true` ×2 · `IDLE FAIL(BLACK_HOLE) frames=443`.
