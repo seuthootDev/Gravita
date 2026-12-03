@@ -46,6 +46,7 @@
 ## 구현 결과 (마감 시 작성)
 - **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage3/Stage3.tscn`, `GameState.STAGES`에 stage3 추가.
 - **ReplayRunner 출력:** `[REPLAY] stage3 WIN frames=160 fuel_left=0.22` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=530`
+- **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage3-star.png). 리뷰: 별이 행성B 중력권 점선 위다. "B 중력권 진입점"으로 읽혀 오히려 길잡이가 된다 → 그대로 둠.
 - **회귀:** stage1 `WIN 149 0.52`, stage2 `WIN 131 0.37`, `DONE all_win=true deterministic=true idle_fails=true`. FlowRunner `[FLOW] DONE ok=true`.
 - **스크린샷:** [클리어](../screenshots/T6-stage3.png), [표류](../screenshots/T6-stage3-start.png)
 - **다음 스테이지가 알아야 할 것:**

@@ -41,6 +41,7 @@
 ## 구현 결과 (마감 시 작성)
 - **최종 수치:** 설계 절 그대로(Goal·해법은 리뷰 반영 후 값). 씬 `scenes/stages/stage2/Stage2.tscn`.
 - **ReplayRunner 출력:** `[REPLAY] stage2 WIN frames=131 fuel_left=0.37` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=583`
+- **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage2-star.png). 리뷰: 별이 행성 중력권 점선(반경 ~230) 위에 걸친다. 경로가 그 선을 가로지르는 구간이라 달 궤도(180)·Goal(100 거리) 사이에서 피할 곳이 없다 → 그대로 둠(별 헤일로가 선을 가려 읽힘).
 - **회귀:** stage1 `WIN frames=149 fuel_left=0.52` ×2, `DONE all_win=true deterministic=true idle_fails=true`. FlowRunner `[FLOW] DONE ok=true`(이제 Stage1 클리어 → "다음 스테이지" → Stage2 확인).
 - **탐색 도구:** `tools/stage_sim/` (`sim.py` 복제 시뮬, `scan.py` Stage2 기본값, `fine.py` 창 지도). `cd tools/stage_sim && python fine.py '{}'`.
 - **스크린샷:** [클리어](../screenshots/T5-stage2.png), [표류](../screenshots/T5-stage2-start.png)

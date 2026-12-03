@@ -36,6 +36,7 @@
 ## 구현 결과 (마감 시 작성)
 - **최종 수치:** 설계와 같다. Goal은 `GoalViz` 대신 `Goal/Sprite`(`ui/goal.svg`, 0.59). `GoalViz.gd`는 Sandbox가 아직 쓴다.
 - **ReplayRunner 출력:** `[REPLAY] stage1 WIN frames=149 fuel_left=0.52` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=459` · `DONE all_win=true deterministic=true idle_fails=true`
+- **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage1-star.png).
 - **회귀:** 이전 스테이지 없음. FlowRunner `[FLOW] DONE ok=true`.
 - **스크린샷:** `docs/screenshots/T4-stage1.png`
 - **다음 스테이지가 알아야 할 것:**

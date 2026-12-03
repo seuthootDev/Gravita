@@ -42,6 +42,7 @@
 ## 구현 결과 (마감 시 작성)
 - **최종 수치:** 설계 절 그대로(좌표는 x+80 평행이동 후 값). 씬 `scenes/stages/stage4/Stage4.tscn`, `GameState.STAGES`에 stage4 추가.
 - **ReplayRunner 출력:** `[REPLAY] stage4 WIN frames=212 fuel_left=0.45` ×2 · `IDLE FAIL(BLACK_HOLE) frames=217` (시뮬 211 / 엔진 212)
+- **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage4-star.png). 리뷰: 코어로 파고들기 직전에 둬서 "바짝 붙는다"가 보인다. 블랙홀 원반과 겹치지 않음.
 - **회귀:** stage1 `WIN 149 0.52`, stage2 `WIN 131 0.37`, stage3 `WIN 160 0.22`, `DONE all_win=true deterministic=true idle_fails=true`. FlowRunner `[FLOW] DONE ok=true`.
 - **스크린샷:** [클리어](../screenshots/T7-stage4.png), [첫 화면](../screenshots/T7-stage4-start.png), [스치기](../screenshots/T7-stage4-skim.png)
 - **다음 스테이지가 알아야 할 것:**

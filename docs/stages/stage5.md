@@ -46,6 +46,7 @@
 ## 구현 결과 (마감 시 작성)
 - **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage5/Stage5.tscn`, `GameState.STAGES`에 stage5 추가, 새 스크립트 `scenes/objects/space_objects/WormholeLink.gd`(장식).
 - **ReplayRunner 출력:** `[REPLAY] stage5 WIN frames=199 fuel_left=0.44` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=194` (시뮬 197~198 / 191)
+- **별 (T12):** 해법 리플레이 `star=true`, 프레임·연료 수치는 위와 같다. 첫 화면 [스크린샷](../screenshots/T12-stage5-star.png). 리뷰: 웜홀 B 아래, 행성 오른쪽. 워프 뒤 갈 길을 보여 준다. 무추진 경로도 이 점을 지나지만(뒤에 행성 충돌) 별은 Goal 도착이 있어야 기록된다.
 - **회귀:** stage1 `WIN 149 0.52`, stage2 `WIN 131 0.37`, stage3 `WIN 160 0.22`, stage4 `WIN 212 0.45`, `DONE all_win=true deterministic=true idle_fails=true`. FlowRunner `[FLOW] DONE ok=true`.
 - **엔딩 흐름:** 임시 씬으로 Stage5 리플레이 → 클리어 패널 "엔딩 보기" → `ui/Ending.tscn` 도착 확인(FlowRunner에는 없음).
 - **스크린샷:** [클리어](../screenshots/T8-stage5.png), [첫 화면](../screenshots/T8-stage5-start.png), [워프 직후](../screenshots/T8-stage5-thread.png)
