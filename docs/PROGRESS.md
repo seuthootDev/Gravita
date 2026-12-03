@@ -1,4 +1,4 @@
-﻿# 진행 상황
+# 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** INBOX 처리 → T15c. 관대한 충돌 판정
