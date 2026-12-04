@@ -321,8 +321,9 @@ func _check_item_ui(st: Node) -> void:
 	_check("ui: click arms BlackHole up", st.items.get("BlackHole", "") == "gravity_up" and hud._marks[bh].item == "gravity_up")
 	await _click_world(st, bh.global_position)
 	_check("ui: click again disarms", not st.items.has("BlackHole") and hud._marks[bh].item == "")
-	await _click_world(st, Vector2(1000, 600) if planet.global_position.distance_to(Vector2(1000, 600)) > 200 else Vector2(40, 600))
-	_check("ui: click on empty space changes nothing", st.items == {"Planet": "gravity_down"})
+	# 빈 곳: 화면 위 가운데(오른쪽 아래는 출발 버튼이라 누르면 출발해 버린다).
+	await _click_world(st, Vector2(600, 150))
+	_check("ui: click on empty space changes nothing", st.items == {"Planet": "gravity_down"} and not st.launched)
 	await _tap(KEY_ESCAPE)
 	_check("ui: Esc cancels selection, stays in stage", hud._selected == "" and get_tree().current_scene == st)
 	await _tap(KEY_2)

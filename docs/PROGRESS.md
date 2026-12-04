@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T20. 아이템 사용 화면 🔍
+**다음 태스크:** T21. 2차 마감 QA 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -30,24 +30,24 @@
 - [x] T17. Stage 9 — 두 달 맞추기 (재설계) — 2026-12-04
 - [x] T18. Stage 10 — 웜홀 고르기 (재설계, 체크포인트 없이 T19로) — 2026-12-04
 - [x] T19. 아이템 코어 — 2026-12-04
-- [ ] T20. 아이템 사용 화면 🔍
+- [x] T20. 아이템 사용 화면 🔍 — 2026-12-04
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-04 T19 완료(`docs/tasks/T19-items.md`): 아이템 코어.** `gravity_up` ×1.5 / `gravity_down` ×0.5, Stage 10 첫 클리어 보상 up 2·down 1(`GameState.UNIT_REWARDS`), 인벤토리 `progress.cfg [inventory]`. 화면은 아직 없다.
-- **다음 T20: 아이템 사용 화면 🔍**(PLAN T20 절). UI가 부를 API: `StageBase.arm_item(path, item)`/`disarm_item(path)`(출발 전·`gravity_source`만, 한 천체 하나), `stage.items`(건 것), `GameState.item_count`/`available_count(id,item)`/`ITEMS[item].name`. path = 스테이지 루트 기준 노드 경로(예 `"Planet"`).
-- **규약(ARCHITECTURE "아이템"):** 건 아이템은 GameState 메모리(스테이지 하나), R 유지, 다른 스테이지·선택·메뉴·엔딩으로 가면 해제. 소모는 `record_clear`에서만. 배율은 StageBase 중력 합산에서 곱한다. 리플레이 모드는 건 아이템을 안 읽는다.
-- **테스트:** ReplayRunner 끝에 `ITEM_TESTS`(Stage 10 행성 약화 `[0,50]`: 없으면 MAP_OUT, 걸면 WIN) → DONE 줄 `items_deterministic= items_effect=`. FlowRunner `_check_items`가 공통 주의점 5를 본다(T20 흐름 검사는 여기에 덧붙이면 된다).
-- **체크포인트 없음(사람 갱신 2026-12-04, PLAN T18·T21):** T20~T21을 멈추지 않고 이어 간다. T21 마감 때 `DONE` + `loop/STOP` + `docs/tasks/T21-qa.md` 사람 확인 목록. 새 아이콘 SVG는 기다리지 말고 "에셋 선택 대기"에 올리고 진행.
-- **새 파일(SVG·임시 씬)은 `filesystem_manage(op="write_text")`로 쓰면 에디터가 바로 스캔한다**(셸로 만들면 모른다, T18). 임시 씬은 `scenes/tests/_tmp/`에 두고 지운다.
+- **2026-12-04 T20 완료(`docs/tasks/T20-item-ui.md`): 아이템 사용 화면.** 준비 단계 오른쪽 아래 출발 패널 위에 아이템 바(인벤토리가 있거나 건 것이 있을 때만). 숫자 키·버튼 선택 → 천체 클릭 걸기(같은 아이템 다시 = 해제), Tab 커서 + 같은 숫자 키, Backspace 해제, 선택 중 Esc = 취소. 걸린 천체는 `ItemMark` 링 + 아이콘(비행 중에도 남음).
+- **다음 T21: 2차 마감 QA 🔍(PLAN T21 절) — 마지막 태스크.** 마감 때 상태 `DONE` + `loop/STOP` + `docs/tasks/T21-qa.md` 사람 확인 목록(Stage 8~10 플레이 포인트, 아이템 사용법, 에셋 선택 대기, 사람 결정 BACKLOG). 체크포인트 없음.
+- **T21 스크린샷 재료:** 준비 단계·별·아이템(`docs/screenshots/T20-item-ui*.png`)·엔딩. 아이템 화면은 임시 씬에서 `GameState.set_item_count` 후 `goto_stage("stage10")`, HUD `_on_item_key`/`_apply`를 직접 불러 만든다(임시 씬은 지운다).
+- **배치 함정(새 스테이지):** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, **중력원이 아이템 바(x≈688~1128, y≈480~562)** 밑에 들어가지 않게(가려 클릭 불가). HUD 왼쪽 위 x<370, y<100에 출발 위치 금지.
+- **아이템 규약(ARCHITECTURE "아이템"):** 건 아이템은 GameState 메모리(스테이지 하나), R 유지, 나가면 해제, 소모는 클리어 때만, 배율은 StageBase 중력 합산. 리플레이 모드는 건 아이템을 안 읽는다(`ReplayRunner.ITEM_TESTS`).
+- **테스트:** ReplayRunner DONE 줄 all true(+items). FlowRunner `_check_items` + `_check_item_ui` → `DONE ok=true`. FlowRunner 클릭 좌표는 오른쪽 아래 패널을 피한다(누르면 출발). 마지막 `[FLOW]` 줄은 늦게 나온다(BACKLOG T17).
+- **새 파일(SVG·임시 씬)은 `filesystem_manage(op="write_text")`로 쓴다**(셸로 만들면 에디터가 모른다). 게임 실행 중에는 거절된다 — 먼저 stop. Python으로 .gd를 고치면 `newline=''`로 써서 CRLF를 만들지 않는다.
 - **충돌 규약(T15c):** 위험물은 선체 캡슐만, Goal·별·웜홀은 `Reach`(반경 18). **물리 = 등급 표 `scenes/core/BodyClass.gd`.** 링 색을 스테이지에서 덮어쓰면 C10.
-- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`. Replay all true(+items), FlowRunner ok.
-- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게. HUD 왼쪽 위 x<370, y<100에 출발 위치 금지 — 아이템 목록 위치도 이 둘을 피한다.
-- FlowRunner 마지막 `[FLOW]` 줄은 끝난 뒤 몇 초 늦게 `logs_read`에 나온다(BACKLOG T17). 스크린샷: 임시 씬에서 `GameState.replay_mode=true` + 스테이지 instantiate + `items`/`solution_thrust` 지정.
+- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`(`--headless --fixed-fps 60`, `timeout`으로 감싼다). 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - [T18] `assets/svg/space/wormhole_amber.svg` — Stage 10 두 번째 웜홀 쌍(주황, `wormhole.svg`와 같은 모양). 빨강은 "들어가면 실패"가 그림으로 드러나 피했다
+- [T20] `assets/svg/ui/item_gravity_up.svg`, `item_gravity_down.svg` — 아이템 아이콘(HUD 아이템 바 버튼·걸린 천체 옆). 원형 배지 + 행성 + 안쪽(강화, 주황)·바깥쪽(약화, 하늘색) 화살표
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)

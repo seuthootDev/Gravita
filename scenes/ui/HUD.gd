@@ -36,6 +36,7 @@ var _hint_override := ""
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
+const ITEM_BAR_MIN_W := 440.0
 
 
 func _ready() -> void:
@@ -188,6 +189,8 @@ func _build_items() -> void:
 
 	var pc := PanelContainer.new()
 	pc.size_flags_horizontal = Control.SIZE_SHRINK_END
+	# 안내 문구 길이가 바뀌어도 바 폭이 흔들리지 않게(가장 긴 문구 ≈ 440).
+	pc.custom_minimum_size = Vector2(ITEM_BAR_MIN_W, 0)
 	var sb := _box(Color(C_INK, 0.82), Color(C_ACCENT, 0.45), 2, 12)
 	sb.content_margin_left = 16
 	sb.content_margin_right = 12

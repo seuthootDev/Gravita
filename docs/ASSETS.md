@@ -52,6 +52,7 @@
 | `space/blackhole.svg` | 256×256 | 검은 코어 + 보라 강착원반 링(타원). 코어 반경을 문서화 |
 | `space/wormhole.svg` | 128×128 | `accent` 소용돌이 링 3겹. 회전은 코드로 |
 | `space/wormhole_amber.svg` | 128×128 | 두 번째 웜홀 쌍(T18). `wormhole.svg`와 같은 모양, `thrust` 주황 `#FFB547` |
+| `ui/item_gravity_up.svg`, `item_gravity_down.svg` | 48×48 | 아이템 아이콘(T20). 원형 `ink` 배지 + 작은 행성 + 화살표 4개(강화 = 안쪽·`thrust` 주황 `#FFB547`, 약화 = 바깥쪽·`accent`). HUD 버튼 26px, 걸린 천체 옆 26px |
 | `ui/goal.svg` | 96×96 | `goal` 색 동심원 비콘 + 깃발/별 마크 |
 | `ui/star_on.svg`, `ui/star_off.svg` | 48×48 | 별점 |
 | `ui/lock.svg` | 48×48 | 잠긴 스테이지 |
