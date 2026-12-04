@@ -18,12 +18,17 @@
 - **검증 방법:** checks, 헤드리스 ReplayRunner(10개 WIN + ITEMS 줄), 에디터 FlowRunner `ok=true`(새 항목 포함), 로그 에러 0, 스크린샷(아이템 건 Stage 10 리플레이 화면).
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- 스크린샷:
-- 검토한 대안 → 추천안 → 이유:
+- 스크린샷: `docs/screenshots/T19-items.png`(Stage 10, 행성 중력 약화 + 0.83초 추진 → 파랑 웜홀 WIN, 연료 56% 사용). 화면 표시(걸린 천체 강조)는 T20 몫이라 아직 없다.
+- 배율 적용 위치: 천체 3종 `get_gravity_accel` 각각 → **StageBase 중력 합산 한 곳** → 중력원 종류가 늘어도 빠질 곳이 없고 등급 표(C10)를 건드리지 않는다.
+- 건 아이템 보관: 디스크 저장 → **GameState 메모리(스테이지 하나)** → "그 판에 건 것"은 R 사이에만 살아 있으면 된다. 게임을 껐다 켜서 걸린 채로 시작하면 사람이 놓친다.
+- 대상 식별: 노드 참조 → **루트 기준 경로 문자열** → R(씬 재로드) 뒤에도 같은 천체를 가리킨다.
+- 배율 ×1.5 / ×0.5(PLAN 시작안 그대로): Stage 10에서 행성 약화 하나로 추진 0.67~0.83초 WIN이 생기고(원래 1.1~1.4초), 강화는 1.5초 이상이 WIN. "걸면 다른 길이 열린다"가 분명해서 그대로 둔다.
 
 ## 구현 결과 (마감 시 작성)
-- **만든 것·바꾼 것:**
-- **튜닝 값·수치:**
+- **만든 것·바꾼 것:** 설계대로. API — GameState: `item_count`, `item_mult`, `armed_items(id)`, `available_count(id,item)`, `arm_item(id,path,item)`, `disarm_item`, `clear_armed`, `set_item_count`(테스트). StageBase: `items`, `arm_item(path,item)`/`disarm_item(path)`(출발 전·중력원만, T20 UI가 부른다).
+- **튜닝 값·수치:** `gravity_up` ×1.5, `gravity_down` ×0.5. 보상 `UNIT_REWARDS.stage10` = up 2·down 1. Stage 10 `[0,N]` 결과(헤드리스): 아이템 없음 76만 WIN / 행성 약화 40·50 WIN(별), 76~110 WIN(별 없음) / 행성 강화 90·110 WIN / 블랙홀 약화 = 아이템 없음과 같음(정답 경로가 영향권 밖).
+- **아이템 테스트 리플레이:** `ReplayRunner.ITEM_TESTS` — Stage 10 `{"Planet":"gravity_down"}` `[0,50]`: base `FAIL(MAP_OUT)`, item `WIN` 290프레임 ×2 → `items_deterministic=true items_effect=true`.
+- **공통 주의점 5(FlowRunner, 에디터):** 첫 클리어 보상 / 두 번째 클리어 보상 없음 / 준비 단계에서 걸기(골 거절·같은 아이템 초과 거절·해제) / 걸고 `[0,30]` MAP_OUT → 개수·걸림 유지, 출발 뒤 걸기 거절 / R 유지 / `[0,50]` WIN → down 1→0·up 2 그대로·해제·디스크 저장 / 0개 거절 / 선택 화면으로 나가면 해제. `[FLOW] DONE ok=true`.
 - **스크린샷:** `docs/screenshots/T19-items.png`
-- **DoD:** 검사 · 실행 · 스크린샷 · 리플레이 · 회귀
-- **알려진 한계·BACKLOG로 보낸 것:**
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(10개 WIN star, 결정성, IDLE 실패, ITEMS) · 회귀 ✓(FlowRunner)
+- **알려진 한계·BACKLOG로 보낸 것:** Python 시뮬(`tools/stage_sim`)에는 아이템 배율이 없다(해법 탐색은 아이템 없이 하므로 필요할 때 넣는다). 아이템 화면·걸린 천체 표시는 T20.

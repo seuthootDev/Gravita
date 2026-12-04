@@ -40,6 +40,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - HUD(`scenes/ui/HUD.tscn`)는 위젯을 코드로 만든다. 스테이지 루트의 직접 자식이어야 한다(`get_parent()`로 스테이지를 찾는다).
   - **수치(T15d):** 왼쪽 위 3줄 = 제목 / 연료 바 + `%·초` / 준비 "대기 N초" 또는 비행 "속도 N · 비행 N초". 상자 없이 ink 외곽선 글자. **이 영역(x<370, y<100)에 우주선 출발 위치를 두지 않는다.** 결과 패널(클리어·실패)의 "이번 시도"는 StageBase 기록(`launched_at_frame`, `thrust_spans`, `peak_speed`)을 읽는다. 기록은 표시 전용이고 시뮬에 영향이 없다.
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
+- **아이템(T19):** 종류·배율(`ITEMS`)·단원 보상(`UNIT_REWARDS`, 첫 클리어만)은 `GameState`에 있다. 인벤토리는 `progress.cfg`의 `[inventory]` 절. 건 아이템은 GameState **메모리**에 스테이지 하나분(`{루트 기준 노드 경로: 아이템}`)만 두고, 같은 스테이지 R은 유지, 다른 스테이지·선택·메뉴·엔딩으로 가면 지운다. 소모는 `record_clear`(클리어 순간)에서만. 배율은 천체 스크립트가 아니라 **StageBase 중력 합산**에서 곱한다(`_item_mult`). 걸기는 `StageBase.arm_item(path, item)`(출발 전, `gravity_source`만, 한 천체에 하나). 리플레이 모드는 GameState의 건 아이템을 읽지 않는다 — 아이템 테스트는 `stage.items`를 add_child 전에 넣는다(`ReplayRunner.ITEM_TESTS`).
 - **천체 크기 등급(T15b):** 행성·위성은 `size_class`(SMALL/MEDIUM/LARGE)만 고른다. 반경·중력·영향권·최소 거리·링 색은 `scenes/core/BodyClass.gd` 표 한 곳에만 있고, 블랙홀은 한 종류다. 스테이지 씬은 덮어쓰지 않는다(`loop/checks.sh` C10). 등급 비교 화면: `scenes/tests/BodyClassPreview.tscn`.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
 - 웜홀: `WormholeEndpoint`(Area2D) 두 개가 `partner_path`로 서로를 가리킨다. 들어간 끝점의 `arrival_offset`을 짝 위치에 더해 도착하고 속도는 유지한다. 짝 관계는 `WormholeLink`(점선 장식)로 보여 준다. 쌍이 둘 이상이면 쌍마다 색을 다르게 한다(T18): 끝점 `Sprite2D.texture` = `wormhole.svg`(파랑) / `wormhole_amber.svg`(주황), `WormholeLink.pair_style` 0/1(점선 색 표는 스크립트 안).
@@ -92,7 +93,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - 리플레이 모드에서는 키보드 입력을 무시한다.
 - 해법을 찾는 방법은 자유다. 수동 플레이 기록, 탐색 스크립트 모두 된다. 다만 최종 값은 스테이지 씬과 스테이지 문서 **양쪽**에 기록한다.
 - ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00> star=<bool>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
-  - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회. 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails= all_star=`.
+  - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회, 그 뒤 `ITEM_TESTS`(아이템 없음 1회 + 걸고 2회). 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails= all_star= items_deterministic= items_effect=`.
   - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(7200=120초)까지 돈다.
   - 빠른 실행(해법 탐색·리플레이): 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/ReplayRunner.tscn`은 실시간 대기 없이 1초 안에 끝난다(T13b). 후보 해법을 여러 개 돌리는 임시 씬도 이렇게 돌리고 지운다. FlowRunner는 헤드리스에서 "restart frame 0" 검사가 타이밍 차로 실패하므로 에디터 `project_run`으로 판정한다.
   - export `only_stage`(id)로 한 스테이지만, `hold_frames`로 결과 패널 유지 시간을 바꾼다(스크린샷용 임시 씬).
@@ -111,5 +112,5 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - 흐름: 시작(`startScreen/`) → 선택(`ui/StageSelect`) → 스테이지 → 클리어 패널(다음 / 마지막 칸(stage10)이면 엔딩 / 그 외 선택) → `ui/Ending` → 메뉴.
 - 선택 화면은 `SLOT_COUNT=10`칸(5칸 × 2줄), 칸 i의 id = `stage<i+1>`. 해금 = 앞 칸 `cleared`. `STAGES`(만든 스테이지만, ReplayRunner가 순회)에 없는 칸은 "준비 중". 새 스테이지는 `STAGES`에 항목을 넣고 `SLOT_NAMES`의 빈 이름을 채운다.
 - 메뉴·HUD 위젯은 `scenes/ui/UiKit.gd`(정적 헬퍼: label, button, style_button, box, icon, star_icon)로 만든다.
-- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 1차 저장 이전, 10칸, Stage1(씬의 별 획득)→Stage2, 마지막으로 만든 스테이지(`STAGES[-1]`) 별 획득·클리어 패널(10칸 전 "스테이지 선택", stage10이면 "엔딩 보기"), 엔딩 화면, 별 먹고 실패·R(Stage3 씬 별을 출발 위치로 옮겨 시험), 그리고 Stage3 준비 단계(소행성이 출발 전에도 움직임·Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)와 Stage3 출발 위상(한 주기 1848프레임 뒤 출발 = 바로 출발 결과, 위험 위상 348프레임 출발 = HAZARD, T13d·T15c)을 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
+- 흐름 회귀 테스트: `scenes/tests/FlowRunner.tscn` → `[FLOW] DONE ok=true`. 1차 저장 이전, 10칸, Stage1(씬의 별 획득)→Stage2, 마지막으로 만든 스테이지(`STAGES[-1]`) 별 획득·클리어 패널(10칸 전 "스테이지 선택", stage10이면 "엔딩 보기"), 엔딩 화면, 별 먹고 실패·R(Stage3 씬 별을 출발 위치로 옮겨 시험), 그리고 Stage3 준비 단계(소행성이 출발 전에도 움직임·Space 무시·겹침 무실패·R 복원·Enter 연타·결과 패널 위 Enter)와 Stage3 출발 위상(한 주기 1848프레임 뒤 출발 = 바로 출발 결과, 위험 위상 348프레임 출발 = HAZARD, T13d·T15c)을 본다. T19부터 아이템(Stage 10 첫 클리어 보상, 걸기 규칙, 걸고 실패·R 유지, 클리어 소모, 나가면 해제)도 본다. 진행도를 지운다(지우기 전 디스크 기록을 `[FLOW] persisted ...`로 출력 → 두 번 돌리면 진행도 유지 확인).
 - 개별 씬이 `change_scene_to_file`을 직접 호출하지 않는다.

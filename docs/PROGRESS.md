@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T19. 아이템 코어
+**다음 태스크:** T20. 아이템 사용 화면 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -29,21 +29,22 @@
 - [x] T16. Stage 8 — 연료 나눠 쓰기 (재설계, 2026-12-04 사람 결정. 옛 '근점 점화'는 `docs/stages/later/`) — 2026-12-04
 - [x] T17. Stage 9 — 두 달 맞추기 (재설계) — 2026-12-04
 - [x] T18. Stage 10 — 웜홀 고르기 (재설계, 체크포인트 없이 T19로) — 2026-12-04
-- [ ] T19. 아이템 코어
+- [x] T19. 아이템 코어 — 2026-12-04
 - [ ] T20. 아이템 사용 화면 🔍
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-04 T18 완료(`docs/stages/stage10.md`): Stage 10 "갈림길".** 행성 Rocky Medium 하나 + 웜홀 두 쌍(파랑 → 오른쪽 위 Goal, 주황 → 왼쪽 아래 블랙홀 옆). 바로 출발 + Space 1.1~1.4초만 파랑(해법 `[0,76]` 84%). 0.6~0.8초는 주황 → BLACK_HOLE, 덜 누르면 행성 추락, 끝까지 누르면 지나침. 단원 1(1~10) 완성, 클리어 → 엔딩.
-- **다음 T19: 아이템 코어**(PLAN T19 절). 2차 공통 주의점 5(아이템과 재시작)를 FlowRunner로 확인. 아이템 없이도 모든 스테이지가 깨진다(리플레이가 증명).
-- **체크포인트 없음(사람 갱신 2026-12-04, PLAN T18·T21):** T19~T21을 멈추지 않고 이어 간다. T21 마감 때 `DONE` + `loop/STOP` + `docs/tasks/T21-qa.md` 사람 확인 목록. 새 에셋은 기다리지 말고 "에셋 선택 대기"에 올리고 진행.
-- **웜홀 쌍 색(T18):** 끝점 `Sprite2D.texture` = `wormhole.svg`/`wormhole_amber.svg`, `WormholeLink.pair_style` 0/1. 스테이지 씬에서 `dash_color`를 덮어쓰면 checks C10에 걸린다(행성 링 색 규칙).
-- **새 파일(SVG·임시 씬)을 셸로 만들면 에디터가 바로 모른다:** `filesystem_manage(op="write_text")`로 같은 내용을 한 번 더 쓰면 스캔·import된다(`reimport`만으로는 안 됨, T18).
-- **충돌 규약(T15c):** 위험물은 선체 캡슐(r5·길이 28)만, Goal·별·웜홀은 `Reach`(반경 18). 천체 충돌 = 그림 × 0.85. **물리 = 등급 표 `scenes/core/BodyClass.gd`.**
-- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`. Replay all true, FlowRunner ok.
-- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게. HUD 왼쪽 위 x<370, y<100에 출발 위치 금지.
-- 엔진 격자: 임시 씬(`scenes/tests/_tmp/`)에서 스테이지를 instantiate → `solution_thrust` 바꾸고 노드 지워(필수성) 콘솔 exe `--headless --fixed-fps 60`(쓰고 지움, `timeout`으로 감싼다). 스크린샷: ReplayRunner 인스턴스 + `only_stage`·`hold_frames 900`.
-- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
+- **2026-12-04 T19 완료(`docs/tasks/T19-items.md`): 아이템 코어.** `gravity_up` ×1.5 / `gravity_down` ×0.5, Stage 10 첫 클리어 보상 up 2·down 1(`GameState.UNIT_REWARDS`), 인벤토리 `progress.cfg [inventory]`. 화면은 아직 없다.
+- **다음 T20: 아이템 사용 화면 🔍**(PLAN T20 절). UI가 부를 API: `StageBase.arm_item(path, item)`/`disarm_item(path)`(출발 전·`gravity_source`만, 한 천체 하나), `stage.items`(건 것), `GameState.item_count`/`available_count(id,item)`/`ITEMS[item].name`. path = 스테이지 루트 기준 노드 경로(예 `"Planet"`).
+- **규약(ARCHITECTURE "아이템"):** 건 아이템은 GameState 메모리(스테이지 하나), R 유지, 다른 스테이지·선택·메뉴·엔딩으로 가면 해제. 소모는 `record_clear`에서만. 배율은 StageBase 중력 합산에서 곱한다. 리플레이 모드는 건 아이템을 안 읽는다.
+- **테스트:** ReplayRunner 끝에 `ITEM_TESTS`(Stage 10 행성 약화 `[0,50]`: 없으면 MAP_OUT, 걸면 WIN) → DONE 줄 `items_deterministic= items_effect=`. FlowRunner `_check_items`가 공통 주의점 5를 본다(T20 흐름 검사는 여기에 덧붙이면 된다).
+- **체크포인트 없음(사람 갱신 2026-12-04, PLAN T18·T21):** T20~T21을 멈추지 않고 이어 간다. T21 마감 때 `DONE` + `loop/STOP` + `docs/tasks/T21-qa.md` 사람 확인 목록. 새 아이콘 SVG는 기다리지 말고 "에셋 선택 대기"에 올리고 진행.
+- **새 파일(SVG·임시 씬)은 `filesystem_manage(op="write_text")`로 쓰면 에디터가 바로 스캔한다**(셸로 만들면 모른다, T18). 임시 씬은 `scenes/tests/_tmp/`에 두고 지운다.
+- **충돌 규약(T15c):** 위험물은 선체 캡슐만, Goal·별·웜홀은 `Reach`(반경 18). **물리 = 등급 표 `scenes/core/BodyClass.gd`.** 링 색을 스테이지에서 덮어쓰면 C10.
+- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`. Replay all true(+items), FlowRunner ok.
+- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게. HUD 왼쪽 위 x<370, y<100에 출발 위치 금지 — 아이템 목록 위치도 이 둘을 피한다.
+- FlowRunner 마지막 `[FLOW]` 줄은 끝난 뒤 몇 초 늦게 `logs_read`에 나온다(BACKLOG T17). 스크린샷: 임시 씬에서 `GameState.replay_mode=true` + 스테이지 instantiate + `items`/`solution_thrust` 지정.
+- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`(`--headless --fixed-fps 60`, `timeout`으로 감싼다). 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - [T18] `assets/svg/space/wormhole_amber.svg` — Stage 10 두 번째 웜홀 쌍(주황, `wormhole.svg`와 같은 모양). 빨강은 "들어가면 실패"가 그림으로 드러나 피했다
@@ -59,4 +60,5 @@
 - [T15b] Stage 4는 이제 바로 밀어도 깨진다("기다렸다 가장자리에서 민다" 교훈 약화). 플레이 테스트 결과에 따라 Goal 재배치.
 - [T15b] Stage 7 달 궤도선(200)이 Small 행성 영향권(200)과 겹쳐 잘 안 보인다.
 - [T15c] Stage3 소행성 위험 창이 관대한 판정으로 약 1초×2(주기 1848프레임 중)로 좁아졌다. 위협감이 약하면 소행성 크기·경로 조정 검토.
+- [T19] Python 시뮬(`tools/stage_sim`)에 아이템 배율이 없다. 아이템 전제 스테이지(단원 2~)를 탐색할 때 `sim10.run`에 천체별 배율을 넣는다.
 - [T17] 에디터 `project_run` FlowRunner의 마지막 `[FLOW]` 줄(stage3 delay=348·DONE)이 게임이 선택 화면에 머문 동안 `logs_read`에 안 나오다가 `project_manage(op="stop")` 뒤에 나왔다. 선택 화면이 보이면 멈추고 다시 읽는다([T13d] '멈춤'도 이것일 수 있다).

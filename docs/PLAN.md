@@ -298,7 +298,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - **문서:** `docs/tasks/T19-items.md`, ARCHITECTURE(아이템 규약)
 - **종류:** `gravity_up`, `gravity_down`(단원 1 보상). 배율은 튜닝값(시작안 ×1.5 / ×0.5), 문서에 기록한다.
 - **인벤토리:** `GameState`에 개수 저장. Stage 10 **첫** 클리어 때 `gravity_up` 2개, `gravity_down` 1개를 넣는다(시작안, 합 3개).
-- **효과:** 출발 전 `gravity_source`에 걸고, 한 천체에 하나만 건다. 그 판 동안 그 천체의 `get_gravity_accel`에 배율을 곱한다. 출발 뒤에는 바꿀 수 없다.
+- **효과:** 출발 전 `gravity_source`에 걸고, 한 천체에 하나만 건다. 그 판 동안 그 천체의 중력 가속에 배율을 곱한다(T19: StageBase 합산에서). 출발 뒤에는 바꿀 수 없다.
 - **소모:** 클리어 순간에만 줄어든다. 건 상태는 `R`을 넘어 유지된다(GameState에 "현재 스테이지에 건 아이템"을 둔다). 공통 주의점 5.
 - **리플레이:** 해법은 아이템 없이 돈다. 아이템 리플레이는 테스트용으로만 둔다(형식은 빌더 결정).
 - **수용 기준:** 리플레이 10개 WIN(아이템 없음), 아이템을 건 테스트 리플레이 1개(예: 새 Stage 10 블랙홀 또는 행성 중력 약화)로 효과가 결정적인지 확인, 공통 주의점 5 확인.
