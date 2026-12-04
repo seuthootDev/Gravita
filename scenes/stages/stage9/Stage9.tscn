@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://byr5sfwnq2xwy" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="3"]
+[ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Asteroid.tscn" id="ast"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage9" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage9"
+display_name = "Stage 9 — 소행성 호위"
+fuel_seconds = 0.5
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(266, 293)
+launch_frame = 100
+max_speed = 1100.0
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(1010, 120)
+initial_velocity = Vector2(-200, 0)
+
+[node name="BlackHole" parent="." instance=ExtResource("7")]
+position = Vector2(320, 260)
+
+[node name="Planet" parent="." instance=ExtResource("3")]
+size_class = 1
+position = Vector2(480, 460)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("4")
+
+[node name="Asteroid" parent="." instance=ExtResource("ast")]
+position = Vector2(480, 378)
+orbit_target = NodePath("../Planet")
+use_orbit = true
+orbit_radius = 82.0
+orbit_speed = 0.7
+phase_rad = 1.41
+
+[node name="Asteroid2" parent="." instance=ExtResource("ast")]
+position = Vector2(480, 542)
+orbit_target = NodePath("../Planet")
+use_orbit = true
+orbit_radius = 82.0
+orbit_speed = 0.7
+phase_rad = 4.5516
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(980, 420)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(730, 478)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
