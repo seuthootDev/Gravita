@@ -290,6 +290,8 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | T17 | 9 | 블랙홀 가속 + 소행성 회피. 움직이는(공전) 블랙홀이 필요한지는 이 태스크에서 시뮬로 판단한다(설계 문서 9절) |
 | T18 | 10 | 단원 마무리: 웜홀 + 블랙홀 가속 + 연료 부족 조합. 클리어 → 엔딩 |
 
+- **T18 마감 (2026-12-04 사람 결정):** T18을 마치면 T19로 넘어가지 않는다. 상태를 `CHECKPOINT: T18 사람 확인 대기`로 바꾸고 `loop/STOP`을 만든다. 사람이 Stage 8~10을 확인하고 INBOX에 적으면 T19로 간다.
+
 ### T19. 아이템 코어 (인벤토리·보상·효과)
 - **문서:** `docs/tasks/T19-items.md`, ARCHITECTURE(아이템 규약)
 - **종류:** `gravity_up`, `gravity_down`(단원 1 보상). 배율은 튜닝값(시작안 ×1.5 / ×0.5), 문서에 기록한다.
