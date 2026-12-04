@@ -98,6 +98,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - export `only_stage`(id)로 한 스테이지만, `hold_frames`로 결과 패널 유지 시간을 바꾼다(스크린샷용 임시 씬).
 - 해법 탐색용 Python 복제 시뮬: `tools/stage_sim/` (게임 빌드에 포함되지 않는다). 공용 `sim3.run`·`sim5.run`은 `launch_frame`·`max_speed` 인자를 받는다(기본값 = 1차 결과).
   - T15b~: `simb.run`(등급 표 값, 행성·위성·블랙홀·표류 소행성·웜홀을 한 번에) + `goalmapb`(Goal 후보 지도) + `evalb`(WIN 창 요약). 등급 표를 바꾸면 `simb.py` 상단 표도 같이 바꾼다.
+  - T16~: `sim8b.run`(T15c 판정: 선체 캡슐 vs 그림×0.85, Reach 18, 정지 천체) + `goalmap8b`(래스터 Goal 지도, 배치 하나 0.1초) + `check8`(창 표·방치·중력 끔). `simb`는 T15c 전 판정이다.
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 
