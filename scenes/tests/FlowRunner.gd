@@ -229,6 +229,7 @@ func _check_prep_phase() -> void:
 	GameState.restart_stage()
 	await _wait_reload(st.get_instance_id())
 	var st2 := await _wait_scene("Stage3")
+	print("[FLOW] restart: frame after reload = %d, fps = %d" % [st2.frame, Engine.get_frames_per_second()])
 	_check("restart: back to prep at frame 0", st2 != st and not st2.launched and st2.frame <= 1)
 	var m2: Node2D = st2.get_node("Asteroid")
 	var same := true
@@ -437,8 +438,12 @@ func _wait_scene(root_name: String) -> Node:
 	return null
 
 
+## 선택 화면의 보이는 첫 칸(칸 높이 150; 페이지 화살표 96·메뉴 버튼 40은 거른다).
 func _first_cell() -> Button:
-	return _first_button(get_tree().current_scene)
+	for b in get_tree().current_scene.find_children("*", "Button", true, false):
+		if (b as Button).visible and (b as Button).custom_minimum_size.y >= 100:
+			return b
+	return null
 
 
 func _first_button(n: Node) -> Button:

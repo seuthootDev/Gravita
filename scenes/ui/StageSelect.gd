@@ -180,10 +180,11 @@ func _make_cell(i: int) -> Button:
 	UiKit.style_button(b)
 	b.disabled = not playable
 	b.focus_mode = Control.FOCUS_ALL
+	# 잠긴·준비 중 칸도 키보드 포커스를 받는다(포커스 배경이 밝으니 글자를 어둡게 바꾼다, T22).
+	b.focus_entered.connect(_set_text_focus.bind(b, true))
+	b.focus_exited.connect(_set_text_focus.bind(b, false))
 	if playable:
 		b.pressed.connect(GameState.goto_stage.bind(id))
-		b.focus_entered.connect(_set_text_color.bind(b, UiKit.C_INK))
-		b.focus_exited.connect(_set_text_color.bind(b, UiKit.C_HULL))
 		b.mouse_entered.connect(b.grab_focus)
 
 	var v := VBoxContainer.new()
@@ -228,8 +229,11 @@ func _cell_label(text: String, font_size: int, color: Color) -> Label:
 	return l
 
 
-## 포커스(하이라이트 = 밝은 accent 배경)일 때 칸 안 글자를 어둡게 바꿔 대비를 유지한다.
-func _set_text_color(b: Button, color: Color) -> void:
-	for l in b.find_children("*", "Label", true, false):
-		var a: float = (l as Label).get_theme_color("font_color").a
-		(l as Label).add_theme_color_override("font_color", Color(color, a))
+## 포커스(하이라이트 = 밝은 accent 배경)일 때 칸 안 글자를 어둡게(ink) 바꿔 대비를 유지하고, 풀리면 원래 색으로 되돌린다.
+func _set_text_focus(b: Button, focused: bool) -> void:
+	for n in b.find_children("*", "Label", true, false):
+		var l := n as Label
+		if not l.has_meta("base_color"):
+			l.set_meta("base_color", l.get_theme_color("font_color"))
+		var base: Color = l.get_meta("base_color")
+		l.add_theme_color_override("font_color", Color(UiKit.C_INK, maxf(base.a, 0.7)) if focused else base)

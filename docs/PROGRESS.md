@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T22. 20칸 확장 + 선택 화면 페이지 + 별 해법 두 개 형식
+**다음 태스크:** T23. 단원 2 오브젝트: 펄서·반사판·충전 정거장 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -32,7 +32,7 @@
 - [x] T19. 아이템 코어 — 2026-12-04
 - [x] T20. 아이템 사용 화면 🔍 — 2026-12-04
 - [x] T21. 2차 마감 QA 🔍 — 2026-12-04
-- [ ] T22. 20칸 확장 + 선택 화면 페이지 + 별 해법 두 개 형식 🔍
+- [x] T22. 20칸 확장 + 선택 화면 페이지 + 별 해법 두 개 형식 🔍 — 2026-12-04
 - [ ] T23. 단원 2 오브젝트: 펄서·반사판·충전 정거장 🔍
 - [ ] T24. Stage 11
 - [ ] T25. Stage 12
@@ -50,13 +50,14 @@
 - [ ] T37. 3차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-04 사람 세션: 3차 목표 시작(T22~T37, Stage 11~20).** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`. 중간 체크포인트 없이 T37까지. 아래 줄들은 2차 마감(T21) 기록.
-- **2026-12-04 T21 완료 → 2차 목표(T10~T21) DONE. `loop/STOP` 만듦.** 사람 확인 목록 = `docs/tasks/T21-qa.md`(Stage 8~10 플레이 포인트, 아이템 사용법, 에셋 선택 대기, 사람 결정 BACKLOG).
-- **T21에서 고친 결함:** 아이템 건 채 출발하면 천체 옆 아이콘이 흰 사각형 → `ItemMark._icon` 멤버로 텍스처 소유(ARCHITECTURE 규약 추가).
-- **검증:** ReplayRunner 10개 WIN star ×2·IDLE 실패·ITEMS, FlowRunner(에디터) 2회 `DONE ok=true`. 공통 주의점 1~5 대응 줄은 T21 문서 표.
-- **다음 바퀴(사람이 새 목표를 줄 때):** 단원 2 로드맵은 `docs/superpowers/specs/2026-12-03-gravita-roadmap-design.md` 5절. PLAN에 새 태스크가 생기기 전에는 아무것도 하지 않는다.
+- **3차 목표(T22~T37, Stage 11~20) 진행 중, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`.
+- **2026-12-04 T22 완료** (`docs/tasks/T22-pages.md`): 20칸, 선택 화면 10칸 페이지(← → 버튼·Q/E·가장자리 ←/→, 단원 제목), 엔딩 = stage20, Stage 10 클리어 → "스테이지 선택" → 2페이지.
+- **새 스테이지(11~) 넣는 법:** `STAGES`에 항목, `SLOT_NAMES[i]` 이름, 씬에 `solution_thrust`(기본, 별 안 지남) + `star_solution_thrust`·`star_launch_frame`(별 해법). ReplayRunner는 `<id> STAR` 줄과 `base_no_star=`로 본다. checks.sh C8이 둘 다 요구.
+- **FlowRunner 주의:** `STAGES[-1]`이 stage11+가 되면 이 흐름은 stage10을 클리어하지 않는다 → `_check_items`의 "stage10 first clear reward" 검사가 깨진다. T24에서 Stage 10 보상을 직접 `record_clear("stage10", …)`로 주도록 손본다.
+- **단원 보상:** `UNIT_REWARDS`에 stage15(T29)·stage20(T36) 줄을 아이템을 만들 때 넣는다. HUD가 `last_reward`로 "단원 보상" 줄을 띄운다.
+- **T23(다음):** 펄서·반사판·충전 정거장 프리팹 + 시뮬(`tools/stage_sim/sim10.py`가 가장 완전) + 테스트 씬 리플레이. 새 SVG 3종 → 에셋 선택 대기.
 - **배치 함정(새 스테이지):** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, 중력원이 아이템 바(x≈688~1128, y≈480~562) 밑에 들어가지 않게. HUD 왼쪽 위 x<370, y<100에 출발 위치 금지.
-- **테스트 실행:** ReplayRunner는 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`으로 감쌈) 1초. FlowRunner는 에디터 `project_run`(2~3분, 끝나면 stop 뒤 마지막 줄 읽기).
+- **테스트 실행:** ReplayRunner는 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`으로 감쌈) 1초. FlowRunner는 에디터 `project_run`(약 3분, 도중 스크린샷 금지 — 타이밍 검사가 흔들린다. 끝나면 stop 뒤 마지막 줄 읽기).
 - **새 파일(SVG·임시 씬)은 `filesystem_manage(op="write_text")`로 쓴다.** 게임 실행 중에는 거절된다. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
 - 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
@@ -80,3 +81,4 @@
 - [T19] Python 시뮬(`tools/stage_sim`)에 아이템 배율이 없다. 아이템 전제 스테이지(단원 2~)를 탐색할 때 `sim10.run`에 천체별 배율을 넣는다.
 - [T17] 에디터 `project_run` FlowRunner의 마지막 `[FLOW]` 줄(stage3 delay=348·DONE)이 게임이 선택 화면에 머문 동안 `logs_read`에 안 나오다가 `project_manage(op="stop")` 뒤에 나왔다. 선택 화면이 보이면 멈추고 다시 읽는다([T13d] '멈춤'도 이것일 수 있다).
 - (T21에서 모두 분류함 — `docs/tasks/T21-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
+- [T22] FlowRunner "restart: back to prep at frame 0"(Stage3 R 뒤 `frame <= 1`)이 에디터 실행 3번 중 2번 실패, 1번 통과(통과 때 fps 137). R 직후 물리 프레임이 여러 개 먼저 돌면 실패한다(fps 의존). 첫 실패 실행에서는 "stage3 delay=0 asteroid_at_launch=(0,0)"도 함께 실패(같은 원인으로 보임). 다시 나오면 `_wait_reload`를 physics_frame 기준으로 바꾸거나 허용치 검토. 진단 print(`restart: frame after reload`)를 남겨 둠.
