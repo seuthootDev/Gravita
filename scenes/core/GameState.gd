@@ -37,11 +37,25 @@ const FAIL_TEXT := {
 	"MAP_OUT": "우주 미아가 되었습니다",
 }
 
+## 아이템(T19). 준비 단계에 중력원(gravity_source) 하나에 하나씩 걸면 그 판 동안 그 천체 중력에 mult를 곱한다.
+const ITEMS := {
+	"gravity_up": {"name": "중력 강화", "mult": 1.5},
+	"gravity_down": {"name": "중력 약화", "mult": 0.5},
+}
+## 단원 마지막 스테이지를 **처음** 클리어하면 받는 아이템.
+const UNIT_REWARDS := {
+	"stage10": {"gravity_up": 2, "gravity_down": 1},
+}
+const INVENTORY_SECTION := "inventory"
+
 ## ReplayRunner가 켠다. 켜져 있으면 저장하지 않고 키 입력을 무시한다.
 var replay_mode := false
 var current_stage_id := ""
 
 var _cfg := ConfigFile.new()
+## 지금 스테이지에 건 아이템(메모리만, 디스크에 저장하지 않음). R(재시작)을 넘어 유지되고, 다른 스테이지·선택·메뉴로 가면 지운다.
+var _armed_stage := ""
+var _armed := {}  # 스테이지 루트 기준 노드 경로(String) -> 아이템 id
 
 
 func _ready() -> void:
@@ -125,21 +139,91 @@ func fail_text(reason: String) -> String:
 	return FAIL_TEXT.get(reason, reason)
 
 
+# --- 아이템 ---------------------------------------------------------
+
+func item_count(item: String) -> int:
+	return int(_cfg.get_value(INVENTORY_SECTION, item, 0))
+
+
+func item_mult(item: String) -> float:
+	return float(ITEMS[item].mult) if ITEMS.has(item) else 1.0
+
+
+## 이 스테이지에 건 아이템 {노드 경로: 아이템 id}(복사본).
+func armed_items(id: String) -> Dictionary:
+	return _armed.duplicate() if id == _armed_stage else {}
+
+
+## 더 걸 수 있는 개수 = 인벤토리 - 이 스테이지에 이미 건 같은 아이템 수.
+func available_count(id: String, item: String) -> int:
+	var used := 0
+	for p in armed_items(id):
+		if _armed[p] == item:
+			used += 1
+	return item_count(item) - used
+
+
+## 천체(노드 경로)에 아이템을 건다. 한 천체에 하나만: 이미 걸려 있으면 바꾼다. 개수가 모자라면 false.
+func arm_item(id: String, path: String, item: String) -> bool:
+	if not ITEMS.has(item):
+		return false
+	if id != _armed_stage:
+		_armed_stage = id
+		_armed = {}
+	var prev: String = _armed.get(path, "")
+	if prev == item:
+		return true
+	_armed.erase(path)
+	if available_count(id, item) <= 0:
+		if prev != "":
+			_armed[path] = prev
+		return false
+	_armed[path] = item
+	return true
+
+
+func disarm_item(id: String, path: String) -> void:
+	if id == _armed_stage:
+		_armed.erase(path)
+
+
+func clear_armed() -> void:
+	_armed_stage = ""
+	_armed = {}
+
+
+## 테스트(FlowRunner)용: 인벤토리 개수를 직접 정한다.
+func set_item_count(item: String, n: int) -> void:
+	_cfg.set_value(INVENTORY_SECTION, item, maxi(n, 0))
+	_cfg.save(SAVE_PATH)
+
+
 # --- 기록 ---------------------------------------------------------------
 
 ## 클리어 기록. 별과 최고 남은 연료는 한 번 얻으면 유지된다.
 func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 	if replay_mode or stage_index(id) < 0:
 		return
+	var first_clear := not is_cleared(id)
+	# 건 아이템은 클리어하는 순간에만 소모된다(실패·R은 그대로, 2차 공통 주의점 5).
+	for p in armed_items(id):
+		var item: String = _armed[p]
+		_cfg.set_value(INVENTORY_SECTION, item, maxi(item_count(item) - 1, 0))
+	if id == _armed_stage:
+		clear_armed()
+	if first_clear and UNIT_REWARDS.has(id):
+		for item in UNIT_REWARDS[id]:
+			_cfg.set_value(INVENTORY_SECTION, item, item_count(item) + int(UNIT_REWARDS[id][item]))
 	_cfg.set_value(id, "cleared", true)
 	_cfg.set_value(id, "star", star or has_star(id))
 	_cfg.set_value(id, "best_fuel", maxf(fuel_ratio, get_best_fuel(id)))
 	_cfg.save(SAVE_PATH)
 
 
-## 진행도 초기화. 테스트(FlowRunner)용.
+## 진행도 초기화(인벤토리·건 아이템 포함). 테스트(FlowRunner)용.
 func reset_progress() -> void:
 	_cfg = ConfigFile.new()
+	clear_armed()
 	_cfg.save(SAVE_PATH)
 
 
@@ -147,16 +231,19 @@ func reset_progress() -> void:
 
 func goto_menu() -> void:
 	current_stage_id = ""
+	clear_armed()
 	get_tree().change_scene_to_file(MENU_SCENE)
 
 
 func goto_stage_select() -> void:
 	current_stage_id = ""
+	clear_armed()
 	get_tree().change_scene_to_file(SELECT_SCENE)
 
 
 func goto_ending() -> void:
 	current_stage_id = ""
+	clear_armed()
 	get_tree().change_scene_to_file(ENDING_SCENE)
 
 
@@ -165,6 +252,8 @@ func goto_stage(id: String) -> void:
 	if i < 0:
 		push_error("GameState: 알 수 없는 스테이지 id: %s" % id)
 		return
+	if id != _armed_stage:
+		clear_armed()
 	current_stage_id = id
 	get_tree().change_scene_to_file(STAGES[i].path)
 

@@ -10,6 +10,8 @@ extends Node
 var _ok := true
 var _injected_at := -1
 var _inject_target := "Stage1"
+## 비어 있지 않으면 _on_node_added가 씬의 해법 대신 이 추진 구간을 꽂는다(T19 아이템 검사).
+var _inject_sol := PackedInt32Array()
 
 
 func _ready() -> void:
@@ -18,9 +20,10 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var disk := ConfigFile.new()
 	var loaded := disk.load(GameState.SAVE_PATH) == OK
-	print("[FLOW] persisted from previous run: file=%s stage1_cleared=%s stage1_star=%s stage5_cleared=%s slot2_unlocked=%s" % [
+	print("[FLOW] persisted from previous run: file=%s stage1_cleared=%s stage1_star=%s stage5_cleared=%s slot2_unlocked=%s inventory_up=%s inventory_down=%s" % [
 		loaded, disk.get_value("stage1", "cleared", false), disk.get_value("stage1", "star", false),
-		disk.get_value("stage5", "cleared", false), GameState.is_slot_unlocked(1)])
+		disk.get_value("stage5", "cleared", false), GameState.is_slot_unlocked(1),
+		disk.get_value("inventory", "gravity_up", 0), disk.get_value("inventory", "gravity_down", 0)])
 	_check_migration()
 	GameState.reset_progress()
 	_check("fresh: stage2 locked", not GameState.is_slot_unlocked(1))
@@ -65,6 +68,8 @@ func _ready() -> void:
 	_inject_target = last_name
 	_injected_at = -1
 	get_tree().node_added.connect(_on_node_added)
+	_check("items: inventory empty before %s clear" % last_id, GameState.item_count("gravity_up") == 0 and GameState.item_count("gravity_down") == 0
+		and not GameState.arm_item(last_id, "Planet", "gravity_up"))
 	GameState.goto_stage(last_id)
 	var sl := await _wait_scene(last_name)
 	_check("%s uses solution input from frame 0" % last_id, _injected_at == 0)
@@ -87,6 +92,7 @@ func _ready() -> void:
 
 	await _check_prep_phase()
 	await _check_delayed_launch()
+	await _check_items()
 
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
@@ -144,7 +150,8 @@ func _on_node_added_delay(n: Node) -> void:
 
 func _on_node_added(n: Node) -> void:
 	if n.get_parent() == get_tree().root and n.name == _inject_target:
-		n.input = ThrustInput.replay(n.solution_thrust, n.launch_frame)
+		var sol: PackedInt32Array = _inject_sol if not _inject_sol.is_empty() else n.solution_thrust
+		n.input = ThrustInput.replay(sol, n.launch_frame)
 		_injected_at = n.frame
 		get_tree().node_added.disconnect(_on_node_added)
 
@@ -227,6 +234,65 @@ func _check_prep_phase() -> void:
 	var st3 := await _wait_scene("Stage3")
 	_check("star: R right after fail resets star_collected", st3.get_instance_id() != st2_id and not st3.star_collected)
 	print("[FLOW] prep phase checked (stage3)")
+
+
+## T19 아이템, 2차 공통 주의점 5: Stage 10 첫 클리어 보상 → 걸기 규칙 → 걸고 실패 → R 뒤에도 유지·개수 그대로 → 클리어 때 소모.
+## 입력(Stage 10, 행성 중력 약화): [0,30] = MAP_OUT, [0,50] = WIN(ReplayRunner ITEM_TESTS와 같은 효과).
+func _check_items() -> void:
+	_check("items: stage10 first clear reward up=2 down=1", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
+	GameState.record_clear("stage10", false, 0.0)
+	_check("items: second stage10 clear gives no reward", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
+	# 키보드 모드 준비 단계에서 StageBase.arm_item으로 건다(T20 UI가 부를 경로).
+	GameState.goto_stage("stage10")
+	var st := await _wait_scene("Stage10")
+	await get_tree().physics_frame
+	_check("items: arm in prep (planet down ok, goal refused, 2nd down refused, up ok)", not st.launched
+		and st.arm_item("Planet", "gravity_down") and not st.arm_item("Goal", "gravity_up")
+		and not st.arm_item("BlackHole", "gravity_down") and GameState.available_count("stage10", "gravity_down") == 0
+		and st.arm_item("BlackHole", "gravity_up") and GameState.available_count("stage10", "gravity_up") == 1)
+	st.disarm_item("BlackHole")
+	_check("items: disarm; stage applies planet x0.5", st.items == {"Planet": "gravity_down"}
+		and GameState.armed_items("stage10") == {"Planet": "gravity_down"}
+		and is_equal_approx(st._item_mult.get(st.get_node("Planet"), 1.0), 0.5))
+	# 걸고 R → 해법 대신 [0,30]을 꽂아 실패시킨다.
+	_inject_target = "Stage10"
+	_inject_sol = PackedInt32Array([0, 30])
+	get_tree().node_added.connect(_on_node_added)
+	GameState.restart_stage()
+	await _wait_reload(st.get_instance_id())
+	st = await _wait_scene("Stage10")
+	_check("items: R keeps armed item (before fail)", st.items == {"Planet": "gravity_down"})
+	var res := [""]
+	st.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
+	st.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
+	while res[0] == "" and st.frame < 3000:
+		await get_tree().physics_frame
+	print("[FLOW] items: stage10 down [0,30] %s" % res[0])
+	_check("items: armed + fail keeps count and arming", res[0] == "FAIL(MAP_OUT)" and GameState.item_count("gravity_down") == 1
+		and GameState.armed_items("stage10") == {"Planet": "gravity_down"} and not st.arm_item("Planet", "gravity_up"))
+	_inject_sol = PackedInt32Array([0, 50])
+	get_tree().node_added.connect(_on_node_added)
+	GameState.restart_stage()
+	await _wait_reload(st.get_instance_id())
+	st = await _wait_scene("Stage10")
+	_check("items: R keeps armed item", st.items == {"Planet": "gravity_down"} and GameState.item_count("gravity_down") == 1)
+	res[0] = ""
+	st.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
+	st.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
+	while res[0] == "" and st.frame < 3000:
+		await get_tree().physics_frame
+	print("[FLOW] items: stage10 down [0,50] %s" % res[0])
+	var disk := ConfigFile.new()
+	disk.load(GameState.SAVE_PATH)
+	_check("items: clear consumes (down 1->0, up stays 2), disarms, saved", res[0].begins_with("WIN") and GameState.item_count("gravity_down") == 0
+		and GameState.item_count("gravity_up") == 2 and GameState.armed_items("stage10").is_empty()
+		and disk.get_value("inventory", "gravity_down", -1) == 0 and disk.get_value("inventory", "gravity_up", -1) == 2)
+	_check("items: count 0 cannot be armed", not GameState.arm_item("stage10", "Planet", "gravity_down"))
+	GameState.arm_item("stage10", "Planet", "gravity_up")
+	GameState.goto_stage_select()
+	_check("items: leaving stage clears arming", GameState.armed_items("stage10").is_empty())
+	_inject_sol = PackedInt32Array()
+	_inject_target = "Stage1"
 
 
 ## 2차 공통 주의점 3: 1차 형식(stars 1~3) 저장 파일을 읽으면 cleared=true, star=false로 옮기고 해금이 유지된다.

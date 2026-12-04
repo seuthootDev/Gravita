@@ -40,6 +40,10 @@ var input: ThrustInput = ThrustInput.keyboard()
 var launched_at_frame := -1
 var thrust_spans: Array[Vector2i] = []
 var peak_speed := 0.0
+## 이 판에 건 아이템 {스테이지 루트 기준 노드 경로: 아이템 id}(T19). 보통은 _ready에서 GameState가 채운다.
+## 리플레이 모드에서는 GameState를 읽지 않는다(해법은 아이템 없이 돈다). 아이템 테스트는 add_child 전에 직접 넣는다.
+var items := {}
+var _item_mult := {}  # 중력원 노드 -> 배율
 
 
 func _ready() -> void:
@@ -51,6 +55,9 @@ func _ready() -> void:
 	ship.set_fuel(fuel_seconds)
 	ship.max_speed = max_speed
 	ship.hold()
+	if not GameState.replay_mode and stage_id != "":
+		items = GameState.armed_items(stage_id)
+	_rebuild_item_mult()
 	# Goal은 우주선 몸(선체)이 아니라 Reach Area를 본다(T15c: 선체만 줄이고 유리한 판정은 그대로).
 	goal.collision_mask = BodyClass.REACH_LAYER
 	goal.area_entered.connect(_on_goal_area_entered)
@@ -78,7 +85,7 @@ func _physics_process(_delta: float) -> void:
 	if launched:
 		var a := Vector2.ZERO
 		for g in get_tree().get_nodes_in_group(Gravity.GROUP):
-			a += g.get_gravity_accel(ship.global_position)
+			a += g.get_gravity_accel(ship.global_position) * float(_item_mult.get(g, 1.0))
 		ship.add_external_accel(a)
 		_record_thrust(thrust and ship.fuel_remaining > 0.0)
 		ship.sim_step(DT, thrust, frame)
@@ -123,6 +130,37 @@ func launch() -> void:
 			ar.body_entered.emit(ship)
 		elif ar.overlaps_area(ship.reach):
 			ar.area_entered.emit(ship.reach)
+
+
+## 준비 단계에서 중력원(path = 루트 기준 노드 경로)에 아이템을 건다. 출발 뒤·개수 부족·중력원 아님이면 false.
+func arm_item(path: String, item: String) -> bool:
+	if launched or finished or not _is_gravity_target(path):
+		return false
+	if not GameState.arm_item(stage_id, path, item):
+		return false
+	items[path] = item
+	_rebuild_item_mult()
+	return true
+
+
+func disarm_item(path: String) -> void:
+	if launched or finished:
+		return
+	GameState.disarm_item(stage_id, path)
+	items.erase(path)
+	_rebuild_item_mult()
+
+
+func _is_gravity_target(path: String) -> bool:
+	var n := get_node_or_null(path)
+	return n != null and n.is_in_group(Gravity.GROUP)
+
+
+func _rebuild_item_mult() -> void:
+	_item_mult = {}
+	for p in items:
+		if _is_gravity_target(p):
+			_item_mult[get_node(p)] = GameState.item_mult(items[p])
 
 
 ## 연료가 탄 프레임이면 구간을 열거나 늘인다.

@@ -6,6 +6,14 @@ extends Node
 ## 마지막 줄: [REPLAY] DONE all_win= deterministic= idle_fails= all_star=(해법 리플레이가 모든 스테이지에서 별을 먹었는가)
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn") 후 logs_read(source="game").
 
+## 아이템 테스트 리플레이(T19, 테스트 전용). 같은 입력을 아이템 없이 / 아이템 걸고 ×2 돌린다.
+## 줄: [REPLAY] ITEM <stage> <items> base=<결과> item=<결과> | 마지막 DONE 줄의 items_deterministic= items_effect=(기대 결과와 같은가).
+## Stage 10에서 행성 중력 약화 + 0.83초 추진: 아이템 없으면 MAP_OUT(덜 휘어 지나침), 걸면 파랑 웜홀로 WIN.
+const ITEM_TESTS: Array[Dictionary] = [
+	{"stage": "stage10", "items": {"Planet": "gravity_down"}, "thrust": [0, 50], "launch_frame": 0,
+		"expect_base": "FAIL(MAP_OUT)", "expect_item": "WIN"},
+]
+
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
 @export var max_frames := 7200
 ## 결과가 난 뒤 오버레이를 보여주는 시간(물리 프레임). 화면 확인용.
@@ -17,6 +25,8 @@ var _all_win := true
 var _deterministic := true
 var _idle_fails := true
 var _all_star := true
+var _items_det := true
+var _items_effect := true
 
 
 func _ready() -> void:
@@ -35,7 +45,20 @@ func _ready() -> void:
 		_deterministic = _deterministic and a.frames == b.frames and a.win == b.win
 		_idle_fails = _idle_fails and not idle.win
 		_all_star = _all_star and a.star and b.star
-	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s" % [_all_win, _deterministic, _idle_fails, _all_star])
+	for t in ITEM_TESTS:
+		if only_stage != "" and t.stage != only_stage:
+			continue
+		var path: String = GameState.STAGES[GameState.stage_index(t.stage)].path
+		var base := await _run(path, false, t)
+		var i1 := await _run(path, false, t, t.items)
+		var i2 := await _run(path, false, t, t.items)
+		var bs := _fmt(t.stage, base).get_slice(" ", 2)
+		var s1 := _fmt(t.stage, i1).get_slice(" ", 2)
+		print("[REPLAY] ITEM %s %s base=%s item=%s frames=%d/%d" % [t.stage, t.items, bs, s1, i1.frames, i2.frames])
+		_items_det = _items_det and i1.win == i2.win and i1.frames == i2.frames and is_equal_approx(i1.fuel, i2.fuel)
+		_items_effect = _items_effect and bs == t.expect_base and s1 == t.expect_item
+	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s items_deterministic=%s items_effect=%s" % [
+		_all_win, _deterministic, _idle_fails, _all_star, _items_det, _items_effect])
 	GameState.replay_mode = false
 
 
@@ -45,10 +68,14 @@ func _fmt(id: String, r: Dictionary) -> String:
 	return "[REPLAY] %s FAIL(%s) frames=%d" % [id, r.reason, r.frames]
 
 
-func _run(path: String, idle: bool) -> Dictionary:
+func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	var stage: Node = load(path).instantiate()
 	if idle:
 		stage.solution_thrust = PackedInt32Array()
+	if not test.is_empty():
+		stage.solution_thrust = PackedInt32Array(test.thrust)
+		stage.launch_frame = test.launch_frame
+		stage.items = items
 	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
