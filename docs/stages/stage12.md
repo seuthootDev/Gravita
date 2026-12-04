@@ -30,10 +30,28 @@
 - `t25star`: WIN 궤적 8~45%만 지나는 별 자리 → (508,284). `t25c`: 최종 검사.
 
 ## 해법
-- (구현 후 채움)
+- **기본:** `launch_frame` 30, `solution_thrust` `[30, 94]` — 0.5초에 출발, 바로 1.07초 Space. 연료 79%. 별 없이 WIN.
+- **별:** `star_launch_frame` 30, `star_solution_thrust` `[30, 104]` — 같은 출발, 1.23초 Space. 연료 91%. 더 빨라 덜 휘어 별 → Goal.
+- **말로 설명:** 꾹 밀어 속도를 올리면 오른쪽 반사판에 맞고(약 3.5초) 왼쪽 위로 되튕긴다. 돌아오는 길에 행성 영향권 아래쪽을 지나며 위로 휘어 Goal에 들어간다. 정지 배치라 추진은 행성 영향권에 들기 전(약 5.8초 전)이면 언제 해도 같다.
+- **방치 시 결과:** FAIL(PLANET_COLLISION) — 느린 우주선은 튕겨 돌아와 행성에 끌려 부딪힌다(엔진 629프레임).
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (구현 후 채움)
+- 스크린샷: [준비](../screenshots/T25-stage12-prep.png), [반사 섬광](../screenshots/T25-stage12-bounce.png), [돌아오며 휨(기본, 별 바로 위)](../screenshots/T25-stage12-return.png), [별 클리어](../screenshots/T25-stage12.png)
+- 검토한 대안 → 추천안 → 이유:
+  - 반사판만 vs **반사판 + 작은 행성** → 행성 포함. 반사판만 있으면 추진이 방향을 못 바꿔 "중력을 써야 한다"(연료 부족 원칙)가 성립하지 않는다. 행성은 Small 하나라 반사판이 주인공으로 남는다.
+  - 출발 타이밍이 중요한 배치 vs **정지 배치** → 정지. 입문이라 "튕긴다" 하나만 배우게 한다. 타이밍 조합은 Stage 14(펄서 + 반사판)에서.
+  - 연료 1.5 vs **1.35** → 1.35. 1.5면 길이 58~90이 WIN이라 64% 해법이 생긴다. 1.35면 출발 직후 추진 WIN은 모두 72% 이상.
+  - 화면: 반사판(거의 세로, y 260~460)이 아이템 바(y 480~) 위에서 끝난다. 반사 섬광이 맞은 자리에 보인다. 행성 영향권 점선이 별·Goal 가장자리를 지나지만 겹쳐 가리지 않는다. 기본 해법은 별 바로 위(약 40px)를 스쳐 "조금 더 밀면 별"이 화면에서 읽힌다. 테두리·헤일로·글자 잘림 없음.
+  - 남은 약점: 처음 약 3초는 곧게 날아가기만 한다(Stage 11과 비슷한 비행 5초). 입문이라 그대로 둔다.
 
 ## 구현 결과 (마감 시 작성)
-- (구현 후 채움)
+- **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage12/Stage12.tscn`(Planet_Rocky Small + GravityViz, Reflector 인스턴스 `rotation` 1.54·`length` 200), `GameState.STAGES`·`SLOT_NAMES[11]` = "되튕김".
+- **ReplayRunner 출력:** `stage12 WIN frames=323 fuel_left=0.21 star=false` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=629` · `stage12 STAR WIN frames=303 fuel_left=0.09 star=true` ×2. 시뮬 `t25c`와 WIN 프레임이 같다(행성 충돌은 엔진 = 시뮬 + 1, MAP_OUT은 엔진 = 시뮬 − 1).
+- **필수성(엔진, 임시 씬 헤드리스):** 반사판 제거 + 기본 MAP_OUT(351) · 반사판 제거 + 연료 전부 `[30,111]` MAP_OUT(316) · 행성 제거 + 연료 전부 MAP_OUT(453) · 행성 제거 + 기본 MAP_OUT(511). 창 끝: 길이 57 MAP_OUT, 58·73 기본 WIN, 76·81 별 WIN, 늦게 `[300,364]` 기본 WIN(492).
+- **시뮬 표(`t25c`, 추진 시작 0~600 × 길이 0~81):** 반사판 끔 WIN 0, 중력 끔 WIN 0, 추진 없으면 실패. 기본 WIN 4313 / 별 WIN 1491 / 연료 70% 미만 WIN 88(행성 영향권 안에서 늦게 미는 경우만).
+- **회귀:** stage1~12 `DONE all_win=true deterministic=true idle_fails=true all_star=true base_no_star=true items_deterministic=true items_effect=true objects_ok=true`. FlowRunner `DONE ok=true`(마지막 스테이지 = stage12 별 해법 → "스테이지 선택" → 2페이지, FAIL 0줄, 게임 로그 에러 0)
+- **스크린샷:** `docs/screenshots/T25-stage12.png`(별 클리어) 외 위 3장.
+- **다음 스테이지가 알아야 할 것:**
+  - 추진은 진행 방향으로만이라 **중력이 없으면 경로는 직선 + 반사뿐**이다 → "중력 끔 WIN 0"은 직선 경로가 Goal을 피하게만 두면 쉽게 성립한다. 반사판 끔 WIN 0은 `t25r` 칸 지도로 고른다.
+  - 정지 배치에서 출발 직후 추진은 시작 프레임이 상관없다(A 무관, 길이만). 2차원 창이 필요하면 출발 위치를 중력 영향권 안에 두거나 이동체(펄서)를 넣는다.
+  - 반사판 하나 + 행성 하나 탐색: `t25r`(600배치 ≈ 4분, 두 시드 병렬) → `t25g`/`t25tab`/`t25row` → `t25star` → `t25c`.

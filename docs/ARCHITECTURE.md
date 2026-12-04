@@ -115,6 +115,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T18~: `sim10.run`(= sim9 + 웜홀 `worm=[dict(p, partner, off)]`, `lag` 인자 = 엔진 Area 지연). 지금 가장 완전한 시뮬이다. 웜홀 고르기 Stage 10: `t18map`(웜홀 없이 닿는 곳 ASCII 지도) → `t18s`(웜홀 두 쌍 배치 탐색) → `t18v`/`t18c`(배치 하나의 길이별 결과·창 표·검사). `check10b`는 옛 근점 점화 Stage 10용이다.
   - T23~: `sim11.run`(= sim10 + `pulsar=[dict(p,on,off,phase)]`·`refl=[dict(p,ang,len)]`·`charger=[(x,y)]`, 끄기 인자 `pulsar_on_flag`·`refl_on`·`charger_on`, 결과 7 = 펄서). 단원 2 스테이지는 이것으로 탐색한다. 프레임 비교: Area 결과 = 시뮬 `fr`, MAP_OUT = `fr − 1`. 펄서 코어 충돌(`PULSAR_COLLISION`)은 엔진 = `fr + 1`(T24, Stage 11 방치).
   - T24 Stage 11(펄서 입문): `t24r`(칸 지도로 (출발 L × 길이) WIN 덩어리가 넓은 Goal 찾기) → `t24g`(Goal 넣고 정확 평가: WIN·침식·저연료·늘 켜짐/끔) → `t24star`(별 자리) → `t24tab`(표) → `t24c`(최종 검사). 펄서 스테이지는 출발 위상 한 주기를 다 훑는다.
+  - T25 Stage 12(반사판 입문, 정지 배치): `t25r`(행성 하나 + 반사판 하나 무작위 배치, 반사판 끔·중력 끔으로 못 닿는 칸에서 (추진 시작 × 길이) WIN 덩어리) → `t25g`/`t25tab`/`t25row`(Goal 넣고 평가·표·길이별 결과) → `t25star` → `t25c`(최종 검사). 추진은 진행 방향뿐이라 중력이 없으면 경로 = 직선 + 반사다.
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 
