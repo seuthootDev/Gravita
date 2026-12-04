@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" path="res://assets/svg/ui/arrow.svg" id="t19"]
 [ext_resource type="Texture2D" path="res://assets/svg/ui/logo.svg" id="t20"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/star_pickup.svg" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_amber.svg" id="t22"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -144,3 +145,7 @@ texture = ExtResource("t20")
 [node name="star_pickup" type="Sprite2D" parent="."]
 position = Vector2(405, 540)
 texture = ExtResource("t21")
+
+[node name="wormhole_amber" type="Sprite2D" parent="."]
+position = Vector2(1085, 450)
+texture = ExtResource("t22")

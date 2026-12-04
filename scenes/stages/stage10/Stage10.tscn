@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://byr5sfwnq2xwy" path="res://scenes/stages/StageBase.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Gas.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="3"]
 [ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_amber.svg" id="4a"]
 [ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="7"]
@@ -18,43 +19,64 @@ radius = 26.0
 [node name="Stage10" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage10"
-display_name = "Stage 10 — 마지막 도약"
-fuel_seconds = 0.5
+display_name = "Stage 10 — 갈림길"
+fuel_seconds = 1.5
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(242, 268)
-max_speed = 1100.0
+solution_thrust = PackedInt32Array(0, 76)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(1080, 300)
-initial_velocity = Vector2(-200, 0)
-
-[node name="WormholeA" parent="." instance=ExtResource("4w")]
-position = Vector2(800, 300)
-partner_path = NodePath("../WormholeB")
-arrival_offset = Vector2(-48, 0)
-
-[node name="WormholeB" parent="." instance=ExtResource("4w")]
-position = Vector2(1058, 120)
-partner_path = NodePath("../WormholeA")
-arrival_offset = Vector2(-48, 0)
-
-[node name="WormholeLink" type="Node2D" parent="."]
-script = ExtResource("4l")
-a_path = NodePath("../WormholeA")
-b_path = NodePath("../WormholeB")
-
-[node name="BlackHole" parent="." instance=ExtResource("7")]
-position = Vector2(320, 260)
+position = Vector2(90, 130)
+initial_velocity = Vector2(80, 0)
 
 [node name="Planet" parent="." instance=ExtResource("3")]
 size_class = 1
-position = Vector2(480, 460)
+position = Vector2(450, 360)
 
 [node name="GravityViz" type="Node2D" parent="Planet"]
 script = ExtResource("4")
 
+[node name="BlueIn" parent="." instance=ExtResource("4w")]
+position = Vector2(779, 290)
+partner_path = NodePath("../BlueOut")
+arrival_offset = Vector2(25, 15)
+
+[node name="BlueOut" parent="." instance=ExtResource("4w")]
+position = Vector2(654, 70)
+partner_path = NodePath("../BlueIn")
+arrival_offset = Vector2(25, 15)
+
+[node name="BlueLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../BlueIn")
+b_path = NodePath("../BlueOut")
+
+[node name="AmberIn" parent="." instance=ExtResource("4w")]
+position = Vector2(627, 423)
+partner_path = NodePath("../AmberOut")
+arrival_offset = Vector2(-6, 29)
+
+[node name="Sprite2D" parent="AmberIn" index="0"]
+texture = ExtResource("4a")
+
+[node name="AmberOut" parent="." instance=ExtResource("4w")]
+position = Vector2(174, 380)
+partner_path = NodePath("../AmberIn")
+arrival_offset = Vector2(-6, 29)
+
+[node name="Sprite2D" parent="AmberOut" index="0"]
+texture = ExtResource("4a")
+
+[node name="AmberLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../AmberIn")
+b_path = NodePath("../AmberOut")
+pair_style = 1
+
+[node name="BlackHole" parent="." instance=ExtResource("7")]
+position = Vector2(150, 500)
+
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(980, 420)
+position = Vector2(836, 179)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -65,7 +87,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(585, 517)
+position = Vector2(745, 125)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

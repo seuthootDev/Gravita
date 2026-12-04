@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- gravita: wormhole_amber (T18, 두 번째 웜홀 쌍 — 주황), 128x128, 원점=중심, 바깥 링 반경 R=56. 회전은 코드로 -->
+<defs>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF1D6"/><stop offset="0.5" stop-color="#FFB547" stop-opacity="0.6"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="64" cy="64" r="62" fill="#FFB547" fill-opacity="0.1"/>
+<circle cx="64" cy="64" r="26" fill="url(#c)"/>
+<g fill="none" stroke="#FFB547" stroke-linecap="round">
+<circle cx="64" cy="64" r="56" stroke-width="5" stroke-dasharray="60 28"/>
+<circle cx="64" cy="64" r="42" stroke-width="4" stroke-opacity="0.75" stroke-dasharray="44 22" stroke-dashoffset="20"/>
+<circle cx="64" cy="64" r="28" stroke-width="3" stroke-opacity="0.55" stroke-dasharray="28 16" stroke-dashoffset="10"/>
+</g>
+</svg>
