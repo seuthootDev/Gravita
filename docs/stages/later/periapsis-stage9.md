@@ -31,7 +31,7 @@
 - **방치 시 결과:** FAIL(PLANET_COLLISION) frames=311
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- 스크린샷: [준비](../screenshots/T17-stage9-start.png), [클리어](../screenshots/T17-stage9.png)
+- 스크린샷: [준비](../../screenshots/T17-stage9-start.png), [클리어](../../screenshots/T17-stage9.png)
 - 검토한 대안 → 추천안 → 이유:
   - 직선 표류 소행성 줄 vs **출구 행성을 도는 소행성 2개** → 후자. 표류 줄은 접근 직선(y=120)과 출구를 둘 다 가로질러 문이 두 개가 되고, 양 끝을 화면 밖에 두려면 패널을 지난다. 공전은 "행성을 지키는 소행성"으로 한눈에 읽히고 `DriftObstacle.use_orbit`을 그대로 쓴다.
   - 공전 반경 70(창이 더 고름) vs **82** → 후자. 70이면 위험 링(반경 24)이 행성(50)에 겹쳐 지저분하다. 82는 틈이 보인다.
