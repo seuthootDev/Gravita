@@ -13,7 +13,7 @@ const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 ## 이름이 빈 칸은 아직 설계 전이다(Stage 11~20은 T24~T35에서 채운다).
 const SLOT_COUNT := 20
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
-	"박자", "", "", "", "", "", "", "", "", ""]
+	"박자", "되튕김", "", "", "", "", "", "", "", ""]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -34,6 +34,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage9", "name": "Stage 9 — 두 달", "path": "res://scenes/stages/stage9/Stage9.tscn"},
 	{"id": "stage10", "name": "Stage 10 — 갈림길", "path": "res://scenes/stages/stage10/Stage10.tscn"},
 	{"id": "stage11", "name": "Stage 11 — 박자", "path": "res://scenes/stages/stage11/Stage11.tscn"},
+	{"id": "stage12", "name": "Stage 12 — 되튕김", "path": "res://scenes/stages/stage12/Stage12.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
