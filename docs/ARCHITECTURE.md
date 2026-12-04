@@ -42,7 +42,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
 - **천체 크기 등급(T15b):** 행성·위성은 `size_class`(SMALL/MEDIUM/LARGE)만 고른다. 반경·중력·영향권·최소 거리·링 색은 `scenes/core/BodyClass.gd` 표 한 곳에만 있고, 블랙홀은 한 종류다. 스테이지 씬은 덮어쓰지 않는다(`loop/checks.sh` C10). 등급 비교 화면: `scenes/tests/BodyClassPreview.tscn`.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
-- 웜홀: `WormholeEndpoint`(Area2D) 두 개가 `partner_path`로 서로를 가리킨다. 들어간 끝점의 `arrival_offset`을 짝 위치에 더해 도착하고 속도는 유지한다. 짝 관계는 `WormholeLink`(점선 장식)로 보여 준다.
+- 웜홀: `WormholeEndpoint`(Area2D) 두 개가 `partner_path`로 서로를 가리킨다. 들어간 끝점의 `arrival_offset`을 짝 위치에 더해 도착하고 속도는 유지한다. 짝 관계는 `WormholeLink`(점선 장식)로 보여 준다. 쌍이 둘 이상이면 쌍마다 색을 다르게 한다(T18): 끝점 `Sprite2D.texture` = `wormhole.svg`(파랑) / `wormhole_amber.svg`(주황), `WormholeLink.pair_style` 0/1(점선 색 표는 스크립트 안).
 
 ## 목표 규약 (T2 이후 필수)
 
@@ -102,7 +102,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T17~: `sim9.run`(= sim8b + 소행성: 표류 `p,v,period,phase` 또는 공전 `orbit=(cx,cy,R,w,phase)`) + `scan9b`(근점 점화 엄격 필터) + `orbit9`(WIN 궤적 고정, 이동체 위상만 재기) + `check9`(필수성 표).
   - T16 재설계(2026-12-04): `scan8s`(두 구간 vs 단일 구간 래스터 Goal 지도 + 행성 제거 필터) → `ver8s`(정밀 필수성) → `an8`(두 구간 창 표) → `star8`(별 자리). `sim8b.run`의 `A2,B2`가 둘째 추진 구간이다.
   - T17 재설계(2026-12-04): `sim9m.run`(행성 + 공전 달 여러 개, 해법마다 출발 L, `moon_on`으로 달 끄기, `raster=True` Goal 지도) + `scan9m`(두 달 배치 탐색: 달 하나씩 끄면 WIN 0, 바로 출발 WIN 0). 옛 `sim9`·`scan9b`·`orbit9`·`check9`는 근점 점화 Stage 9용이다.
-  - T18~: `sim10.run`(= sim9 + 웜홀 `worm=[dict(p, partner, off)]`, `lag` 인자 = 엔진 Area 지연) + `check10b`(창 표·필수성). 지금 가장 완전한 시뮬이다.
+  - T18~: `sim10.run`(= sim9 + 웜홀 `worm=[dict(p, partner, off)]`, `lag` 인자 = 엔진 Area 지연). 지금 가장 완전한 시뮬이다. 웜홀 고르기 Stage 10: `t18map`(웜홀 없이 닿는 곳 ASCII 지도) → `t18s`(웜홀 두 쌍 배치 탐색) → `t18v`/`t18c`(배치 하나의 길이별 결과·창 표·검사). `check10b`는 옛 근점 점화 Stage 10용이다.
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 

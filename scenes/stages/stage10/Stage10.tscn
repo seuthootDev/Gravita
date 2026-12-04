@@ -59,7 +59,7 @@ arrival_offset = Vector2(-6, 29)
 texture = ExtResource("4a")
 
 [node name="AmberOut" parent="." instance=ExtResource("4w")]
-position = Vector2(174, 380)
+position = Vector2(180, 440)
 partner_path = NodePath("../AmberIn")
 arrival_offset = Vector2(-6, 29)
 
@@ -73,7 +73,7 @@ b_path = NodePath("../AmberOut")
 pair_style = 1
 
 [node name="BlackHole" parent="." instance=ExtResource("7")]
-position = Vector2(150, 500)
+position = Vector2(150, 540)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(836, 179)

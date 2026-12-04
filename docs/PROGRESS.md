@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T18. Stage 10 — 웜홀 고르기 (재설계)
+**다음 태스크:** T19. 아이템 코어
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -28,33 +28,32 @@
 - [x] T15d. HUD 수치 표시: 연료·속도 (+ 결과 패널 기록) 🔍 — 2026-12-03
 - [x] T16. Stage 8 — 연료 나눠 쓰기 (재설계, 2026-12-04 사람 결정. 옛 '근점 점화'는 `docs/stages/later/`) — 2026-12-04
 - [x] T17. Stage 9 — 두 달 맞추기 (재설계) — 2026-12-04
-- [ ] T18. Stage 10 — 웜홀 고르기 (재설계, 체크포인트 없이 T19로)
+- [x] T18. Stage 10 — 웜홀 고르기 (재설계, 체크포인트 없이 T19로) — 2026-12-04
 - [ ] T19. 아이템 코어
 - [ ] T20. 아이템 사용 화면 🔍
 - [ ] T21. 2차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-04 T17 완료(`docs/stages/stage9.md`): Stage 9 "두 달".** 행성 A(Ice Medium)·B(Volcanic Small)에 달 하나씩(A 느림 w −0.317, B 빠름 w 0.573). 3.1~4.2초에 출발 + Space 꾹이면 달 A → 달 B 차례로 끌려 Goal. 해법 launch 208 `[208,289]`(90%). 달 하나 지우거나 한 달만 맞는 위상이면 실패.
-- **다음 T18: Stage 10 웜홀 고르기(재설계, 단원 1 마무리).** 설계 `docs/superpowers/specs/2026-12-04-stage8-10-redesign-design.md` + PLAN T14–T18 표. 지금 `scenes/stages/stage10`은 옛 근점 점화 씬이다(덮어쓴다, `max_speed` 1100 지움). 웜홀 두 쌍 구별(tint vs 새 SVG → 새 SVG면 "에셋 선택 대기"에 올리고 진행).
-- **반목표:** 근점 점화가 정답이면 안 된다(블랙홀은 피할 함정). 8 = 연료 나눠 쓰기, 9 = 두 달 타이밍과 겹치면 안 된다.
-- **체크포인트 없음(사람 갱신 2026-12-04, PLAN T18·T21):** T18~T21을 멈추지 않고 이어 간다. T21 마감 때 `DONE` + `loop/STOP` + `docs/tasks/T21-qa.md` 사람 확인 목록.
-- **탐색 도구:** 이동체 타이밍 = `sim9m`(해법마다 출발 L, 달 on/off, Goal 래스터)+`scan9m`. 정지 천체 두 구간 = `scan8s`→`ver8s`→`an8`→`star8`. 웜홀·소행성 = `sim10`(`lag` 인자, 출발 L 하나). 무거운 격자는 병렬 6개 이하, 한 명령 10분 안에.
-- **충돌 규약(T15c):** 위험물은 선체 캡슐(r5·길이 28)만, Goal·별·웜홀은 `Reach`(반경 18). 천체 충돌 = 그림 × 0.85.
-- **물리 = 등급 표 `scenes/core/BodyClass.gd`.** 행성 S/M/L 최대 가속 750/1875/3750(영향권 200/240/280), 달 S/M/L 영향권 90/110/130, 블랙홀 11250(영향권 300, 코어 24).
-- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` (10은 옛 씬). Replay all true.
+- **2026-12-04 T18 완료(`docs/stages/stage10.md`): Stage 10 "갈림길".** 행성 Rocky Medium 하나 + 웜홀 두 쌍(파랑 → 오른쪽 위 Goal, 주황 → 왼쪽 아래 블랙홀 옆). 바로 출발 + Space 1.1~1.4초만 파랑(해법 `[0,76]` 84%). 0.6~0.8초는 주황 → BLACK_HOLE, 덜 누르면 행성 추락, 끝까지 누르면 지나침. 단원 1(1~10) 완성, 클리어 → 엔딩.
+- **다음 T19: 아이템 코어**(PLAN T19 절). 2차 공통 주의점 5(아이템과 재시작)를 FlowRunner로 확인. 아이템 없이도 모든 스테이지가 깨진다(리플레이가 증명).
+- **체크포인트 없음(사람 갱신 2026-12-04, PLAN T18·T21):** T19~T21을 멈추지 않고 이어 간다. T21 마감 때 `DONE` + `loop/STOP` + `docs/tasks/T21-qa.md` 사람 확인 목록. 새 에셋은 기다리지 말고 "에셋 선택 대기"에 올리고 진행.
+- **웜홀 쌍 색(T18):** 끝점 `Sprite2D.texture` = `wormhole.svg`/`wormhole_amber.svg`, `WormholeLink.pair_style` 0/1. 스테이지 씬에서 `dash_color`를 덮어쓰면 checks C10에 걸린다(행성 링 색 규칙).
+- **새 파일(SVG·임시 씬)을 셸로 만들면 에디터가 바로 모른다:** `filesystem_manage(op="write_text")`로 같은 내용을 한 번 더 쓰면 스캔·import된다(`reimport`만으로는 안 됨, T18).
+- **충돌 규약(T15c):** 위험물은 선체 캡슐(r5·길이 28)만, Goal·별·웜홀은 `Reach`(반경 18). 천체 충돌 = 그림 × 0.85. **물리 = 등급 표 `scenes/core/BodyClass.gd`.**
+- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`. Replay all true, FlowRunner ok.
 - **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을 덮지 않게. HUD 왼쪽 위 x<370, y<100에 출발 위치 금지.
-- 엔진 격자: 임시 씬(`scenes/tests/_tmp/`)에서 스테이지를 instantiate → `launch_frame`·`solution_thrust` 바꾸고 노드 지워(필수성) 콘솔 exe `--headless --fixed-fps 60`(쓰고 지움, `timeout`으로 감싼다). 스크린샷: ReplayRunner 인스턴스 + `only_stage`·`hold_frames 900`(첫 `editor_screenshot`은 자주 타임아웃 → 다시 부르면 됨).
+- 엔진 격자: 임시 씬(`scenes/tests/_tmp/`)에서 스테이지를 instantiate → `solution_thrust` 바꾸고 노드 지워(필수성) 콘솔 exe `--headless --fixed-fps 60`(쓰고 지움, `timeout`으로 감싼다). 스크린샷: ReplayRunner 인스턴스 + `only_stage`·`hold_frames 900`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
-- (없음)
+- [T18] `assets/svg/space/wormhole_amber.svg` — Stage 10 두 번째 웜홀 쌍(주황, `wormhole.svg`와 같은 모양). 빨강은 "들어가면 실패"가 그림으로 드러나 피했다
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
 - (T9에서 모두 분류함 — `docs/tasks/T9-qa.md` "BACKLOG 분류")
 - [T9] Stage3 소행성 회피 타이밍 체감 → T13 플레이 테스트 → T13b → T13d(출발 전에도 움직이는 주기 차선)로 처리됨.
 - [T13] stage1~5.md "연료 사용 → 남은 N%로 ★3" 문장이 1차 별 규칙 흔적. 정리 필요.
-- [T13c] 에디터 로그에 `loop_sync.gd:72 Failed loading resource: res://assets/svg/space/star_pickup.svg` 1줄(다시 불러오기 시점 문제로 보임). 게임 화면은 정상. **T13d(2회째), T15(3회째), T15d(4회째)에도 나옴** → 원인 조사 필요(loop_sync는 루프가 고치지 않으므로 사람 확인 요청).
+- [T13c] 에디터 로그에 `loop_sync.gd:72 Failed loading resource: res://assets/svg/space/star_pickup.svg` 1줄(다시 불러오기 시점 문제로 보임). 게임 화면은 정상. **T13d(2회째), T15(3회째), T15d(4회째), T18(5회째, 새 `wormhole_amber.svg` import 전 다시 불러오기 — 새 리소스가 import되기 전에 loop_sync가 씬을 다시 읽는 시점 문제로 보임)에도 나옴** → 원인 조사 필요(loop_sync는 루프가 고치지 않으므로 사람 확인 요청).
 - [T13d] FlowRunner 첫 실행이 stage3 delay=1848 도중 에러 없이 멈췄다(재실행은 ok=true). 다시 나오면 원인 조사.
 - [T15b] Stage 4·5 블랙홀 영향권(300)이 준비 단계 "출발" 패널 뒤를 지난다(T15 전에도 같음). 패널 위치나 블랙홀 위치 조정 검토.
 - [T15b] Stage 4는 이제 바로 밀어도 깨진다("기다렸다 가장자리에서 민다" 교훈 약화). 플레이 테스트 결과에 따라 Goal 재배치.
