@@ -9,10 +9,17 @@ const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
 const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
-## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸을 클리어하면 엔딩.
-## 이름이 빈 칸은 아직 설계 전이다(Stage 6~10은 T14~T18에서 채운다).
-const SLOT_COUNT := 10
-const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길"]
+## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage20)을 클리어하면 엔딩.
+## 이름이 빈 칸은 아직 설계 전이다(Stage 11~20은 T24~T35에서 채운다).
+const SLOT_COUNT := 20
+const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
+	"", "", "", "", "", "", "", "", "", ""]
+## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
+const UNITS: Array[Dictionary] = [
+	{"unit": 1, "first": 1, "last": 10},
+	{"unit": 2, "first": 11, "last": 15},
+	{"unit": 3, "first": 16, "last": 20},
+]
 
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
 const STAGES: Array[Dictionary] = [
@@ -43,7 +50,8 @@ const ITEMS := {
 	"gravity_up": {"name": "중력 강화", "mult": 1.5, "icon": "res://assets/svg/ui/item_gravity_up.svg", "color": Color("#FFB547")},
 	"gravity_down": {"name": "중력 약화", "mult": 0.5, "icon": "res://assets/svg/ui/item_gravity_down.svg", "color": Color("#4FD1FF")},
 }
-## 단원 마지막 스테이지를 **처음** 클리어하면 받는 아이템.
+## 단원 마지막 스테이지를 **처음** 클리어하면 받는 아이템. 받은 것은 last_reward에 남는다(HUD 클리어 패널 안내).
+## stage15(단원 2)·stage20(단원 3) 줄은 그 아이템을 만드는 T29·T36이 넣는다(ITEMS에 없는 id를 넣지 않는다).
 const UNIT_REWARDS := {
 	"stage10": {"gravity_up": 2, "gravity_down": 1},
 }
@@ -52,6 +60,8 @@ const INVENTORY_SECTION := "inventory"
 ## ReplayRunner가 켠다. 켜져 있으면 저장하지 않고 키 입력을 무시한다.
 var replay_mode := false
 var current_stage_id := ""
+## 마지막 record_clear가 준 단원 보상 {아이템 id: 개수}(없으면 빈 사전).
+var last_reward := {}
 
 var _cfg := ConfigFile.new()
 ## 지금 스테이지에 건 아이템(메모리만, 디스크에 저장하지 않음). R(재시작)을 넘어 유지되고, 다른 스테이지·선택·메뉴로 가면 지운다.
@@ -95,6 +105,14 @@ func slot_id(i: int) -> String:
 ## 칸 i가 열렸는가: 첫 칸이거나 앞 칸을 클리어했다. (스테이지가 만들어졌는지와 무관)
 func is_slot_unlocked(i: int) -> bool:
 	return i == 0 or is_cleared(slot_id(i - 1))
+
+
+## 칸 i(0부터)가 속한 단원 번호. 표 밖이면 0.
+func unit_of(i: int) -> int:
+	for u in UNITS:
+		if i + 1 >= int(u.first) and i + 1 <= int(u.last):
+			return int(u.unit)
+	return 0
 
 
 func is_final_stage(id: String) -> bool:
@@ -211,6 +229,7 @@ func set_item_count(item: String, n: int) -> void:
 
 ## 클리어 기록. 별과 최고 남은 연료는 한 번 얻으면 유지된다.
 func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
+	last_reward = {}
 	if replay_mode or stage_index(id) < 0:
 		return
 	var first_clear := not is_cleared(id)
@@ -223,6 +242,7 @@ func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 	if first_clear and UNIT_REWARDS.has(id):
 		for item in UNIT_REWARDS[id]:
 			_cfg.set_value(INVENTORY_SECTION, item, item_count(item) + int(UNIT_REWARDS[id][item]))
+		last_reward = UNIT_REWARDS[id].duplicate()
 	_cfg.set_value(id, "cleared", true)
 	_cfg.set_value(id, "star", star or has_star(id))
 	_cfg.set_value(id, "best_fuel", maxf(fuel_ratio, get_best_fuel(id)))

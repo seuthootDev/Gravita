@@ -1,7 +1,7 @@
 extends Node
 
-## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(10칸) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
-## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(10칸 전에는 "스테이지 선택") → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
+## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(20칸, 페이지 넘김 T22) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
+## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(stage20 전에는 "스테이지 선택" → 선택 화면이 새 칸의 페이지) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
 ## 진행도 유지 확인: 시작할 때 직전 실행이 남긴 디스크 기록을 `[FLOW] persisted ...`로 출력한다(초기화 전). 두 번 실행하면 둘째 줄에 true가 나와야 한다.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/FlowRunner.tscn", autosave=false) 후 logs_read(source="game").
@@ -30,12 +30,9 @@ func _ready() -> void:
 
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
+	await _check_select_pages()
 	var cell := _first_cell()
 	_check("select: cell1 enabled", cell != null and not cell.disabled)
-	var cells := get_tree().current_scene.find_children("*", "Button", true, false).filter(
-		func(b: Button) -> bool: return b.custom_minimum_size.y >= 100)
-	_check("select: %d slot cells (2 rows)" % cells.size(), cells.size() == GameState.SLOT_COUNT and GameState.SLOT_COUNT == 10
-		and cells[5].global_position.y > cells[0].global_position.y)
 	# 스테이지가 트리에 들어오는 순간(첫 물리 프레임 전) 해법 입력을 꽂는다. replay_mode는 끈 채라 저장이 된다.
 	get_tree().node_added.connect(_on_node_added)
 	cell.pressed.emit()  # 마우스 클릭과 같은 경로
@@ -87,7 +84,17 @@ func _ready() -> void:
 	var want := "엔딩 보기" if GameState.is_final_stage(last_id) else "스테이지 선택"
 	_check("%s clear panel button: %s" % [last_id, want], btn != null and btn.text == want)
 	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
-	_check("final stage is stage10", GameState.is_final_stage("stage10") and not GameState.is_final_stage("stage5"))
+	if GameState.UNIT_REWARDS.has(last_id):
+		_check("%s clear: unit reward notice (last_reward)" % last_id, GameState.last_reward == GameState.UNIT_REWARDS[last_id])
+	_check("final stage is stage20", GameState.is_final_stage("stage20") and not GameState.is_final_stage("stage10"))
+	# T22: 마지막 칸 전이면 "스테이지 선택" → 선택 화면은 새로 열린 칸의 페이지(Stage 10 클리어 → 2페이지)로 연다.
+	if not GameState.is_final_stage(last_id):
+		btn.pressed.emit()
+		var sel := await _wait_scene("StageSelect")
+		var want_page := floori((GameState.stage_index(last_id) + 1) / 10.0)
+		print("[FLOW] select after %s clear: page=%d" % [last_id, sel.page])
+		_check("select after %s clear opens page %d" % [last_id, want_page + 1], sel.page == want_page
+			and sel._cells[GameState.stage_index(last_id) + 1].visible)
 	GameState.goto_ending()
 	_check("ending reached", await _wait_scene("Ending") != null)
 
@@ -98,6 +105,40 @@ func _ready() -> void:
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
 	print("[FLOW] DONE ok=%s" % _ok)
+
+
+## T22: 선택 화면 20칸·페이지(10칸, 5×2). E/Q·가장자리 ←/→로 넘기고, 2페이지 제목은 단원 2·3.
+func _check_select_pages() -> void:
+	var sel := get_tree().current_scene
+	var cells := sel.find_children("*", "Button", true, false).filter(
+		func(b: Button) -> bool: return b.custom_minimum_size.y >= 100)
+	var shown := cells.filter(func(b: Button) -> bool: return b.visible)
+	_check("select: %d slot cells, %d on page 1 (2 rows)" % [cells.size(), shown.size()], cells.size() == GameState.SLOT_COUNT
+		and GameState.SLOT_COUNT == 20 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
+		and cells[5].global_position.y > cells[0].global_position.y)
+	_key(KEY_E, true)
+	_key(KEY_E, false)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var p2: bool = sel.page == 1 and cells[10].visible and not cells[0].visible and sel._unit_label.text.contains("단원 2")
+	_key(KEY_Q, true)
+	_key(KEY_Q, false)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("select: E -> page 2 (unit 2), Q -> page 1", p2 and sel.page == 0 and sel._unit_label.text.contains("단원 1"))
+	cells[4].grab_focus()
+	_key(KEY_RIGHT, true)
+	_key(KEY_RIGHT, false)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var r: bool = sel.page == 1 and get_viewport().gui_get_focus_owner() == cells[10]
+	_key(KEY_LEFT, true)
+	_key(KEY_LEFT, false)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("select: right at edge -> page 2 cell 11, left -> page 1 cell 5", r and sel.page == 0
+		and get_viewport().gui_get_focus_owner() == cells[4])
+	cells[0].grab_focus()
 
 
 ## T13d: Stage3 소행성은 출발 전에도 움직이고 STAGE3_PERIOD_FRAMES마다 되풀이한다.

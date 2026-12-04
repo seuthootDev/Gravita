@@ -58,14 +58,23 @@ if done_task T2; then
   else pass "scene changes via GameState only"; fi
 fi
 
-# C8 — every completed stage scene stores a non-empty solution.
-for i in 1 2 3 4 5 6 7 8 9 10; do
-  if [ "$i" -le 5 ]; then t=$((i + 3)); else t=$((i + 8)); fi  # stage1~5 = T4~T8, stage6~10 = T14~T18
+# C8 — every completed stage scene stores a non-empty solution. Stage 11~ (T22) also needs a star
+# solution (base solution must skip the star; ReplayRunner checks that).
+for i in $(seq 1 20); do
+  if [ "$i" -le 5 ]; then t=$((i + 3))     # stage1~5 = T4~T8
+  elif [ "$i" -le 10 ]; then t=$((i + 8))  # stage6~10 = T14~T18
+  elif [ "$i" -le 15 ]; then t=$((i + 13)) # stage11~15 = T24~T28
+  else t=$((i + 15)); fi                   # stage16~20 = T31~T35
   done_task "T$t" || continue
   f="scenes/stages/stage$i/Stage$i.tscn"
   grep -qE '^solution_thrust = PackedInt32Array\([0-9]' "$f" 2>/dev/null \
     && pass "stage$i has solution_thrust" \
     || bad "stage$i missing solution_thrust" "unproven stages silently become unsolvable"
+  if [ "$i" -ge 11 ]; then
+    grep -qE '^star_solution_thrust = PackedInt32Array\([0-9]' "$f" 2>/dev/null \
+      && pass "stage$i has star_solution_thrust" \
+      || bad "stage$i missing star_solution_thrust" "stage 11~ proves base and star solutions separately (PLAN 3rd goal)"
+  fi
 done
 
 # C9 — (after T1) files deleted in T1 must stay deleted. why: a stale Godot editor resurrected

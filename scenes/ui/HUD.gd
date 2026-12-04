@@ -389,6 +389,12 @@ func _on_cleared(star: bool, fuel_ratio: float) -> void:
 	var best := maxf(fuel_ratio, GameState.get_best_fuel(id))
 	panel.add_child(_label("최고 기록 %d%%" % roundi(best * 100.0), 15, Color(C_HULL, 0.6), true))
 	panel.add_child(_attempt_box())
+	# 단원 끝 첫 클리어 보상(T22): win()이 record_clear를 먼저 부르므로 여기서 last_reward가 채워져 있다.
+	if not GameState.last_reward.is_empty():
+		var parts: PackedStringArray = []
+		for item in GameState.last_reward:
+			parts.append("%s ×%d" % [GameState.ITEMS[item].name if GameState.ITEMS.has(item) else item, GameState.last_reward[item]])
+		panel.add_child(_label("단원 보상  " + "  ·  ".join(parts), 17, UiKit.C_STAR, true))
 	var buttons: Array[Button] = []
 	if GameState.has_next_stage(id):
 		buttons.append(_button("다음 스테이지", GameState.goto_next_stage))

@@ -22,6 +22,10 @@ const DT := 1.0 / 60.0
 @export var solution_thrust := PackedInt32Array()
 ## 해법의 출발 프레임. 리플레이는 이 프레임에 자동 출발한다. 추진 프레임은 스테이지 로드부터 센 절대 프레임이다.
 @export var launch_frame := 0
+## 별 해법(Stage 11~, T22): 별을 먹고 Goal에 가는 입력. 비어 있으면 solution_thrust가 별도 먹는다(Stage 1~10).
+## 게임 플레이에는 쓰이지 않는다. ReplayRunner가 solution_thrust·launch_frame 자리에 넣어 돌린다.
+@export var star_solution_thrust := PackedInt32Array()
+@export var star_launch_frame := 0
 ## 우주선 속도 상한. Stage 1~5는 410(T13c). 블랙홀 가속 스테이지에서만 올린다.
 @export var max_speed := 410.0
 
