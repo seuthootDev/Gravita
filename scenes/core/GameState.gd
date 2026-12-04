@@ -12,7 +12,7 @@ const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 ## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸을 클리어하면 엔딩.
 ## 이름이 빈 칸은 아직 설계 전이다(Stage 6~10은 T14~T18에서 채운다).
 const SLOT_COUNT := 10
-const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "근점 점화", "소행성 호위", "마지막 도약"]
+const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "소행성 호위", "마지막 도약"]
 
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
 const STAGES: Array[Dictionary] = [
@@ -23,7 +23,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage5", "name": "Stage 5 — 웜홀 릴레이", "path": "res://scenes/stages/stage5/Stage5.tscn"},
 	{"id": "stage6", "name": "Stage 6 — 반환점", "path": "res://scenes/stages/stage6/Stage6.tscn"},
 	{"id": "stage7", "name": "Stage 7 — 달맞이", "path": "res://scenes/stages/stage7/Stage7.tscn"},
-	{"id": "stage8", "name": "Stage 8 — 근점 점화", "path": "res://scenes/stages/stage8/Stage8.tscn"},
+	{"id": "stage8", "name": "Stage 8 — 나눠 쓰기", "path": "res://scenes/stages/stage8/Stage8.tscn"},
 	{"id": "stage9", "name": "Stage 9 — 소행성 호위", "path": "res://scenes/stages/stage9/Stage9.tscn"},
 	{"id": "stage10", "name": "Stage 10 — 마지막 도약", "path": "res://scenes/stages/stage10/Stage10.tscn"},
 ]
