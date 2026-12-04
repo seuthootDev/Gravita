@@ -292,7 +292,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 
 - **재설계 (2026-12-04 사람 결정):** 처음 만든 8~10(근점 점화 ×3, 커밋 `d0a0ef6`~`e7e8f71`)은 모두 같은 해법이라 버린다. **근점 점화는 Stage 35~40쯤으로 미룬다. 8~10에서 근점 점화가 정답이 되면 안 된다.** 설계: `docs/superpowers/specs/2026-12-04-stage8-10-redesign-design.md`. 옛 설계·탐색 결과: `docs/stages/later/periapsis-stage{8,9,10}.md`. 기존 `scenes/stages/stage8~10`은 새 설계로 덮어쓴다. `max_speed`는 기본값으로 되돌린다.
 
-- **T18 마감 (2026-12-04 사람 결정):** T18을 마치면 T19로 넘어가지 않는다. 상태를 `CHECKPOINT: T18 사람 확인 대기`로 바꾸고 `loop/STOP`을 만든다. 사람이 Stage 8~10을 확인하고 INBOX에 적으면 T19로 간다.
+- **T18 마감 (2026-12-04 사람 결정, 갱신):** T18 뒤 체크포인트는 **없앤다.** 사람이 다음에 루프를 켜면 T16~T21을 한 번에 끝까지 진행한다. Stage 8~10은 사람이 T21 뒤에 한꺼번에 확인한다.
 
 ### T19. 아이템 코어 (인벤토리·보상·효과)
 - **문서:** `docs/tasks/T19-items.md`, ARCHITECTURE(아이템 규약)
@@ -301,7 +301,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - **효과:** 출발 전 `gravity_source`에 걸고, 한 천체에 하나만 건다. 그 판 동안 그 천체의 `get_gravity_accel`에 배율을 곱한다. 출발 뒤에는 바꿀 수 없다.
 - **소모:** 클리어 순간에만 줄어든다. 건 상태는 `R`을 넘어 유지된다(GameState에 "현재 스테이지에 건 아이템"을 둔다). 공통 주의점 5.
 - **리플레이:** 해법은 아이템 없이 돈다. 아이템 리플레이는 테스트용으로만 둔다(형식은 빌더 결정).
-- **수용 기준:** 리플레이 10개 WIN(아이템 없음), 아이템을 건 테스트 리플레이 1개(예: stage8 블랙홀 약화)로 효과가 결정적인지 확인, 공통 주의점 5 확인.
+- **수용 기준:** 리플레이 10개 WIN(아이템 없음), 아이템을 건 테스트 리플레이 1개(예: 새 Stage 10 블랙홀 또는 행성 중력 약화)로 효과가 결정적인지 확인, 공통 주의점 5 확인.
 
 ### T20. 아이템 사용 화면 🔍
 - **문서:** `docs/tasks/T20-item-ui.md`
@@ -314,3 +314,4 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - 리플레이 10개 `WIN star=true`, 결정성, IDLE 실패. FlowRunner(시작 → … → Stage 10 → 엔딩 → 보상) ok=true.
 - 흐름 스크린샷 체크리스트(준비 단계, 별, 아이템, 엔딩), BACKLOG 분류, 진행도 유지.
 - 공통 주의점 1~5를 다시 확인한다.
+- **마감 (2026-12-04 사람 결정):** 상태를 `DONE`으로 바꾸고 `loop/STOP`을 만든다. `docs/tasks/T21-qa.md`에 **사람 확인 목록**을 만든다: Stage 8~10 플레이 포인트(정답 요약·막히기 쉬운 곳), 아이템 사용법, "에셋 선택 대기" 목록, 사람 결정이 필요한 BACKLOG(예: loop_sync star_pickup 로그 오류).
