@@ -34,6 +34,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
   - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
   - 우주선은 `move_and_slide` 없이 `position += v*DT`. 막는 충돌체가 없기 때문이다.
+  - **우주선을 직접 바꾸는 오브젝트(T23):** 그룹 `ship_contact`(`StageBase.CONTACT_GROUP`)의 `ship_contact(ship, frame)`를 출발 뒤 `ship.sim_step` 바로 다음(맵 밖 검사 전)에 부른다. Area2D 시그널은 한 프레임 늦어(웜홀 `lag`) 시뮬과 어긋나므로 반사판·충전 정거장은 기하로 직접 판정한다. 새 오브젝트가 우주선 위치·속도·연료를 바꾸면 이 방식을 쓴다.
 - **충돌 판정(T15c, 관대함):** 위험물(층 2, 마스크 1)은 우주선 몸 `BodyCollision` = 선체 **캡슐**(`BodyClass.SHIP_HULL_*`, 반지름 5·길이 28, 앞코-꼬리 축, 우주선 회전을 따라감)만 본다. Goal·별·웜홀은 우주선 자식 `Reach`(Area2D, 층 비트 `REACH_LAYER`=4, 반경 18)를 마스크 4 + `area_entered`로 본다(스크립트가 마스크를 넣으니 스테이지 Goal은 그대로 둔다). 천체 충돌 반경 = 그림 반경 × `BodyClass.HITBOX_SCALE`(0.85, 코드가 넣음). 장애물 프리팹 반경은 그림의 약 0.85로 tscn에 손으로 둔다. 판정 보기: `scenes/tests/HitboxDebug.tscn`(`stage_path`로 스테이지 선택).
 - 위험 → `stage.game_over(reason)`(Area2D `body_entered`), Goal → `win()`(`area_entered`). 결과는 `stage_cleared(star: bool, fuel_ratio)` / `stage_failed(reason)` 시그널 → HUD가 패널을 띄운다.
 - 별: `StarPickup.tscn`(Area2D, 물리 영향 없음) → `stage.collect_star()`(출발 전·결과 뒤 무시) → `star_collected`. `win()`이 `record_clear(id, star_collected, ratio)`. 실패·R(씬 재로드)이면 기록 없음. 스테이지당 1개.
@@ -42,6 +43,11 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 - 중력 공식은 `Gravity.accel()` 한 곳에만 있다.
 - **아이템(T19):** 종류·배율(`ITEMS`)·단원 보상(`UNIT_REWARDS`, 첫 클리어만)은 `GameState`에 있다. 인벤토리는 `progress.cfg`의 `[inventory]` 절. 건 아이템은 GameState **메모리**에 스테이지 하나분(`{루트 기준 노드 경로: 아이템}`)만 두고, 같은 스테이지 R은 유지, 다른 스테이지·선택·메뉴·엔딩으로 가면 지운다. 소모는 `record_clear`(클리어 순간)에서만. 배율은 천체 스크립트가 아니라 **StageBase 중력 합산**에서 곱한다(`_item_mult`). 걸기는 `StageBase.arm_item(path, item)`(출발 전, `gravity_source`만, 한 천체에 하나). 리플레이 모드는 GameState의 건 아이템을 읽지 않는다 — 아이템 테스트는 `stage.items`를 add_child 전에 넣는다(`ReplayRunner.ITEM_TESTS`).
   - **화면(T20):** HUD가 준비 단계에 인벤토리가 있거나 건 것이 있을 때만 "아이템 바"를 출발 패널 바로 위에 만든다(`ITEMS` 표 순서 = 버튼 순서 = 숫자 키, `icon`·`color`도 표에). 걸린 천체 표시는 중력원 자식 `ItemMark`(`scenes/ui/ItemMark.gd`, 부모를 따라 움직이고 스스로 위치를 바꾸지 않음). HUD는 `StageBase.arm_item/disarm_item`만 부르고 매 프레임 `stage.items`를 다시 읽는다. 조작: 숫자 키·버튼 선택 → 천체 클릭(같은 아이템이면 해제) / Tab·Shift+Tab 커서 → 같은 숫자 키로 걸기·해제, Backspace/Delete 해제, 선택 중 Esc는 선택 취소(HUD `_unhandled_input`가 StageBase보다 먼저 받는다).
+- **단원 2 오브젝트(T23):** 수치는 모두 `BodyClass`(`PULSAR` 한 줄, `REFLECTOR_*`, `CHARGER_*`). 스테이지는 위치·길이·회전·주기만 정한다.
+  - `Pulsar`: `gravity_source`. 켜짐 = `posmod(frame + round(phase×60), on_f + off_f) < on_f`(export `on_seconds`·`off_seconds`·`phase_seconds`, 프레임 정수 판단). 꺼지면 가속 0, 코어 KillZone(`PULSAR_COLLISION`)은 늘. 영향권 링은 스스로 그린다(켜짐 실선 맥동 / 꺼짐 흐린 점선) — 펄서에 `GravityViz`를 붙이지 않는다.
+  - `Reflector`: 노드 x축 선분(`length`, `rotation`). 선체 캡슐 축과의 거리 < 5 + 4이고 다가오면 반사 ×0.9 + 밀어내기 + 회전 = 속도. 죽지 않는다.
+  - `ChargeStation`: 중심 거리 < 20 + Reach 18이면 연료 += 지급량 × 0.3(상한 지급량), 한 판 한 번, 빈 그림.
+  - 테스트: `scenes/tests/objects/T23_*.tscn` + `ReplayRunner.OBJECT_TESTS`(기대 결과·프레임 = `tools/stage_sim/t23.py`, `remove`로 메커니즘 끄기). 새 오브젝트도 테스트 씬 + 이 표로 엔진 = 시뮬을 증명한다.
 - **천체 크기 등급(T15b):** 행성·위성은 `size_class`(SMALL/MEDIUM/LARGE)만 고른다. 반경·중력·영향권·최소 거리·링 색은 `scenes/core/BodyClass.gd` 표 한 곳에만 있고, 블랙홀은 한 종류다. 스테이지 씬은 덮어쓰지 않는다(`loop/checks.sh` C10). 등급 비교 화면: `scenes/tests/BodyClassPreview.tscn`.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
 - 웜홀: `WormholeEndpoint`(Area2D) 두 개가 `partner_path`로 서로를 가리킨다. 들어간 끝점의 `arrival_offset`을 짝 위치에 더해 도착하고 속도는 유지한다. 짝 관계는 `WormholeLink`(점선 장식)로 보여 준다. 쌍이 둘 이상이면 쌍마다 색을 다르게 한다(T18): 끝점 `Sprite2D.texture` = `wormhole.svg`(파랑) / `wormhole_amber.svg`(주황), `WormholeLink.pair_style` 0/1(점선 색 표는 스크립트 안).
@@ -72,6 +78,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 | `HAZARD` | 장애물에 부딪혔습니다 |
 | `BLACK_HOLE` | 블랙홀에 빨려 들어갔습니다 |
 | `MAP_OUT` | 우주 미아가 되었습니다 |
+| `PULSAR_COLLISION` | 펄서에 충돌했습니다 |
 
 ### 스테이지 씬 구조 (필수 노드)
 ```
@@ -95,7 +102,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 - 리플레이 모드에서는 키보드 입력을 무시한다.
 - 해법을 찾는 방법은 자유다. 수동 플레이 기록, 탐색 스크립트 모두 된다. 다만 최종 값은 스테이지 씬과 스테이지 문서 **양쪽**에 기록한다.
 - ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00> star=<bool>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
-  - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회, 그 뒤 `ITEM_TESTS`(아이템 없음 1회 + 걸고 2회). 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails= all_star= base_no_star= items_deterministic= items_effect=`(all_star = 별을 증명하는 해법이 별을 먹음, base_no_star = 두 해법 스테이지의 기본 해법이 별을 안 먹음).
+  - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회, 그 뒤 `ITEM_TESTS`(아이템 없음 1회 + 걸고 2회), `OBJECT_TESTS`(오브젝트 테스트 씬 ×2, `only_stage="objects"`면 이것만). 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails= all_star= base_no_star= items_deterministic= items_effect= objects_ok=`(all_star = 별을 증명하는 해법이 별을 먹음, base_no_star = 두 해법 스테이지의 기본 해법이 별을 안 먹음).
   - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(7200=120초)까지 돈다.
   - 빠른 실행(해법 탐색·리플레이): 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/ReplayRunner.tscn`은 실시간 대기 없이 1초 안에 끝난다(T13b). 후보 해법을 여러 개 돌리는 임시 씬도 이렇게 돌리고 지운다. FlowRunner는 헤드리스에서 "restart frame 0" 검사가 타이밍 차로 실패하므로 에디터 `project_run`으로 판정한다.
   - export `only_stage`(id)로 한 스테이지만, `hold_frames`로 결과 패널 유지 시간을 바꾼다(스크린샷용 임시 씬).
@@ -106,6 +113,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T16 재설계(2026-12-04): `scan8s`(두 구간 vs 단일 구간 래스터 Goal 지도 + 행성 제거 필터) → `ver8s`(정밀 필수성) → `an8`(두 구간 창 표) → `star8`(별 자리). `sim8b.run`의 `A2,B2`가 둘째 추진 구간이다.
   - T17 재설계(2026-12-04): `sim9m.run`(행성 + 공전 달 여러 개, 해법마다 출발 L, `moon_on`으로 달 끄기, `raster=True` Goal 지도) + `scan9m`(두 달 배치 탐색: 달 하나씩 끄면 WIN 0, 바로 출발 WIN 0). 옛 `sim9`·`scan9b`·`orbit9`·`check9`는 근점 점화 Stage 9용이다.
   - T18~: `sim10.run`(= sim9 + 웜홀 `worm=[dict(p, partner, off)]`, `lag` 인자 = 엔진 Area 지연). 지금 가장 완전한 시뮬이다. 웜홀 고르기 Stage 10: `t18map`(웜홀 없이 닿는 곳 ASCII 지도) → `t18s`(웜홀 두 쌍 배치 탐색) → `t18v`/`t18c`(배치 하나의 길이별 결과·창 표·검사). `check10b`는 옛 근점 점화 Stage 10용이다.
+  - T23~: `sim11.run`(= sim10 + `pulsar=[dict(p,on,off,phase)]`·`refl=[dict(p,ang,len)]`·`charger=[(x,y)]`, 끄기 인자 `pulsar_on_flag`·`refl_on`·`charger_on`, 결과 7 = 펄서). 단원 2 스테이지는 이것으로 탐색한다. 프레임 비교: Area 결과 = 시뮬 `fr`, MAP_OUT = `fr − 1`.
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 

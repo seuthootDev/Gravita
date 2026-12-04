@@ -86,8 +86,9 @@ func sim_tick(t: float) -> void:
 func _draw() -> void:
 	if _flash <= 0.0:
 		return
-	# 섬광: 맞은 점에 반투명 원을 겹치고 판 전체를 밝게 덧칠한다(필터 없이).
+	# 섬광: 판 전체를 밝게 덧칠하고 맞은 점에 반투명 원을 겹친다(필터 없이). 그림(Sprite2D)은 show_behind_parent라 섬광이 위에 그려진다.
 	var half := length * 0.5
-	draw_line(Vector2(-half, 0), Vector2(half, 0), Color(0.85, 0.97, 1.0, 0.55 * _flash), 6.0, true)
+	draw_line(Vector2(-half, 0), Vector2(half, 0), Color(0.85, 0.97, 1.0, 0.7 * _flash), 6.0, true)
 	for i in 3:
-		draw_circle(_hit_local, (10.0 + 8.0 * i) * (1.2 - 0.4 * _flash), Color(0.75, 0.95, 1.0, 0.35 * _flash / (i + 1)))
+		draw_circle(_hit_local, (8.0 + 9.0 * i) * (1.3 - 0.5 * _flash), Color(0.8, 0.96, 1.0, 0.6 * _flash / (i + 1)))
+	draw_circle(_hit_local, 4.0 + 3.0 * _flash, Color(1, 1, 1, 0.9 * _flash))

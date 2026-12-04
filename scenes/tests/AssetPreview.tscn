@@ -24,6 +24,10 @@
 [ext_resource type="Texture2D" path="res://assets/svg/ui/logo.svg" id="t20"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/star_pickup.svg" id="t21"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_amber.svg" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/pulsar.svg" id="t23_pulsar"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/reflector.svg" id="t23_reflector"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/charger.svg" id="t23_charger"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/charger_empty.svg" id="t23_charger_empty"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -149,3 +153,19 @@ texture = ExtResource("t21")
 [node name="wormhole_amber" type="Sprite2D" parent="."]
 position = Vector2(1085, 450)
 texture = ExtResource("t22")
+
+[node name="pulsar" type="Sprite2D" parent="."]
+position = Vector2(120, 450)
+texture = ExtResource("t23_pulsar")
+
+[node name="reflector" type="Sprite2D" parent="."]
+position = Vector2(270, 450)
+texture = ExtResource("t23_reflector")
+
+[node name="charger" type="Sprite2D" parent="."]
+position = Vector2(400, 450)
+texture = ExtResource("t23_charger")
+
+[node name="charger_empty" type="Sprite2D" parent="."]
+position = Vector2(500, 450)
+texture = ExtResource("t23_charger_empty")

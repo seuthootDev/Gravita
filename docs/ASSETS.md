@@ -52,6 +52,9 @@
 | `space/blackhole.svg` | 256×256 | 검은 코어 + 보라 강착원반 링(타원). 코어 반경을 문서화 |
 | `space/wormhole.svg` | 128×128 | `accent` 소용돌이 링 3겹. 회전은 코드로 |
 | `space/wormhole_amber.svg` | 128×128 | 두 번째 웜홀 쌍(T18). `wormhole.svg`와 같은 모양, `thrust` 주황 `#FFB547` |
+| `space/pulsar.svg` | 128×128 | 펄서(T23). 흰-파랑 코어 R=24(scale 0.75 → 18) + 위아래 빔(장식, 회전은 코드). 영향권 링은 코드가 그린다 |
+| `space/reflector.svg` | 128×24 | 반사판(T23). 금속 그라디언트 판 120×8 + `accent` 윗선. 가로 scale = length/120 |
+| `space/charger.svg`, `charger_empty.svg` | 96×96 | 충전 정거장(T23) 찬/빈. 링 R=40(scale 0.5 → 20) + 가운데 `thrust` 주황 칸·번개 / 빈 칸은 회색 |
 | `ui/item_gravity_up.svg`, `item_gravity_down.svg` | 48×48 | 아이템 아이콘(T20). 원형 `ink` 배지 + 작은 행성 + 화살표 4개(강화 = 안쪽·`thrust` 주황 `#FFB547`, 약화 = 바깥쪽·`accent`). HUD 버튼 26px, 걸린 천체 옆 26px |
 | `ui/goal.svg` | 96×96 | `goal` 색 동심원 비콘 + 깃발/별 마크 |
 | `ui/star_on.svg`, `ui/star_off.svg` | 48×48 | 별점 |

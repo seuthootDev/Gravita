@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T23. 단원 2 오브젝트: 펄서·반사판·충전 정거장 🔍
+**다음 태스크:** T24. Stage 11 (펄서 입문)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -33,7 +33,7 @@
 - [x] T20. 아이템 사용 화면 🔍 — 2026-12-04
 - [x] T21. 2차 마감 QA 🔍 — 2026-12-04
 - [x] T22. 20칸 확장 + 선택 화면 페이지 + 별 해법 두 개 형식 🔍 — 2026-12-04
-- [ ] T23. 단원 2 오브젝트: 펄서·반사판·충전 정거장 🔍
+- [x] T23. 단원 2 오브젝트: 펄서·반사판·충전 정거장 🔍 — 2026-12-04
 - [ ] T24. Stage 11
 - [ ] T25. Stage 12
 - [ ] T26. Stage 13
@@ -51,20 +51,24 @@
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
 - **3차 목표(T22~T37, Stage 11~20) 진행 중, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`.
-- **2026-12-04 T22 완료** (`docs/tasks/T22-pages.md`): 20칸, 선택 화면 10칸 페이지(← → 버튼·Q/E·가장자리 ←/→, 단원 제목), 엔딩 = stage20, Stage 10 클리어 → "스테이지 선택" → 2페이지.
+- **2026-12-04 T23 완료** (`docs/tasks/T23-objects.md`): 프리팹 `Pulsar`·`Reflector`·`ChargeStation`, 수치는 `BodyClass`. 반사·충전은 StageBase `ship_contact` 그룹(Area 지연 없음).
+- **T24(다음) = Stage 11 펄서 입문:** 탐색은 `tools/stage_sim/sim11.run`(펄서 `pulsar=[dict(p,on,off,phase)]`, 끄기 `pulsar_on_flag=False`). 엔진과 프레임이 같다(Area 결과 = `fr`, MAP_OUT = `fr − 1`). 배치 예시는 `t23.py`.
+- **펄서 씬 배치:** `Pulsar.tscn` 인스턴스 + `on_seconds`·`off_seconds`·`phase_seconds`만. `GravityViz` 붙이지 않음(링을 스스로 그림). 등급 값 덮어쓰기 금지.
 - **새 스테이지(11~) 넣는 법:** `STAGES`에 항목, `SLOT_NAMES[i]` 이름, 씬에 `solution_thrust`(기본, 별 안 지남) + `star_solution_thrust`·`star_launch_frame`(별 해법). ReplayRunner는 `<id> STAR` 줄과 `base_no_star=`로 본다. checks.sh C8이 둘 다 요구.
 - **FlowRunner 주의:** `STAGES[-1]`이 stage11+가 되면 이 흐름은 stage10을 클리어하지 않는다 → `_check_items`의 "stage10 first clear reward" 검사가 깨진다. T24에서 Stage 10 보상을 직접 `record_clear("stage10", …)`로 주도록 손본다.
-- **단원 보상:** `UNIT_REWARDS`에 stage15(T29)·stage20(T36) 줄을 아이템을 만들 때 넣는다. HUD가 `last_reward`로 "단원 보상" 줄을 띄운다.
-- **T23(다음):** 펄서·반사판·충전 정거장 프리팹 + 시뮬(`tools/stage_sim/sim10.py`가 가장 완전) + 테스트 씬 리플레이. 새 SVG 3종 → 에셋 선택 대기.
+- **단원 보상:** `UNIT_REWARDS`에 stage15(T29)·stage20(T36) 줄을 아이템을 만들 때 넣는다.
 - **배치 함정(새 스테이지):** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, 중력원이 아이템 바(x≈688~1128, y≈480~562) 밑에 들어가지 않게. HUD 왼쪽 위 x<370, y<100에 출발 위치 금지.
-- **테스트 실행:** ReplayRunner는 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`으로 감쌈) 1초. FlowRunner는 에디터 `project_run`(약 3분, 도중 스크린샷 금지 — 타이밍 검사가 흔들린다. 끝나면 stop 뒤 마지막 줄 읽기).
-- **새 파일(SVG·임시 씬)은 `filesystem_manage(op="write_text")`로 쓴다.** 게임 실행 중에는 거절된다. 에디터가 켜져 있으면 headless `--import` 금지(규칙 15).
+- **테스트 실행:** ReplayRunner는 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`으로 감쌈) 1초, 마지막 줄 `objects_ok=`까지 true. FlowRunner는 에디터 `project_run`(약 3분, 도중 스크린샷 금지).
+- **스크린샷 요령(T23):** 임시 씬이 `replay_mode=true`로 스테이지를 띄우고 원하는 frame에서 `get_tree().paused = true` → `editor_screenshot(game)`. 새 파일은 `filesystem_manage(write_text)`, 끝나면 지운다. Windows Python `open(..., 'w')`는 CRLF로 쓴다 → `newline='\n'`.
 - 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - [T18] `assets/svg/space/wormhole_amber.svg` — Stage 10 두 번째 웜홀 쌍(주황, `wormhole.svg`와 같은 모양). 빨강은 "들어가면 실패"가 그림으로 드러나 피했다
 - [T20] `assets/svg/ui/item_gravity_up.svg`, `item_gravity_down.svg` — 아이템 아이콘(HUD 아이템 바 버튼·걸린 천체 옆). 원형 배지 + 행성 + 안쪽(강화, 주황)·바깥쪽(약화, 하늘색) 화살표
+- [T23] `assets/svg/space/pulsar.svg` — 펄서(흰-파랑 코어 + 위아래 빔). 영향권 링(켜짐 실선 맥동 / 꺼짐 흐린 점선)은 코드
+- [T23] `assets/svg/space/reflector.svg` — 반사판(금속 막대, 가로로 늘림)
+- [T23] `assets/svg/space/charger.svg`, `charger_empty.svg` — 충전 정거장 찬(주황 번개)/빈(회색)
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)

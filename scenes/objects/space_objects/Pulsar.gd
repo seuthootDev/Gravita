@@ -68,8 +68,12 @@ func _draw() -> void:
 	var r := gravity_radius
 	if is_on:
 		# 밝은 실선 + 바깥 반투명 띠(글로우). 맥동은 밝기와 굵기로.
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c, 0.18 + 0.14 * _pulse), w * 4.0, true)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c.lightened(0.25 * _pulse), 0.75 + 0.25 * _pulse), w * (1.0 + 0.4 * _pulse), true)
+		# 닫힌 원은 draw_polyline으로 그린다(draw_arc 0~TAU는 시작·끝 반투명 캡이 겹쳐 이음매가 보인다).
+		var pts := PackedVector2Array()
+		for i in 97:
+			pts.append(Vector2.from_angle(TAU * (i % 96) / 96.0) * r)
+		draw_polyline(pts, Color(c, 0.18 + 0.14 * _pulse), w * 4.0, true)
+		draw_polyline(pts, Color(c.lightened(0.25 * _pulse), 0.75 + 0.25 * _pulse), w * (1.0 + 0.4 * _pulse), true)
 	else:
 		var dash := 6.0
 		var step := (dash + 14.0) / r
