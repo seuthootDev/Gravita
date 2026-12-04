@@ -101,6 +101,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T16~: `sim8b.run`(T15c 판정: 선체 캡슐 vs 그림×0.85, Reach 18, 정지 천체) + `goalmap8b`(래스터 Goal 지도, 배치 하나 0.1초) + `check8`(창 표·방치·중력 끔). `simb`는 T15c 전 판정이다.
   - T17~: `sim9.run`(= sim8b + 소행성: 표류 `p,v,period,phase` 또는 공전 `orbit=(cx,cy,R,w,phase)`) + `scan9b`(근점 점화 엄격 필터) + `orbit9`(WIN 궤적 고정, 이동체 위상만 재기) + `check9`(필수성 표).
   - T16 재설계(2026-12-04): `scan8s`(두 구간 vs 단일 구간 래스터 Goal 지도 + 행성 제거 필터) → `ver8s`(정밀 필수성) → `an8`(두 구간 창 표) → `star8`(별 자리). `sim8b.run`의 `A2,B2`가 둘째 추진 구간이다.
+  - T17 재설계(2026-12-04): `sim9m.run`(행성 + 공전 달 여러 개, 해법마다 출발 L, `moon_on`으로 달 끄기, `raster=True` Goal 지도) + `scan9m`(두 달 배치 탐색: 달 하나씩 끄면 WIN 0, 바로 출발 WIN 0). 옛 `sim9`·`scan9b`·`orbit9`·`check9`는 근점 점화 Stage 9용이다.
   - T18~: `sim10.run`(= sim9 + 웜홀 `worm=[dict(p, partner, off)]`, `lag` 인자 = 엔진 Area 지연) + `check10b`(창 표·필수성). 지금 가장 완전한 시뮬이다.
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
