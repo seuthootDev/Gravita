@@ -1,0 +1,79 @@
+extends Node2D
+
+## 펄서(T23): 중력이 주기적으로 켜졌다 꺼진다. gravity_source + sim_mover.
+## 켜짐 판단은 프레임 정수로 한다: (frame + phase) % (on + off) < on. export는 초, 60을 곱해 반올림한다.
+## 세기·영향권·코어 반경은 BodyClass.PULSAR 한 줄(스테이지에서 덮어쓰지 않는다). 코어 충돌은 늘 켜져 있다.
+## 영향권 링은 스스로 그린다: 켜짐 = 밝게 맥동, 꺼짐 = 흐린 점선. 모든 연출은 sim_tick(t)으로만.
+
+@export var on_seconds := 2.0
+@export var off_seconds := 2.0
+## 시작 위상(초). frame 0이 주기의 어디인지.
+@export var phase_seconds := 0.0
+
+var gravity_strength: float = BodyClass.PULSAR["strength"]
+var gravity_radius: float = BodyClass.PULSAR["radius"]
+var gravity_min_dist: float = BodyClass.PULSAR["min_dist"]
+var is_on := true
+var _pulse := 0.0
+@onready var _sprite: Sprite2D = get_node_or_null("Sprite2D")
+
+
+func _ready() -> void:
+	add_to_group(Gravity.GROUP)
+	add_to_group("sim_mover")
+	var col := get_node_or_null("KillZone/CollisionShape2D") as CollisionShape2D
+	if col:
+		var circle := CircleShape2D.new()
+		circle.radius = BodyClass.hitbox(BodyClass.PULSAR["body"])
+		col.shape = circle
+	_update(0)
+
+
+static func frames_of(seconds: float) -> int:
+	return int(round(seconds * 60.0))
+
+
+## frame에서 켜져 있는가(시뮬 tools/stage_sim/sim11.py와 같은 식).
+func on_at(frame: int) -> bool:
+	var on_f := frames_of(on_seconds)
+	var period := on_f + frames_of(off_seconds)
+	if period <= 0:
+		return true
+	return posmod(frame + frames_of(phase_seconds), period) < on_f
+
+
+func sim_tick(t: float) -> void:
+	_update(int(round(t * 60.0)))
+
+
+func _update(frame: int) -> void:
+	is_on = on_at(frame)
+	var k := posmod(frame + frames_of(phase_seconds), maxi(1, frames_of(on_seconds) + frames_of(off_seconds)))
+	_pulse = 0.5 + 0.5 * sin(k * 0.21) if is_on else 0.0
+	if _sprite:
+		_sprite.rotation = frame * 0.05
+		_sprite.modulate = Color(1, 1, 1, 1.0 if is_on else 0.55)
+	queue_redraw()
+
+
+func get_gravity_accel(world_pos: Vector2) -> Vector2:
+	if not is_on:
+		return Vector2.ZERO
+	return Gravity.accel(global_position, world_pos, gravity_strength, gravity_radius, gravity_min_dist)
+
+
+func _draw() -> void:
+	var c: Color = BodyClass.PULSAR["color"]
+	var w: float = BodyClass.PULSAR["width"]
+	var r := gravity_radius
+	if is_on:
+		# 밝은 실선 + 바깥 반투명 띠(글로우). 맥동은 밝기와 굵기로.
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c, 0.18 + 0.14 * _pulse), w * 4.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c.lightened(0.25 * _pulse), 0.75 + 0.25 * _pulse), w * (1.0 + 0.4 * _pulse), true)
+	else:
+		var dash := 6.0
+		var step := (dash + 14.0) / r
+		var a := 0.0
+		while a < TAU:
+			draw_arc(Vector2.ZERO, r, a, minf(a + dash / r, TAU), 4, Color(c, 0.28), 1.5, true)
+			a += step

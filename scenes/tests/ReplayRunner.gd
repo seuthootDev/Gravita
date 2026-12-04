@@ -17,6 +17,20 @@ const ITEM_TESTS: Array[Dictionary] = [
 		"expect_base": "FAIL(MAP_OUT)", "expect_item": "WIN"},
 ]
 
+## 오브젝트 테스트 씬(T23). 씬의 해법을 그대로(또는 launch_frame/remove로 바꿔) 두 번 돌려 결과·프레임이 기대(= 파이썬 시뮬
+## tools/stage_sim/t23.py)와 같은지 본다. remove = 넣기 전에 지울 노드(메커니즘 끄기). 줄: [REPLAY] OBJ <이름> <결과> frames=<n> expect=<결과>@<n>.
+## 마지막 DONE 줄의 objects_ok=(모두 기대와 같고 두 번 같은가).
+const OBJ_DIR := "res://scenes/tests/objects/"
+const OBJECT_TESTS: Array[Dictionary] = [
+	{"name": "pulsar_off_window", "scene": "T23_Pulsar.tscn", "expect": "WIN", "frames": 445},
+	{"name": "pulsar_on_bends", "scene": "T23_Pulsar.tscn", "launch_frame": 0, "expect": "FAIL(MAP_OUT)", "frames": 336},
+	{"name": "pulsar_removed", "scene": "T23_Pulsar.tscn", "launch_frame": 0, "remove": "Pulsar", "expect": "WIN", "frames": 325},
+	{"name": "reflector_bounce", "scene": "T23_Reflector.tscn", "expect": "WIN", "frames": 270},
+	{"name": "reflector_removed", "scene": "T23_Reflector.tscn", "remove": "Reflector", "expect": "FAIL(MAP_OUT)", "frames": 375},
+	{"name": "charger_refuel", "scene": "T23_Charger.tscn", "expect": "WIN", "frames": 208},
+	{"name": "charger_removed", "scene": "T23_Charger.tscn", "remove": "ChargeStation", "expect": "FAIL(MAP_OUT)", "frames": 282},
+]
+
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
 @export var max_frames := 7200
 ## 결과가 난 뒤 오버레이를 보여주는 시간(물리 프레임). 화면 확인용.
@@ -31,6 +45,7 @@ var _all_star := true
 var _base_no_star := true
 var _items_det := true
 var _items_effect := true
+var _objects_ok := true
 
 
 func _ready() -> void:
@@ -75,8 +90,20 @@ func _ready() -> void:
 		print("[REPLAY] ITEM %s %s base=%s item=%s frames=%d/%d" % [t.stage, t.items, bs, s1, i1.frames, i2.frames])
 		_items_det = _items_det and i1.win == i2.win and i1.frames == i2.frames and is_equal_approx(i1.fuel, i2.fuel)
 		_items_effect = _items_effect and bs == t.expect_base and s1 == t.expect_item
-	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s" % [
-		_all_win, _deterministic, _idle_fails, _all_star, _base_no_star, _items_det, _items_effect])
+	for t in OBJECT_TESTS:
+		if only_stage != "" and only_stage != "objects":
+			break
+		var probe: Node = load(OBJ_DIR + t.scene).instantiate()
+		var test := {"thrust": probe.solution_thrust, "launch_frame": t.get("launch_frame", probe.launch_frame),
+			"remove": t.get("remove", "")}
+		probe.free()
+		var r1 := await _run(OBJ_DIR + t.scene, false, test)
+		var r2 := await _run(OBJ_DIR + t.scene, false, test)
+		var res := _fmt("x", r1).get_slice(" ", 2)
+		print("[REPLAY] OBJ %s %s frames=%d expect=%s@%d" % [t.name, res, r1.frames, t.expect, t.frames])
+		_objects_ok = _objects_ok and res == t.expect and r1.frames == t.frames and r1.frames == r2.frames and r1.win == r2.win
+	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s objects_ok=%s" % [
+		_all_win, _deterministic, _idle_fails, _all_star, _base_no_star, _items_det, _items_effect, _objects_ok])
 	GameState.replay_mode = false
 
 
@@ -95,6 +122,8 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		stage.launch_frame = test.launch_frame
 		if test.has("items"):
 			stage.items = items
+		if test.get("remove", "") != "":
+			stage.get_node(test.remove).free()
 	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24">
+<!-- gravita: reflector, 128x24, 원점=중심, 판 길이 120·두께 8 (게임: 가로 scale = length/120, 판정 반두께 4 = BodyClass.REFLECTOR_HALF_THICK) -->
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F2F5FA"/>
+<stop offset="0.5" stop-color="#B9C2D3"/>
+<stop offset="1" stop-color="#6E788C"/>
+</linearGradient>
+</defs>
+<rect x="4" y="6" width="120" height="12" rx="6" fill="#4FD1FF" fill-opacity="0.12"/>
+<rect x="4" y="8" width="120" height="8" rx="4" fill="url(#metal)"/>
+<line x1="8" y1="8.6" x2="120" y2="8.6" stroke="#4FD1FF" stroke-width="1.2" stroke-opacity="0.9"/>
+<line x1="8" y1="15.4" x2="120" y2="15.4" stroke="#0B1020" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="10" cy="12" r="2" fill="#0B1020" fill-opacity="0.55"/>
+<circle cx="118" cy="12" r="2" fill="#0B1020" fill-opacity="0.55"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- gravita: pulsar, 128x128, 원점=중심, 코어 반경 R=24 (scale 0.75 → 게임 18 = BodyClass.PULSAR body). 빔은 장식(충돌 없음), 회전은 코드로 -->
+<defs>
+<linearGradient id="beamA" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#BFE6FF" stop-opacity="0"/>
+<stop offset="1" stop-color="#BFE6FF" stop-opacity="0.75"/>
+</linearGradient>
+<linearGradient id="beamB" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#BFE6FF" stop-opacity="0"/>
+<stop offset="1" stop-color="#BFE6FF" stop-opacity="0.75"/>
+</linearGradient>
+<radialGradient id="core" cx="0.42" cy="0.4" r="0.6">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.55" stop-color="#CFE8FF"/>
+<stop offset="1" stop-color="#6F8DFF"/>
+</radialGradient>
+</defs>
+<path d="M58 4 L70 4 L67 40 L61 40 Z" fill="url(#beamA)"/>
+<path d="M58 124 L70 124 L67 88 L61 88 Z" fill="url(#beamB)"/>
+<circle cx="64" cy="64" r="40" fill="#5C80FF" fill-opacity="0.08"/>
+<circle cx="64" cy="64" r="34" fill="#5C80FF" fill-opacity="0.12"/>
+<circle cx="64" cy="64" r="29" fill="#7FA0FF" fill-opacity="0.2"/>
+<circle cx="64" cy="64" r="24" fill="url(#core)" stroke="#E6F2FF" stroke-width="2"/>
+<path d="M52 56 A14 14 0 0 1 66 48" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.9"/>
+<ellipse cx="64" cy="64" rx="30" ry="7" fill="none" stroke="#9FC2FF" stroke-opacity="0.6" stroke-width="2"/>
+</svg>

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/space_objects/Pulsar.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/ObstacleHazard.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/pulsar.svg" id="3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_core"]
+radius = 15.0
+
+[node name="Pulsar" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3")
+
+[node name="KillZone" type="Area2D" parent="."]
+collision_layer = 2
+script = ExtResource("2")
+death_reason = "PULSAR_COLLISION"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("CircleShape2D_core")

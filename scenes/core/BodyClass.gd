@@ -40,6 +40,17 @@ const MOON := {
 const BLACK_HOLE := {"body": 24.0, "radius": 300.0, "strength": 18_000_000.0, "min_dist": 40.0,
 	"color": Color(0.82, 0.45, 1.0, 0.92), "width": 3.0}
 
+## 단원 2 오브젝트(T23). 펄서는 한 종류(등급처럼 고정). 세기는 Medium과 Large 행성 사이, 링 색도 그 사이.
+## 켜짐·꺼짐 길이와 위상만 스테이지가 정한다(Pulsar.gd export).
+const PULSAR := {"body": 18.0, "radius": 260.0, "strength": 9_000_000.0, "min_dist": 60.0,
+	"color": Color(0.36, 0.5, 1.0, 0.95), "width": 2.75}
+## 반사판: 판 반두께(접촉 = 선체 반지름 + 이 값), 반사 뒤 속도 배율.
+const REFLECTOR_HALF_THICK := 4.0
+const REFLECTOR_DAMP := 0.9
+## 충전 정거장: 판정 반경(우주선 Reach와 더함), 채우는 양 = 지급량 × 비율(상한 지급량), 한 판 한 번.
+const CHARGER_RADIUS := 20.0
+const CHARGER_RATIO := 0.3
+
 
 static func hitbox(body_radius: float) -> float:
 	return body_radius * HITBOX_SCALE

@@ -11,6 +11,8 @@ signal stage_failed(reason: String)
 signal stage_launched
 
 const DT := 1.0 / 60.0
+## ship_contact(ship, frame)를 가진 노드 그룹(T23). 출발 뒤 ship.sim_step 바로 다음, 맵 밖 검사 전에 부른다.
+const CONTACT_GROUP := "ship_contact"
 
 @export var stage_id := ""
 @export var display_name := ""
@@ -93,6 +95,9 @@ func _physics_process(_delta: float) -> void:
 		ship.add_external_accel(a)
 		_record_thrust(thrust and ship.fuel_remaining > 0.0)
 		ship.sim_step(DT, thrust, frame)
+		# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23)는 Area 시그널 지연 없이 여기서 판정한다.
+		for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
+			c.ship_contact(ship, frame)
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
