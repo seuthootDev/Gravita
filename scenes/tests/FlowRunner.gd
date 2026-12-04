@@ -42,6 +42,7 @@ func _ready() -> void:
 
 	var stage := await _wait_scene("Stage1")
 	_check("stage1 uses solution input from frame 0", _injected_at == 0)
+	_check("items: no item bar without inventory (T20)", not stage.get_node("HUD")._items_on)
 	# 씬에 놓인 별(T12)을 해법 경로에서 먹어야 한다.
 	var pickup := stage.get_node("StarPickup") as Area2D
 	var res := [""]
@@ -246,6 +247,7 @@ func _check_items() -> void:
 	GameState.goto_stage("stage10")
 	var st := await _wait_scene("Stage10")
 	await get_tree().physics_frame
+	await _check_item_ui(st)
 	_check("items: arm in prep (planet down ok, goal refused, 2nd down refused, up ok)", not st.launched
 		and st.arm_item("Planet", "gravity_down") and not st.arm_item("Goal", "gravity_up")
 		and not st.arm_item("BlackHole", "gravity_down") and GameState.available_count("stage10", "gravity_down") == 0
@@ -293,6 +295,58 @@ func _check_items() -> void:
 	_check("items: leaving stage clears arming", GameState.armed_items("stage10").is_empty())
 	_inject_sol = PackedInt32Array()
 	_inject_target = "Stage1"
+
+
+## T20: 준비 단계 HUD 아이템 바를 키·마우스로 조작한다. 끝나면 Planet에 중력 약화가 걸려 있다(뒤 검사가 그대로 이어 쓴다: R 유지 → 클리어 소모).
+func _check_item_ui(st: Node) -> void:
+	var hud := st.get_node("HUD")
+	_check("ui: item bar shown with inventory (2 buttons)", hud._items_on and hud._item_buttons.size() == 2
+		and str(hud._item_buttons["gravity_up"].text).ends_with("×2") and str(hud._item_buttons["gravity_down"].text).ends_with("×1"))
+	var planet := st.get_node("Planet") as Node2D
+	var bh := st.get_node("BlackHole") as Node2D
+	# 키보드: 2(약화 선택) → Tab으로 Planet까지 → 2(걸기).
+	await _tap(KEY_2)
+	_check("ui: key 2 selects down, cursor on first target", hud._selected == "gravity_down" and hud._cursor == 0)
+	for i in hud._targets.find(planet):
+		await _tap(KEY_TAB)
+	_check("ui: tab moves cursor to Planet", hud._cursor == hud._targets.find(planet) and hud._marks[planet].cursor)
+	await _tap(KEY_2)
+	_check("ui: key arms Planet down, last one -> selection cleared, ring shown, button x0", st.items == {"Planet": "gravity_down"}
+		and hud._selected == "" and hud._marks[planet].item == "gravity_down" and str(hud._item_buttons["gravity_down"].text).ends_with("×0"))
+	# 마우스: 버튼 1(강화) → BlackHole 클릭(걸기) → 다시 클릭(같은 아이템 = 해제).
+	hud._item_buttons["gravity_up"].pressed.emit()
+	await get_tree().process_frame
+	_check("ui: button selects up", hud._selected == "gravity_up")
+	await _click_world(st, bh.global_position + Vector2(10, 0))
+	_check("ui: click arms BlackHole up", st.items.get("BlackHole", "") == "gravity_up" and hud._marks[bh].item == "gravity_up")
+	await _click_world(st, bh.global_position)
+	_check("ui: click again disarms", not st.items.has("BlackHole") and hud._marks[bh].item == "")
+	await _click_world(st, Vector2(1000, 600) if planet.global_position.distance_to(Vector2(1000, 600)) > 200 else Vector2(40, 600))
+	_check("ui: click on empty space changes nothing", st.items == {"Planet": "gravity_down"})
+	await _tap(KEY_ESCAPE)
+	_check("ui: Esc cancels selection, stays in stage", hud._selected == "" and get_tree().current_scene == st)
+	await _tap(KEY_2)
+	_check("ui: count 0 item cannot be selected", hud._selected == "" and hud._hint_override != "")
+	print("[FLOW] ui: items=%s" % st.items)
+
+
+func _tap(code: Key) -> void:
+	_key(code, true)
+	await get_tree().process_frame
+	_key(code, false)
+	await get_tree().process_frame
+
+
+func _click_world(st: Node, world: Vector2) -> void:
+	var screen: Vector2 = st.get_viewport().get_canvas_transform() * world
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.position = screen
+		e.global_position = screen
+		Input.parse_input_event(e)
+		await get_tree().process_frame
 
 
 ## 2차 공통 주의점 3: 1차 형식(stars 1~3) 저장 파일을 읽으면 cleared=true, star=false로 옮기고 해금이 유지된다.

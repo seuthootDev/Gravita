@@ -21,7 +21,21 @@ var _info: Label
 ## 결과 패널에 보여 줄 부스터 구간 최대 개수.
 const MAX_SPANS_SHOWN := 3
 const C_NUM := Color(UiKit.C_HULL, 0.75)
+## 준비 단계 오른쪽 아래 묶음(아이템 바 + 출발 패널). 출발하면 통째로 지운다.
 var _prep: Control
+## T20 아이템 화면. 인벤토리가 비었고 건 것도 없으면 만들지 않는다(_items_on=false).
+var _items_on := false
+var _item_buttons := {}  # 아이템 id -> Button
+var _item_hint: Label
+var _selected := ""
+var _targets: Array[Node2D] = []  # 중력원, x→y 순(Tab 순서)
+var _marks := {}  # 중력원 -> ItemMark
+var _cursor := -1
+var _hover: Node2D
+var _hint_override := ""
+## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
+const PICK_PAD := 18.0
+const PICK_MIN := 30.0
 
 
 func _ready() -> void:
@@ -34,6 +48,9 @@ func _ready() -> void:
 	if _stage and _stage.has_signal("stage_launched") and not _stage.get("launched"):
 		_build_prep()
 		_stage.stage_launched.connect(_on_launched)
+		var sid := str(_stage.get("stage_id"))
+		if _stage.has_method("arm_item") and (GameState.has_any_item() or not GameState.armed_items(sid).is_empty()):
+			_build_items()
 
 
 func _process(_delta: float) -> void:
@@ -44,6 +61,8 @@ func _process(_delta: float) -> void:
 		_fuel_num.text = "%d%%  ·  %.2f초" % [roundi(r * 100.0), _stage.ship.fuel_remaining]
 		_fuel_num.add_theme_color_override("font_color", C_DANGER if r < 0.25 else C_NUM)
 		_info.text = _info_text()
+	if not _marks.is_empty():
+		_refresh_items()
 
 
 ## 준비 단계: 스테이지를 연 뒤 지난 시간(출발 타이밍 기억용). 비행 중: 속도 + 출발 뒤 시간.
@@ -101,17 +120,22 @@ func _build_hud() -> void:
 ## 화면 오른쪽 아래: 준비 안내 + "출발" 버튼. 출발하면 지운다.
 ## 가운데 아래는 Stage1·5 Goal을 가린다(T10 리뷰). 오른쪽 아래 모서리는 Stage 1~5 모두 비어 있다.
 func _build_prep() -> void:
+	var dock := VBoxContainer.new()
+	_prep = dock
+	dock.anchor_left = 1.0
+	dock.anchor_right = 1.0
+	dock.anchor_top = 1.0
+	dock.anchor_bottom = 1.0
+	dock.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	dock.offset_right = -24
+	dock.offset_bottom = -16
+	dock.add_theme_constant_override("separation", 8)
+	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dock)
 	var pc := PanelContainer.new()
-	_prep = pc
-	pc.anchor_left = 1.0
-	pc.anchor_right = 1.0
-	pc.anchor_top = 1.0
-	pc.anchor_bottom = 1.0
-	pc.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	pc.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	pc.offset_right = -24
-	pc.offset_bottom = -16
-	add_child(pc)
+	pc.size_flags_horizontal = Control.SIZE_SHRINK_END
+	dock.add_child(pc)
 	var sb := _box(Color(C_INK, 0.82), Color(C_GOAL, 0.6), 2, 12)
 	sb.content_margin_left = 22
 	sb.content_margin_right = 12
@@ -138,6 +162,213 @@ func _on_launched() -> void:
 	if _prep:
 		_prep.queue_free()
 		_prep = null
+	# 걸린 링은 비행 중에도 남기고 커서·오버만 지운다.
+	_items_on = false
+	_selected = ""
+	_cursor = -1
+	_hover = null
+
+
+# --- 아이템 (T20) ---------------------------------------------------------------
+
+## 출발 패널 바로 위 "아이템 바"와 중력원마다 ItemMark를 만든다.
+func _build_items() -> void:
+	_items_on = true
+	for n in get_tree().get_nodes_in_group(Gravity.GROUP):
+		if n is Node2D and _stage.is_ancestor_of(n):
+			_targets.append(n)
+	_targets.sort_custom(func(a: Node2D, b: Node2D) -> bool:
+		return a.global_position.x < b.global_position.x or (a.global_position.x == b.global_position.x and a.global_position.y < b.global_position.y))
+	for n in _targets:
+		var m := ItemMark.new()
+		var r = n.get("body_radius")
+		m.body_radius = float(r) if r != null else float(BodyClass.BLACK_HOLE["body"])
+		n.add_child(m)
+		_marks[n] = m
+
+	var pc := PanelContainer.new()
+	pc.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var sb := _box(Color(C_INK, 0.82), Color(C_ACCENT, 0.45), 2, 12)
+	sb.content_margin_left = 16
+	sb.content_margin_right = 12
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	pc.add_theme_stylebox_override("panel", sb)
+	_prep.add_child(pc)
+	_prep.move_child(pc, 0)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	pc.add_child(v)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	var title := _label("아이템", 16, C_ACCENT)
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(title)
+	var keys := GameState.ITEMS.keys()
+	for i in keys.size():
+		var item: String = keys[i]
+		var b := Button.new()
+		b.icon = load(GameState.ITEMS[item].icon)
+		b.expand_icon = false
+		b.add_theme_constant_override("icon_max_width", 26)
+		b.add_theme_constant_override("h_separation", 8)
+		b.custom_minimum_size = Vector2(0, 40)
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 16)
+		b.pressed.connect(_on_item_key.bind(item))
+		row.add_child(b)
+		_item_buttons[item] = b
+	_item_hint = _label("", 14, C_NUM)
+	v.add_child(_item_hint)
+	_refresh_items()
+
+
+## 숫자 키·버튼: 고르지 않은 아이템이면 고른다. 이미 고른 아이템이면 커서 천체에 걸거나 해제한다(커서가 없으면 선택 취소).
+func _on_item_key(item: String) -> void:
+	if not _items_on:
+		return
+	_hint_override = ""
+	if _selected != item:
+		if GameState.available_count(str(_stage.stage_id), item) <= 0:
+			_selected = ""
+			_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[item].name
+		else:
+			_selected = item
+			if _cursor < 0 and not _targets.is_empty():
+				_cursor = 0
+	elif _cursor >= 0:
+		_apply(_targets[_cursor])
+	else:
+		_selected = ""
+	_refresh_items()
+
+
+## 천체 하나에 대한 클릭(또는 키로 확정): 고른 아이템을 걸거나 바꾸고, 같은 아이템·고른 것 없음이면 해제한다.
+func _apply(n: Node2D) -> void:
+	var path := str(_stage.get_path_to(n))
+	var cur: String = _stage.items.get(path, "")
+	_hint_override = ""
+	if _selected == "" or cur == _selected:
+		if cur != "":
+			_stage.disarm_item(path)
+		else:
+			_hint_override = "먼저 아이템을 고르세요 (숫자 키 또는 위 버튼)"
+	elif not _stage.arm_item(path, _selected):
+		_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[_selected].name
+	elif GameState.available_count(str(_stage.stage_id), _selected) <= 0:
+		_selected = ""
+	_cursor = _targets.find(n)
+	_refresh_items()
+
+
+## 화면(뷰포트) 좌표 → 세계 좌표(카메라 반영).
+func _to_world(screen: Vector2) -> Vector2:
+	return _stage.get_viewport().get_canvas_transform().affine_inverse() * screen
+
+
+func _pick(world: Vector2) -> Node2D:
+	var best: Node2D = null
+	var best_d := INF
+	for n in _targets:
+		var d := n.global_position.distance_to(world)
+		if d <= maxf(_marks[n].body_radius + PICK_PAD, PICK_MIN) and d < best_d:
+			best = n
+			best_d = d
+	return best
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _items_on or _stage.launched or _stage.finished:
+		return
+	if event is InputEventMouseMotion:
+		_hover = _pick(_to_world((event as InputEventMouseMotion).position))
+		return
+	var mb := event as InputEventMouseButton
+	if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+		var n := _pick(_to_world(mb.position))
+		if n:
+			_apply(n)
+			get_viewport().set_input_as_handled()
+		return
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	var keys := GameState.ITEMS.keys()
+	var idx := -1
+	if k.keycode >= KEY_1 and k.keycode <= KEY_9:
+		idx = k.keycode - KEY_1
+	elif k.keycode >= KEY_KP_1 and k.keycode <= KEY_KP_9:
+		idx = k.keycode - KEY_KP_1
+	if idx >= 0 and idx < keys.size():
+		_on_item_key(keys[idx])
+	elif k.keycode == KEY_TAB and not _targets.is_empty():
+		var step := -1 if k.shift_pressed else 1
+		_cursor = posmod((_cursor if _cursor >= 0 else (-1 if step > 0 else 0)) + step, _targets.size())
+		_hint_override = ""
+		_refresh_items()
+	elif (k.keycode == KEY_BACKSPACE or k.keycode == KEY_DELETE) and _cursor >= 0:
+		_stage.disarm_item(str(_stage.get_path_to(_targets[_cursor])))
+		_refresh_items()
+	elif k.keycode == KEY_ESCAPE and _selected != "":
+		_selected = ""
+		_hint_override = ""
+		_refresh_items()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+## 버튼 글자·모양, 안내 문구, 천체 표시를 현재 상태로 맞춘다(_process에서도 부른다: R 직후 StageBase가 건 아이템을 늦게 읽는다).
+func _refresh_items() -> void:
+	for i in _targets.size():
+		var n := _targets[i]
+		if not is_instance_valid(n):
+			continue
+		var m: ItemMark = _marks[n]
+		var it: String = _stage.items.get(str(_stage.get_path_to(n)), "")
+		if m.item != it:
+			m.item = it
+		var c := _items_on and i == _cursor and _selected != ""
+		if m.cursor != c:
+			m.cursor = c
+		var h := _items_on and n == _hover
+		if m.hover != h:
+			m.hover = h
+	if not _items_on or _item_hint == null:
+		return
+	var sid := str(_stage.stage_id)
+	var keys := GameState.ITEMS.keys()
+	for i in keys.size():
+		var item: String = keys[i]
+		var b: Button = _item_buttons[item]
+		var left := GameState.available_count(sid, item)
+		var t := "%d  %s  ×%d" % [i + 1, GameState.ITEMS[item].name, left]
+		if b.text != t:
+			b.text = t
+		var col: Color = GameState.ITEMS[item].color
+		var sel := item == _selected
+		var key := "%s/%s/%s" % [sel, left > 0, b.is_hovered()]
+		if b.get_meta("style_key", "") == key:
+			continue
+		b.set_meta("style_key", key)
+		var fill := Color(col, 0.28) if sel else Color(C_INK, 0.9)
+		var border := col if sel else Color(col, 0.55 if left > 0 else 0.2)
+		for st in ["normal", "hover", "pressed", "focus"]:
+			b.add_theme_stylebox_override(st, _box(fill if st != "hover" else Color(col, 0.18), border, 3 if sel else 2, 8))
+		var fc := C_HULL if left > 0 or sel else Color(C_HULL, 0.4)
+		for fk in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			b.add_theme_color_override(fk, fc)
+		b.modulate = Color(1, 1, 1, 1.0 if left > 0 or sel else 0.6)
+	var hint := _hint_override
+	if hint == "":
+		if _selected == "":
+			hint = "숫자 키·버튼으로 고르고 천체를 클릭  ·  걸린 천체를 클릭하면 해제"
+		else:
+			hint = "%s ×%.1f — 천체 클릭  ·  Tab 대상, %d 걸기  ·  Esc 취소" % [
+				GameState.ITEMS[_selected].name, GameState.item_mult(_selected), keys.find(_selected) + 1]
+	if _item_hint.text != hint:
+		_item_hint.text = hint
 
 
 # --- 결과 오버레이 ---------------------------------------------------------
