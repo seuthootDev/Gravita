@@ -15,7 +15,11 @@ var body_radius := 20.0
 var item := "":
 	set(v):
 		item = v
+		# T21: 텍스처를 멤버로 붙잡는다. _draw의 지역 변수만 있으면 출발 때 아이템 바(다른 참조)가
+		# 지워지는 순간 텍스처가 해제되고, 캔버스가 해제된 RID를 그려 흰 사각형이 된다.
+		_icon = (load(GameState.ITEMS[v].icon) as Texture2D) if GameState.ITEMS.has(v) else null
 		queue_redraw()
+var _icon: Texture2D = null
 var cursor := false:
 	set(v):
 		cursor = v
@@ -31,14 +35,13 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	if item != "" and GameState.ITEMS.has(item):
+	if item != "" and GameState.ITEMS.has(item) and _icon:
 		var c: Color = GameState.ITEMS[item].color
 		var r := body_radius + RING_GAP
 		draw_arc(Vector2.ZERO, r + 3.0, 0.0, TAU, 64, Color(c, 0.25), 6.0, true)
 		draw_arc(Vector2.ZERO, r, 0.0, TAU, 64, c, 3.0, true)
-		var tex := load(GameState.ITEMS[item].icon) as Texture2D
 		var at := Vector2(1, -1).normalized() * (r + 4.0)
-		draw_texture_rect(tex, Rect2(at - Vector2(ICON_PX, ICON_PX) * 0.5, Vector2(ICON_PX, ICON_PX)), false)
+		draw_texture_rect(_icon,Rect2(at - Vector2(ICON_PX, ICON_PX) * 0.5, Vector2(ICON_PX, ICON_PX)), false)
 	if cursor or hover:
 		var rc := body_radius + CURSOR_GAP + (6.0 if item != "" else 0.0)
 		var col := Color(UiKit.C_HULL, 0.95 if cursor else 0.55)
