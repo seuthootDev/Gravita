@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T24. Stage 11 (펄서 입문)
+**다음 태스크:** T25. Stage 12 (반사판 입문)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -34,7 +34,7 @@
 - [x] T21. 2차 마감 QA 🔍 — 2026-12-04
 - [x] T22. 20칸 확장 + 선택 화면 페이지 + 별 해법 두 개 형식 🔍 — 2026-12-04
 - [x] T23. 단원 2 오브젝트: 펄서·반사판·충전 정거장 🔍 — 2026-12-04
-- [ ] T24. Stage 11
+- [x] T24. Stage 11 — 박자 (펄서 입문) — 2026-12-05
 - [ ] T25. Stage 12
 - [ ] T26. Stage 13
 - [ ] T27. Stage 14
@@ -51,16 +51,16 @@
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
 - **3차 목표(T22~T37, Stage 11~20) 진행 중, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`.
-- **2026-12-04 T23 완료** (`docs/tasks/T23-objects.md`): 프리팹 `Pulsar`·`Reflector`·`ChargeStation`, 수치는 `BodyClass`. 반사·충전은 StageBase `ship_contact` 그룹(Area 지연 없음).
-- **T24(다음) = Stage 11 펄서 입문:** 탐색은 `tools/stage_sim/sim11.run`(펄서 `pulsar=[dict(p,on,off,phase)]`, 끄기 `pulsar_on_flag=False`). 엔진과 프레임이 같다(Area 결과 = `fr`, MAP_OUT = `fr − 1`). 배치 예시는 `t23.py`.
-- **펄서 씬 배치:** `Pulsar.tscn` 인스턴스 + `on_seconds`·`off_seconds`·`phase_seconds`만. `GravityViz` 붙이지 않음(링을 스스로 그림). 등급 값 덮어쓰기 금지.
-- **새 스테이지(11~) 넣는 법:** `STAGES`에 항목, `SLOT_NAMES[i]` 이름, 씬에 `solution_thrust`(기본, 별 안 지남) + `star_solution_thrust`·`star_launch_frame`(별 해법). ReplayRunner는 `<id> STAR` 줄과 `base_no_star=`로 본다. checks.sh C8이 둘 다 요구.
-- **FlowRunner 주의:** `STAGES[-1]`이 stage11+가 되면 이 흐름은 stage10을 클리어하지 않는다 → `_check_items`의 "stage10 first clear reward" 검사가 깨진다. T24에서 Stage 10 보상을 직접 `record_clear("stage10", …)`로 주도록 손본다.
-- **단원 보상:** `UNIT_REWARDS`에 stage15(T29)·stage20(T36) 줄을 아이템을 만들 때 넣는다.
-- **배치 함정(새 스테이지):** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, 중력원이 아이템 바(x≈688~1128, y≈480~562) 밑에 들어가지 않게. HUD 왼쪽 위 x<370, y<100에 출발 위치 금지.
-- **테스트 실행:** ReplayRunner는 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`으로 감쌈) 1초, 마지막 줄 `objects_ok=`까지 true. FlowRunner는 에디터 `project_run`(약 3분, 도중 스크린샷 금지).
-- **스크린샷 요령(T23):** 임시 씬이 `replay_mode=true`로 스테이지를 띄우고 원하는 frame에서 `get_tree().paused = true` → `editor_screenshot(game)`. 새 파일은 `filesystem_manage(write_text)`, 끝나면 지운다. Windows Python `open(..., 'w')`는 CRLF로 쓴다 → `newline='\n'`.
-- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]`.
+- **2026-12-05 T24 완료** (`docs/stages/stage11.md` "구현 결과"): Stage 11 "박자" = 펄서 하나, 켜질 때 끌려 휘고 꺼진 틈에 스친다. 기본 L96 `[96,164]`, 별 L116 `[116,196]`.
+- **T25(다음) = Stage 12 반사판 입문:** `sim11.run`의 `refl=[dict(p,ang,len)]`, 끄기 `refl_on=False`. 씬 배치 예시 `scenes/tests/objects/T23_Reflector.tscn`(`length`, `rotation`).
+- **탐색 요령(T24):** 단순 Goal 지도로 고르면 WIN이 1~2프레임 띠가 되기 쉽다. `t24r`처럼 (출발 L × 길이) WIN 덩어리를 침식해 넓은 Goal을 고르고, `t24g`로 Goal을 넣어 메커니즘 끔·저연료 WIN을 센다. 초기 속도를 낮추면 "추진 없이는 실패"가 모든 출발 프레임에서 성립하기 쉽다.
+- **새 스테이지 넣는 법:** `STAGES` 항목, `SLOT_NAMES[i]`, 씬에 `solution_thrust`(별 안 지남) + `star_solution_thrust`·`star_launch_frame`. FlowRunner는 `STAGES[-1]`의 별 해법으로 돌고, `_check_items`가 stage10 보상을 직접 준다(T24).
+- **엔진 필수성 확인:** 임시 씬(`scenes/tests/_tmp/`)이 스테이지를 `replay_mode`로 띄워 노드 제거·export 변경 후 결과 출력 → 콘솔 exe 헤드리스. 끝나면 지운다.
+- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, 중력원이 아이템 바(x≈688~1128, y≈480~562) 밑에 들어가지 않게. HUD x<370, y<100에 출발 위치 금지.
+- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`) 1초, 마지막 줄 `objects_ok=`까지 true. FlowRunner는 에디터 `project_run`(약 3분, 도중 스크린샷 금지).
+- **스크린샷 요령:** 임시 씬이 `replay_mode=true`로 스테이지를 띄우고 원하는 frame에서 `get_tree().paused = true`. 실시간이라 캡처가 멈춤 전에 찍힐 수 있다(HUD "비행 N초"로 확인). 새 파일은 `filesystem_manage(write_text)`.
+- **단원 보상:** `UNIT_REWARDS`에 stage15(T29)·stage20(T36) 줄은 아이템을 만들 때 넣는다.
+- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]` 11 L96 `[96,164]` / 별 L116 `[116,196]`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
@@ -86,3 +86,4 @@
 - [T17] 에디터 `project_run` FlowRunner의 마지막 `[FLOW]` 줄(stage3 delay=348·DONE)이 게임이 선택 화면에 머문 동안 `logs_read`에 안 나오다가 `project_manage(op="stop")` 뒤에 나왔다. 선택 화면이 보이면 멈추고 다시 읽는다([T13d] '멈춤'도 이것일 수 있다).
 - (T21에서 모두 분류함 — `docs/tasks/T21-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
 - [T22] FlowRunner "restart: back to prep at frame 0"(Stage3 R 뒤 `frame <= 1`)이 에디터 실행 3번 중 2번 실패, 1번 통과(통과 때 fps 137). R 직후 물리 프레임이 여러 개 먼저 돌면 실패한다(fps 의존). 첫 실패 실행에서는 "stage3 delay=0 asteroid_at_launch=(0,0)"도 함께 실패(같은 원인으로 보임). 다시 나오면 `_wait_reload`를 physics_frame 기준으로 바꾸거나 허용치 검토. 진단 print(`restart: frame after reload`)를 남겨 둠.
+- [T24] Stage 11은 연료 65% 미만 WIN이 한 주기 WIN의 약 30%(일찍 출발 + 짧게 누르기). 저장 해법은 76%·89%. 연료 빠듯함을 더 원하면 3차 마감 QA(T37)에서 출발 속도·연료 조정 검토.
