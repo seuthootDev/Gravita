@@ -192,7 +192,13 @@ func _on_node_added_delay(n: Node) -> void:
 
 func _on_node_added(n: Node) -> void:
 	if n.get_parent() == get_tree().root and n.name == _inject_target:
-		var sol: PackedInt32Array = _inject_sol if not _inject_sol.is_empty() else n.solution_thrust
+		var sol: PackedInt32Array = n.solution_thrust
+		# Stage 11~(T22): 별 해법이 따로 있으면 그것으로 별까지 확인한다.
+		if not n.star_solution_thrust.is_empty():
+			sol = n.star_solution_thrust
+			n.launch_frame = n.star_launch_frame
+		if not _inject_sol.is_empty():
+			sol = _inject_sol
 		n.input = ThrustInput.replay(sol, n.launch_frame)
 		_injected_at = n.frame
 		get_tree().node_added.disconnect(_on_node_added)
@@ -282,6 +288,9 @@ func _check_prep_phase() -> void:
 ## T19 아이템, 2차 공통 주의점 5: Stage 10 첫 클리어 보상 → 걸기 규칙 → 걸고 실패 → R 뒤에도 유지·개수 그대로 → 클리어 때 소모.
 ## 입력(Stage 10, 행성 중력 약화): [0,30] = MAP_OUT, [0,50] = WIN(ReplayRunner ITEM_TESTS와 같은 효과).
 func _check_items() -> void:
+	# T24: STAGES 끝이 stage11+가 되면 위 흐름은 stage10을 깨지 않는다 → 여기서 첫 클리어를 준다.
+	if not GameState.is_cleared("stage10"):
+		GameState.record_clear("stage10", false, 0.0)
 	_check("items: stage10 first clear reward up=2 down=1", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
 	GameState.record_clear("stage10", false, 0.0)
 	_check("items: second stage10 clear gives no reward", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
