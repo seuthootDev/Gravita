@@ -56,6 +56,7 @@
 | `space/reflector.svg` | 128×24 | 반사판(T23). 금속 그라디언트 판 120×8 + `accent` 윗선. 가로 scale = length/120 |
 | `space/charger.svg`, `charger_empty.svg` | 96×96 | 충전 정거장(T23) 찬/빈. 링 R=40(scale 0.5 → 20) + 가운데 `thrust` 주황 칸·번개 / 빈 칸은 회색 |
 | `ui/item_gravity_up.svg`, `item_gravity_down.svg` | 48×48 | 아이템 아이콘(T20). 원형 `ink` 배지 + 작은 행성 + 화살표 4개(강화 = 안쪽·`thrust` 주황 `#FFB547`, 약화 = 바깥쪽·`accent`). HUD 버튼 26px, 걸린 천체 옆 26px |
+| `ui/item_gravity_off.svg`, `item_gravity_invert.svg` | 48×48 | 아이템 아이콘(T29). 제거 = 회색 `#9AA4B2` 배지 + 행성 + 끊긴 영향권 점선 + 사선. 역중력 = 분홍 `#FF6FD8` 배지 + 행성에서 뻗어 나가는 화살표 4개(약화의 테두리 화살촉과 달리 대가 있다) |
 | `ui/goal.svg` | 96×96 | `goal` 색 동심원 비콘 + 깃발/별 마크 |
 | `ui/star_on.svg`, `ui/star_off.svg` | 48×48 | 별점 |
 | `ui/lock.svg` | 48×48 | 잠긴 스테이지 |

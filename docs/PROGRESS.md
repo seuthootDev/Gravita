@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T29. 단원 2 아이템: 중력 제거·역중력 🔍
+**다음 태스크:** T30. 능력 행성: 얼음·화염 + 특수 효과 + 열 게이지 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -39,7 +39,7 @@
 - [x] T26. Stage 13 — 중간 급유 (충전 정거장 입문) — 2026-12-05
 - [x] T27. Stage 14 — 박자 반사 (펄서 + 반사판) — 2026-12-05
 - [x] T28. Stage 15 — 되돌아 급유 (반사판 + 충전 정거장, 사람 결정 (b)) — 2026-12-05
-- [ ] T29. 단원 2 아이템: 중력 제거·역중력 🔍
+- [x] T29. 단원 2 아이템: 중력 제거·역중력 🔍 — 2026-12-05
 - [ ] T30. 능력 행성: 얼음·화염 + 특수 효과 + 열 게이지 🔍
 - [ ] T31. Stage 16
 - [ ] T32. Stage 17
@@ -51,14 +51,14 @@
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
 - **3차 목표(T22~T37, Stage 11~20) 진행 중, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`.
-- **2026-12-05 T28 완료:** Stage 15 "되돌아 급유" = 반사판 + 충전 정거장(사람 결정 (b), 펄서 없음). `docs/stages/stage15.md` "구현 결과". 단원 2 칸 다 참.
-- **T29가 할 일:** 아이템 `중력 제거`·`역중력`(설계 문서 표) + `UNIT_REWARDS.stage15` = 중력 제거 2·역중력 1(첫 클리어). Stage 15가 지금 STAGES 마지막이라 FlowRunner가 stage15 별 해법으로 돈다. 아이템 테스트는 `ReplayRunner.ITEM_TESTS`.
-- **탐색 요령(T27·T28):** 맵 밖 여유(`lay['margin']`, 씬 `bounds_margin`)를 줄이면 화면 밖 느린 길이 사라진다. 시간이 걸리는 검사는 5분 안(`timeout 280`)으로 나눠 병렬, `OMP_NUM_THREADS=1`, `HIT` 줄 즉시 출력. 경로 모양을 먼저 정하고 그 안에서 무작위(`t27r.gen`·`t28v.gen`). 정거장 끔 검사는 판 뒤 늦은 추진까지 A 범위를 넓힌다. 결과를 기다리는 `until` 루프도 한 명령 안에서 5분 전에 끝나게 한다.
-- **새 스테이지 넣는 법:** `STAGES` 항목, `SLOT_NAMES[i]`, 씬에 `solution_thrust`(별 안 지남) + `star_solution_thrust`·`star_launch_frame`. FlowRunner는 `STAGES[-1]`의 별 해법으로 돈다.
-- **엔진 필수성 확인:** 임시 씬(`scenes/tests/_tmp/`)이 스테이지를 `replay_mode`로 띄워 노드 `free()`·해법 변경 후 결과 출력 → 콘솔 exe 헤드리스. 끝나면 지운다.
+- **2026-12-05 T29 완료:** 아이템 4종(`gravity_off` ×0, `gravity_invert` ×−1 추가), `UNIT_REWARDS.stage15` = 제거 2·역중력 1, 펄서에도 걸림. 바는 받은 적 있는 아이템만, 3종 이상이면 압축 버튼(`docs/tasks/T29-items2.md`).
+- **T30이 할 일:** 얼음·화염 능력 행성(설계 문서 단원 3 표) — 새 그림 2종, 능력 수치 표 한 곳, 서리 드래그·열 게이지(HUD는 화염 행성 스테이지에서만), 특수 효과는 보이기만. 새 실패 코드 `HEAT`는 ARCHITECTURE 실패 문구 표에도. 시뮬(`tools/stage_sim/sim11` 다음 판)과 엔진 프레임 일치 → `OBJECT_TESTS`. 능력 무효 아이템은 T36이 `ITEMS` 뒤에 붙인다(숫자 키 5).
+- **새 오브젝트 테스트 요령(T23):** `scenes/tests/objects/T23_*.tscn` + `ReplayRunner.OBJECT_TESTS`(기대 결과·프레임 = 시뮬), `remove`로 메커니즘 끄기.
+- **새 스테이지 넣는 법:** `STAGES` 항목, `SLOT_NAMES[i]`, 씬에 `solution_thrust`(별 안 지남) + `star_solution_thrust`·`star_launch_frame`. FlowRunner는 `STAGES[-1]`의 별 해법으로 돌고, 단원 보상이 있으면 `last_reward`를 본다(stage15면 개수도).
 - **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, 중력원·반사판·Goal이 아이템 바(x≈688~1128, y≈480~562) 밑에 들어가지 않게. HUD x<370, y<100에 출발 위치 금지.
 - **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`), 마지막 줄 `objects_ok=`까지 true. FlowRunner는 에디터 `project_run`(약 3분, 도중 스크린샷 금지, `logs_read`로 확인).
-- **스크린샷 요령:** 임시 씬이 `replay_mode=true`로 스테이지를 띄우고 stop_frame에서 `get_tree().paused = true` → `filesystem_manage(reimport)` 뒤 `project_run` → `sleep` 10초 이내 → 찍는다. 도구 결과 PNG를 `docs/screenshots/`로 복사.
+- **새 SVG import:** `filesystem_manage(reimport)`만으로는 `.import`가 안 생긴다 → 같은 내용을 `filesystem_manage(write_text)`로 한 번 쓰면 스캔되어 생긴다(T29). 헤드리스 실행 전에 `.import`가 있는지 본다.
+- **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 스테이지를 띄우고 원하는 상태에서 `get_tree().paused = true` → `project_run` → 몇 초 뒤 찍는다. 도구 결과 PNG를 `docs/screenshots/`로 복사, 임시 씬은 지운다.
 - 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]` 11 L96 `[96,164]` / 별 L116 `[116,196]` 12 L30 `[30,94]` / 별 L30 `[30,104]` 13 L30 `[30,138]` / 별 L30 `[30,127]` 14 L140 `[140,218]` / 별 L156 `[156,238]` 15 L30 `[30,138]` / 별 L30 `[30,133]`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -68,6 +68,7 @@
 - [T23] `assets/svg/space/pulsar.svg` — 펄서(흰-파랑 코어 + 위아래 빔). 영향권 링(켜짐 실선 맥동 / 꺼짐 흐린 점선)은 코드
 - [T23] `assets/svg/space/reflector.svg` — 반사판(금속 막대, 가로로 늘림)
 - [T23] `assets/svg/space/charger.svg`, `charger_empty.svg` — 충전 정거장 찬(주황 번개)/빈(회색)
+- [T29] `assets/svg/ui/item_gravity_off.svg`, `item_gravity_invert.svg` — 아이템 아이콘(제거: 회색 배지 + 사선, 역중력: 분홍 배지 + 뻗어 나가는 화살표). 색은 `GameState.ITEMS`
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)

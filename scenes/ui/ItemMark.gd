@@ -19,6 +19,7 @@ var item := "":
 		# 지워지는 순간 텍스처가 해제되고, 캔버스가 해제된 RID를 그려 흰 사각형이 된다.
 		_icon = (load(GameState.ITEMS[v].icon) as Texture2D) if GameState.ITEMS.has(v) else null
 		queue_redraw()
+		_show_gravity_removed(v == "gravity_off")
 var _icon: Texture2D = null
 var cursor := false:
 	set(v):
@@ -32,6 +33,19 @@ var hover := false:
 
 func _ready() -> void:
 	z_index = 20
+
+
+## T29: 중력 제거가 걸린 천체는 영향권 링이 "당기지 않음"으로 보이게 한다(보이기 전용, 판정·시뮬과 무관).
+## 펄서는 늘 꺼짐 모양(점선), 행성·위성·블랙홀은 GravityViz를 흐리게.
+func _show_gravity_removed(on: bool) -> void:
+	var p := get_parent()
+	if p == null:
+		return
+	if "item_off" in p:
+		p.item_off = on
+	var viz := p.get_node_or_null("GravityViz") as CanvasItem
+	if viz:
+		viz.modulate.a = 0.25 if on else 1.0
 
 
 func _draw() -> void:

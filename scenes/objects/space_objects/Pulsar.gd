@@ -16,6 +16,11 @@ var gravity_min_dist: float = BodyClass.PULSAR["min_dist"]
 ## 그림 코어 반경. HUD 아이템 링·클릭 판정(ItemMark)이 읽는다(T29).
 var body_radius: float = BodyClass.PULSAR["body"]
 var is_on := true
+## 중력 제거 아이템이 걸렸으면(ItemMark가 넣음) 영향권 링을 늘 꺼짐 모양으로 그린다. 보이기 전용(T29).
+var item_off := false:
+	set(v):
+		item_off = v
+		queue_redraw()
 var _pulse := 0.0
 @onready var _sprite: Sprite2D = get_node_or_null("Sprite2D")
 
@@ -68,7 +73,7 @@ func _draw() -> void:
 	var c: Color = BodyClass.PULSAR["color"]
 	var w: float = BodyClass.PULSAR["width"]
 	var r := gravity_radius
-	if is_on:
+	if is_on and not item_off:
 		# 밝은 실선 + 바깥 반투명 띠(글로우). 맥동은 밝기와 굵기로.
 		# 닫힌 원은 draw_polyline으로 그린다(draw_arc 0~TAU는 시작·끝 반투명 캡이 겹쳐 이음매가 보인다).
 		var pts := PackedVector2Array()
