@@ -118,7 +118,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T25 Stage 12(반사판 입문, 정지 배치): `t25r`(행성 하나 + 반사판 하나 무작위 배치, 반사판 끔·중력 끔으로 못 닿는 칸에서 (추진 시작 × 길이) WIN 덩어리) → `t25g`/`t25tab`/`t25row`(Goal 넣고 평가·표·길이별 결과) → `t25star` → `t25c`(최종 검사). 추진은 진행 방향뿐이라 중력이 없으면 경로 = 직선 + 반사다.
   - T26 Stage 13(충전 정거장 입문, 정지 배치): `t26r`(행성 하나 + 정거장 하나, WIN 궤적 행성 중심 72px 이상·Goal 행성에서 180px 이상) → `t26two`(정거장 끔 + 두 구간 합 = 지급량 WIN, 0이어야 함) → `t26g`/`t26row` → `t26slow`(느린 쪽 별)/`t26star`(빠른 쪽 별) → `t26c`(최종 검사). 시뮬 `used` = 1 − 남은/지급량(충전이 있으면 누른 시간이 지급량보다 길 수 있다).
   - T27 Stage 14(펄서 + 반사판): `t27r`(경로 모양을 정한 구조 무작위 탐색 + 칸 지도, 병렬·`HIT` 즉시 출력) → `t27g`(Goal 정밀: 늘 켜짐/끔/반사판 끔, 펄서 거리) → `t27md`(L × 길이 WIN 표) → `t24star`(별) → `t27c`(최종 검사, `map` 인자로 창 표).
-  - T28 Stage 15(셋 조합, 진행 중): `sim11`에 `lay['margin']`(= `StageBase.bounds_margin`, 기본 160). 탐색 기록·실패한 구조·도구(`t28e`·`t28map2`·`t28c`·`t28o` 등)는 `docs/stages/stage15.md` "탐색 근거".
+  - T28 Stage 15(반사판 + 충전 정거장, 사람 결정 (b)): `sim11`에 `lay['margin']`(= `StageBase.bounds_margin`, 기본 160). `t28v`(판 → 정거장 → 행성 구조 무작위 + 칸 지도, 정거장 끔은 판 뒤 늦은 추진까지, HIT에 거친 두 구간 수) → `t28two`(정거장 끔 두 구간, A를 나눠 5분 안) → `t28vc`(최종 표·필수성) → `t28star`(별 자리). 셋 조합 실패 도구(`t28b`·`t28c`·`t28e`·`t28o`~`t28t` 등)는 `docs/stages/stage15.md` "탐색 근거".
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 
