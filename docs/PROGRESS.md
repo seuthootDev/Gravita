@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T37. 3차 마감 QA 🔍 (마감: 상태 `DONE` + `loop/STOP` + `docs/tasks/T37-qa.md` 사람 확인 목록)
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** 없음 — 3차 목표(T22~T37) 완료. 사람 확인 대기(`docs/tasks/T37-qa.md`), 다음 지시는 INBOX로.
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -47,17 +47,18 @@
 - [x] T34. Stage 19 — 서리 제동 (얼음 행성 + 반사판, 서리 = 브레이크) — 2026-12-05
 - [x] T35. Stage 20 — 불 넘어 얼음 (화염 탈출 + 서리 제동, 단원 3 마무리 → 엔딩) — 2026-12-05
 - [x] T36. 능력 무효 아이템 🔍 — 2026-12-05
-- [ ] T37. 3차 마감 QA 🔍
+- [x] T37. 3차 마감 QA 🔍 — 2026-12-05
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **3차 목표(T22~T37, Stage 11~20) 마지막 태스크 T37만 남음, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`. Stage 1~20 전부, 아이템 5종 전부 있음.
-- **2026-12-05 T36 완료(`docs/tasks/T36-ability-off.md`):** `ability_off`(능력 행성만, `GameState.item_fits`, 효과 = `StageBase._rebuild_item_mult`가 `ability_on=false`), Stage 20 첫 클리어 보상 3. 아이템 테스트 stage20 얼음 무효 MAP_OUT 258 / 화염 무효 늦게 밀기 `[178,224]` HEAT → WIN 332. 5종이면 아이템 바 제목을 숨겨 바가 x≈688에 머문다.
-- **T37(3차 마감 QA)이 할 것:** PLAN T37 그대로 — 리플레이 1~20(기본·별), 결정성, IDLE, 아이템 테스트 6개, FlowRunner ok, 공통 주의점 1~5, BACKLOG 분류(T24~T35 "T37에서 체감 확인" 항목들), 상태 `DONE` + `loop/STOP` + `docs/tasks/T37-qa.md` 사람 확인 목록(Stage 11~20 정답 요약·막히기 쉬운 곳, 새 오브젝트·아이템 5종 사용법, 에셋 선택 대기, 사람 결정 BACKLOG). 2차 마감 형식은 `docs/tasks/T21-qa.md`.
+- **3차 목표(T22~T37, Stage 1~20 + 아이템 5종) 완료. 상태 DONE + `loop/STOP`.** 사람이 `docs/tasks/T37-qa.md` 사람 확인 목록으로 플레이하고 INBOX에 결과·다음 목표를 적는다.
+- **2026-12-05 T37 완료:** ReplayRunner `DONE all_win ... objects_ok=true`(1~20 기본·별, IDLE, 아이템 6, 오브젝트 12), FlowRunner `DONE ok=true`, 코드 변경 없음. BACKLOG는 T37 문서 표로 분류(사람 결정 2, 사람 플레이 다수, 다음 목표 3).
+- **진행도 파일은 FlowRunner 시험 상태**(`%APPDATA%\Godot\app_userdata\Gravita\progress.cfg`). 사람 플레이 전 지우라고 T37 문서에 적어 둠.
+- **다음 바퀴가 할 일:** INBOX에 새 지시가 오기 전에는 없다. 새 목표가 오면 PLAN에 태스크를 넣고 PROGRESS 체크리스트·상태를 ACTIVE로.
 - **프레임 비교:** Goal WIN = 시뮬 fr, 몸 충돌 = fr + 1, MAP_OUT·HEAT = fr − 1.
 - **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)·아이템 바(x≈688~1128, y≈480~562)·왼쪽 아래 안내 줄(y≈590~610, x 20~380)에 안 걸리게. HUD x<370, y<100(화염 있으면 y<130)에 출발·행성 금지.
-- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) **약 5분** → `timeout 420` + 백그라운드(결과를 파일로), 마지막 줄 `objects_ok=`까지 true(DONE 뒤에도 프로세스가 남아 timeout 124로 끝남 — 정상). FlowRunner는 에디터 `project_run`(약 3분). **FlowRunner를 고치면 먼저 헤드리스로 25초 돌려 Parse Error가 없는지 본다** — 에디터 실행은 파스 에러면 디버거에서 멈춰 게임 로그가 아무것도 안 나온다. 헤드리스는 에디터 게임이 꺼진 때만 돌리고, 에디터 실행 뒤 `Get-CimInstance Win32_Process`의 `--scene`으로 FlowRunner가 떴는지 본다(T36: 시작 화면으로 바뀐 적 있음).
+- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 약 4~5분 → `timeout 420` + 백그라운드(결과 파일), 마지막 줄 `objects_ok=` 확인 뒤 남은 프로세스는 TaskStop. FlowRunner는 에디터 `project_run(autosave=false)` 약 2~3분. FlowRunner를 고치면 먼저 헤드리스 25초로 Parse Error 확인.
 - **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 원하는 상태를 만든 뒤 → `.gd`를 `filesystem_manage(write_text)` → `project_run(autosave=false)` → 몇 초 기다린 뒤 찍는다. 임시 씬은 지운다.
-- 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]` 11 L96 `[96,164]` / 별 L116 `[116,196]` 12 L30 `[30,94]` / 별 L30 `[30,104]` 13 L30 `[30,138]` / 별 L30 `[30,127]` 14 L140 `[140,218]` / 별 L156 `[156,238]` 15 L30 `[30,138]` / 별 L30 `[30,133]` 16 L30 `[30,112]` / 별 L30 `[30,95,235,255]` 17 L30 `[40,68]` / 별 L30 `[70,98]` 18 L30 `[110,140]` / 별 L30 `[96,126]` 19 L30 `[86,152]` / 별 L30 `[108,170]` 20 L30 `[39,87]` / 별 L30 `[41,88]`.
+- 해법: 각 `docs/stages/stageN.md` "해법"(Stage 11~20 요약은 T37 문서).
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
@@ -85,6 +86,7 @@
 - [T19] Python 시뮬(`tools/stage_sim`)에 아이템 배율이 없다. 아이템 전제 스테이지(단원 2~)를 탐색할 때 `sim10.run`에 천체별 배율을 넣는다.
 - [T17] 에디터 `project_run` FlowRunner의 마지막 `[FLOW]` 줄(stage3 delay=348·DONE)이 게임이 선택 화면에 머문 동안 `logs_read`에 안 나오다가 `project_manage(op="stop")` 뒤에 나왔다. 선택 화면이 보이면 멈추고 다시 읽는다([T13d] '멈춤'도 이것일 수 있다).
 - (T21에서 모두 분류함 — `docs/tasks/T21-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
+- (T37에서 T21 뒤 항목까지 모두 분류함 — `docs/tasks/T37-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
 - [T22] FlowRunner "restart: back to prep at frame 0"(Stage3 R 뒤 `frame <= 1`)이 에디터 실행 3번 중 2번 실패, 1번 통과(통과 때 fps 137). R 직후 물리 프레임이 여러 개 먼저 돌면 실패한다(fps 의존). 첫 실패 실행에서는 "stage3 delay=0 asteroid_at_launch=(0,0)"도 함께 실패(같은 원인으로 보임). 다시 나오면 `_wait_reload`를 physics_frame 기준으로 바꾸거나 허용치 검토. 진단 print(`restart: frame after reload`)를 남겨 둠.
 - [T24] Stage 11은 연료 65% 미만 WIN이 한 주기 WIN의 약 30%(일찍 출발 + 짧게 누르기). 저장 해법은 76%·89%. 연료 빠듯함을 더 원하면 3차 마감 QA(T37)에서 출발 속도·연료 조정 검토.
 - [T26] Stage 13 별 창이 5프레임(길이 95~99)으로 좁고, 길이 72~81은 행성 궤도에 영원히 붙잡혀 실패 없이 R을 눌러야 한다. 3차 마감 QA(T37)에서 체감 확인.
