@@ -105,6 +105,7 @@ func _ready() -> void:
 	await _check_prep_phase()
 	await _check_delayed_launch()
 	await _check_items()
+	await _check_stats()
 
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
@@ -206,6 +207,64 @@ func _on_node_added(n: Node) -> void:
 		n.input = ThrustInput.replay(sol, n.launch_frame)
 		_injected_at = n.frame
 		get_tree().node_added.disconnect(_on_node_added)
+
+
+## T38 플레이 기록: Stage 4(키보드 모드)에서 출발 → 실패 → R → 출발·클리어 → R → 출발·클리어, 리플레이 모드는 세지 않는다.
+func _check_stats() -> void:
+	var id := "stage4"
+	_check("stats: stage1 first clear in 1 launch", GameState.get_stat("stage1", "first_clear_attempts") == 1.0
+		and GameState.get_stat("stage1", "first_clear_seconds") > 0.0)
+	_check("stats: stage4 empty before", GameState.get_stat(id, "attempts") == 0.0 and GameState.get_stat(id, "play_seconds") == 0.0)
+	GameState.goto_stage(id)
+	var st := await _wait_scene("Stage4")
+	for i in 30:
+		await get_tree().physics_frame
+	st.launch()
+	_check("stats: launch -> attempts 1", GameState.get_stat(id, "attempts") == 1.0)
+	st.game_over("HAZARD")
+	_check("stats: fail -> attempts 1, no clear record", GameState.get_stat(id, "attempts") == 1.0
+		and GameState.get_stat(id, "first_clear_attempts") == 0.0 and not GameState.is_cleared(id))
+	for i in 30:
+		await get_tree().physics_frame
+	GameState.restart_stage()
+	await _wait_reload(st.get_instance_id())
+	st = await _wait_scene("Stage4")
+	var t1 := GameState.get_stat(id, "play_seconds")
+	print("[FLOW] stats: play_seconds after R = %.2f" % t1)
+	_check("stats: R adds stay time (>= 0.9 s), attempts unchanged", t1 >= 0.9 and GameState.get_stat(id, "attempts") == 1.0)
+	for i in 20:
+		await get_tree().physics_frame
+	st.launch()
+	st.win()
+	var fcs := GameState.get_stat(id, "first_clear_seconds")
+	_check("stats: first clear -> first_clear_attempts 2, seconds = play_seconds > R time",
+		GameState.get_stat(id, "first_clear_attempts") == 2.0 and is_equal_approx(fcs, GameState.get_stat(id, "play_seconds")) and fcs > t1)
+	var disk := ConfigFile.new()
+	disk.load(GameState.SAVE_PATH)
+	_check("stats: saved to disk", int(disk.get_value(id, "attempts", 0)) == 2 and int(disk.get_value(id, "first_clear_attempts", 0)) == 2)
+	GameState.restart_stage()
+	await _wait_reload(st.get_instance_id())
+	st = await _wait_scene("Stage4")
+	st.launch()
+	st.win()
+	_check("stats: second clear keeps first_clear_* (attempts 3)", GameState.get_stat(id, "attempts") == 3.0
+		and GameState.get_stat(id, "first_clear_attempts") == 2.0 and GameState.get_stat(id, "first_clear_seconds") == fcs)
+	# 리플레이 모드: 출발·머문 시간 모두 세지 않는다(떠날 때까지 replay_mode를 켜 둔다).
+	GameState.replay_mode = true
+	GameState.restart_stage()
+	await _wait_reload(st.get_instance_id())
+	st = await _wait_scene("Stage4")
+	var t2 := GameState.get_stat(id, "play_seconds")
+	for i in 20:
+		await get_tree().physics_frame
+	st.launch()
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
+	GameState.replay_mode = false
+	_check("stats: replay mode not counted", GameState.get_stat(id, "attempts") == 3.0 and GameState.get_stat(id, "play_seconds") == t2)
+	print("[FLOW] stats checked (stage4): attempts=%d play_seconds=%.2f first_clear=%d/%.2f" % [
+		GameState.get_stat(id, "attempts"), GameState.get_stat(id, "play_seconds"),
+		GameState.get_stat(id, "first_clear_attempts"), fcs])
 
 
 ## 2차 공통 주의점 1·2: 준비 단계(키보드 모드, Stage3)의 충돌·Space·R·Enter 연타.

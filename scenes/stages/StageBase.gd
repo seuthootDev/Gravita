@@ -56,6 +56,8 @@ var _ability_off_nodes := []  # 능력 무효 아이템이 끈 능력 행성(T36
 ## 화염 행성 열(T30, 0~1). 스테이지에 게이지 하나. 1이 되면 HEAT 실패. 화염 행성이 없으면 늘 0.
 var heat := 0.0
 var _heat_on := false
+## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
+var _stay_frames := 0
 
 
 func _ready() -> void:
@@ -88,6 +90,7 @@ func _setup_camera_limits() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	_stay_frames += 1
 	if finished:
 		return
 	if not launched and input.should_launch(frame):
@@ -165,6 +168,7 @@ func launch() -> void:
 		return
 	launched = true
 	launched_at_frame = frame
+	GameState.record_launch(stage_id)
 	ship.release()
 	peak_speed = ship.velocity.length()
 	stage_launched.emit()
@@ -256,8 +260,25 @@ func win() -> void:
 		return
 	_finish()
 	var ratio := fuel_ratio()
+	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
 	GameState.record_clear(stage_id, star_collected, ratio)
 	stage_cleared.emit(star_collected, ratio)
+
+
+## 플레이 기록(T38): 떠날 때(R·Esc·다음·선택)와 창을 닫을 때 머문 시간을 넘긴다.
+func _exit_tree() -> void:
+	GameState.add_play_seconds(stage_id, _take_stay_seconds())
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		GameState.add_play_seconds(stage_id, _take_stay_seconds())
+
+
+func _take_stay_seconds() -> float:
+	var s := _stay_frames * DT
+	_stay_frames = 0
+	return s
 
 
 func _finish() -> void:

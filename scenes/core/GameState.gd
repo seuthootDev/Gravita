@@ -290,10 +290,40 @@ func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 		for item in UNIT_REWARDS[id]:
 			_cfg.set_value(INVENTORY_SECTION, item, item_count(item) + int(UNIT_REWARDS[id][item]))
 		last_reward = UNIT_REWARDS[id].duplicate()
+	if first_clear:
+		_cfg.set_value(id, "first_clear_attempts", int(get_stat(id, "attempts")))
+		_cfg.set_value(id, "first_clear_seconds", get_stat(id, "play_seconds"))
 	_cfg.set_value(id, "cleared", true)
 	_cfg.set_value(id, "star", star or has_star(id))
 	_cfg.set_value(id, "best_fuel", maxf(fuel_ratio, get_best_fuel(id)))
 	_cfg.save(SAVE_PATH)
+
+
+## 플레이 기록(T38, 플레이 테스트용, 화면 표시 없음). 보는 법: tools/playstats.py.
+## attempts = 출발 횟수, play_seconds = 머문 시간 합(준비 단계·결과 패널 포함, StageBase가 센 물리 프레임 × DT),
+## first_clear_attempts·first_clear_seconds = 첫 클리어 순간의 두 값. 리플레이 모드·테스트 씬은 기록하지 않는다.
+func get_stat(id: String, key: String) -> float:
+	return float(_cfg.get_value(id, key, 0))
+
+
+func _stats_on(id: String) -> bool:
+	return not replay_mode and stage_index(id) >= 0
+
+
+func record_launch(id: String) -> void:
+	if not _stats_on(id):
+		return
+	_cfg.set_value(id, "attempts", int(get_stat(id, "attempts")) + 1)
+	_cfg.save(SAVE_PATH)
+
+
+## save=false면 바로 뒤 record_clear가 저장한다.
+func add_play_seconds(id: String, seconds: float, save := true) -> void:
+	if not _stats_on(id) or seconds <= 0.0:
+		return
+	_cfg.set_value(id, "play_seconds", snappedf(get_stat(id, "play_seconds") + seconds, 0.01))
+	if save:
+		_cfg.save(SAVE_PATH)
 
 
 ## 진행도 초기화(인벤토리·건 아이템 포함). 테스트(FlowRunner)용.
