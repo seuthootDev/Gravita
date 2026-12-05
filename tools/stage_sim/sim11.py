@@ -112,7 +112,8 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         for a in lay.get('ast', []):
             axy = ast_xy(a, f); checks.append((6, _seg_dist(x, y, rot, axy[0], axy[1]) < AST_R + HULL_R))
         if goal is not None: checks.append((1, np.hypot(x-goal[0], y-goal[1]) < 26+REACH))
-        checks.append((4, ~((x >= wb[0]-160) & (x <= wb[0]+wb[2]+160) & (y >= wb[1]-160) & (y <= wb[1]+wb[3]+160))))
+        mg = lay.get('margin', 160)  # StageBase.bounds_margin (T28 Stage 15 = 10)
+        checks.append((4, ~((x >= wb[0]-mg) & (x <= wb[0]+wb[2]+mg) & (y >= wb[1]-mg) & (y <= wb[1]+wb[3]+mg))))
         for code, c in checks:
             hit = act & c & (res == 0); res[hit] = code; fr[hit] = f+1
         act = res == 0
