@@ -82,6 +82,9 @@ const UNIT_REWARDS := {
 }
 const INVENTORY_SECTION := "inventory"
 
+## 개발 중 전 칸 해금(2026-12-05 사람 지시). true면 선택 화면에서 클리어와 무관하게 모든 칸을 고를 수 있다.
+## 클리어 기록·별·단원 보상은 그대로 저장된다. 출시 전에 false로 돌린다(PROGRESS BACKLOG). FlowRunner는 해금 검사를 위해 끈다.
+var dev_unlock_all := true
 ## ReplayRunner가 켠다. 켜져 있으면 저장하지 않고 키 입력을 무시한다.
 var replay_mode := false
 var current_stage_id := ""
@@ -129,7 +132,7 @@ func slot_id(i: int) -> String:
 
 ## 칸 i가 열렸는가: 첫 칸이거나 앞 칸을 클리어했다. (스테이지가 만들어졌는지와 무관)
 func is_slot_unlocked(i: int) -> bool:
-	return i == 0 or is_cleared(slot_id(i - 1))
+	return dev_unlock_all or i == 0 or is_cleared(slot_id(i - 1))
 
 
 ## 칸 i(0부터)가 속한 단원 번호. 표 밖이면 0.
@@ -155,10 +158,10 @@ func total_stars() -> int:
 
 func is_unlocked(id: String) -> bool:
 	var i := stage_index(id)
-	if i == 0:
-		return true
 	if i < 0:
 		return false
+	if i == 0 or dev_unlock_all:
+		return true
 	return is_cleared(STAGES[i - 1].id)
 
 

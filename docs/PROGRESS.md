@@ -87,6 +87,7 @@
 - [T17] 에디터 `project_run` FlowRunner의 마지막 `[FLOW]` 줄(stage3 delay=348·DONE)이 게임이 선택 화면에 머문 동안 `logs_read`에 안 나오다가 `project_manage(op="stop")` 뒤에 나왔다. 선택 화면이 보이면 멈추고 다시 읽는다([T13d] '멈춤'도 이것일 수 있다).
 - (T21에서 모두 분류함 — `docs/tasks/T21-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
 - (T37에서 T21 뒤 항목까지 모두 분류함 — `docs/tasks/T37-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
+- [사람 2026-12-05] 개발 중 전 칸 해금: `GameState.dev_unlock_all = true`(선택 화면에서 모든 스테이지 선택 가능). **출시 전에 false로 돌린다.** FlowRunner는 시작할 때 끈다.
 - [T22] FlowRunner "restart: back to prep at frame 0"(Stage3 R 뒤 `frame <= 1`)이 에디터 실행 3번 중 2번 실패, 1번 통과(통과 때 fps 137). R 직후 물리 프레임이 여러 개 먼저 돌면 실패한다(fps 의존). 첫 실패 실행에서는 "stage3 delay=0 asteroid_at_launch=(0,0)"도 함께 실패(같은 원인으로 보임). 다시 나오면 `_wait_reload`를 physics_frame 기준으로 바꾸거나 허용치 검토. 진단 print(`restart: frame after reload`)를 남겨 둠.
 - [T24] Stage 11은 연료 65% 미만 WIN이 한 주기 WIN의 약 30%(일찍 출발 + 짧게 누르기). 저장 해법은 76%·89%. 연료 빠듯함을 더 원하면 3차 마감 QA(T37)에서 출발 속도·연료 조정 검토.
 - [T26] Stage 13 별 창이 5프레임(길이 95~99)으로 좁고, 길이 72~81은 행성 궤도에 영원히 붙잡혀 실패 없이 R을 눌러야 한다. 3차 마감 QA(T37)에서 체감 확인.

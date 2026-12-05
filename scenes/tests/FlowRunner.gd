@@ -17,6 +17,7 @@ var _inject_sol := PackedInt32Array()
 func _ready() -> void:
 	# current_scene에서 빼 두면 씬 전환이 이 노드를 지우지 않는다(루트 자식으로 계속 산다).
 	get_tree().current_scene = null
+	GameState.dev_unlock_all = false  # 해금 순서를 검사하므로 개발용 전 칸 해금을 끈다.
 	await get_tree().process_frame
 	var disk := ConfigFile.new()
 	var loaded := disk.load(GameState.SAVE_PATH) == OK
