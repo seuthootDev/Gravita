@@ -84,14 +84,15 @@ func _draw_frost(zr: float) -> void:
 		draw_colored_polygon(pts, Color(1, 1, 1, 0.85))
 
 
-## 열 영역: 옅은 주황 원판 + 일렁이는 링 + 표면에서 밖으로 올라가며 식는 불씨.
+## 열 영역: 옅은 주황 원판 + 맥동하는 링 + 도는 열기 호 + 표면에서 밖으로 올라가며 식는 불씨.
 func _draw_heat(zr: float) -> void:
 	draw_circle(Vector2.ZERO, zr, Color(C_HEAT, 0.07))
-	var pts := PackedVector2Array()
-	for k in 97:
-		var th := k * TAU / 96.0
-		pts.append(Vector2.RIGHT.rotated(th) * (zr - 2.0 + 2.5 * sin(th * 7.0 + _t * 4.0)))
-	draw_polyline(pts, Color(C_HEAT, 0.6), 2.0, true)
+	# 일렁임: 둥근 링(밝기 맥동) + 안쪽에서 도는 짧은 호들. 링 자체는 둥글게 둬서 판정 경계가 흔들려 보이지 않게 한다.
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_HEAT, 0.5 + 0.15 * sin(_t * 4.0)), 2.0, true)
+	for i in 12:
+		var a0 := i * TAU / 12.0 + _t * 0.5
+		var rr := zr - 6.0 - 3.0 * sin(_t * 3.0 + i * 1.3)
+		draw_arc(Vector2.ZERO, rr, a0, a0 + 0.28, 8, Color(C_EMBER_HOT, 0.4), 1.5, true)
 	var span := zr - body_radius
 	for i in EMBERS:
 		var u := fposmod(_t * 0.45 + i * 0.37, 1.0)

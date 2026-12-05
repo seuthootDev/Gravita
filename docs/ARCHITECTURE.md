@@ -49,6 +49,11 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - `Reflector`: 노드 x축 선분(`length`, `rotation`). 선체 캡슐 축과의 거리 < 5 + 4이고 다가오면 반사 ×0.9 + 밀어내기 + 회전 = 속도. 죽지 않는다.
   - `ChargeStation`: 중심 거리 < 20 + Reach 18이면 연료 += 지급량 × 0.3(상한 지급량), 한 판 한 번, 빈 그림.
   - 테스트: `scenes/tests/objects/T23_*.tscn` + `ReplayRunner.OBJECT_TESTS`(기대 결과·프레임 = `tools/stage_sim/t23.py`, `remove`로 메커니즘 끄기). 새 오브젝트도 테스트 씬 + 이 표로 엔진 = 시뮬을 증명한다.
+- **단원 3 능력 행성(T30):** `AbilityPlanet.gd`(= `PlanetGravity` 상속: 중력·충돌·등급 그대로) + `ability`(ICE/FIRE). 프리팹 `Planet_Frost`(얼음)·`Planet_Blaze`(화염). 능력 수치는 `BodyClass` 능력 표 한 곳(`FROST_MARGIN`·`ICE_DRAG`·`HEAT_*`), 영역 반경 = 등급 몸체 + 여유, 판정은 우주선 **중심** 거리.
+  - `StageBase._apply_abilities()`가 `ship_contact` 다음(맵 밖 전)에 그룹 `ability_planet`의 `in_zone()`을 본다: 서리 안이면 `velocity *= 1 − ICE_DRAG·DT`(프레임당 한 번), 열 안이면 `heat` +, 밖이면 −(스테이지에 게이지 하나). `heat >= 1` → `ship.explode()` + `game_over("HEAT")`.
+  - `ability_on=false`(T36 능력 무효 아이템·`ReplayRunner` `ability_off`)면 판정과 특수 효과가 함께 꺼지고 중력은 그대로다.
+  - 특수 효과(영역 원판·링, 얼음 결정, 열기 호·불씨)는 `AbilityPlanet._draw`, `sim_tick(t)`으로만 움직인다. 우주선 서리·붉어짐은 `Ship.show_ability`(modulate), 폭발은 `HeatBurst.gd`(결과 뒤 Tween, 시뮬 무관).
+  - **HUD 열 게이지:** 화염 행성이 있는 스테이지만(`StageBase.has_heat_planet()`) 4번째 줄. 그 스테이지는 HUD가 y≈120까지 내려오므로 **x<370, y<130**에 출발 위치를 두지 않는다.
 - **천체 크기 등급(T15b):** 행성·위성은 `size_class`(SMALL/MEDIUM/LARGE)만 고른다. 반경·중력·영향권·최소 거리·링 색은 `scenes/core/BodyClass.gd` 표 한 곳에만 있고, 블랙홀은 한 종류다. 스테이지 씬은 덮어쓰지 않는다(`loop/checks.sh` C10). 등급 비교 화면: `scenes/tests/BodyClassPreview.tscn`.
 - 행성 흔들림은 `PlanetGravity.bob_amp/bob_speed`(기본 0).
 - 웜홀: `WormholeEndpoint`(Area2D) 두 개가 `partner_path`로 서로를 가리킨다. 들어간 끝점의 `arrival_offset`을 짝 위치에 더해 도착하고 속도는 유지한다. 짝 관계는 `WormholeLink`(점선 장식)로 보여 준다. 쌍이 둘 이상이면 쌍마다 색을 다르게 한다(T18): 끝점 `Sprite2D.texture` = `wormhole.svg`(파랑) / `wormhole_amber.svg`(주황), `WormholeLink.pair_style` 0/1(점선 색 표는 스크립트 안).
@@ -80,6 +85,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 | `BLACK_HOLE` | 블랙홀에 빨려 들어갔습니다 |
 | `MAP_OUT` | 우주 미아가 되었습니다 |
 | `PULSAR_COLLISION` | 펄서에 충돌했습니다 |
+| `HEAT` | 과열로 폭발했습니다 |
 
 ### 스테이지 씬 구조 (필수 노드)
 ```
@@ -120,6 +126,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T26 Stage 13(충전 정거장 입문, 정지 배치): `t26r`(행성 하나 + 정거장 하나, WIN 궤적 행성 중심 72px 이상·Goal 행성에서 180px 이상) → `t26two`(정거장 끔 + 두 구간 합 = 지급량 WIN, 0이어야 함) → `t26g`/`t26row` → `t26slow`(느린 쪽 별)/`t26star`(빠른 쪽 별) → `t26c`(최종 검사). 시뮬 `used` = 1 − 남은/지급량(충전이 있으면 누른 시간이 지급량보다 길 수 있다).
   - T27 Stage 14(펄서 + 반사판): `t27r`(경로 모양을 정한 구조 무작위 탐색 + 칸 지도, 병렬·`HIT` 즉시 출력) → `t27g`(Goal 정밀: 늘 켜짐/끔/반사판 끔, 펄서 거리) → `t27md`(L × 길이 WIN 표) → `t24star`(별) → `t27c`(최종 검사, `map` 인자로 창 표).
   - T28 Stage 15(반사판 + 충전 정거장, 사람 결정 (b)): `sim11`에 `lay['margin']`(= `StageBase.bounds_margin`, 기본 160). `t28v`(판 → 정거장 → 행성 구조 무작위 + 칸 지도, 정거장 끔은 판 뒤 늦은 추진까지, HIT에 거친 두 구간 수) → `t28two`(정거장 끔 두 구간, A를 나눠 5분 안) → `t28vc`(최종 표·필수성) → `t28star`(별 자리). 셋 조합 실패 도구(`t28b`·`t28c`·`t28e`·`t28o`~`t28t` 등)는 `docs/stages/stage15.md` "탐색 근거".
+  - T30~: `sim12.run`(= sim11 + 능력 행성: `planets` 항목에 `ab='ice'|'fire'`, `ability_on=False`로 능력만 끔, 결과 8 = HEAT, 출력 `heat`·`peak_heat`·`frost_f`). 단원 3 스테이지는 이것으로 탐색한다. 프레임 비교(`t30.py`): Goal WIN = 시뮬 fr, 몸 충돌(행성·펄서 코어) = fr + 1, MAP_OUT·HEAT = fr − 1. 능력 영역은 중력 우물 깊은 곳이라 "한 번 스치면 살고, 궤도를 돌면 터진다/붙잡힌다"가 기본 모양이다(`t30s` 배치 탐색).
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 

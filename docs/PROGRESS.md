@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T30. 능력 행성: 얼음·화염 + 특수 효과 + 열 게이지 🔍
+**다음 태스크:** T31. Stage 16 — 얼음 입문
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -40,7 +40,7 @@
 - [x] T27. Stage 14 — 박자 반사 (펄서 + 반사판) — 2026-12-05
 - [x] T28. Stage 15 — 되돌아 급유 (반사판 + 충전 정거장, 사람 결정 (b)) — 2026-12-05
 - [x] T29. 단원 2 아이템: 중력 제거·역중력 🔍 — 2026-12-05
-- [ ] T30. 능력 행성: 얼음·화염 + 특수 효과 + 열 게이지 🔍
+- [x] T30. 능력 행성: 얼음·화염 + 특수 효과 + 열 게이지 🔍 — 2026-12-05
 - [ ] T31. Stage 16
 - [ ] T32. Stage 17
 - [ ] T33. Stage 18
@@ -51,14 +51,15 @@
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
 - **3차 목표(T22~T37, Stage 11~20) 진행 중, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`.
-- **2026-12-05 T29 완료:** 아이템 4종(`gravity_off` ×0, `gravity_invert` ×−1 추가), `UNIT_REWARDS.stage15` = 제거 2·역중력 1, 펄서에도 걸림. 바는 받은 적 있는 아이템만, 3종 이상이면 압축 버튼(`docs/tasks/T29-items2.md`).
-- **T30이 할 일:** 얼음·화염 능력 행성(설계 문서 단원 3 표) — 새 그림 2종, 능력 수치 표 한 곳, 서리 드래그·열 게이지(HUD는 화염 행성 스테이지에서만), 특수 효과는 보이기만. 새 실패 코드 `HEAT`는 ARCHITECTURE 실패 문구 표에도. 시뮬(`tools/stage_sim/sim11` 다음 판)과 엔진 프레임 일치 → `OBJECT_TESTS`. 능력 무효 아이템은 T36이 `ITEMS` 뒤에 붙인다(숫자 키 5).
-- **새 오브젝트 테스트 요령(T23):** `scenes/tests/objects/T23_*.tscn` + `ReplayRunner.OBJECT_TESTS`(기대 결과·프레임 = 시뮬), `remove`로 메커니즘 끄기.
-- **새 스테이지 넣는 법:** `STAGES` 항목, `SLOT_NAMES[i]`, 씬에 `solution_thrust`(별 안 지남) + `star_solution_thrust`·`star_launch_frame`. FlowRunner는 `STAGES[-1]`의 별 해법으로 돌고, 단원 보상이 있으면 `last_reward`를 본다(stage15면 개수도).
-- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, 중력원·반사판·Goal이 아이템 바(x≈688~1128, y≈480~562) 밑에 들어가지 않게. HUD x<370, y<100에 출발 위치 금지.
-- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`), 마지막 줄 `objects_ok=`까지 true. FlowRunner는 에디터 `project_run`(약 3분, 도중 스크린샷 금지, `logs_read`로 확인).
-- **새 SVG import:** `filesystem_manage(reimport)`만으로는 `.import`가 안 생긴다 → 같은 내용을 `filesystem_manage(write_text)`로 한 번 쓰면 스캔되어 생긴다(T29). 헤드리스 실행 전에 `.import`가 있는지 본다.
-- **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 스테이지를 띄우고 원하는 상태에서 `get_tree().paused = true` → `project_run` → 몇 초 뒤 찍는다. 도구 결과 PNG를 `docs/screenshots/`로 복사, 임시 씬은 지운다.
+- **2026-12-05 T30 완료:** 능력 행성 `Planet_Frost`(서리 드래그)·`Planet_Blaze`(열 → `HEAT` 폭발), 수치 `BodyClass` 능력 표, HUD 열 게이지(화염 스테이지만), 시뮬 `sim12`(`docs/tasks/T30-abilities.md`).
+- **T31(Stage 16 얼음 입문)이 할 일:** "서리 영역을 오래 스치면 느려져 붙잡힌다 → 빠르게·얕게 지난다". `sim12`로 탐색(`planets` 항목 `ab='ice'`). 필수성 = 같은 입력이 `ability_on=False`에서 결과가 달라야 한다(얼음이 의미 있음). 영역은 중력 우물 안쪽이라 "느리게 스치면 붙잡힘"이 자연스러운 모양(`t30s` 참고).
+- **프레임 비교:** Goal WIN = 시뮬 fr, 몸 충돌(행성·펄서 코어) = fr + 1, MAP_OUT·HEAT = fr − 1.
+- **새 오브젝트 테스트 요령(T23·T30):** `scenes/tests/objects/T*_*.tscn` + `ReplayRunner.OBJECT_TESTS`(기대 결과·프레임 = 시뮬, `remove`·`ability_off`·`thrust` 키).
+- **새 스테이지 넣는 법:** `STAGES` 항목, `SLOT_NAMES[i]`, 씬에 `solution_thrust`(별 안 지남) + `star_solution_thrust`·`star_launch_frame`. FlowRunner는 `STAGES[-1]`의 별 해법으로 돈다.
+- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)을, 중력원·Goal이 아이템 바(x≈688~1128, y≈480~562) 밑에 들어가지 않게. HUD x<370, y<100(화염 스테이지는 y<130)에 출발 위치 금지.
+- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`, `timeout`), 마지막 줄 `objects_ok=`까지 true(화염 능력 끔 테스트가 7200프레임까지 돈다, 헤드리스 몇 초). FlowRunner는 에디터 `project_run`(약 3분).
+- **SVG import:** 새 파일이든 **고친 기존 파일이든** 디스크 직접 수정은 `reimport`로 안 바뀐다(T30: `.ctex` 시각이 옛것) → 같은 내용을 `filesystem_manage(write_text)`로 쓰면 다시 import된다(게임 실행 중이면 거부, 먼저 stop). `.godot/imported/*.ctex` 시각으로 확인.
+- **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 테스트·스테이지 씬을 replay_mode로 띄우고 원하는 프레임에서 `get_tree().paused = true` → `project_run(autosave=false)` → 몇 초 뒤 찍는다. 결과 패널에 가린 것은 HUD를 숨겨 찍는다. 임시 씬은 지운다.
 - 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]` 11 L96 `[96,164]` / 별 L116 `[116,196]` 12 L30 `[30,94]` / 별 L30 `[30,104]` 13 L30 `[30,138]` / 별 L30 `[30,127]` 14 L140 `[140,218]` / 별 L156 `[156,238]` 15 L30 `[30,138]` / 별 L30 `[30,133]`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -69,6 +70,7 @@
 - [T23] `assets/svg/space/reflector.svg` — 반사판(금속 막대, 가로로 늘림)
 - [T23] `assets/svg/space/charger.svg`, `charger_empty.svg` — 충전 정거장 찬(주황 번개)/빈(회색)
 - [T29] `assets/svg/ui/item_gravity_off.svg`, `item_gravity_invert.svg` — 아이템 아이콘(제거: 회색 배지 + 사선, 역중력: 분홍 배지 + 뻗어 나가는 화살표). 색은 `GameState.ITEMS`
+- [T30] `assets/svg/planets/frost.svg`, `blaze.svg` — 얼음·화염 능력 행성(`Planet_Frost`·`Planet_Blaze`). frost = 눈송이 마크 + 결정 면, blaze = 밝게 빛나는 띠 + 불꽃 혀. 영역 링·결정·불씨는 코드
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
@@ -90,3 +92,4 @@
 - [T26] Stage 13 별 창이 5프레임(길이 95~99)으로 좁고, 길이 72~81은 행성 궤도에 영원히 붙잡혀 실패 없이 R을 눌러야 한다. 3차 마감 QA(T37)에서 체감 확인.
 - [T28] Stage 15 기본 창이 "길이 106 이상"(끝까지 꾹 = WIN), 길이 81~91은 행성 궤도에 붙잡혀 실패 없이 R(Stage 13과 같은 모양). 3차 마감 QA(T37)에서 체감 확인.
 - [T27] Stage 14는 길이 70~90이 모두 기본 WIN(끝까지 꾹 통함), 연료 70% 미만 WIN 50개(흩어진 외톨이). 펄서 영향권 위쪽이 화면 밖. 3차 마감 QA(T37)에서 체감 확인.
+- [T30] 과열 폭발 연출(`HeatBurst`)이 실패 패널에 가려질 수 있다(패널이 바로 뜸, 문구가 원인을 말함). 3차 마감 QA(T37)에서 체감 확인, 필요하면 HEAT일 때만 패널을 0.5초 늦춘다.

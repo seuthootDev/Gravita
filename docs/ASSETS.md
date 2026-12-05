@@ -43,6 +43,8 @@
 | `planets/volcanic.svg` | 256×256 | 용암 균열 `#3A1E1E` + `#FF6A3D` |
 | `planets/ice.svg` | 256×256 | 얼음 행성 `#BFE9FF` / `#6FA8DC` |
 | `planets/toxic.svg` | 256×256 | 독성 대기 `#9BE15D` / `#3F6B2A` |
+| `planets/frost.svg` | 256×256 | 얼음 능력 행성(T30). 흰-하늘 그라디언트 + 결정 면 + 흰 눈송이 마크(일반 `ice`의 금 간 얼음과 구별), R=112 |
+| `planets/blaze.svg` | 256×256 | 화염 능력 행성(T30). `#FFF4C2`→`#FFB547`→`#FF5E3A` 밝은 표면 + 빛나는 띠·불꽃 혀(어두운 `volcanic`, 주황 띠 `gas`와 구별), R=112 |
 | `space/moon.svg` | 128×128 | 회색 위성. 크레이터 3~4개 |
 | `space/asteroid_a.svg`, `asteroid_b.svg` | 96×96 | 불규칙한 다각형 암석, 서로 다른 실루엣 |
 | `space/debris.svg` | 64×64 | 금속 파편. `danger` 림 |

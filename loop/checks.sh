@@ -95,5 +95,20 @@ if [ -n "$hits" ]; then
   bad "stage scene overrides body physics/ring color: $hits" "physics is fixed per size class (BodyClass.gd)"
 else pass "stage scenes use size classes only"; fi
 
+# C11 — (T29, T30) every SVG has an imported texture at least as new as the file. why: SVGs written or
+# edited on disk are not re-imported by filesystem_manage(reimport); the game then shows the old (or no)
+# picture while the file looks right. Fix: write the same content once with filesystem_manage(write_text).
+# Skipped when .godot/ is absent (fresh checkout).
+if [ -d .godot/imported ]; then
+  stale=""
+  for f in assets/svg/*/*.svg; do
+    d=$(grep '^dest_files=' "$f.import" 2>/dev/null | cut -d'"' -f2 | sed 's#^res://##')
+    if [ -z "$d" ] || [ ! -f "$d" ] || [ "$f" -nt "$d" ]; then stale="$stale $f"; fi
+  done
+  if [ -n "$stale" ]; then
+    bad "SVG not (re)imported:$stale" "rewrite it via filesystem_manage(write_text) so the editor imports it"
+  else pass "all SVGs imported and up to date"; fi
+fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail

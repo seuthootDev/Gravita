@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
 <!-- gravita: blaze (화염 능력 행성, T30), 256x256, 원점=중심, 몸체 반경 R=112. 밝게 타는 표면 + 불꽃 혀로 어두운 volcanic.svg와 구별 -->
 <defs>
-<radialGradient id="b" cx="0.42" cy="0.38" r="0.75"><stop offset="0" stop-color="#FFF4C2"/><stop offset="0.4" stop-color="#FFC15A"/><stop offset="0.8" stop-color="#FF6A3D"/><stop offset="1" stop-color="#C8321E"/></radialGradient>
+<radialGradient id="b" cx="0.42" cy="0.38" r="0.75"><stop offset="0" stop-color="#FFF4C2"/><stop offset="0.35" stop-color="#FFB547"/><stop offset="0.75" stop-color="#FF5E3A"/><stop offset="1" stop-color="#C8321E"/></radialGradient>
 <clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
 </defs>
 <circle cx="128" cy="128" r="127" fill="#FF8A3D" fill-opacity="0.10"/>
 <circle cx="128" cy="128" r="119" fill="#FF8A3D" fill-opacity="0.20"/>
 <circle cx="128" cy="128" r="112" fill="url(#b)"/>
 <g clip-path="url(#k)">
-<g fill="none" stroke="#FF5E3A" stroke-width="9" stroke-linecap="round" stroke-opacity="0.55">
+<g fill="none" stroke="#FFF4C2" stroke-width="7" stroke-linecap="round" stroke-opacity="0.7">
 <path d="M14 92 C60 70 90 110 130 92 C170 74 200 100 246 84"/>
 <path d="M10 150 C56 132 96 172 140 150 C178 132 214 160 250 144"/>
 </g>

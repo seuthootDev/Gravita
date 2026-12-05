@@ -28,6 +28,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/reflector.svg" id="t23_reflector"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/charger.svg" id="t23_charger"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/charger_empty.svg" id="t23_charger_empty"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/frost.svg" id="t30_frost"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/blaze.svg" id="t30_blaze"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -169,3 +171,13 @@ texture = ExtResource("t23_charger")
 [node name="charger_empty" type="Sprite2D" parent="."]
 position = Vector2(500, 450)
 texture = ExtResource("t23_charger_empty")
+
+[node name="frost" type="Sprite2D" parent="."]
+position = Vector2(640, 420)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t30_frost")
+
+[node name="blaze" type="Sprite2D" parent="."]
+position = Vector2(760, 420)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t30_blaze")
