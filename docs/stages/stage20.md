@@ -34,7 +34,23 @@
 - **방치 시 결과:** FAIL(HEAT).
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (마감 시 작성)
+- 스크린샷: [준비](../screenshots/T35-stage20-prep.png), [기본 해법: 서리 속에서 얼어 감김(속도 230, 열 10%로 식는 중)](../screenshots/T35-stage20-frost.png), [별 클리어 + "엔딩 보기"](../screenshots/T35-stage20.png), [방치 과열 실패](../screenshots/T35-stage20-idlefail.png)
+- 검토한 대안 → 추천안 → 이유:
+  - 화염 곁을 빠르게 지나기 + 서리 제동 vs 화염 곁 무작위 묶인 출발 + 서리 vs **Stage 17 출발(회전) + 탈출 길 끝 서리 제동** → 마지막. 지나가기는 화염이 결과를 안 바꾸고(T33과 같음), 무작위 묶인 출발은 창이 조각났다. 이 배치는 방치 = 과열(화염이 의미 있음), 기본 갈래는 얼음 끔 WIN 0(서리가 브레이크), 창 A 2~12가 한 덩어리다. 단원 2 마무리(Stage 15 = Stage 13 핵심 + 판)와 같은 "앞 스테이지 핵심 + 새 조합" 모양.
+  - 늦은 갈래(한 바퀴 더 버티고 위로, 얼음 불필요)를 별로 쓰는 안 → 버림. 창이 A마다 1~3프레임이라 사실상 우연이다. 별은 기본 갈래 안 "한 박자 늦게 밀어 더 낮게"(344,328)로 두었다(별 23 / 기본 87, 얼음 끔 별 0).
+  - Goal을 서리 링에서 떼기((72,300)·(76,290)·(80,284)) → 버림. WIN이 110 → 65~73으로 줄고 기본 해법이 행성 충돌로 바뀐다. (84,300)은 Goal 바깥 테두리가 서리 링에 살짝 닿지만 Goal 그림은 가려지지 않고 "서리가 Goal로 데려다준다"가 읽힌다.
+  - 이름 "불 넘어 얼음"(화염 위로 넘어가 얼음으로) — 단원 3 이름처럼 길과 조작을 말한다.
+  - 화면: 화염 열 링(주황 + 불씨)·얼음 서리 링(흰 결정)·두 영향권 점선(파랑 계열)·별·Goal이 구별된다. 화염 영향권 위 끝(y 68)은 HUD 글자(x<360)와 안 겹치고, 오른쪽 아래 모서리는 아이템 바 바로 바깥이다. 서리 속 우주선이 하얗게 얼어 "서리를 지난다"가 읽히고, 열 게이지가 화염을 넘으며 오르다 식는다. 클리어 패널에 "엔딩 보기"가 첫 버튼. 테두리·헤일로·글자 잘림 없음.
+  - 남은 약점: 출발 뒤 0.2초 안에 밀기 시작해야 한다(A 2~12, 늦으면 맵 밖). Enter 직후 바로 Space를 누르면 들어가지만 반응이 느리면 실패 → 3차 마감 QA(T37) 체감 확인(BACKLOG).
 
 ## 구현 결과 (마감 시 작성)
-- (마감 시 작성)
+- **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage20/Stage20.tscn`(`Planet` = Planet_Blaze M + GravityViz, `IcePlanet` = Planet_Frost S + GravityViz), `GameState.STAGES`·`SLOT_NAMES[19]` = "불 넘어 얼음". `UNIT_REWARDS` stage20 줄은 아직 없다(T36이 `ability_off`와 함께 넣는다).
+- **ReplayRunner 출력:** `stage20 WIN frames=194 fuel_left=0.11 star=false` ×2 · `IDLE FAIL(HEAT) frames=206` · `stage20 STAR WIN frames=224 fuel_left=0.13 star=true` ×2. 시뮬 `t35c`와 같다(HEAT = 시뮬 − 1).
+- **필수성(엔진, 임시 씬 헤드리스 8건 = 시뮬과 모두 같음):** 기본 + 얼음 능력 끔 MAP_OUT(258) / 얼음 행성 제거 MAP_OUT(296) · 별 + 얼음 끔 MAP_OUT(263) · 기본 + 화염 능력 끔 WIN(194, 화염은 밀기 전 머묾에만 작용) · 일찍 끝까지 꾹 `[30,84]` PLANET(158, 얼음 행성) · 짧게 `[40,70]` MAP_OUT(326) · 늦게 `[50,104]` MAP_OUT(256) · 끝까지 꾹 `[40,94]` WIN(189).
+- **시뮬 표(`t35c`, A 0~199 × 길이 0~54):** WIN 110(별 23) · 기본 갈래(A 2~12) 얼음 끔 0 · 늦은 갈래(A 115~135) 얼음 끔 50 · 중력 끔 0 · 연료 70% 미만 0.
+- **회귀:** stage1~20 `DONE all_win=true deterministic=true idle_fails=true all_star=true base_no_star=true items_deterministic=true items_effect=true objects_ok=true`. FlowRunner `DONE ok=true`(마지막 스테이지 = stage20 별 해법 → 클리어 패널 "엔딩 보기" → 엔딩, FAIL 0줄, 게임 로그 에러 0). 에디터 로그는 BACKLOG [T13c] loop_sync 줄(`wormhole_amber.svg`)뿐.
+- **스크린샷:** `docs/screenshots/T35-stage20.png`(별 클리어) 외 위 3장.
+- **다음 태스크가 알아야 할 것:**
+  - T36: `UNIT_REWARDS["stage20"] = {"ability_off": 3}`를 `ITEMS`에 `ability_off`를 넣을 때 함께 넣는다. FlowRunner는 STAGES 끝 = stage20이라 클리어 패널 "엔딩 보기" → 엔딩 경로를 이미 본다(보상 검사는 `UNIT_REWARDS.has(last_id)`일 때만).
+  - 능력 무효를 Stage 20에 걸면: 얼음 무효 = 기본 해법 MAP_OUT(258), 화염 무효 = 방치가 영원히 돈다(TIMEOUT). 아이템 테스트 후보.
+  - 전체 ReplayRunner가 약 4분 45초다(20스테이지 + 아이템·오브젝트 테스트). `timeout`을 넉넉히(420) 주고 백그라운드로 돌리거나 `only_stage`로 나눈다.
