@@ -1,8 +1,8 @@
 # T32 Stage 17 최종 배치 검사: 해법 두 개, 방치, 끝까지 꾹, 화염 끔·중력 끔, 한 바퀴 기다리기, 한 구간 표(A × N), 별 창.
 import numpy as np, sim12 as S
 CODE = {0: 'TIMEOUT', 1: 'WIN', 2: 'PLANET', 4: 'MAP_OUT', 8: 'HEAT'}
-LAY = dict(ship=(428, 256), v0=(160, 0), fuel=0.5, G=(216, 432), star=(360, 456),
-           planets=[dict(p=(428, 402), cls=1, ab='fire')])
+LAY = dict(ship=(428, 196), v0=(160, 0), fuel=0.5, G=(216, 372), star=(360, 396),
+           planets=[dict(p=(428, 342), cls=1, ab="fire")])
 F = 30; LF = 30
 BASE = [40, 68]; STAR = [70, 98]
 def one(L, T, **kw):

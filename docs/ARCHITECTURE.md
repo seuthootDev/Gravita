@@ -128,6 +128,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T28 Stage 15(반사판 + 충전 정거장, 사람 결정 (b)): `sim11`에 `lay['margin']`(= `StageBase.bounds_margin`, 기본 160). `t28v`(판 → 정거장 → 행성 구조 무작위 + 칸 지도, 정거장 끔은 판 뒤 늦은 추진까지, HIT에 거친 두 구간 수) → `t28two`(정거장 끔 두 구간, A를 나눠 5분 안) → `t28vc`(최종 표·필수성) → `t28star`(별 자리). 셋 조합 실패 도구(`t28b`·`t28c`·`t28e`·`t28o`~`t28t` 등)는 `docs/stages/stage15.md` "탐색 근거".
   - T30~: `sim12.run`(= sim11 + 능력 행성: `planets` 항목에 `ab='ice'|'fire'`, `ability_on=False`로 능력만 끔, 결과 8 = HEAT, 출력 `heat`·`peak_heat`·`frost_f`). 단원 3 스테이지는 이것으로 탐색한다. 프레임 비교(`t30.py`): Goal WIN = 시뮬 fr, 몸 충돌(행성·펄서 코어) = fr + 1, MAP_OUT·HEAT = fr − 1. 능력 영역은 중력 우물 깊은 곳이라 "한 번 스치면 살고, 궤도를 돌면 터진다/붙잡힌다"가 기본 모양이다(`t30s` 배치 탐색).
   - T31 Stage 16(얼음 입문, 정지 배치): `t31r`(출발 + 얼음 행성 하나 무작위 + 칸 지도, 점수 = min(WIN 수, 얼음 끔에서만 닿는 수)) → `t31g`(Goal 넣고 A × N 표: 얼음 켬/끔/중력 끔) → `t31plot`(궤적 그림) → `t31star`(한 구간 별)/`t31star2`(두 구간 별) → `t31sw`(별 창) → `t31c`(최종 검사).
+  - T32 Stage 17(화염 입문): 멀리서 스치는 배치(`t32r`)는 과열이 거의 안 생겨 버림 → `t32o`(우주선을 화염 행성 곁 접선 속도로 출발 = 묶인 궤도, 방치 HEAT 필수, 점수 = 첫 근점 25프레임 전에 미는 WIN − 근점 근처 WIN/2) → `t32tab`(A × N 글자 지도: 화염 켬/끔/중력 끔) → `t32star`(첫 바퀴 WIN 일부만 지나는 별) → `t32c`(최종 검사).
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 
