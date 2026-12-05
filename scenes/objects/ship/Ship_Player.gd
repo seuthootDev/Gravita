@@ -107,3 +107,20 @@ func _update_booster(on: bool, frame: int) -> void:
 
 func stop_booster() -> void:
 	booster_sprite.visible = false
+
+
+## 능력 행성 연출(T30, 보이기만): 서리 영역 안이면 선체가 하늘빛으로 밝아지고, 열이 오를수록 붉어진다.
+func show_ability(frost: bool, heat: float) -> void:
+	var c := Color.WHITE.lerp(Color(1.0, 0.32, 0.22), clampf(heat, 0.0, 1.0) * 0.85)
+	if frost:
+		c = c * Color(0.8, 1.1, 1.35)
+	$ShipSprite.modulate = c
+
+
+## 과열 폭발(T30): 선체를 숨기고 폭발 연출을 붙인다. 결과가 난 뒤에만 부른다.
+func explode() -> void:
+	stop_booster()
+	$ShipSprite.visible = false
+	var burst := Node2D.new()
+	burst.set_script(preload("res://scenes/objects/ship/HeatBurst.gd"))
+	add_child(burst)

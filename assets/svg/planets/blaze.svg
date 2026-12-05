@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: blaze (화염 능력 행성, T30), 256x256, 원점=중심, 몸체 반경 R=112. 밝게 타는 표면 + 불꽃 혀로 어두운 volcanic.svg와 구별 -->
+<defs>
+<radialGradient id="b" cx="0.42" cy="0.38" r="0.75"><stop offset="0" stop-color="#FFF4C2"/><stop offset="0.4" stop-color="#FFC15A"/><stop offset="0.8" stop-color="#FF6A3D"/><stop offset="1" stop-color="#C8321E"/></radialGradient>
+<clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="127" fill="#FF8A3D" fill-opacity="0.10"/>
+<circle cx="128" cy="128" r="119" fill="#FF8A3D" fill-opacity="0.20"/>
+<circle cx="128" cy="128" r="112" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<g fill="none" stroke="#FF5E3A" stroke-width="9" stroke-linecap="round" stroke-opacity="0.55">
+<path d="M14 92 C60 70 90 110 130 92 C170 74 200 100 246 84"/>
+<path d="M10 150 C56 132 96 172 140 150 C178 132 214 160 250 144"/>
+</g>
+<g fill="#FFF4C2" fill-opacity="0.75">
+<path d="M70 210 C76 186 92 180 88 158 C104 174 108 196 96 214 Z"/>
+<path d="M150 222 C152 200 168 190 166 168 C184 186 186 210 172 226 Z"/>
+<path d="M190 120 C196 104 210 100 208 84 C220 98 222 116 212 128 Z"/>
+</g>
+<path d="M203.2 45 A112 112 0 1 1 32.8 187 A112 112 0 0 0 203.2 45 Z" fill="#7A1A10" fill-opacity="0.35"/>
+</g>
+<path d="M41.5 96.5 A92 92 0 0 1 96.5 41.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FFD27A" stroke-width="3" stroke-opacity="0.95"/>
+</svg>

@@ -18,6 +18,11 @@ var _overlay: Control
 ## T15d 수치: 연료 바 옆 "62% · 1.24초", 그 아래 "속도 214 · 비행 3.2초".
 var _fuel_num: Label
 var _info: Label
+## T30 열 게이지(화염 행성이 있는 스테이지만). 연료 줄과 같은 모양, 정보 줄 아래.
+var _heat_bar: ProgressBar
+var _heat_fill: StyleBoxFlat
+var _heat_num: Label
+const C_HEAT := Color("#FFB547")
 ## 결과 패널에 보여 줄 부스터 구간 최대 개수.
 const MAX_SPANS_SHOWN := 3
 const C_NUM := Color(UiKit.C_HULL, 0.75)
@@ -64,6 +69,12 @@ func _process(_delta: float) -> void:
 		_fuel_num.text = "%d%%  ·  %.2f초" % [roundi(r * 100.0), _stage.ship.fuel_remaining]
 		_fuel_num.add_theme_color_override("font_color", C_DANGER if r < 0.25 else C_NUM)
 		_info.text = _info_text()
+		if _heat_bar:
+			var h: float = _stage.heat
+			_heat_bar.value = h * 100.0
+			_heat_fill.bg_color = C_DANGER if h >= 0.7 else C_HEAT
+			_heat_num.text = "%d%%" % roundi(h * 100.0)
+			_heat_num.add_theme_color_override("font_color", C_DANGER if h >= 0.7 else C_NUM)
 	if not _marks.is_empty():
 		_refresh_items()
 
@@ -111,11 +122,36 @@ func _build_hud() -> void:
 	row.add_child(_fuel_num)
 	_info = _hud_label("", 15, C_NUM)
 	box.add_child(_info)
+	if _stage and _stage.has_method("has_heat_planet") and _stage.has_heat_planet():
+		_build_heat_row(box)
 
 	var hint := _label("Enter 출발   ·   Space 추진   ·   R 재시작   ·   Esc 메뉴", 15, Color(C_HULL, 0.7))
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	hint.position = Vector2(24, hint.position.y - 36)
 	add_child(hint)
+
+
+## 열 게이지 줄(T30). 이 줄이 있는 스테이지는 HUD가 y≈125까지 내려온다 → 출발 위치를 x<370, y<130에 두지 않는다.
+func _build_heat_row(box: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	# "연료"와 같은 폭으로 맞춰 두 바의 왼쪽 끝을 맞춘다.
+	var lbl := _hud_label("열", 16, C_HEAT)
+	lbl.custom_minimum_size = Vector2(32, 0)
+	row.add_child(lbl)
+	_heat_bar = ProgressBar.new()
+	_heat_bar.custom_minimum_size = Vector2(180, 14)
+	_heat_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_heat_bar.show_percentage = false
+	_heat_bar.value = 0.0
+	_heat_fill = _box(C_HEAT, Color(0, 0, 0, 0), 0, 7)
+	_heat_bar.add_theme_stylebox_override("background", _box(Color(C_INK, 0.85), Color(C_HEAT, 0.55), 1, 7))
+	_heat_bar.add_theme_stylebox_override("fill", _heat_fill)
+	row.add_child(_heat_bar)
+	_heat_num = _hud_label("0%", 15, C_NUM)
+	_heat_num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_heat_num)
 
 
 # --- 준비 단계 ---------------------------------------------------------------

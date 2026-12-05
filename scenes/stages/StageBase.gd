@@ -13,6 +13,8 @@ signal stage_launched
 const DT := 1.0 / 60.0
 ## ship_contact(ship, frame)를 가진 노드 그룹(T23). 출발 뒤 ship.sim_step 바로 다음, 맵 밖 검사 전에 부른다.
 const CONTACT_GROUP := "ship_contact"
+## 능력 행성 그룹(T30, AbilityPlanet.GROUP). 출발 뒤 ship_contact 다음에 _apply_abilities()가 본다.
+const ABILITY_GROUP := "ability_planet"
 
 @export var stage_id := ""
 @export var display_name := ""
@@ -50,6 +52,9 @@ var peak_speed := 0.0
 ## 리플레이 모드에서는 GameState를 읽지 않는다(해법은 아이템 없이 돈다). 아이템 테스트는 add_child 전에 직접 넣는다.
 var items := {}
 var _item_mult := {}  # 중력원 노드 -> 배율
+## 화염 행성 열(T30, 0~1). 스테이지에 게이지 하나. 1이 되면 HEAT 실패. 화염 행성이 없으면 늘 0.
+var heat := 0.0
+var _heat_on := false
 
 
 func _ready() -> void:
@@ -64,6 +69,7 @@ func _ready() -> void:
 	if not GameState.replay_mode and stage_id != "":
 		items = GameState.armed_items(stage_id)
 	_rebuild_item_mult()
+	_heat_on = has_heat_planet()
 	# Goal은 우주선 몸(선체)이 아니라 Reach Area를 본다(T15c: 선체만 줄이고 유리한 판정은 그대로).
 	goal.collision_mask = BodyClass.REACH_LAYER
 	goal.area_entered.connect(_on_goal_area_entered)
@@ -98,6 +104,7 @@ func _physics_process(_delta: float) -> void:
 		# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23)는 Area 시그널 지연 없이 여기서 판정한다.
 		for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
 			c.ship_contact(ship, frame)
+		_apply_abilities()
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
@@ -117,6 +124,38 @@ func _unhandled_input(event: InputEvent) -> void:
 		GameState.restart_stage()
 	elif k.keycode == KEY_ESCAPE:
 		GameState.goto_stage_select()
+
+
+## 능력 행성(T30): 서리 영역이면 속도를 깎고(프레임당 한 번), 열 영역이면 열이 쌓이고 밖이면 식는다.
+## 열 1 → 폭발 + HEAT(frame++ 전 판정, 맵 밖보다 먼저). 수치는 BodyClass 능력 표. 시뮬 sim12와 같은 식.
+func _apply_abilities() -> void:
+	var planets := get_tree().get_nodes_in_group(ABILITY_GROUP)
+	if planets.is_empty():
+		return
+	var frost := false
+	var hot := false
+	for p in planets:
+		if p.in_zone(ship.global_position):
+			if p.is_ice():
+				frost = true
+			else:
+				hot = true
+	if frost:
+		ship.velocity *= 1.0 - BodyClass.ICE_DRAG * DT
+	if _heat_on:
+		heat = clampf(heat + (BodyClass.HEAT_RATE if hot else -BodyClass.HEAT_COOL) * DT, 0.0, 1.0)
+	ship.show_ability(frost, heat)
+	if heat >= 1.0 and not finished:
+		ship.explode()
+		game_over("HEAT")
+
+
+## 화염 행성이 있는가(열 게이지를 보일지). HUD가 스테이지 _ready 전에 부르므로 그룹이 아니라 자식을 훑는다.
+func has_heat_planet() -> bool:
+	for n in find_children("*", "Area2D", true, false):
+		if n.has_method("is_ice") and not n.is_ice():
+			return true
+	return false
 
 
 ## 준비 단계를 끝내고 출발한다. 두 번째 호출과 결과가 난 뒤의 호출은 무시한다.

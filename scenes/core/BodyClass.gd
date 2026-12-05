@@ -51,6 +51,17 @@ const REFLECTOR_DAMP := 0.9
 const CHARGER_RADIUS := 20.0
 const CHARGER_RATIO := 0.3
 
+## 능력 행성(T30, 단원 3). 중력·충돌은 행성 등급 그대로, 능력은 이 표 한 곳. 영역 반경 = 등급 몸체 반경 + 여유.
+## 판정은 우주선 중심 기준(링이 그려진 곳 = 판정이 바뀌는 곳). 시뮬 tools/stage_sim/sim12.py 상단과 같아야 한다.
+## 얼음: 서리 영역 안이면 매 프레임 속도 × (1 − ICE_DRAG·DT). 여러 얼음 행성이 겹쳐도 프레임당 한 번.
+const FROST_MARGIN := 60.0
+const ICE_DRAG := 0.6
+## 화염: 열 영역 안이면 열 += HEAT_RATE·DT, 밖이면 −= HEAT_COOL·DT(0~1, 스테이지에 게이지 하나). 1이면 HEAT 실패.
+## 안에 계속 있으면 1/0.6 ≈ 1.67초에 터진다. 다 식는 데 3.3초.
+const HEAT_MARGIN := 80.0
+const HEAT_RATE := 0.6
+const HEAT_COOL := 0.3
+
 
 static func hitbox(body_radius: float) -> float:
 	return body_radius * HITBOX_SCALE

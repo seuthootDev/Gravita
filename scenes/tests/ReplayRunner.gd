@@ -37,6 +37,12 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "reflector_removed", "scene": "T23_Reflector.tscn", "remove": "Reflector", "expect": "FAIL(MAP_OUT)", "frames": 375},
 	{"name": "charger_refuel", "scene": "T23_Charger.tscn", "expect": "WIN", "frames": 208},
 	{"name": "charger_removed", "scene": "T23_Charger.tscn", "remove": "ChargeStation", "expect": "FAIL(MAP_OUT)", "frames": 282},
+	# T30 능력 행성(tools/stage_sim/t30.py). ability_off = 그 노드의 능력만 끈다(중력 그대로).
+	{"name": "ice_drag_captures", "scene": "T30_Ice.tscn", "expect": "FAIL(PLANET_COLLISION)", "frames": 235},
+	{"name": "ice_ability_off", "scene": "T30_Ice.tscn", "ability_off": "Planet", "expect": "WIN", "frames": 209},
+	{"name": "fire_orbit_heat", "scene": "T30_Fire.tscn", "expect": "FAIL(HEAT)", "frames": 187},
+	{"name": "fire_ability_off", "scene": "T30_Fire.tscn", "ability_off": "Planet", "expect": "FAIL(TIMEOUT)", "frames": 7200},
+	{"name": "fire_fast_pass", "scene": "T30_Fire.tscn", "thrust": [0, 90], "expect": "WIN", "frames": 121},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -102,8 +108,8 @@ func _ready() -> void:
 		if only_stage != "" and only_stage != "objects":
 			break
 		var probe: Node = load(OBJ_DIR + t.scene).instantiate()
-		var test := {"thrust": probe.solution_thrust, "launch_frame": t.get("launch_frame", probe.launch_frame),
-			"remove": t.get("remove", "")}
+		var test := {"thrust": t.get("thrust", probe.solution_thrust), "launch_frame": t.get("launch_frame", probe.launch_frame),
+			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", "")}
 		probe.free()
 		var r1 := await _run(OBJ_DIR + t.scene, false, test)
 		var r2 := await _run(OBJ_DIR + t.scene, false, test)
@@ -132,6 +138,8 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 			stage.items = items
 		if test.get("remove", "") != "":
 			stage.get_node(test.remove).free()
+		if test.get("ability_off", "") != "":
+			stage.get_node(test.ability_off).ability_on = false
 	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:

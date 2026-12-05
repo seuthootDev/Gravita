@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: frost (얼음 능력 행성, T30), 256x256, 원점=중심, 몸체 반경 R=112. 결정 면 + 눈송이 마크로 일반 ice.svg와 구별 -->
+<defs>
+<radialGradient id="b" cx="0.4" cy="0.36" r="0.78"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#CFEFFF"/><stop offset="1" stop-color="#3E7CC0"/></radialGradient>
+<clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#CFEFFF" fill-opacity="0.08"/>
+<circle cx="128" cy="128" r="119" fill="#CFEFFF" fill-opacity="0.16"/>
+<circle cx="128" cy="128" r="112" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<g fill="#FFFFFF" fill-opacity="0.32">
+<polygon points="128,16 176,60 128,90 86,52"/>
+<polygon points="200,92 240,150 198,176 176,124"/>
+<polygon points="40,120 82,108 96,164 52,190"/>
+</g>
+<g fill="#1E4F8A" fill-opacity="0.28">
+<polygon points="176,60 230,70 200,92 176,124 128,90"/>
+<polygon points="96,164 128,190 112,240 52,190"/>
+<polygon points="160,190 198,176 214,230 150,236"/>
+</g>
+<g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-opacity="0.95" fill="none">
+<path d="M128 84 V172 M90 106 L166 150 M90 150 L166 106"/>
+</g>
+<g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.95" fill="none">
+<path d="M116 92 L128 104 L140 92 M116 164 L128 152 L140 164"/>
+<path d="M95 120 L111 116 L106 100 M161 136 L145 140 L150 156"/>
+<path d="M95 136 L111 140 L106 156 M161 120 L145 116 L150 100"/>
+</g>
+<path d="M203.2 45 A112 112 0 1 1 32.8 187 A112 112 0 0 0 203.2 45 Z" fill="#0B1020" fill-opacity="0.35"/>
+</g>
+<path d="M41.5 96.5 A92 92 0 0 1 96.5 41.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.95"/>
+</svg>
