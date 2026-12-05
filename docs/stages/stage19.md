@@ -35,7 +35,22 @@
 - **방치 시 결과:** FAIL(PLANET).
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (마감 시 작성)
+- 스크린샷: [준비](../screenshots/T34-stage19-prep.png), [기본 해법: 서리 속에서 얼어 휘어 오름(속도 222)](../screenshots/T34-stage19-frost.png), [별 클리어](../screenshots/T34-stage19.png), [방치 실패](../screenshots/T34-stage19-idlefail.png)
+- 검토한 대안 → 추천안 → 이유:
+  - 화염 + 오브젝트 vs 얼음 + 정거장 vs 얼음 + 반사판("세게 뚫기") vs **얼음 + 반사판("서리 = 브레이크")** → 마지막. 화염 조합은 탐색 점수가 낮고, 정거장은 끝까지 꾹뿐이고, "세게 뚫기"는 Stage 16과 교훈이 같다. 이 배치는 서리를 끄면 WIN 0, 판을 끄면 WIN 0이라 두 메커니즘이 모두 필요하고, 서리를 피하던 Stage 16과 반대로 서리를 써야 한다.
+  - 이름 "서리 제동"(서리를 브레이크로 쓴다) — 단원 3 이름(서리 스침·단숨에·뜸 들이기)처럼 조작을 말한다.
+  - 화면: 판(금속 막대)·서리 링(흰 결정)·영향권 점선(하늘)·별·Goal이 겹치지 않는다. 영향권 아래 끝(y 469)이 아이템 바(y≈480) 바로 위다(겹침 없음). 우주선 출발 (193,163)은 HUD 3줄(y<100) 아래. 서리 안의 우주선이 하얗게 얼어 "서리를 지난다"가 읽힌다. 테두리·헤일로·글자 잘림 없음.
+  - 남은 약점: 길이 창이 좁다(A마다 5~8프레임 ≈ 0.1초). 다만 A 12~48(출발 0.2~0.8초 뒤)은 "끝까지 꾹"이 WIN이라 처음 보는 사람은 그 길로 깬다. 별은 A 52~80 × 길이 1~10프레임으로 좁다(별 = 숙련). 3차 마감 QA(T37)에서 체감 확인(BACKLOG).
 
 ## 구현 결과 (마감 시 작성)
-- (마감 시 작성)
+- **최종 수치:** 설계 절 그대로. 씬 `scenes/stages/stage19/Stage19.tscn`(`Planet` = Planet_Frost S + GravityViz, `Reflector`), `GameState.STAGES`·`SLOT_NAMES[18]` = "서리 제동".
+- **ReplayRunner 출력:** `stage19 WIN frames=290 fuel_left=0.08 star=false` ×2 · `IDLE FAIL(PLANET_COLLISION) frames=173` · `stage19 STAR WIN frames=285 fuel_left=0.14 star=true` ×2. 시뮬 `t34c`와 같다(PLANET = 시뮬 + 1).
+- **필수성(엔진, 임시 씬 헤드리스 10건 = 시뮬과 모두 같음):** 기본 + 얼음 끔 MAP_OUT(302) / 반사판 제거 MAP_OUT(290) / 행성 제거 MAP_OUT(289) · 별 + 얼음 끔 MAP_OUT(308) / 반사판 제거 MAP_OUT(336) · 방치 + 반사판 제거 PLANET(284) · 덜 밀기 `[70,120]` PLANET(282, 서리에 붙잡힘) · 끝까지 꾹 `[40,112]` WIN(277) / 행성 제거 MAP_OUT(264) · 늦게 `[130,202]` PLANET(169).
+- **시뮬 표(`t34c`, A 0~199 × 길이 0~72):** WIN 365(별 87) · 얼음 끔 0 · 반사판 끔 0 · 중력 끔 0 · 연료 70% 미만 0 · 얼음 끔에서만 닿는 계획 0(서리는 순수 브레이크).
+- **회귀:** stage1~19 `DONE all_win=true deterministic=true idle_fails=true all_star=true base_no_star=true items_deterministic=true items_effect=true objects_ok=true`. FlowRunner `DONE ok=true`(마지막 스테이지 = stage19 별 해법 → "스테이지 선택" → 2페이지, FAIL 0줄, 게임 로그 에러 0). 에디터 로그는 BACKLOG [T13c] loop_sync 줄(`wormhole_amber.svg`)뿐.
+- **스크린샷:** `docs/screenshots/T34-stage19.png`(별 클리어) 외 위 3장.
+- **다음 스테이지가 알아야 할 것:**
+  - **서리는 브레이크로 쓸 수 있다:** 판·중력으로 빠르게 서리를 지나면 알맞게 느려져 행성 뒤로 휜다(얼음 끔 = 너무 빨라 맵 밖). 덜 빠르면 Stage 16처럼 붙잡혀 추락.
+  - 오브젝트는 **오브젝트 없는 궤적 위 한 점**에 두면 탐색이 모인다(`t34r`의 `gen`). 무작위 자리는 거의 안 닿는다.
+  - 탐색 순서: `t34r <seed> 230 <combo>`(16프로세스) → `t34goal "<lay>" 200 12 brake` → `t34tab` → `t34plot` → `t34star` → `t34c`.
+  - **임시 씬 주의(T34에서 겪음):** 스크립트 오류(`var x := {…}[k]` 타입 추론 실패)가 있으면 에디터 실행 게임이 디버거에서 멈춰 스크린샷이 시간 초과된다(게임 도우미 hello 없음). 먼저 콘솔 exe 헤드리스로 오류 0을 확인한다. 고친 뒤에도 계속 멈추면 `.gd`를 `filesystem_manage(write_text)`로 다시 쓴다(그 뒤 됨). 멈춤은 스테이지 노드 `PROCESS_MODE_DISABLED`로 했다.
