@@ -69,12 +69,16 @@ const ITEMS := {
 		"icon": "res://assets/svg/ui/item_gravity_off.svg", "color": Color("#9AA4B2")},
 	"gravity_invert": {"name": "역중력", "short": "역중력", "desc": "밀어냄", "mult": -1.0,
 		"icon": "res://assets/svg/ui/item_gravity_invert.svg", "color": Color("#FF6FD8")},
+	# T36 단원 3 아이템. target "ability" = 능력 행성(얼음·화염)에만 걸린다. 배율 1(중력 그대로), 효과는 StageBase가
+	# 그 행성의 ability_on을 끈다(능력 판정·특수 효과 함께). target이 없으면 모든 중력원(item_fits).
+	"ability_off": {"name": "능력 무효", "short": "무효", "desc": "얼음·화염 능력 끔", "mult": 1.0, "target": "ability",
+		"icon": "res://assets/svg/ui/item_ability_off.svg", "color": Color("#B8F04A")},
 }
 ## 단원 마지막 스테이지를 **처음** 클리어하면 받는 아이템. 받은 것은 last_reward에 남는다(HUD 클리어 패널 안내).
-## stage20(단원 3) 줄은 그 아이템을 만드는 T36이 넣는다(ITEMS에 없는 id를 넣지 않는다).
 const UNIT_REWARDS := {
 	"stage10": {"gravity_up": 2, "gravity_down": 1},
 	"stage15": {"gravity_off": 2, "gravity_invert": 1},
+	"stage20": {"ability_off": 3},
 }
 const INVENTORY_SECTION := "inventory"
 
@@ -201,6 +205,15 @@ func has_any_item() -> bool:
 		if item_count(item) > 0:
 			return true
 	return false
+
+
+## 이 아이템을 이 노드(중력원)에 걸 수 있는가. target "ability" = 능력 행성만(T36).
+func item_fits(item: String, node: Node) -> bool:
+	if not ITEMS.has(item) or node == null:
+		return false
+	if ITEMS[item].get("target", "") == "ability":
+		return node.has_method("is_ice")
+	return true
 
 
 func item_mult(item: String) -> float:

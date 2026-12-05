@@ -52,6 +52,7 @@ var peak_speed := 0.0
 ## 리플레이 모드에서는 GameState를 읽지 않는다(해법은 아이템 없이 돈다). 아이템 테스트는 add_child 전에 직접 넣는다.
 var items := {}
 var _item_mult := {}  # 중력원 노드 -> 배율
+var _ability_off_nodes := []  # 능력 무효 아이템이 끈 능력 행성(T36)
 ## 화염 행성 열(T30, 0~1). 스테이지에 게이지 하나. 1이 되면 HEAT 실패. 화염 행성이 없으면 늘 0.
 var heat := 0.0
 var _heat_on := false
@@ -182,7 +183,7 @@ func launch() -> void:
 
 ## 준비 단계에서 중력원(path = 루트 기준 노드 경로)에 아이템을 건다. 출발 뒤·개수 부족·중력원 아님이면 false.
 func arm_item(path: String, item: String) -> bool:
-	if launched or finished or not _is_gravity_target(path):
+	if launched or finished or not _is_gravity_target(path) or not GameState.item_fits(item, get_node(path)):
 		return false
 	if not GameState.arm_item(stage_id, path, item):
 		return false
@@ -204,11 +205,21 @@ func _is_gravity_target(path: String) -> bool:
 	return n != null and n.is_in_group(Gravity.GROUP)
 
 
+## 배율 표를 다시 만들고, 능력 행성의 ability_on을 건 아이템에 맞춘다(T36 능력 무효: 아이템이 껐던 것을 다시 켜고
+## → ability_off 걸린 것만 끈다. 아이템이 끄지 않은 것(ReplayRunner `ability_off` 테스트)은 건드리지 않는다).
 func _rebuild_item_mult() -> void:
 	_item_mult = {}
+	for n in _ability_off_nodes:
+		if is_instance_valid(n):
+			n.set("ability_on", true)
+	_ability_off_nodes = []
 	for p in items:
-		if _is_gravity_target(p):
-			_item_mult[get_node(p)] = GameState.item_mult(items[p])
+		if _is_gravity_target(p) and GameState.item_fits(items[p], get_node(p)):
+			var n := get_node(p)
+			_item_mult[n] = GameState.item_mult(items[p])
+			if items[p] == "ability_off":
+				n.set("ability_on", false)
+				_ability_off_nodes.append(n)
 
 
 ## 연료가 탄 프레임이면 구간을 열거나 늘인다.

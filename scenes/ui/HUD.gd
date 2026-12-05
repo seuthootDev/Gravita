@@ -297,6 +297,8 @@ func _apply(n: Node2D) -> void:
 			_stage.disarm_item(path)
 		else:
 			_hint_override = "먼저 아이템을 고르세요 (숫자 키 또는 위 버튼)"
+	elif not GameState.item_fits(_selected, n):
+		_hint_override = "%s: 얼음·화염 행성에만 걸 수 있습니다" % GameState.ITEMS[_selected].name
 	elif not _stage.arm_item(path, _selected):
 		_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[_selected].name
 	elif GameState.available_count(str(_stage.stage_id), _selected) <= 0:

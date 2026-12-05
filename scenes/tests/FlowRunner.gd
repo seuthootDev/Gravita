@@ -294,6 +294,9 @@ func _check_items() -> void:
 	# T24: STAGES 끝이 stage11+가 되면 위 흐름은 stage10을 깨지 않는다 → 여기서 첫 클리어를 준다.
 	if not GameState.is_cleared("stage10"):
 		GameState.record_clear("stage10", false, 0.0)
+	# T36: 같은 이유로 stage15 보상(제거·역중력)도 여기서 준다(없으면 아래 unit2 검사가 조용히 빠진다).
+	if not GameState.is_cleared("stage15"):
+		GameState.record_clear("stage15", false, 0.0)
 	_check("items: stage10 first clear reward up=2 down=1", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
 	GameState.record_clear("stage10", false, 0.0)
 	_check("items: second stage10 clear gives no reward", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
@@ -310,6 +313,15 @@ func _check_items() -> void:
 	_check("items: disarm; stage applies planet x0.5", st.items == {"Planet": "gravity_down"}
 		and GameState.armed_items("stage10") == {"Planet": "gravity_down"}
 		and is_equal_approx(st._item_mult.get(st.get_node("Planet"), 1.0), 0.5))
+	# T36: 능력 무효는 능력 행성에만 — 보통 행성은 거절하고 HUD가 이유를 말한다.
+	if GameState.item_count("ability_off") > 0:
+		var hud10 := st.get_node("HUD")
+		hud10._item_buttons["ability_off"].pressed.emit()
+		await get_tree().process_frame
+		await _click_world(st, st.get_node("BlackHole").global_position + Vector2(10, 0))
+		_check("unit3: ability_off refused on non-ability body, hint says why", not st.arm_item("Planet", "ability_off")
+			and not st.items.has("BlackHole") and str(hud10._hint_override).contains("얼음·화염"))
+		await _tap(KEY_ESCAPE)
 	# 걸고 R → 해법 대신 [0,30]을 꽂아 실패시킨다.
 	_inject_target = "Stage10"
 	_inject_sol = PackedInt32Array([0, 30])
@@ -350,6 +362,8 @@ func _check_items() -> void:
 	if GameState.item_count("gravity_off") > 0:
 		await _wait_scene("StageSelect")
 		await _check_items_unit2()
+	if GameState.item_count("ability_off") > 0:
+		await _check_items_unit3()
 	_inject_sol = PackedInt32Array()
 	_inject_target = "Stage1"
 
@@ -362,7 +376,7 @@ func _check_items_unit2() -> void:
 	await get_tree().physics_frame
 	var hud := st.get_node("HUD")
 	var pulsar := st.get_node("Pulsar") as Node2D
-	_check("unit2: 4 compact buttons, hint lists names", hud._item_buttons.size() == 4 and hud._item_compact
+	_check("unit2: 4+ compact buttons, hint lists names", hud._item_buttons.size() >= 4 and hud._item_compact
 		and str(hud._item_buttons["gravity_off"].text) == "3  ×2" and str(hud._item_hint.text).contains("4 역중력"))
 	await _tap(KEY_3)
 	await _tap(KEY_TAB)
@@ -381,6 +395,54 @@ func _check_items_unit2() -> void:
 	_check("unit2: clear consumes invert 1->0, off stays 2", GameState.item_count("gravity_invert") == 0
 		and GameState.item_count("gravity_off") == 2 and GameState.armed_items("stage11").is_empty())
 	print("[FLOW] unit2 items: off=%d invert=%d" % [GameState.item_count("gravity_off"), GameState.item_count("gravity_invert")])
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
+
+
+## T36: Stage 20 보상(능력 무효 3)을 Stage 20의 두 능력 행성에 건다. 키 → Tab(IcePlanet) → 키(걸기) → 화염 클릭(둘 다) → 얼음 다시 클릭(해제)
+## → R 유지 → 늦게 밀기 [178,224](화염 켬 = HEAT, 무효 = WIN) → 클리어 때 1개 소모.
+func _check_items_unit3() -> void:
+	_check("unit3: stage20 first clear reward ability_off=3, last in bar order", GameState.item_count("ability_off") == 3
+		and GameState.shown_items()[-1] == "ability_off")
+	GameState.goto_stage("stage20")
+	var st := await _wait_scene("Stage20")
+	await get_tree().physics_frame
+	var hud := st.get_node("HUD")
+	var ice := st.get_node("IcePlanet") as Node2D
+	var fire := st.get_node("Planet") as Node2D
+	var k := hud._item_keys.find("ability_off")
+	var key := (KEY_1 + k) as Key
+	_check("unit3: %d compact buttons, ability_off key %d x3, hint names it" % [hud._item_buttons.size(), k + 1], hud._item_compact
+		and str(hud._item_buttons["ability_off"].text) == "%d  ×3" % (k + 1) and str(hud._item_hint.text).contains("%d 무효" % (k + 1)))
+	await _tap(key)
+	await _tap(KEY_TAB)
+	_check("unit3: key selects ability_off, cursor on IcePlanet", hud._selected == "ability_off" and hud._targets[hud._cursor] == ice)
+	await _tap(key)
+	_check("unit3: ice armed -> ability off, gravity x1, fire still on", st.items == {"IcePlanet": "ability_off"}
+		and not ice.ability_on and fire.ability_on and is_equal_approx(st._item_mult.get(ice, 0.0), 1.0)
+		and hud._marks[ice].item == "ability_off")
+	await _click_world(st, fire.global_position + Vector2(8, 0))
+	_check("unit3: click arms fire too (2 used)", st.items.size() == 2 and not fire.ability_on
+		and GameState.available_count("stage20", "ability_off") == 1)
+	await _click_world(st, ice.global_position + Vector2(4, 0))
+	_check("unit3: click ice again disarms -> ability back on", st.items == {"Planet": "ability_off"} and ice.ability_on and not fire.ability_on)
+	_inject_target = "Stage20"
+	_inject_sol = PackedInt32Array([178, 224])
+	get_tree().node_added.connect(_on_node_added)
+	GameState.restart_stage()
+	await _wait_reload(st.get_instance_id())
+	st = await _wait_scene("Stage20")
+	_check("unit3: R keeps fire ability off", st.items == {"Planet": "ability_off"} and not st.get_node("Planet").ability_on
+		and st.get_node("IcePlanet").ability_on)
+	var res := [""]
+	st.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
+	st.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
+	while res[0] == "" and st.frame < 3000:
+		await get_tree().physics_frame
+	print("[FLOW] unit3: stage20 fire off late push [178,224] %s heat=%.2f" % [res[0], st.heat])
+	_check("unit3: late push wins with fire off (no heat), clear consumes 3->2", res[0].begins_with("WIN") and is_zero_approx(st.heat)
+		and GameState.item_count("ability_off") == 2 and GameState.armed_items("stage20").is_empty())
+	_inject_sol = PackedInt32Array()
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
 

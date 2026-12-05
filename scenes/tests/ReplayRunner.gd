@@ -23,6 +23,12 @@ const ITEM_TESTS: Array[Dictionary] = [
 		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
 	{"stage": "stage14", "items": {"Pulsar": "gravity_invert"}, "thrust": [140, 218], "launch_frame": 140,
 		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
+	# T36 능력 무효(sim12, tools/stage_sim): 얼음 무효 = 서리 제동이 사라져 기본 해법이 맵 밖(258) /
+	# 화염 무효 = 늦게 밀기 [178,224]가 과열(206) 대신 Goal(시뮬 332) — 무효가 길을 여는 예.
+	{"stage": "stage20", "items": {"IcePlanet": "ability_off"}, "thrust": [39, 87], "launch_frame": 30,
+		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
+	{"stage": "stage20", "items": {"Planet": "ability_off"}, "thrust": [178, 224], "launch_frame": 30,
+		"expect_base": "FAIL(HEAT)", "expect_item": "WIN"},
 ]
 
 ## 오브젝트 테스트 씬(T23). 씬의 해법을 그대로(또는 launch_frame/remove로 바꿔) 두 번 돌려 결과·프레임이 기대(= 파이썬 시뮬
