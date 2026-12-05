@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T38. 플레이 기록 (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T39. Stage 9 "두 달" 완화 (타이밍 기준, 4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -48,7 +48,7 @@
 - [x] T35. Stage 20 — 불 넘어 얼음 (화염 탈출 + 서리 제동, 단원 3 마무리 → 엔딩) — 2026-12-05
 - [x] T36. 능력 무효 아이템 🔍 — 2026-12-05
 - [x] T37. 3차 마감 QA 🔍 — 2026-12-05
-- [ ] T38. 플레이 기록 🔍
+- [x] T38. 플레이 기록 🔍 — 2026-12-06
 - [ ] T39. Stage 9 "두 달" 완화 (타이밍 기준)
 - [ ] T40. Stage 11 "박자" 완화 (타이밍 기준)
 - [ ] T41. 30칸 + 선택 화면 3페이지 🔍
@@ -68,16 +68,15 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-06 사람 세션: 4차 목표(T38~T55) 시작, 상태 ACTIVE. INBOX 미처리 항목을 먼저 처리한다.** (아래는 3차 마감 때 HANDOFF) 3차 목표(T22~T37) 완료. 사람이 `docs/tasks/T37-qa.md` 사람 확인 목록으로 플레이하고 INBOX에 결과·다음 목표를 적는다.
-- **2026-12-05 T37 완료:** ReplayRunner `DONE all_win ... objects_ok=true`(1~20 기본·별, IDLE, 아이템 6, 오브젝트 12), FlowRunner `DONE ok=true`, 코드 변경 없음. BACKLOG는 T37 문서 표로 분류(사람 결정 2, 사람 플레이 다수, 다음 목표 3).
-- **진행도 파일은 FlowRunner 시험 상태**(`%APPDATA%\Godot\app_userdata\Gravita\progress.cfg`). 사람 플레이 전 지우라고 T37 문서에 적어 둠.
-- **다음 바퀴가 할 일:** INBOX에 새 지시가 오기 전에는 없다. 새 목표가 오면 PLAN에 태스크를 넣고 PROGRESS 체크리스트·상태를 ACTIVE로.
+- **2026-12-06 T38 완료(플레이 기록):** `progress.cfg` 스테이지 절에 `attempts`·`play_seconds`·`first_clear_*`, 표 = `python tools/playstats.py`(`docs/tasks/T38-playstats.md`). FlowRunner `_check_stats`(Stage 4) 추가, ReplayRunner 1~20 `objects_ok=true` 그대로.
+- **다음 T39 Stage 9 완화:** PLAN "4차 스테이지 공통 수용 기준" 타이밍 기준(출발 창 ≥ 90프레임, 별 ≥ 30) + 설계 2절. 두 번 탐색해도 미달이면 BLOCKED + `loop/STOP` + `docs/stages/stage9.md`에 후보(PLAN T39 안전장치). 탐색 시뮬은 `sim9m`(T17 재설계, ARCHITECTURE "솔루션 리플레이").
+- **INBOX 4차 지시는 T55까지 체크포인트 없이 진행한다(T39·T40 안전장치 BLOCKED만 예외).** 지시 항목은 "처리됨"으로 옮겼다.
 - **프레임 비교:** Goal WIN = 시뮬 fr, 몸 충돌 = fr + 1, MAP_OUT·HEAT = fr − 1.
 - **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)·아이템 바(x≈688~1128, y≈480~562)·왼쪽 아래 안내 줄(y≈590~610, x 20~380)에 안 걸리게. HUD x<370, y<100(화염 있으면 y<130)에 출발·행성 금지.
-- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 약 4~5분 → `timeout 420` + 백그라운드(결과 파일), 마지막 줄 `objects_ok=` 확인 뒤 남은 프로세스는 TaskStop. FlowRunner는 에디터 `project_run(autosave=false)` 약 2~3분. FlowRunner를 고치면 먼저 헤드리스 25초로 Parse Error 확인.
+- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 약 4~5분 → `timeout 420` + 백그라운드(결과 파일), 마지막 줄 `objects_ok=` 확인. FlowRunner는 에디터 `project_run(autosave=false)` 약 3분. "restart: back to prep at frame 0"은 fps에 따라 가끔 FAIL(BACKLOG T22) → 다시 돌린다.
 - **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 원하는 상태를 만든 뒤 → `.gd`를 `filesystem_manage(write_text)` → `project_run(autosave=false)` → 몇 초 기다린 뒤 찍는다. 임시 씬은 지운다.
-- 해법: 각 `docs/stages/stageN.md` "해법"(Stage 11~20 요약은 T37 문서).
-- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
+- **진행도 파일은 FlowRunner 시험 상태**(`%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`, 플레이 기록도 시험 값). 사람 플레이 전 지운다(T55 확인 목록에 적기).
+- 해법: 각 `docs/stages/stageN.md` "해법"(Stage 11~20 요약은 T37 문서). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - [T18] `assets/svg/space/wormhole_amber.svg` — Stage 10 두 번째 웜홀 쌍(주황, `wormhole.svg`와 같은 모양). 빨강은 "들어가면 실패"가 그림으로 드러나 피했다

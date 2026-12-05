@@ -24,7 +24,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 ```
 
 ## 현재 구조 (T2 이후)
-- `GameState`(오토로드, `scenes/core/GameState.gd`): `STAGES` 목록, 칸(`SLOT_COUNT=20`, 단원 표 `UNITS`), 진행도(`user://progress.cfg`: 스테이지마다 `cleared`·`star`·`best_fuel`, 1차 `stars` 키는 `load_progress()`가 `cleared=stars>0, star=false`로 옮김), 씬 전환, `replay_mode`, 실패 문구 표.
+- `GameState`(오토로드, `scenes/core/GameState.gd`): `STAGES` 목록, 칸(`SLOT_COUNT=20`, 단원 표 `UNITS`), 진행도(`user://progress.cfg`: 스테이지마다 `cleared`·`star`·`best_fuel` + 플레이 기록 `attempts`·`play_seconds`·`first_clear_attempts`·`first_clear_seconds`(T38: StageBase `launch()`가 출발을 세고, 머문 물리 프레임을 `win()`·`_exit_tree`·창 닫기 때 넘긴다. 리플레이 모드·테스트 씬 제외, 표 = `tools/playstats.py`), 1차 `stars` 키는 `load_progress()`가 `cleared=stars>0, star=false`로 옮김), 씬 전환, `replay_mode`, 실패 문구 표.
 - `StageBase`가 시뮬 루프의 주인이다. 우주선·이동체는 스스로 `_physics_process`를 돌지 않는다(웜홀 쿨다운만 예외).
   - 스테이지는 **준비 단계**(`launched=false`)에서 시작한다. `frame`·`sim_time`·`sim_mover`는 돌고, 우주선은 멈춰서 `initial_velocity` 방향을 본다(`Ship.hold()`). 출발은 `StageBase.launch()`(Enter, HUD "출발" 버튼, 리플레이는 `launch_frame`).
   - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(DT, thrust, frame)` → 맵 밖 → `frame++`, `sim_time = frame * DT`.

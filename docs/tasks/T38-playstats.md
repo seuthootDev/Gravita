@@ -22,8 +22,18 @@
   - "오래 걸림" 표시: 평균의 2배 / 평균 + 표준편차 → **평균의 1.5배 이상(시간 또는 출발 횟수)**. 10개 묶음 플레이 테스트에서 표본이 적어 표준편차가 흔들린다.
 
 ## 구현 결과 (마감 시 작성)
-- **만든 것·바꾼 것:**
-- **튜닝 값·수치:**
-- **스크린샷:**
-- **DoD:**
-- **알려진 한계·BACKLOG로 보낸 것:**
+- **만든 것·바꾼 것:** `GameState.record_launch`·`add_play_seconds`·`get_stat`, `record_clear`가 첫 클리어 때 `first_clear_*`. `StageBase`: `launch()`에서 출발 기록, `_stay_frames`(물리 프레임, 결과 뒤 포함) → `win()`·`_exit_tree`·`NOTIFICATION_WM_CLOSE_REQUEST`에서 넘김. FlowRunner `_check_stats()`(stats: 8줄). `tools/playstats.py`.
+- **튜닝 값·수치:** `play_seconds`는 0.01초 단위로 반올림해 저장. "오래 걸림"(`!`) = 시간 또는 출발 횟수가 기록 있는 스테이지 평균의 1.5배 이상(`LONG`).
+- **playstats 출력 예시**(FlowRunner 한 번 뒤의 진행도 — 11·15는 FlowRunner가 직접 클리어를 줘서 0):
+```
+stage  clear star attempts     time 1st-clr-try 1st-clr-time  long
+1      yes   yes         1     0:05           1        0:04
+3      no    no          1     0:15           -           -  !
+4      yes   no          3     0:01           2        0:01  !
+20     yes   yes         2     0:10           1        0:04  !
+total: attempts=9 time=0:44, average per played stage: attempts=1.3 time=0:06 (played 7)
+```
+- 사용: `python tools/playstats.py [경로]`(기본 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`). 다른 PC의 테스트 결과는 그 파일만 받으면 된다.
+- **스크린샷:** `docs/screenshots/T38-playstats.png`(게임 화면 변경 없음 — FlowRunner 끝 선택 화면 회귀 확인)
+- **DoD:** 검사 ✓ · 실행 ✓(FlowRunner stats 줄 모두 PASS) · 스크린샷 ✓ · 리플레이 ✓(ReplayRunner 1~20 `all_win ... objects_ok=true`) · 회귀 ✓ (FlowRunner 2회: 1회째 알려진 fps 의존 "restart frame 0"만 FAIL(BACKLOG T22), 2회째 `DONE ok=true`)
+- **알려진 한계·BACKLOG로 보낸 것:** 머문 시간은 물리 프레임 기준이라 창이 멈추거나(창 끌기 등) 느려지면 그만큼 덜 센다. 강제 종료(프로세스 kill)면 마지막 머문 시간이 빠진다.
