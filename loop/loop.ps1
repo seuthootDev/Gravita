@@ -40,10 +40,18 @@ $Instruction = "Read loop/PROMPT.md in full and follow it exactly. " +
 
 if ($TestInstruction) { $Instruction = $TestInstruction; $LoopMaxTurns = 1; $LoopSleepSeconds = 1 }
 
+# Keep Windows awake while the loop runs (2026-12-05: Modern Standby after display-off idle
+# froze a round for ~8h). This PC uses S0 low-power idle, where display-off idle enters standby,
+# so DISPLAY_REQUIRED is needed too, not only SYSTEM_REQUIRED. Reset in the finally below.
+Add-Type -Namespace Gravita -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
+$ES_CONTINUOUS = [uint32]2147483648; $ES_SYSTEM_REQUIRED = [uint32]1; $ES_DISPLAY_REQUIRED = [uint32]2
+$null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_REQUIRED -bor $ES_DISPLAY_REQUIRED)
+
 $round = 0
 $fails = 0
-Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel)"
+Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on)"
 
+try {
 while ($true) {
     if (Test-Path $StopFile) {
         $reason = (Get-Content $StopFile -Raw -ErrorAction SilentlyContinue)
@@ -102,5 +110,8 @@ while ($true) {
     }
 
     if (-not (Test-Path $StopFile)) { Start-Sleep -Seconds $LoopSleepSeconds }
+}
+} finally {
+    $null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS)   # allow sleep again
 }
 Write-LoopLog "loop exit"
