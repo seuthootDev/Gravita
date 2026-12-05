@@ -13,7 +13,7 @@ const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 ## 이름이 빈 칸은 아직 설계 전이다(Stage 11~20은 T24~T35에서 채운다).
 const SLOT_COUNT := 20
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
-	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", ""]
+	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음"]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -42,6 +42,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage17", "name": "Stage 17 — 단숨에", "path": "res://scenes/stages/stage17/Stage17.tscn"},
 	{"id": "stage18", "name": "Stage 18 — 뜸 들이기", "path": "res://scenes/stages/stage18/Stage18.tscn"},
 	{"id": "stage19", "name": "Stage 19 — 서리 제동", "path": "res://scenes/stages/stage19/Stage19.tscn"},
+	{"id": "stage20", "name": "Stage 20 — 불 넘어 얼음", "path": "res://scenes/stages/stage20/Stage20.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
