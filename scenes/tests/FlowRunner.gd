@@ -399,7 +399,7 @@ func _check_items_unit2() -> void:
 	await _wait_scene("StageSelect")
 
 
-## T36: Stage 20 보상(능력 무효 3)을 Stage 20의 두 능력 행성에 건다. 키 → Tab(IcePlanet) → 키(걸기) → 화염 클릭(둘 다) → 얼음 다시 클릭(해제)
+## T36: Stage 20 보상(능력 무효 3)을 Stage 20의 두 능력 행성에 건다. 키(커서 = IcePlanet) → 키(걸기) → 화염 클릭(둘 다) → 얼음 다시 클릭(해제)
 ## → R 유지 → 늦게 밀기 [178,224](화염 켬 = HEAT, 무효 = WIN) → 클리어 때 1개 소모.
 func _check_items_unit3() -> void:
 	_check("unit3: stage20 first clear reward ability_off=3, last in bar order", GameState.item_count("ability_off") == 3
@@ -410,12 +410,12 @@ func _check_items_unit3() -> void:
 	var hud := st.get_node("HUD")
 	var ice := st.get_node("IcePlanet") as Node2D
 	var fire := st.get_node("Planet") as Node2D
-	var k := hud._item_keys.find("ability_off")
+	var k: int = hud._item_keys.find("ability_off")
 	var key := (KEY_1 + k) as Key
 	_check("unit3: %d compact buttons, ability_off key %d x3, hint names it" % [hud._item_buttons.size(), k + 1], hud._item_compact
 		and str(hud._item_buttons["ability_off"].text) == "%d  ×3" % (k + 1) and str(hud._item_hint.text).contains("%d 무효" % (k + 1)))
 	await _tap(key)
-	await _tap(KEY_TAB)
+	# 고르면 커서가 첫 대상(x 순 = IcePlanet)에 온다.
 	_check("unit3: key selects ability_off, cursor on IcePlanet", hud._selected == "ability_off" and hud._targets[hud._cursor] == ice)
 	await _tap(key)
 	_check("unit3: ice armed -> ability off, gravity x1, fire still on", st.items == {"IcePlanet": "ability_off"}

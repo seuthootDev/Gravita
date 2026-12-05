@@ -71,7 +71,7 @@ const ITEMS := {
 		"icon": "res://assets/svg/ui/item_gravity_invert.svg", "color": Color("#FF6FD8")},
 	# T36 단원 3 아이템. target "ability" = 능력 행성(얼음·화염)에만 걸린다. 배율 1(중력 그대로), 효과는 StageBase가
 	# 그 행성의 ability_on을 끈다(능력 판정·특수 효과 함께). target이 없으면 모든 중력원(item_fits).
-	"ability_off": {"name": "능력 무효", "short": "무효", "desc": "얼음·화염 능력 끔", "mult": 1.0, "target": "ability",
+	"ability_off": {"name": "능력 무효", "short": "무효", "desc": "능력만 끔", "mult": 1.0, "target": "ability",
 		"icon": "res://assets/svg/ui/item_ability_off.svg", "color": Color("#B8F04A")},
 }
 ## 단원 마지막 스테이지를 **처음** 클리어하면 받는 아이템. 받은 것은 last_reward에 남는다(HUD 클리어 패널 안내).

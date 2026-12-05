@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T36. 능력 무효 아이템 🔍 (Stage 20 첫 클리어 보상 `ability_off` 3)
+**다음 태스크:** T37. 3차 마감 QA 🔍 (마감: 상태 `DONE` + `loop/STOP` + `docs/tasks/T37-qa.md` 사람 확인 목록)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -46,18 +46,17 @@
 - [x] T33. Stage 18 — 뜸 들이기 (화염 곁에서 기다렸다 밀기 + 얼음) — 2026-12-05
 - [x] T34. Stage 19 — 서리 제동 (얼음 행성 + 반사판, 서리 = 브레이크) — 2026-12-05
 - [x] T35. Stage 20 — 불 넘어 얼음 (화염 탈출 + 서리 제동, 단원 3 마무리 → 엔딩) — 2026-12-05
-- [ ] T36. 능력 무효 아이템 🔍
+- [x] T36. 능력 무효 아이템 🔍 — 2026-12-05
 - [ ] T37. 3차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **3차 목표(T22~T37, Stage 11~20) 진행 중, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`. **Stage 1~20 전부 있음.**
-- **2026-12-05 T35 완료:** Stage 20 "불 넘어 얼음"(`docs/stages/stage20.md`): 화염 M 곁 묶인 출발(Stage 17 출발 90° 회전) → 바로 밀어 화염 위로 넘고 → 얼음 S 아래 서리로 제동해 Goal. 기본 갈래 얼음 끔 WIN 0, 방치 HEAT. 클리어 패널 "엔딩 보기", FlowRunner stage20 → 엔딩 통과.
-- **T36(능력 무효 아이템)이 할 것:** `ITEMS`에 `ability_off`(능력 행성에만 걸림, 능력·특수 효과 끔, 중력 그대로) + `UNIT_REWARDS["stage20"] = {"ability_off": 3}`(지금 없음, GameState 주석대로 T36이 넣는다). `AbilityPlanet.ability_on`이 이미 있다(ReplayRunner `ability_off` 테스트가 씀). 아이템 테스트 후보: Stage 20 `IcePlanet` 무효 → 기본 해법 MAP_OUT(258), `Planet`(화염) 무효 → 방치 TIMEOUT. FlowRunner는 `UNIT_REWARDS.has("stage20")`이면 보상 안내를 자동으로 본다. 아이콘 SVG → 에셋 선택 대기.
-- **탐색 요령:** 오브젝트·행성은 "그것 없는 궤적 위 한 점"(옆)에 둔다(`t34r.gen`, `t35r.gen`). 화염은 묶인 궤도에서만 결과를 바꾼다. 능력 하나만 끔 = `t33r.strip(lay,'ice'|'fire')`.
+- **3차 목표(T22~T37, Stage 11~20) 마지막 태스크 T37만 남음, 중간 체크포인트 없음.** PLAN 끝 "3차 목표 태스크" + 설계 `docs/superpowers/specs/2026-12-04-units-2-3-design.md`. Stage 1~20 전부, 아이템 5종 전부 있음.
+- **2026-12-05 T36 완료(`docs/tasks/T36-ability-off.md`):** `ability_off`(능력 행성만, `GameState.item_fits`, 효과 = `StageBase._rebuild_item_mult`가 `ability_on=false`), Stage 20 첫 클리어 보상 3. 아이템 테스트 stage20 얼음 무효 MAP_OUT 258 / 화염 무효 늦게 밀기 `[178,224]` HEAT → WIN 332. 5종이면 아이템 바 제목을 숨겨 바가 x≈688에 머문다.
+- **T37(3차 마감 QA)이 할 것:** PLAN T37 그대로 — 리플레이 1~20(기본·별), 결정성, IDLE, 아이템 테스트 6개, FlowRunner ok, 공통 주의점 1~5, BACKLOG 분류(T24~T35 "T37에서 체감 확인" 항목들), 상태 `DONE` + `loop/STOP` + `docs/tasks/T37-qa.md` 사람 확인 목록(Stage 11~20 정답 요약·막히기 쉬운 곳, 새 오브젝트·아이템 5종 사용법, 에셋 선택 대기, 사람 결정 BACKLOG). 2차 마감 형식은 `docs/tasks/T21-qa.md`.
 - **프레임 비교:** Goal WIN = 시뮬 fr, 몸 충돌 = fr + 1, MAP_OUT·HEAT = fr − 1.
 - **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)·아이템 바(x≈688~1128, y≈480~562)·왼쪽 아래 안내 줄(y≈590~610, x 20~380)에 안 걸리게. HUD x<370, y<100(화염 있으면 y<130)에 출발·행성 금지.
-- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) **약 4분 45초** → `timeout 420` + 백그라운드(결과를 파일로), 마지막 줄 `objects_ok=`까지 true. FlowRunner는 에디터 `project_run`(약 3분). 엔진 필수성 임시 씬 = `extends "res://scenes/tests/ReplayRunner.gd"` + `_run(path, false, {thrust, launch_frame, remove, ability_off})`, 끝나면 지움.
-- **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 원하는 프레임에서 스테이지 노드를 `PROCESS_MODE_DISABLED` → 헤드리스로 스크립트 오류 0 확인(`var x: int = {…}.get(k)`처럼 타입을 적는다) → `.gd`를 `filesystem_manage(write_text)` → `project_run(autosave=false)` → **몇 초 기다린 뒤**(PowerShell `Start-Sleep`) 찍는다. 옛 스크립트가 돌면 stop → 다시 run. 임시 씬은 지운다.
+- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) **약 5분** → `timeout 420` + 백그라운드(결과를 파일로), 마지막 줄 `objects_ok=`까지 true(DONE 뒤에도 프로세스가 남아 timeout 124로 끝남 — 정상). FlowRunner는 에디터 `project_run`(약 3분). **FlowRunner를 고치면 먼저 헤드리스로 25초 돌려 Parse Error가 없는지 본다** — 에디터 실행은 파스 에러면 디버거에서 멈춰 게임 로그가 아무것도 안 나온다. 헤드리스는 에디터 게임이 꺼진 때만 돌리고, 에디터 실행 뒤 `Get-CimInstance Win32_Process`의 `--scene`으로 FlowRunner가 떴는지 본다(T36: 시작 화면으로 바뀐 적 있음).
+- **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 원하는 상태를 만든 뒤 → `.gd`를 `filesystem_manage(write_text)` → `project_run(autosave=false)` → 몇 초 기다린 뒤 찍는다. 임시 씬은 지운다.
 - 해법: 1 `[40,220]` 2 `[56,208]` 3 `[150,274]` 4 `[100,190]` 5 `[120,210]` 6 `[100,204]` 7 L276 `[276,376]` 8 `[0,63,294,318]` 9 L208 `[208,289]` 10 `[0,76]` 11 L96 `[96,164]` / 별 L116 `[116,196]` 12 L30 `[30,94]` / 별 L30 `[30,104]` 13 L30 `[30,138]` / 별 L30 `[30,127]` 14 L140 `[140,218]` / 별 L156 `[156,238]` 15 L30 `[30,138]` / 별 L30 `[30,133]` 16 L30 `[30,112]` / 별 L30 `[30,95,235,255]` 17 L30 `[40,68]` / 별 L30 `[70,98]` 18 L30 `[110,140]` / 별 L30 `[96,126]` 19 L30 `[86,152]` / 별 L30 `[108,170]` 20 L30 `[39,87]` / 별 L30 `[41,88]`.
 - Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -69,6 +68,7 @@
 - [T23] `assets/svg/space/charger.svg`, `charger_empty.svg` — 충전 정거장 찬(주황 번개)/빈(회색)
 - [T29] `assets/svg/ui/item_gravity_off.svg`, `item_gravity_invert.svg` — 아이템 아이콘(제거: 회색 배지 + 사선, 역중력: 분홍 배지 + 뻗어 나가는 화살표). 색은 `GameState.ITEMS`
 - [T30] `assets/svg/planets/frost.svg`, `blaze.svg` — 얼음·화염 능력 행성(`Planet_Frost`·`Planet_Blaze`). frost = 눈송이 마크 + 결정 면, blaze = 밝게 빛나는 띠 + 불꽃 혀. 영역 링·결정·불씨는 코드
+- [T36] `assets/svg/ui/item_ability_off.svg` — 능력 무효 아이템 아이콘(라임 배지 + 행성 + 눈송이·불꽃 + 사선). 색은 `GameState.ITEMS`
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)

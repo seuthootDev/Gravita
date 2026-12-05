@@ -248,6 +248,8 @@ func _build_items() -> void:
 	row.add_child(title)
 	_item_keys = GameState.shown_items()
 	_item_compact = _item_keys.size() > 2
+	# T36: 5종이면 제목을 빼서 바 왼쪽 끝을 4종 때 자리(x≈688)에 둔다(제목까지 두면 x≈630 → Stage 9 별에 닿음). 이름은 안내 줄에 있다.
+	title.visible = _item_keys.size() < 5
 	for i in _item_keys.size():
 		var item: String = _item_keys[i]
 		var b := Button.new()
