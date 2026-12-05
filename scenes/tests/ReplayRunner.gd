@@ -15,6 +15,14 @@ extends Node
 const ITEM_TESTS: Array[Dictionary] = [
 	{"stage": "stage10", "items": {"Planet": "gravity_down"}, "thrust": [0, 50], "launch_frame": 0,
 		"expect_base": "FAIL(MAP_OUT)", "expect_item": "WIN"},
+	# T29: 기본 해법(WIN)에 걸면 길이 무너진다 — 펄서 제거(늘 꺼짐) / 행성 역중력 / 펄서 역중력.
+	# (거친 후보 58개 중 "걸어야 WIN"은 없었다: 11 펄서·12 행성·15 행성, 바로 출발 후 추진 0~110프레임.)
+	{"stage": "stage11", "items": {"Pulsar": "gravity_off"}, "thrust": [96, 164], "launch_frame": 96,
+		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
+	{"stage": "stage12", "items": {"Planet": "gravity_invert"}, "thrust": [30, 94], "launch_frame": 30,
+		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
+	{"stage": "stage14", "items": {"Pulsar": "gravity_invert"}, "thrust": [140, 218], "launch_frame": 140,
+		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
 ]
 
 ## 오브젝트 테스트 씬(T23). 씬의 해법을 그대로(또는 launch_frame/remove로 바꿔) 두 번 돌려 결과·프레임이 기대(= 파이썬 시뮬

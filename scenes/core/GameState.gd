@@ -53,13 +53,22 @@ const FAIL_TEXT := {
 ## 아이템(T19). 준비 단계에 중력원(gravity_source) 하나에 하나씩 걸면 그 판 동안 그 천체 중력에 mult를 곱한다.
 ## 표 순서 = 화면 순서 = 숫자 키(1, 2, ...). icon·color는 T20 화면(아이템 바·걸린 천체 링)이 쓴다.
 const ITEMS := {
-	"gravity_up": {"name": "중력 강화", "mult": 1.5, "icon": "res://assets/svg/ui/item_gravity_up.svg", "color": Color("#FFB547")},
-	"gravity_down": {"name": "중력 약화", "mult": 0.5, "icon": "res://assets/svg/ui/item_gravity_down.svg", "color": Color("#4FD1FF")},
+## short = 압축 버튼(3종 이상) 안내 줄 이름, desc = 고를 때 안내 줄에 보이는 효과.
+	"gravity_up": {"name": "중력 강화", "short": "강화", "desc": "당김 ×1.5", "mult": 1.5,
+		"icon": "res://assets/svg/ui/item_gravity_up.svg", "color": Color("#FFB547")},
+	"gravity_down": {"name": "중력 약화", "short": "약화", "desc": "당김 ×0.5", "mult": 0.5,
+		"icon": "res://assets/svg/ui/item_gravity_down.svg", "color": Color("#4FD1FF")},
+	# T29 단원 2 아이템. 펄서에도 걸린다(꺼진 동안은 0 × 배율 = 0).
+	"gravity_off": {"name": "중력 제거", "short": "제거", "desc": "당김 없음", "mult": 0.0,
+		"icon": "res://assets/svg/ui/item_gravity_off.svg", "color": Color("#9AA4B2")},
+	"gravity_invert": {"name": "역중력", "short": "역중력", "desc": "밀어냄", "mult": -1.0,
+		"icon": "res://assets/svg/ui/item_gravity_invert.svg", "color": Color("#FF6FD8")},
 }
 ## 단원 마지막 스테이지를 **처음** 클리어하면 받는 아이템. 받은 것은 last_reward에 남는다(HUD 클리어 패널 안내).
-## stage15(단원 2)·stage20(단원 3) 줄은 그 아이템을 만드는 T29·T36이 넣는다(ITEMS에 없는 id를 넣지 않는다).
+## stage20(단원 3) 줄은 그 아이템을 만드는 T36이 넣는다(ITEMS에 없는 id를 넣지 않는다).
 const UNIT_REWARDS := {
 	"stage10": {"gravity_up": 2, "gravity_down": 1},
+	"stage15": {"gravity_off": 2, "gravity_invert": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
@@ -168,6 +177,16 @@ func fail_text(reason: String) -> String:
 
 func item_count(item: String) -> int:
 	return int(_cfg.get_value(INVENTORY_SECTION, item, 0))
+
+
+## 아이템 바에 보일 아이템: 받은 적 있는(인벤토리에 키가 있는) 것만, ITEMS 표 순서(= 숫자 키). T29.
+## 새 아이템은 표 뒤에 붙으므로 먼저 받은 아이템의 숫자 키는 바뀌지 않는다.
+func shown_items() -> Array:
+	var out := []
+	for item in ITEMS:
+		if _cfg.has_section_key(INVENTORY_SECTION, item):
+			out.append(item)
+	return out
 
 
 ## 인벤토리에 아이템이 하나라도 있는가(T20: 없으면 준비 단계 아이템 바를 만들지 않는다).

@@ -13,6 +13,8 @@ extends Node2D
 var gravity_strength: float = BodyClass.PULSAR["strength"]
 var gravity_radius: float = BodyClass.PULSAR["radius"]
 var gravity_min_dist: float = BodyClass.PULSAR["min_dist"]
+## 그림 코어 반경. HUD 아이템 링·클릭 판정(ItemMark)이 읽는다(T29).
+var body_radius: float = BodyClass.PULSAR["body"]
 var is_on := true
 var _pulse := 0.0
 @onready var _sprite: Sprite2D = get_node_or_null("Sprite2D")

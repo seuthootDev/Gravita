@@ -26,6 +26,8 @@ var _prep: Control
 ## T20 아이템 화면. 인벤토리가 비었고 건 것도 없으면 만들지 않는다(_items_on=false).
 var _items_on := false
 var _item_buttons := {}  # 아이템 id -> Button
+var _item_keys := []  # 바에 보이는 아이템 = 버튼·숫자 키 순서(GameState.shown_items, T29)
+var _item_compact := false  # 3종 이상이면 버튼에 이름을 빼고 안내 줄에 적는다(바 자리 그대로, T29)
 var _item_hint: Label
 var _selected := ""
 var _targets: Array[Node2D] = []  # 중력원, x→y 순(Tab 순서)
@@ -208,9 +210,10 @@ func _build_items() -> void:
 	var title := _label("아이템", 16, C_ACCENT)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(title)
-	var keys := GameState.ITEMS.keys()
-	for i in keys.size():
-		var item: String = keys[i]
+	_item_keys = GameState.shown_items()
+	_item_compact = _item_keys.size() > 2
+	for i in _item_keys.size():
+		var item: String = _item_keys[i]
 		var b := Button.new()
 		b.icon = load(GameState.ITEMS[item].icon)
 		b.expand_icon = false
@@ -219,6 +222,7 @@ func _build_items() -> void:
 		b.custom_minimum_size = Vector2(0, 40)
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", 16)
+		b.tooltip_text = "%s (%s)" % [GameState.ITEMS[item].name, GameState.ITEMS[item].desc]
 		b.pressed.connect(_on_item_key.bind(item))
 		row.add_child(b)
 		_item_buttons[item] = b
@@ -297,7 +301,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
 		return
-	var keys := GameState.ITEMS.keys()
+	var keys := _item_keys
 	var idx := -1
 	if k.keycode >= KEY_1 and k.keycode <= KEY_9:
 		idx = k.keycode - KEY_1
@@ -341,12 +345,12 @@ func _refresh_items() -> void:
 	if not _items_on or _item_hint == null:
 		return
 	var sid := str(_stage.stage_id)
-	var keys := GameState.ITEMS.keys()
+	var keys := _item_keys
 	for i in keys.size():
 		var item: String = keys[i]
 		var b: Button = _item_buttons[item]
 		var left := GameState.available_count(sid, item)
-		var t := "%d  %s  ×%d" % [i + 1, GameState.ITEMS[item].name, left]
+		var t := ("%d  ×%d" % [i + 1, left]) if _item_compact else ("%d  %s  ×%d" % [i + 1, GameState.ITEMS[item].name, left])
 		if b.text != t:
 			b.text = t
 		var col: Color = GameState.ITEMS[item].color
@@ -365,11 +369,16 @@ func _refresh_items() -> void:
 		b.modulate = Color(1, 1, 1, 1.0 if left > 0 or sel else 0.6)
 	var hint := _hint_override
 	if hint == "":
-		if _selected == "":
+		if _selected == "" and _item_compact:
+			var names := []
+			for i in keys.size():
+				names.append("%d %s" % [i + 1, GameState.ITEMS[keys[i]].short])
+			hint = "  ·  ".join(names) + "  —  고르고 천체 클릭"
+		elif _selected == "":
 			hint = "숫자 키·버튼으로 고르고 천체를 클릭  ·  걸린 천체를 클릭하면 해제"
 		else:
-			hint = "%s ×%.1f — 천체 클릭  ·  Tab 대상, %d 걸기  ·  Esc 취소" % [
-				GameState.ITEMS[_selected].name, GameState.item_mult(_selected), keys.find(_selected) + 1]
+			hint = "%s (%s) — 천체 클릭  ·  Tab 대상, %d 걸기  ·  Esc 취소" % [
+				GameState.ITEMS[_selected].name, GameState.ITEMS[_selected].desc, keys.find(_selected) + 1]
 	if _item_hint.text != hint:
 		_item_hint.text = hint
 

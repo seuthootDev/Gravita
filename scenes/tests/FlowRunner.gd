@@ -86,6 +86,9 @@ func _ready() -> void:
 	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
 	if GameState.UNIT_REWARDS.has(last_id):
 		_check("%s clear: unit reward notice (last_reward)" % last_id, GameState.last_reward == GameState.UNIT_REWARDS[last_id])
+	if last_id == "stage15":
+		_check("stage15 first clear reward off=2 invert=1 (T29)", GameState.item_count("gravity_off") == 2
+			and GameState.item_count("gravity_invert") == 1 and GameState.shown_items() == ["gravity_off", "gravity_invert"])
 	_check("final stage is stage20", GameState.is_final_stage("stage20") and not GameState.is_final_stage("stage10"))
 	# T22: 마지막 칸 전이면 "스테이지 선택" → 선택 화면은 새로 열린 칸의 페이지(Stage 10 클리어 → 2페이지)로 연다.
 	if not GameState.is_final_stage(last_id):
@@ -344,14 +347,51 @@ func _check_items() -> void:
 	GameState.arm_item("stage10", "Planet", "gravity_up")
 	GameState.goto_stage_select()
 	_check("items: leaving stage clears arming", GameState.armed_items("stage10").is_empty())
+	if GameState.item_count("gravity_off") > 0:
+		await _wait_scene("StageSelect")
+		await _check_items_unit2()
 	_inject_sol = PackedInt32Array()
 	_inject_target = "Stage1"
+
+
+## T29: Stage 15 보상(제거 2·역중력 1)을 Stage 11 펄서에 건다. 키 3 → Tab → 3(제거, ×0) → 버튼 4 → 펄서 클릭(역중력으로 바꿈, ×−1)
+## → 클리어 기록 때 역중력만 소모(1→0), 제거는 그대로 2.
+func _check_items_unit2() -> void:
+	GameState.goto_stage("stage11")
+	var st := await _wait_scene("Stage11")
+	await get_tree().physics_frame
+	var hud := st.get_node("HUD")
+	var pulsar := st.get_node("Pulsar") as Node2D
+	_check("unit2: 4 compact buttons, hint lists names", hud._item_buttons.size() == 4 and hud._item_compact
+		and str(hud._item_buttons["gravity_off"].text) == "3  ×2" and str(hud._item_hint.text).contains("4 역중력"))
+	await _tap(KEY_3)
+	await _tap(KEY_TAB)
+	_check("unit2: key 3 selects off, cursor on Pulsar", hud._selected == "gravity_off" and hud._targets[hud._cursor] == pulsar)
+	await _tap(KEY_3)
+	_check("unit2: pulsar off armed (x0), ring uses pulsar body radius", st.items == {"Pulsar": "gravity_off"}
+		and is_equal_approx(st._item_mult.get(pulsar, 1.0), 0.0) and is_equal_approx(hud._marks[pulsar].body_radius, BodyClass.PULSAR["body"])
+		and str(hud._item_buttons["gravity_off"].text) == "3  ×1")
+	hud._item_buttons["gravity_invert"].pressed.emit()
+	await get_tree().process_frame
+	await _click_world(st, pulsar.global_position + Vector2(8, 0))
+	_check("unit2: click swaps pulsar to invert (x-1), off back to 2", st.items == {"Pulsar": "gravity_invert"}
+		and is_equal_approx(st._item_mult.get(pulsar, 1.0), -1.0) and GameState.available_count("stage11", "gravity_off") == 2
+		and hud._marks[pulsar].item == "gravity_invert")
+	GameState.record_clear("stage11", false, 0.0)
+	_check("unit2: clear consumes invert 1->0, off stays 2", GameState.item_count("gravity_invert") == 0
+		and GameState.item_count("gravity_off") == 2 and GameState.armed_items("stage11").is_empty())
+	print("[FLOW] unit2 items: off=%d invert=%d" % [GameState.item_count("gravity_off"), GameState.item_count("gravity_invert")])
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
 
 
 ## T20: 준비 단계 HUD 아이템 바를 키·마우스로 조작한다. 끝나면 Planet에 중력 약화가 걸려 있다(뒤 검사가 그대로 이어 쓴다: R 유지 → 클리어 소모).
 func _check_item_ui(st: Node) -> void:
 	var hud := st.get_node("HUD")
-	_check("ui: item bar shown with inventory (2 buttons)", hud._items_on and hud._item_buttons.size() == 2
+	# T29: Stage 15 보상까지 받았으면 4종(표 순서, 숫자 키 1·2 = 강화·약화 그대로) + 압축 버튼.
+	var n_items := GameState.shown_items().size()
+	_check("ui: item bar shown with inventory (%d buttons, keys up/down first)" % n_items, hud._items_on and hud._item_buttons.size() == n_items
+		and hud._item_keys.slice(0, 2) == ["gravity_up", "gravity_down"] and hud._item_compact == (n_items > 2)
 		and str(hud._item_buttons["gravity_up"].text).ends_with("×2") and str(hud._item_buttons["gravity_down"].text).ends_with("×1"))
 	var planet := st.get_node("Planet") as Node2D
 	var bh := st.get_node("BlackHole") as Node2D
