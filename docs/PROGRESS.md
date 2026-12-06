@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T41. 30칸 + 선택 화면 3페이지 🔍 (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T42. 단원 4 오브젝트: 자기장 행성·가스 구름 🔍 (4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -51,7 +51,7 @@
 - [x] T38. 플레이 기록 🔍 — 2026-12-06
 - [x] T39. Stage 9 "두 달" 완화 (타이밍 기준, 사람 결정 (가) 같은 L 기준) — 2026-12-06
 - [x] T40. Stage 11 "박자" 완화 (타이밍 기준, 새 배치 · 신호 "링이 꺼지면 출발") — 2026-12-06
-- [ ] T41. 30칸 + 선택 화면 3페이지 🔍
+- [x] T41. 30칸 + 선택 화면 3페이지 🔍 — 2026-12-06
 - [ ] T42. 단원 4 오브젝트: 자기장 행성·가스 구름 🔍
 - [ ] T43. Stage 21 — 자기장 입문
 - [ ] T44. Stage 22 — 자기장 방향 고르기
@@ -68,13 +68,12 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-06 T40 완료:** Stage 11을 새 배치로 다시 만듦(펄서 켜짐 2.5·꺼짐 2.0, 연료 1.0, 창 L 88~242 = 155프레임, 별 창 38, 신호 "링이 꺼지면 출발 + 끝까지 꾹"). 표·근거는 `docs/stages/stage11.md` "구현 결과". 4차 기준 "0.5초 안 실패"는 펄서 특성상 바늘(1~3프레임) WIN이 남아 문서에 근거를 적고 그대로 둠.
-- **다음 T41 30칸 + 3페이지 🔍:** PLAN T41 — `SLOT_COUNT` 30, `UNITS` 4·5, 3페이지, 엔딩 = Stage 30, Stage 20 클리어 = 다음 단원 흐름, `UNIT_REWARDS` stage25·stage30(무작위 3). 아직 없는 21~30은 "준비 중" 잠금(T22 방식). 참고 `docs/tasks/T22-pages.md`.
-- **주의(T41):** FlowRunner는 지금 "stage20 → 엔딩 보기 → ending reached"를 검사한다. 엔딩을 30으로 옮기면 그 검사를 "20 클리어 → 다음 단원(선택 3페이지)"으로 바꾸고, 마지막 스테이지가 아직 없을 때 엔딩 흐름이 깨지지 않게(T24 때처럼 `STAGES` 끝 기준) 본다.
-- **FlowRunner `ok=false`(T40):** Stage 3 "restart: back to prep at frame 0"만 2회 연속 실패(BACKLOG [T22], fps 의존). 2회째는 그 뒤 stage3 delay=1848에서 멈춤([T13d] 증상, stop 뒤에도 줄 없음). T41이 FlowRunner를 고칠 때 함께 고친다(허용치 또는 `_wait_reload`).
-- **ReplayRunner ITEM_TESTS의 stage11 입력은 T40 해법 `[160,216]` L160**으로 바뀌었다(펄서 제거 → MAP_OUT 557).
-- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 약 4~5분 → 백그라운드 + 420초 kill. 한 스테이지만은 임시 씬(`only_stage`, `hold_frames` 1) 약 20초. FlowRunner는 에디터 `project_run(autosave=false)` 약 3분.
-- **스크린샷:** 에디터 실행 직후 첫 `editor_screenshot`은 시간 초과·검은 화면이 잦다 → 한 번 더 찍는다. 비행 중 화면은 타이밍 맞추기 어렵다(ReplayRunner가 빠르게 돈다).
+- **2026-12-06 T41 완료:** 30칸·3페이지(단원 4·5), 마지막 칸 = stage30, Stage 20 클리어 → "스테이지 선택" → 3페이지. 보상 stage25 표 + stage30 무작위 3(`GameState.unit_reward`, `reward_rng`). 선택 화면 처음 페이지는 진짜 진행도 기준(dev 해금 무시). `docs/tasks/T41-units45.md`.
+- **다음 T42 자기장 행성·가스 구름 🔍:** PLAN T42 + 설계 문서 `docs/superpowers/specs/2026-12-06-stage9-11-ease-and-units-4-5-design.md` 4절. 단원 2·3 오브젝트 방식(T23 `BodyClass` 수치 한 곳, `ship_contact`/`_apply_abilities` 순서, 테스트 씬 + `ReplayRunner.OBJECT_TESTS`, `tools/stage_sim` 복제)을 따른다. 새 SVG는 PROMPT ③-17(write_text로 import) + "에셋 선택 대기" 목록.
+- **새 스테이지 21~30을 만들 때:** `STAGES`에 항목, `SLOT_NAMES` 빈 이름 채우기. checks C8이 T43~T47·T49~T53 완료 시 해법·별 해법을 요구한다. FlowRunner는 `STAGES[-1]`을 클리어하므로 21이 생기면 그 스테이지 별 해법으로 돈다.
+- **FlowRunner restart 검사**는 `frame < 10`으로 완화(T41, 이번 frame 1). stage3 delay=1848 멈춤은 이번엔 없음.
+- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 이제 약 7분(T41: DONE 뒤 420초 제한에 걸림, exit 124) → DONE 줄로 판정, 스테이지가 늘면 `only_stage`로 나눠 돌린다(③-16). 한 스테이지만은 임시 씬(`only_stage`). FlowRunner는 에디터 `project_run(autosave=false)` 약 3분, 끝나면 선택 화면(3페이지)에 머문다.
+- **스크린샷:** 에디터 실행 직후 첫 `editor_screenshot`은 시간 초과·검은 화면이 잦다 → 한 번 더 찍는다.
 - 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -106,7 +105,7 @@
 - (T21에서 모두 분류함 — `docs/tasks/T21-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
 - (T37에서 T21 뒤 항목까지 모두 분류함 — `docs/tasks/T37-qa.md` "BACKLOG 분류". 항목은 남겨 둔다)
 - [사람 2026-12-05] 개발 중 전 칸 해금: `GameState.dev_unlock_all = true`(선택 화면에서 모든 스테이지 선택 가능). **출시 전에 false로 돌린다.** FlowRunner는 시작할 때 끈다.
-- [T22] FlowRunner "restart: back to prep at frame 0"(Stage3 R 뒤 `frame <= 1`)이 에디터 실행 3번 중 2번 실패, 1번 통과(통과 때 fps 137). R 직후 물리 프레임이 여러 개 먼저 돌면 실패한다(fps 의존). 첫 실패 실행에서는 "stage3 delay=0 asteroid_at_launch=(0,0)"도 함께 실패(같은 원인으로 보임). 다시 나오면 `_wait_reload`를 physics_frame 기준으로 바꾸거나 허용치 검토. 진단 print(`restart: frame after reload`)를 남겨 둠. **T40(2026-12-06)에 2회 연속 실패(reload 뒤 frame 2·3, fps 142·139), 나머지 검사는 모두 PASS** → 다음 QA(T41 FlowRunner 손볼 때)에서 `_wait_reload`를 physics_frame 기준으로 고치거나 허용치를 `frame <= 4`로.
+- [T22] FlowRunner "restart: back to prep at frame 0"(Stage3 R 뒤 `frame <= 1`)이 에디터 실행 3번 중 2번 실패, 1번 통과(통과 때 fps 137). R 직후 물리 프레임이 여러 개 먼저 돌면 실패한다(fps 의존). 첫 실패 실행에서는 "stage3 delay=0 asteroid_at_launch=(0,0)"도 함께 실패(같은 원인으로 보임). 다시 나오면 `_wait_reload`를 physics_frame 기준으로 바꾸거나 허용치 검토. 진단 print(`restart: frame after reload`)를 남겨 둠. **T40(2026-12-06)에 2회 연속 실패(reload 뒤 frame 2·3, fps 142·139), 나머지 검사는 모두 PASS** → 다음 QA(T41 FlowRunner 손볼 때)에서 `_wait_reload`를 physics_frame 기준으로 고치거나 허용치를 `frame <= 4`로. → T41(2026-12-06) 허용치 `frame < 10`으로 처리.
 - [T24] Stage 11은 연료 65% 미만 WIN이 한 주기 WIN의 약 30%(일찍 출발 + 짧게 누르기). 저장 해법은 76%·89%. 연료 빠듯함을 더 원하면 3차 마감 QA(T37)에서 출발 속도·연료 조정 검토.  → T40(2026-12-06) 새 배치로 대체(연료 1.0초, 창 안은 끝 쪽 길이만 WIN).
 - [T26] Stage 13 별 창이 5프레임(길이 95~99)으로 좁고, 길이 72~81은 행성 궤도에 영원히 붙잡혀 실패 없이 R을 눌러야 한다. 3차 마감 QA(T37)에서 체감 확인.
 - [T28] Stage 15 기본 창이 "길이 106 이상"(끝까지 꾹 = WIN), 길이 81~91은 행성 궤도에 붙잡혀 실패 없이 R(Stage 13과 같은 모양). 3차 마감 QA(T37)에서 체감 확인.
