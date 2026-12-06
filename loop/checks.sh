@@ -60,11 +60,13 @@ fi
 
 # C8 — every completed stage scene stores a non-empty solution. Stage 11~ (T22) also needs a star
 # solution (base solution must skip the star; ReplayRunner checks that).
-for i in $(seq 1 20); do
+for i in $(seq 1 30); do
   if [ "$i" -le 5 ]; then t=$((i + 3))     # stage1~5 = T4~T8
   elif [ "$i" -le 10 ]; then t=$((i + 8))  # stage6~10 = T14~T18
   elif [ "$i" -le 15 ]; then t=$((i + 13)) # stage11~15 = T24~T28
-  else t=$((i + 15)); fi                   # stage16~20 = T31~T35
+  elif [ "$i" -le 20 ]; then t=$((i + 15)) # stage16~20 = T31~T35
+  elif [ "$i" -le 25 ]; then t=$((i + 22)) # stage21~25 = T43~T47
+  else t=$((i + 23)); fi                   # stage26~30 = T49~T53
   done_task "T$t" || continue
   f="scenes/stages/stage$i/Stage$i.tscn"
   grep -qE '^solution_thrust = PackedInt32Array\([0-9]' "$f" 2>/dev/null \

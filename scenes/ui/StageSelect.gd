@@ -151,11 +151,12 @@ func _page_button(text: String, d: int) -> Button:
 	return b
 
 
-## 처음 페이지 = 열린 칸 중 가장 뒤 칸의 페이지(Stage 10 클리어 → 2페이지).
+## 처음 페이지 = 진행도로 열린 칸(첫 칸 또는 앞 칸 클리어) 중 가장 뒤 칸의 페이지(Stage 10 클리어 → 2페이지).
+## dev_unlock_all은 보지 않는다(모든 칸이 열려 늘 "준비 중"뿐인 마지막 페이지로 열리기 때문, T41).
 func _focus_default() -> void:
 	var last := 0
-	for i in GameState.SLOT_COUNT:
-		if GameState.is_slot_unlocked(i):
+	for i in range(1, GameState.SLOT_COUNT):
+		if GameState.is_cleared(GameState.slot_id(i - 1)):
 			last = i
 	set_page(_page_of(last))
 

@@ -9,16 +9,19 @@ const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
 const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
-## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage20)을 클리어하면 엔딩.
-## 이름이 빈 칸은 아직 설계 전이다(Stage 11~20은 T24~T35에서 채운다).
-const SLOT_COUNT := 20
+## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage30)을 클리어하면 엔딩.
+## 이름이 빈 칸은 아직 설계 전이다(Stage 21~30은 T43~T53에서 채운다).
+const SLOT_COUNT := 30
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
-	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음"]
+	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
+	"", "", "", "", "", "", "", "", "", ""]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
 	{"unit": 2, "first": 11, "last": 15},
 	{"unit": 3, "first": 16, "last": 20},
+	{"unit": 4, "first": 21, "last": 25},
+	{"unit": 5, "first": 26, "last": 30},
 ]
 
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
@@ -79,7 +82,12 @@ const UNIT_REWARDS := {
 	"stage10": {"gravity_up": 2, "gravity_down": 1},
 	"stage15": {"gravity_off": 2, "gravity_invert": 1},
 	"stage20": {"ability_off": 3},
+	"stage25": {"ability_off": 2, "gravity_up": 1, "gravity_off": 1},
 }
+## 무작위 단원 보상(T41): 스테이지 id -> 개수. ITEMS 전 종류에서 하나씩 뽑는다(겹침 허용). 보상에만 쓰고 시뮬과 무관하다.
+const RANDOM_REWARDS := {"stage30": 3}
+## 무작위 보상용. 시드 없이 randomize(), FlowRunner는 seed를 넣어 같은 결과를 확인한다.
+var reward_rng := RandomNumberGenerator.new()
 const INVENTORY_SECTION := "inventory"
 
 ## 개발 중 전 칸 해금(2026-12-05 사람 지시). true면 선택 화면에서 클리어와 무관하게 모든 칸을 고를 수 있다.
@@ -98,6 +106,7 @@ var _armed := {}  # 스테이지 루트 기준 노드 경로(String) -> 아이�
 
 
 func _ready() -> void:
+	reward_rng.randomize()
 	load_progress()
 
 
@@ -180,6 +189,18 @@ func get_best_fuel(id: String) -> float:
 func has_next_stage(id: String) -> bool:
 	var i := stage_index(id)
 	return i >= 0 and i + 1 < STAGES.size()
+
+
+## 단원 끝 첫 클리어 보상 {아이템 id: 개수}. 표(UNIT_REWARDS) 또는 무작위(RANDOM_REWARDS, 부를 때마다 새로 뽑음). 없으면 빈 사전.
+func unit_reward(id: String) -> Dictionary:
+	if UNIT_REWARDS.has(id):
+		return UNIT_REWARDS[id].duplicate()
+	var out := {}
+	var kinds := ITEMS.keys()
+	for n in int(RANDOM_REWARDS.get(id, 0)):
+		var item: String = kinds[reward_rng.randi_range(0, kinds.size() - 1)]
+		out[item] = int(out.get(item, 0)) + 1
+	return out
 
 
 func fail_text(reason: String) -> String:
@@ -286,10 +307,11 @@ func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 		_cfg.set_value(INVENTORY_SECTION, item, maxi(item_count(item) - 1, 0))
 	if id == _armed_stage:
 		clear_armed()
-	if first_clear and UNIT_REWARDS.has(id):
-		for item in UNIT_REWARDS[id]:
-			_cfg.set_value(INVENTORY_SECTION, item, item_count(item) + int(UNIT_REWARDS[id][item]))
-		last_reward = UNIT_REWARDS[id].duplicate()
+	if first_clear:
+		var reward := unit_reward(id)
+		for item in reward:
+			_cfg.set_value(INVENTORY_SECTION, item, item_count(item) + int(reward[item]))
+		last_reward = reward
 	if first_clear:
 		_cfg.set_value(id, "first_clear_attempts", int(get_stat(id, "attempts")))
 		_cfg.set_value(id, "first_clear_seconds", get_stat(id, "play_seconds"))
