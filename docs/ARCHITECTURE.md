@@ -137,6 +137,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T34 Stage 19(능력 행성 + 단원 2 오브젝트): `t34r`(능력 행성 하나 + 반사판/정거장 하나, 오브젝트는 오브젝트 없는 궤적 위 한 점, 조합 인자 `fire-refl|fire-ch|ice-refl|ice-ch`, `obj_off(lay)` = 그 오브젝트 끄기 인자) → `t34goal`(Goal 정밀, `brake` = 능력이 있어야 닿는 WIN 순) → `t34tab`(A × N 글자 지도: 켬/능력 끔/오브젝트 끔) → `t34plot` → `t34star` → `t34c`(최종 검사, 인자 = 별 자리 비교).
   - T35 Stage 20(화염 탈출 + 서리 제동): `t35r <seed> <초> [17]`(화염 + 얼음, 얼음은 얼음 없는 탈출 궤적 위 한 점 옆, `17` = Stage 17 출발을 90° 회전·거울로) → `t35goal`(Goal 정밀: 얼음 켬에서만 닿는 WIN·얼음 끔 닿음·화염 끔에서만) → `t35sw <연료> <dx> <dy> [Amax]`(연료·얼음 자리 훑기, 하나 ~3초, Amax 200이면 ~5초) → `t35tab`(A × N: 켬 | 얼음만 끔 | 화염만 끔) → `t34plot` → `t34star` → `t35c`(최종 검사).
   - T43 Stage 21(자기장 입문, 정지 배치): `t43r <seed> <초>`(출발 + 자기장 행성 하나 무작위 + 칸 지도, 좋은 칸 = 자기장 끔·행성 제거로 못 닿음, Goal이 행성 뒤면 점수 2배) → `t43g`(A × N 표: 켬/자기장 끔/제거/중력 끔) → `t43plot`(켬 실선/끔 파선) → `t31star`(별) → `t43c`(최종 검사).
+  - T44 Stage 22(자기장 둘 방향 고르기, 정지 배치): `t44r <seed> <초>`(출발 + spin 반대 자기장 행성 둘 + 칸 지도 5벌, 상위 칸은 Goal 넣은 `exact` 재검: 방치 WIN 0·맞는 행성(R) 끔/전부 끔/제거 0·틀린 행성(X) 끔 새 WIN) → `t44g`(A × N 표) → `t44plot`(켬/R 끔/X 끔) → Goal 자리 훑기 → `t44star`(별, 끝까지 꾹은 A 20% 미만만) → `t44c`(최종 검사). 행성별 자기장 끔 = `t44r.strip(lay, i|'all')`.
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 
