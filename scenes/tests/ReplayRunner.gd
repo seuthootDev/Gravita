@@ -49,6 +49,13 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "fire_orbit_heat", "scene": "T30_Fire.tscn", "expect": "FAIL(HEAT)", "frames": 187},
 	{"name": "fire_ability_off", "scene": "T30_Fire.tscn", "ability_off": "Planet", "expect": "FAIL(TIMEOUT)", "frames": 7200},
 	{"name": "fire_fast_pass", "scene": "T30_Fire.tscn", "thrust": [0, 90], "expect": "WIN", "frames": 121},
+	# T42 자기장·가스 구름(tools/stage_sim/t42.py). props = 노드 속성 덮어쓰기, items = 아이템 경로(능력 무효),
+	# hidden = 기대 cloud_frames(구름에 숨은 프레임).
+	{"name": "mag_cw_uturn", "scene": "T42_Magnet.tscn", "expect": "WIN", "frames": 240},
+	{"name": "mag_ccw_out", "scene": "T42_Magnet.tscn", "props": {"Planet": {"spin": -1}}, "expect": "FAIL(MAP_OUT)", "frames": 336},
+	{"name": "mag_item_ability_off", "scene": "T42_Magnet.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 325},
+	{"name": "cloud_hides", "scene": "T42_Cloud.tscn", "expect": "WIN", "frames": 217, "hidden": 51},
+	{"name": "cloud_item_ability_off", "scene": "T42_Cloud.tscn", "items": {"Cloud": "ability_off"}, "expect": "WIN", "frames": 217, "hidden": 0},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -115,12 +122,18 @@ func _ready() -> void:
 			break
 		var probe: Node = load(OBJ_DIR + t.scene).instantiate()
 		var test := {"thrust": t.get("thrust", probe.solution_thrust), "launch_frame": t.get("launch_frame", probe.launch_frame),
-			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", "")}
+			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", ""), "props": t.get("props", {})}
+		if t.has("items"):
+			test["items"] = true
 		probe.free()
-		var r1 := await _run(OBJ_DIR + t.scene, false, test)
-		var r2 := await _run(OBJ_DIR + t.scene, false, test)
+		var r1 := await _run(OBJ_DIR + t.scene, false, test, t.get("items", {}))
+		var r2 := await _run(OBJ_DIR + t.scene, false, test, t.get("items", {}))
 		var res := _fmt("x", r1).get_slice(" ", 2)
-		print("[REPLAY] OBJ %s %s frames=%d expect=%s@%d" % [t.name, res, r1.frames, t.expect, t.frames])
+		var hid := ""
+		if t.has("hidden"):
+			hid = " hidden=%d expect_hidden=%d" % [r1.hidden, t.hidden]
+			_objects_ok = _objects_ok and r1.hidden == t.hidden and r2.hidden == t.hidden
+		print("[REPLAY] OBJ %s %s frames=%d expect=%s@%d%s" % [t.name, res, r1.frames, t.expect, t.frames, hid])
 		_objects_ok = _objects_ok and res == t.expect and r1.frames == t.frames and r1.frames == r2.frames and r1.win == r2.win
 	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s objects_ok=%s" % [
 		_all_win, _deterministic, _idle_fails, _all_star, _base_no_star, _items_det, _items_effect, _objects_ok])
@@ -146,7 +159,11 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 			stage.get_node(test.remove).free()
 		if test.get("ability_off", "") != "":
 			stage.get_node(test.ability_off).ability_on = false
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false}
+		var props: Dictionary = test.get("props", {})
+		for node_path in props:
+			for prop in props[node_path]:
+				stage.get_node(node_path).set(prop, props[node_path][prop])
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -163,6 +180,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		await get_tree().physics_frame
 	if not done[0]:
 		result.frames = stage.frame
+	result.hidden = stage.get("cloud_frames")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

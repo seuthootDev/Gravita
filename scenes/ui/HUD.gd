@@ -213,7 +213,8 @@ func _on_launched() -> void:
 ## 출발 패널 바로 위 "아이템 바"와 중력원마다 ItemMark를 만든다.
 func _build_items() -> void:
 	_items_on = true
-	for n in get_tree().get_nodes_in_group(Gravity.GROUP):
+	# T42: 가스 구름(item_target 그룹)도 능력 무효 대상이다.
+	for n in get_tree().get_nodes_in_group(Gravity.GROUP) + get_tree().get_nodes_in_group(_stage.ITEM_TARGET_GROUP):
 		if n is Node2D and _stage.is_ancestor_of(n):
 			_targets.append(n)
 	_targets.sort_custom(func(a: Node2D, b: Node2D) -> bool:
@@ -300,7 +301,8 @@ func _apply(n: Node2D) -> void:
 		else:
 			_hint_override = "먼저 아이템을 고르세요 (숫자 키 또는 위 버튼)"
 	elif not GameState.item_fits(_selected, n):
-		_hint_override = "%s: 얼음·화염 행성에만 걸 수 있습니다" % GameState.ITEMS[_selected].name
+		var only := "능력 행성·가스 구름에만" if GameState.ITEMS[_selected].get("target", "") == "ability" else "중력이 있는 천체에만"
+		_hint_override = "%s: %s 걸 수 있습니다" % [GameState.ITEMS[_selected].name, only]
 	elif not _stage.arm_item(path, _selected):
 		_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[_selected].name
 	elif GameState.available_count(str(_stage.stage_id), _selected) <= 0:

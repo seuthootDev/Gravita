@@ -15,6 +15,10 @@ const DT := 1.0 / 60.0
 const CONTACT_GROUP := "ship_contact"
 ## 능력 행성 그룹(T30, AbilityPlanet.GROUP). 출발 뒤 ship_contact 다음에 _apply_abilities()가 본다.
 const ABILITY_GROUP := "ability_planet"
+## 가스 구름 그룹(T42, GasCloud.GROUP). _apply_abilities()가 hides()로 우주선을 숨긴다.
+const CLOUD_GROUP := "gas_cloud"
+## 중력원이 아니어도 아이템을 걸 수 있는 노드(T42 가스 구름, GasCloud.ITEM_GROUP).
+const ITEM_TARGET_GROUP := "item_target"
 
 @export var stage_id := ""
 @export var display_name := ""
@@ -56,6 +60,8 @@ var _ability_off_nodes := []  # 능력 무효 아이템이 끈 능력 행성(T36
 ## 화염 행성 열(T30, 0~1). 스테이지에 게이지 하나. 1이 되면 HEAT 실패. 화염 행성이 없으면 늘 0.
 var heat := 0.0
 var _heat_on := false
+## 출발 뒤 우주선이 가스 구름에 숨은 물리 프레임 수(T42, ReplayRunner OBJ 검사용. 시뮬 sim12 `cloud_f`).
+var cloud_frames := 0
 ## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
 var _stay_frames := 0
 
@@ -132,23 +138,43 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## 능력 행성(T30): 서리 영역이면 속도를 깎고(프레임당 한 번), 열 영역이면 열이 쌓이고 밖이면 식는다.
 ## 열 1 → 폭발 + HEAT(frame++ 전 판정, 맵 밖보다 먼저). 수치는 BodyClass 능력 표. 시뮬 sim12와 같은 식.
+## T42: 자기장 영역들의 spin 합 × MAG_TURN × DT만큼 속도를 돌린다(속력 그대로, 회전 = 속도 방향).
+##   가스 구름 안이면 우주선을 숨긴다(물리 없음). 순서: 서리 → 자기장 → 열 → 구름.
 func _apply_abilities() -> void:
 	var planets := get_tree().get_nodes_in_group(ABILITY_GROUP)
-	if planets.is_empty():
+	var clouds := get_tree().get_nodes_in_group(CLOUD_GROUP)
+	if planets.is_empty() and clouds.is_empty():
 		return
+	var pos := ship.global_position
 	var frost := false
 	var hot := false
+	var mag := false
+	var turn := 0
 	for p in planets:
-		if p.in_zone(ship.global_position):
+		if p.in_zone(pos):
 			if p.is_ice():
 				frost = true
-			else:
+			elif p.is_fire():
 				hot = true
+			else:
+				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
+				turn += int(p.spin)
 	if frost:
 		ship.velocity *= 1.0 - BodyClass.ICE_DRAG * DT
+	if turn != 0:
+		ship.velocity = ship.velocity.rotated(turn * BodyClass.MAG_TURN * DT)
+		if ship.velocity.length_squared() > 1.0:
+			ship.rotation = ship.velocity.angle()
 	if _heat_on:
 		heat = clampf(heat + (BodyClass.HEAT_RATE if hot else -BodyClass.HEAT_COOL) * DT, 0.0, 1.0)
-	ship.show_ability(frost, heat)
+	var hidden := false
+	for c in clouds:
+		if c.hides(pos):
+			hidden = true
+	if hidden:
+		cloud_frames += 1
+	ship.set_cloaked(hidden)
+	ship.show_ability(frost, heat, mag, frame)
 	if heat >= 1.0 and not finished:
 		ship.explode()
 		game_over("HEAT")
@@ -157,7 +183,7 @@ func _apply_abilities() -> void:
 ## 화염 행성이 있는가(열 게이지를 보일지). HUD가 스테이지 _ready 전에 부르므로 그룹이 아니라 자식을 훑는다.
 func has_heat_planet() -> bool:
 	for n in find_children("*", "Area2D", true, false):
-		if n.has_method("is_ice") and not n.is_ice():
+		if n.has_method("is_fire") and n.is_fire():
 			return true
 	return false
 
@@ -187,7 +213,7 @@ func launch() -> void:
 
 ## 준비 단계에서 중력원(path = 루트 기준 노드 경로)에 아이템을 건다. 출발 뒤·개수 부족·중력원 아님이면 false.
 func arm_item(path: String, item: String) -> bool:
-	if launched or finished or not _is_gravity_target(path) or not GameState.item_fits(item, get_node(path)):
+	if launched or finished or not _is_item_target(path) or not GameState.item_fits(item, get_node(path)):
 		return false
 	if not GameState.arm_item(stage_id, path, item):
 		return false
@@ -204,9 +230,10 @@ func disarm_item(path: String) -> void:
 	_rebuild_item_mult()
 
 
-func _is_gravity_target(path: String) -> bool:
+## 아이템을 걸 수 있는 노드인가: 중력원 또는 item_target(가스 구름, T42). 종류별 규칙은 GameState.item_fits.
+func _is_item_target(path: String) -> bool:
 	var n := get_node_or_null(path)
-	return n != null and n.is_in_group(Gravity.GROUP)
+	return n != null and (n.is_in_group(Gravity.GROUP) or n.is_in_group(ITEM_TARGET_GROUP))
 
 
 ## 배율 표를 다시 만들고, 능력 행성의 ability_on을 건 아이템에 맞춘다(T36 능력 무효: 아이템이 껐던 것을 다시 켜고
@@ -218,7 +245,7 @@ func _rebuild_item_mult() -> void:
 			n.set("ability_on", true)
 	_ability_off_nodes = []
 	for p in items:
-		if _is_gravity_target(p) and GameState.item_fits(items[p], get_node(p)):
+		if _is_item_target(p) and GameState.item_fits(items[p], get_node(p)):
 			var n := get_node(p)
 			_item_mult[n] = GameState.item_mult(items[p])
 			if items[p] == "ability_off":

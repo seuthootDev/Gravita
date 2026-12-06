@@ -61,6 +61,10 @@ const ICE_DRAG := 0.6
 const HEAT_MARGIN := 80.0
 const HEAT_RATE := 0.6
 const HEAT_COOL := 0.3
+## 자기장(T42, 단원 4): 영역(몸체 + MAG_MARGIN) 안이면 매 프레임 속도를 spin × MAG_TURN × DT 라디안 돌린다
+## (속력 그대로, spin 1 = 화면에서 시계, −1 = 반시계). 여러 영역이 겹치면 각을 더한다.
+const MAG_MARGIN := 90.0
+const MAG_TURN := 1.2
 
 
 static func hitbox(body_radius: float) -> float:

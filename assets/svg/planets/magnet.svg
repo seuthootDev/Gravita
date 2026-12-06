@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: magnet (자기장 행성, T42), 256x256, 원점=중심, 몸체 반경 R=112. 남색 금속 몸체 + 위(붉은)·아래(파란) 극 + 극을 잇는 노란 자기력선 -->
+<defs>
+<radialGradient id="b" cx="0.4" cy="0.36" r="0.8"><stop offset="0" stop-color="#7A88C8"/><stop offset="0.5" stop-color="#3B4580"/><stop offset="1" stop-color="#1A1F45"/></radialGradient>
+<clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#FFF27A" fill-opacity="0.07"/>
+<circle cx="128" cy="128" r="119" fill="#FFF27A" fill-opacity="0.12"/>
+<circle cx="128" cy="128" r="112" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<ellipse cx="128" cy="22" rx="62" ry="26" fill="#FF6A6A"/>
+<ellipse cx="128" cy="234" rx="62" ry="26" fill="#4FA8FF"/>
+<g stroke="#FFF27A" stroke-width="5" stroke-linecap="round" fill="none" stroke-opacity="0.95">
+<path d="M128 40 C 78 70, 78 186, 128 216"/>
+<path d="M128 40 C 178 70, 178 186, 128 216"/>
+</g>
+<g stroke="#FFF27A" stroke-width="4" stroke-linecap="round" fill="none" stroke-opacity="0.7">
+<path d="M128 40 C 40 64, 40 192, 128 216"/>
+<path d="M128 40 C 216 64, 216 192, 128 216"/>
+</g>
+<g stroke="#FFF27A" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.45">
+<path d="M128 40 C 10 56, 10 200, 128 216"/>
+<path d="M128 40 C 246 56, 246 200, 128 216"/>
+</g>
+<path d="M203.2 45 A112 112 0 1 1 32.8 187 A112 112 0 0 0 203.2 45 Z" fill="#0B1020" fill-opacity="0.35"/>
+</g>
+<circle cx="128" cy="128" r="110" fill="none" stroke="#A9B4F0" stroke-width="2" stroke-opacity="0.6"/>
+</svg>

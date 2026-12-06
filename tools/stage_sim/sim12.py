@@ -1,3 +1,7 @@
+# T42 단원 4: planets 항목 ab='mag'(+ spin=1 시계 / -1 반시계, 화면 y 아래 기준) = 영역(몸체 + MAG_MARGIN) 안이면
+#  속도를 (영역 spin 합)*MAG_TURN*DT 라디안 회전(속력 그대로) + rot = 속도 방향. clouds=[dict(p=(x,y), r=반경)] = 물리 없음,
+#  중심 거리 < r인 프레임을 cloud_f로 센다(엔진 StageBase.cloud_frames). ability_on=False면 둘 다 꺼진다.
+#  능력 순서: 서리 → 자기장 → 열 → 구름 (엔진 StageBase._apply_abilities와 같음). mag_f = 자기장 영역 안 프레임.
 # T30 단원 3 시뮬 = sim11 + 능력 행성(엔진 AbilityPlanet.gd + StageBase._apply_abilities와 같은 식).
 #  planets 항목에 ab='ice'|'fire' (중력·충돌은 그대로 등급 행성). ability_on=False면 능력만 끈다.
 #  얼음: 우주선 중심이 (몸체 + FROST_MARGIN) 안인 얼음 행성이 하나라도 있으면 v *= 1 - ICE_DRAG*DT (프레임당 한 번).
@@ -14,6 +18,7 @@ from sim9 import PLANET, DT, TH, REACH, HULL_R, HULL_HALF, HULL_OFF, HB, AST_R, 
 from sim10 import WH_R
 PULSAR = (18, 260, 9.0e6, 60)
 FROST_MARGIN = 60.0; ICE_DRAG = 0.6; HEAT_MARGIN = 80.0; HEAT_RATE = 0.6; HEAT_COOL = 0.3
+MAG_MARGIN = 90.0; MAG_TURN = 1.2
 REF_HALF = 4.0; REF_DAMP = 0.9; CH_R = 20.0; CH_RATIO = 0.3
 
 
@@ -79,8 +84,9 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     got = np.zeros(n, bool); peak = np.zeros(n); launched = False; tr = []
     cool = np.zeros((len(W), n), int); pend = np.full(n, -1); warped = np.zeros(n, int)
     charged = np.zeros((len(CH), n), bool); bounces = np.zeros(n, int); charge_f = np.full(n, -1)
-    AB = [(p['p'][0], p['p'][1], PLANET[p['cls']][0], p['ab']) for p in lay.get('planets', []) if p.get('ab')] if ability_on else []
-    heat = np.zeros(n); peak_heat = np.zeros(n); frost_f = np.zeros(n, int)
+    AB = [(p['p'][0], p['p'][1], PLANET[p['cls']][0], p['ab'], p.get('spin', 1)) for p in lay.get('planets', []) if p.get('ab')] if ability_on else []
+    CL = lay.get('clouds', []) if ability_on else []
+    heat = np.zeros(n); peak_heat = np.zeros(n); frost_f = np.zeros(n, int); mag_f = np.zeros(n, int); cloud_f = np.zeros(n, int)
     for f in range(maxf):
         act = res == 0
         if not act.any(): break
@@ -109,16 +115,27 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
             charged[j] |= hit; fuel = np.where(hit, np.minimum(fuel0, fuel + fuel0*CH_RATIO), fuel)
             charge_f = np.where(hit, f, charge_f)
         if AB:
-            inF = np.zeros(n, bool); inH = np.zeros(n, bool)
-            for (px, py, b, ab) in AB:
+            inF = np.zeros(n, bool); inH = np.zeros(n, bool); inM = np.zeros(n, bool); turn = np.zeros(n)
+            for (px, py, b, ab, spin) in AB:
                 d = np.hypot(x-px, y-py)
                 if ab == 'ice': inF |= d < b + FROST_MARGIN
-                else: inH |= d < b + HEAT_MARGIN
+                elif ab == 'fire': inH |= d < b + HEAT_MARGIN
+                else:
+                    z = d < b + MAG_MARGIN; inM |= z; turn += np.where(z, spin, 0)
             inF &= act; frost_f += inF
             k = np.where(inF, 1 - ICE_DRAG*DT, 1.0); vx = vx*k; vy = vy*k
+            inM &= act; mag_f += inM
+            th = turn*MAG_TURN*DT; tm = act & (turn != 0); c_ = np.cos(th); s_ = np.sin(th)
+            nvx = vx*c_ - vy*s_; nvy = vx*s_ + vy*c_
+            vx = np.where(tm, nvx, vx); vy = np.where(tm, nvy, vy)
+            rot = np.where(tm & (vx*vx+vy*vy > 1), np.arctan2(vy, vx), rot)
             if any(a[3] == 'fire' for a in AB):
                 heat = np.where(act, np.clip(heat + np.where(inH, HEAT_RATE*DT, -HEAT_COOL*DT), 0, 1), heat)
                 peak_heat = np.maximum(peak_heat, heat)
+        if CL:
+            hid = np.zeros(n, bool)
+            for cl in CL: hid |= np.hypot(x-cl['p'][0], y-cl['p'][1]) < cl['r']
+            cloud_f += act & hid
         cool = np.maximum(0, cool - 1)
         for j, w in enumerate(W):
             hit = act & (pend == j); q = W[w['partner']]['p']
@@ -145,4 +162,4 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                 x = np.where(hit, q[0]+w['off'][0], x); y = np.where(hit, q[1]+w['off'][1], y)
         if trace: tr.append((x.copy(), y.copy(), vx.copy(), vy.copy(), fuel.copy()))
     return dict(res=res, fr=fr, used=1-fuel/fuel0, fuel=fuel, got=got, peak=peak, tr=tr, warped=warped,
-                bounces=bounces, charge_f=charge_f, heat=heat, peak_heat=peak_heat, frost_f=frost_f)
+                bounces=bounces, charge_f=charge_f, heat=heat, peak_heat=peak_heat, frost_f=frost_f, mag_f=mag_f, cloud_f=cloud_f)

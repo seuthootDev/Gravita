@@ -16,6 +16,9 @@ var fuel_remaining := 10.0
 @onready var reach: Area2D = $Reach
 
 var accel_external := Vector2.ZERO
+## 가스 구름 안(T42): 선체·불꽃·전기 불꽃을 숨긴다(보이기만, set_cloaked).
+var cloaked := false
+var _sparks: Node2D = null
 var _booster_base_scale := Vector2.ONE
 
 
@@ -97,7 +100,7 @@ func sim_step(dt: float, thrust_requested: bool, frame: int) -> void:
 
 
 func _update_booster(on: bool, frame: int) -> void:
-	booster_sprite.visible = on
+	booster_sprite.visible = on and not cloaked
 	if on:
 		# 물리 프레임 기반 깜빡임(결정적).
 		var k := 1.0 + 0.12 * sin(frame * 1.7) + 0.06 * sin(frame * 4.3)
@@ -110,11 +113,33 @@ func stop_booster() -> void:
 
 
 ## 능력 행성 연출(T30, 보이기만): 서리 영역 안이면 선체가 하늘빛으로 밝아지고, 열이 오를수록 붉어진다.
-func show_ability(frost: bool, heat: float) -> void:
+## T42: 자기장 영역 안이면 선체 둘레에 전기 불꽃(MagSparks, frame 기준).
+func show_ability(frost: bool, heat: float, mag := false, frame := 0) -> void:
 	var c := Color.WHITE.lerp(Color(1.0, 0.32, 0.22), clampf(heat, 0.0, 1.0) * 0.85)
 	if frost:
 		c = c * Color(0.8, 1.1, 1.35)
 	$ShipSprite.modulate = c
+	if mag and _sparks == null:
+		_sparks = Node2D.new()
+		_sparks.set_script(preload("res://scenes/objects/ship/MagSparks.gd"))
+		_sparks.z_index = 1
+		add_child(_sparks)
+	if _sparks:
+		_sparks.visible = mag and not cloaked
+		if mag:
+			_sparks.frame = frame
+
+
+## 가스 구름(T42): 안에 있는 동안 선체·불꽃·전기 불꽃을 숨긴다. 판정·물리와 무관.
+func set_cloaked(on: bool) -> void:
+	if cloaked == on:
+		return
+	cloaked = on
+	$ShipSprite.visible = not on
+	if on:
+		booster_sprite.visible = false
+		if _sparks:
+			_sparks.visible = false
 
 
 ## 과열 폭발(T30): 선체를 숨기고 폭발 연출을 붙인다. 결과가 난 뒤에만 부른다.

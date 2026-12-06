@@ -235,9 +235,10 @@ func has_any_item() -> bool:
 func item_fits(item: String, node: Node) -> bool:
 	if not ITEMS.has(item) or node == null:
 		return false
+	# T42: 능력 무효는 능력 행성(얼음·화염·자기장)과 가스 구름(is_ability_object), 그 밖의 아이템은 중력원만.
 	if ITEMS[item].get("target", "") == "ability":
-		return node.has_method("is_ice")
-	return true
+		return node.has_method("is_ability_object")
+	return node.is_in_group(Gravity.GROUP)
 
 
 func item_mult(item: String) -> float:
