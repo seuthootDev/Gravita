@@ -213,19 +213,28 @@ func _check_delayed_launch() -> void:
 			r["res"] = "WIN star=%s" % sc
 			r["fuel"] = f)
 		st.stage_failed.connect(func(why: String) -> void: r["res"] = "FAIL(%s)" % why)
-		var ast_before := Vector2.ZERO
+		# T48(BACKLOG [T22]·[T42]): _wait_scene이 돌아올 때 이미 frame delay+1을 지났을 수 있다(fps 의존) →
+		# 출발 뒤 프레임 오프셋(frame − delay)마다 소행성 위치를 모아, 두 실행에 공통인 가장 이른 오프셋에서 비교한다.
+		var ast := {}
 		while r["res"] == "" and st.frame < 7200 + delay:
 			await get_tree().physics_frame
-			if st.frame == delay + 1:
-				ast_before = (st.get_node("Asteroid") as Node2D).global_position
+			var off: int = st.frame - delay
+			if off >= 1 and off <= 60:
+				ast[off] = (st.get_node("Asteroid") as Node2D).global_position
 		r.frames = st.frame - delay
-		r.ast = ast_before
+		r.ast = ast
 		runs.append(r)
-		print("[FLOW] stage3 delay=%d %s frames=%d fuel_left=%.3f asteroid_at_launch=%s" % [delay, r.res, r.frames, r.fuel, ast_before])
+		var first: int = ast.keys().min() if not ast.is_empty() else -1
+		print("[FLOW] stage3 delay=%d %s frames=%d fuel_left=%.3f asteroid_at_launch+%d=%s" % [delay, r.res, r.frames, r.fuel, first, ast.get(first, Vector2.ZERO)])
 	GameState.replay_mode = false
+	var same_ast := false
+	for off in range(1, 61):
+		if runs[0].ast.has(off) and runs[1].ast.has(off):
+			same_ast = (runs[0].ast[off] as Vector2).is_equal_approx(runs[1].ast[off])
+			break
 	_check("stage3: launch one period later == launch at once (same asteroid phase)", runs[0].res == "WIN star=true"
 		and runs[1].res == runs[0].res and runs[1].frames == runs[0].frames and is_equal_approx(runs[1].fuel, runs[0].fuel)
-		and runs[1].ast.is_equal_approx(runs[0].ast))
+		and same_ast)
 	_check("stage3: launch at bad phase hits asteroid", runs[2].res == "FAIL(HAZARD)")
 
 
@@ -707,9 +716,18 @@ func _check_big_map() -> void:
 		_wheel(scr, MOUSE_BUTTON_WHEEL_UP)
 		await get_tree().process_frame
 	await get_tree().process_frame
+	_check("bigmap: wheel zooms in, stops at 1.0", is_equal_approx(cam.zoom.x, 1.0))
+	# 마우스 아래 점 유지: 맵 높이가 보이는 높이보다 작으면(낮은 배율) 세로는 가운데로 묶이므로, 묶이지 않는 배율에서 본다.
+	scr = st.get_viewport().get_canvas_transform() * planet.global_position
+	_wheel(scr, MOUSE_BUTTON_WHEEL_DOWN)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	var scr2: Vector2 = st.get_viewport().get_canvas_transform() * planet.global_position
-	print("[FLOW] bigmap: wheel zoom=%.3f planet screen %s -> %s" % [cam.zoom.x, scr, scr2])
-	_check("bigmap: wheel zooms to 1.0 max, point under mouse kept", is_equal_approx(cam.zoom.x, 1.0) and scr2.distance_to(scr) < 2.0)
+	print("[FLOW] bigmap: wheel out zoom=%.3f planet screen %s -> %s" % [cam.zoom.x, scr, scr2])
+	_check("bigmap: wheel keeps the point under the mouse", is_equal_approx(cam.zoom.x, 1.0 / StageCamera.ZOOM_STEP) and scr2.distance_to(scr) < 1.0)
+	_wheel(scr2, MOUSE_BUTTON_WHEEL_UP)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	# 확대 상태에서 클릭 걸기(T48 수용 기준): 강화 선택 → Planet 클릭.
 	hud._item_buttons["gravity_up"].pressed.emit()
 	await get_tree().process_frame
