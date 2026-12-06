@@ -71,5 +71,5 @@ func _draw() -> void:
 		var r := radius * (0.62 + 0.14 * sin(_t * 0.5 + i * 2.1))
 		var c := Vector2.RIGHT.rotated(a) * r
 		var pr := radius * (0.26 + 0.05 * sin(_t * 0.7 + i))
-		draw_circle(c, pr, Color(C_MIST, 0.16))
-		draw_circle(c, pr * 0.6, Color(C_MIST, 0.12))
+		draw_circle(c, pr, Color(C_MIST, 0.2))
+		draw_circle(c, pr * 0.6, Color(C_MIST, 0.14))

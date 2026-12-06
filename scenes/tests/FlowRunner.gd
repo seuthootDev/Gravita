@@ -420,7 +420,7 @@ func _check_items() -> void:
 		await get_tree().process_frame
 		await _click_world(st, st.get_node("BlackHole").global_position + Vector2(10, 0))
 		_check("unit3: ability_off refused on non-ability body, hint says why", not st.arm_item("Planet", "ability_off")
-			and not st.items.has("BlackHole") and str(hud10._hint_override).contains("얼음·화염"))
+			and not st.items.has("BlackHole") and str(hud10._hint_override).contains("능력 행성·가스 구름에만"))  # T42: 구름도 대상
 		await _tap(KEY_ESCAPE)
 	# 걸고 R → 해법 대신 [0,30]을 꽂아 실패시킨다.
 	_inject_target = "Stage10"

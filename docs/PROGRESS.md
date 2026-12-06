@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T42. 단원 4 오브젝트: 자기장 행성·가스 구름 🔍 (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T43. Stage 21 — 자기장 입문 (4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -52,7 +52,7 @@
 - [x] T39. Stage 9 "두 달" 완화 (타이밍 기준, 사람 결정 (가) 같은 L 기준) — 2026-12-06
 - [x] T40. Stage 11 "박자" 완화 (타이밍 기준, 새 배치 · 신호 "링이 꺼지면 출발") — 2026-12-06
 - [x] T41. 30칸 + 선택 화면 3페이지 🔍 — 2026-12-06
-- [ ] T42. 단원 4 오브젝트: 자기장 행성·가스 구름 🔍
+- [x] T42. 단원 4 오브젝트: 자기장 행성·가스 구름 🔍 — 2026-12-06
 - [ ] T43. Stage 21 — 자기장 입문
 - [ ] T44. Stage 22 — 자기장 방향 고르기
 - [ ] T45. Stage 23 — 가스 구름 입문
@@ -68,12 +68,12 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-06 T41 완료:** 30칸·3페이지(단원 4·5), 마지막 칸 = stage30, Stage 20 클리어 → "스테이지 선택" → 3페이지. 보상 stage25 표 + stage30 무작위 3(`GameState.unit_reward`, `reward_rng`). 선택 화면 처음 페이지는 진짜 진행도 기준(dev 해금 무시). `docs/tasks/T41-units45.md`.
-- **다음 T42 자기장 행성·가스 구름 🔍:** PLAN T42 + 설계 문서 `docs/superpowers/specs/2026-12-06-stage9-11-ease-and-units-4-5-design.md` 4절. 단원 2·3 오브젝트 방식(T23 `BodyClass` 수치 한 곳, `ship_contact`/`_apply_abilities` 순서, 테스트 씬 + `ReplayRunner.OBJECT_TESTS`, `tools/stage_sim` 복제)을 따른다. 새 SVG는 PROMPT ③-17(write_text로 import) + "에셋 선택 대기" 목록.
+- **2026-12-06 T42 완료:** 자기장 행성(`Planet_Magnet`, `AbilityPlanet` MAG + `spin` 1 시계/−1 반시계, 영역 = 몸체 + 90, 속도 회전 1.2 rad/s)·가스 구름(`GasCloud`, `radius` 안이면 우주선 숨김, 물리 없음). 능력 무효는 둘 다에 걸린다(구름은 `item_target` 그룹). `docs/tasks/T42-unit4-objects.md`.
+- **다음 T43 Stage 21 자기장 입문:** PLAN T43 + 4차 공통 기준(타이밍 기준은 "기다렸다 출발" 스테이지만). 탐색은 `sim12.run`(`planets`에 `ab='mag', spin=±1`, `clouds`, `ability_on=False` = 능력 끔). 프레임 비교는 `t30.py`/`t42.py` 주석. 단원 3 스테이지 도구(`t31r`~`t35c`) 흐름을 복제해 `t43*`로. 필수성 = 자기장 끔(`ability_on=False`)이면 WIN 0.
 - **새 스테이지 21~30을 만들 때:** `STAGES`에 항목, `SLOT_NAMES` 빈 이름 채우기. checks C8이 T43~T47·T49~T53 완료 시 해법·별 해법을 요구한다. FlowRunner는 `STAGES[-1]`을 클리어하므로 21이 생기면 그 스테이지 별 해법으로 돈다.
-- **FlowRunner restart 검사**는 `frame < 10`으로 완화(T41, 이번 frame 1). stage3 delay=1848 멈춤은 이번엔 없음.
-- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 이제 약 7분(T41: DONE 뒤 420초 제한에 걸림, exit 124) → DONE 줄로 판정, 스테이지가 늘면 `only_stage`로 나눠 돌린다(③-16). 한 스테이지만은 임시 씬(`only_stage`). FlowRunner는 에디터 `project_run(autosave=false)` 약 3분, 끝나면 선택 화면(3페이지)에 머문다.
-- **스크린샷:** 에디터 실행 직후 첫 `editor_screenshot`은 시간 초과·검은 화면이 잦다 → 한 번 더 찍는다.
+- **테스트 실행:** ReplayRunner 헤드리스는 DONE 뒤 끝나지 않는다 → 스테이지별 임시 씬(`only_stage`)을 백그라운드로 띄우고 DONE 줄이 나오면 그 pid만 kill(1스테이지 1~3초, 20개 약 1분). `taskkill /IM`은 쓰지 않는다(에디터와 이름이 같을 수 있음). FlowRunner는 에디터 `project_run(autosave=false)` 약 3분, 끝나면 선택 화면(3페이지)에 머문다. T42에서 stage3 delay=0 검사만 2회 연속 FAIL(BACKLOG [T42], 알려진 타이밍 문제), 나머지 PASS.
+- **SVG:** 디스크에 쓰지 말고 처음부터 `filesystem_manage(write_text)`로 쓴다(같은 내용 재기록은 import 안 됨 → C11 실패, BACKLOG [T42]).
+- **스크린샷:** 에디터 실행 직후 첫 `editor_screenshot`은 시간 초과·검은 화면이 잦다 → 한 번 더 찍는다. 비행 중 장면은 임시 씬에서 `replay_mode=true`로 테스트 씬을 띄우고 원하는 frame에 `process_mode = DISABLED`로 멈춰 찍었다(T42).
 - 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -87,6 +87,8 @@
 - [T29] `assets/svg/ui/item_gravity_off.svg`, `item_gravity_invert.svg` — 아이템 아이콘(제거: 회색 배지 + 사선, 역중력: 분홍 배지 + 뻗어 나가는 화살표). 색은 `GameState.ITEMS`
 - [T30] `assets/svg/planets/frost.svg`, `blaze.svg` — 얼음·화염 능력 행성(`Planet_Frost`·`Planet_Blaze`). frost = 눈송이 마크 + 결정 면, blaze = 밝게 빛나는 띠 + 불꽃 혀. 영역 링·결정·불씨는 코드
 - [T36] `assets/svg/ui/item_ability_off.svg` — 능력 무효 아이템 아이콘(라임 배지 + 행성 + 눈송이·불꽃 + 사선). 색은 `GameState.ITEMS`
+- [T42] `assets/svg/planets/magnet.svg` — 자기장 행성(`Planet_Magnet`). 남색 금속 몸체 + 붉은·파란 극 + 노란 자기력선. 영역의 도는 화살 호·전기 불꽃은 코드
+- [T42] `assets/svg/space/gas_cloud.svg` — 가스 구름(`GasCloud`). 가장자리가 투명으로 사라지는 보라-회색 안개 덩어리. 흐르는 안개는 코드
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
@@ -117,3 +119,6 @@
 - [T30] 과열 폭발 연출(`HeatBurst`)이 실패 패널에 가려질 수 있다(패널이 바로 뜸, 문구가 원인을 말함). 3차 마감 QA(T37)에서 체감 확인, 필요하면 HEAT일 때만 패널을 0.5초 늦춘다.
 - [T34] Stage 19 길이 창이 A마다 5~8프레임(약 0.1초)으로 좁다(A 12~48은 끝까지 꾹 = WIN이라 기본 길은 쉬움). 별은 A 52~80 × 길이 1~10프레임. 3차 마감 QA(T37)에서 체감 확인(넓히려면 Goal 자리·연료 조정).
 - [T35] Stage 20은 출발 뒤 0.2초 안(A 2~12)에 밀기 시작해야 한다(늦으면 맵 밖, A 0 끝까지 꾹은 얼음 행성 충돌). 또 화염을 한 바퀴 더 버티고(열 ~95%) 위로 넘어가는 늦은 갈래(A 115~135, 길이 창 1~3프레임)는 얼음 없이 닿는다. 3차 마감 QA(T37)에서 체감 확인(넓히려면 연료·얼음 자리 재탐색 `t35sw`).
+- [T42] SVG를 디스크에 먼저 쓴 뒤 같은 내용을 `write_text`하면, 에디터가 이미 그 내용을 import했을 때(예: 게임 정지 시 스캔) 다시 import하지 않고 SVG 시각만 새로워져 C11이 실패한다. 다시 나오면 PROMPT ③-17을 "디스크에 쓰지 말고 처음부터 write_text"로 바꾼다.
+- [T42] 구름에 건 능력 무효 표시(ItemMark 링 = radius + 9, 아이템 바 커서)는 준비 단계 화면으로 아직 안 봤다 → T45(가스 구름 입문)에서 스크린샷 확인.
+- [T42] FlowRunner "stage3: launch one period later == launch at once"가 에디터 실행 2번 모두 FAIL(`delay=0 asteroid_at_launch=(0,0)`, WIN 프레임·연료는 같음). 원인: `_check_delayed_launch`가 `st.frame == delay + 1`일 때만 소행성 위치를 잡는데, `_wait_scene`이 돌아올 때 이미 frame 1을 지나면 (0,0)으로 남는다(BACKLOG [T22]와 같은 fps 의존, 3번째). T42 변경은 이 경로를 건드리지 않는다. 다음 QA(T55 또는 FlowRunner를 손보는 태스크)에서 `>=` 첫 프레임 + 그 frame의 소행성 위치를 두 실행이 같은 frame 오프셋으로 비교하게 고친다.

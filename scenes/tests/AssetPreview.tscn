@@ -30,6 +30,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/charger_empty.svg" id="t23_charger_empty"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/frost.svg" id="t30_frost"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/blaze.svg" id="t30_blaze"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/magnet.svg" id="t42_magnet"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/gas_cloud.svg" id="t42_cloud"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -181,3 +183,13 @@ texture = ExtResource("t30_frost")
 position = Vector2(760, 420)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("t30_blaze")
+
+[node name="magnet" type="Sprite2D" parent="."]
+position = Vector2(880, 420)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t42_magnet")
+
+[node name="gas_cloud" type="Sprite2D" parent="."]
+position = Vector2(1010, 420)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("t42_cloud")
