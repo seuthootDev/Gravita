@@ -87,6 +87,14 @@ func _ready() -> void:
 	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
 	if GameState.UNIT_REWARDS.has(last_id):
 		_check("%s clear: unit reward notice (last_reward)" % last_id, GameState.last_reward == GameState.UNIT_REWARDS[last_id])
+		var got := true
+		for item in GameState.UNIT_REWARDS[last_id]:
+			got = got and GameState.item_count(item) == GameState.UNIT_REWARDS[last_id][item]
+		_check("%s clear: reward added to inventory" % last_id, got)
+		# T47: 아래 아이템 검사(_check_items)는 빈 인벤토리에서 시작한다 → 마지막 칸 보상을 지운다(받은 적 없는 상태로).
+		if GameState._cfg.has_section(GameState.INVENTORY_SECTION):
+			GameState._cfg.erase_section(GameState.INVENTORY_SECTION)
+		GameState._cfg.save(GameState.SAVE_PATH)
 	if last_id == "stage15":
 		_check("stage15 first clear reward off=2 invert=1 (T29)", GameState.item_count("gravity_off") == 2
 			and GameState.item_count("gravity_invert") == 1 and GameState.shown_items() == ["gravity_off", "gravity_invert"])

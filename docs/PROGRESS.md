@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T47. Stage 25 — 단원 4 마무리 (자기장 + 구름, 첫 클리어 보상) (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T48. 큰 맵 카메라 (준비 단계 둘러보기) 🔍 (4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -57,7 +57,7 @@
 - [x] T44. Stage 22 — 방향 고르기 (큰 반시계 자기장이 감고 작은 시계 자기장이 되돌림) — 2026-12-07
 - [x] T45. Stage 23 — 눈 감고 밀기 (가스 구름 입문: 구름 안에서 밀기 시작 또는 손 떼기) — 2026-12-07
 - [x] T46. Stage 24 — 튕겨 넘기 (반사판에 튕겨 반시계 자기장 행성 위를 넘는다) — 2026-12-07
-- [ ] T47. Stage 25 — 단원 4 마무리
+- [x] T47. Stage 25 — 안개 속 휘기 (구름 안에서 밀고 시계 자기장이 행성 아래 스침 길을 만든다, 단원 4 마무리) — 2026-12-07
 - [ ] T48. 큰 맵 카메라 (준비 단계 둘러보기) 🔍
 - [ ] T49. Stage 26 — 큰 맵 조합
 - [ ] T50. Stage 27 — 큰 맵 조합
@@ -68,12 +68,11 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-07 T46 완료:** Stage 24 "튕겨 넘기" = 자기장 행성 Medium(880,238) spin −1 + 반사판 (652,358) rot 2.76 len 160, 출발 (149,361)→(161,−1), 연료 0.7초. 판에 튕겨 행성 위를 넘어 Goal(1008,144). 자기장·판·행성 하나라도 끄면 WIN 0. `docs/stages/stage24.md` "구현 결과".
-- **다음 T47 Stage 25 자기장 + 구름(단원 4 마무리):** PLAN T43~T47 표 + 4차 공통 기준(구름 = "구름 밖 결정 WIN 0", 자기장 끄면 실패). `sim12`에 `planets` ab='mag' + `clouds` 함께. 구름 탐색은 `t45r`/`t45g`/`t45goal`, 자기장 + 오브젝트는 `t46r`(행성 제거 거름). 보상(능력 무효 2·중력 강화 1·중력 제거 1)은 T41에서 `UNIT_REWARDS`에 이미 있음 → FlowRunner `STAGES[-1]` = stage25 클리어 패널에 "단원 보상" 줄이 뜨는지 확인.
-- **탐색 팁:** 칸 지도 점수는 "행성 제거(중력·자기장 끔)" 와 "끝까지 꾹 아닌 WIN"을 꼭 본다(T46 첫 판 1등이 행성 없이 닿았다). Goal 자리 훑기는 `t34goal "<lay>" 200 20 brake`(저연료 벌점).
-- **헤드리스 리플레이(T46 새 방법):** ReplayRunner를 상속한 임시 `.gd`가 `OS.get_cmdline_user_args()`로 `only_stage`를 받고 `await super._ready()` 뒤 `get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp_q.tscn -- stage7`이 스스로 끝난다. bash `&` 12개씩 두 번 + `wait`(25개 약 2분), kill 불필요. 필수성 케이스는 같은 스크립트에 `_run(P, false, {"thrust", "launch_frame", "props", "remove"})`.
-- **FlowRunner:** `STAGES[-1]` = stage24. T46 첫 실행 stage3 delay=0 FAIL(5번째, BACKLOG [T42]) 외 전부 PASS, 재실행 `DONE ok=true`(stage24 별 해법 → "스테이지 선택" → 3페이지).
-- **스크린샷:** 임시 씬은 `filesystem_manage(write_text)`로 만들면 `project_run`이 바로 연다. 첫 `editor_screenshot`은 시간 초과가 잦다 → 다시 찍는다. 비행 장면은 `replay_mode=true` + frame에서 `process_mode = DISABLED`.
+- **2026-12-07 T47 완료:** Stage 25 "안개 속 휘기" = 자기장 행성 Medium(488,377) spin +1 + 구름 (256,371) r110, 출발 (125,253)→(62,56), 연료 0.8초. 구름 안에서 밀고 시계 자기장이 행성 아래 스침 길을 만들어 Goal(984,336). 구름 밖 결정 WIN 0, 자기장 끔·행성 제거·중력 끔 WIN 0. `docs/stages/stage25.md` "구현 결과". 단원 4(21~25) 끝.
+- **다음 T48 큰 맵 카메라(준비 단계 둘러보기) 🔍:** PLAN T48 절 + 설계 `docs/superpowers/specs/2026-12-06-stage9-11-ease-and-units-4-5-design.md`. 코드 태스크 → ARCHITECTURE 전체를 읽는다. 카메라는 sim_time 규칙(③-6)과 리플레이 결정성을 깨면 안 된다(화면만 움직이고 물리 좌표는 그대로). 리플레이 1~25 그대로 + 스크린샷 자체 리뷰.
+- **헤드리스 리플레이:** ReplayRunner를 상속한 임시 `.gd`가 `OS.get_cmdline_user_args()`로 `only_stage`를 받고 `await super._ready()` 뒤 `get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp_q.tscn -- stage7`. bash `&` 13개 + 12개 두 번 + `wait`(26개 약 3분). 필수성 케이스는 같은 스크립트에 `_run(P, false, {"thrust", "launch_frame", "ability_off"/"remove"})`.
+- **FlowRunner:** `STAGES[-1]` = stage25. 첫 실행은 stage25 보상이 인벤토리에 남아 뒤 아이템 검사 14개 FAIL → 보상 확인 뒤 인벤토리 절을 지우게 고침(ARCHITECTURE) → 재실행 `DONE ok=true`(stage3 위상 검사도 PASS, 단원 보상 줄 PASS). T48 이후 `STAGES[-1]` = stage26+면 이 분기는 안 돈다.
+- **스크린샷:** 임시 씬은 `filesystem_manage(write_text)`로 만들면 `project_run`이 바로 연다. 첫 `editor_screenshot`은 검은 화면·시간 초과가 잦다 → 다시 찍는다. 비행 장면은 `replay_mode=true` + frame에서 `process_mode = DISABLED`.
 - **SVG:** 디스크에 쓰지 말고 처음부터 `filesystem_manage(write_text)`(BACKLOG [T42]).
 - 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -128,3 +127,4 @@
 - [T45] Stage 23 기본 해법 길이 창이 A마다 13~22프레임(0.2~0.37초)이고, 구름 안이라 손 뗄 때를 연료 바로만 본다. 4차 마감 QA(T55)에서 사람 확인 목록에 "Stage 23 구름 안에서 얼마나 밀지 감이 오는지(연료 바 % 안내가 필요한지)".
 - [T46] FlowRunner "stage3: launch one period later == launch at once"가 첫 실행에서 또 FAIL(`delay=0 asteroid_at_launch=(0,0)`, 5번째), 재실행 PASS·`ok=true`. T55 QA에서 [T42] 처방대로 고친다.
 - [T46] Stage 24 별 창이 A마다 길이 2~7프레임(대개 31~38)으로 좁고, 기본 창도 길이 약 34~42(6~8프레임 + 끝까지 꾹)라 "끝까지 꾹"이 가장 쉬운 답이다. 4차 마감 QA(T55)에서 사람 확인 목록에 "Stage 24 판에 튕긴 뒤 자기장이 들어 올리는 게 보이는지".
+- [T47] Stage 25 별 창이 A마다 길이 1~3프레임(가장 짧은 WIN 쪽, A 120 근처만 7)으로 좁다. 기본 창은 A 0~130 × 7~9프레임. 또 능력 무효를 자기장에 걸면 기본 해법이 행성 둘레를 영원히 돈다(실패 없이 R). 4차 마감 QA(T55)에서 사람 확인 목록에 "Stage 25 별이 너무 어려운지".
