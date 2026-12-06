@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** BLOCKED: T39 Stage 9 완화 — 두 번 탐색해도 "출발 창 ≥ 90 + 두 달 모두 필요(어느 L에서도)"를 함께 못 맞춤(최대 56). 사람이 `docs/stages/stage9.md` "T39 BLOCKED"의 (가)/(나)/(다) 중 하나를 INBOX에 적어 주세요(추천 (가))  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** T39. Stage 9 "두 달" 완화 (타이밍 기준, 4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
@@ -68,15 +68,15 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-06 T38 완료(플레이 기록):** `progress.cfg` 스테이지 절에 `attempts`·`play_seconds`·`first_clear_*`, 표 = `python tools/playstats.py`(`docs/tasks/T38-playstats.md`). FlowRunner `_check_stats`(Stage 4) 추가, ReplayRunner 1~20 `objects_ok=true` 그대로.
-- **다음 T39 Stage 9 완화:** PLAN "4차 스테이지 공통 수용 기준" 타이밍 기준(출발 창 ≥ 90프레임, 별 ≥ 30) + 설계 2절. 두 번 탐색해도 미달이면 BLOCKED + `loop/STOP` + `docs/stages/stage9.md`에 후보(PLAN T39 안전장치). 탐색 시뮬은 `sim9m`(T17 재설계, ARCHITECTURE "솔루션 리플레이").
-- **INBOX 4차 지시는 T55까지 체크포인트 없이 진행한다(T39·T40 안전장치 BLOCKED만 예외).** 지시 항목은 "처리됨"으로 옮겼다.
+- **2026-12-06 T39 BLOCKED(PLAN T39 안전장치):** 씬·해법은 안 바꿨다(Stage 9 지금 창 18프레임). 1차 `t39s`(360배치) 1위는 검증에서 탈락, 2차 `t39s2`(540배치) 통과 0. 막힌 이유 = "달 하나 지우면 어느 L에서도 실패"와 창 ≥ 90이 부딪힘(진단 `t39d`·`t39k`, 기준 그대로 최대 56).
+- **사람 답을 기다린다:** `docs/stages/stage9.md` "T39 BLOCKED" (가) 같은 L 기준 필수성(추천, `t39r` 측정 창 208 후보 있음) / (나) 창 기준 60 / (다) 달 하나 + 정지 천체. INBOX 답이 오면 그대로 T39를 다시 한다.
+- **재개 방법(가):** `t39s2.score`의 달 끔 검사를 `t39r`처럼 같은 L 격자(`G &= ~Hk.any(1)`)로 바꾸고, 후보 `{"v0":[69,-5],"fuel":1.7,...}` Goal (800,520)부터 `t39.table`(1프레임 격자)로 다시 잰다 → 창을 L≈200으로 당김(`phase += w·Δ/60`, `t39a.shifted`) → 씬 반영 → 별(창 ≥ 30) → 리플레이 1~20.
+- 탐색 도구: `t39.py`(창 재는 법 = 4차 타이밍 기준), `t39s2.py`(배치 탐색, 1배치 약 3초, 6병렬 × 90 ≈ 4.5분), `t39a.py`(후보 분석). 배경 프로세스 완료 대기는 `run_in_background` 알림으로(python 프로세스 수로 기다리면 MCP 서버 때문에 안 끝난다).
+- **T40(Stage 11)은 T39 결정 뒤**에 한다(같은 안전장치, 필수성 해석이 같을 수 있다).
 - **프레임 비교:** Goal WIN = 시뮬 fr, 몸 충돌 = fr + 1, MAP_OUT·HEAT = fr − 1.
-- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)·아이템 바(x≈688~1128, y≈480~562)·왼쪽 아래 안내 줄(y≈590~610, x 20~380)에 안 걸리게. HUD x<370, y<100(화염 있으면 y<130)에 출발·행성 금지.
-- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 약 4~5분 → `timeout 420` + 백그라운드(결과 파일), 마지막 줄 `objects_ok=` 확인. FlowRunner는 에디터 `project_run(autosave=false)` 약 3분. "restart: back to prep at frame 0"은 fps에 따라 가끔 FAIL(BACKLOG T22) → 다시 돌린다.
-- **스크린샷 요령:** 임시 씬(`scenes/tests/_tmp/`)이 원하는 상태를 만든 뒤 → `.gd`를 `filesystem_manage(write_text)` → `project_run(autosave=false)` → 몇 초 기다린 뒤 찍는다. 임시 씬은 지운다.
-- **진행도 파일은 FlowRunner 시험 상태**(`%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`, 플레이 기록도 시험 값). 사람 플레이 전 지운다(T55 확인 목록에 적기).
-- 해법: 각 `docs/stages/stageN.md` "해법"(Stage 11~20 요약은 T37 문서). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **배치 함정:** 영향권 점선이 "출발" 패널(x 690~1128, y 570~632)·아이템 바(x≈688~1128, y≈480~562)·왼쪽 아래 안내 줄(y≈590~610, x 20~380)에 안 걸리게. HUD x<370, y<100에 출발·행성 금지.
+- **테스트 실행:** ReplayRunner 콘솔 exe 헤드리스(`--headless --fixed-fps 60`) 약 4~5분 → `timeout 420` + 백그라운드. FlowRunner는 에디터 `project_run(autosave=false)` 약 3분.
+- 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - [T18] `assets/svg/space/wormhole_amber.svg` — Stage 10 두 번째 웜홀 쌍(주황, `wormhole.svg`와 같은 모양). 빨강은 "들어가면 실패"가 그림으로 드러나 피했다
