@@ -15,24 +15,24 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage11"
 display_name = "Stage 11 — 박자"
-fuel_seconds = 1.5
+fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(96, 164)
-launch_frame = 96
-star_solution_thrust = PackedInt32Array(116, 196)
-star_launch_frame = 116
+solution_thrust = PackedInt32Array(160, 216)
+launch_frame = 160
+star_solution_thrust = PackedInt32Array(96, 153)
+star_launch_frame = 96
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(175, 363)
-initial_velocity = Vector2(46, -7)
+position = Vector2(248, 141)
+initial_velocity = Vector2(50, -10)
 
 [node name="Pulsar" parent="." instance=ExtResource("3")]
-position = Vector2(588, 228)
-on_seconds = 1.0
-off_seconds = 1.5
+position = Vector2(681, 249)
+on_seconds = 2.5
+off_seconds = 2.0
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(940, 180)
+position = Vector2(696, 360)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -43,7 +43,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(748, 284)
+position = Vector2(800, 312)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

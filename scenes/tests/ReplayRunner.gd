@@ -17,7 +17,7 @@ const ITEM_TESTS: Array[Dictionary] = [
 		"expect_base": "FAIL(MAP_OUT)", "expect_item": "WIN"},
 	# T29: 기본 해법(WIN)에 걸면 길이 무너진다 — 펄서 제거(늘 꺼짐) / 행성 역중력 / 펄서 역중력.
 	# (거친 후보 58개 중 "걸어야 WIN"은 없었다: 11 펄서·12 행성·15 행성, 바로 출발 후 추진 0~110프레임.)
-	{"stage": "stage11", "items": {"Pulsar": "gravity_off"}, "thrust": [96, 164], "launch_frame": 96,
+	{"stage": "stage11", "items": {"Pulsar": "gravity_off"}, "thrust": [160, 216], "launch_frame": 160,
 		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
 	{"stage": "stage12", "items": {"Planet": "gravity_invert"}, "thrust": [30, 94], "launch_frame": 30,
 		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
