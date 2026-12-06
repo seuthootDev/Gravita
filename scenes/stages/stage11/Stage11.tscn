@@ -23,16 +23,16 @@ star_solution_thrust = PackedInt32Array(96, 153)
 star_launch_frame = 96
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(248, 141)
+position = Vector2(248, 111)
 initial_velocity = Vector2(50, -10)
 
 [node name="Pulsar" parent="." instance=ExtResource("3")]
-position = Vector2(681, 249)
+position = Vector2(681, 219)
 on_seconds = 2.5
 off_seconds = 2.0
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(696, 360)
+position = Vector2(696, 330)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -43,7 +43,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(800, 312)
+position = Vector2(800, 282)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
