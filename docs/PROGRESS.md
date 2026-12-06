@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T45. Stage 23 — 가스 구름 입문 (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T46. Stage 24 — 자기장 + 이전 오브젝트 (4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -55,7 +55,7 @@
 - [x] T42. 단원 4 오브젝트: 자기장 행성·가스 구름 🔍 — 2026-12-06
 - [x] T43. Stage 21 — 휘어 돌기 (자기장 입문) — 2026-12-07
 - [x] T44. Stage 22 — 방향 고르기 (큰 반시계 자기장이 감고 작은 시계 자기장이 되돌림) — 2026-12-07
-- [ ] T45. Stage 23 — 가스 구름 입문
+- [x] T45. Stage 23 — 눈 감고 밀기 (가스 구름 입문: 구름 안에서 밀기 시작 또는 손 떼기) — 2026-12-07
 - [ ] T46. Stage 24 — 자기장 + 이전 오브젝트
 - [ ] T47. Stage 25 — 단원 4 마무리
 - [ ] T48. 큰 맵 카메라 (준비 단계 둘러보기) 🔍
@@ -68,12 +68,12 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-07 T44 완료:** Stage 22 "방향 고르기" = 큰 L 반시계 `PlanetBig`(518,165) + 작은 S 시계 `PlanetSmall`(506,397), 그 사이로 오른쪽 비행. 큰 행성 자기장이 감아 충돌시키고, 작은 행성 영역(겹친 띠 = 회전 상쇄) 쪽으로 세게 밀어 지나야 Goal(720,218). 작은 쪽 끔 WIN 0, 큰 쪽 끔이면 짧게 민 길·방치가 새로 WIN. `docs/stages/stage22.md` "구현 결과".
-- **다음 T45 Stage 23 가스 구름 입문:** PLAN T43~T47 표 + 4차 공통 기준의 가스 구름 줄(구름 안·아래 충돌 대상 금지, 결정(추진 시작·끝)이 구름 안). BACKLOG [T42] 구름 ItemMark 준비 화면 스크린샷도 이 바퀴에서. 시뮬 `sim12` `clouds=[dict(p, r)]`·`cloud_f`, 엔진 `StageBase.cloud_frames`(T42 테스트 `t42.py`).
-- **탐색 팁(T44):** 두 행성 자기장은 궤적이 혼돈에 가깝다 → Goal을 정한 뒤 Goal 자리 훑기(끝까지 꾹 WIN 수 + 길이 창 중앙값)로 창을 넓혔다. 칸 지도 후보는 Goal 넣은 `exact` 재검이 꼭 필요(칸 지도만 믿으면 방치 WIN 배치가 1등이 됨).
-- **FlowRunner:** `STAGES[-1]` = stage22(별 해법 → "스테이지 선택" → 3페이지). T44 실행 1번 `DONE ok=true`(stage3 delay 검사도 PASS).
-- **테스트 실행:** ReplayRunner 헤드리스는 DONE 뒤 안 끝난다 → PowerShell `Start-Process`로 스테이지별 임시 씬(`only_stage`)을 동시에 띄우고 DONE을 기다린 뒤 `Get-CimInstance Win32_Process | ? CommandLine -like "*_tmp_r_*"`만 Stop-Process. 23개 동시면 objects가 140초 안에 안 끝난다 → objects는 따로. 엔진 필수성 = `extends ReplayRunner.gd` 임시 스크립트로 `_run(P, false, {"thrust", "launch_frame", "props"})`.
-- **스크린샷:** 새 임시 씬은 디스크에 쓴 뒤 `filesystem_manage(write_text)`로 한 번 더 써야 `project_run`이 연다(안 하면 게임이 바로 꺼짐). 첫 `editor_screenshot`은 검은 화면·시간 초과가 잦다 → 다시 찍는다. 비행 장면은 `replay_mode=true` + frame에서 `process_mode = DISABLED`.
+- **2026-12-07 T45 완료:** Stage 23 "눈 감고 밀기" = 보통 행성 Medium(626,259) + 가스 구름 (477,427) r110, 출발 (306,419)→(78,5), 연료 1.2초. 오른쪽으로 날아 구름을 지나며 밀어 행성 아래에서 위로 감아 Goal(752,136). 모든 WIN은 추진 시작 또는 손 떼기가 구름 안(구름 밖 결정 WIN 0). `docs/stages/stage23.md` "구현 결과".
+- **다음 T46 Stage 24 자기장 + 이전 오브젝트 하나:** PLAN T43~T47 표 + 3차·4차 공통 기준(새 조합 둘 다 끄면 실패, 별 창 좁게). 자기장 행성 탐색은 `t43r`/`t44r` 모양, 단원 2·3 오브젝트는 `sim12`(refl·charger·pulsar·ice/fire) 인자 그대로. 정지 배치면 타이밍 기준 해당 없음.
+- **탐색 팁(T44·T45):** 혼돈 배치는 Goal 자리 훑기(`t44`·`t45goal`)로 창을 넓힌다. 칸 지도(24px) 후보는 1프레임 정밀 재검(`t45g`·`t44c`)이 꼭 필요하다.
+- **FlowRunner:** `STAGES[-1]` = stage23(별 해법 → "스테이지 선택" → 3페이지). T45 실행 1번 `DONE ok=true`(stage3 delay 검사도 PASS).
+- **테스트 실행:** ReplayRunner 헤드리스는 DONE 뒤 안 끝난다 → PowerShell `Start-Process`로 스테이지별 임시 씬(`only_stage`, `hold_frames = 1`)을 12개씩 두 번 띄우고 DONE을 기다린 뒤 `Get-CimInstance Win32_Process | ? CommandLine -like "*_tmp_r_*"`만 Stop-Process(24개 약 2분). 엔진 필수성 = `extends ReplayRunner.gd` 임시 스크립트로 `_run(P, false, {"thrust", "launch_frame", "remove"/"props"/"items"}, items)`.
+- **스크린샷:** 새 임시 씬은 디스크에 쓴 뒤 `filesystem_manage(write_text)`로 한 번 더 써야 `project_run`이 연다. 첫 `editor_screenshot`은 시간 초과가 잦다 → 다시 찍는다. 비행 장면은 `replay_mode=true` + frame에서 `process_mode = DISABLED`, 준비 단계 아이템 표시는 임시 스크립트에서 `stage.arm_item(경로, 아이템)`.
 - **SVG:** 디스크에 쓰지 말고 처음부터 `filesystem_manage(write_text)`(BACKLOG [T42]).
 - 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -121,7 +121,8 @@
 - [T34] Stage 19 길이 창이 A마다 5~8프레임(약 0.1초)으로 좁다(A 12~48은 끝까지 꾹 = WIN이라 기본 길은 쉬움). 별은 A 52~80 × 길이 1~10프레임. 3차 마감 QA(T37)에서 체감 확인(넓히려면 Goal 자리·연료 조정).
 - [T35] Stage 20은 출발 뒤 0.2초 안(A 2~12)에 밀기 시작해야 한다(늦으면 맵 밖, A 0 끝까지 꾹은 얼음 행성 충돌). 또 화염을 한 바퀴 더 버티고(열 ~95%) 위로 넘어가는 늦은 갈래(A 115~135, 길이 창 1~3프레임)는 얼음 없이 닿는다. 3차 마감 QA(T37)에서 체감 확인(넓히려면 연료·얼음 자리 재탐색 `t35sw`).
 - [T42] SVG를 디스크에 먼저 쓴 뒤 같은 내용을 `write_text`하면, 에디터가 이미 그 내용을 import했을 때(예: 게임 정지 시 스캔) 다시 import하지 않고 SVG 시각만 새로워져 C11이 실패한다. 다시 나오면 PROMPT ③-17을 "디스크에 쓰지 말고 처음부터 write_text"로 바꾼다.
-- [T42] 구름에 건 능력 무효 표시(ItemMark 링 = radius + 9, 아이템 바 커서)는 준비 단계 화면으로 아직 안 봤다 → T45(가스 구름 입문)에서 스크린샷 확인.
+- [T42] 구름에 건 능력 무효 표시(ItemMark 링 = radius + 9, 아이템 바 커서)는 준비 단계 화면으로 아직 안 봤다 → T45(가스 구름 입문)에서 스크린샷 확인. → T45(2026-12-07) 확인: 라임 링 + 아이콘이 잘 보이고 아이템 바·패널과 안 겹침(`docs/screenshots/T45-stage23-prep.png`).
 - [T42] FlowRunner "stage3: launch one period later == launch at once"가 에디터 실행 2번 모두 FAIL(`delay=0 asteroid_at_launch=(0,0)`, WIN 프레임·연료는 같음). 원인: `_check_delayed_launch`가 `st.frame == delay + 1`일 때만 소행성 위치를 잡는데, `_wait_scene`이 돌아올 때 이미 frame 1을 지나면 (0,0)으로 남는다(BACKLOG [T22]와 같은 fps 의존, 3번째). T42 변경은 이 경로를 건드리지 않는다. 다음 QA(T55 또는 FlowRunner를 손보는 태스크)에서 `>=` 첫 프레임 + 그 frame의 소행성 위치를 두 실행이 같은 frame 오프셋으로 비교하게 고친다.
 - [T43] FlowRunner "stage3: launch one period later == launch at once"가 첫 실행에서 또 FAIL(`delay=0 asteroid_at_launch=(0,0)`, 4번째, BACKLOG [T22]·[T42]와 같음), 두 번째 실행(unit3 고친 뒤)은 PASS·`ok=true`. T55 QA에서 [T42] 처방대로 고친다.
 - [T44] Stage 22 별 창이 A마다 길이 1~7프레임으로 좁고 흩어져 있다(대개 69~75, 두 자기장 겹침의 혼돈). 기본 창은 넓다(길이 약 64~90, 출발 0.9초 안 끝까지 꾹 WIN). 4차 마감 QA(T55)에서 사람 확인 목록에 "Stage 22 별이 너무 어려운지".
+- [T45] Stage 23 기본 해법 길이 창이 A마다 13~22프레임(0.2~0.37초)이고, 구름 안이라 손 뗄 때를 연료 바로만 본다. 4차 마감 QA(T55)에서 사람 확인 목록에 "Stage 23 구름 안에서 얼마나 밀지 감이 오는지(연료 바 % 안내가 필요한지)".
