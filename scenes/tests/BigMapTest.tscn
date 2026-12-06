@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://byr5sfwnq2xwy" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://5k5fdfdntne7" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="3"]
+[ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="BigMapTest" type="Node2D"]
+script = ExtResource("1")
+stage_id = "bigmap_test"
+display_name = "큰 맵 시험 (T48)"
+fuel_seconds = 3.0
+world_bounds = Rect2(0, 0, 2304, 972)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(200, 780)
+initial_velocity = Vector2(120, -30)
+
+[node name="Planet" parent="." instance=ExtResource("3")]
+size_class = 2
+position = Vector2(1120, 520)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("4")
+
+[node name="Planet2" parent="." instance=ExtResource("3")]
+size_class = 0
+position = Vector2(1780, 250)
+
+[node name="GravityViz" type="Node2D" parent="Planet2"]
+script = ExtResource("4")
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(2160, 140)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

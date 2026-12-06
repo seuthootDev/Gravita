@@ -114,6 +114,7 @@ func _ready() -> void:
 	await _check_prep_phase()
 	await _check_delayed_launch()
 	await _check_items()
+	await _check_big_map()
 	await _check_stats()
 
 	GameState.goto_stage_select()
@@ -318,6 +319,8 @@ func _check_prep_phase() -> void:
 	GameState.goto_stage("stage3")
 	var st := await _wait_scene("Stage3")
 	await get_tree().physics_frame
+	_check("small map: no StageCamera, ship camera current (T48)", st.get_node_or_null("StageCamera") == null
+		and not st.is_big_map() and (st.ship.get_node("Camera2D") as Camera2D).is_current())
 	var ship: Node2D = st.ship
 	var start: Vector2 = ship.global_position
 	var mover: Node2D = st.get_node("Asteroid")
@@ -673,3 +676,113 @@ func _first_button(n: Node) -> Button:
 		if (b as Button).visible and (b as Button).custom_minimum_size.y >= 40:
 			return b
 	return null
+
+
+## T48: 큰 맵 카메라(BigMapTest 2304×972, STAGES 밖 테스트 씬). 전체 보기 배율, 휠 확대(마우스 아래 점 유지),
+## 확대·이동 상태에서 클릭 걸기, 방향키·드래그 이동 한계, F 전체 보기, Goal 화살표, 출발 뒤 따라가기, R = 전체 보기.
+func _check_big_map() -> void:
+	var had_up := GameState._cfg.has_section_key(GameState.INVENTORY_SECTION, "gravity_up")
+	var prev_up := GameState.item_count("gravity_up")
+	# 2개 이상: 하나를 건 뒤에도 선택이 남아 같은 아이템 클릭 = 해제를 볼 수 있다.
+	GameState.set_item_count("gravity_up", prev_up + 2)
+	var st := _open_scene(BIG_MAP_SCENE)
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	var cam := st.get_node_or_null("StageCamera") as StageCamera
+	var hud := st.get_node("HUD")
+	var arrow := st.get_node("GoalArrowLayer/GoalArrow") as GoalArrow
+	var vp: Vector2 = st.get_viewport_rect().size
+	var b: Rect2 = st.world_bounds
+	var fit := minf(vp.x / b.size.x, vp.y / b.size.y)
+	_check("bigmap: StageCamera current, ship camera off", cam != null and cam.is_current()
+		and not (st.ship.get_node("Camera2D") as Camera2D).enabled and st.is_big_map())
+	if cam == null:
+		return
+	print("[FLOW] bigmap: fit zoom=%.3f rect=%s" % [cam.zoom.x, cam.visible_rect()])
+	_check("bigmap: starts at fit view %.3f (whole map visible), look hint, no goal arrow" % fit,
+		is_equal_approx(cam.zoom.x, fit) and cam.visible_rect().grow(0.5).encloses(b) and hud._look_hint != null and not arrow.showing)
+	var planet := st.get_node("Planet") as Node2D
+	var scr: Vector2 = st.get_viewport().get_canvas_transform() * planet.global_position
+	for i in 12:
+		_wheel(scr, MOUSE_BUTTON_WHEEL_UP)
+		await get_tree().process_frame
+	await get_tree().process_frame
+	var scr2: Vector2 = st.get_viewport().get_canvas_transform() * planet.global_position
+	print("[FLOW] bigmap: wheel zoom=%.3f planet screen %s -> %s" % [cam.zoom.x, scr, scr2])
+	_check("bigmap: wheel zooms to 1.0 max, point under mouse kept", is_equal_approx(cam.zoom.x, 1.0) and scr2.distance_to(scr) < 2.0)
+	# 확대 상태에서 클릭 걸기(T48 수용 기준): 강화 선택 → Planet 클릭.
+	hud._item_buttons["gravity_up"].pressed.emit()
+	await get_tree().process_frame
+	await _click_world(st, planet.global_position + Vector2(12, 0))
+	_check("bigmap: click arms Planet while zoomed", st.items == {"Planet": "gravity_up"})
+	_key(KEY_LEFT, true)
+	_key(KEY_UP, true)
+	for i in 90:
+		await get_tree().physics_frame
+	_key(KEY_LEFT, false)
+	_key(KEY_UP, false)
+	await get_tree().process_frame
+	var r := cam.visible_rect()
+	print("[FLOW] bigmap: after arrows rect=%s arrow=%s" % [r, arrow.showing])
+	_check("bigmap: arrow keys stop at top-left edge", r.position.distance_to(b.position) < 0.5 and arrow.showing)
+	var mm := InputEventMouseMotion.new()
+	mm.button_mask = MOUSE_BUTTON_MASK_RIGHT
+	mm.position = vp * 0.5
+	mm.relative = Vector2(-5000, -5000)
+	Input.parse_input_event(mm)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	r = cam.visible_rect()
+	print("[FLOW] bigmap: after drag rect=%s" % r)
+	_check("bigmap: drag stops at bottom-right edge", r.end.distance_to(b.end) < 0.5)
+	await _tap(KEY_F)
+	_check("bigmap: F = fit view again", is_equal_approx(cam.zoom.x, fit) and cam.position.distance_to(b.get_center()) < 0.5)
+	await _click_world(st, planet.global_position)
+	_check("bigmap: click at fit view hits same Planet (toggle off)", st.items.is_empty() and not st.launched)
+	st.launch()
+	for i in StageCamera.FOLLOW_BLEND_FRAMES + 1:
+		await get_tree().physics_frame
+	var tgt := cam.clamp_center(st.ship.global_position, 1.0)
+	print("[FLOW] bigmap: launch +%d zoom=%.3f cam=%s target=%s" % [StageCamera.FOLLOW_BLEND_FRAMES + 1, cam.zoom.x, cam.position, tgt])
+	_check("bigmap: launch -> zoom 1.0 + following ship within 0.5s, look hint gone", is_equal_approx(cam.zoom.x, 1.0)
+		and cam.position.distance_to(tgt) < 20.0 and hud._look_hint == null)
+	var old_id := st.get_instance_id()
+	await _tap(KEY_R)
+	await _wait_reload(old_id)
+	st = get_tree().current_scene
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	cam = st.get_node_or_null("StageCamera") as StageCamera
+	_check("bigmap: R -> prep fit view", cam != null and not st.launched and is_equal_approx(cam.zoom.x, fit))
+	GameState.clear_armed()
+	if had_up:
+		GameState.set_item_count("gravity_up", prev_up)
+	else:
+		GameState._cfg.erase_section_key(GameState.INVENTORY_SECTION, "gravity_up")
+		GameState._cfg.save(GameState.SAVE_PATH)
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
+
+
+const BIG_MAP_SCENE := "res://scenes/tests/BigMapTest.tscn"
+
+
+## STAGES 밖 테스트 씬을 현재 씬으로 연다(씬 전환 규칙 C7: change_scene을 쓰지 않고 직접 붙인다).
+func _open_scene(path: String) -> Node:
+	var old := get_tree().current_scene
+	var st := (load(path) as PackedScene).instantiate()
+	get_tree().root.add_child(st)
+	get_tree().current_scene = st
+	if old:
+		old.queue_free()
+	return st
+
+
+func _wheel(screen: Vector2, button: MouseButton) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = button
+		e.pressed = pressed
+		e.position = screen
+		e.global_position = screen
+		Input.parse_input_event(e)

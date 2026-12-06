@@ -40,6 +40,8 @@ var _marks := {}  # 중력원 -> ItemMark
 var _cursor := -1
 var _hover: Node2D
 var _hint_override := ""
+## T48 큰 맵 둘러보기 안내 줄(준비 단계만).
+var _look_hint: Label
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
@@ -129,6 +131,12 @@ func _build_hud() -> void:
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	hint.position = Vector2(24, hint.position.y - 36)
 	add_child(hint)
+	# T48: 큰 맵 준비 단계에만 둘러보기 키 안내(출발하면 지운다).
+	if _stage and _stage.has_method("is_big_map") and _stage.is_big_map() and not _stage.get("launched"):
+		_look_hint = _label("휠 확대·축소   ·   드래그·방향키 이동   ·   F 전체 보기", 15, Color(C_GOAL, 0.85))
+		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		_look_hint.position = Vector2(24, _look_hint.position.y - 60)
+		add_child(_look_hint)
 
 
 ## 열 게이지 줄(T30). 이 줄이 있는 스테이지는 HUD가 y≈125까지 내려온다 → 출발 위치를 x<370, y<130에 두지 않는다.
@@ -198,6 +206,9 @@ func _build_prep() -> void:
 
 
 func _on_launched() -> void:
+	if _look_hint:
+		_look_hint.queue_free()
+		_look_hint = null
 	if _prep:
 		_prep.queue_free()
 		_prep = null

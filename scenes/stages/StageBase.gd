@@ -85,8 +85,30 @@ func _ready() -> void:
 	_setup_camera_limits()
 
 
+## 큰 맵(T48): world_bounds가 화면(뷰포트)보다 한 축이라도 크다. 크기는 스테이지마다(하드코딩 없음).
+func is_big_map() -> bool:
+	var vp := get_viewport_rect().size
+	return world_bounds.size.x > vp.x + 0.5 or world_bounds.size.y > vp.y + 0.5
+
+
 func _setup_camera_limits() -> void:
 	var cam := ship.get_node_or_null("Camera2D") as Camera2D
+	if is_big_map():
+		# 큰 맵은 StageCamera(둘러보기·따라가기)가 맡는다. 우주선 카메라는 끈다.
+		if cam:
+			cam.enabled = false
+		var sc := StageCamera.new()
+		sc.setup(self)
+		add_child(sc)
+		var layer := CanvasLayer.new()
+		layer.name = "GoalArrowLayer"
+		layer.layer = 9  # HUD(10) 아래
+		var arrow := GoalArrow.new()
+		arrow.name = "GoalArrow"
+		arrow.goal = goal
+		layer.add_child(arrow)
+		add_child(layer)
+		return
 	if not cam:
 		return
 	cam.limit_left = int(world_bounds.position.x)
