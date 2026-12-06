@@ -397,6 +397,9 @@ func _check_items() -> void:
 	# T36: 같은 이유로 stage15 보상(제거·역중력)도 여기서 준다(없으면 아래 unit2 검사가 조용히 빠진다).
 	if not GameState.is_cleared("stage15"):
 		GameState.record_clear("stage15", false, 0.0)
+	# T43: STAGES 끝이 stage21+가 되면 stage20(능력 무효 3)도 흐름에서 안 깨진다 → 여기서 준다(unit3 검사용).
+	if not GameState.is_cleared("stage20"):
+		GameState.record_clear("stage20", false, 0.0)
 	_check("items: stage10 first clear reward up=2 down=1", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
 	GameState.record_clear("stage10", false, 0.0)
 	_check("items: second stage10 clear gives no reward", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
@@ -462,8 +465,8 @@ func _check_items() -> void:
 	if GameState.item_count("gravity_off") > 0:
 		await _wait_scene("StageSelect")
 		await _check_items_unit2()
-	if GameState.item_count("ability_off") > 0:
-		await _check_items_unit3()
+	# T43: 조건 없이 부른다(보상이 없으면 첫 검사가 FAIL — 조용히 빠지지 않게).
+	await _check_items_unit3()
 	_inject_sol = PackedInt32Array()
 	_inject_target = "Stage1"
 

@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T43. Stage 21 — 자기장 입문 (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T44. Stage 22 — 자기장 방향 고르기 (4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -53,7 +53,7 @@
 - [x] T40. Stage 11 "박자" 완화 (타이밍 기준, 새 배치 · 신호 "링이 꺼지면 출발") — 2026-12-06
 - [x] T41. 30칸 + 선택 화면 3페이지 🔍 — 2026-12-06
 - [x] T42. 단원 4 오브젝트: 자기장 행성·가스 구름 🔍 — 2026-12-06
-- [ ] T43. Stage 21 — 자기장 입문
+- [x] T43. Stage 21 — 휘어 돌기 (자기장 입문) — 2026-12-07
 - [ ] T44. Stage 22 — 자기장 방향 고르기
 - [ ] T45. Stage 23 — 가스 구름 입문
 - [ ] T46. Stage 24 — 자기장 + 이전 오브젝트
@@ -68,12 +68,12 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-06 T42 완료:** 자기장 행성(`Planet_Magnet`, `AbilityPlanet` MAG + `spin` 1 시계/−1 반시계, 영역 = 몸체 + 90, 속도 회전 1.2 rad/s)·가스 구름(`GasCloud`, `radius` 안이면 우주선 숨김, 물리 없음). 능력 무효는 둘 다에 걸린다(구름은 `item_target` 그룹). `docs/tasks/T42-unit4-objects.md`.
-- **다음 T43 Stage 21 자기장 입문:** PLAN T43 + 4차 공통 기준(타이밍 기준은 "기다렸다 출발" 스테이지만). 탐색은 `sim12.run`(`planets`에 `ab='mag', spin=±1`, `clouds`, `ability_on=False` = 능력 끔). 프레임 비교는 `t30.py`/`t42.py` 주석. 단원 3 스테이지 도구(`t31r`~`t35c`) 흐름을 복제해 `t43*`로. 필수성 = 자기장 끔(`ability_on=False`)이면 WIN 0.
-- **새 스테이지 21~30을 만들 때:** `STAGES`에 항목, `SLOT_NAMES` 빈 이름 채우기. checks C8이 T43~T47·T49~T53 완료 시 해법·별 해법을 요구한다. FlowRunner는 `STAGES[-1]`을 클리어하므로 21이 생기면 그 스테이지 별 해법으로 돈다.
-- **테스트 실행:** ReplayRunner 헤드리스는 DONE 뒤 끝나지 않는다 → 스테이지별 임시 씬(`only_stage`)을 백그라운드로 띄우고 DONE 줄이 나오면 그 pid만 kill(1스테이지 1~3초, 20개 약 1분). `taskkill /IM`은 쓰지 않는다(에디터와 이름이 같을 수 있음). FlowRunner는 에디터 `project_run(autosave=false)` 약 3분, 끝나면 선택 화면(3페이지)에 머문다. T42에서 stage3 delay=0 검사만 2회 연속 FAIL(BACKLOG [T42], 알려진 타이밍 문제), 나머지 PASS.
-- **SVG:** 디스크에 쓰지 말고 처음부터 `filesystem_manage(write_text)`로 쓴다(같은 내용 재기록은 import 안 됨 → C11 실패, BACKLOG [T42]).
-- **스크린샷:** 에디터 실행 직후 첫 `editor_screenshot`은 시간 초과·검은 화면이 잦다 → 한 번 더 찍는다. 비행 중 장면은 임시 씬에서 `replay_mode=true`로 테스트 씬을 띄우고 원하는 frame에 `process_mode = DISABLED`로 멈춰 찍었다(T42).
+- **2026-12-07 T43 완료:** Stage 21 "휘어 돌기" = 자기장 행성 M(809,230) `spin` 1, Goal이 행성 바로 뒤(1080,196). 출발 직후 0.65~1초 밀면 자기장이 길을 행성 바깥으로 휘어 뒤로 돈다. 자기장 끔·행성 제거·중력 끔 WIN 0. 정지 배치(타이밍 기준 해당 없음). `docs/stages/stage21.md` "구현 결과".
+- **다음 T44 Stage 22 방향 고르기:** PLAN T43~T47 표 + 4차 공통 기준. 시계/반시계 자기장 행성 둘 중 어느 영역을 지날지. stage21 "다음 스테이지가 알아야 할 것": 행성 아래를 오른쪽으로 지날 때 시계 = 바깥으로 밀어 줌, 반시계 = 감김(검증함). 도구 `t43r`·`t43g`·`t43plot`·`t43c`를 행성 둘로 복제(`t44*`). 필수성 = 각 행성 자기장 끔(행성별로 끄려면 sim12 `planets` 항목의 `ab`를 지운 배치로 돌림).
+- **FlowRunner:** `STAGES[-1]` = stage21(별 해법 → 클리어 패널 "스테이지 선택" → 선택 3페이지). T43에서 unit3 검사가 조용히 빠지던 것(stage20을 흐름이 더는 안 깸)을 고침 — `_check_items`가 stage20 첫 클리어를 직접 준다.
+- **테스트 실행:** ReplayRunner 헤드리스는 DONE 뒤 끝나지 않고 bash `kill`로도 안 죽는다 → 스테이지마다 임시 씬(`only_stage`)을 **동시에** 띄워 DONE 줄을 기다리고(21개 약 40초), PowerShell `Get-CimInstance Win32_Process | ? CommandLine -like "*_tmp_r_*"`로 그 프로세스만 Stop-Process. `taskkill /IM`은 쓰지 않는다. bash 명령에 백그라운드 Godot를 남기면 명령이 끝나지 않는다(rule 16) — 기다림·정리는 따로.
+- **SVG:** 디스크에 쓰지 말고 처음부터 `filesystem_manage(write_text)`로 쓴다(BACKLOG [T42]).
+- **스크린샷:** 실행 직후 첫 1~2번 `editor_screenshot`은 시간 초과가 잦다 → 다시 찍는다. 비행 장면은 임시 씬에서 `replay_mode=true` + 원하는 frame에 `process_mode = DISABLED`(T42·T43).
 - 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -122,3 +122,4 @@
 - [T42] SVG를 디스크에 먼저 쓴 뒤 같은 내용을 `write_text`하면, 에디터가 이미 그 내용을 import했을 때(예: 게임 정지 시 스캔) 다시 import하지 않고 SVG 시각만 새로워져 C11이 실패한다. 다시 나오면 PROMPT ③-17을 "디스크에 쓰지 말고 처음부터 write_text"로 바꾼다.
 - [T42] 구름에 건 능력 무효 표시(ItemMark 링 = radius + 9, 아이템 바 커서)는 준비 단계 화면으로 아직 안 봤다 → T45(가스 구름 입문)에서 스크린샷 확인.
 - [T42] FlowRunner "stage3: launch one period later == launch at once"가 에디터 실행 2번 모두 FAIL(`delay=0 asteroid_at_launch=(0,0)`, WIN 프레임·연료는 같음). 원인: `_check_delayed_launch`가 `st.frame == delay + 1`일 때만 소행성 위치를 잡는데, `_wait_scene`이 돌아올 때 이미 frame 1을 지나면 (0,0)으로 남는다(BACKLOG [T22]와 같은 fps 의존, 3번째). T42 변경은 이 경로를 건드리지 않는다. 다음 QA(T55 또는 FlowRunner를 손보는 태스크)에서 `>=` 첫 프레임 + 그 frame의 소행성 위치를 두 실행이 같은 frame 오프셋으로 비교하게 고친다.
+- [T43] FlowRunner "stage3: launch one period later == launch at once"가 첫 실행에서 또 FAIL(`delay=0 asteroid_at_launch=(0,0)`, 4번째, BACKLOG [T22]·[T42]와 같음), 두 번째 실행(unit3 고친 뒤)은 PASS·`ok=true`. T55 QA에서 [T42] 처방대로 고친다.
