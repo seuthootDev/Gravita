@@ -102,7 +102,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 ```
 
 ### 솔루션 리플레이
-- **별 해법 두 개(T22, Stage 11~):** `solution_thrust`(기본, 별을 지나지 않음) + `star_solution_thrust`·`star_launch_frame`(별 해법, 게임 플레이에는 안 쓰임). ReplayRunner가 별 해법을 `solution_thrust`·`launch_frame` 자리에 넣어 `<id> STAR` 줄로 돌린다. 1~10은 별 해법이 비어 있고 기본 해법이 별을 먹는다. checks.sh C8이 11~에 둘 다 요구한다.
+- **별 해법 두 개(T22, Stage 11~):** `solution_thrust`(기본, 별을 지나지 않음) + `star_solution_thrust`·`star_launch_frame`(별 해법, 게임 플레이에는 안 쓰임). ReplayRunner가 별 해법을 `solution_thrust`·`launch_frame` 자리에 넣어 `<id> STAR` 줄로 돌린다. 1~10은 별 해법이 비어 있고 기본 해법이 별을 먹는다(예외: Stage 9는 T39부터 두 개 형식). checks.sh C8이 11~에 둘 다 요구한다.
 - `solution_thrust: PackedInt32Array`의 형식은 `[start_frame, end_frame, start_frame, end_frame, ...]`이다.
   - 프레임은 스테이지 로드 이후의 **절대** 물리 프레임 번호다(준비 단계 포함).
   - 출발 프레임은 `launch_frame` export다. 리플레이(`ThrustInput.replay(sol, launch_frame)`)는 그 프레임에 자동 출발한다. IDLE = 출발 프레임에 출발하고 추진 없음.
