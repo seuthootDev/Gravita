@@ -42,9 +42,6 @@ var _hover: Node2D
 var _hint_override := ""
 ## T48 큰 맵 둘러보기 안내 줄(준비 단계만).
 var _look_hint: Label
-## 출발 창 패널(준비 단계): 기다린 시간 수치와 눈금 띠.
-var _wait_num: Label
-var _wait_track: Control
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
@@ -82,17 +79,14 @@ func _process(_delta: float) -> void:
 			_heat_num.add_theme_color_override("font_color", C_DANGER if h >= 0.7 else C_NUM)
 	if not _marks.is_empty():
 		_refresh_items()
-	if _prep and _wait_num and _stage:
-		_wait_num.text = "T+ %.1fs" % (_stage.frame * _stage.DT)
-		_wait_track.queue_redraw()
 
 
-## 준비 단계: 스테이지를 연 뒤 지난 시간(출발 타이밍 기억용). 비행 중: 속도 + 출발 뒤 시간.
+## 준비 단계: 안내 한 줄. 비행 중: 속도 + 출발 뒤 시간.
 func _info_text() -> String:
 	var f: int = _stage.frame
 	var t0: int = _stage.launched_at_frame
 	if t0 < 0:
-		return "대기 %.1f초" % (f * _stage.DT)
+		return "준비 — 때를 보고 출발하세요"
 	return "속도 %d  ·  비행 %.1f초" % [roundi(_stage.ship.velocity.length()), (f - t0) * _stage.DT]
 
 
@@ -203,57 +197,11 @@ func _build_prep() -> void:
 	dock.add_theme_constant_override("separation", 8)
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dock)
-	# 출발 창 패널(UI 개편 설계 4절, 사람 선택 C): LAUNCH + 기다린 시간 → 눈금 띠 → 출발 버튼.
-	var pc := PanelContainer.new()
-	pc.size_flags_horizontal = Control.SIZE_SHRINK_END
-	pc.custom_minimum_size = Vector2(330, 0)
-	pc.add_theme_stylebox_override("panel", UiKit.panel_box(10))
-	dock.add_child(pc)
-	# 한 줄(예전 출발 칸 높이 그대로 — 스테이지 배치가 오른쪽 아래 모서리를 이만큼만 비워 둔다): [LAUNCH · T+ / 눈금 띠] [출발].
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	pc.add_child(row)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(v)
-	var head := HBoxContainer.new()
-	v.add_child(head)
-	var cap := UiKit.caps_label("LAUNCH", 10)
-	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(cap)
-	_wait_num = UiKit.mono_label("T+ 0.0s", 12, C_HULL)
-	head.add_child(_wait_num)
-	_wait_track = Control.new()
-	_wait_track.custom_minimum_size = Vector2(0, 14)
-	_wait_track.draw.connect(_draw_wait_track.bind(_wait_track))
-	v.add_child(_wait_track)
-	var b := UiKit.button("▲  출발", _stage.launch, Vector2(132, 42), true)
-	# 포커스를 받지 않는다: 포커스가 있으면 Space(ui_accept)가 버튼을 눌러 출발해 버린다.
-	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = "Enter"
-	row.add_child(b)
-
-
-## 출발 창 눈금 띠: 기다린 시간 채움 + 지금 막대, 눈금 = 1초. 눈금 범위는 8초(넘으면 두 배씩).
-func _draw_wait_track(tr: Control) -> void:
-	var w := tr.size.x
-	var y := 7.0
-	var t: float = _stage.frame * _stage.DT if _stage else 0.0
-	var span := 8.0
-	while t > span:
-		span *= 2.0
-	tr.draw_line(Vector2(0, y), Vector2(w, y), Color(1, 1, 1, 0.16), 1.0)
-	var step := 1.0 if span <= 8.0 else span / 8.0
-	var s := step
-	while s < span:
-		var x := w * s / span
-		tr.draw_line(Vector2(x, y - 3), Vector2(x, y + 3), Color(1, 1, 1, 0.28), 1.0)
-		s += step
-	var xf := w * t / span
-	tr.draw_rect(Rect2(0, y - 1.5, xf, 3), C_ACCENT)
-	tr.draw_rect(Rect2(xf - 1, 0, 2, 14), C_ACCENT)
+	# 출발 버튼만(사람 2026-12-08: 대기 시간은 주기가 있어 정답이 아니다 → LAUNCH 패널·T+ 눈금 뺌).
+	var b := LaunchButton.new()
+	b.pressed.connect(_stage.launch)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_END
+	dock.add_child(b)
 
 
 func _on_launched() -> void:
@@ -263,8 +211,6 @@ func _on_launched() -> void:
 	if _prep:
 		_prep.queue_free()
 		_prep = null
-		_wait_num = null
-		_wait_track = null
 	# 걸린 링은 비행 중에도 남기고 커서·오버만 지운다.
 	_items_on = false
 	_selected = ""
@@ -489,7 +435,7 @@ func _refresh_items() -> void:
 
 # --- 결과 오버레이 ---------------------------------------------------------
 
-func _on_cleared(star: bool, fuel_ratio: float) -> void:
+func _on_cleared(star: bool, _fuel_ratio: float) -> void:
 	var panel := _open_panel("STAGE CLEAR", C_GOAL, "클리어")
 	var id := str(_stage.get("stage_id"))
 	var star_box := HBoxContainer.new()
@@ -498,10 +444,7 @@ func _on_cleared(star: bool, fuel_ratio: float) -> void:
 	star_box.add_child(UiKit.star_icon(star, 48))
 	star_box.add_child(_label("별 획득!" if star else "별을 놓쳤습니다", 20, UiKit.C_STAR if star else Color(C_HULL, 0.6)))
 	panel.add_child(star_box)
-	panel.add_child(_label("남은 연료 %d%%" % roundi(fuel_ratio * 100.0), 18, C_HULL, true))
-	var best := maxf(fuel_ratio, GameState.get_best_fuel(id))
-	panel.add_child(_label("최고 기록 %d%%" % roundi(best * 100.0), 15, Color(C_HULL, 0.6), true))
-	panel.add_child(_attempt_box())
+	panel.add_child(_run_box(id, true))
 	# 단원 끝 첫 클리어 보상(T22): win()이 record_clear를 먼저 부르므로 여기서 last_reward가 채워져 있다.
 	if not GameState.last_reward.is_empty():
 		var parts: PackedStringArray = []
@@ -522,28 +465,96 @@ func _on_cleared(star: bool, fuel_ratio: float) -> void:
 func _on_failed(reason: String) -> void:
 	var panel := _open_panel("FAILED", C_DANGER, "실패")
 	panel.add_child(_label(GameState.fail_text(reason), 20, C_HULL, true))
-	panel.add_child(_attempt_box())
+	panel.add_child(_run_box(str(_stage.get("stage_id")), false))
 	_add_buttons(panel, [_button("다시 하기", GameState.restart_stage, true)] as Array[Button])
 
 
-## 결과 패널의 "이번 시도" 기록: 다음 시도에서 출발·부스터 타이밍을 조절하게 돕는다.
-func _attempt_box() -> VBoxContainer:
+## 결과 패널 기록(사람 2026-12-08: 남은 연료·출발 대기는 빼고 플레이 시간 + 부스터를 얼마나·언제 썼는지, 최고 속도는 참고).
+## 클리어면 맨 위에 이 스테이지 플레이 시간(머문 시간 합, 재시작 포함) + 시도 횟수.
+## 부스터: 쓴 시간 합·횟수 + 비행 타임라인(출발 0초 ~ 끝, 분사 구간 = 페리윙클) + 구간 목록.
+func _run_box(id: String, cleared: bool) -> VBoxContainer:
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	v.add_child(UiKit.caps_label("THIS RUN", 10))
+	v.add_theme_constant_override("separation", 8)
 	var dt: float = _stage.DT
 	var t0: int = _stage.launched_at_frame
-	v.add_child(UiKit.mono_label("출발  %.2f초 대기 후" % (t0 * dt), 13, C_NUM, true))
+	var flight := maxf((_stage.frame - t0) * dt, 0.01)
 	var spans: Array[Vector2i] = _stage.thrust_spans
-	var parts: PackedStringArray = []
-	for i in mini(spans.size(), MAX_SPANS_SHOWN):
-		parts.append("%.2f–%.2f초" % [(spans[i].x - t0) * dt, (spans[i].y - t0) * dt])
-	var txt := "없음" if spans.is_empty() else "  ·  ".join(parts)
-	if spans.size() > MAX_SPANS_SHOWN:
-		txt += "  외 %d회" % (spans.size() - MAX_SPANS_SHOWN)
-	v.add_child(UiKit.mono_label("부스터  " + txt, 13, C_NUM, true))
-	v.add_child(_label("연료 사용 %d%%  ·  최고 속도 %d" % [roundi((1.0 - _stage.fuel_ratio()) * 100.0), roundi(_stage.peak_speed)], 13, C_NUM, true))
+	var burn := 0.0
+	for sp in spans:
+		burn += (sp.y - sp.x) * dt
+
+	var figs := HBoxContainer.new()
+	figs.alignment = BoxContainer.ALIGNMENT_CENTER
+	figs.add_theme_constant_override("separation", 40)
+	v.add_child(figs)
+	if cleared:
+		var secs := GameState.get_stat(id, "play_seconds")
+		var att := int(GameState.get_stat(id, "attempts"))
+		figs.add_child(_figure("PLAY TIME", _clock(secs), ("시도 %d회" % att) if att > 0 else ""))
+	figs.add_child(_figure("BOOSTER", "%.2fs" % burn, "%d회" % spans.size() if spans.size() > 0 else "안 씀"))
+	figs.add_child(_figure("FLIGHT", "%.1fs" % flight, ""))
+
+	var line := Control.new()
+	line.custom_minimum_size = Vector2(330, 30)
+	line.draw.connect(_draw_burn_line.bind(line, spans, t0, flight / dt))
+	v.add_child(line)
+	if not spans.is_empty():
+		var parts: PackedStringArray = []
+		for i in mini(spans.size(), MAX_SPANS_SHOWN):
+			parts.append("%.2f–%.2f" % [(spans[i].x - t0) * dt, (spans[i].y - t0) * dt])
+		var txt := "   ".join(parts) + "s"
+		if spans.size() > MAX_SPANS_SHOWN:
+			txt += "  외 %d회" % (spans.size() - MAX_SPANS_SHOWN)
+		v.add_child(UiKit.mono_label(txt, 12, C_NUM, true))
+	v.add_child(UiKit.mono_label("최고 속도 %d" % roundi(_stage.peak_speed), 11, UiKit.C_DIM, true))
 	return v
+
+
+## 큰 수치 하나: 캡션 / 값 / 보조 줄.
+func _figure(cap: String, value: String, sub: String) -> VBoxContainer:
+	var f := VBoxContainer.new()
+	f.add_theme_constant_override("separation", 2)
+	var c := UiKit.caps_label(cap, 10)
+	c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	f.add_child(c)
+	var n := UiKit.mono_label(value, 24, C_HULL, true)
+	f.add_child(n)
+	f.add_child(UiKit.label(sub, 12, UiKit.C_MUTED, true))
+	return f
+
+
+## 초 → "42.3초" / "3:05" / "1:02:05".
+func _clock(secs: float) -> String:
+	if secs < 60.0:
+		return "%.1fs" % secs
+	var t := roundi(secs)
+	if t < 3600:
+		return "%d:%02d" % [t / 60, t % 60]
+	return "%d:%02d:%02d" % [t / 3600, (t / 60) % 60, t % 60]
+
+
+## 부스터 타임라인: 가는 선 = 비행(출발~끝), 굵은 페리윙클 = 분사 구간, 눈금 = 1초(길면 성기게), 양끝 0s · 끝 시간.
+func _draw_burn_line(c: Control, spans: Array[Vector2i], t0: int, total_frames: float) -> void:
+	var w := c.size.x
+	var y := 9.0
+	var dt: float = _stage.DT
+	c.draw_line(Vector2(0, y), Vector2(w, y), Color(1, 1, 1, 0.18), 1.0)
+	var secs := total_frames * dt
+	var step := 1.0
+	while secs / step > 12.0:
+		step *= 2.0
+	var s := step
+	while s < secs:
+		var x := w * s / secs
+		c.draw_line(Vector2(x, y - 3), Vector2(x, y + 3), Color(1, 1, 1, 0.25), 1.0)
+		s += step
+	for sp in spans:
+		var x0 := w * (sp.x - t0) / total_frames
+		var x1 := maxf(w * (sp.y - t0) / total_frames, x0 + 2.0)
+		c.draw_rect(Rect2(x0, y - 3, x1 - x0, 6), C_ACCENT)
+	var f := UiKit.mono()
+	c.draw_string(f, Vector2(0, 28), "0s", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiKit.C_DIM)
+	c.draw_string(f, Vector2(w - 60, 28), "%.1fs" % secs, HORIZONTAL_ALIGNMENT_RIGHT, 60, 10, UiKit.C_DIM)
 
 
 func _open_panel(title: String, color: Color, sub := "") -> VBoxContainer:
