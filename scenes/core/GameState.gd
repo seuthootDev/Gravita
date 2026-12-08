@@ -15,7 +15,7 @@ const SLOT_COUNT := 40
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
 	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "마지막 항로",
-	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "", "은하수 건널목", "초록 커튼", "", "", ""]
+	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "", "", ""]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -64,6 +64,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage32", "icon": "sprite", "name": "Stage 32 — 번개 아래 급유", "path": "res://scenes/stages/stage32/Stage32.tscn"},
 	{"id": "stage33", "icon": "sun", "name": "Stage 33 — 폭풍 뒤를 따라", "path": "res://scenes/stages/stage33/Stage33.tscn"},
 	{"id": "stage34", "icon": "sprite", "name": "Stage 34 — 요정에서 태양으로", "path": "res://scenes/stages/stage34/Stage34.tscn"},
+	{"id": "stage35", "icon": "sun", "name": "Stage 35 — 웜홀 너머", "path": "res://scenes/stages/stage35/Stage35.tscn"},
 	{"id": "stage36", "icon": "ringed", "name": "Stage 36 — 은하수 건널목", "path": "res://scenes/stages/stage36/Stage36.tscn"},
 	{"id": "stage37", "icon": "toxic", "name": "Stage 37 — 초록 커튼", "path": "res://scenes/stages/stage37/Stage37.tscn"},
 ]
@@ -113,6 +114,8 @@ const UNIT_REWARDS := {
 	"stage10": {"fuel_boost": 2},
 	"stage20": {"shield": 2},
 	"stage30": {"gravity_up": 1, "gravity_down": 1, "gravity_off": 1, "gravity_invert": 1, "ability_off": 1},
+	# T63: 33 지름길이 쓴 강화 보충 + 38~40 지름길 예산(아이디어 문서 0절 약화 2·무효 1). docs/stages/stage35.md
+	"stage35": {"gravity_up": 1, "gravity_down": 2, "ability_off": 1},
 }
 const INVENTORY_SECTION := "inventory"
 

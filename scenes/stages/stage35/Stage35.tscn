@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Sprite.tscn" id="3"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Sun.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/PlasmaStorm.tscn" id="ps"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage35" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage35"
+display_name = "Stage 35 — 웜홀 너머"
+fuel_seconds = 0.52
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(0, 24, 154, 176)
+launch_frame = 0
+max_speed = 600.0
+star_solution_thrust = PackedInt32Array(0, 24, 138, 162)
+star_launch_frame = 0
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(173, 403)
+initial_velocity = Vector2(-157, -90)
+
+[node name="Sprite" parent="." instance=ExtResource("3")]
+size_class = 2
+position = Vector2(258, 255)
+
+[node name="GravityViz" type="Node2D" parent="Sprite"]
+script = ExtResource("4")
+
+[node name="Sun" parent="." instance=ExtResource("7")]
+position = Vector2(697, 317)
+flare_period_seconds = 0.0
+flare_on_seconds = 1.2
+phase_seconds = 0.0
+
+[node name="Storm" parent="." instance=ExtResource("ps")]
+position = Vector2(624, 124)
+radius = 40.0
+
+[node name="WormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(792, 140)
+partner_path = NodePath("../WormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(1056, 120)
+partner_path = NodePath("../WormIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../WormIn")
+b_path = NodePath("../WormOut")
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1007, 71)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(776, 204)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
