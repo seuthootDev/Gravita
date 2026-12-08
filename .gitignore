@@ -4,3 +4,6 @@
 logs/
 loop/STOP
 __pycache__/
+
+# brainstorm mockups (visual companion)
+.superpowers/
