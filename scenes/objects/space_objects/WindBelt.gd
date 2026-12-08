@@ -75,14 +75,14 @@ func _draw() -> void:
 		draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_OFF, 0.3), 1.5, true)
 		draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_OFF, 0.3), 1.5, true)
 		return
-	draw_rect(rect, Color(C_BAND, 0.09))
-	draw_rect(Rect2(-hx, -hy * 0.45, size.x, hy * 0.9), Color(C_BAND, 0.06))
+	draw_rect(rect, Color(C_BAND, 0.08))
 	# 긴 두 변 = 판정 경계. 짧은 두 변은 점선 느낌의 옅은 선.
 	draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_BAND, 0.6), 2.0, true)
 	draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_BAND, 0.6), 2.0, true)
 	draw_line(Vector2(-hx, -hy), Vector2(-hx, hy), Color(C_BAND, 0.22), 1.0, true)
 	draw_line(Vector2(hx, -hy), Vector2(hx, hy), Color(C_BAND, 0.22), 1.0, true)
-	# 울타리 줄: 바람 방향(+x)으로 흐르고, 띠 양 끝에서 옅어진다. 줄마다 높이가 조금씩 다르다.
+	# 울타리 줄: 바람 방향(+x)으로 흐르고, 띠 양 끝에서 옅어진다. 줄마다 높이가 다르고 아래쪽만 옅게 칠한다
+	# (꽉 찬 진한 줄은 창살·벽으로 읽혔다 — T65 커튼과 같은 교훈).
 	var off := fposmod(_t * FLOW, FENCE_GAP)
 	var x := -hx + off
 	var i := int(floor(_t * FLOW / FENCE_GAP))
@@ -90,9 +90,9 @@ func _draw() -> void:
 		var u := (x + hx) / size.x
 		var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
 		var k := float(posmod(i, 5))
-		var top := -hy * (0.55 + 0.08 * k)
-		draw_line(Vector2(x, top), Vector2(x, hy * 0.75), Color(C_FENCE, 0.28 * fade), 2.0, true)
-		draw_line(Vector2(x, top), Vector2(x, top + 10.0), Color(C_FENCE, 0.55 * fade), 2.0, true)
+		var top := hy * (0.1 - 0.12 * k)
+		draw_line(Vector2(x, top), Vector2(x, hy * 0.85), Color(C_FENCE, 0.13 * fade), 3.0, true)
+		draw_line(Vector2(x, top), Vector2(x, top + 8.0), Color(C_FENCE, 0.4 * fade), 2.0, true)
 		x += FENCE_GAP
 		i -= 1
 	# 화살촉 점 줄(은하수 길 말투): 가운데 줄 하나 + 폭이 넓으면 위아래 줄.
@@ -106,7 +106,7 @@ func _draw() -> void:
 		while ax < hx - 4.0:
 			var u := (ax + hx) / size.x
 			var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
-			var tip := Vector2(ax + 6.0, y)
-			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-9, -6), tip + Vector2(-5, 0), tip + Vector2(-9, 6)]),
-				Color(1, 1, 1, 0.75 * fade))
+			var tip := Vector2(ax + 7.0, y)
+			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-12, -8), tip + Vector2(-7, 0), tip + Vector2(-12, 8)]),
+				Color(0.88, 1.0, 0.92, 0.9 * fade))
 			ax += ARROW_GAP

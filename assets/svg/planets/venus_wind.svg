@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<!-- gravita: venus_wind (T74 바람 행성, 금성 상층 초회전), 256x256, 원점=중심, 몸체 R_svg=112. 크림-황토 몸체 + 옆으로 누운 Y자 구름 띠. 도는 바람 고리·화살촉은 코드(AbilityPlanet WIND) -->
+<!-- gravita: venus_wind (T74 바람 행성, 금성 상층 초회전), 256x256, 원점=중심, 몸체 R_svg=112. 크림-황토 몸체 + 옆으로 누운 Y자 부드러운 구름 띠. 도는 바람 고리·화살촉은 코드(AbilityPlanet WIND) -->
 <defs>
 <radialGradient id="body" cx="0.4" cy="0.36" r="0.72">
 <stop offset="0" stop-color="#FFF3D2"/>
-<stop offset="0.5" stop-color="#E9C47E"/>
-<stop offset="1" stop-color="#7A5A2A"/>
+<stop offset="0.5" stop-color="#EAC583"/>
+<stop offset="1" stop-color="#8A6634"/>
 </radialGradient>
 <clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
 </defs>
@@ -12,14 +12,12 @@
 <circle cx="128" cy="128" r="119" fill="#FFDDA0" fill-opacity="0.11"/>
 <circle cx="128" cy="128" r="112" fill="url(#body)"/>
 <g clip-path="url(#c)" fill="none" stroke-linecap="round">
-<path d="M 8 128 Q 70 124 112 128 Q 170 92 250 70" stroke="#B98A45" stroke-width="16" opacity="0.5"/>
-<path d="M 112 128 Q 170 164 250 186" stroke="#B98A45" stroke-width="16" opacity="0.5"/>
-<path d="M 14 92 Q 80 80 140 70 Q 190 56 246 40" stroke="#FFF6DC" stroke-width="8" opacity="0.55"/>
-<path d="M 14 164 Q 80 176 140 186 Q 190 200 246 216" stroke="#FFF6DC" stroke-width="8" opacity="0.5"/>
-<path d="M 24 58 Q 90 40 170 30" stroke="#D9A75C" stroke-width="10" opacity="0.45"/>
-<path d="M 24 198 Q 90 216 170 226" stroke="#8E6830" stroke-width="12" opacity="0.5"/>
-<path d="M 40 112 Q 90 106 130 112" stroke="#FFF6DC" stroke-width="5" opacity="0.6"/>
-<path d="M 40 144 Q 90 150 130 144" stroke="#8E6830" stroke-width="6" opacity="0.45"/>
+<path d="M 4 128 Q 70 126 116 128 Q 172 96 252 76" stroke="#C3954F" stroke-width="20" opacity="0.35"/>
+<path d="M 116 128 Q 172 160 252 180" stroke="#C3954F" stroke-width="20" opacity="0.35"/>
+<path d="M 12 94 Q 80 82 140 72 Q 192 60 248 46" stroke="#FFF6DC" stroke-width="12" opacity="0.4"/>
+<path d="M 12 162 Q 80 174 140 184 Q 192 196 248 210" stroke="#FFF6DC" stroke-width="12" opacity="0.35"/>
+<path d="M 20 204 Q 100 224 200 232" stroke="#A97E40" stroke-width="16" opacity="0.35"/>
+<path d="M 30 112 Q 80 108 120 114" stroke="#FFF6DC" stroke-width="6" opacity="0.45"/>
 </g>
 <path d="M 56 80 A 84 84 0 0 1 116 44" fill="none" stroke="#FFFBEA" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
 <circle cx="128" cy="128" r="111" fill="none" stroke="#FFD98F" stroke-width="2"/>

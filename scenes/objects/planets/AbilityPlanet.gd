@@ -157,8 +157,14 @@ func _draw() -> void:
 ## 바람 고리: 옅은 연노랑 고리 면 + 안·밖 경계 + spin 방향으로 도는 구름 줄무늬 호(세 겹, 안쪽이 빠름) + 화살촉.
 func _draw_wind(zr: float) -> void:
 	var r0 := fan_inner()
-	var mid := (r0 + zr) * 0.5
-	draw_arc(Vector2.ZERO, mid, 0.0, TAU, 96, Color(C_WIND, 0.07), zr - r0, true)
+	# 고리 면 = 두 반원 다각형(굵은 draw_arc 한 바퀴는 시작·끝이 겹쳐 가로 이음선이 보였다).
+	for half in 2:
+		var poly := PackedVector2Array()
+		for i in 33:
+			poly.append(Vector2.from_angle(PI * (half + i / 32.0)) * zr)
+		for i in 33:
+			poly.append(Vector2.from_angle(PI * (half + 1.0 - i / 32.0)) * r0)
+		draw_colored_polygon(poly, Color(C_WIND, 0.06))
 	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_WIND, 0.5), 2.0, true)
 	draw_arc(Vector2.ZERO, r0, 0.0, TAU, 64, Color(C_WIND, 0.3), 1.5, true)
 	var s := float(spin)

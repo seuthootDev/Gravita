@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T74. 바람대: 직선(STEVE)·원형(금성) 🔍 (6차 목표 T73~T88, PLAN "6차 목표" 절)
+**다음 태스크:** T75. Stage 41 — 직선 바람 입문 (6차 목표 T73~T88, PLAN "6차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -84,7 +84,7 @@
 - [x] T71. Stage 41~50 아이디어 문서 (단원 8 바람대 · 단원 9 번개 제트 셋, 41부터 지름길 10개 중 5개를 배치 탐색 첫 단계에, 피날레는 ❓) — 2026-12-09
 - [x] T72. 5차 마감 QA 🔍 — 2026-12-09
 - [x] T73. 50칸 + 선택 화면 5페이지 🔍 — 2026-12-09
-- [ ] T74. 바람대: 직선(STEVE)·원형(금성) 🔍
+- [x] T74. 바람대: 직선(STEVE)·원형(금성) 🔍 — 2026-12-09
 - [ ] T75. Stage 41 — 직선 바람 입문
 - [ ] T76. Stage 42 — 원형 바람 입문
 - [ ] T77. Stage 43 — 맞바람 제동
@@ -101,19 +101,20 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T73 완료**(`docs/tasks/T73-units89.md`): `SLOT_COUNT` 50, `UNITS` 8(41~45 "바람의 길")·9(46~50 "번개의 탑"), 선택 화면 5페이지 + `UNIT_SHAPES` 8(완만한 띠)·9(번개 지그재그). 엔딩 = Stage 50 뒤, Stage 40 클리어 = "스테이지 선택" → 5페이지.
-- `SLOT_NAMES` 40번째가 빈칸이었다(T70 누락) → "하늘길 끝"으로 채움. **새 스테이지마다 `SLOT_NAMES` 빈 이름을 꼭 채운다**(T53에 이어 2회째 → PROMPT ③-18 + checks.sh C12로 올림).
-- 다음 T74: 바람대 직선·원형(PLAN T74, 아이디어 문서 `docs/superpowers/specs/2026-12-09-stage41-50-ideas.md` 1절). 새 SVG `venus_wind.svg` → 에셋 선택 대기에 올린다(승인 기다리지 않음).
-- checks.sh C8은 1~50(41~45 = T75~T79, 46~49 = T81~T84, 50 = T86).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. 20개씩 `xargs -P 5`(1~20 9초, 21~40+objects 43초). 끝나면 `_tmp` 지운다.
-- FlowRunner 페이지 검사는 E를 누른 횟수로 페이지를 맞춘다 — 페이지를 더 늘리면 "마지막 페이지에서 E 무시" 검사를 맨 끝 페이지로 옮긴다.
-- 스크린샷: 선택 화면 페이지 = FlowRunner 끝 화면(진행도로 연 페이지) 또는 `set_page(n)`. 스테이지 준비 단계는 `project_run(custom, 스테이지 씬, autosave=false)`.
+- **2026-12-09 T74 완료**(`docs/tasks/T74-wind.md`): 직선 바람 띠 `WindBelt`(바람 = 노드 로컬 +x, `rotation`으로 방향, `size` x = 길이) + 원형 = `Planet_Venus`(`AbilityPlanet` WIND, `spin`). 가속 120, 연료 안 씀, **중력과 같은 자리(적분 전)에서 더해 상한 그대로**. 둘 다 능력 무효 대상, 중력 아이템은 바람에 안 곱함.
+- 시뮬 = `tools/stage_sim/sim17.py`(`wind=[dict(p, size, ang, acc, item)]`, `planets` 항목 `ab='wind', spin`, 출력 `wind_f`). 테스트 표 `t74.py` = OBJ 9줄 일치. 41~는 sim17로 탐색.
+- 다음 T75 = Stage 41 직선 바람 입문(PLAN T75, 아이디어 문서 4절 표 41: "바람을 타면 연료가 모자란 거리를 건넌다", 지름길 없음). 41칸 이름(`SLOT_NAMES`)·`icon`을 같은 바퀴에 채운다(③-18, C12).
+- **테스트 배치 주의:** 정수 좌표·정수 속력이면 경계·Goal 반경·맵 경계에 딱 닿는 프레임이 생겨 엔진과 1프레임 어긋난다 → 시작 좌표를 1 px 옮기면 풀린다.
+- 바람 받는 중 우주선 효과가 없다(속도 숫자만) — 41 스크린샷에서 안 읽히면 `Ship.show_ability`에 더한다(T74 문서 한계).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `xargs -P 5`(1~40 21초, objects 37초). 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** `_tmp`에 Node 스크립트(`Engine.time_scale = 0.25`, `GameState.replay_mode = true`, 스테이지 instantiate → `launch_frame` 설정 → add_child)로 자동 출발시켜 `project_run(custom, autosave=false)`. 끝나면 지운다.
 - 에디터 `logs_read(editor)`의 `AbilityPlanet.gd:214` 파스 에러 1줄은 옛 버퍼(지금 코드 정상).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- [T74] `assets/svg/planets/venus_wind.svg` — 바람 행성(금성) 몸체(`Planet_Venus`, 도는 바람 고리는 코드)
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
@@ -176,3 +177,4 @@
 - [T69] Stage 39는 늦은 추진(돌아 나온 지 1~1.8초, 속도 250~380, 행성 곁)도 WIN이라 "가장 빠를 때"가 엄격한 정답은 아니다 — 엄격하게 하면 끝까지 꾹만 남아 판단 ②가 사라졌다(`docs/stages/stage39.md` 리뷰). 이른 추진(길 위·떨어지는 중)은 어떤 길이로도 WIN 0. 블랙홀 강화를 걸면 방치가 블랙홀 둘레를 계속 돈다(시뮬 900프레임 안 끝남, 아이템 없는 방치는 MAP_OUT). T72 사람 확인 목록에 "Stage 39 돌아 나온 뒤 민다는 게 읽히는지 · 속도 숫자 872가 보이는지 · 지름길 셋(블랙홀 강화·약화, 행성 약화)".
 - [T70] 지름길 스테이지가 33·39·40 셋뿐이다(PLAN 5차 기준 "10개 중 4개 이상"에 하나 모자람, 기존 5종 지름길 수는 5). 34~38에 넣으려면 그 판 재설계가 필요해 넘김 — T72 사람 확인. Stage 40 역중력 지름길은 추진이 아예 필요 없을 만큼 강하다(방치 WIN). 별은 N 폭 5프레임(약 0.08초)으로 좁다(Goal 곁 칸은 모두 "더 밀기" 가장자리뿐). 내림 직후 1~2프레임 톡 WIN 바늘 245개. T72 사람 확인 목록에 "Stage 40 초록에 떠나야 길에 탄다는 게 읽히는지 · 첫 바퀴를 참고 반사판 쪽에서 민다는 게 읽히는지 · 별 난이도 · 역중력 지름길이 너무 쉬운지".
 - [T72] Stage 40 큰 맵 전체 보기에서 화산 행성 영향권 링 오른쪽 아래가 아이템 바·SHIP 패널 뒤를 지난다(그림만, 확대하면 보임). 사람 플레이에서 거슬리면 행성·반사판을 위로 옮기거나 전체 보기 여백을 늘린다(`docs/screenshots/T72-03-stage40-prep.png`).
+- [T74] 바람에는 HUD 안내·우주선 효과가 없다(화살촉·속도 숫자로만 읽힘). 능력 무효 ItemMark(원)가 띠(사각형) 가장자리를 넘는다(그림만). 6차 마감 QA(T88) 사람 확인 목록에 "바람을 받는 게 보이는지".
