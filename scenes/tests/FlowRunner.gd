@@ -85,11 +85,17 @@ func _ready() -> void:
 	var want := "엔딩 보기" if GameState.is_final_stage(last_id) else "스테이지 선택"
 	_check("%s clear panel button: %s" % [last_id, want], btn != null and btn.text == want)
 	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
-	if GameState.UNIT_REWARDS.has(last_id):
-		_check("%s clear: unit reward notice (last_reward)" % last_id, GameState.last_reward == GameState.UNIT_REWARDS[last_id])
+	if GameState.UNIT_REWARDS.has(last_id) or GameState.RANDOM_REWARDS.has(last_id):
+		# T53: 무작위 보상(stage30)은 표 대신 last_reward(받은 것)를 기준으로 본다.
+		var want_reward: Dictionary = GameState.UNIT_REWARDS.get(last_id, GameState.last_reward)
+		var total := 0
+		for item in GameState.last_reward:
+			total += int(GameState.last_reward[item])
+		var want_total: int = GameState.RANDOM_REWARDS.get(last_id, total)
+		_check("%s clear: unit reward notice (last_reward)" % last_id, GameState.last_reward == want_reward and total == want_total and total > 0)
 		var got := true
-		for item in GameState.UNIT_REWARDS[last_id]:
-			got = got and GameState.item_count(item) == GameState.UNIT_REWARDS[last_id][item]
+		for item in want_reward:
+			got = got and GameState.item_count(item) == want_reward[item]
 		_check("%s clear: reward added to inventory" % last_id, got)
 		# T47: 아래 아이템 검사(_check_items)는 빈 인벤토리에서 시작한다 → 마지막 칸 보상을 지운다(받은 적 없는 상태로).
 		if GameState._cfg.has_section(GameState.INVENTORY_SECTION):
