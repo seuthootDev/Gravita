@@ -13,8 +13,8 @@ const ITEM_GROUP := "item_target"
 const C_CW := Color(0.30, 1.0, 0.53)    # #4DFF88 초록 = 시계
 const C_CCW := Color(0.71, 0.48, 1.0)   # #B57BFF 보라 = 반시계
 const C_OFF := Color(0.6, 0.64, 0.7)
-const STRIPE_GAP := 11.0
-const STRIPE_W := 7.0
+const STRIPE_GAP := 8.0
+const STRIPE_W := 18.0  # 간격보다 넓게 겹쳐 줄이 부드럽게 섞인다(바코드처럼 안 보이게)
 const CHEVRONS := 6
 const FLICKER_FRAMES := 45
 
@@ -126,13 +126,23 @@ func _draw() -> void:
 ## 원 안 세로 줄무늬 커튼: 줄마다 아래(원 아래 테두리)가 진하고 위로 투명해진다. 줄 밝기는 천천히 일렁인다.
 func _curtain_circle(c: Color, alpha: float, t: float) -> void:
 	var n := int(radius * 2.0 / STRIPE_GAP)
+	var w := STRIPE_W * 0.5
+	var lim := radius - 2.0
 	for i in n + 1:
 		var x := -radius + (i + 0.5) * STRIPE_GAP
-		if absf(x) >= radius - 2.0:
+		var xl := maxf(x - w, -lim)
+		var xr := minf(x + w, lim)
+		if xr - xl < 1.0:
 			continue
-		var hh := sqrt(radius * radius - x * x)
-		var sway := 0.6 + 0.4 * sin(t * 1.3 + i * 0.9)
-		_stripe(x, hh - 2.0, -hh * (0.35 + 0.5 * sway), Color(c, alpha * (0.35 + 0.3 * sway)))
+		# 두 옆선을 각자 원 안 높이로 잘라 줄이 원 밖으로 삐져나오지 않게 한다.
+		var hl := sqrt(radius * radius - xl * xl) - 2.0
+		var hr := sqrt(radius * radius - xr * xr) - 2.0
+		var sway := 0.5 + 0.25 * sin(t * 1.3 + i * 0.9) + 0.25 * sin(t * 0.7 + i * 2.3)
+		var k := 0.3 + 0.6 * sway
+		var col := Color(c, alpha * (0.12 + 0.16 * sway))
+		var top := Color(col, 0.0)
+		draw_polygon(PackedVector2Array([Vector2(xl, hl), Vector2(xr, hr), Vector2(xr, -hr * k), Vector2(xl, -hl * k)]),
+			PackedColorArray([col, col, top, top]))
 
 
 func _stripe(x: float, y_bottom: float, y_top: float, c: Color) -> void:
@@ -151,7 +161,7 @@ func _draw_decor() -> void:
 		var x := -hw + (i + 0.5) * STRIPE_GAP
 		var u := (x + hw) / decor_size.x
 		var wave := sin(u * 5.0 + _t * 0.6) * hh * 0.25
-		var sway := 0.6 + 0.4 * sin(_t * 1.1 + i * 0.7)
+		var sway := 0.5 + 0.25 * sin(_t * 1.1 + i * 0.7) + 0.25 * sin(_t * 0.5 + i * 1.9)
 		var c := C_CW.lerp(C_CCW, 0.5 + 0.5 * sin(u * 3.0 + _t * 0.25))
 		var edge := minf(1.0, minf(u, 1.0 - u) * 6.0)  # 양 끝은 옅게
-		_stripe(x, hh * 0.6 + wave, -hh + wave - hh * 0.3 * sway, Color(c, 0.22 * sway * edge))
+		_stripe(x, hh * 0.6 + wave, -hh + wave - hh * 0.3 * sway, Color(c, 0.11 * sway * edge))
