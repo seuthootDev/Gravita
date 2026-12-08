@@ -82,6 +82,7 @@ func _ready() -> void:
 	# Goal은 우주선 몸(선체)이 아니라 Reach Area를 본다(T15c: 선체만 줄이고 유리한 판정은 그대로).
 	goal.collision_mask = BodyClass.REACH_LAYER
 	goal.area_entered.connect(_on_goal_area_entered)
+	_fit_goal_sprite()
 	_setup_camera_limits()
 
 
@@ -333,6 +334,19 @@ func _take_stay_seconds() -> float:
 func _finish() -> void:
 	finished = true
 	ship.stop_booster()
+
+
+## Goal 그림을 실제 도착 판정에 맞춘다(사람 2026-12-08 "판정이 그림보다 크다" — 판정은 그대로, 그림만).
+## 도착 = 중심 거리 ≤ Goal 반경(26) + 우주선 Reach(18) = 44. 우주선 그림은 옆으로 약 6, 앞코 약 17이라
+## 바깥 링을 34(가운데쯤)로 그리면 "링에 닿는 순간 ≈ 도착"으로 보인다. goal.svg 바깥 링 반경 = 44(텍스처 px).
+const GOAL_RING_VIS := 34.0
+const GOAL_SVG_RING := 44.0
+
+
+func _fit_goal_sprite() -> void:
+	var sp := goal.get_node_or_null("Sprite") as Node2D
+	if sp:
+		sp.scale = Vector2.ONE * GOAL_RING_VIS / GOAL_SVG_RING
 
 
 func _on_goal_area_entered(area: Area2D) -> void:
