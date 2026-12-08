@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T57. 40칸 + 선택 화면 4페이지 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절)
+**다음 태스크:** T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -67,7 +67,7 @@
 - [x] T54. Stage 31~40 아이디어 문서 (만들지 않음) — 2026-12-08
 - [x] T55. 4차 마감 QA 🔍 — 2026-12-08
 - [x] T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍 — 2026-12-08
-- [ ] T57. 40칸 + 선택 화면 4페이지 🔍
+- [x] T57. 40칸 + 선택 화면 4페이지 🔍 — 2026-12-08
 - [ ] T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍
 - [ ] T59. Stage 31 — 태양 입문
 - [ ] T60. Stage 32 — 붉은 요정 입문
@@ -85,14 +85,14 @@
 - [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-08 T56 완료(우주선 아이템·보상 표·sim13).** 결과 `docs/tasks/T56-items.md`. INBOX 미처리 3개 처리됨으로 옮김. 다음 = T57(40칸·4페이지).
-- 우주선 아이템: `ITEMS` 끝 `fuel_boost`·`shield`(target "ship", 키 6·7), 건 사전 키 `"@id"`. `StageBase.arm_ship_item`·`shield_state`·`SHIELD_GRACE` 30. HUD 출발 버튼 왼쪽 "SHIP" 패널.
-- 보상: 10 연료 2 · 20 보호막 2 · 30 기존 5종 각 1(`UNIT_REWARDS`만, 무작위 삭제). 35·40은 T63·T70에서 `UNIT_REWARDS`에 넣는다.
-- **31~ 탐색은 `tools/stage_sim/sim13.py`**(planets `item`, `ship_items=`), 아이템 지름길 해법은 StageBase `item_solution_*` export → ReplayRunner `<id> ITEM` 줄.
-- T57: `SLOT_COUNT`·`UNITS`·`is_final_stage`(지금 stage30)·FlowRunner "final stage is stage30" 검사·선택 화면 페이지 수를 바꾼다. STAGES는 아직 30까지라 31~40 칸은 "준비 중".
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`. 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`, 1~30+objects를 bash `&`로 동시에(전체 수 초). 끝나면 `_tmp` 지운다.
-- **FlowRunner 기다리기:** `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`에서 `[FLOW] DONE`을 grep(5초 간격 루프, 약 4분).
-- **스크린샷용 임시 씬:** 스테이지를 add_child한 뒤 `arm_ship_item` 등을 부르거나, `replay_mode` + `frame` 기다렸다 `get_tree().paused = true`로 멈춰 찍는다(게임 시작 직후 첫 캡처는 실패할 수 있음 — 다시 찍기).
+- **2026-12-08 T57 완료(40칸·4페이지).** 결과 `docs/tasks/T57-units67.md`. INBOX 미처리 없음. 다음 = T58(단원 6 오브젝트: 태양·붉은 요정·플라즈마 폭풍, 설계 `docs/superpowers/specs/2026-12-08-units-6-7-items-design.md`).
+- 칸 40, `UNITS` 6(31~35)·7(36~40), 마지막 칸 = stage40(엔딩). 31~40은 `SLOT_NAMES` 빈 이름 = "준비 중". 새 스테이지는 `STAGES` 항목(+ `"icon"` = SpinPlanet.KINDS 키)과 `SLOT_NAMES` 이름을 채운다. 새 오브젝트에 맞는 SpinPlanet 아이콘 종류가 없으면 T58에서 `KINDS`에 더한다.
+- `StartScreen._continue_index`: 다 깼으면 마지막으로 만든 칸(`STAGES[-1]`).
+- 우주선 아이템(T56): `ITEMS` 끝 `fuel_boost`·`shield`, `StageBase.arm_ship_item`·`shield_state`. 보상 35·40은 T63·T70에서 `UNIT_REWARDS`에.
+- **31~ 탐색은 `tools/stage_sim/sim13.py`**(planets `item`, `ship_items=`). 새 오브젝트는 sim에 넣고 엔진과 프레임 일치부터 확인(PLAN 5차 공통 기준). 아이템 지름길 해법은 `item_solution_*` export → ReplayRunner `<id> ITEM` 줄.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`(+ q.tscn). 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`, 1~30+objects를 bash `&`로 동시에(전체 수십 초). 끝나면 `_tmp` 지운다.
+- **FlowRunner 기다리기:** `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`에서 `[FLOW] DONE`을 grep(5초 간격 루프, 약 3분). 끝나면 선택 화면(진행도 = Stage 30 클리어 → 4페이지)에 머문다.
+- **스크린샷용 임시 씬:** 스테이지를 add_child한 뒤 `arm_ship_item` 등을 부르거나, `replay_mode` + `frame` 기다렸다 `get_tree().paused = true`로 멈춰 찍는다(첫 캡처는 실패할 수 있음 — 다시 찍기).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
