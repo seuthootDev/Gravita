@@ -10,6 +10,9 @@ FUEL = dict(ship=(470, 324), v0=(80, 0), fuel=1.4, G=(1000, 324), planets=[dict(
 SHIELD = dict(ship=(110, 274), v0=(300, 0), fuel=1.0, G=(902, 542), planets=[dict(p=(576, 324), cls=0)])
 HEAD = dict(SHIELD, ship=(726, 324), v0=(-20, 0))
 BH = dict(ship=(110, 324), v0=(200, 0), fuel=1.0, G=(1000, 324), planets=[], bh=[(576, 324)])
+# 천체 아이템 배율(planets 항목 'item'): 연료 씬 행성 약화 = 기본 1.4초로 탈출 / 보호막 씬 행성 제거·역중력 = 안 휘고 맵 밖.
+def _item(lay, it):
+    return dict(lay, planets=[dict(lay['planets'][0], item=it)])
 # (이름, 배치, 추진 [A,B], 우주선 아이템)
 CASES = [
     ('fuel_base_falls_back', FUEL, [0, 9999], ()),
@@ -18,6 +21,9 @@ CASES = [
     ('shield_graze_pass', SHIELD, [0, 0], ('shield',)),
     ('shield_head_on_recrash', HEAD, [0, 0], ('shield',)),
     ('shield_black_hole', BH, [0, 0], ('shield',)),
+    ('fuel_planet_gravity_down', _item(FUEL, 'gravity_down'), [0, 9999], ()),
+    ('graze_planet_gravity_off', _item(SHIELD, 'gravity_off'), [0, 0], ()),
+    ('graze_planet_invert', _item(SHIELD, 'gravity_invert'), [0, 0], ()),
 ]
 
 

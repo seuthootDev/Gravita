@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절)
+**다음 태스크:** T57. 40칸 + 선택 화면 4페이지 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -66,7 +66,7 @@
 - [x] T53. Stage 30 — 마지막 항로 (상한까지 밀어 화염을 돌아 → 웜홀 → 충전 정거장 → 급유 뒤 다시 밀어 시계 자기장이 감아 Goal, 단원 5 마무리 → 엔딩) — 2026-12-08
 - [x] T54. Stage 31~40 아이디어 문서 (만들지 않음) — 2026-12-08
 - [x] T55. 4차 마감 QA 🔍 — 2026-12-08
-- [ ] T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍
+- [x] T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍 — 2026-12-08
 - [ ] T57. 40칸 + 선택 화면 4페이지 🔍
 - [ ] T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍
 - [ ] T59. Stage 31 — 태양 입문
@@ -85,16 +85,21 @@
 - [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-08 사람 세션: 5차 목표(T56~T72) 시작.** 설계 `docs/superpowers/specs/2026-12-08-units-6-7-items-design.md`, PLAN 끝 "5차 목표 태스크". 4차 사람 확인 결과(1~30 난이도 좋음·에셋 15개 승인·31~40 ❓ 결정)는 INBOX 미처리 항목 — 처리됨으로 옮긴다.
-- 핵심 변경: 아이템 개편(T56) 먼저 — `sim12`에 아이템이 없어 31~ 지름길을 증명할 수 없다. 31~ 난이도 상승(판단 2번 이상, 타이밍 창 ≥ 60), 아이템 없이 WIN은 그대로, 지름길 4개 이상(기존 5종 3개 이상).
-- 4차 T55의 진행도 파일은 사람이 플레이에 썼을 수 있다 — FlowRunner 쓰기 전 확인 불필요(시험 상태로 덮어도 됨, 개발 중).
+- **2026-12-08 T56 완료(우주선 아이템·보상 표·sim13).** 결과 `docs/tasks/T56-items.md`. INBOX 미처리 3개 처리됨으로 옮김. 다음 = T57(40칸·4페이지).
+- 우주선 아이템: `ITEMS` 끝 `fuel_boost`·`shield`(target "ship", 키 6·7), 건 사전 키 `"@id"`. `StageBase.arm_ship_item`·`shield_state`·`SHIELD_GRACE` 30. HUD 출발 버튼 왼쪽 "SHIP" 패널.
+- 보상: 10 연료 2 · 20 보호막 2 · 30 기존 5종 각 1(`UNIT_REWARDS`만, 무작위 삭제). 35·40은 T63·T70에서 `UNIT_REWARDS`에 넣는다.
+- **31~ 탐색은 `tools/stage_sim/sim13.py`**(planets `item`, `ship_items=`), 아이템 지름길 해법은 StageBase `item_solution_*` export → ReplayRunner `<id> ITEM` 줄.
+- T57: `SLOT_COUNT`·`UNITS`·`is_final_stage`(지금 stage30)·FlowRunner "final stage is stage30" 검사·선택 화면 페이지 수를 바꾼다. STAGES는 아직 30까지라 31~40 칸은 "준비 중".
 - **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`. 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`, 1~30+objects를 bash `&`로 동시에(전체 수 초). 끝나면 `_tmp` 지운다.
-- **FlowRunner 기다리기:** `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`에서 `[FLOW] DONE`을 grep(백그라운드 until 루프). 약 4분.
+- **FlowRunner 기다리기:** `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`에서 `[FLOW] DONE`을 grep(5초 간격 루프, 약 4분).
+- **스크린샷용 임시 씬:** 스테이지를 add_child한 뒤 `arm_ship_item` 등을 부르거나, `replay_mode` + `frame` 기다렸다 `get_tree().paused = true`로 멈춰 찍는다(게임 시작 직후 첫 캡처는 실패할 수 있음 — 다시 찍기).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- [T56] `assets/svg/ui/item_fuel_boost.svg` — 연료 1.5배 아이템 아이콘(주황 배지 + 연료 탱크)
+- [T56] `assets/svg/ui/item_shield.svg` — 보호막 아이템 아이콘(페리윙클 배지 + 우주선 + 금 간 고리). 보호막 고리·깨짐 연출(`ShieldBubble.gd`, `docs/screenshots/T56-shield-break.png`)도 함께 봐 주세요
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개(`wormhole_amber`, 아이템 아이콘 5종, `pulsar`, `reflector`, `charger`·`charger_empty`, `frost`·`blaze`, `magnet`, `gas_cloud`)는 2026-12-08 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
@@ -142,3 +147,4 @@
 - [T52] Stage 29 서리는 핵심이 아니다(표에서 서리 끔 WIN 4041/4286 — 첫 추진을 줄이면 대신됨, 저장 해법은 끔 = 실패). 별 창은 WIN의 20%(서리 나온 뒤 0.3초 안 시작)로 28(8%)보다 넓다. 4차 마감 QA(T55) 사람 확인 목록에 "Stage 29 자기장이 느린 배를 더 감는 게 보이는지 · 별이 너무 쉬운지".
 - [T53] Stage 30 속도 상한 250은 숨은 수렴 장치(410이면 저장 해법 실패), 화염의 열은 위험 역할뿐(열 끔 = WIN 같음). 둘째 추진 창은 급유 뒤 약 70~150프레임, 별은 급유 뒤 2~3초 기다려 끝까지 꾹(WIN의 13%, 자기장을 한 바퀴 더 돌아 비행 13~15초). 4차 마감 QA(T55) 사람 확인 목록에 "Stage 30 급유 뒤 언제 밀지 감이 오는지".
 - [T53] `GameState.SLOT_NAMES` 29번째 칸 이름이 T52에서 빠져 있었다(선택 화면 이름 빈칸) → T53에서 "늦춰야 감긴다"·"마지막 항로"로 채움.
+- [T56] 보호막 무적 경계(마지막 겹침 + 30프레임)는 엔진 `overlaps_body`가 시뮬 겹침보다 한 프레임 늦을 수 있어 경계에서 ±1프레임 다를 수 있다. 31~ 스테이지 보호막 지름길이 경계에 걸리면 `t56.py`식 엔진 대조를 먼저 한다.

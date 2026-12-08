@@ -64,6 +64,10 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "shield_head_on_recrash", "scene": "T56_Shield.tscn", "items": {"@shield": "shield"},
 		"props": {"Ship": {"position": Vector2(726, 324), "initial_velocity": Vector2(-20, 0)}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 192},
 	{"name": "shield_black_hole", "scene": "T56_BlackHole.tscn", "items": {"@shield": "shield"}, "expect": "FAIL(BLACK_HOLE)", "frames": 100},
+	# 천체 배율 아이템도 sim13과 일치(StageBase._item_mult).
+	{"name": "fuel_planet_gravity_down", "scene": "T56_Fuel.tscn", "items": {"Planet": "gravity_down"}, "expect": "WIN", "frames": 179},
+	{"name": "graze_planet_gravity_off", "scene": "T56_Shield.tscn", "items": {"Planet": "gravity_off"}, "expect": "FAIL(MAP_OUT)", "frames": 240},
+	{"name": "graze_planet_invert", "scene": "T56_Shield.tscn", "items": {"Planet": "gravity_invert"}, "expect": "FAIL(MAP_OUT)", "frames": 204},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

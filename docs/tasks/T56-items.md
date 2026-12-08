@@ -20,7 +20,30 @@
 - **검증 방법:** ReplayRunner `objects_ok`(새 테스트: 연료 1.5배 WIN·기본 실패 / 보호막 스침 WIN·없으면 충돌 / 정면 = 다시 끌려와 실패 / 블랙홀 못 막음), 시뮬 `t56.py` 결과·프레임 = 엔진, 리플레이 1~30 그대로, FlowRunner ok=true, 아이템 바·보호막 스크린샷.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (작성 예정)
+- 스크린샷: `docs/screenshots/T56-items-prep.png`(Stage 9, 7종 + 우주선 아이템 둘 다 건 준비 단계), `docs/screenshots/T56-shield-break.png`(T56_Shield 테스트, 깨진 보호막으로 행성 가장자리 통과 중)
+- 우주선 아이템 자리: (가) 아이템 바 안 위 줄 "SHIP" → 바가 46px 높아져 Stage 9 Goal (720,438)을 반쯤 가림(첫 스크린샷에서 발견) / (나) 출발 버튼 왼쪽 작은 패널 → 바 높이 그대로, 조작 안내(x<355)와도 안 겹침 → **(나)**. 버튼은 이름까지 보이는 큰 버튼(2개뿐), 걸리면 강조 테두리.
+- 걸기 방식: 천체 아이템처럼 "고르고 클릭" / 누르면 바로 걸림·다시 누르면 해제 → **바로 걸림**(대상이 우주선 하나뿐이라 고르는 단계가 쓸모없다).
+- 보호막 표시: 준비·비행 중 우주선 둘레 숨 쉬는 페리윙클 고리, 깨지는 순간 흰 번쩍임 + 조각 8개가 26프레임 동안 퍼짐, 통과(무적) 동안 흐린 고리 깜빡임. 통과 중 우주선이 행성 그림에 가려 "사라진" 것처럼 보여서 깨진 동안 우주선 z를 4로 올림(구름 z 5보다 아래).
+- 연료 1.5배 표시: 연료 바 숫자(초)가 바로 늘어난다(Stage 9 1.10 → 1.65초). 따로 표시하지 않음.
 
 ## 구현 결과 (마감 시 작성)
-- (작성 예정)
+- **만든 것·바꾼 것:** `GameState.ITEMS` 표 끝에 `fuel_boost`·`shield`(`target: "ship"`), `is_ship_item`·`ship_key`(키 `"@id"`), `UNIT_REWARDS` 새 표(10/20/30), `RANDOM_REWARDS`·`reward_rng` 삭제. `StageBase`: `arm_ship_item`·`disarm_ship_item`·`has_ship_item`, `_apply_ship_items`(탱크), 보호막(`Shield` 상태·`_shield_absorbs`·`_update_shield`), export `item_solution_thrust`·`item_launch_frame`·`item_solution_items`. `Ship.show_shield` + `ShieldBubble.gd`. HUD 우주선 아이템 패널(`_prep_bottom`). ReplayRunner `<id> ITEM` 줄 + OBJ 6개, FlowRunner 보상 표·`_check_ship_items`. 아이콘 2종. `sim13.py`·`t56.py`, 테스트 씬 `T56_Fuel`·`T56_Shield`·`T56_BlackHole`.
+- **튜닝 값·수치:** `FUEL_BOOST` 1.5, `SHIELD_GRACE` 30프레임(0.5초), 막는 사유 = PLANET·MOON·HAZARD·PULSAR 충돌.
+- **시뮬 = 엔진 표(`t56.py` → ReplayRunner OBJ, 모두 일치):**
+
+| 테스트 | 아이템 | 시뮬 fr | 엔진 결과 |
+|---|---|---|---|
+| fuel_base_falls_back | 없음 | 190 | PLANET_COLLISION 191 |
+| fuel_boost_escapes | 연료 1.5배 | 348 | WIN 348 |
+| shield_none_graze_crash | 없음 | 86 | PLANET_COLLISION 87 |
+| shield_graze_pass | 보호막 (깨짐 85) | 166 | WIN 166 |
+| shield_head_on_recrash | 보호막 (깨짐 58) | 191 | PLANET_COLLISION 192 |
+| shield_black_hole | 보호막 | 99 | BLACK_HOLE 100 |
+| fuel_planet_gravity_down | 행성 약화 | 179 | WIN 179 |
+| graze_planet_gravity_off | 행성 제거 | 241 | MAP_OUT 240 |
+| graze_planet_invert | 행성 역중력 | 205 | MAP_OUT 204 |
+- 능력 무효는 기존 OBJ `mag_item_ability_off`(325)와 sim13 `item='ability_off'`(fr 326 → 325)가 일치.
+- `sim13`은 아이템 없이 `t42`·`t30` 모든 경우가 `sim12`와 같은 결과·프레임(회귀 확인).
+- **스크린샷:** `docs/screenshots/T56-items-prep.png`, `docs/screenshots/T56-shield-break.png`
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(1~30 + 아이템 6 + OBJ 26, 헤드리스) · 회귀 ✓(FlowRunner ok=true 두 번)
+- **알려진 한계·BACKLOG로 보낸 것:** 보호막 무적 경계(마지막 겹침 + 30)는 엔진 겹침 질의가 시뮬보다 한 프레임 늦어 경계에서 ±1프레임 다를 수 있다(테스트는 경계에서 멀다). 아이템 해법 형식은 있으나 쓰는 스테이지는 아직 없다(31~).

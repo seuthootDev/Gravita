@@ -28,6 +28,8 @@ const MAX_SPANS_SHOWN := 3
 const C_NUM := Color(UiKit.C_HULL, 0.75)
 ## 준비 단계 오른쪽 아래 묶음(아이템 바 + 출발 패널). 출발하면 통째로 지운다.
 var _prep: Control
+## 준비 단계 맨 아랫줄(T56): [우주선 아이템 패널] [출발 버튼]. 아이템 바 높이를 늘리지 않으려고 우주선 아이템은 여기 둔다.
+var _prep_bottom: HBoxContainer
 ## T20 아이템 화면. 인벤토리가 비었고 건 것도 없으면 만들지 않는다(_items_on=false).
 var _items_on := false
 var _item_buttons := {}  # 아이템 id -> Button
@@ -198,10 +200,16 @@ func _build_prep() -> void:
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dock)
 	# 출발 버튼만(사람 2026-12-08: 대기 시간은 주기가 있어 정답이 아니다 → LAUNCH 패널·T+ 눈금 뺌).
+	_prep_bottom = HBoxContainer.new()
+	_prep_bottom.alignment = BoxContainer.ALIGNMENT_END
+	_prep_bottom.add_theme_constant_override("separation", 10)
+	_prep_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prep_bottom.size_flags_horizontal = Control.SIZE_SHRINK_END
+	dock.add_child(_prep_bottom)
 	var b := LaunchButton.new()
 	b.pressed.connect(_stage.launch)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_END
-	dock.add_child(b)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_prep_bottom.add_child(b)
 
 
 func _on_launched() -> void:
@@ -254,9 +262,15 @@ func _build_items() -> void:
 			body_n += 1
 	var ship_row: HBoxContainer = null
 	if body_n < _item_keys.size():
+		# 출발 버튼 왼쪽 작은 패널(바 높이 그대로 — Stage 9 Goal (720,438)을 가리지 않게).
+		var sp := PanelContainer.new()
+		sp.add_theme_stylebox_override("panel", UiKit.panel_box(8))
+		sp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_prep_bottom.add_child(sp)
+		_prep_bottom.move_child(sp, 0)
 		ship_row = HBoxContainer.new()
 		ship_row.add_theme_constant_override("separation", 10)
-		v.add_child(ship_row)
+		sp.add_child(ship_row)
 		var st := UiKit.caps_label("SHIP", 10)
 		st.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		ship_row.add_child(st)
@@ -270,8 +284,6 @@ func _build_items() -> void:
 	_item_compact = body_n > 2
 	# T36: 5종이면 제목을 빼서 바 왼쪽 끝을 4종 때 자리(x≈688)에 둔다(제목까지 두면 x≈630 → Stage 9 별에 닿음). 이름은 안내 줄에 있다.
 	title.visible = body_n < 5
-	if ship_row:
-		ship_row.get_child(0).visible = title.visible
 	for i in _item_keys.size():
 		var item: String = _item_keys[i]
 		var b := Button.new()

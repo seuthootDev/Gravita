@@ -20,6 +20,7 @@ var accel_external := Vector2.ZERO
 var cloaked := false
 var _sparks: Node2D = null
 var _shield: Node2D = null
+const SHIELD_PASS_Z := 4
 var _booster_base_scale := Vector2.ONE
 
 
@@ -142,6 +143,8 @@ func show_shield(state: int, frame: int, break_frame: int) -> void:
 		add_child(_shield)
 	_shield.visible = state != 0 and not cloaked
 	_shield.set_state(state, frame, break_frame)
+	# 깨진 보호막으로 몸체를 통과하는 동안은 우주선을 천체 위에 그린다(행성 그림에 가려 "사라진" 것처럼 보이지 않게).
+	z_index = SHIELD_PASS_Z if state == 2 else 0
 
 
 ## 가스 구름(T42): 안에 있는 동안 선체·불꽃·전기 불꽃을 숨긴다. 판정·물리와 무관.
