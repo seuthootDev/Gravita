@@ -50,6 +50,10 @@ const REFLECTOR_DAMP := 0.9
 ## 충전 정거장: 판정 반경(우주선 Reach와 더함), 채우는 양 = 지급량 × 비율(상한 지급량), 한 판 한 번.
 const CHARGER_RADIUS := 20.0
 const CHARGER_RATIO := 0.3
+## 은하수 길(T64, 단원 7): 입구 원 반경(탑승 = 우주선 중심 거리 < 이 값 + Reach), 조절점 한 칸을 나누는 수(Catmull-Rom).
+## 시뮬 tools/stage_sim/sim15.py 상단과 같아야 한다.
+const MILKY_GATE_RADIUS := 20.0
+const MILKY_SUBDIV := 16
 
 ## 능력 행성(T30, 단원 3). 중력·충돌은 행성 등급 그대로, 능력은 이 표 한 곳. 영역 반경 = 등급 몸체 반경 + 여유.
 ## 판정은 우주선 중심 기준(링이 그려진 곳 = 판정이 바뀌는 곳). 시뮬 tools/stage_sim/sim12.py 상단과 같아야 한다.

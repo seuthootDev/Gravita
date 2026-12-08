@@ -87,6 +87,14 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "storm_fixed_hit", "scene": "T58_StormFixed.tscn", "expect": "FAIL(STORM)", "frames": 101},
 	{"name": "storm_fixed_shield", "scene": "T58_StormFixed.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 204},
 	{"name": "storm_fixed_removed", "scene": "T58_StormFixed.tscn", "remove": "Storm", "expect": "WIN", "frames": 204},
+	# T64 은하수 길(tools/stage_sim/t64.py, sim15). 그대로 타면 길 위 소행성과 만남 / 길 위에서 밀면 먼저 지나 출구 접선 방향 Goal /
+	# 늦게 출발하면 소행성이 지난 뒤 / 보호막 통과 / 레일·소행성 없애면 길 안쪽 행성 중력에 휘어 맵 밖(길 위는 중력 없음).
+	{"name": "rail_coast_asteroid", "scene": "T64_Rail.tscn", "thrust": [], "expect": "FAIL(HAZARD)", "frames": 250},
+	{"name": "rail_thrust_ahead", "scene": "T64_Rail.tscn", "expect": "WIN", "frames": 281},
+	{"name": "rail_late_launch", "scene": "T64_Rail.tscn", "thrust": [], "launch_frame": 120, "expect": "WIN", "frames": 593},
+	{"name": "rail_shield_pass", "scene": "T64_Rail.tscn", "thrust": [], "items": {"@shield": "shield"}, "expect": "WIN", "frames": 473},
+	{"name": "rail_removed", "scene": "T64_Rail.tscn", "thrust": [], "remove": ["MilkyWay", "Asteroid"], "expect": "FAIL(MAP_OUT)", "frames": 403},
+	{"name": "rail_no_asteroid", "scene": "T64_Rail.tscn", "thrust": [], "remove": "Asteroid", "expect": "WIN", "frames": 473},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -196,8 +204,11 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		stage.launch_frame = test.launch_frame
 		if test.has("items"):
 			stage.items = items
-		if test.get("remove", "") != "":
-			stage.get_node(test.remove).free()
+		var rm = test.get("remove", "")
+		if rm is String:
+			rm = [] if rm == "" else [rm]
+		for node_name in rm:  # T64: 여러 노드를 지울 수 있다
+			stage.get_node(node_name).free()
 		if test.get("ability_off", "") != "":
 			stage.get_node(test.ability_off).ability_on = false
 		var props: Dictionary = test.get("props", {})

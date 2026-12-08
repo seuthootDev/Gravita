@@ -22,6 +22,10 @@ var _sparks: Node2D = null
 var _shield: Node2D = null
 const SHIELD_PASS_Z := 4
 var _booster_base_scale := Vector2.ONE
+## 은하수 길(T64): 탄 레일(MilkyWay, 없으면 null), 길 위 거리(px)·속력(px/초).
+var riding: Node2D = null
+var ride_s := 0.0
+var ride_speed := 0.0
 
 
 func _ready() -> void:
@@ -98,6 +102,41 @@ func sim_step(dt: float, thrust_requested: bool, frame: int) -> void:
 		rotation = velocity.angle()
 	position += velocity * dt
 
+	_update_booster(thrusting, frame)
+
+
+## 은하수 길 탑승(T64, MilkyWay.ship_contact가 부른다): 입구 점으로 옮기고 지금 속력 그대로 길 방향을 본다.
+func board(rail: Node2D) -> void:
+	riding = rail
+	ride_s = 0.0
+	ride_speed = velocity.length()
+	var sm: Array = rail.sample(0.0)
+	position = sm[0]
+	velocity = sm[1] * ride_speed
+	rotation = (sm[1] as Vector2).angle()
+
+
+## 길 위 한 프레임(StageBase가 sim_step 대신 부른다). 중력 없음, 추진 = 속력만(상한 max_speed).
+## 끝을 넘으면 끝 점 + 접선 × 남은 거리, 속도 = 접선 × 속력으로 내린다(시뮬 sim15와 같은 식).
+func ride_step(dt: float, thrust_requested: bool, frame: int) -> void:
+	var thrusting := thrust_requested and fuel_remaining > 0.0
+	accel_external = Vector2.ZERO
+	if thrusting:
+		fuel_remaining = maxf(0.0, fuel_remaining - dt)
+		ride_speed = minf(ride_speed + thrust_accel * dt, max_speed)
+	ride_s += ride_speed * dt
+	var rail := riding
+	var dir: Vector2
+	if ride_s >= rail.length:
+		dir = rail.end_dir()
+		position = rail.end_point() + dir * (ride_s - rail.length)
+		riding = null
+	else:
+		var sm: Array = rail.sample(ride_s)
+		position = sm[0]
+		dir = sm[1]
+	velocity = dir * ride_speed
+	rotation = dir.angle()
 	_update_booster(thrusting, frame)
 
 

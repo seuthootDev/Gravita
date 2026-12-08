@@ -150,17 +150,24 @@ func _physics_process(_delta: float) -> void:
 	for m in get_tree().get_nodes_in_group("sim_mover"):
 		m.sim_tick(sim_time)
 	if launched:
-		var a := Vector2.ZERO
-		for g in get_tree().get_nodes_in_group(Gravity.GROUP):
-			a += g.get_gravity_accel(ship.global_position) * float(_item_mult.get(g, 1.0))
-		ship.add_external_accel(a)
+		# T64 은하수 길: 탄 동안은 중력·접촉 오브젝트·능력 영역을 모두 건너뛰고 길을 따라간다(위험물·코로나·맵 밖은 그대로).
+		var was_riding := ship.riding != null
 		_record_thrust(thrust and ship.fuel_remaining > 0.0)
-		ship.sim_step(DT, thrust, frame)
+		if was_riding:
+			ship.ride_step(DT, thrust, frame)
+		else:
+			var a := Vector2.ZERO
+			for g in get_tree().get_nodes_in_group(Gravity.GROUP):
+				a += g.get_gravity_accel(ship.global_position) * float(_item_mult.get(g, 1.0))
+			ship.add_external_accel(a)
+			ship.sim_step(DT, thrust, frame)
 		_update_shield()
-		# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23)는 Area 시그널 지연 없이 여기서 판정한다.
-		for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
-			c.ship_contact(ship, frame)
-		_apply_abilities()
+		if not was_riding:
+			# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23·은하수 길 입구 T64)는 Area 시그널 지연 없이 여기서 판정한다.
+			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
+				c.ship_contact(ship, frame)
+		if ship.riding == null:
+			_apply_abilities()
 		_apply_hazards()
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
