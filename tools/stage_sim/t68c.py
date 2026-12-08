@@ -5,7 +5,7 @@ from sim16 import run
 from t68a import RAIL, GEO
 LAY = dict(ship=(120, 370), v0=(200, 0), fuel=1.5, wb=(0, 0, 1400, 756), rail=[RAIL],
            planets=[dict(p=(440, 370), cls=1)], refl=[dict(p=(1203, 449), ang=-1.179, len=190)], geo=[GEO],
-           G=(1068, 468), star=(1162, 500))
+           G=(1068, 468), star=(1150, 500))
 if os.environ.get('T68G'): LAY['G'] = tuple(float(v) for v in os.environ['T68G'].split(','))
 if os.environ.get('T68S'): LAY['star'] = tuple(float(v) for v in os.environ['T68S'].split(','))
 if os.environ.get('T68F'): LAY['fuel'] = float(os.environ['T68F'])
