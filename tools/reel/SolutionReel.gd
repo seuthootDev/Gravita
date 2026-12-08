@@ -1,6 +1,6 @@
 extends Node
 
-## 해답 영상(사람 요청 2026-12-08): Stage 1~30을 저장된 해법으로 차례로 재생한다. 별 해법이 있으면 별 해법.
+## 해답 영상(사람 요청 2026-12-08): 시작 화면 · 스테이지 선택 도입 뒤 Stage 1~30을 저장된 해법으로 차례로 재생한다. 별 해법이 있으면 별 해법.
 ## 녹화: Godot --write-movie <out.avi> --fixed-fps 60 res://tools/reel/SolutionReel.tscn (끝나면 스스로 종료).
 
 const CARD_FRAMES := 75
@@ -11,6 +11,7 @@ var _card: CanvasLayer
 
 
 func _ready() -> void:
+	await _show_intro()
 	GameState.replay_mode = true
 	for entry in GameState.STAGES:
 		var idx := GameState.stage_index(entry.id)
@@ -19,6 +20,39 @@ func _ready() -> void:
 	await _show_end()
 	GameState.replay_mode = false
 	get_tree().quit()
+
+
+## 도입: 시작 화면 → 스테이지 선택(칸을 몇 개 옮겨 다니고 페이지 넘김).
+func _show_intro() -> void:
+	var home: Control = load("res://scenes/startScreen/StartScreen.tscn").instantiate()
+	add_child(home)
+	await _wait(240)
+	home.queue_free()
+	await get_tree().process_frame
+	var sel: Control = load("res://scenes/ui/StageSelect.tscn").instantiate()
+	add_child(sel)
+	await get_tree().process_frame
+	sel.set_page(0, 0)
+	for i in [0, 1, 2, 3, 4, 9]:
+		sel._cells[i].grab_focus()
+		await _wait(45)
+	sel.set_page(1, 10)
+	for i in [10, 11, 12]:
+		sel._cells[i].grab_focus()
+		await _wait(45)
+	sel.set_page(2, 20)
+	for i in [20, 21, 22]:
+		sel._cells[i].grab_focus()
+		await _wait(45)
+	sel.set_page(0, 0)
+	await _wait(60)
+	sel.queue_free()
+	await get_tree().process_frame
+
+
+func _wait(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
 
 
 func _show_card(idx: int) -> void:
