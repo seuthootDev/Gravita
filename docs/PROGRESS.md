@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T54. Stage 31~40 아이디어 문서 (만들지 않음, 입력 = `docs/feedback/ideas-2026-12-08.md` 1~9절, PLAN T54)
+**다음 태스크:** T55. 4차 마감 QA 🔍 (PLAN T55)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -64,13 +64,12 @@
 - [x] T51. Stage 28 — 안개 너머 지름길 (구름 속에서 반만 밀기 → 행성이 웜홀로 → 출구 옆 행성에 붙잡혀 돌다 남은 연료로 Goal, 속도 상한 250) — 2026-12-08
 - [x] T52. Stage 29 — 늦춰야 감긴다 (상한 300까지 밀기 → 얼음 행성 서리 → 남긴 연료 짧게 → 반시계 자기장이 감아 Goal, 블랙홀은 위험) — 2026-12-08
 - [x] T53. Stage 30 — 마지막 항로 (상한까지 밀어 화염을 돌아 → 웜홀 → 충전 정거장 → 급유 뒤 다시 밀어 시계 자기장이 감아 Goal, 단원 5 마무리 → 엔딩) — 2026-12-08
-- [ ] T54. Stage 31~40 아이디어 문서 (만들지 않음)
+- [x] T54. Stage 31~40 아이디어 문서 (만들지 않음) — 2026-12-08
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-08 T53 완료:** Stage 30 "마지막 항로" = 상한 250까지 밀기 → 화염 행성(Small) 돎 → 웜홀 → 충전 정거장 → 급유 뒤 짧게 밀기 → 시계 자기장(Small)이 감아 Goal. 단원 1~4 오브젝트 하나씩. `docs/stages/stage30.md`. Stage 1~30 모두 만들어짐, 클리어 → 엔딩(FlowRunner 확인).
-- **다음 T54:** 31~40 아이디어 문서만(씬·코드 만들지 않음). 입력은 `docs/feedback/ideas-2026-12-08.md` 1~9절(사람 아이디어, 반드시 반영) + PLAN T54 줄. 26~30 "구현 결과"의 "다음 스테이지가 알아야 할 것"(수렴 장치·혼돈 피하기·능력 끔 나쁨 조건)을 설계 제약으로 옮긴다.
-- **그다음 T55 4차 마감 QA:** BACKLOG [T40]~[T53]의 "T55 사람 확인 목록" 항목을 모은다. 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다), `dev_unlock_all`은 출시 전 false(BACKLOG).
+- **2026-12-08 T54 완료:** 31~40 아이디어 = `docs/superpowers/specs/2026-12-08-stage31-40-ideas.md`(태스크 문서 `docs/tasks/T54-ideas.md`). 추천: 단원 6(31~35) 태양·붉은 요정·플라즈마 폭풍, 단원 7(36~40) 은하수 길·지자기 폭풍 + 39 블랙홀 근점 점화. 41~ 예비, 외계 문명 61~80, 테서랙트 81~90. 코드·씬 변경 없음.
+- **다음 T55 4차 마감 QA:** PLAN T55. 리플레이 1~30(11~ 기본·별)·결정성·IDLE 실패·아이템/오브젝트 테스트, FlowRunner(…→30→엔딩→보상) ok=true, BACKLOG 분류. `docs/tasks/T55-qa.md` 사람 확인 목록에 BACKLOG [T40]~[T53]의 "T55 사람 확인" 항목 + 31~40 아이디어 문서 위치(사람이 ❓ 골라야 함). 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다), `dev_unlock_all`은 출시 전 false. 마감 = 상태 `DONE` + `loop/STOP`.
 - **큰 맵 탐색 요령(26~30):** 구간 1 수렴 장치(상한까지 밀기 → 능력 행성 / 웜홀) → 구간 2 12px 래스터(`t53b`: 나쁨에 "둘째 추진 없음"·"보조 오브젝트 끔 + 남긴 연료"를 첫 추진 길이 여러 개로, 좋은 칸은 출발 뒤 1100프레임 안 = 오래 도는 궤도 제외) → 정밀 표(`t53c`, 웜홀 lag 0·1 둘 다).
 - **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `GameState.replay_mode = true` 다시 켜고 끔 검사 `_run(path, false, {"thrust","launch_frame","remove"|"ability_off"|"props"})`(최대 속도는 `props {".": {"max_speed": 410.0}}`) 뒤 quit. 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`. 1~30+objects를 bash `&`로 동시에. 끝나면 `_tmp` 지운다.
 - **스크린샷:** 전체 보기는 스테이지 씬을 `project_run(custom, autosave=false)`. 비행은 `_tmp/shot.gd`(const STOP·SOL, 스테이지 instantiate → root deferred add → `current_scene` → `st.input = ThrustInput.replay(sol, 30)` → `st.frame >= STOP`이면 `process_mode = DISABLED`). 바퀴 시작 때 이전 게임이 실행 중일 수 있으니 먼저 `project_manage(stop)`.
