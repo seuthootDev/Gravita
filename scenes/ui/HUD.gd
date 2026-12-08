@@ -42,6 +42,9 @@ var _hover: Node2D
 var _hint_override := ""
 ## T48 큰 맵 둘러보기 안내 줄(준비 단계만).
 var _look_hint: Label
+## 출발 창 패널(준비 단계): 기다린 시간 수치와 눈금 띠.
+var _wait_num: Label
+var _wait_track: Control
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
@@ -79,6 +82,9 @@ func _process(_delta: float) -> void:
 			_heat_num.add_theme_color_override("font_color", C_DANGER if h >= 0.7 else C_NUM)
 	if not _marks.is_empty():
 		_refresh_items()
+	if _prep and _wait_num and _stage:
+		_wait_num.text = "T+ %.1fs" % (_stage.frame * _stage.DT)
+		_wait_track.queue_redraw()
 
 
 ## 준비 단계: 스테이지를 연 뒤 지난 시간(출발 타이밍 기억용). 비행 중: 속도 + 출발 뒤 시간.
@@ -101,39 +107,53 @@ func _build_hud() -> void:
 	box.add_theme_constant_override("separation", 3)
 	add_child(box)
 
-	var title := _hud_label(str(_stage.get("display_name")) if _stage else "", 22, C_HULL)
+	var sid0 := str(_stage.get("stage_id")) if _stage else ""
+	var slot := GameState.stage_index(sid0)
+	var caps := UiKit.caps_label(("UNIT %02d · STAGE %02d" % [GameState.unit_of(slot), slot + 1]) if slot >= 0 else "TEST", 10, UiKit.C_MUTED)
+	caps.add_theme_color_override("font_outline_color", C_INK)
+	caps.add_theme_constant_override("outline_size", 4)
+	box.add_child(caps)
+	var dn := str(_stage.get("display_name")) if _stage else ""
+	var title := _hud_label(dn.substr(dn.find("—") + 2) if dn.find("—") >= 0 else dn, 20, C_HULL)
+	title.add_theme_font_override("font", UiKit.sans_light())
 	box.add_child(title)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
-	row.add_child(_hud_label("연료", 16, C_HULL))
+	var fl := _hud_label("FUEL", 11, UiKit.C_MUTED)
+	fl.add_theme_font_override("font", UiKit.caps_font())
+	fl.custom_minimum_size = Vector2(46, 0)
+	fl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(fl)
 	_fuel_bar = ProgressBar.new()
 	# 180: 수치까지 x≈370 안에 끝나게(Stage 4 출발 위치 x 420).
-	_fuel_bar.custom_minimum_size = Vector2(180, 14)
+	_fuel_bar.custom_minimum_size = Vector2(180, 4)
 	_fuel_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_fuel_bar.show_percentage = false
 	_fuel_bar.value = 100.0
-	var bg := _box(Color(C_INK, 0.85), Color(C_ACCENT, 0.55), 1, 7)
-	_fuel_fill = _box(C_ACCENT, Color(0, 0, 0, 0), 0, 7)
+	var bg := _box(Color(1, 1, 1, 0.14), Color(0, 0, 0, 0), 0, 0)
+	_fuel_fill = _box(C_ACCENT, Color(0, 0, 0, 0), 0, 0)
 	_fuel_bar.add_theme_stylebox_override("background", bg)
 	_fuel_bar.add_theme_stylebox_override("fill", _fuel_fill)
 	row.add_child(_fuel_bar)
-	_fuel_num = _hud_label("", 15, C_NUM)
+	_fuel_num = _hud_label("", 14, C_NUM)
+	_fuel_num.add_theme_font_override("font", UiKit.mono())
 	_fuel_num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_fuel_num)
-	_info = _hud_label("", 15, C_NUM)
+	_info = _hud_label("", 13, C_NUM)
+	_info.add_theme_font_override("font", UiKit.mono())
 	box.add_child(_info)
 	if _stage and _stage.has_method("has_heat_planet") and _stage.has_heat_planet():
 		_build_heat_row(box)
 
-	var hint := _label("Enter 출발   ·   Space 추진   ·   R 재시작   ·   Esc 메뉴", 15, Color(C_HULL, 0.7))
+	var hint := UiKit.mono_label("Enter 출발    Space 추진    R 재시작    Esc 메뉴", 13, UiKit.C_MUTED)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	hint.position = Vector2(24, hint.position.y - 36)
 	add_child(hint)
 	# T48: 큰 맵 준비 단계에만 둘러보기 키 안내(출발하면 지운다).
 	if _stage and _stage.has_method("is_big_map") and _stage.is_big_map() and not _stage.get("launched"):
-		_look_hint = _label("휠 확대·축소   ·   드래그·방향키 이동   ·   F 전체 보기", 15, Color(C_GOAL, 0.85))
+		_look_hint = UiKit.mono_label("휠 확대·축소    드래그·방향키 이동    F 전체 보기", 13, UiKit.C_PERI)
 		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 		_look_hint.position = Vector2(24, _look_hint.position.y - 60)
 		add_child(_look_hint)
@@ -145,19 +165,22 @@ func _build_heat_row(box: VBoxContainer) -> void:
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
 	# "연료"와 같은 폭으로 맞춰 두 바의 왼쪽 끝을 맞춘다.
-	var lbl := _hud_label("열", 16, C_HEAT)
-	lbl.custom_minimum_size = Vector2(32, 0)
+	var lbl := _hud_label("HEAT", 11, C_HEAT)
+	lbl.add_theme_font_override("font", UiKit.caps_font())
+	lbl.custom_minimum_size = Vector2(46, 0)
+	lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(lbl)
 	_heat_bar = ProgressBar.new()
-	_heat_bar.custom_minimum_size = Vector2(180, 14)
+	_heat_bar.custom_minimum_size = Vector2(180, 4)
 	_heat_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_heat_bar.show_percentage = false
 	_heat_bar.value = 0.0
-	_heat_fill = _box(C_HEAT, Color(0, 0, 0, 0), 0, 7)
-	_heat_bar.add_theme_stylebox_override("background", _box(Color(C_INK, 0.85), Color(C_HEAT, 0.55), 1, 7))
+	_heat_fill = _box(C_HEAT, Color(0, 0, 0, 0), 0, 0)
+	_heat_bar.add_theme_stylebox_override("background", _box(Color(1, 1, 1, 0.14), Color(0, 0, 0, 0), 0, 0))
 	_heat_bar.add_theme_stylebox_override("fill", _heat_fill)
 	row.add_child(_heat_bar)
-	_heat_num = _hud_label("0%", 15, C_NUM)
+	_heat_num = _hud_label("0%", 14, C_NUM)
+	_heat_num.add_theme_font_override("font", UiKit.mono())
 	_heat_num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_heat_num)
 
@@ -180,29 +203,57 @@ func _build_prep() -> void:
 	dock.add_theme_constant_override("separation", 8)
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dock)
+	# 출발 창 패널(UI 개편 설계 4절, 사람 선택 C): LAUNCH + 기다린 시간 → 눈금 띠 → 출발 버튼.
 	var pc := PanelContainer.new()
 	pc.size_flags_horizontal = Control.SIZE_SHRINK_END
+	pc.custom_minimum_size = Vector2(330, 0)
+	pc.add_theme_stylebox_override("panel", UiKit.panel_box(10))
 	dock.add_child(pc)
-	var sb := _box(Color(C_INK, 0.82), Color(C_GOAL, 0.6), 2, 12)
-	sb.content_margin_left = 22
-	sb.content_margin_right = 12
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
-	pc.add_theme_stylebox_override("panel", sb)
+	# 한 줄(예전 출발 칸 높이 그대로 — 스테이지 배치가 오른쪽 아래 모서리를 이만큼만 비워 둔다): [LAUNCH · T+ / 눈금 띠] [출발].
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
+	row.add_theme_constant_override("separation", 14)
 	pc.add_child(row)
-	var tip := _label("준비 — 때를 보고 출발하세요", 18, C_HULL)
-	tip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(tip)
-	var b := UiKit.button("출발  (Enter)", _stage.launch, Vector2(150, 42))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(v)
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	var cap := UiKit.caps_label("LAUNCH", 10)
+	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(cap)
+	_wait_num = UiKit.mono_label("T+ 0.0s", 12, C_HULL)
+	head.add_child(_wait_num)
+	_wait_track = Control.new()
+	_wait_track.custom_minimum_size = Vector2(0, 14)
+	_wait_track.draw.connect(_draw_wait_track.bind(_wait_track))
+	v.add_child(_wait_track)
+	var b := UiKit.button("▲  출발", _stage.launch, Vector2(132, 42), true)
 	# 포커스를 받지 않는다: 포커스가 있으면 Space(ui_accept)가 버튼을 눌러 출발해 버린다.
 	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_color_override("font_color", C_GOAL)
-	b.add_theme_stylebox_override("normal", _box(Color(C_INK, 0.9), C_GOAL, 2, 8))
-	b.add_theme_stylebox_override("hover", _box(C_GOAL, C_GOAL, 2, 8))
-	b.add_theme_stylebox_override("pressed", _box(C_GOAL.darkened(0.2), C_GOAL, 2, 8))
+	b.tooltip_text = "Enter"
 	row.add_child(b)
+
+
+## 출발 창 눈금 띠: 기다린 시간 채움 + 지금 막대, 눈금 = 1초. 눈금 범위는 8초(넘으면 두 배씩).
+func _draw_wait_track(tr: Control) -> void:
+	var w := tr.size.x
+	var y := 7.0
+	var t: float = _stage.frame * _stage.DT if _stage else 0.0
+	var span := 8.0
+	while t > span:
+		span *= 2.0
+	tr.draw_line(Vector2(0, y), Vector2(w, y), Color(1, 1, 1, 0.16), 1.0)
+	var step := 1.0 if span <= 8.0 else span / 8.0
+	var s := step
+	while s < span:
+		var x := w * s / span
+		tr.draw_line(Vector2(x, y - 3), Vector2(x, y + 3), Color(1, 1, 1, 0.28), 1.0)
+		s += step
+	var xf := w * t / span
+	tr.draw_rect(Rect2(0, y - 1.5, xf, 3), C_ACCENT)
+	tr.draw_rect(Rect2(xf - 1, 0, 2, 14), C_ACCENT)
 
 
 func _on_launched() -> void:
@@ -212,6 +263,8 @@ func _on_launched() -> void:
 	if _prep:
 		_prep.queue_free()
 		_prep = null
+		_wait_num = null
+		_wait_track = null
 	# 걸린 링은 비행 중에도 남기고 커서·오버만 지운다.
 	_items_on = false
 	_selected = ""
@@ -241,12 +294,7 @@ func _build_items() -> void:
 	pc.size_flags_horizontal = Control.SIZE_SHRINK_END
 	# 안내 문구 길이가 바뀌어도 바 폭이 흔들리지 않게(가장 긴 문구 ≈ 440).
 	pc.custom_minimum_size = Vector2(ITEM_BAR_MIN_W, 0)
-	var sb := _box(Color(C_INK, 0.82), Color(C_ACCENT, 0.45), 2, 12)
-	sb.content_margin_left = 16
-	sb.content_margin_right = 12
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
-	pc.add_theme_stylebox_override("panel", sb)
+	pc.add_theme_stylebox_override("panel", UiKit.panel_box(10))
 	_prep.add_child(pc)
 	_prep.move_child(pc, 0)
 	var v := VBoxContainer.new()
@@ -255,7 +303,7 @@ func _build_items() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
-	var title := _label("아이템", 16, C_ACCENT)
+	var title := UiKit.caps_label("ITEMS", 10)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(title)
 	_item_keys = GameState.shown_items()
@@ -271,12 +319,13 @@ func _build_items() -> void:
 		b.add_theme_constant_override("h_separation", 8)
 		b.custom_minimum_size = Vector2(0, 40)
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 16)
+		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_override("font", UiKit.mono())
 		b.tooltip_text = "%s (%s)" % [GameState.ITEMS[item].name, GameState.ITEMS[item].desc]
 		b.pressed.connect(_on_item_key.bind(item))
 		row.add_child(b)
 		_item_buttons[item] = b
-	_item_hint = _label("", 14, C_NUM)
+	_item_hint = UiKit.label("", 12, UiKit.C_MUTED)
 	v.add_child(_item_hint)
 	_refresh_items()
 
@@ -406,20 +455,22 @@ func _refresh_items() -> void:
 		var t := ("%d  ×%d" % [i + 1, left]) if _item_compact else ("%d  %s  ×%d" % [i + 1, GameState.ITEMS[item].name, left])
 		if b.text != t:
 			b.text = t
-		var col: Color = GameState.ITEMS[item].color
 		var sel := item == _selected
 		var key := "%s/%s/%s" % [sel, left > 0, b.is_hovered()]
 		if b.get_meta("style_key", "") == key:
 			continue
 		b.set_meta("style_key", key)
-		var fill := Color(col, 0.28) if sel else Color(C_INK, 0.9)
-		var border := col if sel else Color(col, 0.55 if left > 0 else 0.2)
+		var fill := Color(C_ACCENT, 0.14) if sel else Color(C_INK, 0.9)
+		var border := C_ACCENT if sel else Color(1, 1, 1, 0.11)
 		for st in ["normal", "hover", "pressed", "focus"]:
-			b.add_theme_stylebox_override(st, _box(fill if st != "hover" else Color(col, 0.18), border, 3 if sel else 2, 8))
+			var bx := _box(fill if st != "hover" else Color(C_ACCENT, 0.10), border if st != "hover" else Color(C_ACCENT, 0.6), 1, 3)
+			bx.content_margin_left = 8
+			bx.content_margin_right = 10
+			b.add_theme_stylebox_override(st, bx)
 		var fc := C_HULL if left > 0 or sel else Color(C_HULL, 0.4)
 		for fk in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			b.add_theme_color_override(fk, fc)
-		b.modulate = Color(1, 1, 1, 1.0 if left > 0 or sel else 0.6)
+		b.modulate = Color(1, 1, 1, 1.0 if left > 0 or sel else 0.35)
 	var hint := _hint_override
 	if hint == "":
 		if _selected == "" and _item_compact:
@@ -439,7 +490,7 @@ func _refresh_items() -> void:
 # --- 결과 오버레이 ---------------------------------------------------------
 
 func _on_cleared(star: bool, fuel_ratio: float) -> void:
-	var panel := _open_panel("STAGE CLEAR", C_GOAL)
+	var panel := _open_panel("STAGE CLEAR", C_GOAL, "클리어")
 	var id := str(_stage.get("stage_id"))
 	var star_box := HBoxContainer.new()
 	star_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -459,9 +510,9 @@ func _on_cleared(star: bool, fuel_ratio: float) -> void:
 		panel.add_child(_label("단원 보상  " + "  ·  ".join(parts), 17, UiKit.C_STAR, true))
 	var buttons: Array[Button] = []
 	if GameState.has_next_stage(id):
-		buttons.append(_button("다음 스테이지", GameState.goto_next_stage))
+		buttons.append(_button("다음 스테이지", GameState.goto_next_stage, true))
 	elif GameState.is_final_stage(id):
-		buttons.append(_button("엔딩 보기", GameState.goto_ending))
+		buttons.append(_button("엔딩 보기", GameState.goto_ending, true))
 	else:
 		buttons.append(_button("스테이지 선택", GameState.goto_stage_select))
 	buttons.append(_button("다시 하기", GameState.restart_stage))
@@ -469,20 +520,20 @@ func _on_cleared(star: bool, fuel_ratio: float) -> void:
 
 
 func _on_failed(reason: String) -> void:
-	var panel := _open_panel("실패", C_DANGER)
+	var panel := _open_panel("FAILED", C_DANGER, "실패")
 	panel.add_child(_label(GameState.fail_text(reason), 20, C_HULL, true))
 	panel.add_child(_attempt_box())
-	_add_buttons(panel, [_button("다시 하기", GameState.restart_stage)] as Array[Button])
+	_add_buttons(panel, [_button("다시 하기", GameState.restart_stage, true)] as Array[Button])
 
 
 ## 결과 패널의 "이번 시도" 기록: 다음 시도에서 출발·부스터 타이밍을 조절하게 돕는다.
 func _attempt_box() -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
-	v.add_child(_label("이번 시도", 14, Color(C_ACCENT, 0.85), true))
+	v.add_child(UiKit.caps_label("THIS RUN", 10))
 	var dt: float = _stage.DT
 	var t0: int = _stage.launched_at_frame
-	v.add_child(_label("출발  %.2f초 대기 후" % (t0 * dt), 15, C_NUM, true))
+	v.add_child(UiKit.mono_label("출발  %.2f초 대기 후" % (t0 * dt), 13, C_NUM, true))
 	var spans: Array[Vector2i] = _stage.thrust_spans
 	var parts: PackedStringArray = []
 	for i in mini(spans.size(), MAX_SPANS_SHOWN):
@@ -490,12 +541,12 @@ func _attempt_box() -> VBoxContainer:
 	var txt := "없음" if spans.is_empty() else "  ·  ".join(parts)
 	if spans.size() > MAX_SPANS_SHOWN:
 		txt += "  외 %d회" % (spans.size() - MAX_SPANS_SHOWN)
-	v.add_child(_label("부스터  " + txt, 15, C_NUM, true))
-	v.add_child(_label("연료 사용 %d%%  ·  최고 속도 %d" % [roundi((1.0 - _stage.fuel_ratio()) * 100.0), roundi(_stage.peak_speed)], 15, C_NUM, true))
+	v.add_child(UiKit.mono_label("부스터  " + txt, 13, C_NUM, true))
+	v.add_child(_label("연료 사용 %d%%  ·  최고 속도 %d" % [roundi((1.0 - _stage.fuel_ratio()) * 100.0), roundi(_stage.peak_speed)], 13, C_NUM, true))
 	return v
 
 
-func _open_panel(title: String, color: Color) -> VBoxContainer:
+func _open_panel(title: String, color: Color, sub := "") -> VBoxContainer:
 	_overlay = Control.new()
 	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_overlay)
@@ -508,17 +559,25 @@ func _open_panel(title: String, color: Color) -> VBoxContainer:
 	_overlay.add_child(center)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(380, 0)
-	var sb := _box(Color(C_INK, 0.94), color, 2, 14)
-	sb.content_margin_left = 32
-	sb.content_margin_right = 32
-	sb.content_margin_top = 24
-	sb.content_margin_bottom = 24
+	var sb := UiKit.panel_box(28)
+	sb.border_color = Color(1, 1, 1, 0.11)
+	sb.border_width_top = 2
+	sb.border_color = Color(color, 0.9)
+	sb.border_width_left = 0
+	sb.border_width_right = 0
+	sb.border_width_bottom = 0
 	pc.add_theme_stylebox_override("panel", sb)
 	center.add_child(pc)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 16)
 	pc.add_child(v)
-	v.add_child(_label(title, 34, color, true))
+	var cap := UiKit.caps_label(title, 12, color)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(cap)
+	if sub != "":
+		var t := UiKit.title_label(sub, 30)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(t)
 	return v
 
 
@@ -554,8 +613,8 @@ func _hud_label(text: String, size: int, color: Color) -> Label:
 	return l
 
 
-func _button(text: String, cb: Callable) -> Button:
-	return UiKit.button(text, cb)
+func _button(text: String, cb: Callable, primary := false) -> Button:
+	return UiKit.button(text, cb, Vector2(140, 42), primary)
 
 
 func _box(fill: Color, border: Color, border_w: int, radius: int) -> StyleBoxFlat:

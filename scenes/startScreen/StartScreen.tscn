@@ -1,11 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/startScreen/StartScreen.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ringed.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_BoosterOff.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_BoosterOn.tscn" id="4"]
-[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="5"]
-[ext_resource type="Texture2D" path="res://assets/svg/ui/logo.svg" id="6"]
 
 [node name="StartScreen" type="Control"]
 layout_mode = 3
@@ -15,67 +10,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
-
-[node name="Background" type="ColorRect" parent="."]
-material = ExtResource("5")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="PlanetLargePreview" parent="." instance=ExtResource("2")]
-position = Vector2(820, 300)
-
-[node name="ShipPreviewOff" parent="." instance=ExtResource("3")]
-position = Vector2(180, 700)
-
-[node name="ShipPreviewOn" parent="." instance=ExtResource("4")]
-position = Vector2(180, 700)
-
-[node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(420, 0)
-alignment = 1
-theme_override_constants/separation = 14
-
-[node name="Logo" type="TextureRect" parent="Center/VBox"]
-custom_minimum_size = Vector2(560, 140)
-layout_mode = 2
-texture = ExtResource("6")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Subtitle" type="Label" parent="Center/VBox"]
-layout_mode = 2
-text = "행성 중력으로 궤도를 잡아라"
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(0.82, 0.88, 0.98, 0.9)
-
-[node name="Spacer" type="Control" parent="Center/VBox"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 18)
-
-[node name="StartButton" type="Button" parent="Center/VBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 50)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "시작"
-
-[node name="QuitButton" type="Button" parent="Center/VBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 50)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "종료"
