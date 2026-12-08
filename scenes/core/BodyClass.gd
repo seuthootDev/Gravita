@@ -86,6 +86,13 @@ const SPRITE_HALF_ANGLE := 40.0
 const SPRITE_FUEL := 0.25
 const SPRITE_HEAT := 0.8
 
+## 단원 8 바람(T74). 시뮬 tools/stage_sim/sim17.py 상단과 같아야 한다.
+## 영역 안이면 고정 가속(px/s², 연료 안 씀)을 중력처럼 적분 전에 더한다(속도 상한 그대로).
+## 직선 띠(WindBelt) = 노드 로컬 +x 방향. 원형(AbilityPlanet WIND) = 몸체 + WIND_MARGIN ≤ d < 영향권 × WIND_OUTER, 접선 × spin.
+const WIND_ACCEL := 120.0
+const WIND_MARGIN := 30.0
+const WIND_OUTER := 0.7
+
 
 static func hitbox(body_radius: float) -> float:
 	return body_radius * HITBOX_SCALE

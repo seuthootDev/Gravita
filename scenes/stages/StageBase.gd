@@ -19,6 +19,8 @@ const ABILITY_GROUP := "ability_planet"
 const CLOUD_GROUP := "gas_cloud"
 ## T65 지자기 폭풍(GeoStorm.gd): 자기장과 같은 회전, 방향이 박자로 뒤집힌다.
 const GEO_GROUP := "geo_storm"
+## T74 직선 바람 띠(WindBelt.gd). 바람 능력 행성(AbilityPlanet WIND)과 함께 _wind_accel()이 본다.
+const WIND_GROUP := "wind_belt"
 ## 중력원이 아니어도 아이템을 걸 수 있는 노드(T42 가스 구름, GasCloud.ITEM_GROUP).
 const ITEM_TARGET_GROUP := "item_target"
 ## 우주선 아이템(T56). 연료 1.5배 = 탱크 최대치(시작 연료·급유 상한·급유량) × FUEL_BOOST.
@@ -81,6 +83,8 @@ var _heat_on := false
 var cloud_frames := 0
 ## 출발 뒤 붉은 요정 영역 안에 있던 물리 프레임 수(T58, 테스트용. 시뮬 sim14 `sprite_f`).
 var sprite_frames := 0
+## 출발 뒤 바람(직선 띠·원형 고리)을 받은 물리 프레임 수(T74, 테스트용. 시뮬 sim17 `wind_f`).
+var wind_frames := 0
 ## 보호막(T56): READY = 걸림, BROKEN = 첫 충돌에서 깨져 통과 중, SPENT = 다 씀. 깨진 프레임은 효과·테스트용.
 var shield_state := Shield.NONE
 var shield_break_frame := -1
@@ -161,6 +165,7 @@ func _physics_process(_delta: float) -> void:
 			var a := Vector2.ZERO
 			for g in get_tree().get_nodes_in_group(Gravity.GROUP):
 				a += g.get_gravity_accel(ship.global_position) * float(_item_mult.get(g, 1.0))
+			a += _wind_accel(ship.global_position)
 			ship.add_external_accel(a)
 			ship.sim_step(DT, thrust, frame)
 		_update_shield()
@@ -216,6 +221,8 @@ func _apply_abilities() -> void:
 				hot = true
 			elif p.is_sprite():
 				spark = true
+			elif p.is_wind():
+				pass  # T74: 바람은 _wind_accel()이 중력과 같은 자리에서 더한다
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
 				turn += int(p.spin)
@@ -251,6 +258,24 @@ func _apply_abilities() -> void:
 	if heat >= 1.0 and not finished:
 		ship.explode()
 		game_over("HEAT")
+
+
+## 바람(T74): 직선 띠와 바람 능력 행성의 가속 합(연료 안 씀). 중력처럼 sim_step 전에 더해 속도 상한이 그대로 걸린다.
+## 중력 아이템 배율은 곱하지 않는다(바람은 능력, 능력 무효면 in_zone이 false). 시뮬 sim17과 같은 식.
+func _wind_accel(pos: Vector2) -> Vector2:
+	var w := Vector2.ZERO
+	var hit := false
+	for b in get_tree().get_nodes_in_group(WIND_GROUP):
+		if b.in_zone(pos):
+			w += b.wind_accel(pos)
+			hit = true
+	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
+		if p.is_wind() and p.in_zone(pos):
+			w += p.wind_accel(pos)
+			hit = true
+	if hit:
+		wind_frames += 1
+	return w
 
 
 ## 태양 코로나(T58): 선체 캡슐이 코로나 안이면 CORONA(frame++ 전 판정, 맵 밖보다 먼저). 보호막이 막는다.

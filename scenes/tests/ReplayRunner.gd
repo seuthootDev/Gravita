@@ -103,6 +103,17 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "geo_flip_inside", "scene": "T65_GeoStorm.tscn", "launch_frame": 100, "expect": "FAIL(MAP_OUT)", "frames": 460},
 	{"name": "geo_item_ability_off", "scene": "T65_GeoStorm.tscn", "items": {"GeoStorm": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 343},
 	{"name": "geo_removed", "scene": "T65_GeoStorm.tscn", "remove": "GeoStorm", "expect": "FAIL(MAP_OUT)", "frames": 343},
+	# T74 바람(tools/stage_sim/t74.py, sim17). 띠: 순풍 = 빨라져 일찍 / 맞바람 = 밀려 되돌아가 맵 밖 / 상한 200 = 늦게 / 옆바람(60°) = 오른쪽 아래로 맵 밖 /
+	# 능력 무효 = 150 그대로. 금성: 시계(순풍) = 한 바퀴 실려 돈 뒤 Goal / 반시계·능력 무효 = 충돌 / 중력 제거 = 바람만 받아 먼저 Goal.
+	{"name": "wind_belt_tail", "scene": "T74_Belt.tscn", "expect": "WIN", "frames": 183},
+	{"name": "wind_belt_head", "scene": "T74_Belt.tscn", "props": {"WindBelt": {"rotation_degrees": 180.0}}, "expect": "FAIL(MAP_OUT)", "frames": 385},
+	{"name": "wind_belt_cap", "scene": "T74_Belt.tscn", "props": {".": {"max_speed": 200.0}}, "expect": "WIN", "frames": 219},
+	{"name": "wind_belt_cross", "scene": "T74_Belt.tscn", "props": {"WindBelt": {"rotation_degrees": 60.0}}, "expect": "FAIL(MAP_OUT)", "frames": 383},
+	{"name": "wind_belt_ability_off", "scene": "T74_Belt.tscn", "items": {"WindBelt": "ability_off"}, "expect": "WIN", "frames": 267},
+	{"name": "venus_cw", "scene": "T74_Venus.tscn", "expect": "WIN", "frames": 320},
+	{"name": "venus_ccw", "scene": "T74_Venus.tscn", "props": {"Planet": {"spin": -1}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 136},
+	{"name": "venus_ability_off", "scene": "T74_Venus.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 138},
+	{"name": "venus_gravity_off", "scene": "T74_Venus.tscn", "items": {"Planet": "gravity_off"}, "expect": "WIN", "frames": 218},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

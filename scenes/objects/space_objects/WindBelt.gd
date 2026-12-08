@@ -1,0 +1,112 @@
+@tool
+extends Node2D
+
+## 직선 바람 띠(T74, 단원 8 "STEVE"). 중력·충돌 없음. 우주선 중심이 띠(로컬 사각형) 안이면 노드 로컬 +x 방향으로
+## 고정 가속 accel(px/s², 연료 안 씀)을 받는다. 방향은 노드 rotation으로 돌린다(맞바람 = 180°).
+## StageBase._wind_accel()이 중력과 같은 자리(sim_step 전)에서 더해 속도 상한이 그대로 걸린다(시뮬 sim17 `wind`).
+## 능력 무효 아이템 대상(is_ability_object): ability_on=false면 바람이 없고 띠가 회색으로 옅어진다.
+## 그림(보라 띠 + 바람 방향으로 흐르는 초록 울타리 줄 + 화살촉 점)은 _draw, sim_tick(t)으로만 움직인다.
+
+const GROUP := "wind_belt"
+const ITEM_GROUP := "item_target"
+const C_BAND := Color(0.71, 0.48, 1.0)
+const C_FENCE := Color(0.5, 1.0, 0.66)
+const C_OFF := Color(0.6, 0.62, 0.7)
+## 그림 흐름 속도(px/s, 판정과 무관).
+const FLOW := 70.0
+const FENCE_GAP := 22.0
+const ARROW_GAP := 56.0
+
+## 띠 크기: x = 길이(바람 방향), y = 폭.
+@export var size := Vector2(320, 120):
+	set(value):
+		size = value
+		body_radius = minf(size.x, size.y) * 0.5
+		queue_redraw()
+@export var accel := BodyClass.WIND_ACCEL
+
+var ability_on := true:
+	set(value):
+		ability_on = value
+		queue_redraw()
+
+## ItemMark·HUD 클릭 크기(중력원의 body_radius와 같은 자리).
+var body_radius := 60.0
+var _t := 0.0
+
+
+func _ready() -> void:
+	body_radius = minf(size.x, size.y) * 0.5
+	if Engine.is_editor_hint():
+		return
+	add_to_group(GROUP)
+	add_to_group(ITEM_GROUP)
+	add_to_group("sim_mover")
+
+
+func is_ability_object() -> bool:
+	return true
+
+
+## 우주선 중심이 띠 안인가. 능력이 꺼졌으면 늘 false.
+func in_zone(world_pos: Vector2) -> bool:
+	if not ability_on:
+		return false
+	var l := to_local(world_pos)
+	return absf(l.x) < size.x * 0.5 and absf(l.y) < size.y * 0.5
+
+
+## 바람 가속(전역 벡터). in_zone 검사는 부르는 쪽(StageBase)이 한다.
+func wind_accel(_world_pos: Vector2) -> Vector2:
+	return global_transform.x.normalized() * accel
+
+
+func sim_tick(t: float) -> void:
+	_t = t
+	queue_redraw()
+
+
+func _draw() -> void:
+	var hx := size.x * 0.5
+	var hy := size.y * 0.5
+	var rect := Rect2(-hx, -hy, size.x, size.y)
+	if not ability_on:
+		draw_rect(rect, Color(C_OFF, 0.05))
+		draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_OFF, 0.3), 1.5, true)
+		draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_OFF, 0.3), 1.5, true)
+		return
+	draw_rect(rect, Color(C_BAND, 0.09))
+	draw_rect(Rect2(-hx, -hy * 0.45, size.x, hy * 0.9), Color(C_BAND, 0.06))
+	# 긴 두 변 = 판정 경계. 짧은 두 변은 점선 느낌의 옅은 선.
+	draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_BAND, 0.6), 2.0, true)
+	draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_BAND, 0.6), 2.0, true)
+	draw_line(Vector2(-hx, -hy), Vector2(-hx, hy), Color(C_BAND, 0.22), 1.0, true)
+	draw_line(Vector2(hx, -hy), Vector2(hx, hy), Color(C_BAND, 0.22), 1.0, true)
+	# 울타리 줄: 바람 방향(+x)으로 흐르고, 띠 양 끝에서 옅어진다. 줄마다 높이가 조금씩 다르다.
+	var off := fposmod(_t * FLOW, FENCE_GAP)
+	var x := -hx + off
+	var i := int(floor(_t * FLOW / FENCE_GAP))
+	while x < hx:
+		var u := (x + hx) / size.x
+		var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
+		var k := float(posmod(i, 5))
+		var top := -hy * (0.55 + 0.08 * k)
+		draw_line(Vector2(x, top), Vector2(x, hy * 0.75), Color(C_FENCE, 0.28 * fade), 2.0, true)
+		draw_line(Vector2(x, top), Vector2(x, top + 10.0), Color(C_FENCE, 0.55 * fade), 2.0, true)
+		x += FENCE_GAP
+		i -= 1
+	# 화살촉 점 줄(은하수 길 말투): 가운데 줄 하나 + 폭이 넓으면 위아래 줄.
+	var rows: Array[float] = [0.0]
+	if size.y >= 100.0:
+		rows = [-hy * 0.5, 0.0, hy * 0.5]
+	var aoff := fposmod(_t * FLOW * 1.6, ARROW_GAP)
+	for r in rows.size():
+		var y: float = rows[r]
+		var ax := -hx + fposmod(aoff + r * ARROW_GAP * 0.5, ARROW_GAP)
+		while ax < hx - 4.0:
+			var u := (ax + hx) / size.x
+			var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
+			var tip := Vector2(ax + 6.0, y)
+			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-9, -6), tip + Vector2(-5, 0), tip + Vector2(-9, 6)]),
+				Color(1, 1, 1, 0.75 * fade))
+			ax += ARROW_GAP

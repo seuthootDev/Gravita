@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/sprite.svg" id="t58_sprite"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/plasma_storm.svg" id="t58_storm"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/milkyway_gate.svg" id="t64_gate"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/venus_wind.svg" id="t74_venus"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -217,3 +218,8 @@ texture = ExtResource("t58_storm")
 position = Vector2(910, 236)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("t64_gate")
+
+[node name="venus_wind" type="Sprite2D" parent="."]
+position = Vector2(1040, 236)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("t74_venus")

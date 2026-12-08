@@ -8,8 +8,11 @@ extends "res://scenes/objects/planets/PlanetGravity.gd"
 ## T42: 자기장(MAG) = 영역 안에서 속도 방향만 spin 쪽으로 돈다(StageBase._apply_abilities). 자기력선이 spin 방향으로 돈다.
 ## T58: 붉은 요정(SPRITE) = fan_dir_deg 쪽 부채꼴(몸체 + 30 ~ 영향권, ±40°) 안이면 연료가 차고 열이 오른다(화염과 같은 게이지).
 
+## T74: 바람(WIND, 금성 초회전) = 고리(몸체 + WIND_MARGIN ~ 영향권 × WIND_OUTER) 안이면 접선 × spin 방향 고정 가속
+##   (StageBase가 중력과 같은 자리에서 wind_accel()을 더한다, 연료 안 씀, 상한 그대로). 구름 줄무늬 호가 spin 방향으로 돈다.
+
 const GROUP := "ability_planet"
-enum Ability { ICE, FIRE, MAG, SPRITE }
+enum Ability { ICE, FIRE, MAG, SPRITE, WIND }
 
 @export var ability: Ability = Ability.ICE:
 	set(value):
@@ -42,6 +45,7 @@ const C_EMBER_COOL := Color(1.0, 0.33, 0.2)
 const C_MAG := Color(1.0, 0.95, 0.48)
 const C_SPRITE := Color(1.0, 0.25, 0.3)
 const C_SPRITE_HOT := Color(1.0, 0.62, 0.7)
+const C_WIND := Color(1.0, 0.86, 0.62)
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -70,6 +74,18 @@ func is_sprite() -> bool:
 	return ability == Ability.SPRITE
 
 
+func is_wind() -> bool:
+	return ability == Ability.WIND
+
+
+## 바람 고리 안이면 접선 가속(px/s²), 밖이거나 능력이 꺼졌으면 0. spin 1 = 화면 시계.
+func wind_accel(world_pos: Vector2) -> Vector2:
+	if ability != Ability.WIND or not in_zone(world_pos):
+		return Vector2.ZERO
+	var rel := world_pos - global_position
+	return rel.normalized().rotated(PI / 2.0) * float(spin) * BodyClass.WIND_ACCEL
+
+
 ## 열 게이지를 올리는 능력인가(화염·붉은 요정). StageBase.has_heat_planet이 HUD 열 게이지를 보일지 정한다.
 func is_hot() -> bool:
 	return ability == Ability.FIRE or ability == Ability.SPRITE
@@ -88,11 +104,15 @@ func zone_radius() -> float:
 			return body_radius + BodyClass.HEAT_MARGIN
 		Ability.SPRITE:
 			return gravity_radius
+		Ability.WIND:
+			return gravity_radius * BodyClass.WIND_OUTER
 	return body_radius + BodyClass.MAG_MARGIN
 
 
-## 붉은 요정 부채꼴 안쪽 반경.
+## 붉은 요정 부채꼴·바람 고리 안쪽 반경.
 func fan_inner() -> float:
+	if ability == Ability.WIND:
+		return body_radius + BodyClass.WIND_MARGIN
 	return body_radius + BodyClass.SPRITE_MARGIN
 
 
@@ -101,6 +121,8 @@ func in_zone(world_pos: Vector2) -> bool:
 	if not ability_on:
 		return false
 	var d := world_pos.distance_to(global_position)
+	if ability == Ability.WIND:
+		return d >= fan_inner() and d < zone_radius()
 	if ability != Ability.SPRITE:
 		return d < zone_radius()
 	if d < fan_inner() or d >= zone_radius():
@@ -128,6 +150,36 @@ func _draw() -> void:
 			_draw_mag(zr)
 		Ability.SPRITE:
 			_draw_sprite(zr)
+		Ability.WIND:
+			_draw_wind(zr)
+
+
+## 바람 고리: 옅은 연노랑 고리 면 + 안·밖 경계 + spin 방향으로 도는 구름 줄무늬 호(세 겹, 안쪽이 빠름) + 화살촉.
+func _draw_wind(zr: float) -> void:
+	var r0 := fan_inner()
+	var mid := (r0 + zr) * 0.5
+	draw_arc(Vector2.ZERO, mid, 0.0, TAU, 96, Color(C_WIND, 0.07), zr - r0, true)
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_WIND, 0.5), 2.0, true)
+	draw_arc(Vector2.ZERO, r0, 0.0, TAU, 64, Color(C_WIND, 0.3), 1.5, true)
+	var s := float(spin)
+	var span := zr - r0
+	for band in 3:
+		var r := r0 + span * (0.22 + 0.28 * band)
+		var n := 4 + band
+		var speed := 0.9 - 0.2 * band  # rad/s(그림만): 안쪽이 빠르게 돈다
+		var arc_len := 0.7 - 0.1 * band
+		for i in n:
+			var a0 := i * TAU / n + s * _t * speed + band * 0.5
+			var a1 := a0 + arc_len
+			# 구름 줄: 굵고 옅은 호 위에 가는 밝은 호(뭉게뭉게 보이게).
+			draw_arc(Vector2.ZERO, r, a0, a1, 16, Color(C_WIND, 0.16), 9.0, true)
+			draw_arc(Vector2.ZERO, r, a0 + 0.05, a1 - 0.05, 16, Color(C_WIND, 0.6), 2.0, true)
+			var tip_a := a1 if s > 0 else a0
+			var tip := Vector2.RIGHT.rotated(tip_a) * r
+			var fwd := Vector2.RIGHT.rotated(tip_a + s * PI / 2.0)
+			var side := Vector2.RIGHT.rotated(tip_a)
+			draw_colored_polygon(PackedVector2Array([tip + fwd * 7.0, tip - fwd * 2.0 + side * 5.0, tip - fwd * 2.0 - side * 5.0]),
+				Color(C_WIND, 0.9))
 
 
 ## 서리 영역: 옅은 원판 + 실선 링 + 영역 안을 천천히 도는 얼음 결정(4각 별).
