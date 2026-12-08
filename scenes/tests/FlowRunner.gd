@@ -1,7 +1,7 @@
 extends Node
 
-## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(30칸 3페이지, 페이지 넘김 T22·T41) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
-## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(stage30 전에는 "스테이지 선택" → 선택 화면이 새 칸의 페이지) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
+## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(40칸 4페이지, 페이지 넘김 T22·T41·T57) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
+## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(stage40 전에는 "스테이지 선택" → 선택 화면이 새 칸의 페이지) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
 ## 진행도 유지 확인: 시작할 때 직전 실행이 남긴 디스크 기록을 `[FLOW] persisted ...`로 출력한다(초기화 전). 두 번 실행하면 둘째 줄에 true가 나와야 한다.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/FlowRunner.tscn", autosave=false) 후 logs_read(source="game").
@@ -100,7 +100,7 @@ func _ready() -> void:
 	if last_id == "stage15":
 		_check("stage15 first clear reward off=2 invert=1 (T29)", GameState.item_count("gravity_off") == 2
 			and GameState.item_count("gravity_invert") == 1 and GameState.shown_items() == ["gravity_off", "gravity_invert"])
-	_check("final stage is stage30", GameState.is_final_stage("stage30") and not GameState.is_final_stage("stage20"))
+	_check("final stage is stage40", GameState.is_final_stage("stage40") and not GameState.is_final_stage("stage30"))
 	# T22: 마지막 칸 전이면 "스테이지 선택" → 선택 화면은 새로 열린 칸의 페이지(Stage 10 클리어 → 2페이지)로 연다.
 	if not GameState.is_final_stage(last_id):
 		btn.pressed.emit()
@@ -134,14 +134,14 @@ func _check_unit_rewards() -> void:
 		and GameState.unit_reward("stage21").is_empty())
 
 
-## T22·T41: 선택 화면 30칸·페이지(10칸, 5×2). E/Q·가장자리 ←/→로 넘기고, 2페이지 제목은 단원 2·3, 3페이지는 단원 4·5.
+## T22·T41·T57: 선택 화면 40칸·페이지(10칸, 5×2). E/Q·가장자리 ←/→로 넘기고, 2페이지 제목은 단원 2·3, 3페이지는 단원 4·5, 4페이지는 단원 6·7.
 func _check_select_pages() -> void:
 	var sel := get_tree().current_scene
 	var cells := sel.find_children("*", "Button", true, false).filter(
 		func(b: Button) -> bool: return b.custom_minimum_size.y >= 100)
 	var shown := cells.filter(func(b: Button) -> bool: return b.visible)
 	_check("select: %d slot cells, %d on page 1 (2 rows)" % [cells.size(), shown.size()], cells.size() == GameState.SLOT_COUNT
-		and GameState.SLOT_COUNT == 30 and sel.page_count() == 3 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
+		and GameState.SLOT_COUNT == 40 and sel.page_count() == 4 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
 		and cells[5].global_position.y > cells[0].global_position.y)
 	_key(KEY_E, true)
 	_key(KEY_E, false)
@@ -153,17 +153,25 @@ func _check_select_pages() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_check("select: E -> page 2 (unit 2), Q -> page 1", p2 and sel.page == 0 and sel._unit_label.text.contains("단원 1"))
-	# T41: 3페이지(단원 4·5, 칸 21~30 = 준비 중), 마지막 페이지에서 E는 그대로.
-	for k in [KEY_E, KEY_E, KEY_E]:
+	# T41: 3페이지(단원 4·5, 칸 21~30). T57: 4페이지(단원 6·7, 칸 31~40 = 준비 중), 마지막 페이지에서 E는 그대로.
+	for k in [KEY_E, KEY_E]:
+		_key(k, true)
+		_key(k, false)
+		await get_tree().process_frame
+		await get_tree().process_frame
+	var t3: String = sel._unit_label.text
+	_check("select: E E -> page 3 (unit 4 · 21-25, unit 5 · 26-30)", sel.page == 2
+		and t3.contains("단원 4") and t3.contains("단원 5") and cells[20].visible and cells[29].visible and not cells[19].visible)
+	for k in [KEY_E, KEY_E]:
 		_key(k, true)
 		_key(k, false)
 		await get_tree().process_frame
 		await get_tree().process_frame
 	var t: String = sel._unit_label.text
-	print("[FLOW] select page 3 title: %s" % t)
-	_check("select: E E E -> page 3 (unit 4 · 21-25, unit 5 · 26-30), cells 21~30 not playable", sel.page == 2
-		and t.contains("단원 4") and t.contains("단원 5") and cells[20].visible and cells[29].visible and not cells[19].visible
-		and cells.slice(20, 30).all(func(b: Button) -> bool: return b.disabled))
+	print("[FLOW] select page 4 title: %s" % t)
+	_check("select: E E -> page 4 (unit 6 · 31-35, unit 7 · 36-40), cells 31~40 not playable", sel.page == 3
+		and t.contains("단원 6") and t.contains("단원 7") and cells[30].visible and cells[39].visible and not cells[29].visible
+		and cells.slice(30, 40).all(func(b: Button) -> bool: return b.disabled))
 	sel.set_page(0)
 	cells[4].grab_focus()
 	_key(KEY_RIGHT, true)

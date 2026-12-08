@@ -150,13 +150,13 @@ func _menu_item(text: String, sub: String, cb: Callable) -> Button:
 	return b
 
 
-## 이어하기 = 안 깬 첫 칸(다 깼으면 마지막 칸). 만들어진 스테이지만.
+## 이어하기 = 안 깬 첫 칸(다 깼으면 마지막으로 만든 칸 — 빈 칸은 열 수 없다, T57). 만들어진 스테이지만.
 func _continue_index() -> int:
 	for i in GameState.SLOT_COUNT:
 		var id := GameState.slot_id(i)
 		if GameState.stage_index(id) >= 0 and not GameState.is_cleared(id):
 			return i
-	return GameState.SLOT_COUNT - 1
+	return GameState.stage_index(GameState.STAGES[-1].id)
 
 
 func _on_continue(i: int) -> void:
