@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T60. Stage 32 — 붉은 요정 입문 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절 T59–T63)
+**다음 태스크:** T61. Stage 33 — 플라즈마 폭풍 + 태양 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절 T59–T63)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -70,7 +70,7 @@
 - [x] T57. 40칸 + 선택 화면 4페이지 🔍 — 2026-12-08
 - [x] T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍 — 2026-12-08
 - [x] T59. Stage 31 — 태양 스침 (코로나가 줄면 출발 → 1.4~1.9초 밀고 떼기, 끝까지 꾹 = 맵 밖, 별 = 덜 밀어 더 가까이, 상한 600) — 2026-12-08
-- [ ] T60. Stage 32 — 붉은 요정 입문
+- [x] T60. Stage 32 — 번개 아래 급유 (출발과 함께 잠깐 밀어 충돌을 피함 → 한 바퀴 돌며 부채꼴에서 탱크 0.3초가 다시 참 → 둘째 바퀴 0.9초 창에 밀어 Goal, 안 빠지면 HEAT) — 2026-12-09
 - [ ] T61. Stage 33 — 플라즈마 폭풍 + 태양
 - [ ] T62. Stage 34 — 요정 급유 → 태양 스침
 - [ ] T63. Stage 35 — 단원 6 마무리 (큰 맵)
@@ -85,13 +85,13 @@
 - [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-08 T59 완료(Stage 31 "태양 스침").** 결과 `docs/stages/stage31.md` "구현 결과". INBOX 미처리 없음. 다음 = T60 Stage 32 "붉은 요정 입문"(PLAN T59–T63, 아이디어 문서 `docs/superpowers/specs/2026-12-08-stage31-40-ideas.md` 2절·7절, 지름길 넣지 않음). 요정 규약은 ARCHITECTURE "단원 6 오브젝트"·`docs/tasks/T58-unit6-objects.md`.
-- **31~ 탐색은 `tools/stage_sim/sim14.py`**. 프레임: WIN = fr, Area 충돌(폭풍·행성) = fr + 1, MAP_OUT·HEAT·CORONA = fr − 1. T59 도구 `t59s`(정지 배치 빠른 칸 지도)·`t59s2`(Goal+별)·`t59g`(Goal 미세)·`t59c`(정밀 표). 빠른 도구는 2프레임 표본 → 정밀 재검 필수.
-- **함정(T59):** 무거운 중력원을 스치면 속도가 410 상한에 붙어 추진 길이가 달라도 같은 길(가짜 "손 떼기" 판단). WIN 길의 최고 속도를 꼭 보고, 필요하면 `max_speed`를 올린다(31 = 600). 정지 배치는 경로가 L과 무관해 별이 L 창을 좁힐 수 없다 → 별은 길이 폭으로 좁힘(31 = 별 good L을 길이 연속 ≥ 10으로 잼, 문서에 적음).
-- "판단 2번"은 **끝까지 꾹이 실패**하게 만들어 손 떼기를 진짜 판단으로 둔다(31: 꾹 = MAP_OUT). 요정 입문은 급유 영역에서 "받고 빠진다"가 둘째 판단 후보.
-- 아이템: 보호막이 코로나를 막아 31을 바로 출발로도 깬다(T58 설계대로, 창 1.3배) — T72 사람 확인 목록. 요정은 능력 무효가 급유까지 끈다(32 문서에 적을 것).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`(+ q.tscn). 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`(또는 `objects`), 1~31을 bash `&`로 동시에. 끔·경계 검사는 `_run(path, false, {thrust, launch_frame, props/items}, items)`를 부르는 임시 씬. 끝나면 `_tmp` 지운다.
-- **스크린샷용 임시 씬:** `GameState.replay_mode = true` → 스테이지 instantiate, `launch_frame`·`solution_thrust` 넣고 add_child → `frame`이 원하는 값이 될 때까지 기다려 `get_tree().paused = true`(루트에 process_mode ALWAYS 주지 않기). 첫 캡처가 이르면 다시 찍는다. 선택 화면 특정 페이지 = StageSelect instantiate 후 `set_page(p, idx)`.
+- **2026-12-09 T60 완료(Stage 32 "번개 아래 급유").** 결과 `docs/stages/stage32.md` "구현 결과". INBOX 미처리 없음. 다음 = T61 Stage 33 "플라즈마 폭풍 + 태양"(PLAN T59–T63, 아이디어 문서 `docs/superpowers/specs/2026-12-08-stage31-40-ideas.md` 3절·7절, 폭풍 = 행성 공전, "폭풍이 길목을 비울 때"). 지름길 자리는 33~35에서 고른다(PLAN). 태양 규약은 stage31 "구현 결과", 폭풍 규약은 ARCHITECTURE "단원 6 오브젝트".
+- **31~ 탐색은 `tools/stage_sim/sim14.py`**. 프레임: WIN = fr, Area 충돌(폭풍·행성) = fr + 1, MAP_OUT·HEAT·CORONA = fr − 1. T59 태양 도구 `t59s`·`t59c`, T60 요정 도구 `t60s`(Goal 칸 래스터)·`t60c`·`t60f`. 빠른 도구는 표본 → 정밀 재검 필수.
+- **함정(T60):** 등급 중력은 영향권에서 잘려 우물이 얕다 → 탱크가 크면 급유 없이도 어디로든 빠져나감(능력 끔 WIN 그대로). 요정 급유가 필수이려면 탱크를 아주 작게(32 = 0.3초). 부채꼴을 한 번 지나는 길은 열 60~70%에서 멈춤 → HEAT는 묶인 궤도에서만.
+- **함정(T59):** 태양을 스치면 속도가 410 상한에 붙어 가짜 판단 → `max_speed` 600(31). 태양이 정지면 경로가 L과 무관 → 별은 길이 폭으로 좁힘.
+- 아이템: 보호막은 코로나·폭풍을 막는다(31은 바로 출발도 WIN). 능력 무효는 요정 급유까지 꺼서 32를 못 깨게 만든다. T72 사람 확인 목록은 BACKLOG [T59]·[T60].
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`(+ q.tscn). 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`(또는 `objects`), bash `&`로 동시에(결과 폴더는 새로 비우고 쓴다 — /tmp/rr에 옛 바퀴 파일이 남아 있었다). 끔·경계 검사는 `_run(path, false, {thrust, launch_frame, items: true}, {"노드": "아이템"})`, **`GameState.replay_mode = true`를 먼저**(안 하면 전부 TIMEOUT). 끝나면 `_tmp` 지운다.
+- **스크린샷용 임시 씬:** `GameState.replay_mode = true` → 스테이지 instantiate → add_child → `frame`이 목표가 될 때까지 기다려 `get_tree().paused = true`. 첫 캡처는 검은 화면·이른 프레임이 잦다 → 두세 번 찍는다. 선택 화면 특정 페이지 = StageSelect instantiate 후 `set_page(p, idx)`.
 - GDScript: `for e in [배열]`의 e로 `:=` 추론하면 파스 에러 → `for e: float in ...`. 에디터 로그 `AbilityPlanet.gd:214` Parse Error는 T58 수정 전 남은 줄(지금 코드 정상).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -152,3 +152,4 @@
 - [T53] `GameState.SLOT_NAMES` 29번째 칸 이름이 T52에서 빠져 있었다(선택 화면 이름 빈칸) → T53에서 "늦춰야 감긴다"·"마지막 항로"로 채움.
 - [T59] Stage 31은 보호막(코로나 막음)으로 바로 출발도 WIN, 중력 약화는 모든 출발 시점 WIN(길이 폭 좁음). 지름길로 설계한 것은 아니다(입문). T72 사람 확인 목록에 "태양 스테이지에서 보호막이 타이밍을 없애도 괜찮은지".
 - [T56] 보호막 무적 경계(마지막 겹침 + 30프레임)는 엔진 `overlaps_body`가 시뮬 겹침보다 한 프레임 늦을 수 있어 경계에서 ±1프레임 다를 수 있다. 31~ 스테이지 보호막 지름길이 경계에 걸리면 `t56.py`식 엔진 대조를 먼저 한다.
+- [T60] Stage 32는 둘째 추진이 이르면 실패 없이 궤도에 남고(다음 바퀴에 다시 밀 수 있음), 안 빠지면 HEAT까지 9.6~16.7초(3~4바퀴)라 "오래 머물면 터진다"가 늦게 보인다. 판단 ①(출발과 함께 잠깐 밀기)은 B1 11~18이면 되어 쉽다. 중력 약화·보호막·연료 1.5배는 WIN이 늘고(지름길 아님), 능력 무효는 WIN 0. T72 사람 확인 목록에 "Stage 32 한 바퀴 돌며 받고 빠지는 게 읽히는지 · 과열이 너무 늦지 않은지".
