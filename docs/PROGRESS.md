@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** 없음 — 5차 목표(T56~T72) 완료. 사람 확인(`docs/tasks/T72-qa.md` 사람 확인 목록) 뒤 6차(41~50) 계획
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** T73. 50칸 + 선택 화면 5페이지 (6차 목표 T73~T88, PLAN "6차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -83,6 +83,22 @@
 - [x] T70. Stage 40 — 하늘길 끝 (큰 맵: 위로 출발해 초록 커튼에 휘어 은하수 길 → 화산 행성을 한 바퀴 돌아 반사판에 튕김 → 돌아오는 길에 0.25~0.45초 밀어 행성을 감아 Goal, 꾹 = 지나침, 별 = 조금 더 밀어 크게 돌기, 지름길 = 행성 역중력으로 밀지 않고 Goal, 보상 강화·역중력·제거 1 → 엔딩) — 2026-12-09
 - [x] T71. Stage 41~50 아이디어 문서 (단원 8 바람대 · 단원 9 번개 제트 셋, 41부터 지름길 10개 중 5개를 배치 탐색 첫 단계에, 피날레는 ❓) — 2026-12-09
 - [x] T72. 5차 마감 QA 🔍 — 2026-12-09
+- [ ] T73. 50칸 + 선택 화면 5페이지 🔍
+- [ ] T74. 바람대: 직선(STEVE)·원형(금성) 🔍
+- [ ] T75. Stage 41 — 직선 바람 입문
+- [ ] T76. Stage 42 — 원형 바람 입문
+- [ ] T77. Stage 43 — 맞바람 제동
+- [ ] T78. Stage 44 — 바람 + 이전 단원
+- [ ] T79. Stage 45 — 단원 8 마무리 (큰 맵)
+- [ ] T80. 번개 제트 행성 셋: 블루·자이언트·TGF 🔍
+- [ ] T81. Stage 46 — 블루 제트 입문
+- [ ] T82. Stage 47 — 자이언트 제트 입문
+- [ ] T83. Stage 48 — TGF
+- [ ] T84. Stage 49 — 블루 + 자이언트 제트
+- [ ] T85. 피날레 구간 (엔진) 🔍
+- [ ] T86. Stage 50 — 단원 9 마무리 (큰 맵) + 피날레 → 엔딩
+- [ ] T87. Stage 51~60 아이디어 문서 (만들지 않음)
+- [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
 - **2026-12-09 T72 5차 마감 QA 완료 → 상태 DONE + `loop/STOP`.** 코드 변경 없음. 결과·사람 확인 목록 = `docs/tasks/T72-qa.md`.
@@ -96,16 +112,10 @@
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
-- [T64] `assets/svg/space/milkyway_gate.svg` — 은하수 길 입구(별빛 고리 + 네 갈래 별, 띠·흐르는 별 점은 코드, `docs/screenshots/T64-milkyway.png`)
-- [T56] `assets/svg/ui/item_fuel_boost.svg` — 연료 1.5배 아이템 아이콘(주황 배지 + 연료 탱크)
-- [T58] `assets/svg/space/sun.svg` — 태양 몸체(코로나·홍염은 코드, `docs/screenshots/T58-sun-flare.png`)
-- [T58] `assets/svg/planets/sprite.svg` — 붉은 요정 행성(부채꼴 번개 영역은 코드, `docs/screenshots/T58-sprite.png`)
-- [T58] `assets/svg/space/plasma_storm.svg` — 플라즈마 폭풍 소용돌이(`docs/screenshots/T58-storm.png`)
-- [T56] `assets/svg/ui/item_shield.svg` — 보호막 아이템 아이콘(페리윙클 배지 + 우주선 + 금 간 고리). 보호막 고리·깨짐 연출(`ShieldBubble.gd`, `docs/screenshots/T56-shield-break.png`)도 함께 봐 주세요
-- (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개(`wormhole_amber`, 아이템 아이콘 5종, `pulsar`, `reflector`, `charger`·`charger_empty`, `frost`·`blaze`, `magnet`, `gas_cloud`)는 2026-12-08 사람이 전부 승인
+- (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
-- [사람 2026-12-08 아이디어] 피날레 구간(퍼즐을 푼 뒤 자기장 가속 통로·반사판 핀볼로 자동으로 Goal까지 가는 연출) → `docs/feedback/ideas-2026-12-08.md` 11절. 기록만 — 사람이 넣을 시점을 정하기 전에는 하지 않는다.
+- [사람 2026-12-08 아이디어] 피날레 구간(퍼즐을 푼 뒤 자기장 가속 통로·반사판 핀볼로 자동으로 Goal까지 가는 연출) → `docs/feedback/ideas-2026-12-08.md` 11절. → 2026-12-09 사람 결정: Stage 50에서 한 번 시험(PLAN T85·T86).
 - [사람 2026-12-04] Stage 9 "두 달"이 어렵다(출발 창 1.1초 + 누르는 길이 여유 0.15~0.2초). 추천안: 연료를 줄여 "맞는 때 출발 + 꾹"으로 깨지게, 창을 2초 안팎·1.5~2초 폭으로. 사람이 3차 뒤로 미룸 — 3차 중에는 하지 않는다. → T39(2026-12-06)에서 처리(창 1.98초, 끝까지 꾹 WIN).
 - (T9에서 모두 분류함 — `docs/tasks/T9-qa.md` "BACKLOG 분류")
 - [T9] Stage3 소행성 회피 타이밍 체감 → T13 플레이 테스트 → T13b → T13d(출발 전에도 움직이는 주기 차선)로 처리됨.
