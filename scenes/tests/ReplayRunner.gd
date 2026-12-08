@@ -95,6 +95,14 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "rail_shield_pass", "scene": "T64_Rail.tscn", "thrust": [], "items": {"@shield": "shield"}, "expect": "WIN", "frames": 473},
 	{"name": "rail_removed", "scene": "T64_Rail.tscn", "thrust": [], "remove": ["MilkyWay", "Asteroid"], "expect": "FAIL(MAP_OUT)", "frames": 403},
 	{"name": "rail_no_asteroid", "scene": "T64_Rail.tscn", "thrust": [], "remove": "Asteroid", "expect": "WIN", "frames": 473},
+	# T65 지자기 폭풍(tools/stage_sim/t65.py, sim16). 초록(시계) 위상 = 아래로 휘어 Goal / 보라(반시계) = 위로 맵 밖 /
+	# 한 주기 늦게 = 초록과 같은 길 / 통과 중 뒤집힘 / 능력 무효·폭풍 없앰 = 직진(장식 오로라는 물리 없음) 맵 밖.
+	{"name": "geo_green_cw", "scene": "T65_GeoStorm.tscn", "expect": "WIN", "frames": 123},
+	{"name": "geo_purple_ccw", "scene": "T65_GeoStorm.tscn", "launch_frame": 180, "expect": "FAIL(MAP_OUT)", "frames": 424},
+	{"name": "geo_one_period_later", "scene": "T65_GeoStorm.tscn", "launch_frame": 360, "expect": "WIN", "frames": 483},
+	{"name": "geo_flip_inside", "scene": "T65_GeoStorm.tscn", "launch_frame": 100, "expect": "FAIL(MAP_OUT)", "frames": 460},
+	{"name": "geo_item_ability_off", "scene": "T65_GeoStorm.tscn", "items": {"GeoStorm": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 343},
+	{"name": "geo_removed", "scene": "T65_GeoStorm.tscn", "remove": "GeoStorm", "expect": "FAIL(MAP_OUT)", "frames": 343},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

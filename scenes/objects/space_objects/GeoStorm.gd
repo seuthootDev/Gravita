@@ -1,0 +1,157 @@
+@tool
+extends Node2D
+
+## 지자기 폭풍 + 오로라(T65, 단원 7). 중력·충돌 없음. 우주선 중심이 radius 안이면 자기장 행성(T42)과 같이 속도를
+## spin × BodyClass.MAG_TURN × DT 돌린다(StageBase._apply_abilities, 시뮬 sim16 `geo`). 회전 방향은 flip_seconds마다 뒤집힌다:
+## spin_at(frame) = +1(화면 시계) if posmod(frame + phase, 2h) < h else −1 (h = flip 프레임, 펄서처럼 프레임 정수).
+## 커튼 색 = 지금 방향(초록 시계 · 보라 반시계), 림 화살촉 = 도는 방향, 위쪽 점 개수·번쩍임 = 다음 뒤집힘까지 남은 초.
+## decor = true면 물리 없는 오로라 띠 장식(decor_size 사각형, 판정·그룹·아이템 대상 없음).
+## ability_on=false(능력 무효 아이템)면 휘지 않고 커튼이 회색으로 옅어진다. 모든 연출은 sim_tick(t)으로만.
+
+const GROUP := "geo_storm"
+const ITEM_GROUP := "item_target"
+const C_CW := Color(0.30, 1.0, 0.53)    # #4DFF88 초록 = 시계
+const C_CCW := Color(0.71, 0.48, 1.0)   # #B57BFF 보라 = 반시계
+const C_OFF := Color(0.6, 0.64, 0.7)
+const STRIPE_GAP := 11.0
+const STRIPE_W := 7.0
+const CHEVRONS := 6
+const FLICKER_FRAMES := 45
+
+## 영역 반경(px). 통과 시간이 반주기보다 짧게 작게 둔다(아이디어 5절).
+@export var radius := 100.0:
+	set(value):
+		radius = value
+		body_radius = value
+		queue_redraw()
+## 반주기(초): 이만큼마다 방향이 뒤집힌다.
+@export var flip_seconds := 3.0
+## 시작 위상(초). frame 0이 주기의 어디인지(0 = 시계 반주기의 시작).
+@export var phase_seconds := 0.0
+## 물리 없는 오로라 장식.
+@export var decor := false
+@export var decor_size := Vector2(420, 150)
+
+var ability_on := true:
+	set(value):
+		ability_on = value
+		queue_redraw()
+## ItemMark·HUD 클릭 크기(중력원의 body_radius와 같은 자리).
+var body_radius := 100.0
+var _t := 0.0
+var _f := 0
+
+
+func _ready() -> void:
+	body_radius = radius
+	if Engine.is_editor_hint():
+		return
+	add_to_group("sim_mover")
+	if not decor:
+		add_to_group(GROUP)
+		add_to_group(ITEM_GROUP)
+
+
+static func frames_of(seconds: float) -> int:
+	return int(round(seconds * 60.0))
+
+
+func is_ability_object() -> bool:
+	return not decor
+
+
+## frame에서의 회전 방향: +1 = 화면 시계(초록), −1 = 반시계(보라).
+func spin_at(frame: int) -> int:
+	var h := maxi(1, frames_of(flip_seconds))
+	return 1 if posmod(frame + frames_of(phase_seconds), 2 * h) < h else -1
+
+
+## frame에서 다음 뒤집힘까지 남은 프레임(1..h).
+func frames_to_flip(frame: int) -> int:
+	var h := maxi(1, frames_of(flip_seconds))
+	return h - posmod(frame + frames_of(phase_seconds), h)
+
+
+func in_zone(world_pos: Vector2) -> bool:
+	return ability_on and not decor and world_pos.distance_to(global_position) < radius
+
+
+func sim_tick(t: float) -> void:
+	_t = t
+	_f = int(round(t * 60.0))
+	queue_redraw()
+
+
+## 번쩍임 0..1: 남은 초가 바뀌는 순간 밝고 0.25초에 걸쳐 사그라든다. 마지막 FLICKER_FRAMES는 빠르게 떨린다.
+func _flash(rem: int) -> float:
+	if rem <= FLICKER_FRAMES:
+		return 0.5 + 0.5 * cos(rem * TAU / 9.0)
+	var since := posmod(-rem, 60)  # 마지막 정수 초 경계에서 지난 프레임
+	return maxf(0.0, 1.0 - since / 15.0)
+
+
+func _draw() -> void:
+	if decor:
+		_draw_decor()
+		return
+	if not ability_on:
+		_curtain_circle(C_OFF, 0.35, 0.0)
+		draw_arc(Vector2.ZERO, radius, 0, TAU, 64, Color(C_OFF, 0.35), 1.5, true)
+		return
+	var spin := spin_at(_f)
+	var rem := frames_to_flip(_f)
+	var c := C_CW if spin > 0 else C_CCW
+	var fl := _flash(rem)
+	draw_circle(Vector2.ZERO, radius, Color(c, 0.05 + 0.04 * fl))
+	_curtain_circle(c, 0.55 + 0.35 * fl, _t)
+	draw_arc(Vector2.ZERO, radius, 0, TAU, 72, Color(c, 0.55 + 0.4 * fl), 2.0, true)
+	# 림 위를 spin 방향으로 도는 화살촉(진행 방향 = 접선).
+	for i in CHEVRONS:
+		var a := i * TAU / CHEVRONS + spin * _t * 0.9
+		var p := Vector2.RIGHT.rotated(a) * radius
+		var tdir := Vector2.DOWN.rotated(a) * spin  # 시계(+) = 각도 증가 방향
+		var nrm := p.normalized()
+		var tip := p + tdir * 7.0
+		draw_polyline(PackedVector2Array([tip - tdir * 9.0 + nrm * 6.0, tip, tip - tdir * 9.0 - nrm * 6.0]),
+			Color(c.lightened(0.35), 0.9), 2.5, true)
+	# 남은 초 점(위쪽 림 밖, 가운데 정렬).
+	var secs := ceili(rem / 60.0)
+	for i in secs:
+		var x := (i - (secs - 1) * 0.5) * 12.0
+		var dp := Vector2(x, -radius - 12.0)
+		draw_circle(dp, 4.5, Color(c, 0.25 + 0.3 * fl))
+		draw_circle(dp, 2.6, Color(c.lightened(0.5), 0.85))
+
+
+## 원 안 세로 줄무늬 커튼: 줄마다 아래(원 아래 테두리)가 진하고 위로 투명해진다. 줄 밝기는 천천히 일렁인다.
+func _curtain_circle(c: Color, alpha: float, t: float) -> void:
+	var n := int(radius * 2.0 / STRIPE_GAP)
+	for i in n + 1:
+		var x := -radius + (i + 0.5) * STRIPE_GAP
+		if absf(x) >= radius - 2.0:
+			continue
+		var hh := sqrt(radius * radius - x * x)
+		var sway := 0.6 + 0.4 * sin(t * 1.3 + i * 0.9)
+		_stripe(x, hh - 2.0, -hh * (0.35 + 0.5 * sway), Color(c, alpha * (0.35 + 0.3 * sway)))
+
+
+func _stripe(x: float, y_bottom: float, y_top: float, c: Color) -> void:
+	var w := STRIPE_W * 0.5
+	var pts := PackedVector2Array([Vector2(x - w, y_bottom), Vector2(x + w, y_bottom), Vector2(x + w, y_top), Vector2(x - w, y_top)])
+	var top := Color(c, 0.0)
+	draw_polygon(pts, PackedColorArray([c, c, top, top]))
+
+
+## 장식 오로라: 사각형 안 물결 띠. 초록·보라가 천천히 섞인다(물리 없음이라 화살촉·점 없음).
+func _draw_decor() -> void:
+	var hw := decor_size.x * 0.5
+	var hh := decor_size.y * 0.5
+	var n := int(decor_size.x / STRIPE_GAP)
+	for i in n + 1:
+		var x := -hw + (i + 0.5) * STRIPE_GAP
+		var u := (x + hw) / decor_size.x
+		var wave := sin(u * 5.0 + _t * 0.6) * hh * 0.25
+		var sway := 0.6 + 0.4 * sin(_t * 1.1 + i * 0.7)
+		var c := C_CW.lerp(C_CCW, 0.5 + 0.5 * sin(u * 3.0 + _t * 0.25))
+		var edge := minf(1.0, minf(u, 1.0 - u) * 6.0)  # 양 끝은 옅게
+		_stripe(x, hh * 0.6 + wave, -hh + wave - hh * 0.3 * sway, Color(c, 0.22 * sway * edge))

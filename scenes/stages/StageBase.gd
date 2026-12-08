@@ -17,6 +17,8 @@ const CONTACT_GROUP := "ship_contact"
 const ABILITY_GROUP := "ability_planet"
 ## 가스 구름 그룹(T42, GasCloud.GROUP). _apply_abilities()가 hides()로 우주선을 숨긴다.
 const CLOUD_GROUP := "gas_cloud"
+## T65 지자기 폭풍(GeoStorm.gd): 자기장과 같은 회전, 방향이 박자로 뒤집힌다.
+const GEO_GROUP := "geo_storm"
 ## 중력원이 아니어도 아이템을 걸 수 있는 노드(T42 가스 구름, GasCloud.ITEM_GROUP).
 const ITEM_TARGET_GROUP := "item_target"
 ## 우주선 아이템(T56). 연료 1.5배 = 탱크 최대치(시작 연료·급유 상한·급유량) × FUEL_BOOST.
@@ -193,11 +195,12 @@ func _unhandled_input(event: InputEvent) -> void:
 ## 능력 행성(T30): 서리 영역이면 속도를 깎고(프레임당 한 번), 열 영역이면 열이 쌓이고 밖이면 식는다.
 ## 열 1 → 폭발 + HEAT(frame++ 전 판정, 맵 밖보다 먼저). 수치는 BodyClass 능력 표. 시뮬 sim12와 같은 식.
 ## T42: 자기장 영역들의 spin 합 × MAG_TURN × DT만큼 속도를 돌린다(속력 그대로, 회전 = 속도 방향).
-##   가스 구름 안이면 우주선을 숨긴다(물리 없음). 순서: 서리 → 자기장 → 열 → 구름.
+##   가스 구름 안이면 우주선을 숨긴다(물리 없음). 순서: 서리 → 자기장(+ T65 지자기 폭풍) → 열 → 구름.
 func _apply_abilities() -> void:
 	var planets := get_tree().get_nodes_in_group(ABILITY_GROUP)
 	var clouds := get_tree().get_nodes_in_group(CLOUD_GROUP)
-	if planets.is_empty() and clouds.is_empty():
+	var geos := get_tree().get_nodes_in_group(GEO_GROUP)
+	if planets.is_empty() and clouds.is_empty() and geos.is_empty():
 		return
 	var pos := ship.global_position
 	var frost := false
@@ -216,6 +219,10 @@ func _apply_abilities() -> void:
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
 				turn += int(p.spin)
+	for g in geos:  # T65: 이 프레임의 방향(시뮬 sim16 geo와 같은 frame)
+		if g.in_zone(pos):
+			mag = true
+			turn += g.spin_at(frame)
 	if frost:
 		ship.velocity *= 1.0 - BodyClass.ICE_DRAG * DT
 	if turn != 0:
