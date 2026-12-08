@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T64. 은하수 길 (레일 이동) 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절 T64. T63은 사람 결정 대기로 건너뜀)
+**다음 태스크:** T65. 지자기 폭풍 + 오로라 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절 T65. T63은 사람 결정 대기로 건너뜀)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -74,7 +74,7 @@
 - [x] T61. Stage 33 — 폭풍 뒤를 따라 (태양 둘레를 도는 폭풍 둘, 폭풍이 Goal 위를 지나면 출발 → 32~55프레임 밀어 Goal, 별 = 덜 밀기, 지름길 = 태양 강화로 끝까지 꾹) — 2026-12-09
 - [x] T62. Stage 34 — 요정에서 태양으로 (출발과 함께 24프레임 → 부채꼴을 한 번 지나 급유 → A2 124~224에 떠나며 때에 맞춘 길이로 밀어 태양 아래를 스쳐 Goal, 꾹 = 코로나, 한 바퀴 더 = HEAT, 별 = 더 밀어 코로나에 붙기, 지름길 없음) — 2026-12-09
 - [ ] T63. Stage 35 — 단원 6 마무리 (큰 맵) ⏸ 사람 결정 대기
-- [ ] T64. 은하수 길 (레일 이동) 🔍
+- [x] T64. 은하수 길 (레일 이동) 🔍 — 2026-12-09
 - [ ] T65. 지자기 폭풍 + 오로라 🔍
 - [ ] T66. Stage 36 — 은하수 길 입문
 - [ ] T67. Stage 37 — 지자기 폭풍 입문
@@ -85,21 +85,21 @@
 - [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T63 건너뜀(⏸ 사람 결정 대기, PROMPT ③-9).** 큰 맵 "영향권 안 겹침" + "요정 급유 → 태양 스침"이 함께 서지 않는다: 탐색 여섯 가지(`t63a`·`t63s`·`t63r`·`t63g`·`t63e`·`t63w`) 모두 A2마다 이기는 둘째 길이 1~3프레임이거나 거름 통과 0. 근거·선택지·추천(나: 35를 작은 맵 마무리) = `docs/stages/stage35.md`. 씬·코드 변경 없음(`sim14`에 선택 인자 셋째 추진 `A3·B3`만 추가).
-- **다음 = T64 은하수 길(레일 이동) 🔍**(PLAN T64, 아이디어 문서 4절). T63 결정에 기대지 않는다. INBOX에 T63 답이 오면 그것을 최우선으로.
-- **T63 다시 할 때:** 35 첫 클리어 보상(시작안 약화 2·능력 무효 1)도 그때 정해 `UNIT_REWARDS`·FlowRunner에. 지름길은 35·38·39·40에서 3개(기존 5종 2개 이상) 남음. (나)라면 34 도구 `t62s`/`t62s2`/`t62c`에 고정 폭풍·이전 단원 오브젝트를 더하는 것이 빠르다.
-- **탐색 도구:** 31~ 시뮬 `sim14`. 34 = `t62s` → `t62c` → `t62d` → `t62star`. 33 = `t61s`/`t61s2`. 프레임: WIN = fr, 몸·폭풍 = fr + 1, MAP_OUT·HEAT·CORONA = fr − 1. 큰 맵 탐색에서 Goal 칸 루프는 벡터화한다(`t63g.evaluate`, 칸마다 파이썬 루프면 배치 하나 4분+).
-- **함정(T62·T61·T60):** 탱크가 아주 작으면 둘째 추진이 늘 꾹 = WIN. 연료는 WIN 길이 끝 근처로 맞춰야 저장 해법 70~95%. 폭풍 하나면 창이 너무 넓다. 등급 중력은 영향권에서 잘려 우물이 얕다.
-- 아이템: 보호막은 코로나·폭풍을 막는다. 능력 무효는 요정 급유까지 끈다. T72 사람 확인 목록은 BACKLOG [T59]·[T60]·[T61]·[T62].
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`. 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage34`. **전체 ReplayRunner 1~34가 4분 55초** → 나눠 두 번(1~17, 18~ + OBJ). 끝나면 `_tmp` 지운다.
-- **스크린샷용 임시 씬:** `_tmp/shot.gd`(TARGET·LAUNCH, 99999 = 준비 단계) → `project_run(custom, autosave=false)` → `sleep` → `editor_screenshot(game)` 두세 번.
-- GDScript: `for e in [배열]`의 e로 `:=` 추론하면 파스 에러 → `for e: float in ...`. 탐색 명령은 5분 안(`timeout 290` + 스크립트 안 230초 끊기, 4병렬).
-- Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **2026-12-09 T64 완료(은하수 길, `docs/tasks/T64-milkyway.md`).** `MilkyWay`(조절점 → Catmull-Rom 폴리라인, 입구 = `ship_contact` 기하 판정) + `Ship.board/ride_step` + StageBase(탄 프레임 = 중력·접촉·능력 건너뜀). 시뮬 `sim15`(`rail=[dict(pts)]`, `rail_on`, `board_f`·`exit_f`) = 엔진 OBJ 6줄 첫 시도 일치(`t64.py`). 새 SVG `milkyway_gate.svg` → 에셋 선택 대기.
+- **다음 = T65 지자기 폭풍 + 오로라 🔍**(PLAN T65, 아이디어 문서 `docs/superpowers/specs/2026-12-08-stage31-40-ideas.md` 5절). 자기장 회전(`_apply_abilities` MAG, `AbilityPlanet` spin)을 주기로 뒤집는 쪽이 가깝다. sim은 `sim15`를 이어 `sim16`. T58·T64처럼 테스트 씬 + OBJ 줄 + `tNN.py`. 리플레이 1~34 그대로.
+- **T63(⏸)** 답이 INBOX에 오면 그것을 최우선으로. 35 첫 클리어 보상도 그때. 지름길은 35·38·39·40에서 3개(기존 5종 2개 이상) 남음. 36(T66) "소행성 틈에 맞춰 탄다"는 `t64.py` 배치가 출발점(그대로 타기 = 충돌 / 길 위에서 밀기 / 늦게 출발).
+- **헤드리스 리플레이(빨라짐):** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, **`_ready`에서 `await super._ready(); get_tree().quit()`**(quit 없으면 DONE 뒤 안 끝나 timeout까지 기다렸다 — 예전 "1~34 4분 55초"의 원인). `seq 1 34 | xargs -P 4 -I{} sh -c 'timeout 120 "$G" --headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage{} | grep DONE'` = 18초. `-- objects` = OBJ만. 끝나면 `_tmp` 지운다.
+- **스크린샷용 임시 씬:** `_tmp/shot.gd`(replay_mode, 스테이지 instantiate, 해법·launch_frame 넣기) + `_physics_process`에서 `st.frame >= N`이면 `st.process_mode = DISABLED`(그 프레임에 멈춰 찍힘). `editor_screenshot(game)` 첫 호출은 자주 시간 초과 → 한 번 더.
+- **탐색 도구:** 31~ `sim14`/36~ `sim15`. 34 = `t62s` → `t62c` → `t62d` → `t62star`. 프레임: WIN = fr, 몸·폭풍·소행성 = fr + 1, MAP_OUT·HEAT·CORONA = fr − 1. 큰 맵 Goal 칸 루프는 벡터화(`t63g.evaluate`).
+- **함정(T60~T62):** 탱크가 아주 작으면 둘째 추진이 늘 꾹 = WIN. 연료는 WIN 길이 끝 근처로 맞춰야 저장 해법 70~95%. 등급 중력은 영향권에서 잘려 우물이 얕다.
+- 아이템: 보호막은 코로나·폭풍·길 위 소행성을 막는다. 능력 무효는 요정 급유까지 끈다. T72 사람 확인 목록은 BACKLOG [T59]~[T62]·[T64].
+- GDScript: `for e in [배열]`의 e로 `:=` 추론하면 파스 에러 → `for e: float in ...`. 탐색 명령은 5분 안(`timeout 290`, 4병렬). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T63] Stage 35 큰 맵에서 요정·태양 영향권을 안 겹치게 두면 떠나는 추진 길이 폭이 1~3프레임(사람이 못 맞춤)이다. 어떻게 할까? — (가) 35만 요정·태양 겹침 허용(큰 맵 유지) (나) 35를 작은 맵 마무리(34 + 고정 폭풍 + 이전 단원 오브젝트), 큰 맵은 38·40 (다) 요정 대신 충전 정거장 큰 맵 · **추천 (나)** — `docs/stages/stage35.md` "탐색 근거"·"사람에게 묻는 것"
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- [T64] `assets/svg/space/milkyway_gate.svg` — 은하수 길 입구(별빛 고리 + 네 갈래 별, 띠·흐르는 별 점은 코드, `docs/screenshots/T64-milkyway.png`)
 - [T56] `assets/svg/ui/item_fuel_boost.svg` — 연료 1.5배 아이템 아이콘(주황 배지 + 연료 탱크)
 - [T58] `assets/svg/space/sun.svg` — 태양 몸체(코로나·홍염은 코드, `docs/screenshots/T58-sun-flare.png`)
 - [T58] `assets/svg/planets/sprite.svg` — 붉은 요정 행성(부채꼴 번개 영역은 코드, `docs/screenshots/T58-sprite.png`)
@@ -157,3 +157,4 @@
 - [T60] Stage 32는 둘째 추진이 이르면 실패 없이 궤도에 남고(다음 바퀴에 다시 밀 수 있음), 안 빠지면 HEAT까지 9.6~16.7초(3~4바퀴)라 "오래 머물면 터진다"가 늦게 보인다. 판단 ①(출발과 함께 잠깐 밀기)은 B1 11~18이면 되어 쉽다. 중력 약화·보호막·연료 1.5배는 WIN이 늘고(지름길 아님), 능력 무효는 WIN 0. T72 사람 확인 목록에 "Stage 32 한 바퀴 돌며 받고 빠지는 게 읽히는지 · 과열이 너무 늦지 않은지".
 - [T61] Stage 33 폭풍 B가 준비 단계에서 아래쪽 궤도(y≈544)를 돌 때 아이템 바·SHIP 패널 뒤를 잠깐 지난다(그림만, 신호는 위쪽 폭풍). 보호막은 폭풍을 막아 모든 출발 시점 WIN. 별 = 덜 밀기(31과 같은 교훈). T72 사람 확인 목록에 "Stage 33 폭풍이 Goal 위를 지날 때 출발이 읽히는지 · 태양 강화 지름길(끝까지 꾹)이 보이는지".
 - [T62] Stage 34는 지름길이 없다(기존 아이템 모두 WIN 0 또는 줄어듦, 연료 1.5배는 급유 없이 바로 떠나는 창을 더함). 출발 때가 결과를 안 바꾼다(모두 정지). 판단 ③ 둘째 길이 폭이 A2마다 약 9프레임(0.15초)이고 떠나는 때에 따라 옮겨 간다. T72 사람 확인 목록에 "Stage 34 떠나는 때에 맞춰 얼마나 밀지 감이 오는지 · 첫 추진(0.2~0.47초)이 읽히는지".
+- [T64] 은하수 길 위에서는 밀기만 되고(줄이기 없음) 반사판·정거장·능력 영역(열 포함)이 멈춘다. 레일은 한 판 한 번 탄다. T72 사람 확인 목록에 "길 위에서 밀어 소행성을 앞지르는 게 읽히는지 · 흐르는 별 점과 출구 화살촉으로 방향이 보이는지".
