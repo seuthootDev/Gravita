@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T72. 5차 마감 QA 🔍 (5차 목표 T56~T72, PLAN T72 절)
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** 없음 — 5차 목표(T56~T72) 완료. 사람 확인(`docs/tasks/T72-qa.md` 사람 확인 목록) 뒤 6차(41~50) 계획
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -82,17 +82,15 @@
 - [x] T69. Stage 39 — 근점 점화 (작은 맵: 은하수 길이 블랙홀 곁으로 실어 보냄 → 길 위·떨어지는 동안 밀면 Large 행성에 충돌, 블랙홀을 돌아 나온 뒤 밀어 Goal, 창 가운데는 오래 밀면 지나침, 별 = 조금 늦게 더 오래, 지름길 = 블랙홀 강화로 출발하자마자 밀기 · 블랙홀 약화 · 행성 약화) — 2026-12-09
 - [x] T70. Stage 40 — 하늘길 끝 (큰 맵: 위로 출발해 초록 커튼에 휘어 은하수 길 → 화산 행성을 한 바퀴 돌아 반사판에 튕김 → 돌아오는 길에 0.25~0.45초 밀어 행성을 감아 Goal, 꾹 = 지나침, 별 = 조금 더 밀어 크게 돌기, 지름길 = 행성 역중력으로 밀지 않고 Goal, 보상 강화·역중력·제거 1 → 엔딩) — 2026-12-09
 - [x] T71. Stage 41~50 아이디어 문서 (단원 8 바람대 · 단원 9 번개 제트 셋, 41부터 지름길 10개 중 5개를 배치 탐색 첫 단계에, 피날레는 ❓) — 2026-12-09
-- [ ] T72. 5차 마감 QA 🔍
+- [x] T72. 5차 마감 QA 🔍 — 2026-12-09
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T71 완료(코드·씬 변경 없음).** `docs/superpowers/specs/2026-12-09-stage41-50-ideas.md`: 단원 8 "바람의 길" 41~45 = 바람대(직선 STEVE·원형 금성), 단원 9 "번개의 탑" 46~50 = 블루 제트(가속 빔)·자이언트 제트(주기 장애 빔)·TGF(추진 잠김). 마그네타·TDE는 51~. 과정 = `docs/tasks/T71-ideas.md`.
-- **아이템 의견(5절):** 31~40 지름길은 33·39·40뿐, 능력 무효는 한 번도 못 됨(능력이 길의 필수 부품). 🅰 41부터 지름길 10개 중 5개 + **배치 탐색 첫 단계에 지름길 조건**. 41 시작 예산 = 강화 1·약화 3·제거 2·역중력 1·무효 2(+연료 2·보호막 2).
-- **사람 결정 ❓ 2개 → T72 사람 확인 목록에:** 아이템으로만 먹는 기록(🅰 안 함), 피날레 구간 시점(🅰 50에서 한 번 시험, BACKLOG [사람 2026-12-08]).
-- **다음 = T72 5차 마감 QA 🔍:** 리플레이 1~40(11~ 기본·별, 31~ 지름길 아이템 해법 33·39·40), 결정성, IDLE 실패, 아이템·오브젝트 테스트, FlowRunner(… → Stage 40 → 엔딩 → 보상) ok=true, BACKLOG 분류. 마감 = 상태 `DONE` + `loop/STOP`, `docs/tasks/T72-qa.md` 사람 확인 목록(PLAN T72 + BACKLOG [T59]~[T70] + 에셋 선택 대기 6개 + 41~50 문서 위치·❓ 2개 + 지름길 셈 3/4 [T70]).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `(seq 1 40; echo objects) | sed 's/^\([0-9]\)/stage\1/' | xargs -P 4 …` ≈ 60초. 끝나면 `_tmp` 지운다.
-- **시뮬 ↔ 엔진:** 40은 모든 사건이 엔진에서 1프레임 늦다(WIN = fr + 1, MAP_OUT = fr). 38·39는 WIN = fr.
-- **스크린샷용 임시 씬:** `_tmp/shot.gd`(replay_mode, 씬 instantiate, `st.frame >= N`이면 `process_mode = DISABLED`) → `filesystem_manage(reimport)` → 실행 → `python -c "import time; time.sleep(N/60+3)"` → 찍기. tool-results blob png를 `docs/screenshots/`로 복사.
-- **Python으로 .gd를 고칠 때** `open(..., newline='')`. 탐색·리플레이 명령은 `timeout`으로 5분 안에(Bash timeout 인자도 290000으로).
+- **2026-12-09 T72 5차 마감 QA 완료 → 상태 DONE + `loop/STOP`.** 코드 변경 없음. 결과·사람 확인 목록 = `docs/tasks/T72-qa.md`.
+- 리플레이 1~40 + objects(52개) 모두 `DONE ... =true`(기본·별·IDLE·결정성·지름길 아이템 33·39·40), FlowRunner `ok=true`(Stage 40 → 엔딩 → 보상).
+- **사람이 할 일:** T72 문서의 사람 확인 목록(31~40 플레이, 지름길 3개 ❓ 추천 (가) 인정, 41~50 ❓ 2개, 에셋 선택 대기 6개). 답은 INBOX로, 6차 계획은 사람 세션이 PLAN에 넣는다.
+- **헤드리스 리플레이(다음 QA):** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. **`--headless --fixed-fps 60`을 꼭 붙인다**(실시간 동기를 끔 — 없으면 objects의 TIMEOUT 7200 검사 때문에 8분, 붙이면 35초. 결과 프레임은 같다). 스테이지 20개씩 `xargs -P 5`로 나눠 명령 하나 5분 안에. 끝나면 `_tmp` 지운다.
+- **스크린샷용 임시 씬:** 선택 화면 페이지 = `StageSelect.tscn` instantiate 뒤 `set_page(n)`. 스테이지 준비 단계는 `project_run(custom, 스테이지 씬, autosave=false)`. tool-results blob png를 `docs/screenshots/`로 복사.
+- 에디터 `logs_read(editor)`의 `AbilityPlanet.gd:214` 파스 에러 1줄은 T58 때 고친 옛 줄(버퍼가 남은 것, 지금 코드 정상).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -165,3 +163,4 @@
 - [T68] Stage 38은 지름길이 없다(행성은 길이 없을 때의 벽뿐이라 중력 아이템이 표를 안 바꾸고, 폭풍 능력 무효는 WIN 0). 39·40이 지름길 3개를 져야 한다(HANDOFF). 꾹이 좋은 L의 87%에서 WIN이라 판단 ②는 "이르게 떠나면 덜, 늦게 떠나면 더"로만 읽힌다. 비행 중 길 띠가 HUD 제목·연료 글자 뒤를 잠깐 지난다. T72 사람 확인 목록에 "Stage 38 길 위 시간 때문에 보라에 떠나야 한다는 게 읽히는지 · 판에 튕겨 되돌아오는 게 보이는지 · 별(덜 밀기)".
 - [T69] Stage 39는 늦은 추진(돌아 나온 지 1~1.8초, 속도 250~380, 행성 곁)도 WIN이라 "가장 빠를 때"가 엄격한 정답은 아니다 — 엄격하게 하면 끝까지 꾹만 남아 판단 ②가 사라졌다(`docs/stages/stage39.md` 리뷰). 이른 추진(길 위·떨어지는 중)은 어떤 길이로도 WIN 0. 블랙홀 강화를 걸면 방치가 블랙홀 둘레를 계속 돈다(시뮬 900프레임 안 끝남, 아이템 없는 방치는 MAP_OUT). T72 사람 확인 목록에 "Stage 39 돌아 나온 뒤 민다는 게 읽히는지 · 속도 숫자 872가 보이는지 · 지름길 셋(블랙홀 강화·약화, 행성 약화)".
 - [T70] 지름길 스테이지가 33·39·40 셋뿐이다(PLAN 5차 기준 "10개 중 4개 이상"에 하나 모자람, 기존 5종 지름길 수는 5). 34~38에 넣으려면 그 판 재설계가 필요해 넘김 — T72 사람 확인. Stage 40 역중력 지름길은 추진이 아예 필요 없을 만큼 강하다(방치 WIN). 별은 N 폭 5프레임(약 0.08초)으로 좁다(Goal 곁 칸은 모두 "더 밀기" 가장자리뿐). 내림 직후 1~2프레임 톡 WIN 바늘 245개. T72 사람 확인 목록에 "Stage 40 초록에 떠나야 길에 탄다는 게 읽히는지 · 첫 바퀴를 참고 반사판 쪽에서 민다는 게 읽히는지 · 별 난이도 · 역중력 지름길이 너무 쉬운지".
+- [T72] Stage 40 큰 맵 전체 보기에서 화산 행성 영향권 링 오른쪽 아래가 아이템 바·SHIP 패널 뒤를 지난다(그림만, 확대하면 보임). 사람 플레이에서 거슬리면 행성·반사판을 위로 옮기거나 전체 보기 여백을 늘린다(`docs/screenshots/T72-03-stage40-prep.png`).
