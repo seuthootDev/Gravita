@@ -83,7 +83,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     fuel = np.full(n, fuel0); res = np.zeros(n, int); fr = np.zeros(n, int)
     got = np.zeros(n, bool); peak = np.zeros(n); launched = False; tr = []
     cool = np.zeros((len(W), n), int); pend = np.full(n, -1); warped = np.zeros(n, int)
-    charged = np.zeros((len(CH), n), bool); bounces = np.zeros(n, int); charge_f = np.full(n, -1)
+    charged = np.zeros((len(CH), n), bool); bounces = np.zeros(n, int); charge_f = np.full(n, -1); bounce_f = np.full(n, -1)
     AB = [(p['p'][0], p['p'][1], PLANET[p['cls']][0], p['ab'], p.get('spin', 1)) for p in lay.get('planets', []) if p.get('ab')] if ability_on else []
     CL = lay.get('clouds', []) if ability_on else []
     heat = np.zeros(n); peak_heat = np.zeros(n); frost_f = np.zeros(n, int); mag_f = np.zeros(n, int); cloud_f = np.zeros(n, int)
@@ -110,6 +110,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         x = np.where(act, x+vx*DT, x); y = np.where(act, y+vy*DT, y)
         for r in RF:
             x, y, vx, vy, rot, hit = reflect(r, x, y, vx, vy, rot, act); bounces += hit
+            bounce_f = np.where(hit & (bounce_f < 0), f, bounce_f)
         for j, c in enumerate(CH):
             hit = act & ~charged[j] & (np.hypot(x-c[0], y-c[1]) < CH_R + REACH)
             charged[j] |= hit; fuel = np.where(hit, np.minimum(fuel0, fuel + fuel0*CH_RATIO), fuel)
@@ -162,4 +163,4 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                 x = np.where(hit, q[0]+w['off'][0], x); y = np.where(hit, q[1]+w['off'][1], y)
         if trace: tr.append((x.copy(), y.copy(), vx.copy(), vy.copy(), fuel.copy()))
     return dict(res=res, fr=fr, used=1-fuel/fuel0, fuel=fuel, got=got, peak=peak, tr=tr, warped=warped,
-                bounces=bounces, charge_f=charge_f, heat=heat, peak_heat=peak_heat, frost_f=frost_f, mag_f=mag_f, cloud_f=cloud_f)
+                bounces=bounces, charge_f=charge_f, bounce_f=bounce_f, heat=heat, peak_heat=peak_heat, frost_f=frost_f, mag_f=mag_f, cloud_f=cloud_f)
