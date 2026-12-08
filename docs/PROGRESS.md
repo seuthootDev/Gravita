@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T71. Stage 41~50 아이디어 문서 (만들지 않음, 5차 목표 T56~T72, PLAN T71 절)
+**다음 태스크:** T72. 5차 마감 QA 🔍 (5차 목표 T56~T72, PLAN T72 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -81,20 +81,19 @@
 - [x] T68. Stage 38 — 보라에 떠나기 (큰 맵 1400×756: 은하수 길 3초 = 폭풍 반주기라 보라가 되면 떠나 초록에 닿음 → 아래로 휜 길을 반사판이 폭풍 아래 Goal로 되돌림, 늦게 떠날수록 더 밀기, 별 = 덜 밀어 판 아래쪽, 지름길 없음) — 2026-12-09
 - [x] T69. Stage 39 — 근점 점화 (작은 맵: 은하수 길이 블랙홀 곁으로 실어 보냄 → 길 위·떨어지는 동안 밀면 Large 행성에 충돌, 블랙홀을 돌아 나온 뒤 밀어 Goal, 창 가운데는 오래 밀면 지나침, 별 = 조금 늦게 더 오래, 지름길 = 블랙홀 강화로 출발하자마자 밀기 · 블랙홀 약화 · 행성 약화) — 2026-12-09
 - [x] T70. Stage 40 — 하늘길 끝 (큰 맵: 위로 출발해 초록 커튼에 휘어 은하수 길 → 화산 행성을 한 바퀴 돌아 반사판에 튕김 → 돌아오는 길에 0.25~0.45초 밀어 행성을 감아 Goal, 꾹 = 지나침, 별 = 조금 더 밀어 크게 돌기, 지름길 = 행성 역중력으로 밀지 않고 Goal, 보상 강화·역중력·제거 1 → 엔딩) — 2026-12-09
-- [ ] T71. Stage 41~50 아이디어 문서 (만들지 않음)
+- [x] T71. Stage 41~50 아이디어 문서 (단원 8 바람대 · 단원 9 번개 제트 셋, 41부터 지름길 10개 중 5개를 배치 탐색 첫 단계에, 피날레는 ❓) — 2026-12-09
 - [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T70 완료(Stage 40 하늘길 끝, `docs/stages/stage40.md`).** 큰 맵 1400×756, 위로 출발 → 폭풍(초록 = 오른쪽) → 길 → Medium 화산 행성 한 바퀴 → 반사판 → 밀어 Goal. 출발 창 141 · 추진 시작 창 170 · 별 N 폭 5. 지름길 = 행성 역중력(방치 WIN). 보상 `stage40` 강화·역중력·제거 각 1. 이제 Stage 1~40 + 엔딩이 이어진다(FlowRunner ok=true).
-- **다음 = T71 Stage 41~50 아이디어 문서(코드·씬 변경 없음).** PLAN T71 + 설계 6절: T54 문서(`docs/superpowers/specs/2026-12-08-stage31-40-ideas.md`) 8절 예비 후보(바람대 1순위, 번개 제트 = (다) 나눠 쓰기) + INBOX 사람 새 아이디어 + **기존 아이템을 언제부터 본격적으로 쓰게 할지** 의견. 근거 = 31~40 지름길 결과: 33(태양 강화) · 39(블랙홀 강화·약화, 행성 약화) · 40(행성 역중력). 38은 없음, 34·35·36·37도 없음.
-- **지름길 셈(T72 사람 확인):** 지름길 스테이지 33·39·40 = 3개(기준 "10개 중 4개"에 하나 모자람), 기존 5종 지름길은 5개. BACKLOG [T70].
-- **T72(5차 마감 QA) 준비물:** 사람 확인 목록 = BACKLOG [T59]~[T70]·[T63] + 에셋 선택 대기 6개 + 31~40 정답 요약(각 스테이지 문서 "해법") + 플레이 기록 보는 법(`tools/playstats.py`).
-- **T70 요령:** 출발 바로 앞 폭풍을 "색 문"으로 쓰려면 틀린 색·끔·밀고 지나가기가 모두 맵 밖으로 곧장 나가게 방향을 잡는다(오른쪽 출발은 행성 쪽으로 새서 실패). 길 끝 방향 = 마지막 폴리라인 조각 → 길 모양을 바꾸면 끝에서 두 번째 점으로 같은 각을 맞춘다(0.5°에 표가 무너짐). 반사판 무작위는 방치 궤적 위 한 점에 둔다(`t70r`).
+- **2026-12-09 T71 완료(코드·씬 변경 없음).** `docs/superpowers/specs/2026-12-09-stage41-50-ideas.md`: 단원 8 "바람의 길" 41~45 = 바람대(직선 STEVE·원형 금성), 단원 9 "번개의 탑" 46~50 = 블루 제트(가속 빔)·자이언트 제트(주기 장애 빔)·TGF(추진 잠김). 마그네타·TDE는 51~. 과정 = `docs/tasks/T71-ideas.md`.
+- **아이템 의견(5절):** 31~40 지름길은 33·39·40뿐, 능력 무효는 한 번도 못 됨(능력이 길의 필수 부품). 🅰 41부터 지름길 10개 중 5개 + **배치 탐색 첫 단계에 지름길 조건**. 41 시작 예산 = 강화 1·약화 3·제거 2·역중력 1·무효 2(+연료 2·보호막 2).
+- **사람 결정 ❓ 2개 → T72 사람 확인 목록에:** 아이템으로만 먹는 기록(🅰 안 함), 피날레 구간 시점(🅰 50에서 한 번 시험, BACKLOG [사람 2026-12-08]).
+- **다음 = T72 5차 마감 QA 🔍:** 리플레이 1~40(11~ 기본·별, 31~ 지름길 아이템 해법 33·39·40), 결정성, IDLE 실패, 아이템·오브젝트 테스트, FlowRunner(… → Stage 40 → 엔딩 → 보상) ok=true, BACKLOG 분류. 마감 = 상태 `DONE` + `loop/STOP`, `docs/tasks/T72-qa.md` 사람 확인 목록(PLAN T72 + BACKLOG [T59]~[T70] + 에셋 선택 대기 6개 + 41~50 문서 위치·❓ 2개 + 지름길 셈 3/4 [T70]).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `(seq 1 40; echo objects) | sed 's/^\([0-9]\)/stage\1/' | xargs -P 4 …` ≈ 60초. 끝나면 `_tmp` 지운다.
 - **시뮬 ↔ 엔진:** 40은 모든 사건이 엔진에서 1프레임 늦다(WIN = fr + 1, MAP_OUT = fr). 38·39는 WIN = fr.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `(seq 1 40; echo objects) | sed 's/^\([0-9]\)/stage\1/' | xargs -P 4 …` ≈ 60초. 경계 = 같은 상속 + `_run(P, false, {"thrust", "launch_frame", "remove", "ability_off", "props"})`. 끝나면 `_tmp` 지운다.
 - **스크린샷용 임시 씬:** `_tmp/shot.gd`(replay_mode, 씬 instantiate, `st.frame >= N`이면 `process_mode = DISABLED`) → `filesystem_manage(reimport)` → 실행 → `python -c "import time; time.sleep(N/60+3)"` → 찍기. tool-results blob png를 `docs/screenshots/`로 복사.
-- **Python으로 .gd를 고칠 때** `open(..., newline='')`. 셸 변수는 Bash 호출마다 사라진다. 탐색 명령은 `timeout`으로 5분 안에(Bash timeout 인자도 290000으로).
-- GDScript: `for e in [배열]`의 e로 `:=` 추론하면 파스 에러 → `for e: float in ...`(에디터 로그 `AbilityPlanet.gd:214`는 옛 줄). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **Python으로 .gd를 고칠 때** `open(..., newline='')`. 탐색·리플레이 명령은 `timeout`으로 5분 안에(Bash timeout 인자도 290000으로).
+- Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
