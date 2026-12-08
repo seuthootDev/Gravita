@@ -85,14 +85,10 @@ func _ready() -> void:
 	var want := "엔딩 보기" if GameState.is_final_stage(last_id) else "스테이지 선택"
 	_check("%s clear panel button: %s" % [last_id, want], btn != null and btn.text == want)
 	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
-	if GameState.UNIT_REWARDS.has(last_id) or GameState.RANDOM_REWARDS.has(last_id):
-		# T53: 무작위 보상(stage30)은 표 대신 last_reward(받은 것)를 기준으로 본다.
-		var want_reward: Dictionary = GameState.UNIT_REWARDS.get(last_id, GameState.last_reward)
-		var total := 0
-		for item in GameState.last_reward:
-			total += int(GameState.last_reward[item])
-		var want_total: int = GameState.RANDOM_REWARDS.get(last_id, total)
-		_check("%s clear: unit reward notice (last_reward)" % last_id, GameState.last_reward == want_reward and total == want_total and total > 0)
+	if GameState.UNIT_REWARDS.has(last_id):
+		# T56: 무작위 보상을 없앴다 — 표 그대로 받는다.
+		var want_reward: Dictionary = GameState.UNIT_REWARDS[last_id]
+		_check("%s clear: unit reward notice (last_reward)" % last_id, GameState.last_reward == want_reward and not want_reward.is_empty())
 		var got := true
 		for item in want_reward:
 			got = got and GameState.item_count(item) == want_reward[item]
@@ -128,29 +124,14 @@ func _ready() -> void:
 	print("[FLOW] DONE ok=%s" % _ok)
 
 
-## T41: 단원 4·5 보상. stage25 = 표, stage30 = ITEMS 5종 중 무작위 3(겹침 허용, 같은 seed면 같은 결과).
-## stage25·30이 아직 없어 record_clear는 보상을 주지 않으므로 unit_reward()만 본다(인벤토리 무변경).
+## T56 보상 표: 10 연료 1.5배 2, 20 보호막 2, 30 기존 5종 각 1, 15·25 없음(사람 2026-12-08). 무작위 없음.
 func _check_unit_rewards() -> void:
-	_check("unit4: stage25 reward ability_off 2, gravity_up 1, gravity_off 1",
-		GameState.unit_reward("stage25") == {"ability_off": 2, "gravity_up": 1, "gravity_off": 1})
-	var ok := true
-	var seen := {}
-	for seed_i in 20:
-		GameState.reward_rng.seed = seed_i
-		var r := GameState.unit_reward("stage30")
-		GameState.reward_rng.seed = seed_i
-		var again := GameState.unit_reward("stage30")
-		var total := 0
-		for item in r:
-			total += int(r[item])
-			seen[item] = true
-			ok = ok and GameState.ITEMS.has(item)
-		ok = ok and total == 3 and r == again
-	print("[FLOW] unit5: stage30 random reward kinds seen over 20 seeds = %s" % [seen.keys()])
-	_check("unit5: stage30 random reward = 3 items from ITEMS, same seed same result, >=4 kinds over 20 seeds",
-		ok and seen.size() >= 4)
-	GameState.reward_rng.randomize()
-	_check("no reward for non-unit-end stage", GameState.unit_reward("stage21").is_empty())
+	_check("rewards: stage10 fuel_boost 2", GameState.unit_reward("stage10") == {"fuel_boost": 2})
+	_check("rewards: stage20 shield 2", GameState.unit_reward("stage20") == {"shield": 2})
+	_check("rewards: stage30 = 5 old kinds x1", GameState.unit_reward("stage30") == {"gravity_up": 1, "gravity_down": 1,
+		"gravity_off": 1, "gravity_invert": 1, "ability_off": 1})
+	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
+		and GameState.unit_reward("stage21").is_empty())
 
 
 ## T22·T41: 선택 화면 30칸·페이지(10칸, 5×2). E/Q·가장자리 ←/→로 넘기고, 2페이지 제목은 단원 2·3, 3페이지는 단원 4·5.
@@ -426,9 +407,14 @@ func _check_items() -> void:
 	# T43: STAGES 끝이 stage21+가 되면 stage20(능력 무효 3)도 흐름에서 안 깨진다 → 여기서 준다(unit3 검사용).
 	if not GameState.is_cleared("stage20"):
 		GameState.record_clear("stage20", false, 0.0)
-	_check("items: stage10 first clear reward up=2 down=1", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
+	# T56: 10 = 연료 1.5배 2, 15 = 없음, 20 = 보호막 2. 아래 천체 아이템 검사용 기존 5종은 직접 넣는다(예전 10·15·20 보상 개수).
+	_check("items: stage10 first clear fuel_boost=2, stage15 none, stage20 shield=2", GameState.item_count("fuel_boost") == 2
+		and GameState.item_count("shield") == 2 and GameState.item_count("gravity_off") == 0)
 	GameState.record_clear("stage10", false, 0.0)
-	_check("items: second stage10 clear gives no reward", GameState.item_count("gravity_up") == 2 and GameState.item_count("gravity_down") == 1)
+	_check("items: second stage10 clear gives no reward", GameState.item_count("fuel_boost") == 2)
+	for kv in [["gravity_up", 2], ["gravity_down", 1], ["gravity_off", 2], ["gravity_invert", 1], ["ability_off", 3]]:
+		GameState.set_item_count(kv[0], kv[1])
+	await _check_ship_items()
 	# 키보드 모드 준비 단계에서 StageBase.arm_item으로 건다(T20 UI가 부를 경로).
 	GameState.goto_stage("stage10")
 	var st := await _wait_scene("Stage10")
@@ -497,6 +483,38 @@ func _check_items() -> void:
 	_inject_target = "Stage1"
 
 
+## T56: 우주선 아이템(연료 1.5배·보호막)을 Stage 10 준비 단계에서 버튼·숫자 키로 바로 걸고 푼다 → 천체 아이템과 함께 → 클리어 때 하나씩 소모.
+func _check_ship_items() -> void:
+	GameState.goto_stage("stage10")
+	var st := await _wait_scene("Stage10")
+	await get_tree().physics_frame
+	var hud := st.get_node("HUD")
+	var base_fuel: float = st.fuel_seconds
+	_check("ship: bar has fuel_boost/shield buttons (full names, keys after body items)", hud._item_buttons.has("fuel_boost")
+		and hud._item_buttons.has("shield") and str(hud._item_buttons["shield"].text).contains("보호막")
+		and hud._item_keys.find("shield") == hud._item_keys.size() - 1)
+	hud._item_buttons["fuel_boost"].pressed.emit()
+	await get_tree().process_frame
+	_check("ship: button arms fuel_boost -> tank x1.5, 1 left", st.has_ship_item("fuel_boost")
+		and is_equal_approx(st.ship.fuel_max, base_fuel * 1.5) and is_equal_approx(st.ship.fuel_remaining, base_fuel * 1.5)
+		and GameState.available_count("stage10", "fuel_boost") == 1 and hud._selected == "")
+	hud._item_buttons["fuel_boost"].pressed.emit()
+	await get_tree().process_frame
+	_check("ship: press again disarms -> tank back", not st.has_ship_item("fuel_boost") and is_equal_approx(st.ship.fuel_max, base_fuel))
+	await _tap((KEY_1 + hud._item_keys.find("shield")) as Key)
+	_check("ship: shield key arms shield (READY)", st.has_ship_item("shield") and st.shield_state == st.Shield.READY)
+	hud._item_buttons["fuel_boost"].pressed.emit()
+	await get_tree().process_frame
+	_check("ship: both ship items + body item together", st.arm_item("Planet", "gravity_up") and st.has_ship_item("fuel_boost")
+		and st.has_ship_item("shield") and st.items.size() == 3)
+	GameState.record_clear("stage10", false, 0.0)
+	_check("ship: clear consumes one each (fuel 2->1, shield 2->1, up 2->1)", GameState.item_count("fuel_boost") == 1
+		and GameState.item_count("shield") == 1 and GameState.item_count("gravity_up") == 1)
+	GameState.set_item_count("gravity_up", 2)
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
+
+
 ## T29: Stage 15 보상(제거 2·역중력 1)을 Stage 11 펄서에 건다. 키 3 → Tab → 3(제거, ×0) → 버튼 4 → 펄서 클릭(역중력으로 바꿈, ×−1)
 ## → 클리어 기록 때 역중력만 소모(1→0), 제거는 그대로 2.
 func _check_items_unit2() -> void:
@@ -531,8 +549,8 @@ func _check_items_unit2() -> void:
 ## T36: Stage 20 보상(능력 무효 3)을 Stage 20의 두 능력 행성에 건다. 키(커서 = IcePlanet) → 키(걸기) → 화염 클릭(둘 다) → 얼음 다시 클릭(해제)
 ## → R 유지 → 늦게 밀기 [178,224](화염 켬 = HEAT, 무효 = WIN) → 클리어 때 1개 소모.
 func _check_items_unit3() -> void:
-	_check("unit3: stage20 first clear reward ability_off=3, last in bar order", GameState.item_count("ability_off") == 3
-		and GameState.shown_items()[-1] == "ability_off")
+	_check("unit3: ability_off=3, last body item in bar order (ship items after)", GameState.item_count("ability_off") == 3
+		and GameState.shown_items().slice(-3) == ["ability_off", "fuel_boost", "shield"])
 	GameState.goto_stage("stage20")
 	var st := await _wait_scene("Stage20")
 	await get_tree().physics_frame
@@ -581,8 +599,9 @@ func _check_item_ui(st: Node) -> void:
 	var hud := st.get_node("HUD")
 	# T29: Stage 15 보상까지 받았으면 4종(표 순서, 숫자 키 1·2 = 강화·약화 그대로) + 압축 버튼.
 	var n_items := GameState.shown_items().size()
+	var n_body := GameState.shown_items().filter(func(it: String) -> bool: return not GameState.is_ship_item(it)).size()
 	_check("ui: item bar shown with inventory (%d buttons, keys up/down first)" % n_items, hud._items_on and hud._item_buttons.size() == n_items
-		and hud._item_keys.slice(0, 2) == ["gravity_up", "gravity_down"] and hud._item_compact == (n_items > 2)
+		and hud._item_keys.slice(0, 2) == ["gravity_up", "gravity_down"] and hud._item_compact == (n_body > 2)
 		and str(hud._item_buttons["gravity_up"].text).ends_with("×2") and str(hud._item_buttons["gravity_down"].text).ends_with("×1"))
 	var planet := st.get_node("Planet") as Node2D
 	var bh := st.get_node("BlackHole") as Node2D

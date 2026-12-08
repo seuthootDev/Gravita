@@ -56,6 +56,14 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "mag_item_ability_off", "scene": "T42_Magnet.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 325},
 	{"name": "cloud_hides", "scene": "T42_Cloud.tscn", "expect": "WIN", "frames": 217, "hidden": 51},
 	{"name": "cloud_item_ability_off", "scene": "T42_Cloud.tscn", "items": {"Cloud": "ability_off"}, "expect": "WIN", "frames": 217, "hidden": 0},
+	# T56 우주선 아이템(tools/stage_sim/t56.py, sim13). 키 "@<id>" = 우주선 아이템(GameState.ship_key).
+	{"name": "fuel_base_falls_back", "scene": "T56_Fuel.tscn", "expect": "FAIL(PLANET_COLLISION)", "frames": 191},
+	{"name": "fuel_boost_escapes", "scene": "T56_Fuel.tscn", "items": {"@fuel_boost": "fuel_boost"}, "expect": "WIN", "frames": 348},
+	{"name": "shield_none_graze_crash", "scene": "T56_Shield.tscn", "expect": "FAIL(PLANET_COLLISION)", "frames": 87},
+	{"name": "shield_graze_pass", "scene": "T56_Shield.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 166},
+	{"name": "shield_head_on_recrash", "scene": "T56_Shield.tscn", "items": {"@shield": "shield"},
+		"props": {"Ship": {"position": Vector2(726, 324), "initial_velocity": Vector2(-20, 0)}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 192},
+	{"name": "shield_black_hole", "scene": "T56_BlackHole.tscn", "items": {"@shield": "shield"}, "expect": "FAIL(BLACK_HOLE)", "frames": 100},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -93,7 +101,17 @@ func _ready() -> void:
 		var probe: Node = load(entry.path).instantiate()
 		var star_sol: PackedInt32Array = probe.star_solution_thrust
 		var star_test := {"thrust": star_sol, "launch_frame": probe.star_launch_frame}
+		var item_sol: PackedInt32Array = probe.item_solution_thrust
+		var item_test := {"thrust": item_sol, "launch_frame": probe.item_launch_frame, "items": true}
+		var item_items: Dictionary = probe.item_solution_items
 		probe.free()
+		# T56 아이템 해법(선택): 아이템을 걸고 WIN해야 한다(`<id> ITEM` 줄, all_win·deterministic에 넣는다).
+		if not item_sol.is_empty():
+			var ia := await _run(entry.path, false, item_test, item_items)
+			print(_fmt(id, ia).replace("[REPLAY] %s " % id, "[REPLAY] %s ITEM " % id))
+			var ib := await _run(entry.path, false, item_test, item_items)
+			_all_win = _all_win and ia.win and ib.win
+			_deterministic = _deterministic and ia.frames == ib.frames and ia.win == ib.win
 		if star_sol.is_empty():
 			_all_star = _all_star and a.star and b.star
 			continue

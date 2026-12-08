@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- gravita: item_shield (보호막 아이템 아이콘, T56), 48x48, 원점=중심. 페리윙클 배지 + 우주선 실루엣을 감싼 보호막 고리(오른쪽 위 금 = 한 번 깨짐) -->
+<circle cx="24" cy="24" r="22" fill="#0B1020" fill-opacity="0.9" stroke="#A9B3FF" stroke-width="2"/>
+<circle cx="24" cy="24" r="14" fill="#A9B3FF" fill-opacity="0.14"/>
+<path d="M33.9 14.1 A14 14 0 1 0 37.5 20.5" fill="none" stroke="#A9B3FF" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M34.6 15.2 L32.6 18.4 L35.6 19.2 L34.2 22.4" fill="none" stroke="#ECEBF5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M31 24 L19 18.5 L21.5 24 L19 29.5 Z" fill="#ECEBF5"/>
+<path d="M19.8 22 L15.5 24 L19.8 26 Z" fill="#F0BFA0"/>
+</svg>

@@ -87,18 +87,22 @@ const ITEMS := {
 	# 그 행성의 ability_on을 끈다(능력 판정·특수 효과 함께). target이 없으면 모든 중력원(item_fits).
 	"ability_off": {"name": "능력 무효", "short": "무효", "desc": "능력만 끔", "mult": 1.0, "target": "ability",
 		"icon": "res://assets/svg/ui/item_ability_off.svg", "color": Color("#B8F04A")},
+	# T56 우주선 아이템. target "ship" = 천체가 아니라 우주선에 건다(아이템 바 버튼·숫자 키로 바로, 종류마다 하나).
+	# 건 아이템 사전에서 키 = ship_key(id)("@" + id). 효과는 StageBase(_apply_ship_items·보호막). 표 끝에 붙여 기존 숫자 키를 지킨다.
+	"fuel_boost": {"name": "연료 1.5배", "short": "연료", "desc": "탱크 ×1.5", "mult": 1.0, "target": "ship",
+		"icon": "res://assets/svg/ui/item_fuel_boost.svg", "color": Color("#FFB547")},
+	"shield": {"name": "보호막", "short": "보호막", "desc": "충돌 1회 통과", "mult": 1.0, "target": "ship",
+		"icon": "res://assets/svg/ui/item_shield.svg", "color": Color("#A9B3FF")},
 }
+## 우주선 아이템 키 접두사(T56). 노드 경로는 "@"로 시작하지 않는다.
+const SHIP_KEY_PREFIX := "@"
 ## 단원 마지막 스테이지를 **처음** 클리어하면 받는 아이템. 받은 것은 last_reward에 남는다(HUD 클리어 패널 안내).
 const UNIT_REWARDS := {
-	"stage10": {"gravity_up": 2, "gravity_down": 1},
-	"stage15": {"gravity_off": 2, "gravity_invert": 1},
-	"stage20": {"ability_off": 3},
-	"stage25": {"ability_off": 2, "gravity_up": 1, "gravity_off": 1},
+	# T56 보상 표(사람 2026-12-08): 초반엔 실제로 돕는 우주선 아이템, 기존 5종은 30부터. 15·25 없음, 35·40은 T63·T70.
+	"stage10": {"fuel_boost": 2},
+	"stage20": {"shield": 2},
+	"stage30": {"gravity_up": 1, "gravity_down": 1, "gravity_off": 1, "gravity_invert": 1, "ability_off": 1},
 }
-## 무작위 단원 보상(T41): 스테이지 id -> 개수. ITEMS 전 종류에서 하나씩 뽑는다(겹침 허용). 보상에만 쓰고 시뮬과 무관하다.
-const RANDOM_REWARDS := {"stage30": 3}
-## 무작위 보상용. 시드 없이 randomize(), FlowRunner는 seed를 넣어 같은 결과를 확인한다.
-var reward_rng := RandomNumberGenerator.new()
 const INVENTORY_SECTION := "inventory"
 
 ## 개발 중 전 칸 해금(2026-12-05 사람 지시). true면 선택 화면에서 클리어와 무관하게 모든 칸을 고를 수 있다.
@@ -117,7 +121,6 @@ var _armed := {}  # 스테이지 루트 기준 노드 경로(String) -> 아이�
 
 
 func _ready() -> void:
-	reward_rng.randomize()
 	load_progress()
 
 
@@ -202,16 +205,9 @@ func has_next_stage(id: String) -> bool:
 	return i >= 0 and i + 1 < STAGES.size()
 
 
-## 단원 끝 첫 클리어 보상 {아이템 id: 개수}. 표(UNIT_REWARDS) 또는 무작위(RANDOM_REWARDS, 부를 때마다 새로 뽑음). 없으면 빈 사전.
+## 단원 끝 첫 클리어 보상 {아이템 id: 개수}(UNIT_REWARDS 표). 없으면 빈 사전. T56에서 무작위 보상을 없앴다.
 func unit_reward(id: String) -> Dictionary:
-	if UNIT_REWARDS.has(id):
-		return UNIT_REWARDS[id].duplicate()
-	var out := {}
-	var kinds := ITEMS.keys()
-	for n in int(RANDOM_REWARDS.get(id, 0)):
-		var item: String = kinds[reward_rng.randi_range(0, kinds.size() - 1)]
-		out[item] = int(out.get(item, 0)) + 1
-	return out
+	return UNIT_REWARDS.get(id, {}).duplicate()
 
 
 func fail_text(reason: String) -> String:
@@ -249,7 +245,19 @@ func item_fits(item: String, node: Node) -> bool:
 	# T42: 능력 무효는 능력 행성(얼음·화염·자기장)과 가스 구름(is_ability_object), 그 밖의 아이템은 중력원만.
 	if ITEMS[item].get("target", "") == "ability":
 		return node.has_method("is_ability_object")
+	if is_ship_item(item):
+		return node.is_in_group("player")
 	return node.is_in_group(Gravity.GROUP)
+
+
+## 우주선에 거는 아이템인가(T56, 표 target "ship").
+func is_ship_item(item: String) -> bool:
+	return ITEMS.has(item) and ITEMS[item].get("target", "") == "ship"
+
+
+## 건 아이템 사전에서 우주선 아이템의 키(T56).
+func ship_key(item: String) -> String:
+	return SHIP_KEY_PREFIX + item
 
 
 func item_mult(item: String) -> float:

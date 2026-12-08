@@ -19,6 +19,13 @@ const ABILITY_GROUP := "ability_planet"
 const CLOUD_GROUP := "gas_cloud"
 ## 중력원이 아니어도 아이템을 걸 수 있는 노드(T42 가스 구름, GasCloud.ITEM_GROUP).
 const ITEM_TARGET_GROUP := "item_target"
+## 우주선 아이템(T56). 연료 1.5배 = 탱크 최대치(시작 연료·급유 상한·급유량) × FUEL_BOOST.
+const FUEL_BOOST := 1.5
+## 보호막이 막는 실패 사유. 블랙홀·맵 밖·과열은 막지 않는다(설계 1절).
+const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION"]
+## 보호막이 깨진 뒤, 막는 위험물과 마지막으로 겹친 프레임에서 이만큼(0.5초) 더 무적(통과 방식). 시뮬 sim13 SHIELD_GRACE.
+const SHIELD_GRACE := 30
+enum Shield { NONE, READY, BROKEN, SPENT }
 
 @export var stage_id := ""
 @export var display_name := ""
@@ -36,6 +43,11 @@ const ITEM_TARGET_GROUP := "item_target"
 @export var star_launch_frame := 0
 ## 우주선 속도 상한. Stage 1~5는 410(T13c). 블랙홀 가속 스테이지에서만 올린다.
 @export var max_speed := 410.0
+## 아이템 해법(T56, 선택): 아이템 지름길 스테이지가 아이템을 걸고 WIN하는 입력. items = {노드 경로 또는 "@우주선 아이템": 아이템 id}.
+## 게임 플레이에는 쓰이지 않는다. ReplayRunner가 `<id> ITEM` 줄로 돌린다.
+@export var item_solution_thrust := PackedInt32Array()
+@export var item_launch_frame := 0
+@export var item_solution_items := {}
 
 @onready var ship: CharacterBody2D = $Ship
 @onready var goal: Area2D = $Goal
@@ -62,6 +74,11 @@ var heat := 0.0
 var _heat_on := false
 ## 출발 뒤 우주선이 가스 구름에 숨은 물리 프레임 수(T42, ReplayRunner OBJ 검사용. 시뮬 sim12 `cloud_f`).
 var cloud_frames := 0
+## 보호막(T56): READY = 걸림, BROKEN = 첫 충돌에서 깨져 통과 중, SPENT = 다 씀. 깨진 프레임은 효과·테스트용.
+var shield_state := Shield.NONE
+var shield_break_frame := -1
+var _shield_last_in := -1
+var _shield_areas: Array[Area2D] = []
 ## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
 var _stay_frames := 0
 
@@ -72,12 +89,12 @@ func _ready() -> void:
 		input = ThrustInput.replay(solution_thrust, launch_frame)
 	if stage_id != "":
 		GameState.current_stage_id = stage_id
-	ship.set_fuel(fuel_seconds)
 	ship.max_speed = max_speed
 	ship.hold()
 	if not GameState.replay_mode and stage_id != "":
 		items = GameState.armed_items(stage_id)
 	_rebuild_item_mult()
+	_apply_ship_items()
 	_heat_on = has_heat_planet()
 	# Goal은 우주선 몸(선체)이 아니라 Reach Area를 본다(T15c: 선체만 줄이고 유리한 판정은 그대로).
 	goal.collision_mask = BodyClass.REACH_LAYER
@@ -134,6 +151,7 @@ func _physics_process(_delta: float) -> void:
 		ship.add_external_accel(a)
 		_record_thrust(thrust and ship.fuel_remaining > 0.0)
 		ship.sim_step(DT, thrust, frame)
+		_update_shield()
 		# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23)는 Area 시그널 지연 없이 여기서 판정한다.
 		for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
 			c.ship_contact(ship, frame)
@@ -220,6 +238,10 @@ func launch() -> void:
 	GameState.record_launch(stage_id)
 	ship.release()
 	peak_speed = ship.velocity.length()
+	_shield_areas = []
+	for area in find_children("*", "Area2D", true, false):
+		if _shield_blocks_area(area):
+			_shield_areas.append(area)
 	stage_launched.emit()
 	# 출발 순간 이미 겹쳐 있던 Area(장애물·행성·Goal·웜홀)는 body_entered를 다시 보내지 않으므로 직접 알린다.
 	for area in find_children("*", "Area2D", true, false):
@@ -245,12 +267,33 @@ func arm_item(path: String, item: String) -> bool:
 	return true
 
 
+## 준비 단계에서 우주선 아이템(T56: 연료 1.5배·보호막)을 걸거나 푼다. 종류마다 하나, 천체 아이템과 함께 쓸 수 있다.
+func arm_ship_item(item: String) -> bool:
+	if launched or finished or not GameState.is_ship_item(item):
+		return false
+	var key := GameState.ship_key(item)
+	if not GameState.arm_item(stage_id, key, item):
+		return false
+	items[key] = item
+	_apply_ship_items()
+	return true
+
+
+func disarm_ship_item(item: String) -> void:
+	disarm_item(GameState.ship_key(item))
+
+
+func has_ship_item(item: String) -> bool:
+	return items.has(GameState.ship_key(item))
+
+
 func disarm_item(path: String) -> void:
 	if launched or finished:
 		return
 	GameState.disarm_item(stage_id, path)
 	items.erase(path)
 	_rebuild_item_mult()
+	_apply_ship_items()
 
 
 ## 아이템을 걸 수 있는 노드인가: 중력원 또는 item_target(가스 구름, T42). 종류별 규칙은 GameState.item_fits.
@@ -268,12 +311,55 @@ func _rebuild_item_mult() -> void:
 			n.set("ability_on", true)
 	_ability_off_nodes = []
 	for p in items:
+		if str(p).begins_with(GameState.SHIP_KEY_PREFIX):
+			continue
 		if _is_item_target(p) and GameState.item_fits(items[p], get_node(p)):
 			var n := get_node(p)
 			_item_mult[n] = GameState.item_mult(items[p])
 			if items[p] == "ability_off":
 				n.set("ability_on", false)
 				_ability_off_nodes.append(n)
+
+
+## 우주선 아이템을 반영한다(준비 단계에서만 바뀐다): 연료 탱크와 보호막 상태.
+func _apply_ship_items() -> void:
+	ship.set_fuel(fuel_seconds * (FUEL_BOOST if has_ship_item("fuel_boost") else 1.0))
+	shield_state = Shield.READY if has_ship_item("shield") else Shield.NONE
+	ship.show_shield(shield_state, frame, shield_break_frame)
+
+
+## 보호막이 막는 위험물인가: 행성 몸체(PlanetGravity: 중력원 Area2D, death_reason 없음) 또는 막는 사유의 ObstacleHazard.
+func _shield_blocks_area(area: Area2D) -> bool:
+	var r = area.get("death_reason")
+	if r == null:
+		return area.is_in_group(Gravity.GROUP)
+	return SHIELD_BLOCKS.has(str(r))
+
+
+## 깨진 보호막: 막는 위험물과 겹쳐 있으면 무적을 늘리고, 마지막 겹침 뒤 SHIELD_GRACE가 지나면 다 쓴다.
+func _update_shield() -> void:
+	if shield_state == Shield.BROKEN:
+		for a in _shield_areas:
+			if is_instance_valid(a) and a.overlaps_body(ship):
+				_shield_last_in = frame
+				break
+		if frame - _shield_last_in > SHIELD_GRACE:
+			shield_state = Shield.SPENT
+	if shield_state != Shield.NONE:
+		ship.show_shield(shield_state, frame, shield_break_frame)
+
+
+## 보호막이 이 실패를 막는가. 막으면 첫 충돌에서 깨진다(통과 방식).
+func _shield_absorbs(reason: String) -> bool:
+	if not SHIELD_BLOCKS.has(reason):
+		return false
+	if shield_state == Shield.READY:
+		shield_state = Shield.BROKEN
+		shield_break_frame = frame
+		_shield_last_in = frame
+		ship.show_shield(shield_state, frame, shield_break_frame)
+		return true
+	return shield_state == Shield.BROKEN and frame - _shield_last_in <= SHIELD_GRACE
 
 
 ## 연료가 탄 프레임이면 구간을 열거나 늘인다.
@@ -300,6 +386,8 @@ func collect_star() -> bool:
 
 func game_over(reason: String) -> void:
 	if finished or not launched:
+		return
+	if _shield_absorbs(reason):
 		return
 	_finish()
 	stage_failed.emit(reason)

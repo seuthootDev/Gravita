@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- gravita: item_fuel_boost (연료 1.5배 아이템 아이콘, T56), 48x48, 원점=중심. 주황 배지 + 연료 탱크(아래 1칸은 원래, 위 반 칸 더) + 위 화살표 -->
+<circle cx="24" cy="24" r="22" fill="#0B1020" fill-opacity="0.9" stroke="#FFB547" stroke-width="2"/>
+<rect x="16" y="11" width="16" height="27" rx="3.5" fill="#1A2036" stroke="#FFD9A0" stroke-width="1.5"/>
+<rect x="20" y="8" width="8" height="3.5" rx="1" fill="#FFD9A0"/>
+<rect x="18.5" y="26" width="11" height="9.5" rx="1.5" fill="#FFB547"/>
+<rect x="18.5" y="19.5" width="11" height="5" rx="1.5" fill="#FFB547" fill-opacity="0.55"/>
+<line x1="18.5" y1="25.2" x2="29.5" y2="25.2" stroke="#0B1020" stroke-width="1"/>
+<path d="M38 21 L34 26 L36.5 26 L36.5 31 L39.5 31 L39.5 26 L42 26 Z" fill="#FFB547"/>
+</svg>

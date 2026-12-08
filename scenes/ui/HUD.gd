@@ -246,16 +246,32 @@ func _build_items() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	pc.add_child(v)
+	_item_keys = GameState.shown_items()
+	# T56: 우주선 아이템(연료·보호막)은 위 줄 "SHIP", 천체 아이템은 아래 줄. 숫자 키는 표 순서 그대로(우주선 아이템이 뒤).
+	var body_n := 0
+	for item in _item_keys:
+		if not GameState.is_ship_item(item):
+			body_n += 1
+	var ship_row: HBoxContainer = null
+	if body_n < _item_keys.size():
+		ship_row = HBoxContainer.new()
+		ship_row.add_theme_constant_override("separation", 10)
+		v.add_child(ship_row)
+		var st := UiKit.caps_label("SHIP", 10)
+		st.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ship_row.add_child(st)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
+	row.visible = body_n > 0
 	var title := UiKit.caps_label("ITEMS", 10)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(title)
-	_item_keys = GameState.shown_items()
-	_item_compact = _item_keys.size() > 2
+	_item_compact = body_n > 2
 	# T36: 5종이면 제목을 빼서 바 왼쪽 끝을 4종 때 자리(x≈688)에 둔다(제목까지 두면 x≈630 → Stage 9 별에 닿음). 이름은 안내 줄에 있다.
-	title.visible = _item_keys.size() < 5
+	title.visible = body_n < 5
+	if ship_row:
+		ship_row.get_child(0).visible = title.visible
 	for i in _item_keys.size():
 		var item: String = _item_keys[i]
 		var b := Button.new()
@@ -269,7 +285,7 @@ func _build_items() -> void:
 		b.add_theme_font_override("font", UiKit.mono())
 		b.tooltip_text = "%s (%s)" % [GameState.ITEMS[item].name, GameState.ITEMS[item].desc]
 		b.pressed.connect(_on_item_key.bind(item))
-		row.add_child(b)
+		(ship_row if GameState.is_ship_item(item) else row).add_child(b)
 		_item_buttons[item] = b
 	_item_hint = UiKit.label("", 12, UiKit.C_MUTED)
 	v.add_child(_item_hint)
@@ -281,6 +297,15 @@ func _on_item_key(item: String) -> void:
 	if not _items_on:
 		return
 	_hint_override = ""
+	if GameState.is_ship_item(item):
+		# T56: 우주선 아이템은 고르기 없이 바로 걸고 푼다.
+		_selected = ""
+		if _stage.has_ship_item(item):
+			_stage.disarm_ship_item(item)
+		elif not _stage.arm_ship_item(item):
+			_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[item].name
+		_refresh_items()
+		return
 	if _selected != item:
 		if GameState.available_count(str(_stage.stage_id), item) <= 0:
 			_selected = ""
@@ -398,10 +423,11 @@ func _refresh_items() -> void:
 		var item: String = keys[i]
 		var b: Button = _item_buttons[item]
 		var left := GameState.available_count(sid, item)
-		var t := ("%d  ×%d" % [i + 1, left]) if _item_compact else ("%d  %s  ×%d" % [i + 1, GameState.ITEMS[item].name, left])
+		var ship_item := GameState.is_ship_item(item)
+		var t := ("%d  ×%d" % [i + 1, left]) if _item_compact and not ship_item else ("%d  %s  ×%d" % [i + 1, GameState.ITEMS[item].name, left])
 		if b.text != t:
 			b.text = t
-		var sel := item == _selected
+		var sel: bool = _stage.has_ship_item(item) if ship_item else item == _selected
 		var key := "%s/%s/%s" % [sel, left > 0, b.is_hovered()]
 		if b.get_meta("style_key", "") == key:
 			continue
@@ -419,10 +445,14 @@ func _refresh_items() -> void:
 		b.modulate = Color(1, 1, 1, 1.0 if left > 0 or sel else 0.35)
 	var hint := _hint_override
 	if hint == "":
-		if _selected == "" and _item_compact:
+		var body_keys := keys.filter(func(it: String) -> bool: return not GameState.is_ship_item(it))
+		if _selected == "" and body_keys.is_empty():
+			hint = "숫자 키·버튼을 누르면 우주선에 걸림  ·  다시 누르면 해제"
+		elif _selected == "" and _item_compact:
 			var names := []
 			for i in keys.size():
-				names.append("%d %s" % [i + 1, GameState.ITEMS[keys[i]].short])
+				if not GameState.is_ship_item(keys[i]):
+					names.append("%d %s" % [i + 1, GameState.ITEMS[keys[i]].short])
 			hint = "  ·  ".join(names) + "  —  고르고 천체 클릭"
 		elif _selected == "":
 			hint = "숫자 키·버튼으로 고르고 천체를 클릭  ·  걸린 천체를 클릭하면 해제"

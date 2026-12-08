@@ -19,6 +19,7 @@ var accel_external := Vector2.ZERO
 ## 가스 구름 안(T42): 선체·불꽃·전기 불꽃을 숨긴다(보이기만, set_cloaked).
 var cloaked := false
 var _sparks: Node2D = null
+var _shield: Node2D = null
 var _booster_base_scale := Vector2.ONE
 
 
@@ -128,6 +129,19 @@ func show_ability(frost: bool, heat: float, mag := false, frame := 0) -> void:
 		_sparks.visible = mag and not cloaked
 		if mag:
 			_sparks.frame = frame
+
+
+## 보호막 아이템(T56, 보이기만): state = StageBase.Shield 값, frame = 스테이지 물리 프레임(연출 시계), break_frame = 깨진 프레임.
+func show_shield(state: int, frame: int, break_frame: int) -> void:
+	if _shield == null:
+		if state == 0:
+			return
+		_shield = Node2D.new()
+		_shield.set_script(preload("res://scenes/objects/ship/ShieldBubble.gd"))
+		_shield.z_index = 1
+		add_child(_shield)
+	_shield.visible = state != 0 and not cloaked
+	_shield.set_state(state, frame, break_frame)
 
 
 ## 가스 구름(T42): 안에 있는 동안 선체·불꽃·전기 불꽃을 숨긴다. 판정·물리와 무관.
