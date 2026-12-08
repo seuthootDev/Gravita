@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<!-- gravita: plasma_storm (T58), 128x128, 원점=중심, 위험 원 R_svg=48(scale = radius/48). 회전은 코드 -->
+<defs>
+<radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFF0FB"/>
+<stop offset="0.45" stop-color="#FF9BE6" stop-opacity="0.9"/>
+<stop offset="1" stop-color="#B57BFF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<circle cx="64" cy="64" r="52" fill="#B57BFF" opacity="0.12"/>
+<circle cx="64" cy="64" r="44" fill="#C86BFF" opacity="0.16"/>
+<g fill="none" stroke-linecap="round">
+<path d="M 64 64 C 64 40 84 26 108 34" stroke="#FF6FD8" stroke-width="7"/>
+<path d="M 64 64 C 84 76 86 100 66 112" stroke="#FF6FD8" stroke-width="7"/>
+<path d="M 64 64 C 42 66 26 50 22 28" stroke="#FF6FD8" stroke-width="7"/>
+<path d="M 64 64 C 64 40 84 26 108 34" stroke="#FFE0F6" stroke-width="2"/>
+<path d="M 64 64 C 84 76 86 100 66 112" stroke="#FFE0F6" stroke-width="2"/>
+<path d="M 64 64 C 42 66 26 50 22 28" stroke="#FFE0F6" stroke-width="2"/>
+<path d="M 64 64 C 74 52 92 52 100 62" stroke="#B57BFF" stroke-width="4" opacity="0.8"/>
+<path d="M 64 64 C 58 82 42 88 32 82" stroke="#B57BFF" stroke-width="4" opacity="0.8"/>
+</g>
+<circle cx="64" cy="64" r="18" fill="url(#core)"/>
+<circle cx="64" cy="64" r="5" fill="#FFFFFF"/>
+</svg>

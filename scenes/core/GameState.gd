@@ -71,6 +71,8 @@ const FAIL_TEXT := {
 	"MAP_OUT": "우주 미아가 되었습니다",
 	"PULSAR_COLLISION": "펄서에 충돌했습니다",
 	"HEAT": "과열로 폭발했습니다",
+	"CORONA": "태양 코로나에 타 버렸습니다",
+	"STORM": "플라즈마 폭풍에 휩쓸렸습니다",
 }
 
 ## 아이템(T19). 준비 단계에 중력원(gravity_source) 하나에 하나씩 걸면 그 판 동안 그 천체 중력에 mult를 곱한다.

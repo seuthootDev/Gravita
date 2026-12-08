@@ -6,9 +6,10 @@ extends "res://scenes/objects/planets/PlanetGravity.gd"
 ## 특수 효과(영역 링·얼음 결정·불씨)는 보이기만 하고 sim_tick(t)으로만 움직인다. ability_on=false면 능력도 효과도 꺼진다
 ## (T36 능력 무효 아이템, ReplayRunner `ability_off`).
 ## T42: 자기장(MAG) = 영역 안에서 속도 방향만 spin 쪽으로 돈다(StageBase._apply_abilities). 자기력선이 spin 방향으로 돈다.
+## T58: 붉은 요정(SPRITE) = fan_dir_deg 쪽 부채꼴(몸체 + 30 ~ 영향권, ±40°) 안이면 연료가 차고 열이 오른다(화염과 같은 게이지).
 
 const GROUP := "ability_planet"
-enum Ability { ICE, FIRE, MAG }
+enum Ability { ICE, FIRE, MAG, SPRITE }
 
 @export var ability: Ability = Ability.ICE:
 	set(value):
@@ -19,6 +20,12 @@ enum Ability { ICE, FIRE, MAG }
 @export_enum("반시계:-1", "시계:1") var spin := 1:
 	set(value):
 		spin = value
+		queue_redraw()
+
+## 붉은 요정 부채꼴 방향(도, T58): 90 = 화면 아래, 0 = 오른쪽. SPRITE에만 쓴다.
+@export var fan_dir_deg := 90.0:
+	set(value):
+		fan_dir_deg = value
 		queue_redraw()
 
 var ability_on := true:
@@ -33,6 +40,9 @@ const C_HEAT := Color(1.0, 0.55, 0.24)
 const C_EMBER_HOT := Color(1.0, 0.86, 0.45)
 const C_EMBER_COOL := Color(1.0, 0.33, 0.2)
 const C_MAG := Color(1.0, 0.95, 0.48)
+const C_SPRITE := Color(1.0, 0.25, 0.3)
+const C_SPRITE_HOT := Color(1.0, 0.62, 0.7)
+const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
 
@@ -56,6 +66,15 @@ func is_mag() -> bool:
 	return ability == Ability.MAG
 
 
+func is_sprite() -> bool:
+	return ability == Ability.SPRITE
+
+
+## 열 게이지를 올리는 능력인가(화염·붉은 요정). StageBase.has_heat_planet이 HUD 열 게이지를 보일지 정한다.
+func is_hot() -> bool:
+	return ability == Ability.FIRE or ability == Ability.SPRITE
+
+
 ## 능력 무효 아이템 대상 표시(GameState.item_fits). 가스 구름도 같은 메서드를 가진다.
 func is_ability_object() -> bool:
 	return true
@@ -67,12 +86,27 @@ func zone_radius() -> float:
 			return body_radius + BodyClass.FROST_MARGIN
 		Ability.FIRE:
 			return body_radius + BodyClass.HEAT_MARGIN
+		Ability.SPRITE:
+			return gravity_radius
 	return body_radius + BodyClass.MAG_MARGIN
+
+
+## 붉은 요정 부채꼴 안쪽 반경.
+func fan_inner() -> float:
+	return body_radius + BodyClass.SPRITE_MARGIN
 
 
 ## 우주선 중심이 능력 영역 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	return ability_on and world_pos.distance_to(global_position) < zone_radius()
+	if not ability_on:
+		return false
+	var d := world_pos.distance_to(global_position)
+	if ability != Ability.SPRITE:
+		return d < zone_radius()
+	if d < fan_inner() or d >= zone_radius():
+		return false
+	var rel := world_pos - global_position
+	return absf(angle_difference(deg_to_rad(fan_dir_deg), rel.angle())) <= deg_to_rad(BodyClass.SPRITE_HALF_ANGLE)
 
 
 func sim_tick(t: float) -> void:
@@ -92,6 +126,8 @@ func _draw() -> void:
 			_draw_heat(zr)
 		Ability.MAG:
 			_draw_mag(zr)
+		Ability.SPRITE:
+			_draw_sprite(zr)
 
 
 ## 서리 영역: 옅은 원판 + 실선 링 + 영역 안을 천천히 도는 얼음 결정(4각 별).
@@ -154,3 +190,44 @@ func _draw_mag(zr: float) -> void:
 			var side := Vector2.RIGHT.rotated(tip_a)
 			draw_colored_polygon(PackedVector2Array([tip + fwd * 6.0, tip - fwd * 2.0 + side * 4.5, tip - fwd * 2.0 - side * 4.5]),
 				Color(C_MAG, 0.9))
+
+
+## 붉은 요정 영역: 옅은 붉은 부채꼴 + 가장자리 선 + 행성에서 아래로 갈라져 내려오는 깜빡이는 번개 + 위쪽 희미한 헤일로.
+## 번개 모양은 sim_time을 0.1초 칸으로 나눈 값으로 정한다(결정적, 판정과 무관).
+func _draw_sprite(zr: float) -> void:
+	var c := deg_to_rad(fan_dir_deg)
+	var half := deg_to_rad(BodyClass.SPRITE_HALF_ANGLE)
+	var r0 := fan_inner()
+	# 헤일로: 부채꼴 반대쪽(위)에 반투명 호 두 겹.
+	draw_arc(Vector2.ZERO, body_radius + 10.0, c + PI - 1.1, c + PI + 1.1, 32, Color(C_SPRITE, 0.22), 6.0, true)
+	draw_arc(Vector2.ZERO, body_radius + 18.0, c + PI - 0.8, c + PI + 0.8, 32, Color(C_SPRITE, 0.1), 8.0, true)
+	# 부채꼴 면과 테두리(판정 경계).
+	var poly := PackedVector2Array()
+	for i in 25:
+		poly.append(Vector2.from_angle(c - half + 2.0 * half * i / 24.0) * zr)
+	for i in 25:
+		poly.append(Vector2.from_angle(c + half - 2.0 * half * i / 24.0) * r0)
+	draw_colored_polygon(poly, Color(C_SPRITE, 0.08))
+	draw_arc(Vector2.ZERO, zr, c - half, c + half, 32, Color(C_SPRITE, 0.55), 2.0, true)
+	draw_arc(Vector2.ZERO, r0, c - half, c + half, 16, Color(C_SPRITE, 0.35), 1.5, true)
+	for e: float in [-1.0, 1.0]:
+		var a: float = c + e * half
+		draw_line(Vector2.from_angle(a) * r0, Vector2.from_angle(a) * zr, Color(C_SPRITE, 0.4), 1.5, true)
+	# 번개: 몸체 가장자리에서 바깥으로 갈라지는 지그재그 선(해파리 촉수).
+	var tick := int(floor(_t * 10.0))
+	for i in BOLTS:
+		var flick := sin(tick * 1.7 + i * 2.3)
+		if flick < -0.35:
+			continue
+		var base_a := c - half * 0.85 + 1.7 * half * (i + 0.5) / BOLTS
+		var pts := PackedVector2Array([Vector2.from_angle(base_a) * (body_radius + 4.0)])
+		var a := base_a
+		var steps := 6
+		for k in range(1, steps + 1):
+			a += 0.09 * sin(tick * 0.9 + i * 3.1 + k * 1.9)
+			a = clampf(a, c - half, c + half)
+			var rr := lerpf(body_radius + 4.0, zr * (0.75 + 0.2 * absf(sin(i * 1.3 + tick * 0.3))), float(k) / steps)
+			pts.append(Vector2.from_angle(a) * rr)
+		var alpha := 0.45 + 0.4 * flick
+		draw_polyline(pts, Color(C_SPRITE, alpha * 0.45), 4.0, true)
+		draw_polyline(pts, Color(C_SPRITE_HOT, alpha), 1.5, true)

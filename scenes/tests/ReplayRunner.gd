@@ -68,6 +68,25 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "fuel_planet_gravity_down", "scene": "T56_Fuel.tscn", "items": {"Planet": "gravity_down"}, "expect": "WIN", "frames": 179},
 	{"name": "graze_planet_gravity_off", "scene": "T56_Shield.tscn", "items": {"Planet": "gravity_off"}, "expect": "FAIL(MAP_OUT)", "frames": 240},
 	{"name": "graze_planet_invert", "scene": "T56_Shield.tscn", "items": {"Planet": "gravity_invert"}, "expect": "FAIL(MAP_OUT)", "frames": 204},
+	# T58 단원 6(tools/stage_sim/t58.py, sim14). 태양: 잔잔할 때 통과 / 근점이 플레어면 CORONA / 보호막·플레어 끔이면 통과.
+	{"name": "sun_calm_pass", "scene": "T58_Sun.tscn", "expect": "WIN", "frames": 174},
+	{"name": "sun_flare_corona", "scene": "T58_Sun.tscn", "launch_frame": 160, "expect": "FAIL(CORONA)", "frames": 257},
+	{"name": "sun_flare_shield", "scene": "T58_Sun.tscn", "launch_frame": 160, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 334},
+	{"name": "sun_no_flare", "scene": "T58_Sun.tscn", "launch_frame": 160, "props": {"Sun": {"flare_period_seconds": 0.0}}, "expect": "WIN", "frames": 334},
+	{"name": "sun_gravity_down", "scene": "T58_Sun.tscn", "items": {"Sun": "gravity_down"}, "expect": "FAIL(MAP_OUT)", "frames": 272},
+	# 붉은 요정: 다 쓴 뒤 부채꼴에서 급유 → 다시 밀어 WIN / 능력 무효(급유도 꺼짐) = 맵 밖 / 원점이 부채꼴인 궤도 = HEAT.
+	{"name": "sprite_refuel", "scene": "T58_Sprite.tscn", "expect": "WIN", "frames": 281},
+	{"name": "sprite_item_ability_off", "scene": "T58_Sprite.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 524},
+	{"name": "sprite_linger_heat", "scene": "T58_Sprite.tscn", "thrust": [],
+		"props": {"Ship": {"position": Vector2(576, 420), "initial_velocity": Vector2(135, 0)}}, "expect": "FAIL(HEAT)", "frames": 501},
+	{"name": "sprite_linger_ability_off", "scene": "T58_Sprite.tscn", "thrust": [], "ability_off": "Planet",
+		"props": {"Ship": {"position": Vector2(576, 420), "initial_velocity": Vector2(135, 0)}}, "expect": "FAIL(TIMEOUT)", "frames": 7200},
+	# 플라즈마 폭풍: 공전(바로 출발 = 근점에서 만남 / 3초 기다리면 통과), 고정(직진 충돌 / 보호막 통과 / 없애면 통과).
+	{"name": "storm_orbit_hit", "scene": "T58_StormOrbit.tscn", "expect": "FAIL(STORM)", "frames": 105},
+	{"name": "storm_orbit_gap", "scene": "T58_StormOrbit.tscn", "launch_frame": 180, "expect": "WIN", "frames": 378},
+	{"name": "storm_fixed_hit", "scene": "T58_StormFixed.tscn", "expect": "FAIL(STORM)", "frames": 101},
+	{"name": "storm_fixed_shield", "scene": "T58_StormFixed.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 204},
+	{"name": "storm_fixed_removed", "scene": "T58_StormFixed.tscn", "remove": "Storm", "expect": "WIN", "frames": 204},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

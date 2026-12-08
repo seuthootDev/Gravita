@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: sun (T58), 256x256, 원점=중심, 몸체 R_svg=112. 코로나·플레어는 코드(Sun.gd) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.4" r="0.62">
+<stop offset="0" stop-color="#FFFBE6"/>
+<stop offset="0.35" stop-color="#FFE27A"/>
+<stop offset="0.8" stop-color="#FFB547"/>
+<stop offset="1" stop-color="#FF8A3D"/>
+</radialGradient>
+</defs>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g fill="#FFC85A" opacity="0.55">
+<circle cx="92" cy="150" r="18"/>
+<circle cx="160" cy="96" r="14"/>
+<circle cx="170" cy="170" r="20"/>
+<circle cx="118" cy="200" r="12"/>
+<circle cx="70" cy="104" r="11"/>
+</g>
+<g fill="#E8692E" opacity="0.75">
+<circle cx="150" cy="150" r="7"/>
+<circle cx="160" cy="146" r="4"/>
+<circle cx="88" cy="118" r="5"/>
+</g>
+<path d="M 60 92 A 84 84 0 0 1 120 46" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FFF1B8" stroke-width="2"/>
+</svg>

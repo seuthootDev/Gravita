@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: sprite planet (T58 붉은 요정), 256x256, 원점=중심, 몸체 R_svg=112. 부채꼴 영역·번개는 코드(AbilityPlanet SPRITE) -->
+<defs>
+<radialGradient id="body" cx="0.4" cy="0.36" r="0.7">
+<stop offset="0" stop-color="#FF8A9A"/>
+<stop offset="0.5" stop-color="#C0283F"/>
+<stop offset="1" stop-color="#4A0C1E"/>
+</radialGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g clip-path="url(#c)" fill="none" stroke-linecap="round">
+<path d="M 10 96 Q 128 76 246 100" stroke="#8E1730" stroke-width="14" opacity="0.55"/>
+<path d="M 10 150 Q 128 132 246 156" stroke="#E0425E" stroke-width="8" opacity="0.45"/>
+<path d="M 20 188 Q 128 172 236 194" stroke="#6E0F26" stroke-width="12" opacity="0.6"/>
+</g>
+<path d="M 120 196 L 134 212 L 124 216 L 140 238" fill="none" stroke="#FFC2CF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96 192 L 104 206 L 96 210 L 104 226" fill="none" stroke="#FF6B86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 158 192 L 152 206 L 160 210 L 150 226" fill="none" stroke="#FF6B86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M 58 84 A 84 84 0 0 1 118 44" fill="none" stroke="#FFD6DE" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FF8FA3" stroke-width="2"/>
+</svg>

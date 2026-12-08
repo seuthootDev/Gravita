@@ -66,6 +66,22 @@ const HEAT_COOL := 0.3
 const MAG_MARGIN := 90.0
 const MAG_TURN := 1.2
 
+## 단원 6(T58). 시뮬 tools/stage_sim/sim14.py 상단과 같아야 한다.
+## 태양: 새 등급 한 줄. Large(3750) < 최대 가속 4440 < 블랙홀(11250). 링 = 남보라(Large와 블랙홀 사이).
+const SUN := {"body": 80.0, "radius": 340.0, "strength": 16_000_000.0, "min_dist": 60.0,
+	"color": Color(0.62, 0.43, 1.0, 0.95), "width": 3.0}
+## 코로나(닿으면 CORONA): 반경 = 몸체 + CALM, 플레어 때 몸체 + FLARE. 플레어 시작·끝 FLARE_RAMP 프레임 동안 부풀고 가라앉는다.
+## 판정 = 선체 캡슐 축과 태양 중심 거리 < 코로나 반경(선체 반지름만큼 파고들어야 실패). 코로나가 몸체를 늘 덮어 몸체 충돌은 따로 없다.
+const CORONA_CALM := 20.0
+const CORONA_FLARE := 70.0
+const FLARE_RAMP := 12
+## 붉은 요정: 영역 = 행성 중심에서 (몸체 + SPRITE_MARGIN) 이상 영향권 미만, fan_dir_deg ± SPRITE_HALF_ANGLE 부채꼴.
+## 안이면 연료 += SPRITE_FUEL·DT(초/초, 상한 = 탱크), 열 += HEAT_RATE × SPRITE_HEAT·DT(화염과 같은 게이지, 화염 영역이면 화염 값).
+const SPRITE_MARGIN := 30.0
+const SPRITE_HALF_ANGLE := 40.0
+const SPRITE_FUEL := 0.25
+const SPRITE_HEAT := 0.8
+
 
 static func hitbox(body_radius: float) -> float:
 	return body_radius * HITBOX_SCALE

@@ -22,7 +22,10 @@ const ITEM_TARGET_GROUP := "item_target"
 ## 우주선 아이템(T56). 연료 1.5배 = 탱크 최대치(시작 연료·급유 상한·급유량) × FUEL_BOOST.
 const FUEL_BOOST := 1.5
 ## 보호막이 막는 실패 사유. 블랙홀·맵 밖·과열은 막지 않는다(설계 1절).
-const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION"]
+## T58: 태양 코로나(CORONA)·플라즈마 폭풍(STORM)도 막는다.
+const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM"]
+## 태양 그룹(T58, Sun.GROUP). _apply_hazards()가 코로나 겹침을 본다.
+const SUN_GROUP := "sun"
 ## 보호막이 깨진 뒤, 막는 위험물과 마지막으로 겹친 프레임에서 이만큼(0.5초) 더 무적(통과 방식). 시뮬 sim13 SHIELD_GRACE.
 const SHIELD_GRACE := 30
 enum Shield { NONE, READY, BROKEN, SPENT }
@@ -74,6 +77,8 @@ var heat := 0.0
 var _heat_on := false
 ## 출발 뒤 우주선이 가스 구름에 숨은 물리 프레임 수(T42, ReplayRunner OBJ 검사용. 시뮬 sim12 `cloud_f`).
 var cloud_frames := 0
+## 출발 뒤 붉은 요정 영역 안에 있던 물리 프레임 수(T58, 테스트용. 시뮬 sim14 `sprite_f`).
+var sprite_frames := 0
 ## 보호막(T56): READY = 걸림, BROKEN = 첫 충돌에서 깨져 통과 중, SPENT = 다 씀. 깨진 프레임은 효과·테스트용.
 var shield_state := Shield.NONE
 var shield_break_frame := -1
@@ -156,6 +161,7 @@ func _physics_process(_delta: float) -> void:
 		for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
 			c.ship_contact(ship, frame)
 		_apply_abilities()
+		_apply_hazards()
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
@@ -190,6 +196,7 @@ func _apply_abilities() -> void:
 	var frost := false
 	var hot := false
 	var mag := false
+	var spark := false
 	var turn := 0
 	for p in planets:
 		if p.in_zone(pos):
@@ -197,6 +204,8 @@ func _apply_abilities() -> void:
 				frost = true
 			elif p.is_fire():
 				hot = true
+			elif p.is_sprite():
+				spark = true
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
 				turn += int(p.spin)
@@ -206,8 +215,17 @@ func _apply_abilities() -> void:
 		ship.velocity = ship.velocity.rotated(turn * BodyClass.MAG_TURN * DT)
 		if ship.velocity.length_squared() > 1.0:
 			ship.rotation = ship.velocity.angle()
+	# T58 붉은 요정: 연료가 차고(상한 = 탱크) 열이 화염의 SPRITE_HEAT배로 오른다(화염 영역도 안이면 화염 값).
+	if spark:
+		sprite_frames += 1
+		ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + BodyClass.SPRITE_FUEL * DT)
 	if _heat_on:
-		heat = clampf(heat + (BodyClass.HEAT_RATE if hot else -BodyClass.HEAT_COOL) * DT, 0.0, 1.0)
+		var rate := -BodyClass.HEAT_COOL
+		if hot:
+			rate = BodyClass.HEAT_RATE
+		elif spark:
+			rate = BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT
+		heat = clampf(heat + rate * DT, 0.0, 1.0)
 	var hidden := false
 	for c in clouds:
 		if c.hides(pos):
@@ -221,10 +239,20 @@ func _apply_abilities() -> void:
 		game_over("HEAT")
 
 
-## 화염 행성이 있는가(열 게이지를 보일지). HUD가 스테이지 _ready 전에 부르므로 그룹이 아니라 자식을 훑는다.
+## 태양 코로나(T58): 선체 캡슐이 코로나 안이면 CORONA(frame++ 전 판정, 맵 밖보다 먼저). 보호막이 막는다.
+func _apply_hazards() -> void:
+	if finished:
+		return
+	for s in get_tree().get_nodes_in_group(SUN_GROUP):
+		if s.corona_hits(ship):
+			game_over("CORONA")
+			return
+
+
+## 열을 올리는 능력 행성(화염·붉은 요정)이 있는가(열 게이지를 보일지). HUD가 스테이지 _ready 전에 부르므로 그룹이 아니라 자식을 훑는다.
 func has_heat_planet() -> bool:
 	for n in find_children("*", "Area2D", true, false):
-		if n.has_method("is_fire") and n.is_fire():
+		if n.has_method("is_hot") and n.is_hot():
 			return true
 	return false
 
@@ -343,6 +371,9 @@ func _update_shield() -> void:
 			if is_instance_valid(a) and a.overlaps_body(ship):
 				_shield_last_in = frame
 				break
+		for s in get_tree().get_nodes_in_group(SUN_GROUP):
+			if s.corona_hits(ship):
+				_shield_last_in = frame
 		if frame - _shield_last_in > SHIELD_GRACE:
 			shield_state = Shield.SPENT
 	if shield_state != Shield.NONE:
