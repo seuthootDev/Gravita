@@ -5,6 +5,7 @@
 **처리 후:** 루프가 "처리됨"으로 옮기고 `→ 처리 방법 (커밋 해시)`를 붙인다.
 
 ## 미처리
+- [2026-12-08] 직전 T49 바퀴(round 11, 2026-12-07 07:33 시작)는 10:02쯤 Stage 26 헤드리스 리플레이(`scenes/tests/_tmp/q.gd`, exit 137) 도중 끊겨 커밋 없이 죽었다. **작업 트리의 T49 변경(`docs/stages/stage26.md`, `scenes/stages/stage26/Stage26.tscn`, `GameState.gd` 26칸 이름·STAGES, `tools/stage_sim/t49*.py`)을 버리지 말고 이어서** 검증(엔진 리플레이·필수성·스크린샷 전체 보기+비행·리뷰)하고 마감·커밋한다. 맞지 않으면 그 자리에서 고친다. `tools/stage_sim/_*.txt`·`_diag*.py` 같은 임시 출력과 `scenes/tests/_tmp/`는 정리한다. 그 뒤 T50부터 평소대로 계속.
 
 ## 처리됨
 - [2026-12-06] T39 BLOCKED 답: **(가)로 간다.** 필수성을 "같은 L 기준"으로 바꾼다(창 안의 각 출발 L에서 달 하나를 지우면 그 L은 실패, 다른 L에서 한 달만으로 닿는 길은 허용). `docs/stages/stage9.md` "T39 BLOCKED"와 PROGRESS HANDOFF의 재개 방법대로 T39를 다시 한다. T40(Stage 11)도 같은 해석을 쓴다. PLAN T39 수용 기준에 반영할 것. → 2026-12-06 T39 바퀴: (가)로 완료. (가) 후보는 Goal이 아이템 바에 가려 버리고 같은 L 기준 탐색 `t39s3`로 배치 D(창 119프레임, 별 창 62, Goal (720,440)) — `docs/stages/stage9.md`. PLAN T39에는 사람 세션이 이미 반영. T40도 같은 해석
