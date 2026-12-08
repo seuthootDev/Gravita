@@ -21,9 +21,9 @@ stage_id = "stage40"
 display_name = "Stage 40 — 하늘길 끝"
 fuel_seconds = 0.5
 world_bounds = Rect2(0, 0, 1400, 756)
-solution_thrust = PackedInt32Array(637, 659)
+solution_thrust = PackedInt32Array(625, 647)
 launch_frame = 200
-star_solution_thrust = PackedInt32Array(637, 663)
+star_solution_thrust = PackedInt32Array(625, 651)
 star_launch_frame = 200
 item_solution_thrust = PackedInt32Array(0, 0)
 item_launch_frame = 200
@@ -52,7 +52,7 @@ rotation = -1.545
 length = 129.0
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(230, 690)
+position = Vector2(230, 650)
 initial_velocity = Vector2(0, -200)
 
 [node name="Goal" type="Area2D" parent="."]

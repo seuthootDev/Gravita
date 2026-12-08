@@ -2,7 +2,7 @@
 #  보라(반시계) = 왼쪽 맵 밖, 끔 = 위로 맵 밖. L(출발 프레임)마다 무추진 궤적의 폭풍 뒤 방향.
 import sys, numpy as np
 from sim16 import run
-SHIP = (230, 690); GEO = dict(p=(230, 500), r=90.0, flip=3.0, phase=3.0)
+SHIP = (230, 650); GEO = dict(p=(230, 500), r=90.0, flip=3.0, phase=3.0)
 LAY = dict(ship=SHIP, v0=(0, -200), fuel=1.0, wb=(0, 0, 1400, 756), geo=[GEO])
 if __name__ == '__main__':
     for L in range(0, 360, 15):
