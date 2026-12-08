@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** 없음 — 4차 목표 완료. 사람 플레이 테스트 → 5차(31~40) 계획 대기
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -66,12 +66,28 @@
 - [x] T53. Stage 30 — 마지막 항로 (상한까지 밀어 화염을 돌아 → 웜홀 → 충전 정거장 → 급유 뒤 다시 밀어 시계 자기장이 감아 Goal, 단원 5 마무리 → 엔딩) — 2026-12-08
 - [x] T54. Stage 31~40 아이디어 문서 (만들지 않음) — 2026-12-08
 - [x] T55. 4차 마감 QA 🔍 — 2026-12-08
+- [ ] T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍
+- [ ] T57. 40칸 + 선택 화면 4페이지 🔍
+- [ ] T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍
+- [ ] T59. Stage 31 — 태양 입문
+- [ ] T60. Stage 32 — 붉은 요정 입문
+- [ ] T61. Stage 33 — 플라즈마 폭풍 + 태양
+- [ ] T62. Stage 34 — 요정 급유 → 태양 스침
+- [ ] T63. Stage 35 — 단원 6 마무리 (큰 맵)
+- [ ] T64. 은하수 길 (레일 이동) 🔍
+- [ ] T65. 지자기 폭풍 + 오로라 🔍
+- [ ] T66. Stage 36 — 은하수 길 입문
+- [ ] T67. Stage 37 — 지자기 폭풍 입문
+- [ ] T68. Stage 38 — 길에서 내린 방향 → 지자기 폭풍 (큰 맵)
+- [ ] T69. Stage 39 — 블랙홀 근점 점화
+- [ ] T70. Stage 40 — 단원 7 마무리 (큰 맵) → 엔딩
+- [ ] T71. Stage 41~50 아이디어 문서 (만들지 않음)
+- [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-08 T55 완료 = 4차 목표 완료.** 상태 `DONE` + `loop/STOP`. 결과·사람 확인 목록·BACKLOG 분류는 `docs/tasks/T55-qa.md`.
-- 리플레이 1~30(11~ 기본·별)·IDLE·아이템·오브젝트 모두 true, FlowRunner `ok=true`(PASS 95 · FAIL 0). 코드 변경 없음.
-- **사람이 할 일:** T55-qa.md "사람 확인 목록"대로 플레이(진행도 파일은 FlowRunner 시험 상태 — 지우고 시작), 31~40 아이디어 문서의 ❓ 고르기, 에셋 선택 대기 목록, 결과를 INBOX에. 출시 전 `dev_unlock_all = false`.
-- **다음 루프(5차)는 사람이 PLAN에 T56~를 적은 뒤** `loop/STOP`을 지우고 시작한다.
+- **2026-12-08 사람 세션: 5차 목표(T56~T72) 시작.** 설계 `docs/superpowers/specs/2026-12-08-units-6-7-items-design.md`, PLAN 끝 "5차 목표 태스크". 4차 사람 확인 결과(1~30 난이도 좋음·에셋 15개 승인·31~40 ❓ 결정)는 INBOX 미처리 항목 — 처리됨으로 옮긴다.
+- 핵심 변경: 아이템 개편(T56) 먼저 — `sim12`에 아이템이 없어 31~ 지름길을 증명할 수 없다. 31~ 난이도 상승(판단 2번 이상, 타이밍 창 ≥ 60), 아이템 없이 WIN은 그대로, 지름길 4개 이상(기존 5종 3개 이상).
+- 4차 T55의 진행도 파일은 사람이 플레이에 썼을 수 있다 — FlowRunner 쓰기 전 확인 불필요(시험 상태로 덮어도 됨, 개발 중).
 - **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`. 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`, 1~30+objects를 bash `&`로 동시에(전체 수 초). 끝나면 `_tmp` 지운다.
 - **FlowRunner 기다리기:** `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`에서 `[FLOW] DONE`을 grep(백그라운드 until 루프). 약 4분.
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
