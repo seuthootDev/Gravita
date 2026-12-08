@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T50. Stage 27 — 큰 맵 조합 (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T51. Stage 28 — 큰 맵 조합 (4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -60,7 +60,7 @@
 - [x] T47. Stage 25 — 안개 속 휘기 (구름 안에서 밀고 시계 자기장이 행성 아래 스침 길을 만든다, 단원 4 마무리) — 2026-12-07
 - [x] T48. 큰 맵 카메라 (준비 단계 둘러보기) 🔍 — 2026-12-07
 - [x] T49. Stage 26 — 급유 항로 (보통 행성 → 충전 정거장 → 시계 자기장, 첫 큰 맵 1728×756) — 2026-12-08
-- [ ] T50. Stage 27 — 큰 맵 조합
+- [x] T50. Stage 27 — 남겨 둔 연료 (화염 행성을 최고 속도로 → 반사판 → 남긴 연료로 다시 밀어 시계 자기장, 속도 상한 250) — 2026-12-08
 - [ ] T51. Stage 28 — 큰 맵 조합
 - [ ] T52. Stage 29 — 큰 맵 조합
 - [ ] T53. Stage 30 — 단원 5 마무리 → 엔딩
@@ -68,11 +68,12 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-08 T49 완료:** Stage 26 "급유 항로" = 끝까지 꾹 → P1이 휘어 정거장 급유 → 자기장 앞 둘째 추진 → 시계 자기장이 Goal로. 끊긴 round 11 작업 트리를 그대로 검증·마감(고친 것 없음). `docs/stages/stage26.md`.
-- **다음 T50 Stage 27:** PLAN T49~T53 + 4차 공통 "큰 맵" 항목. 26과 다른 여정(26 = 정거장 + 자기장, 판단 2번). 다른 조합 후보: 반사판·펄서·얼음/화염·가스 구름·블랙홀·웜홀. 탐색 틀은 `tools/stage_sim/t49*.py`(구간별: `t49a` 구간 1 → `t49b` 구간 2 → `t49sweep`/`t49row` → `t49c` 최종표) 복사해서 시작.
-- **큰 맵 배치 주의:** 전체 보기에서 HUD 왼쪽 위(화면 x<370, y<100)·오른쪽 아래 아이템 바+출발 패널(화면 x>680, y>478)이 맵을 가린다. 화면 좌표 = (세계 − 중심) × 배율 + (576,324). 영향권 링이 맵 경계 밖으로 나가지 않게 두면 더 깔끔(26은 P1 링이 아래로 28px 나감, 그대로 둠).
-- **헤드리스 리플레이(빠름, 스테이지 하나 약 2초):** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 quit. 필수성은 같은 파일에서 `_run(path, false, {"thrust","launch_frame","remove"|"ability_off"})`. 실행: 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`. 1~25+objects를 bash `&` 26개 + `wait`로 동시에 돌려도 수십 초. 끝나면 `_tmp` 지운다.
-- **스크린샷:** 전체 보기는 스테이지 씬을 `project_run(custom, autosave=false)`. 비행은 `_tmp/shot.gd`(`filesystem_manage(write_text)`로 생성): 스테이지 instantiate → root에 deferred add → `current_scene` 지정 → `st.input = ThrustInput.replay(sol, lf)` → `st.frame >= N`에서 `process_mode = DISABLED`. 실시간으로 돌므로 몇 초 기다렸다 다시 찍는다.
+- **2026-12-08 T50 완료:** Stage 27 "남겨 둔 연료" = 밀어 속도 상한 250에 닿으면 손 뗌 → 화염 행성 위를 빨리 스침 → 반사판에 튕김 → 남긴 연료로 다시 밀기 → 시계 자기장이 Goal로. `docs/stages/stage27.md`.
+- **다음 T51 Stage 28:** PLAN T49~T53 + 4차 공통 "큰 맵" 항목. 26(정거장 + 자기장)·27(화염 + 반사판 + 자기장, 속도 상한)과 다른 여정. 아직 안 쓴 조합: 펄서·얼음·가스 구름·블랙홀·웜홀·위성. 자기장은 26·27 둘 다 썼으니 28은 피하는 게 좋다.
+- **탐색 교훈(27):** 무작위 전체 배치(`t50r`·`t50s`)는 0건. 큰 맵 두 구간은 "구간 1 상태를 수렴시키는 장치"(정거장 = 26, 속도 상한 = 27)를 먼저 찾고(`t50a`), 그 뒤 구간 2를 붙인다(`t50b`). 판단 2가 진짜이려면 "한 번 길게 누르기"가 판단 2 지점까지 닿지 못해야 한다(27: 튕김을 늦게 + 연료를 줄임). 얼음 서리 영역은 중력 우물 깊은 곳이라 빠른 큰 맵 경로에선 충돌/무관 두 갈래였다.
+- **큰 맵 배치 주의:** 전체 보기에서 HUD 왼쪽 위(화면 x<370, y<100, 열 게이지 있으면 y<130)·오른쪽 아래 아이템 바+출발 패널(화면 x>680, y>478)이 맵을 가린다. 화면 좌표 = (세계 − 중심) × 배율 + (576,324).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 quit(필수성은 같은 파일에서 `_run(path, false, {"thrust","launch_frame","remove"|"ability_off"})`). 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`. 1~26+objects를 bash `&` + `wait`로 동시에 수십 초. 끝나면 `_tmp` 지운다.
+- **스크린샷:** 전체 보기는 스테이지 씬을 `project_run(custom, autosave=false)`. 비행은 `_tmp/shot.gd`(const STOP 프레임, 스테이지 instantiate → root에 deferred add → `current_scene` → `st.input = ThrustInput.replay(sol, lf)` → `st.frame >= STOP`에서 `process_mode = DISABLED`). 실시간이라 몇 번 다시 찍는다. matplotlib PNG를 `tools/stage_sim`에 쓰면 에디터가 `.import`를 만든다 — 지운다.
 - 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -129,3 +130,4 @@
 - [T47] Stage 25 별 창이 A마다 길이 1~3프레임(가장 짧은 WIN 쪽, A 120 근처만 7)으로 좁다. 기본 창은 A 0~130 × 7~9프레임. 또 능력 무효를 자기장에 걸면 기본 해법이 행성 둘레를 영원히 돈다(실패 없이 R). 4차 마감 QA(T55)에서 사람 확인 목록에 "Stage 25 별이 너무 어려운지".
 - [T48] FlowRunner stage3 "launch one period later" fps 의존 실패([T22]·[T42]·[T43]·[T46])를 고침: 출발 뒤 같은 프레임 오프셋에서 소행성 위치 비교. 첫 실행부터 PASS(delay 0이 +2 프레임부터 보인 실행에서도).
 - [T48] 큰 맵은 비행 중 둘러보기 입력이 없다(따라가기만). 전체 보기에서 HUD가 맵 일부(왼쪽 위·오른쪽 아래)를 가린다 → 26~30 배치 때 피한다. 4차 마감 QA(T55) 사람 확인 목록에 "큰 맵 둘러보기 조작감(휠·드래그·방향키·F)".
+- [T50] Stage 27은 HUD 안내 없이 "속도 250에서 멈춤"으로 상한을 알아채야 한다. 4차 마감 QA(T55)에서 사람 확인 목록에 "Stage 27 상한을 알아채고 연료를 남기는지". 별 창은 첫 추진 길이 61~73 중 특정 값(WIN의 2%)으로 좁다.
