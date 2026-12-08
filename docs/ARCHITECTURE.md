@@ -59,6 +59,11 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - **HUD 열 게이지:** 화염 행성이 있는 스테이지만(`StageBase.has_heat_planet()`) 4번째 줄. 그 스테이지는 HUD가 y≈120까지 내려오므로 **x<370, y<130**에 출발 위치를 두지 않는다.
 - **단원 4 오브젝트(T42):** 자기장 행성 = `AbilityPlanet`의 `ability` MAG + export `spin`(1 = 화면 시계, −1 = 반시계), 프리팹 `Planet_Magnet`. 영역(몸체 + `BodyClass.MAG_MARGIN`) 안이면 `_apply_abilities`가 속도를 `spin 합 × MAG_TURN × DT` 돌리고 `ship.rotation`도 맞춘다(속력 그대로, 가속 적분이 아니라 회전이라 속력이 늘지 않는다). 가스 구름 = `scenes/objects/space_objects/GasCloud`(Node2D, 중력·충돌 없음, export `radius` = 숨김 원 = 그림 반경, z 5로 우주선 위에 그림): 우주선 중심이 안이면 `ship.set_cloaked(true)`(선체·불꽃·전기 불꽃 숨김, HUD는 그대로), `StageBase.cloud_frames`를 센다. `_apply_abilities` 순서: 서리 → 자기장 → 열 → 구름. 전기 불꽃은 `Ship.show_ability(..., mag, frame)` → `MagSparks.gd`.
   - 능력 무효 대상 = `is_ability_object()`가 있는 노드(능력 행성 3종·구름, `GameState.item_fits`), 그 밖의 아이템은 중력원만. 구름처럼 중력원이 아닌 대상은 그룹 `item_target`(`StageBase.ITEM_TARGET_GROUP`)에 들어가 HUD 대상·`arm_item`에 잡힌다. 구름은 `body_radius` = `radius`(ItemMark·클릭 크기). 화염 판정은 `is_fire()`(`has_heat_planet`).
+- **단원 6 오브젝트(T58):** 수치는 `BodyClass`(`SUN` 한 줄, `CORONA_*`·`FLARE_RAMP`, `SPRITE_*`).
+  - `Sun`(`scenes/objects/space_objects/Sun.tscn`, Node2D, 그룹 `gravity_source`·`sim_mover`·`sun`): 등급 하나(블랙홀처럼), 배율 아이템 대상. 코로나 반경 = 몸체 + 20, 플레어 때 + 70(export `flare_period_seconds`·`flare_on_seconds`·`phase_seconds`, 펄서처럼 프레임 정수, 시작·끝 12프레임 램프). 반경이 바뀌어 Area가 아니라 `StageBase._apply_hazards()`(능력 다음·맵 밖 전)가 `corona_hits(ship)`(선체 캡슐 축 거리 < 반경)로 `CORONA` → 엔진 frames = 시뮬 fr − 1. 몸체 충돌은 따로 없다(코로나가 늘 덮음). 코로나·홍염은 `Sun._draw`.
+  - 붉은 요정 = `AbilityPlanet` SPRITE + export `fan_dir_deg`(90 = 아래), 프리팹 `Planet_Sprite`. 영역 = 몸체 + 30 ~ 영향권, ±40°(중심 기준). `_apply_abilities`: 안이면 연료 += 0.25·DT(상한 = 탱크 `fuel_max`) + 열 0.8배(화염 영역이면 화염 값, 한 게이지). `has_heat_planet` = `is_hot()`(화염·요정). 능력 무효면 급유도 꺼진다.
+  - `PlasmaStorm`(= `DriftObstacle` 상속, export `radius`, 자식 Hazard `STORM`, 충돌 = radius × 0.85): 고정 = `drift_velocity` 0, 공전 = `use_orbit`(왕복은 쓰지 않음, 사람 결정). 아이템 대상 아님.
+  - 보호막 `SHIELD_BLOCKS`에 `CORONA`·`STORM`(코로나 안이면 `_update_shield`가 무적을 늘림).
 - **큰 맵 카메라(T48):** `StageBase.is_big_map()` = `world_bounds`가 뷰포트보다 한 축이라도 큼(크기 하드코딩 금지). 큰 맵이면 `_setup_camera_limits`가 우주선 Camera2D를 끄고 `StageCamera`(`scenes/core/StageCamera.gd`, 노드 이름 `StageCamera`) + `GoalArrowLayer/GoalArrow`(`scenes/ui/GoalArrow.gd`, 화면 밖 Goal 가장자리 화살표) + `MapEdge`(맵 테두리)를 코드로 붙인다. 작은 맵은 예전 그대로(우주선 카메라 + limit).
   - 준비 단계: 전체 보기(`fit_zoom` = min(뷰/맵), 상한 1.0)로 시작, 휠(마우스 아래 점 고정, ×1.15)·아무 버튼 드래그·방향키(화면 900px/초)·`F` 전체 보기. 중심은 `clamp_center`로 늘 맵 안(보이는 폭이 맵보다 넓은 축은 맵 가운데). 출발하면 `FOLLOW_BLEND_FRAMES`(30) 동안 배율 1.0 + 우주선으로 옮기고 지수 따라가기. R = 씬 재로드라 전체 보기. 리플레이 모드·결과 뒤에는 둘러보기 입력 없음.
   - 보이는 것만 바꾼다(시뮬·리플레이 무관). 카메라 위치는 `_physics_process`·입력 처리에서만 바꾼다. 왼쪽 클릭 누름은 HUD 아이템 걸기가 받고 카메라는 움직임(드래그)만 본다. HUD `_to_world`는 canvas transform 역변환이라 배율·이동이 있어도 클릭이 맞는다.
@@ -95,6 +100,8 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
 | `MAP_OUT` | 우주 미아가 되었습니다 |
 | `PULSAR_COLLISION` | 펄서에 충돌했습니다 |
 | `HEAT` | 과열로 폭발했습니다 |
+| `CORONA` | 태양 코로나에 타 버렸습니다 |
+| `STORM` | 플라즈마 폭풍에 휩쓸렸습니다 |
 
 ### 스테이지 씬 구조 (필수 노드)
 ```
@@ -149,7 +156,8 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T47 Stage 25(자기장 + 구름, 정지 배치): `t47r <seed> <초>`(`t45r.cells` 칸 지도 + noD 0 + 행성 제거·중력 끔 못 닿음 + 자기장 끔 닿음 10% 이하) → `t47g`(1프레임 정밀: WIN·noD·자기장 끔·제거·중력 끔·별) → `t45plot`(궤적) → `t47star <기본 N> [frac]`(별 WIN이 기본의 frac 이하) → `t47c`(최종 검사).
   - T49 Stage 26(첫 큰 맵, 두 구간 이어 붙이기): `t49lib`(24px 래스터) · `t49a <seed> <초>`(구간 1: 출발 + P1 + 정거장 자리) → `t49b "<구간1>" <seed> <초>`(구간 2: 자기장 행성 + Goal 칸) → `t49goal`·`t49sweep`·`t49row`(A × d 창) · `t49g`·`t49pos`·`t49star2`(별) → `t49c`(최종 검사·표).
   - T50 Stage 27(큰 맵, 속도 상한으로 구간 1 수렴): `sim12` 출력 `bounce_f`(첫 반사 프레임). `t50a <seed> <초>`(출발 + 화염 행성, 상한까지 민 계획이 모두 같은 방향으로 나감) → `t50b <배치> <seed> <초>`(반사판 + 자기장 행성 + Goal 칸, 12px 래스터 `t50s.ras`) → `t50e`(정밀 표) · `t50goal`(Goal 훑기) · `t50star`(별 칸, 래스터는 Goal을 끄므로 정밀 재검) · `t50plot`(궤적 PNG) → `t50c`(최종 검사·표). 배치 후보 = `t50lays.py`. `t50r`·`t50s` 무작위 전체 배치는 실패 기록(`docs/stages/stage27.md`).
-  - **T56~: `sim13.run`(= sim12 + 아이템).** 천체 아이템 = `planets` 항목 `item`(배율 5종·`ability_off`), 블랙홀 `lay['bh_item']`, 펄서·구름 항목 `item`. 우주선 아이템 = `run(..., ship_items=('fuel_boost','shield'))` 또는 `lay['ship_items']`, 출력 `shield_f`(깨진 프레임). 아이템 없으면 sim12와 같은 결과(`t42`·`t30` 확인). 테스트 표 = `t56.py`(엔진 OBJ와 일치). 31~ 스테이지는 이것으로 탐색한다.
+  - **T58~: `sim14.run`(= sim13 + `sun=[dict(p, period, on, phase, item)]`(결과 10 CORONA) · planets `ab='sprite'`(+`fan` 도, 출력 `sprite_f`) · `storm=[dict(p 또는 orbit, r)]`(결과 9 STORM)).** 테스트 표 = `t58.py`(엔진 OBJ와 일치). 31~ 스테이지는 이것으로 탐색한다.
+  - T56~: `sim13.run`(= sim12 + 아이템). 천체 아이템 = `planets` 항목 `item`(배율 5종·`ability_off`), 블랙홀 `lay['bh_item']`, 펄서·구름 항목 `item`. 우주선 아이템 = `run(..., ship_items=('fuel_boost','shield'))` 또는 `lay['ship_items']`, 출력 `shield_f`(깨진 프레임). 아이템 없으면 sim12와 같은 결과(`t42`·`t30` 확인). 테스트 표 = `t56.py`(엔진 OBJ와 일치). 31~ 스테이지는 이것으로 탐색한다.
   - T53 Stage 30(큰 맵, 네 오브젝트): 구간 1 = `t50a`(화염 + 상한) → `t53b <구간1 json> <seed> <초>`(그 길 위 웜홀 입구 + 출구 + 출구 직선 위 정거장 + 자기장 행성 + Goal 12px 래스터, 좋은 칸 = 출발 뒤 `GOODF` 안) → `t53c`(정밀 표·끔, 웜홀 lag 0·1) · `t53star`(별 칸) · `t53i`(해법·별 창 확인).
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).

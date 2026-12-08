@@ -12,7 +12,7 @@ const SVG_BODY_RADIUS := 112.0
 const C_CORONA := Color(1.0, 0.78, 0.35)
 const C_EDGE := Color(1.0, 0.55, 0.25)
 const C_HOT := Color(1.0, 0.95, 0.7)
-const LOOPS := 9
+const LOOPS := 7
 
 ## 플레어 주기(초). 0이면 늘 잔잔하다.
 @export var flare_period_seconds := 4.0
@@ -99,29 +99,26 @@ func get_gravity_radius() -> float:
 func _draw() -> void:
 	var r := corona_radius
 	var b := body_radius
-	for i in 6:
-		var rr := lerpf(b, r, (i + 1) / 6.0)
-		draw_circle(Vector2.ZERO, rr, Color(C_CORONA, 0.07 + 0.05 * flare))
+	# 얇은 반투명 원을 촘촘히 겹쳐 가장자리로 옅어지는 빛(띠가 보이지 않게 단계를 잘게).
+	for i in 16:
+		var rr := lerpf(r, b, i / 16.0)
+		draw_circle(Vector2.ZERO, rr, Color(C_CORONA, 0.035 + 0.02 * flare))
 	# 바깥 옅은 빛(장식, 판정 밖).
-	draw_arc(Vector2.ZERO, r + 6.0, 0.0, TAU, 96, Color(C_CORONA, 0.12), 8.0, true)
-	# 경계 링 = 닿으면 실패하는 곳.
+	draw_arc(Vector2.ZERO, r + 5.0, 0.0, TAU, 96, Color(C_CORONA, 0.1), 6.0, true)
+	# 경계 링 = 닿으면 실패하는 곳. 플레어 때 주황으로 굵어진다.
 	var edge := C_CORONA.lerp(C_EDGE, flare)
-	draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(edge, 0.75 + 0.2 * flare), 2.0 + 1.5 * flare, true)
-	# 잔잔할 때도 가장자리를 천천히 도는 짧은 빛살(살아 있는 별).
-	for i in 12:
-		var a := i * TAU / 12.0 + _frame * 0.004
-		draw_arc(Vector2.ZERO, r - 5.0, a, a + 0.18, 6, Color(C_HOT, 0.35), 1.5, true)
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(edge, 0.7 + 0.25 * flare), 2.0 + 1.5 * flare, true)
 	if flare <= 0.0:
 		return
-	# 플레어 고리: 가장자리에서 솟는 반원 호들. 높이는 플레어 세기에 비례.
+	# 플레어 고리: 몸체 표면에서 솟는 큰 반원 호들(발 사이 0.5 rad). 높이는 플레어 세기에 비례, 코로나 안에 머문다.
 	for i in LOOPS:
-		var a := i * TAU / LOOPS + 0.35 * sin(i * 2.1)
-		var h := (BodyClass.CORONA_FLARE - BodyClass.CORONA_CALM) * 0.55 * flare * (0.7 + 0.3 * sin(_frame * 0.08 + i))
-		var foot := 0.12
+		var a := i * TAU / LOOPS + 0.3 * sin(i * 2.1)
+		var h := (r - b) * 0.8 * (0.75 + 0.25 * sin(_frame * 0.06 + i * 1.7))
+		var foot := 0.25
 		var pts := PackedVector2Array()
-		for k in 13:
-			var u := k / 12.0
+		for k in 17:
+			var u := k / 16.0
 			var ang := a - foot + 2.0 * foot * u
-			pts.append(Vector2.from_angle(ang) * (b + 18.0 + h * sin(u * PI)))
-		draw_polyline(pts, Color(C_HOT, 0.75 * flare), 2.0, true)
-		draw_polyline(pts, Color(C_EDGE, 0.3 * flare), 5.0, true)
+			pts.append(Vector2.from_angle(ang) * (b - 2.0 + h * sin(u * PI)))
+		draw_polyline(pts, Color(C_EDGE, 0.25 * flare), 7.0, true)
+		draw_polyline(pts, Color(C_HOT, 0.85 * flare), 2.5, true)

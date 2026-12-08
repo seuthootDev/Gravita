@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절)
+**다음 태스크:** T59. Stage 31 — 태양 입문 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절 T59–T63)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -68,7 +68,7 @@
 - [x] T55. 4차 마감 QA 🔍 — 2026-12-08
 - [x] T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍 — 2026-12-08
 - [x] T57. 40칸 + 선택 화면 4페이지 🔍 — 2026-12-08
-- [ ] T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍
+- [x] T58. 단원 6 오브젝트: 태양·붉은 요정 행성·플라즈마 폭풍 🔍 — 2026-12-08
 - [ ] T59. Stage 31 — 태양 입문
 - [ ] T60. Stage 32 — 붉은 요정 입문
 - [ ] T61. Stage 33 — 플라즈마 폭풍 + 태양
@@ -85,20 +85,23 @@
 - [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-08 T57 완료(40칸·4페이지).** 결과 `docs/tasks/T57-units67.md`. INBOX 미처리 없음. 다음 = T58(단원 6 오브젝트: 태양·붉은 요정·플라즈마 폭풍, 설계 `docs/superpowers/specs/2026-12-08-units-6-7-items-design.md`).
-- 칸 40, `UNITS` 6(31~35)·7(36~40), 마지막 칸 = stage40(엔딩). 31~40은 `SLOT_NAMES` 빈 이름 = "준비 중". 새 스테이지는 `STAGES` 항목(+ `"icon"` = SpinPlanet.KINDS 키)과 `SLOT_NAMES` 이름을 채운다. 새 오브젝트에 맞는 SpinPlanet 아이콘 종류가 없으면 T58에서 `KINDS`에 더한다.
-- `StartScreen._continue_index`: 다 깼으면 마지막으로 만든 칸(`STAGES[-1]`).
-- 우주선 아이템(T56): `ITEMS` 끝 `fuel_boost`·`shield`, `StageBase.arm_ship_item`·`shield_state`. 보상 35·40은 T63·T70에서 `UNIT_REWARDS`에.
-- **31~ 탐색은 `tools/stage_sim/sim13.py`**(planets `item`, `ship_items=`). 새 오브젝트는 sim에 넣고 엔진과 프레임 일치부터 확인(PLAN 5차 공통 기준). 아이템 지름길 해법은 `item_solution_*` export → ReplayRunner `<id> ITEM` 줄.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`(+ q.tscn). 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`, 1~30+objects를 bash `&`로 동시에(전체 수십 초). 끝나면 `_tmp` 지운다.
-- **FlowRunner 기다리기:** `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`에서 `[FLOW] DONE`을 grep(5초 간격 루프, 약 3분). 끝나면 선택 화면(진행도 = Stage 30 클리어 → 4페이지)에 머문다.
-- **스크린샷용 임시 씬:** 스테이지를 add_child한 뒤 `arm_ship_item` 등을 부르거나, `replay_mode` + `frame` 기다렸다 `get_tree().paused = true`로 멈춰 찍는다(첫 캡처는 실패할 수 있음 — 다시 찍기).
+- **2026-12-08 T58 완료(단원 6 오브젝트).** 결과 `docs/tasks/T58-unit6-objects.md`. INBOX 미처리 없음. 다음 = T59 Stage 31 "태양 입문"(PLAN T59–T63, 아이디어 문서 1절·7절, 지름길 넣지 않음).
+- 새 오브젝트: `Sun.tscn`(코로나 = 닿으면 CORONA, 플레어 export 주기·켜짐·위상), `Planet_Sprite.tscn`(AbilityPlanet SPRITE, `fan_dir_deg`, 급유 + 열), `PlasmaStorm.tscn`(`radius`, 고정 또는 `use_orbit`). 규약은 ARCHITECTURE "단원 6 오브젝트".
+- **31~ 탐색은 `tools/stage_sim/sim14.py`**(sun·sprite·storm + sim13 아이템). 프레임: WIN = fr, Area 충돌(폭풍·행성) = fr + 1, MAP_OUT·HEAT·CORONA = fr − 1. 테스트 표 `t58.py`.
+- 태양은 Medium 행성 맵(1152×648)에 넣으면 영향권 340이 화면 대부분을 덮는다 → Stage 31은 태양 하나 + 넓은 여백, 출발 위치는 영향권 밖 또는 가장자리. 타이밍 신호 = "코로나가 줄어들면 출발"(4차 타이밍 기준·5차 출발 창 ≥ 60프레임, 판단 2번 이상).
+- 새 스테이지 `STAGES` 항목 `"icon"`(SpinPlanet.KINDS 키)에 태양·요정 종류가 아직 없다 → T59에서 `KINDS`에 `sun`(필요하면 `sprite`)을 더한다(T57 HANDOFF 지시).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 `get_tree().quit()`(+ q.tscn). 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`(또는 `objects`), 1~30을 bash `&`로 동시에(전체 수십 초). 끝나면 `_tmp` 지운다.
+- **스크린샷용 임시 씬:** `GameState.replay_mode = true` → 스테이지 instantiate, `launch_frame`·`items` 넣고 add_child → `frame`이 원하는 값이 될 때까지 기다려 `get_tree().paused = true`. 첫 캡처가 이르면 다시 찍는다.
+- GDScript: `for e in [배열]`의 e로 `:=` 추론하면 파스 에러 → `for e: float in ...`.
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - [T56] `assets/svg/ui/item_fuel_boost.svg` — 연료 1.5배 아이템 아이콘(주황 배지 + 연료 탱크)
+- [T58] `assets/svg/space/sun.svg` — 태양 몸체(코로나·홍염은 코드, `docs/screenshots/T58-sun-flare.png`)
+- [T58] `assets/svg/planets/sprite.svg` — 붉은 요정 행성(부채꼴 번개 영역은 코드, `docs/screenshots/T58-sprite.png`)
+- [T58] `assets/svg/space/plasma_storm.svg` — 플라즈마 폭풍 소용돌이(`docs/screenshots/T58-storm.png`)
 - [T56] `assets/svg/ui/item_shield.svg` — 보호막 아이템 아이콘(페리윙클 배지 + 우주선 + 금 간 고리). 보호막 고리·깨짐 연출(`ShieldBubble.gd`, `docs/screenshots/T56-shield-break.png`)도 함께 봐 주세요
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개(`wormhole_amber`, 아이템 아이콘 5종, `pulsar`, `reflector`, `charger`·`charger_empty`, `frost`·`blaze`, `magnet`, `gas_cloud`)는 2026-12-08 사람이 전부 승인
 

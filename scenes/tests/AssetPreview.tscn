@@ -32,6 +32,9 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/blaze.svg" id="t30_blaze"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/magnet.svg" id="t42_magnet"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/gas_cloud.svg" id="t42_cloud"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/sun.svg" id="t58_sun"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/sprite.svg" id="t58_sprite"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/plasma_storm.svg" id="t58_storm"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -193,3 +196,18 @@ texture = ExtResource("t42_magnet")
 position = Vector2(1010, 420)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("t42_cloud")
+
+[node name="sun" type="Sprite2D" parent="."]
+position = Vector2(300, 236)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("t58_sun")
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(620, 236)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("t58_sprite")
+
+[node name="plasma_storm" type="Sprite2D" parent="."]
+position = Vector2(780, 236)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("t58_storm")
