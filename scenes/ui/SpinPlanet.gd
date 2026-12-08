@@ -19,6 +19,7 @@ const KINDS := {
 	"pulsar": [Color("#CFE3FF"), Color("#6AA8FF"), 4],
 	"cloud": [Color("#B8A6D8"), Color("#6B5A8A"), 2],
 	"blackhole": [Color("#000000"), Color("#000000"), 3],
+	"sun": [Color("#FFD45C"), Color("#F07A28"), 1],
 }
 
 var kind := "rocky"
@@ -35,7 +36,7 @@ func _init(k := "rocky", px := 32.0, seed := 0.0) -> void:
 	m.set_shader_parameter("c_base", d[0])
 	m.set_shader_parameter("c_band", d[1])
 	m.set_shader_parameter("style", d[2])
-	m.set_shader_parameter("c_rim", Color("#B57BFF") if kind == "blackhole" else UiKit.C_PERI)
+	m.set_shader_parameter("c_rim", Color("#B57BFF") if kind == "blackhole" else (Color("#FFB347") if kind == "sun" else UiKit.C_PERI))
 	m.set_shader_parameter("seed", seed)
 	material = m
 	set_spin(0.18)
