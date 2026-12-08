@@ -5,7 +5,7 @@ $LoopModel        = "claude-opus-5-5"
 
 # Max agent turns per round. Tune after reading the first logs:
 # too low -> rounds get cut mid-task; too high -> runaway rounds.
-$LoopMaxTurns     = 120
+$LoopMaxTurns     = 150
 
 # Hard spend cap per round in USD (0 = no cap).
 $LoopMaxBudgetUsd = 15
