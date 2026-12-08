@@ -79,17 +79,7 @@
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
-- [T18] `assets/svg/space/wormhole_amber.svg` — Stage 10 두 번째 웜홀 쌍(주황, `wormhole.svg`와 같은 모양). 빨강은 "들어가면 실패"가 그림으로 드러나 피했다
-- [T20] `assets/svg/ui/item_gravity_up.svg`, `item_gravity_down.svg` — 아이템 아이콘(HUD 아이템 바 버튼·걸린 천체 옆). 원형 배지 + 행성 + 안쪽(강화, 주황)·바깥쪽(약화, 하늘색) 화살표
-- [T23] `assets/svg/space/pulsar.svg` — 펄서(흰-파랑 코어 + 위아래 빔). 영향권 링(켜짐 실선 맥동 / 꺼짐 흐린 점선)은 코드
-- [T23] `assets/svg/space/reflector.svg` — 반사판(금속 막대, 가로로 늘림)
-- [T23] `assets/svg/space/charger.svg`, `charger_empty.svg` — 충전 정거장 찬(주황 번개)/빈(회색)
-- [T29] `assets/svg/ui/item_gravity_off.svg`, `item_gravity_invert.svg` — 아이템 아이콘(제거: 회색 배지 + 사선, 역중력: 분홍 배지 + 뻗어 나가는 화살표). 색은 `GameState.ITEMS`
-- [T30] `assets/svg/planets/frost.svg`, `blaze.svg` — 얼음·화염 능력 행성(`Planet_Frost`·`Planet_Blaze`). frost = 눈송이 마크 + 결정 면, blaze = 밝게 빛나는 띠 + 불꽃 혀. 영역 링·결정·불씨는 코드
-- [T36] `assets/svg/ui/item_ability_off.svg` — 능력 무효 아이템 아이콘(라임 배지 + 행성 + 눈송이·불꽃 + 사선). 색은 `GameState.ITEMS`
-- [T42] `assets/svg/planets/magnet.svg` — 자기장 행성(`Planet_Magnet`). 남색 금속 몸체 + 붉은·파란 극 + 노란 자기력선. 영역의 도는 화살 호·전기 불꽃은 코드
-- [T42] `assets/svg/space/gas_cloud.svg` — 가스 구름(`GasCloud`). 가장자리가 투명으로 사라지는 보라-회색 안개 덩어리. 흐르는 안개는 코드
-- (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인
+- (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개(`wormhole_amber`, 아이템 아이콘 5종, `pulsar`, `reflector`, `charger`·`charger_empty`, `frost`·`blaze`, `magnet`, `gas_cloud`)는 2026-12-08 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
 - [사람 2026-12-04] Stage 9 "두 달"이 어렵다(출발 창 1.1초 + 누르는 길이 여유 0.15~0.2초). 추천안: 연료를 줄여 "맞는 때 출발 + 꾹"으로 깨지게, 창을 2초 안팎·1.5~2초 폭으로. 사람이 3차 뒤로 미룸 — 3차 중에는 하지 않는다. → T39(2026-12-06)에서 처리(창 1.98초, 끝까지 꾹 WIN).
