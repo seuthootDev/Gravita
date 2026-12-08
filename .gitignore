@@ -7,3 +7,6 @@ __pycache__/
 
 # brainstorm mockups (visual companion)
 .superpowers/
+
+# 녹화 영상
+exports/
