@@ -20,6 +20,7 @@ const KINDS := {
 	"cloud": [Color("#B8A6D8"), Color("#6B5A8A"), 2],
 	"blackhole": [Color("#000000"), Color("#000000"), 3],
 	"sun": [Color("#FFD45C"), Color("#F07A28"), 1],
+	"sprite": [Color("#E0425E"), Color("#6E0F26"), 0],
 }
 
 var kind := "rocky"

@@ -15,7 +15,7 @@ const SLOT_COUNT := 40
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
 	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "마지막 항로",
-	"태양 스침", "", "", "", "", "", "", "", "", ""]
+	"태양 스침", "번개 아래 급유", "", "", "", "", "", "", "", ""]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -61,6 +61,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage29", "icon": "blackhole", "name": "Stage 29 — 늦춰야 감긴다", "path": "res://scenes/stages/stage29/Stage29.tscn"},
 	{"id": "stage30", "icon": "magnet", "name": "Stage 30 — 마지막 항로", "path": "res://scenes/stages/stage30/Stage30.tscn"},
 	{"id": "stage31", "icon": "sun", "name": "Stage 31 — 태양 스침", "path": "res://scenes/stages/stage31/Stage31.tscn"},
+	{"id": "stage32", "icon": "sprite", "name": "Stage 32 — 번개 아래 급유", "path": "res://scenes/stages/stage32/Stage32.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
