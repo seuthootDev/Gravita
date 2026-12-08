@@ -14,7 +14,7 @@ const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 const SLOT_COUNT := 30
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
-	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "", ""]
+	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "마지막 항로"]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -55,6 +55,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage27", "name": "Stage 27 — 남겨 둔 연료", "path": "res://scenes/stages/stage27/Stage27.tscn"},
 	{"id": "stage28", "name": "Stage 28 — 안개 너머 지름길", "path": "res://scenes/stages/stage28/Stage28.tscn"},
 	{"id": "stage29", "name": "Stage 29 — 늦춰야 감긴다", "path": "res://scenes/stages/stage29/Stage29.tscn"},
+	{"id": "stage30", "name": "Stage 30 — 마지막 항로", "path": "res://scenes/stages/stage30/Stage30.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
