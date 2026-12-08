@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T73. 50칸 + 선택 화면 5페이지 (6차 목표 T73~T88, PLAN "6차 목표" 절)
+**다음 태스크:** T74. 바람대: 직선(STEVE)·원형(금성) 🔍 (6차 목표 T73~T88, PLAN "6차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -83,7 +83,7 @@
 - [x] T70. Stage 40 — 하늘길 끝 (큰 맵: 위로 출발해 초록 커튼에 휘어 은하수 길 → 화산 행성을 한 바퀴 돌아 반사판에 튕김 → 돌아오는 길에 0.25~0.45초 밀어 행성을 감아 Goal, 꾹 = 지나침, 별 = 조금 더 밀어 크게 돌기, 지름길 = 행성 역중력으로 밀지 않고 Goal, 보상 강화·역중력·제거 1 → 엔딩) — 2026-12-09
 - [x] T71. Stage 41~50 아이디어 문서 (단원 8 바람대 · 단원 9 번개 제트 셋, 41부터 지름길 10개 중 5개를 배치 탐색 첫 단계에, 피날레는 ❓) — 2026-12-09
 - [x] T72. 5차 마감 QA 🔍 — 2026-12-09
-- [ ] T73. 50칸 + 선택 화면 5페이지 🔍
+- [x] T73. 50칸 + 선택 화면 5페이지 🔍 — 2026-12-09
 - [ ] T74. 바람대: 직선(STEVE)·원형(금성) 🔍
 - [ ] T75. Stage 41 — 직선 바람 입문
 - [ ] T76. Stage 42 — 원형 바람 입문
@@ -101,12 +101,14 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T72 5차 마감 QA 완료 → 상태 DONE + `loop/STOP`.** 코드 변경 없음. 결과·사람 확인 목록 = `docs/tasks/T72-qa.md`.
-- 리플레이 1~40 + objects(52개) 모두 `DONE ... =true`(기본·별·IDLE·결정성·지름길 아이템 33·39·40), FlowRunner `ok=true`(Stage 40 → 엔딩 → 보상).
-- **사람이 할 일:** T72 문서의 사람 확인 목록(31~40 플레이, 지름길 3개 ❓ 추천 (가) 인정, 41~50 ❓ 2개, 에셋 선택 대기 6개). 답은 INBOX로, 6차 계획은 사람 세션이 PLAN에 넣는다.
-- **헤드리스 리플레이(다음 QA):** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. **`--headless --fixed-fps 60`을 꼭 붙인다**(실시간 동기를 끔 — 없으면 objects의 TIMEOUT 7200 검사 때문에 8분, 붙이면 35초. 결과 프레임은 같다). 스테이지 20개씩 `xargs -P 5`로 나눠 명령 하나 5분 안에. 끝나면 `_tmp` 지운다.
-- **스크린샷용 임시 씬:** 선택 화면 페이지 = `StageSelect.tscn` instantiate 뒤 `set_page(n)`. 스테이지 준비 단계는 `project_run(custom, 스테이지 씬, autosave=false)`. tool-results blob png를 `docs/screenshots/`로 복사.
-- 에디터 `logs_read(editor)`의 `AbilityPlanet.gd:214` 파스 에러 1줄은 T58 때 고친 옛 줄(버퍼가 남은 것, 지금 코드 정상).
+- **2026-12-09 T73 완료**(`docs/tasks/T73-units89.md`): `SLOT_COUNT` 50, `UNITS` 8(41~45 "바람의 길")·9(46~50 "번개의 탑"), 선택 화면 5페이지 + `UNIT_SHAPES` 8(완만한 띠)·9(번개 지그재그). 엔딩 = Stage 50 뒤, Stage 40 클리어 = "스테이지 선택" → 5페이지.
+- `SLOT_NAMES` 40번째가 빈칸이었다(T70 누락) → "하늘길 끝"으로 채움. **새 스테이지마다 `SLOT_NAMES` 빈 이름을 꼭 채운다**(T53에 이어 2회째 → PROMPT ③-18 + checks.sh C12로 올림).
+- 다음 T74: 바람대 직선·원형(PLAN T74, 아이디어 문서 `docs/superpowers/specs/2026-12-09-stage41-50-ideas.md` 1절). 새 SVG `venus_wind.svg` → 에셋 선택 대기에 올린다(승인 기다리지 않음).
+- checks.sh C8은 1~50(41~45 = T75~T79, 46~49 = T81~T84, 50 = T86).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. 20개씩 `xargs -P 5`(1~20 9초, 21~40+objects 43초). 끝나면 `_tmp` 지운다.
+- FlowRunner 페이지 검사는 E를 누른 횟수로 페이지를 맞춘다 — 페이지를 더 늘리면 "마지막 페이지에서 E 무시" 검사를 맨 끝 페이지로 옮긴다.
+- 스크린샷: 선택 화면 페이지 = FlowRunner 끝 화면(진행도로 연 페이지) 또는 `set_page(n)`. 스테이지 준비 단계는 `project_run(custom, 스테이지 씬, autosave=false)`.
+- 에디터 `logs_read(editor)`의 `AbilityPlanet.gd:214` 파스 에러 1줄은 옛 버퍼(지금 코드 정상).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)

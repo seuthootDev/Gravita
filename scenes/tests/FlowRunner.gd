@@ -166,7 +166,7 @@ func _check_select_pages() -> void:
 	var t3: String = sel._unit_label.text
 	_check("select: E E -> page 3 (unit 4 · 21-25, unit 5 · 26-30)", sel.page == 2
 		and t3.contains("단원 4") and t3.contains("단원 5") and cells[20].visible and cells[29].visible and not cells[19].visible)
-	for k in [KEY_E, KEY_E]:
+	for k in [KEY_E]:
 		_key(k, true)
 		_key(k, false)
 		await get_tree().process_frame
@@ -174,7 +174,7 @@ func _check_select_pages() -> void:
 	var t: String = sel._unit_label.text
 	print("[FLOW] select page 4 title: %s" % t)
 	# T73: 4페이지(단원 6·7)는 이제 다 만든 칸(dev_unlock_all은 FlowRunner가 끔 → 진행도 없으면 잠김, 활성 여부는 안 본다).
-	_check("select: E E -> page 4 (unit 6 · 31-35, unit 7 · 36-40)", sel.page == 3
+	_check("select: E -> page 4 (unit 6 · 31-35, unit 7 · 36-40)", sel.page == 3
 		and t.contains("단원 6") and t.contains("단원 7") and cells[30].visible and cells[39].visible and not cells[29].visible)
 	# T73: 5페이지(단원 8·9, 칸 41~50 = 준비 중), 마지막 페이지에서 E는 그대로.
 	for k in [KEY_E, KEY_E]:

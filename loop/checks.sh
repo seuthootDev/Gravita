@@ -117,5 +117,18 @@ if [ -d .godot/imported ]; then
   else pass "all SVGs imported and up to date"; fi
 fi
 
+# C12 — (T73) every built stage (GameState.STAGES id) has a non-empty SLOT_NAMES entry. why: slot 29 (T52)
+# and slot 40 (T70) shipped with a blank name on the select screen; nobody noticed until a later round.
+names=$(awk '/^const SLOT_NAMES/{f=1} f{print} f&&/\]$/{exit}' scenes/core/GameState.gd | grep -o '"[^"]*"' | tr '
+' '|')
+blank=""
+for n in $(grep -oE '\{"id": "stage[0-9]+"' scenes/core/GameState.gd | grep -oE '[0-9]+'); do
+  nm=$(echo "$names" | cut -d'|' -f"$n")
+  [ "$nm" = '""' ] || [ -z "$nm" ] && blank="$blank stage$n"
+done
+if [ -n "$blank" ]; then
+  bad "built stage with blank SLOT_NAMES:$blank" "fill the slot name when adding a stage to STAGES"
+else pass "every built stage has a slot name"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
