@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** BLOCKED: Godot 에디터 미연결 (godot-ai MCP ECONNREFUSED, 2026-12-08 3회 재시도) — 사람이 에디터를 켜고 loop/STOP을 지운 뒤 T56부터 재개  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** T56. 아이템 개편: 우주선 아이템 2종 + 시뮬 아이템 + 보상 표 🔍 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절)
 
 ## 태스크 체크리스트
