@@ -156,7 +156,7 @@ func _continue_index() -> int:
 		var id := GameState.slot_id(i)
 		if GameState.stage_index(id) >= 0 and not GameState.is_cleared(id):
 			return i
-	return GameState.stage_index(GameState.STAGES[-1].id)
+	return GameState.slot_of(GameState.STAGES[-1].id)
 
 
 func _on_continue(i: int) -> void:

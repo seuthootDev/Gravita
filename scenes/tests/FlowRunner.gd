@@ -105,10 +105,10 @@ func _ready() -> void:
 	if not GameState.is_final_stage(last_id):
 		btn.pressed.emit()
 		var sel := await _wait_scene("StageSelect")
-		var want_page := floori((GameState.stage_index(last_id) + 1) / 10.0)
+		var want_page := floori((GameState.slot_of(last_id) + 1) / 10.0)
 		print("[FLOW] select after %s clear: page=%d" % [last_id, sel.page])
 		_check("select after %s clear opens page %d" % [last_id, want_page + 1], sel.page == want_page
-			and sel._cells[GameState.stage_index(last_id) + 1].visible)
+			and sel._cells[GameState.slot_of(last_id) + 1].visible)
 	GameState.goto_ending()
 	_check("ending reached", await _wait_scene("Ending") != null)
 	_check_unit_rewards()

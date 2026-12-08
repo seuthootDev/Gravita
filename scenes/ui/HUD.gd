@@ -104,7 +104,7 @@ func _build_hud() -> void:
 	add_child(box)
 
 	var sid0 := str(_stage.get("stage_id")) if _stage else ""
-	var slot := GameState.stage_index(sid0)
+	var slot := GameState.slot_of(sid0)
 	var caps := UiKit.caps_label(("UNIT %02d · STAGE %02d" % [GameState.unit_of(slot), slot + 1]) if slot >= 0 else "TEST", 10, UiKit.C_MUTED)
 	caps.add_theme_color_override("font_outline_color", C_INK)
 	caps.add_theme_constant_override("outline_size", 4)

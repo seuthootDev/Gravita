@@ -163,6 +163,13 @@ func slot_id(i: int) -> String:
 	return "stage%d" % (i + 1)
 
 
+## 만든 스테이지 id의 칸 번호(0부터). STAGES 목록 위치가 아니다(T66: 35를 건너뛰어 36이 목록 35번째). 없으면 -1.
+func slot_of(id: String) -> int:
+	if stage_index(id) < 0 or not id.begins_with("stage"):
+		return -1
+	return id.trim_prefix("stage").to_int() - 1
+
+
 ## 칸 i가 열렸는가: 첫 칸이거나 앞 칸을 클리어했다. (스테이지가 만들어졌는지와 무관)
 func is_slot_unlocked(i: int) -> bool:
 	return dev_unlock_all or i == 0 or is_cleared(slot_id(i - 1))

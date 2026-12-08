@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T66. Stage 36 — 은하수 길 입문 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절 T66~T70. T63은 사람 결정 대기로 건너뜀)
+**다음 태스크:** T67. Stage 37 — 지자기 폭풍 입문 (5차 목표 T56~T72, PLAN "5차 목표 태스크" 절 T66~T70. T63은 사람 결정 대기로 건너뜀)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -76,7 +76,7 @@
 - [ ] T63. Stage 35 — 단원 6 마무리 (큰 맵) ⏸ 사람 결정 대기
 - [x] T64. 은하수 길 (레일 이동) 🔍 — 2026-12-09
 - [x] T65. 지자기 폭풍 + 오로라 🔍 — 2026-12-09
-- [ ] T66. Stage 36 — 은하수 길 입문
+- [x] T66. Stage 36 — 은하수 건널목 (셋씩 무리 소행성 흐름이 길을 두 번 건넘: 틈에 타고 길 위에서 밀어 둘째 무리를 앞지름, 늦게 탈수록 더 밀기, 별 = 일찍 타서 덜 밀기) — 2026-12-09
 - [ ] T67. Stage 37 — 지자기 폭풍 입문
 - [ ] T68. Stage 38 — 길에서 내린 방향 → 지자기 폭풍 (큰 맵)
 - [ ] T69. Stage 39 — 블랙홀 근점 점화
@@ -85,15 +85,16 @@
 - [ ] T72. 5차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T65 완료(지자기 폭풍 + 오로라, `docs/tasks/T65-geostorm.md`).** `GeoStorm`(원 영역, 자기장과 같은 `MAG_TURN` 회전, 방향이 `flip_seconds`마다 뒤집힘: 초록 시계 / 보라 반시계, 림 화살촉·남은 초 점) + `decor = true` 오로라 띠 장식. StageBase `_apply_abilities`가 자기장 turn에 합산. 시뮬 `sim16`(`geo=[dict(p,r,flip,phase,item)]`) = 엔진 OBJ 6줄 첫 시도 일치(`t65.py`). 새 SVG 없음.
-- **다음 = T66 Stage 36 은하수 길 입문**(PLAN T66, 아이디어 7절 "지나가는 소행성 틈에 맞춰 탄다"). `t64.py` 배치가 출발점(그대로 타기 = 충돌 / 길 위에서 밀기 / 늦게 출발). 판단 2번 이상·출발 창 ≥ 60프레임·별 ≥ 20, 입문이라 지름길 없음. 시뮬 `sim16`(레일 포함). 단원 7 배경에 `GeoStorm decor` 오로라를 장식으로 써도 된다(Goal·위험물 위는 피함). `GameState.STAGES`에 `icon`, `SLOT_NAMES` 36번째 이름.
+- **2026-12-09 T66 완료(Stage 36 은하수 건널목, `docs/stages/stage36.md`).** 소행성 18개(6무리 × 3, y=318, 75.4px/s)가 길을 두 번 건넌다: 첫 건널목 = 출발 때, 둘째 = 길 위 속력. 출발 창 88·별 창 38(연속 10)·기본 83%·별 25%. 엔진 = `sim16` 첫 시도 일치(저장 3 + 경계 7).
+- **고친 버그:** `STAGES`에 35가 없어 목록 위치 ≠ 칸 번호 → HUD 머리글이 "STAGE 35"로 나옴. `GameState.slot_of(id)`(id 숫자)를 HUD·StartScreen 이어하기·FlowRunner 페이지 검사에 씀. 칸 번호가 필요하면 `stage_index` 말고 `slot_of`.
+- **다음 = T67 Stage 37 지자기 폭풍 입문**(PLAN T67 "커튼이 초록일 때 들어간다"). `t65.py` 배치가 출발점, 시뮬 `sim16`(`geo`). 뒤집힘이 영역 통과 중에 오면 결과가 예민하다(BACKLOG [T65]) → 통과 < 반주기로 거른다. 판단 2번 이상·출발 창 ≥ 60·별 ≥ 20, 입문이라 지름길 없음. `STAGES`에 `icon`, `SLOT_NAMES` 37번째.
 - **T63(⏸)** 답이 INBOX에 오면 그것을 최우선으로. 35 첫 클리어 보상도 그때. 지름길은 35·38·39·40에서 3개(기존 5종 2개 이상) 남음.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`. `seq 1 34 | xargs -P 4 -I{} sh -c 'timeout 120 "$G" --headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage{} | grep DONE'` = 18초. `-- objects` = OBJ만. 끝나면 `_tmp` 지운다.
-- **스크린샷용 임시 씬:** `_tmp/shot.gd`(replay_mode, 씬 instantiate, `launch_frame`·`items` 넣기) + `_physics_process`에서 `st.frame >= N`이면 `st.process_mode = DISABLED`. 상수를 바꿔 가며 다시 실행. `editor_screenshot(game)` 첫 호출은 자주 시간 초과 → 한 번 더. 찍은 PNG는 tool-results 경로에서 `docs/screenshots`로 복사.
+- **배치 요령(T66):** 오른쪽 아래(x≈570~1128, y≈485~630)는 준비 단계 아이템 바·SHIP 패널·출발 버튼, 왼쪽 아래(y≈590)는 조작 안내 → Goal·별을 두지 않는다. 물리가 거울 대칭이면 뒤집어 옮겨도 표가 같다.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`. `(seq 1 34; echo 36) | xargs -P 4 -I{} sh -c '… -- stage{} | grep DONE'` ≈ 19초, OBJ는 `-- objects`(따로, `stage` 접두사 없이). 끝나면 `_tmp` 지운다.
+- **스크린샷용 임시 씬:** `_tmp/shot.gd`(replay_mode, 씬 instantiate) + `_physics_process`에서 `st.frame >= N`이면 `st.process_mode = DISABLED`. 실행 직후 첫 스크린샷은 아직 출발 전일 수 있다 → 몇 초 뒤 다시 찍는다. `editor_screenshot(game)` 첫 호출은 자주 시간 초과 → 한 번 더.
 - **새 스크립트를 파일로 만들면** `.uid`가 안 생긴다 → `filesystem_manage(reimport)`로 스캔시켜 `.uid`를 만들고 함께 커밋.
-- **탐색 도구:** 31~ `sim14`/36~ `sim15`/37~ `sim16`. 프레임: WIN = fr, 몸·폭풍·소행성 = fr + 1, MAP_OUT·HEAT·CORONA = fr − 1. 큰 맵 Goal 칸 루프는 벡터화(`t63g.evaluate`).
-- **함정(T60~T62):** 탱크가 아주 작으면 둘째 추진이 늘 꾹 = WIN. 연료는 WIN 길이 끝 근처로 맞춰야 저장 해법 70~95%. 등급 중력은 영향권에서 잘려 우물이 얕다.
-- 아이템: 보호막은 코로나·폭풍·길 위 소행성을 막는다. 능력 무효는 요정 급유·지자기 폭풍까지 끈다. T72 사람 확인 목록은 BACKLOG [T59]~[T65].
+- **탐색 도구:** 31~ `sim14`/36~ `sim15`/37~ `sim16`. 프레임: WIN = fr, 몸·폭풍·소행성 = fr + 1, MAP_OUT·HEAT·CORONA = fr − 1. 레일 스테이지 순서는 stage36.md "다음 스테이지가 알아야 할 것".
+- 아이템: 보호막은 코로나·폭풍·길 위 소행성을 막는다(36에서 출발 창이 2배 → T72 확인). 능력 무효는 요정 급유·지자기 폭풍까지 끈다. T72 사람 확인 목록은 BACKLOG [T59]~[T66].
 - GDScript: `for e in [배열]`의 e로 `:=` 추론하면 파스 에러 → `for e: float in ...`. 탐색 명령은 5분 안(`timeout 290`, 4병렬). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -160,3 +161,5 @@
 - [T62] Stage 34는 지름길이 없다(기존 아이템 모두 WIN 0 또는 줄어듦, 연료 1.5배는 급유 없이 바로 떠나는 창을 더함). 출발 때가 결과를 안 바꾼다(모두 정지). 판단 ③ 둘째 길이 폭이 A2마다 약 9프레임(0.15초)이고 떠나는 때에 따라 옮겨 간다. T72 사람 확인 목록에 "Stage 34 떠나는 때에 맞춰 얼마나 밀지 감이 오는지 · 첫 추진(0.2~0.47초)이 읽히는지".
 - [T64] 은하수 길 위에서는 밀기만 되고(줄이기 없음) 반사판·정거장·능력 영역(열 포함)이 멈춘다. 레일은 한 판 한 번 탄다. T72 사람 확인 목록에 "길 위에서 밀어 소행성을 앞지르는 게 읽히는지 · 흐르는 별 점과 출구 화살촉으로 방향이 보이는지".
 - [T65] 지자기 폭풍 보라(반시계) 커튼은 어두운 배경에서 초록보다 옅다(림·화살촉은 또렷). 뒤집힘이 영역 통과 중에 오면 휨이 반쯤 상쇄돼 결과가 예민하다 → 37 탐색에서 거른다. T72 사람 확인 목록에 "커튼 색·화살촉·점(3·2·1)으로 지금 방향과 다음 뒤집힘이 읽히는지".
+- [T66] Stage 36은 보호막이 무리 하나를 통과시켜 출발 창이 88 → 약 160프레임(2배, 지름길 정의에 맞음)이 된다. 입문(36)에는 지름길을 넣지 않기로 했지만 보호막은 소행성 스테이지에서 늘 이렇다(31·33과 같음). 끝까지 꾹이 창의 95%에서 WIN이라 판단 ②는 "충분히 밀기"(덜 밀면 둘째 무리)로 읽힌다. T72 사람 확인 목록에 "Stage 36 둘째 무리를 앞지르려 미는 게 읽히는지 · 꾹만 해도 되는 게 너무 쉬운지 · 보호막".
+- [T66] `GameState.STAGES` 목록 위치 = 칸 번호라는 가정이 35를 건너뛰며 깨졌다(HUD 머리글·이어하기·FlowRunner를 `slot_of`로 고침). `is_unlocked`(목록 앞 항목 클리어)·`has_next_stage`/`goto_next_stage`(34 → 36으로 건너뜀)는 목록 기준 그대로 둠 — 35를 만들면 저절로 맞는다.
