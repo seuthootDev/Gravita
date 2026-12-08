@@ -69,6 +69,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage37", "icon": "toxic", "name": "Stage 37 — 초록 커튼", "path": "res://scenes/stages/stage37/Stage37.tscn"},
 	{"id": "stage38", "icon": "ice", "name": "Stage 38 — 보라에 떠나기", "path": "res://scenes/stages/stage38/Stage38.tscn"},
 	{"id": "stage39", "icon": "blackhole", "name": "Stage 39 — 근점 점화", "path": "res://scenes/stages/stage39/Stage39.tscn"},
+	{"id": "stage40", "icon": "volcanic", "name": "Stage 40 — 하늘길 끝", "path": "res://scenes/stages/stage40/Stage40.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
@@ -118,6 +119,8 @@ const UNIT_REWARDS := {
 	"stage30": {"gravity_up": 1, "gravity_down": 1, "gravity_off": 1, "gravity_invert": 1, "ability_off": 1},
 	# T63: 33 지름길이 쓴 강화 보충 + 38~40 지름길 예산(아이디어 문서 0절 약화 2·무효 1). docs/stages/stage35.md
 	"stage35": {"gravity_up": 1, "gravity_down": 2, "ability_off": 1},
+	# T70: 단원 7 지름길이 쓴 종류 보충(39 블랙홀 강화, 40 행성 역중력) + 제거 1(아이디어 문서 0절). docs/stages/stage40.md
+	"stage40": {"gravity_up": 1, "gravity_invert": 1, "gravity_off": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
