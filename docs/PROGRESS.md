@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T75. Stage 41 — 직선 바람 입문 (6차 목표 T73~T88, PLAN "6차 목표" 절)
+**다음 태스크:** T76. Stage 42 — 원형 바람 입문 (6차 목표 T73~T88, PLAN "6차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -85,7 +85,7 @@
 - [x] T72. 5차 마감 QA 🔍 — 2026-12-09
 - [x] T73. 50칸 + 선택 화면 5페이지 🔍 — 2026-12-09
 - [x] T74. 바람대: 직선(STEVE)·원형(금성) 🔍 — 2026-12-09
-- [ ] T75. Stage 41 — 직선 바람 입문
+- [x] T75. Stage 41 — 바람 타기 (오른쪽 위로 부는 띠가 우주선을 들어 올려 Medium 행성을 넘게 함 → 띠 안·나온 뒤 밀기 시작(띠 전에 밀면 행성 충돌), 행성에 휘는 만큼 밀기, 별 = 조금 더 밀어 높게 넘기, 지름길 없음) — 2026-12-09
 - [ ] T76. Stage 42 — 원형 바람 입문
 - [ ] T77. Stage 43 — 맞바람 제동
 - [ ] T78. Stage 44 — 바람 + 이전 단원
@@ -101,13 +101,12 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T74 완료**(`docs/tasks/T74-wind.md`): 직선 바람 띠 `WindBelt`(바람 = 노드 로컬 +x, `rotation`으로 방향, `size` x = 길이) + 원형 = `Planet_Venus`(`AbilityPlanet` WIND, `spin`). 가속 120, 연료 안 씀, **중력과 같은 자리(적분 전)에서 더해 상한 그대로**. 둘 다 능력 무효 대상, 중력 아이템은 바람에 안 곱함.
-- 시뮬 = `tools/stage_sim/sim17.py`(`wind=[dict(p, size, ang, acc, item)]`, `planets` 항목 `ab='wind', spin`, 출력 `wind_f`). 테스트 표 `t74.py` = OBJ 9줄 일치. 41~는 sim17로 탐색.
-- 다음 T75 = Stage 41 직선 바람 입문(PLAN T75, 아이디어 문서 4절 표 41: "바람을 타면 연료가 모자란 거리를 건넌다", 지름길 없음). 41칸 이름(`SLOT_NAMES`)·`icon`을 같은 바퀴에 채운다(③-18, C12).
-- **테스트 배치 주의:** 정수 좌표·정수 속력이면 경계·Goal 반경·맵 경계에 딱 닿는 프레임이 생겨 엔진과 1프레임 어긋난다 → 시작 좌표를 1 px 옮기면 풀린다.
-- 바람 받는 중 우주선 효과가 없다(속도 숫자만) — 41 스크린샷에서 안 읽히면 `Ship.show_ability`에 더한다(T74 문서 한계).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `xargs -P 5`(1~40 21초, objects 37초). 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** `_tmp`에 Node 스크립트(`Engine.time_scale = 0.25`, `GameState.replay_mode = true`, 스테이지 instantiate → `launch_frame` 설정 → add_child)로 자동 출발시켜 `project_run(custom, autosave=false)`. 끝나면 지운다.
+- **2026-12-09 T75 완료**(`docs/stages/stage41.md`): Stage 41 "바람 타기" = 우주선 (100,345)·140 → 바람 띠 (470,374) 260×130 −60° → Medium 행성 (833,346) → Goal (1068,324), 별 (1000,230), 연료 1.2. 정지 배치(L 무관), 판단 = A(띠 안·나온 뒤 138~236) · N(휘는 만큼).
+- 다음 T76 = Stage 42 원형 바람 입문(PLAN T76, 아이디어 문서 4절 표 42: 금성형 행성 둘레를 바람 방향으로 돌면 가속, 거슬러 돌면 느려져 붙잡힘, 지름길 없음). 42칸 `SLOT_NAMES`·`icon`을 같은 바퀴에(③-18, C12). 금성 프리팹 = `Planet_Venus`(`spin`), 시뮬 `planets` 항목 `ab='wind', spin`.
+- 탐색 틀 = `tools/stage_sim/t75g.py`(A × N Goal 칸 지도, 제외 칸 2칸 팽창 — 없으면 방치 바늘 칸이 1등) → `t75c.py [map|items|sol A N]`(env `T75` = 배치 json) → `t75star.py`(2분 반). 42는 `rand_lay`만 금성 배치로 바꾸면 된다.
+- 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1) — 바람 띠 스테이지에서도 그대로.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `xargs -P 5`(1~41 + objects 55초). 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** 에디터 실행에서는 `Engine.time_scale`이 안 먹었다(바로 결과 패널). 대신 `_tmp` 씬이 스테이지를 instantiate(`replay_mode`, `launch_frame`) 하고 `_physics_process`에서 `st.frame >= N`이면 `st.process_mode = DISABLED`로 멈춘 뒤 6~7초 기다려 찍는다. `_tmp` 파일은 `filesystem_manage(write_text)`로 써야 에디터가 안다.
 - 에디터 `logs_read(editor)`의 `AbilityPlanet.gd:214` 파스 에러 1줄은 옛 버퍼(지금 코드 정상).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -178,3 +177,4 @@
 - [T70] 지름길 스테이지가 33·39·40 셋뿐이다(PLAN 5차 기준 "10개 중 4개 이상"에 하나 모자람, 기존 5종 지름길 수는 5). 34~38에 넣으려면 그 판 재설계가 필요해 넘김 — T72 사람 확인. Stage 40 역중력 지름길은 추진이 아예 필요 없을 만큼 강하다(방치 WIN). 별은 N 폭 5프레임(약 0.08초)으로 좁다(Goal 곁 칸은 모두 "더 밀기" 가장자리뿐). 내림 직후 1~2프레임 톡 WIN 바늘 245개. T72 사람 확인 목록에 "Stage 40 초록에 떠나야 길에 탄다는 게 읽히는지 · 첫 바퀴를 참고 반사판 쪽에서 민다는 게 읽히는지 · 별 난이도 · 역중력 지름길이 너무 쉬운지".
 - [T72] Stage 40 큰 맵 전체 보기에서 화산 행성 영향권 링 오른쪽 아래가 아이템 바·SHIP 패널 뒤를 지난다(그림만, 확대하면 보임). 사람 플레이에서 거슬리면 행성·반사판을 위로 옮기거나 전체 보기 여백을 늘린다(`docs/screenshots/T72-03-stage40-prep.png`).
 - [T74] 바람에는 HUD 안내·우주선 효과가 없다(화살촉·속도 숫자로만 읽힘). 능력 무효 ItemMark(원)가 띠(사각형) 가장자리를 넘는다(그림만). 6차 마감 QA(T88) 사람 확인 목록에 "바람을 받는 게 보이는지".
+- [T75] Stage 41은 행성 약화를 걸면 띠 전에 밀어도 WIN(A 창 0~138) — 판단 ①이 사라져 입문인데 지름길 모양이 된다(행성 ±30px 9배치 모두 같아 둠, 6차 지름길 수에는 세지 않음). 판단 ②(길이)는 A 170~186에서만 빡빡하고 A 202~ 는 N 11~72로 넓다. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 41 띠 안에서 민다는 게 읽히는지 · 약화로 쉬워지는 게 괜찮은지 · 별(조금 더 밀기)".
