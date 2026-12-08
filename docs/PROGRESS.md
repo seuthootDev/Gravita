@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T49. Stage 26 — 큰 맵 조합 (4차 목표 T38~T55, PLAN "4차 목표" 절)
+**다음 태스크:** T50. Stage 27 — 큰 맵 조합 (4차 목표 T38~T55, PLAN "4차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -59,7 +59,7 @@
 - [x] T46. Stage 24 — 튕겨 넘기 (반사판에 튕겨 반시계 자기장 행성 위를 넘는다) — 2026-12-07
 - [x] T47. Stage 25 — 안개 속 휘기 (구름 안에서 밀고 시계 자기장이 행성 아래 스침 길을 만든다, 단원 4 마무리) — 2026-12-07
 - [x] T48. 큰 맵 카메라 (준비 단계 둘러보기) 🔍 — 2026-12-07
-- [ ] T49. Stage 26 — 큰 맵 조합
+- [x] T49. Stage 26 — 급유 항로 (보통 행성 → 충전 정거장 → 시계 자기장, 첫 큰 맵 1728×756) — 2026-12-08
 - [ ] T50. Stage 27 — 큰 맵 조합
 - [ ] T51. Stage 28 — 큰 맵 조합
 - [ ] T52. Stage 29 — 큰 맵 조합
@@ -68,12 +68,11 @@
 - [ ] T55. 4차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-07 T48 완료:** 큰 맵 카메라 = `StageBase.is_big_map()`(world_bounds > 뷰포트)일 때만 `StageCamera` + `GoalArrow` + `MapEdge`를 코드로 붙임. 작은 맵 1~25는 그대로(리플레이 26개 전부 true, Stage 25 화면 같음). `docs/tasks/T48-bigmap-camera.md`, ARCHITECTURE "큰 맵 카메라(T48)".
-- **다음 T49 Stage 26(첫 큰 맵):** PLAN T49~T53 + 4차 공통 기준 "큰 맵" 항목(오브젝트 3종 이상·두 단원 이상, 끄면 실패 핵심 2종 이상, 맵 안 판단 2번 이상, 비행 ≤ 30초, 영향권 구간 배치, 문서 첫 줄 "이 맵의 여정"). 맵 1728~2304 × 648~972. 탐색은 구간별로 나눠 찾고 이어 붙인다(명령 하나 5분 이내). 시뮬 `sim12`의 `lay['margin']`·맵 크기 인자 확인부터.
-- **큰 맵 배치 주의:** 전체 보기(예: 2304×972 → 0.5배)에서 HUD 왼쪽 위(화면 x<370, y<100)·오른쪽 아래 아이템 바+출발 패널(화면 x>680, y>478)이 맵을 가린다. 화면 좌표 = (세계 − 중심) × 배율 + (576,324). 출발·Goal·별을 그 아래에 두지 않는다. 스크린샷은 전체 보기와 비행 둘 다.
-- **스크린샷:** 임시 씬(`filesystem_manage(write_text)`로 생성)에서 스테이지를 instantiate해 `get_tree().root`에 붙이고 `current_scene` 지정 → `StageCamera.set_view(z, center)`로 원하는 화면, 비행은 `st.input = ThrustInput.replay(sol, L)` 후 N 물리 프레임 뒤 `process_mode = DISABLED`. 첫 `editor_screenshot`은 시간 초과가 잦다 → 다시 찍는다.
-- **헤드리스 리플레이:** ReplayRunner를 상속한 임시 `.gd`(`OS.get_cmdline_user_args()`로 `only_stage`, `await super._ready()` 뒤 quit) → 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp_q.tscn -- stage7`. bash `&` 13개 + 13개(objects 포함) + `wait`(약 3분).
-- **FlowRunner:** T48에서 `_check_big_map`(BigMapTest) 추가, stage3 위상 비교 fps 의존 고침(BACKLOG [T42] 처방) → 한 번에 `ok=true`. `STAGES[-1]`이 stage26이 되면 보상 분기는 안 돈다.
+- **2026-12-08 T49 완료:** Stage 26 "급유 항로" = 끝까지 꾹 → P1이 휘어 정거장 급유 → 자기장 앞 둘째 추진 → 시계 자기장이 Goal로. 끊긴 round 11 작업 트리를 그대로 검증·마감(고친 것 없음). `docs/stages/stage26.md`.
+- **다음 T50 Stage 27:** PLAN T49~T53 + 4차 공통 "큰 맵" 항목. 26과 다른 여정(26 = 정거장 + 자기장, 판단 2번). 다른 조합 후보: 반사판·펄서·얼음/화염·가스 구름·블랙홀·웜홀. 탐색 틀은 `tools/stage_sim/t49*.py`(구간별: `t49a` 구간 1 → `t49b` 구간 2 → `t49sweep`/`t49row` → `t49c` 최종표) 복사해서 시작.
+- **큰 맵 배치 주의:** 전체 보기에서 HUD 왼쪽 위(화면 x<370, y<100)·오른쪽 아래 아이템 바+출발 패널(화면 x>680, y>478)이 맵을 가린다. 화면 좌표 = (세계 − 중심) × 배율 + (576,324). 영향권 링이 맵 경계 밖으로 나가지 않게 두면 더 깔끔(26은 P1 링이 아래로 28px 나감, 그대로 둠).
+- **헤드리스 리플레이(빠름, 스테이지 하나 약 2초):** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage = OS.get_cmdline_user_args()[0]`, `hold_frames = 0`, `await super._ready()` 뒤 quit. 필수성은 같은 파일에서 `_run(path, false, {"thrust","launch_frame","remove"|"ability_off"})`. 실행: 콘솔 exe `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- stage7`. 1~25+objects를 bash `&` 26개 + `wait`로 동시에 돌려도 수십 초. 끝나면 `_tmp` 지운다.
+- **스크린샷:** 전체 보기는 스테이지 씬을 `project_run(custom, autosave=false)`. 비행은 `_tmp/shot.gd`(`filesystem_manage(write_text)`로 생성): 스테이지 instantiate → root에 deferred add → `current_scene` 지정 → `st.input = ThrustInput.replay(sol, lf)` → `st.frame >= N`에서 `process_mode = DISABLED`. 실시간으로 돌므로 몇 초 기다렸다 다시 찍는다.
 - 진행도 파일은 FlowRunner 시험 상태(사람 플레이 전 지운다, T55 확인 목록). Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)

@@ -145,6 +145,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - T45 Stage 23(가스 구름 입문, 정지 배치): `t45r <seed> <초>`(출발 + 보통 행성 + 방치 궤적의 영향권 구간 위 구름 무작위 + 칸 지도 2칸 팽창, 좋은 칸 = 구름 밖 결정 계획 0) → `t45g`(1프레임 정밀: `D` = 시작 또는 손 떼기(끝까지 꾹 제외)가 구름 안, noD WIN 0이어야 함) → `t45plot` → `t45goal`(Goal 자리 훑기, noD 0) → `t31star`(별) → `t45c`(최종 검사).
   - T46 Stage 24(자기장 + 반사판, 정지 배치): `t46r <seed> <초> <refl|ch>`(t34r 생성을 자기장으로, `score` = 행성 제거(중력·자기장 끔)·판 끔·자기장 끔으로 못 닿고 끝까지 꾹 아닌 WIN 70%+ 수) → `t46g`(A × N 표: 켬/자기장 끔/판 끔/제거/중력 끔) → `t34goal … brake`(Goal 훑기) → `t46plot`(궤적 + 판) → `t46star`(별, 끝까지 꾹 A 20% 미만) → `t46c`(최종 검사).
   - T47 Stage 25(자기장 + 구름, 정지 배치): `t47r <seed> <초>`(`t45r.cells` 칸 지도 + noD 0 + 행성 제거·중력 끔 못 닿음 + 자기장 끔 닿음 10% 이하) → `t47g`(1프레임 정밀: WIN·noD·자기장 끔·제거·중력 끔·별) → `t45plot`(궤적) → `t47star <기본 N> [frac]`(별 WIN이 기본의 frac 이하) → `t47c`(최종 검사).
+  - T49 Stage 26(첫 큰 맵, 두 구간 이어 붙이기): `t49lib`(24px 래스터) · `t49a <seed> <초>`(구간 1: 출발 + P1 + 정거장 자리) → `t49b "<구간1>" <seed> <초>`(구간 2: 자기장 행성 + Goal 칸) → `t49goal`·`t49sweep`·`t49row`(A × d 창) · `t49g`·`t49pos`·`t49star2`(별) → `t49c`(최종 검사·표).
   - 이동체 타이밍 스테이지(T15~): `sim7.run`(numpy, 해법 수천 개를 한 번에) + `goalmap7`(지름길·바로 출발 WIN을 거르는 Goal 지도).
   - 별 자리처럼 엔진과 정확히 같은 좌표가 필요하면 시뮬 대신 엔진 궤적을 뽑는다: 임시 씬에서 `GameState.replay_mode=true`로 스테이지를 띄우고 매 `physics_frame`마다 `stage.ship.global_position`을 출력 → 콘솔 exe `--headless`로 실행(T12, 임시 씬은 지운다).
 
