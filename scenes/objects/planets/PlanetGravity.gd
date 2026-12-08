@@ -32,6 +32,8 @@ func _ready() -> void:
 	add_to_group(Gravity.GROUP)
 	add_to_group("sim_mover")
 	body_entered.connect(_on_body_entered)
+	# 그림 전용 자전·둥실(물리 무관). 위치로 시드를 정해 같은 스테이지는 늘 같은 모습.
+	PlanetLife.apply(get_node_or_null("Sprite") as Sprite2D, absf(sin(global_position.x * 0.013 + global_position.y * 0.029)) * 0.999)
 
 
 func _apply_class() -> void:

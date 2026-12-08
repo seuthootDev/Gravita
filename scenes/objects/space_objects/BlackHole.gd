@@ -17,6 +17,15 @@ func _ready() -> void:
 		circle.radius = BodyClass.hitbox(BodyClass.BLACK_HOLE["body"])
 		col.shape = circle
 	BodyClass.apply_viz(get_node_or_null("GravityViz"), BodyClass.BLACK_HOLE)
+	# 그림 전용: 강착 원반 위로 빛 줄기가 돈다(사람 2026-12-08 "자전하면 역동적"). 물리 무관.
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if sp:
+		var mat := ShaderMaterial.new()
+		mat.shader = SWIRL
+		sp.material = mat
+
+
+const SWIRL := preload("res://scenes/objects/space_objects/blackhole_swirl.gdshader")
 
 
 func get_gravity_accel(world_pos: Vector2) -> Vector2:
