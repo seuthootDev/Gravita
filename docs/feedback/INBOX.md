@@ -5,6 +5,7 @@
 **처리 후:** 루프가 "처리됨"으로 옮기고 `→ 처리 방법 (커밋 해시)`를 붙인다.
 
 ## 미처리
+- [2026-12-09] **T63 사람 결정 답: (나)로 간다.** Stage 35는 작은 맵 마무리로 만든다(34처럼 요정·태양 영향권 겹침 허용 + 고정 플라즈마 폭풍 + 이전 단원 오브젝트). 큰 맵은 38·40이 맡는다. `docs/stages/stage35.md`의 "탐색 근거"를 참고해 T63을 다시 하고, PROGRESS "사람 결정 대기"에서 [T63] 줄을 지운다. PLAN T63 줄도 (나)에 맞게 고친다. 진행 중인 태스크를 마친 다음 바퀴에 T63을 먼저 하고, 그 뒤 원래 순서로 돌아간다.
 
 ## 처리됨
 - [2026-12-08] **UI 개편(T55b)을 사람 세션에서 끝냈다**(설계 `docs/superpowers/specs/2026-12-08-ui-observatory-design.md`, 현대 천문대 · 미드나잇 + 페리윙클/피치). 바뀐 것: `UiKit`(색 토큰 C_BG·C_TEXT·C_MUTED·C_DIM·C_PERI·C_PEACH, 글꼴 sans/mono/caps, `button(..., primary)`, `panel_box`), 새 `ObsBackdrop`·`SpinPlanet`(+`spin_planet.gdshader`), 홈·선택(단원 목록 + 단원별 별자리 `UNIT_SHAPES` + 정보 패널)·HUD(텔레메트리, 아이템 칩, 출발 창 패널 — 예전 출발 칸과 같은 오른쪽 아래 자리·높이)·결과 패널·엔딩. **루프 규칙:** ① 새 스테이지는 `GameState.STAGES` 항목에 `"icon"`(SpinPlanet.KINDS 키)을 꼭 넣는다(선택 화면 행성). ② 새 UI는 UiKit 토큰·헬퍼만 쓴다(색 직접 쓰지 않기). ③ 5차 "UI는 기능만"은 이 스타일을 따르라는 뜻. 리플레이 1~30·FlowRunner ok=true 확인함. 확인하고 처리됨으로 옮긴다. → 2026-12-08 T56 바퀴 확인: 새 스테이지 `icon`·UiKit 토큰 규칙을 따른다(T56 HUD 우주선 아이템 패널은 `UiKit.panel_box`·`caps_label`만 씀). 루프 할 일 없음.
