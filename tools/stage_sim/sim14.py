@@ -1,3 +1,4 @@
+# T63: 선택 인자 A3·B3 = 셋째 추진 구간(없으면 예전과 같음).
 # T58 단원 6 시뮬 = sim13 + 태양·붉은 요정 행성·플라즈마 폭풍(엔진 Sun.gd / AbilityPlanet SPRITE / PlasmaStorm.gd + StageBase).
 #  sun   = [dict(p=(x,y), period=초, on=초, phase=초, item=None)]  중력 = SUN 등급(배율 아이템 가능). 코로나 반경(frame) =
 #          80 + 20 + 50*s, k = (f + round(phase*60)) % period_f, k < on_f 이면 s = clip(min(k, on_f-k)/12, 0, 1). period 0 = 늘 잔잔.
@@ -47,7 +48,7 @@ def storm_xy(s, f):
 
 
 def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag=0, worm_on=True,
-        pulsar_on_flag=True, refl_on=True, charger_on=True, ability_on=True, ship_items=()):
+        pulsar_on_flag=True, refl_on=True, charger_on=True, ability_on=True, ship_items=(), A3=None, B3=None):
     A = np.atleast_1d(np.asarray(A)); B = np.atleast_1d(np.asarray(B)); n = len(A)
     if A2 is None: A2 = np.zeros(n, int); B2 = np.zeros(n, int)
     ship_items = set(ship_items) | set(lay.get('ship_items', ()))
@@ -97,7 +98,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                 m = MULT[pu.get('item')]
                 if pulsar_on_flag and pulsar_on(pu, f) and m != 0.0:
                     gx, gy = _g(pu['p'][0], pu['p'][1], x, y, PULSAR[2], PULSAR[1], PULSAR[3]); ax += gx*m; ay += gy*m
-        on = act & (((f >= A) & (f < B)) | ((f >= A2) & (f < B2))) & (fuel > 0)
+        on = act & (((f >= A) & (f < B)) | ((f >= A2) & (f < B2)) | (((f >= A3) & (f < B3)) if A3 is not None else False)) & (fuel > 0)
         fuel = np.where(on, np.maximum(0, fuel - DT), fuel)
         ax = ax + np.where(on, np.cos(rot)*TH, 0); ay = ay + np.where(on, np.sin(rot)*TH, 0)
         nvx = vx + ax*DT; nvy = vy + ay*DT; sp = np.hypot(nvx, nvy)
