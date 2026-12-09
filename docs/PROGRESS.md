@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T82. Stage 47 — 자이언트 제트 입문 (PLAN T81–T84 표, 아이디어 문서 4절)
+**다음 태스크:** T83. Stage 48 — TGF (PLAN T81–T84 표, 아이디어 문서 4절, 지름길 = 능력 무효)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -94,7 +94,7 @@
 - [x] T79. Stage 45 — 바람 길 끝 (큰 맵: 띠가 은하수 길 입구로 들어 올림 → 길이 산 행성을 넘어 → 정거장 → 돌풍 행성 위에서 파면이 밀어 Goal, 예고 호 보고 출발(창 96), 연료 0.5초를 길에서 쓸지 정거장 뒤에 쓸지, 별 = 길에서 아끼고 정거장 뒤에 길게, 지름길 = 돌풍 행성 약화로 안 밀고 Goal, 보상 능력 무효·강화·제거 1) — 2026-12-09
 - [x] T80. 번개 제트 행성 셋: 블루·자이언트·TGF 🔍 (블루 = 빔 따라 지나면 가속 300 · 자이언트 = 4초 중 1.5초 켜지는 위험 빔, 보호막 막음 · TGF = 0.2초 섬광 때 고리 안이면 추진 1초 잠김) — 2026-12-09
 - [x] T81. Stage 46 — 제트 튕김 (블루 Small 빔이 스치는 우주선을 행성 바깥으로 튕김(제트 끔 = 충돌) → 튕겨 오른 뒤 밀어(A 72~167) Large 행성 위를 넘어 Goal, 일찍 밀면 덜 휘어 충돌, 별 = 튕겨 오르는 동안 일찍 중간만큼, 지름길 없음) — 2026-12-09
-- [ ] T82. Stage 47 — 자이언트 제트 입문
+- [x] T82. Stage 47 — 빔 사이로 (자이언트 Small 빔(150°)이 출발 0.6초 뒤 우주선 길을 막음 → 빔이 꺼지면 떠나기(L 55~201, 147프레임) → 행성 밑을 스쳐 위로 휠 만큼 밀기(N ≥ 26), 덜 밀면 맵 밖, 별 = 딱 닿을 만큼, 지름길 없음) — 2026-12-09
 - [ ] T83. Stage 48 — TGF
 - [ ] T84. Stage 49 — 블루 + 자이언트 제트
 - [ ] T85. 피날레 구간 (엔진) 🔍
@@ -103,15 +103,15 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T81 끝(2026-12-09):** Stage 46 '제트 튕김' = 블루 Small(빔 150°)이 스치는 우주선을 행성 바깥으로 튕김(제트 끔 = 블루 충돌) → 튕겨 오른 뒤(A 72~167) 밀어 Large 위를 넘어 Goal. 요약 = `docs/stages/stage46.md` 구현 결과. 리플레이 1~46 + objects true.
-- 다음 **T82** = Stage 47 자이언트 제트 입문(빔이 꺼질 때 영향권을 지난다, 출발 창 ≥ 60, 지름길 없음 — 보호막·능력 무효는 셈 밖 확인만). 시뮬 `sim19.run`(`ab='giant', dir, phase`), 실패 결과 11 = 엔진 fr − 1. 자이언트는 주기(240)가 있어 42(`t76bg`·`t76bc`, L을 phase + L/60으로 바꿔 L 0)의 틀이 맞다. 스테이지 문서 `docs/stages/stage47.md`는 `_TEMPLATE`로 새로, `STAGES`·`SLOT_NAMES` 47칸, 아이콘 키 새로(`jet_giant`, `SpinPlanet.KINDS`).
-- 자이언트: 켜짐 = `(f + round(phase·60)) % 240 < 90`, 판정 = 우주선 중심이 빔(|옆| < 20, 몸체 ~ 영향권) 안. TGF: 섬광 = `% 240 < 12`, 영역 = 몸체 + 90, 프레임 시작 위치로 판정, 잠김 60(섬광 내내 안이면 71).
-- **블루 교훈(T81):** 빔이 방사 방향이라 "빔을 따라 지나는" 길은 탐색에서 안 나온다 — 스치는 길을 바깥으로 밀어 충돌을 피하게 쓰는 게 쉽다. 빔 방향 5°에 결과가 크게 바뀐다. 정지 배치에서 A 판단은 "제트 행성 → 보통 행성" 순서에서 생긴다(`t81g` TWO=1).
+- **T82 끝(2026-12-09):** Stage 47 '빔 사이로' = 자이언트 Small(빔 150°)이 출발 0.6초 뒤 우주선 길을 막음 → 꺼지면 떠나(L 55~201) 행성 밑을 스쳐 Goal까지 밀기(N ≥ 26). 요약 = `docs/stages/stage47.md` 구현 결과. 리플레이 1~47 + objects true.
+- 다음 **T83** = Stage 48 TGF(섬광 전에 밀어 두기, 지름길 = 능력 무효 → 6차 기준 "배치 탐색 첫 단계 조건"에 무효 창 ≥ 2 × 기본 또는 판단 하나 사라짐). 시뮬 `sim19.run`(`ab='tgf'`, `phase`), 출력 `lock_f`. TGF: 섬광 = `(f + round(phase·60)) % 240 < 12`, 영역 = 몸체 + 90, 프레임 시작 위치로 판정, 잠김 60(섬광 내내 안이면 71). 주기가 있으니 `t82g`/`t82c`(L 위상 트릭, 주기 240) 틀에 `t77g`의 지름길 조건(무효 A/L 창 동시 측정)을 붙인다. 스테이지 문서 `docs/stages/stage48.md`는 `_TEMPLATE`로, `STAGES`·`SLOT_NAMES` 48칸, 아이콘 키 새로(`jet_tgf`, `SpinPlanet.KINDS`, svg 색 = `jet_tgf.svg`).
+- **엔진에서 능력 끄기 = 행성 노드에 `ability_on = false`**(tscn `ability = 0`은 ICE라 서리 행성이 된다 — 46 문서의 "블루 `ability = 0`" 경계 줄이 이 실수, BACKLOG).
+- **자이언트 교훈(T82):** 빔이 출발 직후 길을 막으면 "꺼지면 떠난다"가 바로 읽힌다. 빔이 먼 곳(출발 2초 뒤)에 있으면 예측이 필요해 어렵다. 빔 끝만 길에 걸치게.
 - 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. env는 같은 명령 안에서 넣는다. 엔진 프레임 = 시뮬(WIN = fr, 충돌 = fr + 1, MAP_OUT·JET = fr − 1).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `seq 1 46 | sed 's/^/stage/' | xargs -P 5 -I{} sh -c '"$0" ... -- {}' "$G"`(약 25초). 엔진 경계 = 스테이지 `.tscn`을 복사해 둔 뒤 `solution_thrust`·`ability = 0`을 sed로 바꿔 돌리고 되돌린다. 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** `_tmp/show.gd`(export `freeze_at`·`thrust`)가 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= freeze_at`이면 `process_mode = DISABLED`. `editor_screenshot(max_resolution=0)` = 1152×648(기본 640은 작다). 첫 장은 출발 직후가 찍히니 한 번 더 찍는다.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 47 | sed 's/^/stage/'; echo objects) | xargs -P 5 -I{} sh -c '"$0" ... -- {}' "$G"`(약 25초). 엔진 경계 = 스테이지 `.tscn`을 복사해 둔 뒤 `solution_thrust`·`launch_frame`을 sed로 바꿔 돌리고 되돌린다. 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** `_tmp/show.gd`(export `stage_path`·`freeze_at`·`thrust`)가 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= freeze_at`이면 `process_mode = DISABLED`. `editor_screenshot(max_resolution=0)` = 1152×648. 첫 호출은 시간 초과가 나니 한 번 더 찍는다.
 - **FlowRunner는 에디터에서만**(헤드리스는 카메라·클릭 검사가 실패한다). 로그 마지막 줄은 멈춘 뒤 나올 수 있으니 DONE이 보일 때까지 기다린다.
-- Python으로 파일을 고칠 때 `open(..., newline='')`(안 그러면 CRLF로 바뀜, 저장소는 LF).
+- Python으로 파일을 고칠 때 `open(..., newline='')`(안 그러면 CRLF로 바뀜, 저장소는 LF). Git Bash의 `/tmp`는 Python 안에서 안 열린다.
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -195,3 +195,5 @@
 - [T80] 블루 제트에 밀릴 때 우주선 효과가 없다(빔 안 갈매기 화살촉·속도 숫자로만). 자이언트 예고(뿌리에서 옅게 차오르는 빔 면)가 켜진 빔으로 오인되는지, TGF 잠김 호가 "엔진이 막혔다"로 읽히는지 T88 사람 확인 목록에 넣는다. 자이언트 판정은 우주선 중심(선체 끝이 살짝 닿아도 산다).
 - [T81] Stage 46은 우주선이 빔을 거슬러(빔 끝을 스치며) 지나 행성 바깥으로 밀린다 — PLAN 문장 "빔 방향으로 지나가면 튕겨 나간다"(따라 지나기)와 다르다(빔이 방사 방향이라 따라 지나는 배치가 탐색에서 안 나옴). 블루 약화 = 방치 WIN(A 창 204, 판단 ① 사라짐, 41 약화와 같은 모양, 6차 지름길 수에 안 셈). 튕길 때 우주선 효과 없음(T80 한계). T88 사람 확인 목록에 "Stage 46 빔에 튕겨 난 게 보이는지 · 튕긴 뒤에 민다는 게 읽히는지 · 약화로 쉬워지는 게 괜찮은지".
 - [T81] FlowRunner(에디터)가 stage3 delay=348(준비 단계에서 기다렸다 출발) 도중 에러 없이 멈췄다(두 번 연속, 소행성은 움직임 = 세계는 돎). 앞 검사(stage46 클리어·5페이지·엔딩·보상)는 모두 PASS. [T13d]·[T17]과 같은 모양(3·4회째) — T88에서 원인 조사(출발 대기가 물리 프레임이 아니라 실시간·포커스에 묶였는지).
+- [T82] Stage 47 자이언트 Small **약화**가 판단 ②(넉넉히 밀기)를 지운다(창 148, 방치 WIN 73 — 46의 블루 약화와 같은 모양). 입문이라 지름길 수에 안 셈 → T88 사람 확인 목록에.
+- [T82] `docs/stages/stage46.md` 구현 결과의 "블루 `ability = 0`(제트 끔) + 기본 PLANET 64"는 tscn `ability = 0` = ICE(서리 행성)로 잰 값이다. 시뮬 `t81c` 제트 끔(WIN 0)과 결론은 같지만 엔진 대조는 `ability_on = false`로 다시 재야 한다(T88 QA 때).
