@@ -8,7 +8,7 @@ extends Node2D
 
 const C_GOLD := Color(1.0, 0.86, 0.52)
 const C_WHITE := Color(1.0, 0.98, 0.92)
-const C_BOLT := Color(0.66, 0.80, 1.0)
+const C_BOLT := Color(0.52, 0.72, 1.0)
 const C_METEOR := Color(0.95, 0.93, 1.0)
 const TRAIL_FADE := 900.0  # 빛줄기가 옅어지는 거리(px)
 const BURST_F := 42  # 빛 고리 수명(프레임)
@@ -121,7 +121,8 @@ func set_progress(s: float, age: int, done: bool) -> void:
 	var dir: Vector2 = here[1]
 	if _done_age < 0 and age % BOLT_EVERY == 0:
 		_bolts.append([age, _bolt(pos + dir * 140.0, dir, age)])
-	if age % METEOR_EVERY == 0:
+	# 별똥별은 결과 패널 전에 모두 사라지게 도착 뒤 (HOLD − 수명)까지만 만든다.
+	if age % METEOR_EVERY == 0 and (_done_age < 0 or age - _done_age <= BodyClass.FINALE_HOLD - METEOR_LIFE):
 		var hx := _h(age * 7 + 1) * 2.0 - 1.0
 		var start := pos + Vector2(hx * 520.0 + 260.0, -380.0 - _h(age * 7 + 2) * 80.0)
 		var ang := deg_to_rad(118.0 + _h(age * 7 + 3) * 22.0)
@@ -159,7 +160,7 @@ func _draw() -> void:
 	var g := clampf(1.0 - _age / 30.0, 0.0, 1.0)
 	if g > 0.0:
 		draw_arc(Vector2.ZERO, radius + _age * 5.0, 0.0, TAU, 48, Color(C_GOLD, 0.7 * g), 4.0, true)
-		draw_circle(Vector2.ZERO, radius * (1.0 + _age * 0.04), Color(C_WHITE, 0.18 * g))
+		draw_arc(Vector2.ZERO, radius * 0.6 + _age * 3.0, 0.0, TAU, 40, Color(C_WHITE, 0.6 * g), 2.0, true)
 	_draw_trail()
 	for i in _ctrl_s.size():
 		if _ctrl_pass[i] >= 0:
@@ -168,9 +169,11 @@ func _draw() -> void:
 	for b in _bolts:
 		var k := 1.0 - float(_age - int(b[0])) / BOLT_LIFE
 		var pts: PackedVector2Array = b[1]
-		draw_polyline(pts, Color(C_BOLT, 0.35 * k), 8.0, true)
-		draw_polyline(pts, Color(C_WHITE, 0.95 * k), 2.5, true)
-		draw_circle(pts[pts.size() - 1], 10.0 * k, Color(C_BOLT, 0.5 * k))
+		draw_polyline(pts, Color(C_BOLT, 0.22 * k), 14.0, true)
+		draw_polyline(pts, Color(C_BOLT, 0.6 * k), 5.0, true)
+		draw_polyline(pts, Color(C_WHITE, 0.95 * k), 2.0, true)
+		draw_circle(pts[pts.size() - 1], 14.0 * k, Color(C_BOLT, 0.35 * k))
+		draw_circle(pts[pts.size() - 1], 6.0 * k, Color(C_WHITE, 0.8 * k))
 	for m in _meteors:
 		var a := _age - int(m[0])
 		var head: Vector2 = m[1] + m[2] * (a * METEOR_SPEED)
@@ -203,24 +206,34 @@ func _draw_trail() -> void:
 	var n := _cum.bsearch(_s)
 	n = clampi(n, 1, _poly.size() - 1)
 	var head: Vector2 = sample(_s)[0] - global_position
-	for i in range(1, n + 1):
-		var b := head if i == n else _poly[i]
-		var k := clampf(1.0 - (_s - _cum[i]) / TRAIL_FADE, 0.08, 1.0)
-		if _done_age >= 0:
-			k *= clampf(1.0 - (_age - _done_age) / float(BodyClass.FINALE_HOLD), 0.0, 1.0)
-		draw_line(_poly[i - 1], b, Color(C_GOLD, 0.14 * k), 22.0, true)
-		draw_line(_poly[i - 1], b, Color(C_GOLD, 0.35 * k), 9.0, true)
-		draw_line(_poly[i - 1], b, Color(C_WHITE, 0.9 * k), 2.5, true)
+	var fade := 1.0
+	if _done_age >= 0:
+		fade = clampf(1.0 - (_age - _done_age) / float(BodyClass.FINALE_HOLD), 0.0, 1.0)
+	if fade <= 0.0:
+		return
+	# 층마다 polyline 하나(꼭짓점 색) — 선분을 따로 그리면 이음매에서 반투명이 겹쳐 줄무늬가 생긴다.
+	var pts := PackedVector2Array()
+	var ks := PackedFloat32Array()
+	for i in n:
+		pts.append(_poly[i])
+		ks.append(clampf(1.0 - (_s - _cum[i]) / TRAIL_FADE, 0.08, 1.0) * fade)
+	pts.append(head)
+	ks.append(fade)
+	for layer in [[C_GOLD, 0.14, 22.0], [C_GOLD, 0.35, 9.0], [C_WHITE, 0.9, 2.5]]:
+		var cols := PackedColorArray()
+		for k in ks:
+			cols.append(Color(layer[0], layer[1] * k))
+		draw_polyline_colors(pts, cols, layer[2], true)
 
 
 func _draw_burst(at: Vector2, a: int, size: float) -> void:
 	if a >= BURST_F:
 		return
 	var k := 1.0 - float(a) / BURST_F
-	var r := (14.0 + a * 4.5) * size
-	draw_arc(at, r, 0.0, TAU, 40, Color(C_GOLD, 0.8 * k), 4.0 * k + 1.0, true)
-	draw_arc(at, r * 0.6, 0.0, TAU, 32, Color(C_WHITE, 0.6 * k), 2.0, true)
-	draw_circle(at, 18.0 * size * k, Color(C_WHITE, 0.5 * k))
-	for j in 10:
-		var d := Vector2.RIGHT.rotated(TAU * j / 10.0 + a * 0.02)
-		draw_line(at + d * r * 0.7, at + d * (r + 16.0 * size * k), Color(C_WHITE, 0.8 * k), 2.0, true)
+	var r := (12.0 + a * 2.6) * size
+	draw_arc(at, r, 0.0, TAU, 40, Color(C_GOLD, 0.85 * k), 3.0 * k + 1.0, true)
+	draw_circle(at, 16.0 * size * k, Color(C_WHITE, 0.55 * k))
+	# 고리 바깥으로 튀는 짧은 불티.
+	for j in 8:
+		var d := Vector2.RIGHT.rotated(TAU * j / 8.0 + 0.4)
+		draw_line(at + d * (r + 3.0), at + d * (r + 3.0 + 12.0 * size * k), Color(C_WHITE, 0.85 * k), 2.0, true)
