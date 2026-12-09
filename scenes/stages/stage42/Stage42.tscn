@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Venus.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Frb.tscn" id="3"]
 [ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
 [ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
@@ -15,26 +15,28 @@ radius = 26.0
 [node name="Stage42" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage42"
-display_name = "Stage 42 — 바람 고리"
+display_name = "Stage 42 — 돌풍 타기"
 fuel_seconds = 1.2
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(140, 200)
-star_solution_thrust = PackedInt32Array(40, 57)
+solution_thrust = PackedInt32Array(90, 150)
+launch_frame = 90
+star_solution_thrust = PackedInt32Array(80, 119)
+star_launch_frame = 80
 
 [node name="Planet" parent="." instance=ExtResource("3")]
-size_class = 1
-spin = -1
-position = Vector2(636, 208)
+size_class = 0
+burst_phase = 0.8833
+position = Vector2(452, 401)
 
 [node name="GravityViz" type="Node2D" parent="Planet"]
 script = ExtResource("4")
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(100, 315)
-initial_velocity = Vector2(200, 0)
+position = Vector2(100, 326)
+initial_velocity = Vector2(240, 0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(468, 130)
+position = Vector2(732, 396)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -45,7 +47,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(616, 326)
+position = Vector2(624, 414)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
