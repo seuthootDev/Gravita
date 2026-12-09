@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T76a. 전파 돌풍 행성(FRB) 🔍 (INBOX 2026-12-09 원형 바람 대체, PLAN "원형 바람을 뺀 이유와 새 오브젝트 고르기" 절)
+**다음 태스크:** T76b. Stage 42 다시 만들기 — 전파 돌풍 입문 (PLAN T75–T79 표, 오브젝트 = T76a)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -87,7 +87,7 @@
 - [x] T74. 바람대: 직선(STEVE)·원형(금성) 🔍 — 2026-12-09
 - [x] T75. Stage 41 — 바람 타기 (오른쪽 위로 부는 띠가 우주선을 들어 올려 Medium 행성을 넘게 함 → 띠 안·나온 뒤 밀기 시작(띠 전에 밀면 행성 충돌), 행성에 휘는 만큼 밀기, 별 = 조금 더 밀어 높게 넘기, 지름길 없음) — 2026-12-09
 - [~] T76. Stage 42 — 바람 고리 (원형 바람판, 2026-12-09 완료했으나 INBOX 2026-12-09로 취소 → T76a·T76b로 다시 함. 지금 게임의 42칸은 아직 이 판)
-- [ ] T76a. 전파 돌풍 행성(FRB) 🔍
+- [x] T76a. 전파 돌풍 행성(FRB) 🔍 — 2026-12-09
 - [ ] T76b. Stage 42 다시 만들기 — 전파 돌풍 입문
 - [ ] T77. Stage 43 — 맞바람 제동
 - [ ] T78. Stage 44 — 돌풍 + 직선 바람
@@ -103,20 +103,21 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 INBOX 처리 바퀴(계획만, 코드 변경 없음):** 사람이 원형 바람(금성)을 단원 8에서 뺌(자기장과 겹침). 대신 **전파 돌풍 행성(FRB)** 을 골랐다 — 고른 이유·다른 후보·시작 값은 PLAN "원형 바람을 뺀 이유와 새 오브젝트 고르기" 절. 원형 바람 코드·테스트(T74)는 그대로 두고 스테이지에서만 안 쓴다.
-- 다음 **T76a** = FRB 오브젝트(T74 틀 따라 `AbilityPlanet` 능력 추가 + 시뮬 + objects 테스트 + 새 `frb_planet.svg` → 에셋 선택 대기). 태스크 문서 `docs/tasks/T76a-frb.md`를 `_TEMPLATE.md`로 만든다. 파면 = `sim_time` 계산, 파면 하나는 한 번만 민다(엔진·시뮬 모두 "이미 민 파면 번호"를 기억).
-- 그다음 **T76b** = Stage 42를 FRB 입문으로 다시(씬·`stage42.md`·`SLOT_NAMES` 42칸·`venus` 아이콘 → FRB 아이콘·리플레이 교체, `tools/stage_sim/t76*.py` 지움). 지금 42칸은 원형 바람판이 그대로 있어 리플레이 1~42는 계속 WIN이어야 한다.
-- 이어서 T77(맞바람 제동, 직선 바람, 지름길 능력 무효) → T78(돌풍 + 직선 바람) → T79(마무리 큰 맵). T88 사람 확인 목록에 "FRB = 원형 바람 대신 고른 것" 넣음(PLAN T88).
-- 탐색 틀(T76 원형 바람용) `t76g.py`/`t76c.py`/`t76star.py`는 T76b에서 지우기 전에 FRB용 탐색을 짤 때 구조(MODE·OFS·items·star)를 참고한다. 직선 띠는 `t75c`(띠 `item`).
-- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`(Git Bash `ps | grep`으로 기다리면 프로세스가 쌓인다).
-- 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `xargs -P 5`. 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로.
+- **T76a 끝(2026-12-09):** 전파 돌풍 행성 = `AbilityPlanet` `FRB`(5) + export `burst_phase`(초), 프리팹 `Planet_Frb.tscn`, 몸체 `frb_planet.svg`(에셋 선택 대기). 180프레임마다 몸체에서 파면이 4 px/프레임으로 퍼져 영향권에서 사라짐, 지나는 프레임에 바깥으로 +120 px/s(파면 하나에 한 번), 예고 = 터지기 60프레임 전 몸체 둘레 호가 위에서 시계로 차오름. 식·근거 = `docs/tasks/T76a-frb.md`, ARCHITECTURE "단원 8 전파 돌풍".
+- 시뮬 = **`sim18.run`**(sim17 + `planets` 항목 `ab='frb'`(+ `phase` 초), 출력 `frb_n`·`frb_f`). 테스트 표 `t76a.py` = ReplayRunner OBJ `frb_*` 6줄(키 `pushes`). 42~ 스테이지는 sim18로 탐색한다.
+- 다음 **T76b** = Stage 42를 FRB 입문으로 다시(씬·`stage42.md`·`SLOT_NAMES` 42칸·`GameState.STAGES` 아이콘 `venus` → 새 `frb`(`SpinPlanet.gd` 색 표에 추가)·리플레이 교체, `tools/stage_sim/t76*.py`(t76a.py 빼고) 지움). 판단 = "파면이 어디서 나를 잡게 할까"(출발 때·추진 때). 테스트 배치 감각: Medium (576,324), 우주선 (110,100)·(200,0) → 출발 60이면 행성 오른쪽 위에서 밀려 오른쪽으로, 출발 120이면 파면이 비켜 가 아래로 떨어짐(출발 창 ≈ 0~110, 넓음 → 입문은 창을 좁히는 배치 필요).
+- 지금 42칸은 아직 원형 바람판이라 리플레이 1~42가 WIN이다(T76b가 바꿀 때까지).
+- 이어서 T77(맞바람 제동, 직선 바람, 지름길 능력 무효) → T78(돌풍 + 직선 바람) → T79(마무리 큰 맵).
+- 탐색 틀(T76 원형 바람용) `t76g.py`/`t76c.py`/`t76star.py`는 지우기 전에 FRB용 탐색 구조(MODE·OFS·items·star) 참고. 직선 띠는 `t75c`.
+- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `seq 1 42 | xargs -P 5`(21초). 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로. 실행 후 몇 초 기다렸다 찍는다(바로 찍으면 준비 단계).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- [T76a] `assets/svg/planets/frb_planet.svg` — 전파 돌풍 행성 몸체(짙은 남보라 + 아쿠아마린 방출점·물결 호). 예고·파면은 코드
 - [T74] `assets/svg/planets/venus_wind.svg` — 바람 행성(금성) 몸체 — **안 씀**(2026-12-09 INBOX: 원형 바람을 스테이지에서 뺌. T76b 전까지 42칸에만 남음, 고를 필요 없음)
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
@@ -183,3 +184,4 @@
 - [T74] 바람에는 HUD 안내·우주선 효과가 없다(화살촉·속도 숫자로만 읽힘). 능력 무효 ItemMark(원)가 띠(사각형) 가장자리를 넘는다(그림만). 6차 마감 QA(T88) 사람 확인 목록에 "바람을 받는 게 보이는지".
 - [T75] Stage 41은 행성 약화를 걸면 띠 전에 밀어도 WIN(A 창 0~138) — 판단 ①이 사라져 입문인데 지름길 모양이 된다(행성 ±30px 9배치 모두 같아 둠, 6차 지름길 수에는 세지 않음). 판단 ②(길이)는 A 170~186에서만 빡빡하고 A 202~ 는 N 11~72로 넓다. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 41 띠 안에서 민다는 게 읽히는지 · 약화로 쉬워지는 게 괜찮은지 · 별(조금 더 밀기)".
 - [T76] Stage 42는 "거슬러 돌면 붙잡힘"을 직접 겪지 않는다(바람 끔·능력 무효 = 충돌로만) → 43이 맡는다. 이른 톡 갈래(A 0~96, N 9~20 = 0.15~0.3초)가 별 길과 같아 별 길이 폭이 4~7프레임. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 42 바람이 끌고 도는 게 보이는지 · 돌며 미는 때가 읽히는지 · 별(짧게 톡) 난이도".
+- [T76a] 돌풍에 밀릴 때 우주선 효과가 없다(속도 숫자와 파면이 지나는 것으로만 읽힘). 파면 그림은 행성 흔들림(`bob`)을 따라가지만 시뮬 sim18은 흔들림을 모른다(FRB 행성에 bob을 주지 말 것). 6차 마감 QA(T88) 사람 확인 목록에 "돌풍에 밀린 게 보이는지 · 예고 호로 터질 때를 맞출 수 있는지".

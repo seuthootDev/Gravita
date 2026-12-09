@@ -228,8 +228,8 @@ func _draw_frb(zr: float) -> void:
 		# 터진 직후 몸체 번쩍임.
 		if k < 8:
 			draw_circle(Vector2.ZERO, rb + 10.0, Color(C_FRB, 0.25 * (1.0 - k / 8.0)))
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.18 * fade + 0.05), 10.0, true)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.55 * fade + 0.3), 2.5, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.16 * fade + 0.1), 10.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.4 * fade + 0.55), 2.5, true)
 		for j in 2:
 			var rr := r - 14.0 * (j + 1)
 			if rr > rb + 4.0:

@@ -51,6 +51,7 @@
 | `planets/sprite.svg` | 256×256 | 붉은 요정 행성(T58). 분홍→진홍→검붉은 그라디언트 + 어두운 띠 + 아래쪽 작은 번개 3가닥, R=112. 부채꼴 영역·번개는 코드 |
 | `space/plasma_storm.svg` | 128×128 | 플라즈마 폭풍(T58). 분홍 `#FF6FD8` 나선 팔 3 + 보라 팔 2 + 반투명 보라 원판 + 흰 핵, 위험 원 R=48(scale = radius/48). 회전·점선 링은 코드 |
 | `planets/venus_wind.svg` | 256×256 | 바람 행성(T74, 금성). 크림→황토 그라디언트 + 옆으로 누운 Y자 부드러운 구름 띠, R=112. 도는 바람 고리·화살촉은 코드(`AbilityPlanet` WIND). 직선 바람 띠는 코드 그림(`WindBelt._draw`) |
+| `planets/frb_planet.svg` | 256×256 | 전파 돌풍 행성(T76a, FRB). 짙은 남보라 `#4A3C8C`→`#120E30` 몸체 + 가운데 흰-아쿠아마린 `#66FFD9` 방출점 + 동심 물결 원 3겹(바깥 둘은 끊긴 점선) + 아쿠아마린 림, R=112. 예고 호·퍼지는 파면은 코드(`AbilityPlanet._draw_frb`) |
 | `space/milkyway_gate.svg` | 96×96 | 은하수 길 입구(T64). 연보라 `#B8B0FF` 별빛 고리 R=30 + 흰 점선 + 가운데 네 갈래 별 + 둘레 별 점 5(scale = 입구 반경 20 × 1.15 / 30). 띠·흐르는 별 점·출구 화살촉은 코드(`MilkyWay._draw`) |
 | `space/moon.svg` | 128×128 | 회색 위성. 크레이터 3~4개 |
 | `space/asteroid_a.svg`, `asteroid_b.svg` | 96×96 | 불규칙한 다각형 암석, 서로 다른 실루엣 |
