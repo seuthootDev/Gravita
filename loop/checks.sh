@@ -72,6 +72,7 @@ for i in $(seq 1 50); do
   elif [ "$i" -le 45 ]; then t=$((i + 34)) # stage41~45 = T75~T79
   elif [ "$i" -le 49 ]; then t=$((i + 35)) # stage46~49 = T81~T84
   else t=86; fi                            # stage50 = T86
+  [ "$i" -eq 42 ] && t=76b                 # stage42 = T76b (T76 cancelled, INBOX 2026-12-09)
   done_task "T$t" || continue
   f="scenes/stages/stage$i/Stage$i.tscn"
   grep -qE '^solution_thrust = PackedInt32Array\([0-9]' "$f" 2>/dev/null \

@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T76b. Stage 42 다시 만들기 — 전파 돌풍 입문 (PLAN T75–T79 표, 오브젝트 = T76a)
+**다음 태스크:** T77. Stage 43 — 맞바람 제동 (PLAN T75–T79 표, 지름길 = 능력 무효)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -86,9 +86,9 @@
 - [x] T73. 50칸 + 선택 화면 5페이지 🔍 — 2026-12-09
 - [x] T74. 바람대: 직선(STEVE)·원형(금성) 🔍 — 2026-12-09
 - [x] T75. Stage 41 — 바람 타기 (오른쪽 위로 부는 띠가 우주선을 들어 올려 Medium 행성을 넘게 함 → 띠 안·나온 뒤 밀기 시작(띠 전에 밀면 행성 충돌), 행성에 휘는 만큼 밀기, 별 = 조금 더 밀어 높게 넘기, 지름길 없음) — 2026-12-09
-- [~] T76. Stage 42 — 바람 고리 (원형 바람판, 2026-12-09 완료했으나 INBOX 2026-12-09로 취소 → T76a·T76b로 다시 함. 지금 게임의 42칸은 아직 이 판)
+- [~] T76. Stage 42 — 바람 고리 (원형 바람판, 2026-12-09 완료했으나 INBOX 2026-12-09로 취소 → T76a·T76b로 다시 함. T76b에서 42칸을 돌풍판으로 바꿈)
 - [x] T76a. 전파 돌풍 행성(FRB) 🔍 — 2026-12-09
-- [ ] T76b. Stage 42 다시 만들기 — 전파 돌풍 입문
+- [x] T76b. Stage 42 다시 만들기 — 돌풍 타기 (행성 위를 지나다 중력에 휘어 떨어지는 길을 파면이 오른쪽으로 밀어 냄 → 예고 호가 차오르기 시작하면 출발(창 60~129), 늦을수록 더 밀기, 별 = 딱 닿을 만큼만, 지름길 없음) — 2026-12-09
 - [ ] T77. Stage 43 — 맞바람 제동
 - [ ] T78. Stage 44 — 돌풍 + 직선 바람
 - [ ] T79. Stage 45 — 단원 8 마무리 (큰 맵, 직선 바람·돌풍 + 충전 정거장 + 이전 단원 하나)
@@ -103,22 +103,21 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T76a 끝(2026-12-09):** 전파 돌풍 행성 = `AbilityPlanet` `FRB`(5) + export `burst_phase`(초), 프리팹 `Planet_Frb.tscn`, 몸체 `frb_planet.svg`(에셋 선택 대기). 180프레임마다 몸체에서 파면이 4 px/프레임으로 퍼져 영향권에서 사라짐, 지나는 프레임에 바깥으로 +120 px/s(파면 하나에 한 번), 예고 = 터지기 60프레임 전 몸체 둘레 호가 위에서 시계로 차오름. 식·근거 = `docs/tasks/T76a-frb.md`, ARCHITECTURE "단원 8 전파 돌풍".
-- 시뮬 = **`sim18.run`**(sim17 + `planets` 항목 `ab='frb'`(+ `phase` 초), 출력 `frb_n`·`frb_f`). 테스트 표 `t76a.py` = ReplayRunner OBJ `frb_*` 6줄(키 `pushes`). 42~ 스테이지는 sim18로 탐색한다.
-- 다음 **T76b** = Stage 42를 FRB 입문으로 다시(씬·`stage42.md`·`SLOT_NAMES` 42칸·`GameState.STAGES` 아이콘 `venus` → 새 `frb`(`SpinPlanet.gd` 색 표에 추가)·리플레이 교체, `tools/stage_sim/t76*.py`(t76a.py 빼고) 지움). 판단 = "파면이 어디서 나를 잡게 할까"(출발 때·추진 때). 테스트 배치 감각: Medium (576,324), 우주선 (110,100)·(200,0) → 출발 60이면 행성 오른쪽 위에서 밀려 오른쪽으로, 출발 120이면 파면이 비켜 가 아래로 떨어짐(출발 창 ≈ 0~110, 넓음 → 입문은 창을 좁히는 배치 필요).
-- 지금 42칸은 아직 원형 바람판이라 리플레이 1~42가 WIN이다(T76b가 바꿀 때까지).
-- 이어서 T77(맞바람 제동, 직선 바람, 지름길 능력 무효) → T78(돌풍 + 직선 바람) → T79(마무리 큰 맵).
-- 탐색 틀(T76 원형 바람용) `t76g.py`/`t76c.py`/`t76star.py`는 지우기 전에 FRB용 탐색 구조(MODE·OFS·items·star) 참고. 직선 띠는 `t75c`.
+- **T76b 끝(2026-12-09):** Stage 42 = "돌풍 타기"(FRB Small (452,401) `burst_phase` 0.8833, 우주선 (100,326)·(240,0), Goal (732,396), 별 (624,414), 연료 1.2). 출발 창 L 60~129(70), 늦을수록 더 밀기, 꾹 WIN, 별 = 가장 짧은 WIN. 돌풍 끔·중력 끔 WIN 0. 표·경계 = `docs/stages/stage42.md` 구현 결과. 칸 이름·`frb` 아이콘(`SpinPlanet.KINDS`) 바꿈, 옛 원형 바람 탐색 `t76c/g/star.py` 지움.
+- 탐색 도구(돌풍용) = `t76bg`(L × N Goal 칸 지도, `GOFF=1` 중력 끔 칸 제외, `GMIN` Goal–행성 거리) → `t76bc [map|items|sol L N]`(env `T76B`, L은 `phase + L/60`으로 바꿔 L 0에서 돌림 = 엔진과 같음) → `t76bstar`(`SMIN=3`). 6병렬 × 40배치 ≈ 2.5분(③-16: 120배치는 5분 넘음).
+- 다음 **T77** = Stage 43 맞바람 제동(직선 바람으로 행성에 잡힌다, 지름길 = 능력 무효: 바람을 꺼도 길이 남게 + 폭 2배). 41 직선 띠 탐색 `t75g`/`t75c`/`t75star`(sim17)이 틀, 43부터는 sim18. 6차 지름길 5개 이상 = 43·44·45 + 48·49·50 중 — 배치 탐색 첫 단계 조건에 넣는다(PLAN 6차 기준).
+- 이어서 T78(돌풍 + 직선 바람, 지름길 중력 제거) → T79(마무리 큰 맵).
+- 상한 410에 닿으면 더 밀어도 그대로 → 길이 판단 "지나침"을 원하면 상한 아래 속력대 배치나 낮은 상한.
 - 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `seq 1 42 | xargs -P 5`(21초). 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로. 실행 후 몇 초 기다렸다 찍는다(바로 찍으면 준비 단계).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `seq 1 42 | xargs -P 5` + 인자 `objects`로 OBJ. 엔진 경계는 같은 틀에서 `GameState.replay_mode = true` 뒤 `_run(path, false, {"thrust","launch_frame","items"}, items)`. 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로. 실행 후 몇 초 기다렸다 찍는다(첫 장은 검은 화면·준비 단계일 수 있음).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - [T76a] `assets/svg/planets/frb_planet.svg` — 전파 돌풍 행성 몸체(짙은 남보라 + 아쿠아마린 방출점·물결 호). 예고·파면은 코드
-- [T74] `assets/svg/planets/venus_wind.svg` — 바람 행성(금성) 몸체 — **안 씀**(2026-12-09 INBOX: 원형 바람을 스테이지에서 뺌. T76b 전까지 42칸에만 남음, 고를 필요 없음)
+- [T74] `assets/svg/planets/venus_wind.svg` — 바람 행성(금성) 몸체 — **안 씀**(2026-12-09 INBOX: 원형 바람을 스테이지에서 뺌. T76b로 42칸에서도 빠짐, 고를 필요 없음)
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
@@ -185,3 +184,4 @@
 - [T75] Stage 41은 행성 약화를 걸면 띠 전에 밀어도 WIN(A 창 0~138) — 판단 ①이 사라져 입문인데 지름길 모양이 된다(행성 ±30px 9배치 모두 같아 둠, 6차 지름길 수에는 세지 않음). 판단 ②(길이)는 A 170~186에서만 빡빡하고 A 202~ 는 N 11~72로 넓다. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 41 띠 안에서 민다는 게 읽히는지 · 약화로 쉬워지는 게 괜찮은지 · 별(조금 더 밀기)".
 - [T76] Stage 42는 "거슬러 돌면 붙잡힘"을 직접 겪지 않는다(바람 끔·능력 무효 = 충돌로만) → 43이 맡는다. 이른 톡 갈래(A 0~96, N 9~20 = 0.15~0.3초)가 별 길과 같아 별 길이 폭이 4~7프레임. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 42 바람이 끌고 도는 게 보이는지 · 돌며 미는 때가 읽히는지 · 별(짧게 톡) 난이도".
 - [T76a] 돌풍에 밀릴 때 우주선 효과가 없다(속도 숫자와 파면이 지나는 것으로만 읽힘). 파면 그림은 행성 흔들림(`bob`)을 따라가지만 시뮬 sim18은 흔들림을 모른다(FRB 행성에 bob을 주지 말 것). 6차 마감 QA(T88) 사람 확인 목록에 "돌풍에 밀린 게 보이는지 · 예고 호로 터질 때를 맞출 수 있는지".
+- [T76b] Stage 42는 꾹이 출발 창 전체에서 WIN(상한 410에 걸려 지나침 없음)이라 판단 ②는 "늦으면 더 밀기(덜 밀면 맵 밖)"·별(딱 닿을 만큼)로만 읽힌다. 행성 약화는 출발 창 70 → 114(1.6배, 2배 미만이라 지름길로 세지 않음). 준비 단계에서 Small 영향권 점선 오른쪽 아래가 아이템 바 뒤를 지난다(그림만). T88 사람 확인 목록에 "Stage 42 예고 호를 보고 떠나는 게 읽히는지 · 파면에 밀린 게 보이는지 · 꾹이 너무 쉬운지".
