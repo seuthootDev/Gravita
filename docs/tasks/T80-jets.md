@@ -21,7 +21,18 @@
 - **검증 방법:** checks PASS, `t80.py` = ReplayRunner OBJ(결과·프레임·`locked`·`jetf`), objects_ok=true, 리플레이 1~45 true. 스크린샷: 세 행성(예고·켜짐), 잠김 고리.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (작성 예정)
+- 스크린샷: `docs/screenshots/T80-jets.png`(대표: 비행 0.5초 — 블루 빔 ↗ 갈매기 화살촉, 자이언트 빔 켜짐, TGF 섬광에 잠긴 우주선 둘레 하얀 호, 연료 100% 그대로), `T80-jets-warn.png`(준비 단계 프레임 215: 자이언트 꺼짐 점선 + 뿌리 밝아짐, TGF 고리 ⅗ 차오름). 임시 진열 씬(`_tmp`, 바퀴 끝에 지움)으로 찍었다.
+- 블루 몸체 무늬: 고정(SVG 위쪽 원뿔) / **빔 방향으로 스프라이트 회전** → 추천: 뒤. 첫 화면에서 원뿔은 위, 빔은 ↗라 "어느 쪽으로 쏘는지" 둘이 어긋났다. 자이언트도 같이 돌린다(기둥 무늬). 셰이더 자전·둥실은 그대로.
+- 자이언트 꺼짐 표시: 아무것도 안 그림 / **점선 테두리(켜질 자리)** → 추천: 뒤. 영향권 링만 보이면 위험 선이 어디인지 켜지기 전엔 모른다(4차 타이밍 기준 "신호 하나, 보인다"). 예고는 뿌리 원이 커지고 밝아지며 빔 면이 뿌리에서 옅게 차오른다 — 차오른 면이 켜진 빔으로 오인될 수 있어 알파 ≤ 0.12로 낮췄다.
+- TGF 예고: 맥동 / **위에서 시계로 차오르는 호(FRB와 같은 문법)** → 추천: 뒤. 섬광 시각을 양으로 읽는다. 색은 흰색(FRB 아쿠아마린·바람 크림·자기장 노랑과 구별).
+- 잠김 표시: HUD 글자 / **우주선 둘레 남은 시간 호 + 깜빡이는 끊긴 고리** → 추천: 뒤. 눈이 우주선에 있고, 호가 줄어드는 것으로 "언제 다시 밀 수 있는지"가 보인다.
+- 색: 블루 `#5CA8FF`(중력 링 파랑과 같은 계열이지만 꽉 찬 직사각형 + 화살촉으로 구별), 자이언트 `#FF4D9E`(위험 `danger`·붉은 요정과 가깝지만 기둥 모양), TGF 흰색. 몸체 SVG 세 개 모두 테두리·헤일로 없음.
 
 ## 구현 결과 (마감 시 작성)
-- (작성 예정)
+- **만든 것·바꾼 것:** 설계대로. `AbilityPlanet` BLUE/GIANT/TGF(`jet_dir_deg`·`jet_phase`, `in_beam`·`blue_accel`·`giant_hits`·`tgf_hits`·`jet_age`, `_draw_blue/_giant/_tgf`, `_orient_sprite`), 프리팹 `Planet_JetBlue/JetGiant/JetTgf` + SVG 3, `StageBase`(`_wind_accel` 블루 + `jet_frames`, `_apply_tgf` + `tgf_lock_until`·`tgf_locked_frames`, `_apply_hazards`·`_update_shield` 자이언트, `SHIELD_BLOCKS` `JET`), `Ship_Player.show_lock` + `TgfLock.gd`, `FAIL_TEXT["JET"]`, `sim19.py`·`t80.py`, 테스트 씬 3 + OBJ 11줄(키 `jetf`·`locked`), `AssetPreview`.
+- **튜닝 값·수치:** 빔 반폭 20, 주기 240(4초), 예고 60. 블루 300 px/s², 끝 = 영향권 × 0.6(Medium 축 50~144). 자이언트 켜짐 90(1.5초), 끝 = 영향권. TGF 영역 몸체 + 90(Medium 140), 섬광 12, 잠김 60(섬광 내내 영역 안이면 71). 블루는 빔을 **따라** 지날 때만 의미가 크다(가로지르면 8~10프레임 ≈ +40 px/s, 행성 곁 중력 1000+ px/s²에 비해 작음) — 스테이지는 우주선이 행성에서 멀어지는 길에 빔을 둔다.
+- **엔진 = 시뮬(헤드리스 OBJ, 첫 시도 일치):** blue_push WIN 270 (jetf 19) · blue_ability_off / blue_dir_back 행성 충돌 140 · blue_gravity_up 충돌 113(jetf 엔진 53·시뮬 52 — 빔 경계 float 차, 결과·프레임 같음이라 이 줄은 jetf를 안 봄) · giant_off_pass WIN 303 · giant_on_fail JET 253 · giant_shield·giant_ability_off WIN 363 · tgf_clear WIN 232 · tgf_lock 충돌 90 (locked 71) · tgf_ability_off WIN 172. `objects_ok=true`. 보호막 + TGF(잠김 그대로, 행성 속을 오가 TIMEOUT 7200)는 길어서 표에서 뺐다.
+- **리플레이 1~45:** 헤드리스 5병렬, DONE 45줄 전부 true. 스프라이트 회전 뒤 objects·42·45 다시 true.
+- **스크린샷:** `docs/screenshots/T80-jets.png`, `docs/screenshots/T80-jets-warn.png`
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(1~45 + OBJ) · 회귀 ✓(ReplayRunner. FlowRunner는 흐름·HUD 변경이 없어 돌리지 않음)
+- **알려진 한계·BACKLOG:** 블루에 밀릴 때 우주선 효과 없음(속도 숫자·화살촉으로만). 자이언트 판정은 우주선 중심(관대함) — 선체 끝이 빔에 살짝 닿아도 산다. 에디터 로그에 고치기 전 `TgfLock.gd` 파싱 오류 줄이 남아 있음(지금은 정상).

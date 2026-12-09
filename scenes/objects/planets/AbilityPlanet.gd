@@ -50,6 +50,8 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF }
 @export var jet_dir_deg := -90.0:
 	set(value):
 		jet_dir_deg = value
+		if is_inside_tree():
+			_orient_sprite()
 		queue_redraw()
 
 ## 제트 위상(초, T80): 프레임 f의 주기 나이 = (f + round(jet_phase·60)) % JET_PERIOD_F. 0 = 프레임 0에 켜짐/섬광. GIANT·TGF.
@@ -86,6 +88,7 @@ const EMBERS := 10
 
 func _ready() -> void:
 	super._ready()
+	_orient_sprite()
 	if Engine.is_editor_hint():
 		return
 	add_to_group(GROUP)
@@ -156,6 +159,13 @@ func frb_push(prev: Vector2, pos: Vector2, f: int) -> Vector2:
 		return Vector2.ZERO
 	_frb_last_wave = wave
 	return (pos - global_position).normalized() * BodyClass.FRB_PUSH
+
+
+## 블루·자이언트 몸체 무늬(SVG에서 위 = −90°)를 빔 방향으로 돌린다(그림만).
+func _orient_sprite() -> void:
+	var sp := get_node_or_null("Sprite") as Sprite2D
+	if sp and (ability == Ability.BLUE or ability == Ability.GIANT):
+		sp.rotation = deg_to_rad(jet_dir_deg + 90.0)
 
 
 func is_blue() -> bool:
