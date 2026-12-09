@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T76. Stage 42 — 원형 바람 입문 (6차 목표 T73~T88, PLAN "6차 목표" 절)
+**다음 태스크:** T77. Stage 43 — 맞바람 제동 (6차 목표 T73~T88, PLAN "6차 목표" 절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -86,7 +86,7 @@
 - [x] T73. 50칸 + 선택 화면 5페이지 🔍 — 2026-12-09
 - [x] T74. 바람대: 직선(STEVE)·원형(금성) 🔍 — 2026-12-09
 - [x] T75. Stage 41 — 바람 타기 (오른쪽 위로 부는 띠가 우주선을 들어 올려 Medium 행성을 넘게 함 → 띠 안·나온 뒤 밀기 시작(띠 전에 밀면 행성 충돌), 행성에 휘는 만큼 밀기, 별 = 조금 더 밀어 높게 넘기, 지름길 없음) — 2026-12-09
-- [ ] T76. Stage 42 — 원형 바람 입문
+- [x] T76. Stage 42 — 바람 고리 (반시계 금성 아래로 들어가 순풍에 감겨 돔 → 방치 = 한 바퀴 다 돌아 맵 밖, 바람 끔 = 충돌, 오른쪽을 돌아 올라갈 때 밀어 위를 넘어 Goal, 별 = 출발 직후 짧게 톡, 지름길 없음) — 2026-12-09
 - [ ] T77. Stage 43 — 맞바람 제동
 - [ ] T78. Stage 44 — 바람 + 이전 단원
 - [ ] T79. Stage 45 — 단원 8 마무리 (큰 맵)
@@ -101,13 +101,13 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-09 T75 완료**(`docs/stages/stage41.md`): Stage 41 "바람 타기" = 우주선 (100,345)·140 → 바람 띠 (470,374) 260×130 −60° → Medium 행성 (833,346) → Goal (1068,324), 별 (1000,230), 연료 1.2. 정지 배치(L 무관), 판단 = A(띠 안·나온 뒤 138~236) · N(휘는 만큼).
-- 다음 T76 = Stage 42 원형 바람 입문(PLAN T76, 아이디어 문서 4절 표 42: 금성형 행성 둘레를 바람 방향으로 돌면 가속, 거슬러 돌면 느려져 붙잡힘, 지름길 없음). 42칸 `SLOT_NAMES`·`icon`을 같은 바퀴에(③-18, C12). 금성 프리팹 = `Planet_Venus`(`spin`), 시뮬 `planets` 항목 `ab='wind', spin`.
-- 탐색 틀 = `tools/stage_sim/t75g.py`(A × N Goal 칸 지도, 제외 칸 2칸 팽창 — 없으면 방치 바늘 칸이 1등) → `t75c.py [map|items|sol A N]`(env `T75` = 배치 json) → `t75star.py`(2분 반). 42는 `rand_lay`만 금성 배치로 바꾸면 된다.
-- 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1) — 바람 띠 스테이지에서도 그대로.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `xargs -P 5`(1~41 + objects 55초). 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** 에디터 실행에서는 `Engine.time_scale`이 안 먹었다(바로 결과 패널). 대신 `_tmp` 씬이 스테이지를 instantiate(`replay_mode`, `launch_frame`) 하고 `_physics_process`에서 `st.frame >= N`이면 `st.process_mode = DISABLED`로 멈춘 뒤 6~7초 기다려 찍는다. `_tmp` 파일은 `filesystem_manage(write_text)`로 써야 에디터가 안다.
-- 에디터 `logs_read(editor)`의 `AbilityPlanet.gd:214` 파스 에러 1줄은 옛 버퍼(지금 코드 정상).
+- **2026-12-09 T76 완료**(`docs/stages/stage42.md`): Stage 42 "바람 고리" = 우주선 (100,315)·200 → 금성 Medium (636,208) 반시계(`spin` −1) 아래로 들어가 순풍에 감겨 돎 → Goal (468,130) 위 왼쪽, 별 (616,326), 연료 1.2. 판단 = A(위를 넘기 전) · N(일찍이면 짧게, 돌며 밀면 길게). 선택 화면 아이콘 새 `venus`(SpinPlanet.KINDS).
+- 다음 T77 = Stage 43 맞바람 제동(PLAN T77: 지름길 = **능력 무효**, 6차 기준 = 탐색 첫 단계에서 아이템 없는 기본·별 + 능력 무효 해법 폭 2배 이상(또는 판단 하나 사라짐) 동시 충족, 바람을 꺼도 길이 남게). 41 리뷰가 위쪽 맞바람 띠 배치를 43용으로 남겼다(`stage41.md` 리뷰). 43칸 `SLOT_NAMES`·`icon` 같은 바퀴에(③-18, C12).
+- 탐색 틀 = `tools/stage_sim/t76g.py`(env: `MODE=fly|lay`, `OFS` 행성 엇갈림, `UTURN` Goal을 행성 왼쪽만, `EARLYR`·`OFFR` 이른 추진·바람 끔 방문 비율 상한, `AMIN0`, `MINB`) → `t76c.py [map|items|sol A N]`(env `T76` json, `items`의 능력 무효 = 행성 `item`) → `t76star.py`. 칸 점수는 방문 대리라 틀릴 수 있어 상위는 꼭 `t76c`로 다시 잰다. 직선 띠는 `t75c`(띠 `item`).
+- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`(Git Bash `ps | grep`으로 기다리면 바로 끝난 걸로 보여 프로세스가 쌓인다 — 이번 바퀴 실제 발생).
+- 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1) — 원형 바람에서도 그대로.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `xargs -P 5`(1~42 + objects). 경계 검사는 같은 틀에서 `_run(path, false, {"thrust": [...], "launch_frame": 0, "ability_off": "Planet"})`. 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `_physics_process`에서 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로(가져오기 중이면 거절되니 다시 쓴다).
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -178,3 +178,4 @@
 - [T72] Stage 40 큰 맵 전체 보기에서 화산 행성 영향권 링 오른쪽 아래가 아이템 바·SHIP 패널 뒤를 지난다(그림만, 확대하면 보임). 사람 플레이에서 거슬리면 행성·반사판을 위로 옮기거나 전체 보기 여백을 늘린다(`docs/screenshots/T72-03-stage40-prep.png`).
 - [T74] 바람에는 HUD 안내·우주선 효과가 없다(화살촉·속도 숫자로만 읽힘). 능력 무효 ItemMark(원)가 띠(사각형) 가장자리를 넘는다(그림만). 6차 마감 QA(T88) 사람 확인 목록에 "바람을 받는 게 보이는지".
 - [T75] Stage 41은 행성 약화를 걸면 띠 전에 밀어도 WIN(A 창 0~138) — 판단 ①이 사라져 입문인데 지름길 모양이 된다(행성 ±30px 9배치 모두 같아 둠, 6차 지름길 수에는 세지 않음). 판단 ②(길이)는 A 170~186에서만 빡빡하고 A 202~ 는 N 11~72로 넓다. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 41 띠 안에서 민다는 게 읽히는지 · 약화로 쉬워지는 게 괜찮은지 · 별(조금 더 밀기)".
+- [T76] Stage 42는 "거슬러 돌면 붙잡힘"을 직접 겪지 않는다(바람 끔·능력 무효 = 충돌로만) → 43이 맡는다. 이른 톡 갈래(A 0~96, N 9~20 = 0.15~0.3초)가 별 길과 같아 별 길이 폭이 4~7프레임. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 42 바람이 끌고 도는 게 보이는지 · 돌며 미는 때가 읽히는지 · 별(짧게 톡) 난이도".
