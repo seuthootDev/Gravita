@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T87. Stage 51~60 아이디어 문서 (만들지 않음) — PLAN "Stage 51~ 난이도 곡선" + T87 절(마그네타(SGR) 확정 단원 하나, **중력 렌즈 확정 기믹(51~60 배치는 T87 추천)**, 야광운·타이탄 메탄·펄서팅 오로라 = 보기 요소만, 단원별 피날레안, 스테이지마다 섞을 이전 기믹, 61~130 로드맵 단락)
+**다음 태스크:** T88. 6차 마감 QA 🔍 — PLAN T88 절(리플레이 1~50 기본·별·지름길, 결정성, IDLE, 아이템·오브젝트 테스트, FlowRunner 50 → 피날레 → 엔딩 → 보상, BACKLOG 분류, 사람 확인 목록 `docs/tasks/T88-qa.md`, 마감 = 상태 DONE + `loop/STOP`)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -99,17 +99,15 @@
 - [x] T84. Stage 49 — 튕기고 빔 너머 (출발 직선 옆 블루 Small 빔이 우주선을 밀어 내 살림(블루 끔 = 맵 밖) → 블루에 밀린 길을 자이언트 Large 빔이 가로막음: 빔이 꺼지면 떠나기(L 58~202, 145프레임) → 행성을 넘어 Goal까지 N ≥ 21, 덜 밀면 맵 밖, 별 = 딱 닿을 만큼(N 21~27), 지름길 = 자이언트 강화로 밀지 않고 Goal) — 2026-12-09
 - [x] T85. 피날레 구간 (엔진) 🔍 (`FinaleZone` 노드: 진입 원 = WIN 프레임·기록 → 입력·충돌·맵 밖 무시하고 경로 따라 Goal + 빛줄기·번개·별똥별 → 결과 패널, OBJ 3줄) — 2026-12-09
 - [x] T86. Stage 50 — 번개의 탑 (큰 맵: 블루 빔에 밀려 비껴 → 자이언트 빔이 꺼진 틈에 떠나(L 60~203) 0.67초 이상 밀기 → TGF가 아래에서 휘돌려 → 바람 띠가 피날레 진입 원(r72)으로 감아 올림 → 피날레 → Goal → 엔딩, 별 = 기다렸다 끝까지 꾹(빔 위 높은 길), 지름길 = 자이언트 능력 무효, 보상 무효 2·강화 1·제거 1) — 2026-12-09
-- [ ] T87. Stage 51~60 아이디어 문서 (만들지 않음) — PLAN "Stage 51~ 난이도 곡선"대로(입문도 쉬워지지 않게, 스테이지마다 섞을 이전 기믹, **마그네타(SGR) 확정 단원 하나**, 61~130 로드맵 단락)
+- [x] T87. Stage 51~60 아이디어 문서 (만들지 않음 — `docs/superpowers/specs/2026-12-09-stage51-60-ideas.md`: 단원 10 마그네타 51~55 · 단원 11 중력 렌즈 56~60 · TDE 버림 · 보기 요소 쓸 곳 · 단원 1~11 피날레안 · 61~130 단락) — 2026-12-09
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T86 끝(2026-12-09):** Stage 50 "번개의 탑" = 49 핵심(블루·자이언트) + TGF Large(중력 = 길) + 바람 띠 + `FinaleZone`(radius 72) → 엔딩. 1~50 전부 채움. 근거·표 = `docs/stages/stage50.md`.
-- 다음 **T87 = 아이디어 문서만(코드 없음)**: PLAN "Stage 51~ 난이도 곡선"(입문도 쉬워지지 않게, 스테이지마다 섞을 이전 기믹이 판단에 관여) + T87 절(마그네타(SGR) 확정 단원 하나: 오브젝트 → 입문 → 조합 → 마무리, 자기장 겹침·바늘 창 걱정은 설계 메모 + 줄이는 법) + 61~130 로드맵 단락. **2026-12-09 INBOX 추가:** 중력 렌즈 확정 기믹(그림만 어긋남, 배치·완화안 추천), 야광운·타이탄 메탄·펄서팅 오로라 쓸 곳(보기 요소만), 단원 1~9·51~ 단원별 피날레안(`ideas-2026-12-08.md` 11절 패턴 목록). 입력 문서 = `docs/superpowers/specs/2026-12-09-stage41-50-ideas.md`(3절 예비 TDE 등), `docs/feedback/ideas-2026-12-08.md`. 그다음 T88 6차 마감 QA.
-- **T86 교훈(아이디어 문서에 반영할 것):** ① 큰 맵에서 속도 상한 410에 걸리면 미는 길이가 달라도 같은 길(N ≥ 40이 3px 안) → 판단 ②가 "이만큼 이상"이 되고 별을 길이로 못 가름(별 = 기다렸다 밀기). ② 둘째 추진(끝까지 꾹)을 무작위 구간에 붙이면 WIN이 흩어진 바늘 → 둘째 추진은 정거장·맞바람처럼 연속 덩어리가 나오는 구조에서만. ③ TGF 섬광(240 중 12)은 우주선이 링 안에서 오래 밀 때만 판단이 된다(48). ④ 피날레 진입 원은 크게(72) 둬도 읽힌다 — 시뮬 `lay['GR']`.
-- 6차 지름길(기존 5종) 6개: 43 무효 · 44 제거 · 45 약화 · 48 무효 · 49 강화 · 50 무효. 단원 9 보상(51~용) = 무효 2·강화 1·제거 1.
+- **T87 끝(2026-12-09):** 51~60 아이디어 문서 = `docs/superpowers/specs/2026-12-09-stage51-60-ideas.md`(코드 변경 없음). 추천: 단원 10 마그네타(좁고 센 자기장 + SGR 위험 링) 51~55, 단원 11 중력 렌즈(그림만 어긋남) 56~60, TDE는 기믹 버림, 새 단원 마무리(55·60~)마다 피날레. 근거 = `docs/tasks/T87-ideas.md`.
+- 다음 **T88 = 6차 마감 QA 🔍**(PLAN T88 절). `docs/tasks/T88-qa.md` 사람 확인 목록에 넣을 것: 41~50 정답 요약·막히기 쉬운 곳, 지름길 6개(43 무효 · 44 제거 · 45 약화 · 48 무효 · 49 강화 · 50 무효), FRB(원형 바람 대신 고른 것), 피날레 느낌 + **이미 만든 10~45에 피날레를 붙일지**(아이디어 문서 6절 단원별 피날레안), 에셋 선택 대기, **51~60 아이디어 문서 위치와 추천 4가지**(렌즈 56~60·TDE 버림·새 단원 피날레·보기 요소 쓸 곳). 마감 = 상태 `DONE` + `loop/STOP`.
 - **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 50 | sed 's/^/stage/'; echo objects) | xargs -P 6 -I{} sh -c '"$0" ... -- {}' "$G"`(약 90초). 끝나면 `_tmp` 지운다.
-- **비행·피날레 스크린샷:** `_tmp/show.gd`가 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= FREEZE_AT`(피날레는 `st._finale_age >= FREEZE_AGE`)이면 `process_mode = DISABLED`. 첫 `editor_screenshot`은 검은 화면 → 한 번 더. 피날레 진입은 출발 뒤 5초쯤이라 15~20초 기다린다.
 - **FlowRunner는 에디터에서만**(약 60초). 결과는 `logs_read`나 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`(`grep -a "FLOW] DONE"`)로 본다 — `sleep` 단독은 막히니 `until grep ...; do sleep 3; done`.
+- **비행·피날레 스크린샷:** `_tmp/show.gd`가 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= FREEZE_AT`(피날레는 `st._finale_age >= FREEZE_AGE`)이면 `process_mode = DISABLED`. 첫 `editor_screenshot`은 검은 화면 → 한 번 더.
 - Python으로 파일을 고칠 때 `open(..., newline='')`, 바꿀 문자열은 `assert old in s`. Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
