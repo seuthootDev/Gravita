@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T79. Stage 45 — 단원 8 마무리 (큰 맵, 직선 바람·돌풍 + 충전 정거장 + 이전 단원 하나, PLAN T75–T79 표, 지름길 = 역중력 또는 약화)
+**다음 태스크:** T80. 번개 제트 행성 셋: 블루·자이언트·TGF 🔍 (PLAN T80, 아이디어 문서 2절)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -91,7 +91,7 @@
 - [x] T76b. Stage 42 다시 만들기 — 돌풍 타기 (행성 위를 지나다 중력에 휘어 떨어지는 길을 파면이 오른쪽으로 밀어 냄 → 예고 호가 차오르기 시작하면 출발(창 60~129), 늦을수록 더 밀기, 별 = 딱 닿을 만큼만, 지름길 없음) — 2026-12-09
 - [x] T77. Stage 43 — 맞바람 제동 (빠르게 출발 → 맞바람 띠가 240 → 93으로 깎음 → 그대로 두면 행성이 끌어당겨 충돌, 띠를 지난 뒤 밀어 행성 아래를 돌아 Goal(A 103~242), 별 = 조금 더 밀어 낮게, 지름길 = 띠 능력 무효로 처음부터 꾹) — 2026-12-09
 - [x] T78. Stage 44 — 바람 끝 돌풍 (띠가 우주선을 Medium 돌풍 행성 곁으로 들어 올림 → 파면이 사라지면 출발(창 62~128) → 파면이 행성 아래에서 잡아 오른쪽 Goal로 밀어 냄, 덜 밀면 맵 밖·방치 = 행성 충돌, 별 = 딱 닿을 만큼, 지름길 = 행성 중력 제거로 출발하자마자 꾹) — 2026-12-09
-- [ ] T79. Stage 45 — 단원 8 마무리 (큰 맵, 직선 바람·돌풍 + 충전 정거장 + 이전 단원 하나)
+- [x] T79. Stage 45 — 바람 길 끝 (큰 맵: 띠가 은하수 길 입구로 들어 올림 → 길이 산 행성을 넘어 → 정거장 → 돌풍 행성 위에서 파면이 밀어 Goal, 예고 호 보고 출발(창 96), 연료 0.5초를 길에서 쓸지 정거장 뒤에 쓸지, 별 = 길에서 아끼고 정거장 뒤에 길게, 지름길 = 돌풍 행성 약화로 안 밀고 Goal, 보상 능력 무효·강화·제거 1) — 2026-12-09
 - [ ] T80. 번개 제트 행성 셋: 블루·자이언트·TGF 🔍
 - [ ] T81. Stage 46 — 블루 제트 입문
 - [ ] T82. Stage 47 — 자이언트 제트 입문
@@ -103,15 +103,13 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T78 끝(2026-12-09):** Stage 44 = "바람 끝 돌풍"(우주선 (100,404)·(200,0), 띠 (314,368) 216×195 −62°, FRB Medium (760,140) 위상 0, Goal (1000,192), 별 (528,310), 연료 1.0). 출발 창 L 62~128(67, "파면이 사라지면"), 별 창 65, 방치 = 행성 충돌, 돌풍 끔·띠 끔 WIN 0. 지름길 = 행성 중력 제거(출발하자마자 꾹 WIN, 방치 WIN — 판단 ①·② 사라짐, 저장 `item_solution_*`). 표·경계 = `docs/stages/stage44.md` 구현 결과.
-- 6차 지름길 수(기존 5종): 43 능력 무효 · 44 중력 제거 = 2개. 남은 45·48·49·50에서 3개 이상 필요(PLAN 6차 기준 5개 이상).
-- 탐색 = `t78g`(`MODE=B GOK=0`: 띠가 먼저 → 띠가 실어 간 길 옆에 FRB, 12병렬 × 55배치 ≈ 5분에 1개) → `t78c [map|items|sol L N]`(env `T78`) → `t78star`. 띠를 돌풍 뒤에 두는 기본 모드는 띠가 장식이 됐다(끔 WIN 넓음). 돌풍 끔 제외를 0으로 하지 않으면 돌풍이 장식인 후보만 나온다.
-- 아이템 바(x 688~1128, y 480~562)에 천체가 걸리면 위아래 거울(y → 648 − y, 띠 각 → −각)로 같은 결과(t78c 확인).
-- 다음 **T79** = Stage 45 단원 8 마무리(큰 맵, 직선 바람·돌풍 + 충전 정거장 + 이전 단원 하나(은하수 길 또는 지자기 폭풍), 지름길 역중력 또는 약화, 첫 클리어 보상 = 46~50 지름길 종류 → `GameState.UNIT_REWARDS`, FlowRunner `_check_unit_rewards`에 stage45 줄). 큰 맵 = 구간 이어 붙이기(T49 `t49a/b` 틀, `docs/stages/stage26.md`·`stage40.md` 구현 결과).
-- 상한 410에 닿으면 더 밀어도 그대로 → 42·44 모두 꾹이 창 전체 WIN. 길이 판단 "지나침"을 원하면 상한 아래 속력대 배치나 낮은 상한.
-- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. env는 같은 명령 안에서 넣는다. 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 44 | sed 's/^/stage/'; echo objects) | xargs -P 5`. 엔진 경계는 같은 틀에서 `GameState.replay_mode = true` 뒤 `_run(path, false, {"thrust","launch_frame","items"}, items)`. 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로(게임 정지 직후 importing이면 `editor_state`로 기다림). 첫 `editor_screenshot`은 시간 초과가 잦다 — 한 번 더 찍는다.
+- **T79 끝(2026-12-09):** Stage 45 = "바람 길 끝"(큰 맵 1400×756, 연료 0.5초): 띠 (320,540) 위로 → 은하수 길 (513,482)…(729,181) → 정거장 (900,109) → FRB Medium (1074,135) `burst_phase` 0.6 → Goal (1164,300), 막이 Rocky Medium (760,420)(길을 안 타면 충돌). 출발 창 엔진 L 54~147, 별 (996,204) = 길에서 아끼고 정거장 뒤에 길게. 지름길 = 돌풍 행성 약화 방치 WIN(L 72~120). 표·경계 = `docs/stages/stage45.md` 구현 결과.
+- 단원 8 끝. 보상 `UNIT_REWARDS["stage45"]` = 능력 무효·강화·제거 각 1(48·49·50 지름길용). 6차 지름길 수(기존 5종) 3개(43·44·45) → 48·49·50에서 2개 이상.
+- 다음 **T80** = 번개 제트 행성 셋(PLAN T80, 아이디어 문서 `docs/superpowers/specs/2026-12-09-stage41-50-ideas.md` 2절). T76a(FRB)가 같은 틀: `AbilityPlanet`에 능력 추가 + `BodyClass` 수치 + 시뮬 `sim19`(= sim18 + 제트) + 테스트 씬·`ReplayRunner.OBJECT_TESTS`·`t80.py` 엔진 일치 + 새 SVG 3개 → 에셋 선택 대기. 리플레이 1~45 그대로.
+- 탐색 교훈(T79): 길·띠처럼 "들어가야 효과"인 장치는 출발 직후 밀어 놓친 계획(우회)도 잰다(`t79b.bypass`). 정거장을 필수로 하려면 탱크를 작게. 둘째 추진 시작이 사건(충전)에 묶인 계획은 두 번 돌린다(`t79c.go`).
+- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. env는 같은 명령 안에서 넣는다(셸 상태는 안 남음 — 기본 배치를 스크립트에 박아 두면 안전). 엔진 프레임 = 시뮬(45는 WIN = fr + 1).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 45 | sed 's/^/stage/'; echo objects) | xargs -P 5`(약 1분). 엔진 경계는 같은 틀에서 `GameState.replay_mode = true` 뒤 `_run(path, false, {"thrust","launch_frame","remove"|"ability_off"|"items"}, items)`. 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로(게임 정지 직후 importing이면 `editor_state`로 기다린 뒤 다시 — 실패한 채 `project_run`하지 말 것). 첫 `editor_screenshot`은 시간 초과가 잦다 — 한 번 더 찍는다.
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -188,3 +186,4 @@
 - [T76b] Stage 42는 꾹이 출발 창 전체에서 WIN(상한 410에 걸려 지나침 없음)이라 판단 ②는 "늦으면 더 밀기(덜 밀면 맵 밖)"·별(딱 닿을 만큼)로만 읽힌다. 행성 약화는 출발 창 70 → 114(1.6배, 2배 미만이라 지름길로 세지 않음). 준비 단계에서 Small 영향권 점선 오른쪽 아래가 아이템 바 뒤를 지난다(그림만). T88 사람 확인 목록에 "Stage 42 예고 호를 보고 떠나는 게 읽히는지 · 파면에 밀린 게 보이는지 · 꾹이 너무 쉬운지".
 - [T77] Stage 43 맞바람은 "고마운 브레이크"보다 바로 가는 길을 막는 벽에 가깝다(교훈 = 맞바람 속에서 밀면 헛힘, 다 깎인 뒤 느린 배로 행성을 돌아 나감). 행성 약화도 방치 WIN을 만들고(창 262), 보호막은 모든 A WIN(셈 밖). T88 사람 확인 목록에 "Stage 43 맞바람 속에서 밀지 말아야 한다는 게 읽히는지 · 능력 무효 지름길(꾹)이 너무 쉬운지 · 별(조금 더 밀어 낮게)".
 - [T78] Stage 44 별은 42와 같은 "딱 닿을 만큼만"(각 L의 가장 짧은 WIN 길이 N 40~47)이고, 꾹이 창 전체 WIN이라 판단 ②는 "덜 밀면 맵 밖"으로만 읽힌다. Goal이 행성 영향권 점선 위에 걸친다(그림만). 행성 약화도 창 124(1.85배, 방치 WIN 0 — 셈 밖). T88 사람 확인 목록에 "Stage 44 파면이 사라지면 떠나는 게 읽히는지 · 띠가 행성 쪽으로 들어 올리는 게 보이는지 · 중력 제거 지름길(꾹)이 너무 쉬운지".
+- [T79] Stage 45 정거장을 없애면(엔진) 기본 해법이 행성 둘레를 계속 돈다(TIMEOUT, 실패 없이 R). 막이 행성은 길 오르막 오른쪽이라 "길이 넘는 산"보다 "길 옆 산"으로 보인다. 큰 맵 비행 중 조작 안내 글자가 띠 위에, 준비 단계 둘러보기 안내가 띠 아래 끝 바로 밑에 온다(그림만). 판단 ②가 두 갈래(길에서 다 쓰기/정거장 뒤에 쓰기)라 창 안 WIN 비율 0.36. T88 사람 확인 목록에 "Stage 45 길에서 쓸지 정거장 뒤에 쓸지가 읽히는지 · 예고 호 보고 떠나기 · 약화 지름길(안 밀기)이 너무 쉬운지".
