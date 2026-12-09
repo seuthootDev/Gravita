@@ -124,6 +124,21 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "frb_cap", "scene": "T76a_Frb.tscn", "props": {".": {"max_speed": 210.0}}, "expect": "WIN", "frames": 327, "pushes": 1},
 	{"name": "frb_once", "scene": "T76a_Frb.tscn", "launch_frame": 4,
 		"props": {"Ship": {"position": Vector2(646, 324), "initial_velocity": Vector2(300, 0)}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 173, "pushes": 1},
+	# T80 번개 제트 셋(tools/stage_sim/t80.py, sim19). jetf = 블루 빔 안 프레임(StageBase.jet_frames), locked = TGF 잠김 프레임.
+	# 블루: 빔을 따라 바깥으로 → 밀려 영향권 탈출 Goal / 능력 무효·빔 반대쪽 = 되떨어져 충돌 / 중력 강화 = 빔을 받아도 충돌.
+	{"name": "blue_push", "scene": "T80_Blue.tscn", "expect": "WIN", "frames": 270, "jetf": 19},
+	{"name": "blue_ability_off", "scene": "T80_Blue.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 140, "jetf": 0},
+	{"name": "blue_dir_back", "scene": "T80_Blue.tscn", "props": {"Planet": {"jet_dir_deg": 180.0}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 140, "jetf": 0},
+	{"name": "blue_gravity_up", "scene": "T80_Blue.tscn", "items": {"Planet": "gravity_up"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 113},  # jetf 엔진 53 · 시뮬 52(빔 경계 float 차, 결과·프레임은 같음)
+	# 자이언트: 출발 60 = 꺼진 빔 통과 / 120 = 켜진 빔 JET / 보호막·능력 무효 = 통과.
+	{"name": "giant_off_pass", "scene": "T80_Giant.tscn", "expect": "WIN", "frames": 303},
+	{"name": "giant_on_fail", "scene": "T80_Giant.tscn", "launch_frame": 120, "expect": "FAIL(JET)", "frames": 253},
+	{"name": "giant_shield", "scene": "T80_Giant.tscn", "launch_frame": 120, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 363},
+	{"name": "giant_ability_off", "scene": "T80_Giant.tscn", "launch_frame": 120, "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 363},
+	# TGF: 출발 60 = 섬광 전에 영역을 빠져나감 / 출발 0 = 섬광에 잠겨(71프레임) 되떨어짐 / 능력 무효 = WIN.
+	{"name": "tgf_clear", "scene": "T80_Tgf.tscn", "expect": "WIN", "frames": 232, "locked": 0},
+	{"name": "tgf_lock", "scene": "T80_Tgf.tscn", "launch_frame": 0, "thrust": [0, 400], "expect": "FAIL(PLANET_COLLISION)", "frames": 90, "locked": 71},
+	{"name": "tgf_ability_off", "scene": "T80_Tgf.tscn", "launch_frame": 0, "thrust": [0, 400], "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 172, "locked": 0},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -214,6 +229,10 @@ func _ready() -> void:
 		if t.has("pushes"):  # T76a: 전파 돌풍에 밀린 횟수(StageBase.frb_pushes = 시뮬 frb_n)
 			hid += " pushes=%d expect_pushes=%d" % [r1.pushes, t.pushes]
 			_objects_ok = _objects_ok and r1.pushes == t.pushes and r2.pushes == t.pushes
+		for key in [["jetf", "jet"], ["locked", "locked"]]:  # T80: 블루 빔 프레임·TGF 잠김 프레임
+			if t.has(key[0]):
+				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
+				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
 		print("[REPLAY] OBJ %s %s frames=%d expect=%s@%d%s" % [t.name, res, r1.frames, t.expect, t.frames, hid])
 		_objects_ok = _objects_ok and res == t.expect and r1.frames == t.frames and r1.frames == r2.frames and r1.win == r2.win
 	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s objects_ok=%s" % [
@@ -247,7 +266,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -266,6 +285,8 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		result.frames = stage.frame
 	result.hidden = stage.get("cloud_frames")
 	result.pushes = stage.get("frb_pushes")
+	result.jet = stage.get("jet_frames")
+	result.locked = stage.get("tgf_locked_frames")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

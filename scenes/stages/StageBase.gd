@@ -27,7 +27,8 @@ const ITEM_TARGET_GROUP := "item_target"
 const FUEL_BOOST := 1.5
 ## 보호막이 막는 실패 사유. 블랙홀·맵 밖·과열은 막지 않는다(설계 1절).
 ## T58: 태양 코로나(CORONA)·플라즈마 폭풍(STORM)도 막는다.
-const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM"]
+## T80: 자이언트 제트 빔(JET)도 막는다(TGF 잠김은 실패가 아니라 막을 것이 없다).
+const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET"]
 ## 태양 그룹(T58, Sun.GROUP). _apply_hazards()가 코로나 겹침을 본다.
 const SUN_GROUP := "sun"
 ## 보호막이 깨진 뒤, 막는 위험물과 마지막으로 겹친 프레임에서 이만큼(0.5초) 더 무적(통과 방식). 시뮬 sim13 SHIELD_GRACE.
@@ -89,6 +90,11 @@ var wind_frames := 0
 var frb_pushes := 0
 ## 직전 물리 프레임 시작의 우주선 위치(T76a 파면 지남 판정). launch()에서 초기화.
 var _frb_prev := Vector2.ZERO
+## 출발 뒤 블루 제트 빔 안에 있던 물리 프레임 수(T80, 테스트용. 시뮬 sim19 `jet_f`).
+var jet_frames := 0
+## TGF 추진 잠김(T80): frame < tgf_lock_until 이면 추진 무시. 잠긴 물리 프레임 수(테스트용, 시뮬 sim19 `lock_f`).
+var tgf_lock_until := -1
+var tgf_locked_frames := 0
 ## 보호막(T56): READY = 걸림, BROKEN = 첫 충돌에서 깨져 통과 중, SPENT = 다 씀. 깨진 프레임은 효과·테스트용.
 var shield_state := Shield.NONE
 var shield_break_frame := -1
@@ -163,6 +169,13 @@ func _physics_process(_delta: float) -> void:
 		# T64 은하수 길: 탄 동안은 중력·접촉 오브젝트·능력 영역을 모두 건너뛰고 길을 따라간다(위험물·코로나·맵 밖은 그대로).
 		var was_riding := ship.riding != null
 		var frame_pos := ship.global_position
+		# T80 TGF: 프레임 시작 위치로 섬광 판정 → 잠긴 동안 추진 무시(연료도 안 씀). 길 위 프레임은 판정하지 않는다.
+		if not was_riding:
+			_apply_tgf(frame_pos)
+		if frame < tgf_lock_until:
+			tgf_locked_frames += 1
+			thrust = false
+		ship.show_lock(tgf_lock_until - frame, frame)
 		_record_thrust(thrust and ship.fuel_remaining > 0.0)
 		if was_riding:
 			ship.ride_step(DT, thrust, frame)
@@ -282,7 +295,23 @@ func _wind_accel(pos: Vector2) -> Vector2:
 			hit = true
 	if hit:
 		wind_frames += 1
+	var jet := false
+	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):  # T80 블루 제트: 같은 자리(적분 전)
+		if p.is_blue():
+			var a: Vector2 = p.blue_accel(pos)
+			if a != Vector2.ZERO:
+				w += a
+				jet = true
+	if jet:
+		jet_frames += 1
 	return w
+
+
+## TGF(T80): 섬광 프레임에 영역 안이면 잠김 끝을 frame + TGF_LOCK_F로(섬광이 이어지면 늘어남). 시뮬 sim19와 같은 식.
+func _apply_tgf(pos: Vector2) -> void:
+	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
+		if p.is_tgf() and p.tgf_hits(pos, frame):
+			tgf_lock_until = frame + BodyClass.TGF_LOCK_F
 
 
 ## 전파 돌풍(T76a): 이번 프레임에 파면이 지난 FRB 행성마다 바깥쪽 FRB_PUSH를 가속(÷DT)으로 바꿔 더한다 → 적분에서
@@ -298,13 +327,17 @@ func _frb_accel(prev: Vector2, pos: Vector2) -> Vector2:
 	return w
 
 
-## 태양 코로나(T58): 선체 캡슐이 코로나 안이면 CORONA(frame++ 전 판정, 맵 밖보다 먼저). 보호막이 막는다.
+## 태양 코로나(T58): 선체 캡슐이 코로나 안이면 CORONA(T80: 켜진 자이언트 제트 빔 안이면 JET)(frame++ 전 판정, 맵 밖보다 먼저). 보호막이 막는다.
 func _apply_hazards() -> void:
 	if finished:
 		return
 	for s in get_tree().get_nodes_in_group(SUN_GROUP):
 		if s.corona_hits(ship):
 			game_over("CORONA")
+			return
+	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):  # T80 자이언트 제트: 켜진 빔 안(우주선 중심)
+		if p.is_giant() and p.giant_hits(ship.global_position, frame):
+			game_over("JET")
 			return
 
 
@@ -433,6 +466,9 @@ func _update_shield() -> void:
 				break
 		for s in get_tree().get_nodes_in_group(SUN_GROUP):
 			if s.corona_hits(ship):
+				_shield_last_in = frame
+		for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
+			if p.is_giant() and p.giant_hits(ship.global_position, frame):
 				_shield_last_in = frame
 		if frame - _shield_last_in > SHIELD_GRACE:
 			shield_state = Shield.SPENT

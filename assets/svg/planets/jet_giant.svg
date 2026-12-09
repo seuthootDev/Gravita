@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: jet_giant (T80 자이언트 제트 행성), 256x256, 원점=중심, 몸체 R_svg=112. 짙은 자두색 몸체 + 위아래로 몸체를 꿰뚫는 붉은-보라 기둥 무늬 + 가운데 밝은 뿌리. 실제 빔(주기·판정)은 코드(AbilityPlanet GIANT) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.38" r="0.72">
+<stop offset="0" stop-color="#6E2458"/>
+<stop offset="0.55" stop-color="#3E1234"/>
+<stop offset="1" stop-color="#180614"/>
+</radialGradient>
+<linearGradient id="col" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#FF4D9E" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#FF4D9E" stop-opacity="0.75"/>
+<stop offset="1" stop-color="#FF4D9E" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#FF4D9E" fill-opacity="0.05"/>
+<circle cx="128" cy="128" r="119" fill="#FF4D9E" fill-opacity="0.09"/>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g clip-path="url(#c)">
+<path d="M 190 40 A 120 120 0 0 1 232 200 A 120 120 0 0 1 60 232" fill="none" stroke="#0B1020" stroke-width="40" opacity="0.35"/>
+<rect x="106" y="10" width="44" height="236" fill="url(#col)"/>
+<rect x="123" y="10" width="10" height="236" fill="#FFC6E2" opacity="0.7"/>
+<path d="M 128 30 L 120 56 L 136 70 L 122 96" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" opacity="0.7"/>
+<path d="M 128 226 L 136 200 L 120 186 L 134 160" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" opacity="0.5"/>
+<ellipse cx="128" cy="128" rx="70" ry="14" fill="none" stroke="#FF8CC0" stroke-width="4" opacity="0.35"/>
+</g>
+<circle cx="128" cy="128" r="20" fill="#FF4D9E" opacity="0.35"/>
+<circle cx="128" cy="128" r="9" fill="#FFFFFF"/>
+<path d="M 56 80 A 84 84 0 0 1 96 50" fill="none" stroke="#FFC6E2" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FF4D9E" stroke-width="2" opacity="0.85"/>
+</svg>

@@ -15,8 +15,13 @@ extends "res://scenes/objects/planets/PlanetGravity.gd"
 ##   지나는 프레임에 바깥쪽으로 FRB_PUSH를 한 번(파면 하나에 한 번). 영역 능력이 아니라 in_zone은 늘 false.
 ##   StageBase._frb_accel()이 바람과 같은 자리에서 frb_push()/DT를 더한다. 터지기 FRB_WARN_F 프레임 전부터 몸체 둘레가 차오른다.
 
+## T80: 번개 제트 셋(BodyClass 제트 표, 판정은 우주선 중심, 프레임 정수):
+##   BLUE = jet_dir_deg 방향 짧은 빔 안이면 빔 방향 가속(StageBase._wind_accel, 바람 자리).
+##   GIANT = 영향권 끝까지 닿는 빔이 주기로 켜짐(jet_phase), 켜진 빔 안 = 실패 JET(StageBase._apply_hazards, 보호막이 막음).
+##   TGF = 고리 영역에 주기 섬광, 섬광 때 영역 안이면 추진 잠김(StageBase._apply_tgf). 셋 다 in_zone은 늘 false.
+
 const GROUP := "ability_planet"
-enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB }
+enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF }
 
 @export var ability: Ability = Ability.ICE:
 	set(value):
@@ -41,6 +46,18 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB }
 		burst_phase = value
 		queue_redraw()
 
+## 제트 빔 방향(도, T80): 0 = 오른쪽, 90 = 화면 아래. BLUE·GIANT에 쓴다.
+@export var jet_dir_deg := -90.0:
+	set(value):
+		jet_dir_deg = value
+		queue_redraw()
+
+## 제트 위상(초, T80): 프레임 f의 주기 나이 = (f + round(jet_phase·60)) % JET_PERIOD_F. 0 = 프레임 0에 켜짐/섬광. GIANT·TGF.
+@export var jet_phase := 0.0:
+	set(value):
+		jet_phase = value
+		queue_redraw()
+
 var ability_on := true:
 	set(value):
 		ability_on = value
@@ -57,6 +74,11 @@ const C_SPRITE := Color(1.0, 0.25, 0.3)
 const C_SPRITE_HOT := Color(1.0, 0.62, 0.7)
 const C_WIND := Color(1.0, 0.86, 0.62)
 const C_FRB := Color(0.4, 1.0, 0.85)
+const C_BLUE := Color(0.36, 0.66, 1.0)
+const C_BLUE_HOT := Color(0.78, 0.9, 1.0)
+const C_GIANT := Color(1.0, 0.3, 0.62)
+const C_GIANT_HOT := Color(1.0, 0.78, 0.92)
+const C_TGF := Color(0.96, 0.97, 1.0)
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -136,6 +158,54 @@ func frb_push(prev: Vector2, pos: Vector2, f: int) -> Vector2:
 	return (pos - global_position).normalized() * BodyClass.FRB_PUSH
 
 
+func is_blue() -> bool:
+	return ability == Ability.BLUE
+
+
+func is_giant() -> bool:
+	return ability == Ability.GIANT
+
+
+func is_tgf() -> bool:
+	return ability == Ability.TGF
+
+
+## 프레임 f의 제트 주기 나이(0 ~ JET_PERIOD_F − 1).
+func jet_age(f: int) -> int:
+	return posmod(f + roundi(jet_phase * 60.0), BodyClass.JET_PERIOD_F)
+
+
+## 빔 끝(행성 중심에서 축 거리): 블루 = 영향권 × BLUE_REACH, 자이언트 = 영향권.
+func beam_end() -> float:
+	return gravity_radius * BodyClass.BLUE_REACH if ability == Ability.BLUE else gravity_radius
+
+
+## 우주선 중심이 빔 직사각형 안인가(켜짐과 무관). 시뮬 sim19와 같은 식.
+func in_beam(world_pos: Vector2) -> bool:
+	var rel := world_pos - global_position
+	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
+	var along := rel.dot(d)
+	return along >= body_radius and along < beam_end() and absf(rel.cross(d)) < BodyClass.JET_HALF_W
+
+
+## 블루 제트: 빔 안이면 빔 방향 가속(px/s²), 아니면 0.
+func blue_accel(world_pos: Vector2) -> Vector2:
+	if ability != Ability.BLUE or not ability_on or not in_beam(world_pos):
+		return Vector2.ZERO
+	return Vector2.from_angle(deg_to_rad(jet_dir_deg)) * BodyClass.BLUE_ACCEL
+
+
+## 자이언트 제트: 프레임 f에 빔이 켜져 있고 우주선 중심이 빔 안이면 true(실패 JET).
+func giant_hits(world_pos: Vector2, f: int) -> bool:
+	return ability == Ability.GIANT and ability_on and jet_age(f) < BodyClass.GIANT_ON_F and in_beam(world_pos)
+
+
+## TGF: 프레임 f가 섬광이고 우주선 중심이 영역 안이면 true(추진 잠김).
+func tgf_hits(world_pos: Vector2, f: int) -> bool:
+	return ability == Ability.TGF and ability_on and jet_age(f) < BodyClass.TGF_FLASH_F \
+		and world_pos.distance_to(global_position) < body_radius + BodyClass.TGF_MARGIN
+
+
 ## 열 게이지를 올리는 능력인가(화염·붉은 요정). StageBase.has_heat_planet이 HUD 열 게이지를 보일지 정한다.
 func is_hot() -> bool:
 	return ability == Ability.FIRE or ability == Ability.SPRITE
@@ -156,8 +226,12 @@ func zone_radius() -> float:
 			return gravity_radius
 		Ability.WIND:
 			return gravity_radius * BodyClass.WIND_OUTER
-		Ability.FRB:
+		Ability.FRB, Ability.GIANT:
 			return gravity_radius
+		Ability.BLUE:
+			return gravity_radius * BodyClass.BLUE_REACH
+		Ability.TGF:
+			return body_radius + BodyClass.TGF_MARGIN
 	return body_radius + BodyClass.MAG_MARGIN
 
 
@@ -170,7 +244,7 @@ func fan_inner() -> float:
 
 ## 우주선 중심이 능력 영역 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	if not ability_on or ability == Ability.FRB:
+	if not ability_on or ability >= Ability.FRB:  # FRB·제트 셋은 영역 능력이 아니다(_apply_abilities 밖)
 		return false
 	var d := world_pos.distance_to(global_position)
 	if ability == Ability.WIND:
@@ -206,6 +280,106 @@ func _draw() -> void:
 			_draw_wind(zr)
 		Ability.FRB:
 			_draw_frb(zr)
+		Ability.BLUE:
+			_draw_blue()
+		Ability.GIANT:
+			_draw_giant()
+		Ability.TGF:
+			_draw_tgf(zr)
+
+
+## 빔 직사각형 꼭짓점(로컬): 축 a0 ~ a1, 반폭 w.
+func _beam_poly(a0: float, a1: float, w0: float, w1: float) -> PackedVector2Array:
+	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
+	var n := d.orthogonal()
+	return PackedVector2Array([d * a0 + n * w0, d * a1 + n * w1, d * a1 - n * w1, d * a0 - n * w0])
+
+
+## 블루 제트: 판정 직사각형 = 옅은 파랑 면 + 가장자리 선, 안에서 빔 방향으로 흘러가는 갈매기 화살촉(밀리는 방향),
+## 뿌리는 밝은 원뿔(넓어지며 바깥으로). 늘 켜져 있다.
+func _draw_blue() -> void:
+	var w := BodyClass.JET_HALF_W
+	var a0 := body_radius
+	var a1 := beam_end()
+	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
+	var n := d.orthogonal()
+	draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(C_BLUE, 0.13))
+	draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * 0.55, w * 0.3, w * 0.85), Color(C_BLUE, 0.22))
+	for e: float in [-1.0, 1.0]:
+		draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(C_BLUE, 0.55), 1.5, true)
+	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_BLUE, 0.3), 1.0, true)
+	var span := a1 - a0
+	for i in 3:
+		var u := fposmod(_t * 1.4 + i / 3.0, 1.0)
+		var c := d * (a0 + 10.0 + (span - 20.0) * u)
+		var alpha := 0.9 * sin(u * PI)
+		draw_polyline(PackedVector2Array([c - d * 7.0 + n * 11.0, c, c - d * 7.0 - n * 11.0]), Color(C_BLUE_HOT, alpha), 2.5, true)
+	draw_circle(d * (a0 + 2.0), 7.0, Color(C_BLUE_HOT, 0.55))
+
+
+## 자이언트 제트: 꺼짐 = 빔 자리 점선 테두리(어디에 켜질지) / 예고 = 켜지기 JET_WARN_F 전부터 뿌리가 밝아지고 커짐 /
+## 켜짐 = 붉은-보라 기둥(옅은 면 + 밝은 심 + 깜빡이는 지그재그 번개). 판정 = 직사각형 전체.
+func _draw_giant() -> void:
+	var f := roundi(_t * 60.0)
+	var k := jet_age(f)
+	var w := BodyClass.JET_HALF_W
+	var a0 := body_radius
+	var a1 := beam_end()
+	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
+	var n := d.orthogonal()
+	var on := k < BodyClass.GIANT_ON_F
+	if on:
+		var flick := 0.85 + 0.15 * sin(f * 1.9)
+		draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(C_GIANT, 0.3 * flick))
+		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.3), Color(C_GIANT, 0.45 * flick))
+		draw_line(d * a0, d * a1, Color(C_GIANT_HOT, 0.9), 3.0, true)
+		for e: float in [-1.0, 1.0]:
+			draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(C_GIANT, 0.85), 2.0, true)
+		var step := f / 4
+		var pts := PackedVector2Array()
+		for i in 9:
+			var zig := (w * 0.6) * (1.0 if (i + step) % 2 == 0 else -1.0)
+			pts.append(d * lerpf(a0, a1, i / 8.0) + n * zig * (0.4 + 0.6 * absf(sin(i * 1.7 + step))))
+		draw_polyline(pts, Color(C_GIANT_HOT, 0.75), 1.5, true)
+		draw_circle(d * a0, 12.0, Color(C_GIANT_HOT, 0.7))
+		return
+	# 꺼짐: 점선 테두리(켜질 자리).
+	var dash := 12.0
+	var a := a0
+	while a < a1:
+		var b := minf(a + dash, a1)
+		for e: float in [-1.0, 1.0]:
+			draw_line(d * a + n * w * e, d * b + n * w * e, Color(C_GIANT, 0.4), 1.5, true)
+		a += dash * 2.0
+	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_GIANT, 0.4), 1.5, true)
+	var warn_k := BodyClass.JET_PERIOD_F - BodyClass.JET_WARN_F
+	if k >= warn_k:
+		var u := float(k - warn_k) / BodyClass.JET_WARN_F  # 0 → 1
+		draw_circle(d * a0, 4.0 + 10.0 * u, Color(C_GIANT, 0.25 + 0.35 * u))
+		draw_circle(d * a0, 2.0 + 5.0 * u, Color(C_GIANT_HOT, 0.4 + 0.5 * u))
+		if u > 0.05:  # 길이 0인 다각형은 그리지 않는다
+			draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * u, w, w), Color(C_GIANT, 0.06 + 0.06 * u))
+
+
+## TGF: 영역 테두리(옅은 흰 링) / 예고 = 섬광 JET_WARN_F 전부터 영역 바깥 링이 위에서 시계로 하얗게 차오름 /
+## 섬광 = 영역 전체가 하얗게 번쩍(면 + 굵은 링). 판정 = 원 전체.
+func _draw_tgf(zr: float) -> void:
+	var f := roundi(_t * 60.0)
+	var k := jet_age(f)
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_TGF, 0.35), 1.5, true)
+	draw_arc(Vector2.ZERO, body_radius + 6.0, 0.0, TAU, 64, Color(C_TGF, 0.18), 1.5, true)
+	if k < BodyClass.TGF_FLASH_F:
+		var u := 1.0 - float(k) / BodyClass.TGF_FLASH_F
+		draw_circle(Vector2.ZERO, zr, Color(C_TGF, 0.12 + 0.2 * u))
+		draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_TGF, 0.95), 4.0, true)
+		draw_arc(Vector2.ZERO, zr - 6.0, 0.0, TAU, 96, Color(C_TGF, 0.4 * u), 10.0, true)
+		return
+	var warn_k := BodyClass.JET_PERIOD_F - BodyClass.JET_WARN_F
+	if k >= warn_k:
+		var u := float(k - warn_k) / BodyClass.JET_WARN_F
+		var a0 := -PI / 2.0
+		draw_arc(Vector2.ZERO, zr, a0, a0 + TAU * u, 96, Color(C_TGF, 0.45 + 0.5 * u), 3.0, true)
+		draw_arc(Vector2.ZERO, zr - 4.0, a0, a0 + TAU * u, 96, Color(C_TGF, 0.1 + 0.15 * u), 8.0, true)
 
 
 ## 전파 돌풍: 예고(터지기 FRB_WARN_F 프레임 전부터 몸체 둘레 호가 위에서 시계로 한 바퀴 차오르며 밝아짐) +

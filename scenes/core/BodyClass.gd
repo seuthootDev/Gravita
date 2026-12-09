@@ -100,6 +100,21 @@ const FRB_PERIOD_F := 180
 const FRB_STEP := 4.0
 const FRB_PUSH := 120.0
 const FRB_WARN_F := 60
+## 번개 제트 행성 셋(T80, AbilityPlanet BLUE/GIANT/TGF). 시뮬 tools/stage_sim/sim19.py 상단과 같아야 한다.
+## 빔 = 행성 중심에서 jet_dir_deg 방향, 축 거리 몸체 ≤ along < 끝, |옆| < JET_HALF_W(우주선 중심 판정).
+## 주기 JET_PERIOD_F 프레임, 위상 jet_phase(초). 예고 = JET_WARN_F 프레임 전부터.
+const JET_HALF_W := 20.0
+const JET_PERIOD_F := 240
+const JET_WARN_F := 60
+## 블루: 끝 = 영향권 × BLUE_REACH, 빔 안이면 빔 방향 BLUE_ACCEL px/s²(바람 자리, 연료 안 씀).
+const BLUE_ACCEL := 300.0
+const BLUE_REACH := 0.6
+## 자이언트: 끝 = 영향권, 주기 앞 GIANT_ON_F 프레임 켜짐. 켜진 빔 안 = 실패 JET(보호막이 막음).
+const GIANT_ON_F := 90
+## TGF: 영역 = 중심 거리 < 몸체 + TGF_MARGIN. 주기 앞 TGF_FLASH_F 프레임 섬광. 섬광 때 영역 안이면 TGF_LOCK_F 프레임 추진 잠김.
+const TGF_MARGIN := 90.0
+const TGF_FLASH_F := 12
+const TGF_LOCK_F := 60
 
 
 static func hitbox(body_radius: float) -> float:

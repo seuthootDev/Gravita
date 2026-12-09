@@ -20,6 +20,7 @@ var accel_external := Vector2.ZERO
 var cloaked := false
 var _sparks: Node2D = null
 var _shield: Node2D = null
+var _lock: Node2D = null
 const SHIELD_PASS_Z := 4
 var _booster_base_scale := Vector2.ONE
 ## 은하수 길(T64): 탄 레일(MilkyWay, 없으면 null), 길 위 거리(px)·속력(px/초).
@@ -169,6 +170,20 @@ func show_ability(frost: bool, heat: float, mag := false, frame := 0) -> void:
 		_sparks.visible = mag and not cloaked
 		if mag:
 			_sparks.frame = frame
+
+
+## TGF 추진 잠김(T80, 보이기만): frames_left > 0 이면 선체 둘레에 남은 잠김 호(TgfLock, frame 기준).
+func show_lock(frames_left: int, frame: int) -> void:
+	if frames_left <= 0 and _lock == null:
+		return
+	if _lock == null:
+		_lock = Node2D.new()
+		_lock.set_script(preload("res://scenes/objects/ship/TgfLock.gd"))
+		_lock.z_index = 1
+		add_child(_lock)
+	_lock.visible = frames_left > 0 and not cloaked
+	if frames_left > 0:
+		_lock.set_state(frames_left, frame)
 
 
 ## 보호막 아이템(T56, 보이기만): state = StageBase.Shield 값, frame = 스테이지 물리 프레임(연출 시계), break_frame = 깨진 프레임.
