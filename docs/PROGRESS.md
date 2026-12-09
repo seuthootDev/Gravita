@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T91 — 마그네타(SGR) 🔍 (PLAN "7차 목표 태스크")
+**다음 태스크:** T92 — Stage 51 마그네타 입문(꺾임) + 블루 제트 (PLAN "7차 목표 태스크" T92–T96 표)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -103,7 +103,7 @@
 - [x] T88. 6차 마감 QA 🔍 — 2026-12-09
 - [x] T89. 피날레 기준(진짜 물리)으로 51~60 아이디어 문서 고치기 + 시뮬 피날레 결정 (sim19 `lay['fin']` 넣음, Stage 50 엔진과 일치) — 2026-12-09
 - [x] T90. 60칸 + 선택 화면 6페이지 🔍 — 2026-12-09
-- [ ] T91. 마그네타(SGR) 🔍
+- [x] T91. 마그네타(SGR) 🔍 (영역 몸체 + 60·회전 3.5 rad/s = 0.45초에 ~90° 꺾임, SGR 링 5초마다 300 px/s = 닿으면 실패·보호막 막음, 능력 무효 = 둘 다 끔, 피날레 ride 자기장 회전, sim20, C13 영역 겹침) — 2026-12-09
 - [ ] T92. Stage 51 — 마그네타 입문(꺾임) + 블루 제트
 - [ ] T93. Stage 52 — SGR 링 입문 + 직선 바람대
 - [ ] T94. Stage 53 — 꺾임 + 굽음 S자(자기장 행성), 지름길 = 마그네타 능력 무효
@@ -118,20 +118,21 @@
 - [ ] T103. 7차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T90 끝(2026-12-09).** 60칸·6페이지(단원 10 "자석별" 51~55, 11 "비틀린 빛" 56~60), 엔딩 = Stage 60 뒤, Stage 50 클리어 = "스테이지 선택" → 6페이지. FlowRunner 60·6 검사, checks C8 1~60. 기록 `docs/tasks/T90-units1011.md`.
-- **다음 T91:** 마그네타(SGR) 🔍(PLAN T91 절: 능력·SGR 링·자기장 겹침 검사·ride 자기장 회전·마그네타 부스터·시뮬 `lay['fin']` 이어받기·`magnetar.svg` → 에셋 선택 대기). 아이디어 문서 1절이 원본.
-- 51~60 스테이지를 `STAGES`에 넣으면 `SLOT_NAMES` 빈 칸 이름도 같은 바퀴에 채운다(③-18, C12).
-- **엔진 ride는 `_apply_abilities`를 안 돌린다**(자기장 회전·서리·열·요정 급유·구름) + 추진 없음 → 보급 연쇄는 효과 0. **T91이 ride에 자기장 회전을 넣는다**(PLAN T91 절).
-- **시뮬 피날레:** `sim19.run`에 opt-in `lay['fin']`(p, r, G, vmax 900, maxf 600, boosters = 블루 planet dict). 결과 1 도착 / 12 맵 밖 / 13 시간, `fin_f`·`fin_age`. 대조 `tools/stage_sim/t89.py`. T91이 새 sim을 만들 때 이 모드를 이어받는다.
+- **T91 끝(2026-12-09).** 마그네타 = `AbilityPlanet` MAGNETAR + 프리팹 `Planet_Magnetar`(기본 Small, `spin`·`sgr_phase`). 기록 `docs/tasks/T91-magnetar.md`, 규약 ARCHITECTURE "단원 10 마그네타".
+- **다음 T92 = Stage 51**(PLAN T92~T96 표 + 아이디어 문서 4절): 마그네타 입문(꺾임) + 블루 제트가 출발 직선을 영역 쪽으로 밀어 넣음, 지름길 없음. "Stage 51~ 난이도 곡선"(50 아래로 내리지 않음, 섞은 기믹이 판단 하나) + 7차 공통 기준.
+- **탐색은 `tools/stage_sim/sim20.py`**(`ab='magnetar'`, 결과 14 = SGR, 엔진 frames = fr − 1, `mgr_f`). 테스트 표 `t91.py`, 꺾임 표 `t91bend.py 60 3.5`.
+- **꺾임 감각:** 바깥으로 꺾이는 돌기(행성 위를 오른쪽으로 지나면 반시계)가 정답 길 — Small v300 진입 높이 −100 → 33°, −60 → 67°, −30 → 80°. 행성 쪽으로 꺾는 돌기는 거의 다 충돌(실패 길로 쓰기 좋음). 꺾임은 0.45초 안팎이라 판단은 "언제(링 사이) 들어가나"에 둔다.
+- 마그네타 영역은 다른 자기장 영역과 겹치지 않게, 한 스테이지 둘까지(C13가 잡는다). 51~60을 `STAGES`에 넣으면 `SLOT_NAMES`도 같은 바퀴에(③-18, C12).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수, `seq 1 50 | xargs -P 5`로 약 25초. 끝나면 `_tmp` 지운다.
+- **화면 확인:** 임시 씬 루트 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child, `stage.frame >= N`이면 `get_tree().paused = true` → 그 프레임 그대로 스크린샷(첫 `editor_screenshot`은 시간 초과 → 한 번 더).
+- **FlowRunner는 에디터에서만**(약 60초). 결과는 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`.
 - T88 ❓ 둘은 BACKLOG에 둠(추천안으로 가정 금지). 51~60 지름길 규칙은 6차 그대로.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. 한 판만 따로 재는 임시 스크립트는 `_ready` 첫 줄에 `GameState.replay_mode = true`. 피날레 나이는 `stage_cleared` 때 `stage._done_age_mark`·`stage.finale_arrived`. 끝나면 `_tmp` 지운다.
-- **FlowRunner는 에디터에서만**(약 60초). 결과는 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`(`until grep -aq "FLOW\] DONE" ...; do sleep 3; done`).
-- 선택 화면 특정 페이지 스크린샷: 임시 씬에서 `StageSelect.tscn`을 instantiate → 한 프레임 뒤 `set_page(n)`. 첫 `editor_screenshot`은 검은 화면 → 한 번 더.
 - Python으로 파일을 고칠 때 `open(..., newline='')`, 바꿀 문자열은 `assert old in s`. Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- [T91] `assets/svg/planets/magnetar.svg` — 마그네타 몸체(짙은 남보라 + 흰 중성자별 핵 + 흰 쌍극 자기력선 + 자홍 극 빛). 영역 호·SGR 링·예고는 코드
 - [T80] `assets/svg/planets/jet_blue.svg` — 블루 제트 행성 몸체(남청 + 흰-파랑 원뿔, 빔 방향으로 돎). 빔·화살촉은 코드
 - [T80] `assets/svg/planets/jet_giant.svg` — 자이언트 제트 행성 몸체(자두색 + 붉은-보라 기둥). 주기 빔·예고는 코드
 - [T80] `assets/svg/planets/jet_tgf.svg` — TGF 행성 몸체(청회색 뇌운 + 흰 섬광 별·끊긴 고리). 섬광 영역·예고·우주선 잠김 호(`TgfLock.gd`)는 코드
@@ -140,6 +141,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T91] 피날레 부스터(블루·마그네타)는 퍼즐 중 효과가 없는데 빔·영역·SGR 링 그림은 그대로 보인다. T96(55 피날레)에서 부스터 마그네타 링이 퍼즐 판단을 헷갈리게 하면 진입 전 그림을 숨길지 정한다(Stage 50 블루 부스터는 사람이 그대로 받아들임).
 - [T88 ❓ 사람 결정 대기, 2026-12-09 INBOX: 추천안으로 가정 금지] ① 40·45·49의 "안 밀어도 WIN" 지름길이 너무 쉬운지 ② 이미 만든 단원 마무리(10~45)에도 진짜 물리 피날레를 붙일지. 답은 INBOX로(`docs/tasks/T88-qa.md`).
 - [사람 2026-12-08 아이디어] 피날레 구간(퍼즐을 푼 뒤 자기장 가속 통로·반사판 핀볼로 자동으로 Goal까지 가는 연출) → `docs/feedback/ideas-2026-12-08.md` 11절. → 2026-12-09 사람 결정: Stage 50에서 한 번 시험(PLAN T85·T86).
 - [사람 2026-12-04] Stage 9 "두 달"이 어렵다(출발 창 1.1초 + 누르는 길이 여유 0.15~0.2초). 추천안: 연료를 줄여 "맞는 때 출발 + 꾹"으로 깨지게, 창을 2초 안팎·1.5~2초 폭으로. 사람이 3차 뒤로 미룸 — 3차 중에는 하지 않는다. → T39(2026-12-06)에서 처리(창 1.98초, 끝까지 꾹 WIN).
