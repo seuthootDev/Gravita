@@ -21,6 +21,7 @@ const KINDS := {
 	"blackhole": [Color("#000000"), Color("#000000"), 3],
 	"sun": [Color("#FFD45C"), Color("#F07A28"), 1],
 	"sprite": [Color("#E0425E"), Color("#6E0F26"), 0],
+	"venus": [Color("#FFDDA0"), Color("#C3954F"), 0],
 }
 
 var kind := "rocky"
