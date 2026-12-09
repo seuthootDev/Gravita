@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T89 — 피날레 기준으로 51~60 아이디어 문서 고치기 + 시뮬 피날레 결정 (7차 목표 시작, PLAN "7차 목표 태스크")
+**다음 태스크:** T90 — 60칸 + 선택 화면 6페이지 🔍 (PLAN "7차 목표 태스크")
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -101,7 +101,7 @@
 - [x] T86. Stage 50 — 번개의 탑 (큰 맵: 블루 빔에 밀려 비껴 → 자이언트 빔이 꺼진 틈에 떠나(L 60~203) 0.67초 이상 밀기 → TGF가 아래에서 휘돌려 → 바람 띠가 피날레 진입 원(r72)으로 감아 올림 → 피날레 → Goal → 엔딩, 별 = 기다렸다 끝까지 꾹(빔 위 높은 길), 지름길 = 자이언트 능력 무효, 보상 무효 2·강화 1·제거 1) — 2026-12-09
 - [x] T87. Stage 51~60 아이디어 문서 (만들지 않음 — `docs/superpowers/specs/2026-12-09-stage51-60-ideas.md`: 단원 10 마그네타 51~55 · 단원 11 중력 렌즈 56~60 · TDE 버림 · 보기 요소 쓸 곳 · 단원 1~11 피날레안 · 61~130 단락) — 2026-12-09
 - [x] T88. 6차 마감 QA 🔍 — 2026-12-09
-- [ ] T89. 피날레 기준(진짜 물리)으로 51~60 아이디어 문서 고치기 + 시뮬 피날레 결정
+- [x] T89. 피날레 기준(진짜 물리)으로 51~60 아이디어 문서 고치기 + 시뮬 피날레 결정 (sim19 `lay['fin']` 넣음, Stage 50 엔진과 일치) — 2026-12-09
 - [ ] T90. 60칸 + 선택 화면 6페이지 🔍
 - [ ] T91. 마그네타(SGR) 🔍
 - [ ] T92. Stage 51 — 마그네타 입문(꺾임) + 블루 제트
@@ -118,10 +118,12 @@
 - [ ] T103. 7차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **INBOX 바퀴(2026-12-09) = 7차 목표 시작.** PLAN 끝에 "7차 목표 태스크"(T89~T103: 피날레 문서 → 60칸 → 마그네타 → 51~55 → 렌즈 → 56~60 → 마감 QA, 중간 체크포인트 없음)와 "피날레 기준 = 진짜 물리"를 넣음. 코드 변경 없음.
-- **다음 T89:** `docs/superpowers/specs/2026-12-09-stage51-60-ideas.md` 0·4·6절(+1·2·5절 볼거리 문장)을 진짜 물리 피날레로 고친다. 기준 = PLAN "피날레 기준" + ARCHITECTURE "피날레 기믹 = 진짜 물리" + `docs/stages/stage50.md` 구현 결과. 시뮬에 피날레 물리를 넣을지 정한다.
+- **T89 끝(2026-12-09).** 아이디어 문서 6절 = 단원 1~11 진짜 물리 피날레안(55 = 진입 원 안 은하수 길 입구 → 마그네타 2쌍 + 바람 띠, 60 = 입구 → 웜홀 2쌍 + 반사판 → 블루 제트, 길 위 렌즈). 볼거리 그림 전부 뺌. 기록 `docs/tasks/T89-finale-ideas.md`.
+- **엔진 ride는 `_apply_abilities`를 안 돌린다**(자기장 회전·서리·열·요정 급유·구름) + 추진 없음 → 보급 연쇄는 효과 0. **T91이 ride에 자기장 회전을 넣는다**(PLAN T91 절).
+- **시뮬 피날레:** `sim19.run`에 opt-in `lay['fin']`(p, r, G, vmax 900, maxf 600, boosters = 블루 planet dict). 결과 1 도착 / 12 맵 밖 / 13 시간, `fin_f`·`fin_age`. 대조 `tools/stage_sim/t89.py`. T91이 새 sim을 만들 때 이 모드를 이어받는다.
+- **다음 T90:** 60칸 + 선택 화면 6페이지 🔍(T73 50칸 방식, `SLOT_NAMES` ③-18).
 - T88 ❓ 둘은 BACKLOG에 둠(추천안으로 가정 금지). 51~60 지름길 규칙은 6차 그대로.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 50 | sed 's/^/stage/'; echo objects) | xargs -P 6 -I{} sh -c '"$0" ... -- {}' "$G"`. 한 판만 따로 재는 임시 스크립트는 `_ready` 첫 줄에 `GameState.replay_mode = true`(없으면 TIMEOUT). 끝나면 `_tmp` 지운다.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. 한 판만 따로 재는 임시 스크립트는 `_ready` 첫 줄에 `GameState.replay_mode = true`. 피날레 나이는 `stage_cleared` 때 `stage._done_age_mark`·`stage.finale_arrived`. 끝나면 `_tmp` 지운다.
 - **FlowRunner는 에디터에서만**(약 60초). 결과는 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`(`until grep -aq "FLOW\] DONE" ...; do sleep 3; done`).
 - 선택 화면 특정 페이지 스크린샷: 임시 씬에서 `StageSelect.tscn`을 instantiate → 한 프레임 뒤 `set_page(n)`. 첫 `editor_screenshot`은 검은 화면 → 한 번 더.
 - Python으로 파일을 고칠 때 `open(..., newline='')`, 바꿀 문자열은 `assert old in s`. Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
