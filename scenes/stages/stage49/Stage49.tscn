@@ -32,7 +32,7 @@ item_solution_items = {
 [node name="Blue" parent="." instance=ExtResource("7")]
 size_class = 0
 jet_dir_deg = 105.5
-position = Vector2(376, 298)
+position = Vector2(376, 280)
 
 [node name="GravityViz" type="Node2D" parent="Blue"]
 script = ExtResource("4")
@@ -41,17 +41,17 @@ script = ExtResource("4")
 size_class = 2
 jet_dir_deg = -101.3
 jet_phase = 3.0
-position = Vector2(694, 424)
+position = Vector2(694, 406)
 
 [node name="GravityViz" type="Node2D" parent="Giant"]
 script = ExtResource("4")
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(100, 375)
+position = Vector2(100, 357)
 initial_velocity = Vector2(260, 0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(844, 348)
+position = Vector2(844, 330)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -62,7 +62,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(776, 246)
+position = Vector2(776, 228)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
