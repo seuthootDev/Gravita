@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetGiant.tscn" id="3"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetBlue.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage49" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage49"
+display_name = "Stage 49 — 튕기고 빔 너머"
+fuel_seconds = 0.8
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(120, 160)
+launch_frame = 120
+star_solution_thrust = PackedInt32Array(120, 144)
+star_launch_frame = 120
+item_solution_thrust = PackedInt32Array(0, 0)
+item_launch_frame = 120
+item_solution_items = {
+"Giant": "gravity_up"
+}
+
+[node name="Blue" parent="." instance=ExtResource("7")]
+size_class = 0
+jet_dir_deg = 105.5
+position = Vector2(376, 298)
+
+[node name="GravityViz" type="Node2D" parent="Blue"]
+script = ExtResource("4")
+
+[node name="Giant" parent="." instance=ExtResource("3")]
+size_class = 2
+jet_dir_deg = -101.3
+jet_phase = 3.0
+position = Vector2(694, 424)
+
+[node name="GravityViz" type="Node2D" parent="Giant"]
+script = ExtResource("4")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(100, 375)
+initial_velocity = Vector2(260, 0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(844, 348)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(776, 246)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
