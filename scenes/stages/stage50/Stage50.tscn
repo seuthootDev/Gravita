@@ -65,7 +65,7 @@ size = Vector2(300, 160)
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1200, 216)
 radius = 72.0
-points = PackedVector2Array(-60, -120, 60, -175, 180, -150)
+points = PackedVector2Array(-50, -95, 70, -140, 190, -115)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(100, 357)

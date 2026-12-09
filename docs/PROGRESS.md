@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T86. Stage 50 — 단원 9 마무리 (큰 맵) + 피날레 → 엔딩 (PLAN T86: 세 제트 + 바람 하나, 지름길 = 기존 5종 하나, Goal 앞 `FinaleZone`, 보상 = 51~ 지름길용, FlowRunner)
+**다음 태스크:** T87. Stage 51~60 아이디어 문서 (만들지 않음) — PLAN "Stage 51~ 난이도 곡선" + T87 절(마그네타(SGR) 확정 단원 하나, 스테이지마다 섞을 이전 기믹, 61~130 로드맵 단락)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -98,22 +98,19 @@
 - [x] T83. Stage 48 — 섬광 전에 (TGF Medium 행성을 감아 되돌아오는 U턴 = 고리 안에서 1.2초 넘게 밀기(N ≥ 72/120) → 고리가 차오를 때 떠나면 밀기 도중 섬광에 잠겨 맵 밖, 섬광 뒤 떠나기(L 53~228), 별 = 딱 닿을 만큼 안쪽, 지름길 = 능력 무효로 출발 판단 사라짐) — 2026-12-09
 - [x] T84. Stage 49 — 튕기고 빔 너머 (출발 직선 옆 블루 Small 빔이 우주선을 밀어 내 살림(블루 끔 = 맵 밖) → 블루에 밀린 길을 자이언트 Large 빔이 가로막음: 빔이 꺼지면 떠나기(L 58~202, 145프레임) → 행성을 넘어 Goal까지 N ≥ 21, 덜 밀면 맵 밖, 별 = 딱 닿을 만큼(N 21~27), 지름길 = 자이언트 강화로 밀지 않고 Goal) — 2026-12-09
 - [x] T85. 피날레 구간 (엔진) 🔍 (`FinaleZone` 노드: 진입 원 = WIN 프레임·기록 → 입력·충돌·맵 밖 무시하고 경로 따라 Goal + 빛줄기·번개·별똥별 → 결과 패널, OBJ 3줄) — 2026-12-09
-- [ ] T86. Stage 50 — 단원 9 마무리 (큰 맵) + 피날레 → 엔딩
+- [x] T86. Stage 50 — 번개의 탑 (큰 맵: 블루 빔에 밀려 비껴 → 자이언트 빔이 꺼진 틈에 떠나(L 60~203) 0.67초 이상 밀기 → TGF가 아래에서 휘돌려 → 바람 띠가 피날레 진입 원(r72)으로 감아 올림 → 피날레 → Goal → 엔딩, 별 = 기다렸다 끝까지 꾹(빔 위 높은 길), 지름길 = 자이언트 능력 무효, 보상 무효 2·강화 1·제거 1) — 2026-12-09
 - [ ] T87. Stage 51~60 아이디어 문서 (만들지 않음) — PLAN "Stage 51~ 난이도 곡선"대로(입문도 쉬워지지 않게, 스테이지마다 섞을 이전 기믹, **마그네타(SGR) 확정 단원 하나**, 61~130 로드맵 단락)
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T85 끝(2026-12-09):** 피날레 = `scenes/objects/space_objects/FinaleZone.tscn`을 스테이지 **직속 자식**으로 넣으면 켜짐(export `radius` 진입 원·`points` 노드 기준 조절점, 끝은 자동으로 Goal). 진입 프레임 = WIN·기록(별·연료 = 진입 순간), 그 뒤 연출 ≈ 경로 길이/720초 + 50프레임 → 결과 패널. 규약 = ARCHITECTURE "피날레 구간", 그림 리뷰 = `docs/tasks/T85-finale.md`.
-- 다음 **T86 Stage 50**(세 제트 + 바람 하나, 큰 맵, 지름길 = 기존 5종 하나, 보상 51~용). **탐색 시뮬(sim19)에는 피날레가 없다 → 진입 원을 Goal처럼 잡고 탐색**(Goal 반경 26 + Reach 18 = 44 ≈ 진입 radius 44로 두면 셈이 맞음). 진짜 Goal은 진입 원 너머 피날레 경로 끝에 둔다. 경로는 별·자기 교차를 피하고, 바람대·블루 제트를 경로 옆 **장식**으로(피날레 중 물리 없음, 단 진입 전 길에 영향 없는 자리).
-- T86 FlowRunner: `stage_cleared`가 연출 뒤에 오니 기다리는 시간이 늘어난다(약 2~3초). 큰 맵 피날레 화면은 T86에서 처음 본다.
-- **블루 교훈(T84):** 블루를 "길"로 쓰려면 출발 직선 옆(몸체 1.1~2배, 빔 = 직선 쪽에서 뒤로 0~75°)에 둔다 → 끄면 끌려 맵 밖(`t84g` `GEN=2`). 24px 칸 점수는 실제 Goal에서 창 240이 되기도 해 `t84c`로 재검.
-- **TGF 교훈(T83):** 잠김은 추진만 지워 나쁜 출발 폭 ≈ 꼭 밀어야 하는 길이 + 12. `sol L 600`으로 사람 조작도 잰다. **엔진에서 능력 끄기 = 행성 노드에 `ability_on = false`**(tscn `ability = 0`은 ICE).
-- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. env는 같은 명령 안에서 넣는다. 엔진 프레임 = 시뮬(WIN = fr, 충돌 = fr + 1, MAP_OUT·JET = fr − 1).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 49 | sed 's/^/stage/'; echo objects) | xargs -P 5 -I{} sh -c '"$0" ... -- {}' "$G"`(약 80초). 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** `_tmp/show.gd`가 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= freeze_at`(피날레는 `st._finale_age >= freeze_age`)이면 `process_mode = DISABLED`. 첫 `editor_screenshot`은 검은 화면이 나오니 한 번 더 찍는다. 멈춤 전에 찍히면 몇 초 기다린다(`sleep 5`).
-- **FlowRunner는 에디터에서만**. 로그 마지막 줄은 멈춘 뒤 나올 수 있으니 DONE이 보일 때까지 기다린다.
-- Python으로 파일을 고칠 때 `open(..., newline='')`(저장소는 LF). 바꿀 문자열은 `assert old in s`로 확인(T85: 한 줄짜리 항목을 두 줄로 착각해 조용히 안 바뀜).
-- Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **T86 끝(2026-12-09):** Stage 50 "번개의 탑" = 49 핵심(블루·자이언트) + TGF Large(중력 = 길) + 바람 띠 + `FinaleZone`(radius 72) → 엔딩. 1~50 전부 채움. 근거·표 = `docs/stages/stage50.md`.
+- 다음 **T87 = 아이디어 문서만(코드 없음)**: PLAN "Stage 51~ 난이도 곡선"(입문도 쉬워지지 않게, 스테이지마다 섞을 이전 기믹이 판단에 관여) + T87 절(마그네타(SGR) 확정 단원 하나: 오브젝트 → 입문 → 조합 → 마무리, 자기장 겹침·바늘 창 걱정은 설계 메모 + 줄이는 법) + 61~130 로드맵 단락. 입력 문서 = `docs/superpowers/specs/2026-12-09-stage41-50-ideas.md`(3절 예비 TDE 등), `docs/feedback/ideas-2026-12-08.md`. 그다음 T88 6차 마감 QA.
+- **T86 교훈(아이디어 문서에 반영할 것):** ① 큰 맵에서 속도 상한 410에 걸리면 미는 길이가 달라도 같은 길(N ≥ 40이 3px 안) → 판단 ②가 "이만큼 이상"이 되고 별을 길이로 못 가름(별 = 기다렸다 밀기). ② 둘째 추진(끝까지 꾹)을 무작위 구간에 붙이면 WIN이 흩어진 바늘 → 둘째 추진은 정거장·맞바람처럼 연속 덩어리가 나오는 구조에서만. ③ TGF 섬광(240 중 12)은 우주선이 링 안에서 오래 밀 때만 판단이 된다(48). ④ 피날레 진입 원은 크게(72) 둬도 읽힌다 — 시뮬 `lay['GR']`.
+- 6차 지름길(기존 5종) 6개: 43 무효 · 44 제거 · 45 약화 · 48 무효 · 49 강화 · 50 무효. 단원 9 보상(51~용) = 무효 2·강화 1·제거 1.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 50 | sed 's/^/stage/'; echo objects) | xargs -P 6 -I{} sh -c '"$0" ... -- {}' "$G"`(약 90초). 끝나면 `_tmp` 지운다.
+- **비행·피날레 스크린샷:** `_tmp/show.gd`가 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= FREEZE_AT`(피날레는 `st._finale_age >= FREEZE_AGE`)이면 `process_mode = DISABLED`. 첫 `editor_screenshot`은 검은 화면 → 한 번 더. 피날레 진입은 출발 뒤 5초쯤이라 15~20초 기다린다.
+- **FlowRunner는 에디터에서만**(약 60초). 결과는 `logs_read`나 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`(`grep -a "FLOW] DONE"`)로 본다 — `sleep` 단독은 막히니 `until grep ...; do sleep 3; done`.
+- Python으로 파일을 고칠 때 `open(..., newline='')`, 바꿀 문자열은 `assert old in s`. Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
