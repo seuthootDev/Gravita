@@ -1,3 +1,8 @@
+# T89 피날레(진짜 물리, 엔진 StageBase._finale_ride_step) = opt-in lay['fin'] = dict(p=(x,y), r=진입 반경, G=(x,y) 피날레 Goal,
+#  vmax=900, maxf=600, boosters=[planet dict(cls, p, ab='blue', dir)]). 없으면 예전과 같다(lay['G'] 판정). 있으면 lay['G'] 판정 대신:
+#  출발 뒤 중심 거리 < r(실패 검사보다 먼저) → 그 원소는 피날레: 추진 없음, 상한 vmax, 부스터 중력·블루 빔 켜짐(퍼즐 중엔 없음),
+#  능력 영역(자기장·지자기·서리·열·요정·구름)·TGF 잠김·실패 검사·별 건너뜀. 중력·바람 띠·블루·FRB·반사판·정거장·은하수 길·웜홀은 그대로.
+#  도착(G 거리 ≤ FIN_REACH 44) → 결과 1, 맵 밖 → 12, maxf → 13. 출력 fin_f = 진입(엔진 replay frames와 같은 fr 규약), fin_age = 끝난 나이.
 # T80 단원 9 시뮬 = sim18 + 번개 제트 행성 셋(엔진 AbilityPlanet BLUE/GIANT/TGF + StageBase).
 #  planets 항목 ab='blue'|'giant'|'tgf', dir = 빔 방향 도(0 = 오른쪽, 90 = 아래), phase = 초(자이언트·TGF).
 #  빔 로컬: along = (r·d), side = (r × d), r = 우주선 중심 − 행성 중심. 안 = 몸체 ≤ along < 끝 그리고 |side| < JET_HALF_W.
@@ -68,6 +73,7 @@ WIND_ACCEL = 120.0; WIND_MARGIN = 30.0; WIND_OUTER = 0.7
 FRB_PERIOD = 180; FRB_STEP = 4.0; FRB_PUSH = 120.0
 JET_HALF_W = 20.0; JET_PERIOD = 240; BLUE_ACCEL = 300.0; BLUE_REACH = 0.6; GIANT_ON = 90
 TGF_MARGIN = 90.0; TGF_FLASH = 12; TGF_LOCK = 60
+FIN_REACH = 44.0
 SPRITE_MARGIN = 30.0; SPRITE_HALF = np.radians(40.0); SPRITE_FUEL = 0.25; SPRITE_HEAT = 0.8
 
 
@@ -161,6 +167,13 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     shield = 'shield' in ship_items
     sh = np.zeros(n, int) if shield else np.full(n, 2)  # 0 준비, 1 깨짐(통과 중), 2 없음
     last_in = np.full(n, -10**9); shield_f = np.full(n, -1); prev_ov = None
+    FIN = lay.get('fin'); infin = np.zeros(n, bool); fin_f = np.full(n, -1); fin_e = np.full(n, -1); fin_age = np.full(n, -1)
+    FBB = []; FJET = []
+    if FIN:
+        for p in FIN.get('boosters', []):
+            b, r, s, md = PLANET[p['cls']]; FBB.append((p['p'][0], p['p'][1], s, r, md))
+            if p.get('ab') == 'blue':
+                FJET.append((p['p'][0], p['p'][1], b, r, np.cos(np.radians(p.get('dir', 0.0))), np.sin(np.radians(p.get('dir', 0.0)))))
     for f in range(maxf):
         act = res == 0
         if not act.any(): break
@@ -176,6 +189,12 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                 m = MULT[pu.get('item')]
                 if pulsar_on_flag and pulsar_on(pu, f) and m != 0.0:
                     gx, gy = _g(pu['p'][0], pu['p'][1], x, y, PULSAR[2], PULSAR[1], PULSAR[3]); ax += gx*m; ay += gy*m
+            for (px, py, s, r, md) in FBB:
+                gx, gy = _g(px, py, x, y, s, r, md); ax += np.where(infin, gx, 0); ay += np.where(infin, gy, 0)
+        for (px, py, b, gr, cd, sd) in FJET:
+            rx = x - px; ry = y - py; al = rx*cd + ry*sd; sd_ = -rx*sd + ry*cd
+            z = act & infin & (ride < 0) & (al >= b) & (al < gr*BLUE_REACH) & (np.abs(sd_) < JET_HALF_W)
+            ax += np.where(z, cd*BLUE_ACCEL, 0); ay += np.where(z, sd*BLUE_ACCEL, 0)
         if WB or VEN:
             hit = np.zeros(n, bool)
             for w in WB:
@@ -200,7 +219,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                     z = act & (ride < 0) & (np.hypot(rx, ry) < b + TGF_MARGIN)
                     lock_until = np.where(z, f + TGF_LOCK, lock_until)
             jet_f += hitj
-        locked = act & (f < lock_until); lock_f += locked
+        locked = act & ~infin & (f < lock_until); lock_f += locked
         for j, (px, py, b, gr, sh_) in enumerate(FRB):
             g = f + sh_; wv = g // FRB_PERIOD; k = g - wv*FRB_PERIOD
             r_now = b + k*FRB_STEP
@@ -214,11 +233,12 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
             frb_last[j] = np.where(z, wv, frb_last[j]); frb_n += z
             frb_f = np.where(z & (frb_f < 0), f, frb_f)
         prx = np.where(act, x, prx); pry = np.where(act, y, pry)
-        on = act & (((f >= A) & (f < B)) | ((f >= A2) & (f < B2)) | (((f >= A3) & (f < B3)) if A3 is not None else False)) & (fuel > 0) & ~locked
+        on = act & (((f >= A) & (f < B)) | ((f >= A2) & (f < B2)) | (((f >= A3) & (f < B3)) if A3 is not None else False)) & (fuel > 0) & ~locked & ~infin
         fuel = np.where(on, np.maximum(0, fuel - DT), fuel)
         ax = ax + np.where(on, np.cos(rot)*TH, 0); ay = ay + np.where(on, np.sin(rot)*TH, 0)
         nvx = vx + ax*DT; nvy = vy + ay*DT; sp = np.hypot(nvx, nvy)
-        sc = np.where(sp > vmax, vmax/np.maximum(sp, 1e-9), 1.0); nvx *= sc; nvy *= sc
+        vm = np.where(infin, FIN.get('vmax', 900.0), vmax) if FIN else vmax
+        sc = np.where(sp > vm, vm/np.maximum(sp, 1e-9), 1.0); nvx *= sc; nvy *= sc
         nrot = np.where(nvx*nvx+nvy*nvy > 1, np.arctan2(nvy, nvx), rot)
         vx = np.where(act, nvx, vx); vy = np.where(act, nvy, vy); rot = np.where(act, nrot, rot)
         x = np.where(act, x+vx*DT, x); y = np.where(act, y+vy*DT, y)
@@ -251,7 +271,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
             hit = nact & ~charged[j] & (np.hypot(x-c[0], y-c[1]) < CH_R + REACH)
             charged[j] |= hit; fuel = np.where(hit, np.minimum(fuel0, fuel + fuel0*CH_RATIO), fuel)
             charge_f = np.where(hit, f, charge_f)
-        act_all = act; act = act & (ride < 0)  # 길 위면 능력 영역·열·구름 건너뜀
+        act_all = act; act = act & (ride < 0) & ~infin  # 길 위면 능력 영역·열·구름 건너뜀
         if AB or GEO:
             inF = np.zeros(n, bool); inH = np.zeros(n, bool); inM = np.zeros(n, bool); turn = np.zeros(n)
             inS = np.zeros(n, bool)
@@ -294,7 +314,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
             hit = act & (pend == j); q = W[w['partner']]['p']
             x = np.where(hit, q[0]+w['off'][0], x); y = np.where(hit, q[1]+w['off'][1], y); pend[hit] = -1
         peak = np.where(act, np.maximum(peak, np.hypot(vx, vy)), peak)
-        if star is not None: got |= act & (np.hypot(x-star[0], y-star[1]) < 16+REACH)
+        if star is not None: got |= act & ~infin & (np.hypot(x-star[0], y-star[1]) < 16+REACH)
         checks = [(8, act & (heat >= 1.0))] + [(10, _seg_dist(x, y, rot, s_['p'][0], s_['p'][1]) < corona_r(s_, f)) for s_ in SU] \
             + [(c, _seg_dist(x, y, rot, px, py) < b*HB + HULL_R) for (px, py, b, r, s, md, c, m) in BB if c != 10]
         for (ab, px, py, b, gr, cd, sd, sh_) in JET:
@@ -308,7 +328,11 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
             axy = ast_xy(a, f); checks.append((6, _seg_dist(x, y, rot, axy[0], axy[1]) < AST_R + HULL_R))
         for s_ in ST:
             sxy = storm_xy(s_, f); checks.append((9, _seg_dist(x, y, rot, sxy[0], sxy[1]) < s_['r']*HB + HULL_R))
-        if goal is not None: checks.append((1, np.hypot(x-goal[0], y-goal[1]) < lay.get('GR', 26+REACH)))  # T86: GR = 피날레 진입 radius
+        if FIN:
+            ent = act & ~infin & (np.hypot(x-FIN['p'][0], y-FIN['p'][1]) < FIN['r'])
+            infin |= ent; fin_f = np.where(ent, f+1, fin_f); fin_e = np.where(ent, f, fin_e)
+            act = act & ~infin  # 진입한 원소는 아래 실패 검사를 건너뛴다(엔진: 피날레 판정이 위험·맵 밖보다 먼저)
+        elif goal is not None: checks.append((1, np.hypot(x-goal[0], y-goal[1]) < lay.get('GR', 26+REACH)))  # T86: GR = 피날레 진입 radius
         mg = lay.get('margin', 160)  # StageBase.bounds_margin (T28 Stage 15 = 10)
         checks.append((4, ~((x >= wb[0]-mg) & (x <= wb[0]+wb[2]+mg) & (y >= wb[1]-mg) & (y <= wb[1]+wb[3]+mg))))
         if prev_ov is None: prev_ov = [np.zeros(n, bool) for _ in checks]
@@ -325,6 +349,13 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                 hit = act & c & (res == 0)
             res[hit] = code; fr[hit] = f+1
         last_in = np.where((sh == 1) & any_ov, f, last_in)
+        if FIN:
+            fa = (res == 0) & infin & (f > fin_e)
+            arr = fa & (np.hypot(x-FIN['G'][0], y-FIN['G'][1]) <= FIN_REACH)
+            lost = fa & ~arr & ~((x >= wb[0]-mg) & (x <= wb[0]+wb[2]+mg) & (y >= wb[1]-mg) & (y <= wb[1]+wb[3]+mg))
+            tout = fa & ~arr & ~lost & (f - fin_e >= FIN.get('maxf', 600))
+            for code, m_ in ((1, arr), (12, lost), (13, tout)):
+                res[m_] = code; fr[m_] = fin_f[m_]; fin_age = np.where(m_, f - fin_e, fin_age)
         act = res == 0
         for j, w in enumerate(W):
             hit = act & (pend < 0) & (cool[j] <= 0) & (np.hypot(x-w['p'][0], y-w['p'][1]) < WH_R+REACH)
@@ -336,4 +367,4 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         if trace: tr.append((x.copy(), y.copy(), vx.copy(), vy.copy(), fuel.copy()))
     return dict(res=res, fr=fr, used=1-fuel/fuel0, fuel=fuel, got=got, peak=peak, tr=tr, warped=warped,
                 bounces=bounces, charge_f=charge_f, bounce_f=bounce_f, heat=heat, peak_heat=peak_heat, frost_f=frost_f,
-                mag_f=mag_f, cloud_f=cloud_f, shield_f=shield_f, sprite_f=sprite_f, board_f=board_f, exit_f=exit_f, geo_f=geo_f, wind_f=wind_f, frb_n=frb_n, frb_f=frb_f, jet_f=jet_f, lock_f=lock_f)
+                mag_f=mag_f, cloud_f=cloud_f, shield_f=shield_f, sprite_f=sprite_f, board_f=board_f, exit_f=exit_f, geo_f=geo_f, wind_f=wind_f, frb_n=frb_n, frb_f=frb_f, jet_f=jet_f, lock_f=lock_f, fin_f=fin_f, fin_age=fin_age)
