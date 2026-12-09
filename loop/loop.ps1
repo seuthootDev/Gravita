@@ -47,9 +47,19 @@ Add-Type -Namespace Gravita -Name Power -MemberDefinition '[DllImport("kernel32.
 $ES_CONTINUOUS = [uint32]2147483648; $ES_SYSTEM_REQUIRED = [uint32]1; $ES_DISPLAY_REQUIRED = [uint32]2
 $null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_REQUIRED -bor $ES_DISPLAY_REQUIRED)
 
+# Cap max processor state at 99% while the loop runs (turns off turbo boost). 2026-12-06/08/09:
+# the laptop hard-powered-off (no bugcheck/dump) within ~30s of heavy stage_sim searches, likely
+# thermal. Restored to 100 in the finally below; after a crash it stays 99 until the next loop exit.
+function Set-MaxCpu([int]$pct) {
+    powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX $pct | Out-Null
+    powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX $pct | Out-Null
+    powercfg /setactive SCHEME_CURRENT | Out-Null
+}
+Set-MaxCpu 99
+
 $round = 0
 $fails = 0
-Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on)"
+Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, max-cpu 99%)"
 
 try {
 while ($true) {
@@ -113,5 +123,6 @@ while ($true) {
 }
 } finally {
     $null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS)   # allow sleep again
+    Set-MaxCpu 100
 }
 Write-LoopLog "loop exit"
