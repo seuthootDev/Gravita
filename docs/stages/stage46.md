@@ -37,7 +37,7 @@
 
 ## 구현 결과 (마감 시 작성)
 - 2026-12-09. 엔진 리플레이(헤드리스 `--fixed-fps 60`, 두 번 같음): 기본 WIN 220 남은 연료 0.20(사용 80%) star=false, 별 WIN 215 남은 0.50(50%) star=true, 방치 FAIL(PLANET_COLLISION) 218. 시뮬 `sim19`(`t81c`)과 같다(WIN = fr, 충돌 = fr + 1).
-- 엔진 경계(임시 씬, 시뮬과 모두 같음, 꾹 60): A 71 PLANET 185 · A 72 WIN 188 · A 167 WIN 222 · A 168 PLANET 223 · A 0 PLANET 147 · 블루 `ability = 0`(제트 끔) + 기본 PLANET 64(블루 행성).
+- 엔진 경계(임시 씬, 시뮬과 모두 같음, 꾹 60): A 71 PLANET 185 · A 72 WIN 188 · A 167 WIN 222 · A 168 PLANET 223 · A 0 PLANET 147 · 블루 제트 끔 + 기본 PLANET 64(블루 행성) — T88에서 엔진 `ability_on = false`로 다시 재 같음(옛 값은 `ability = 0` = ICE로 잼).
 
 | 항목 (`t81c`, 1프레임 A 0~300 × N 0~60, L 0) | 값 |
 |---|---|
