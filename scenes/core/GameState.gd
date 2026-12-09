@@ -10,13 +10,13 @@ const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
 ## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage50)을 클리어하면 엔딩.
-## 이름이 빈 칸은 아직 만들기 전이다(Stage 41~45는 T75~T79, 46~50은 T81~T84·T86에서 채운다).
+## 이름이 빈 칸은 아직 만들기 전이다(1~50 모두 채움, T86).
 const SLOT_COUNT := 50
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
 	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "마지막 항로",
 	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "보라에 떠나기", "근점 점화", "하늘길 끝",
-	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "바람 길 끝", "제트 튕김", "빔 사이로", "섬광 전에", "튕기고 빔 너머", ""]
+	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "바람 길 끝", "제트 튕김", "빔 사이로", "섬광 전에", "튕기고 빔 너머", "번개의 탑"]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -82,6 +82,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage47", "icon": "jet_giant", "name": "Stage 47 — 빔 사이로", "path": "res://scenes/stages/stage47/Stage47.tscn"},
 	{"id": "stage48", "icon": "jet_tgf", "name": "Stage 48 — 섬광 전에", "path": "res://scenes/stages/stage48/Stage48.tscn"},
 	{"id": "stage49", "icon": "jet_giant", "name": "Stage 49 — 튕기고 빔 너머", "path": "res://scenes/stages/stage49/Stage49.tscn"},
+	{"id": "stage50", "icon": "jet_tgf", "name": "Stage 50 — 번개의 탑", "path": "res://scenes/stages/stage50/Stage50.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
@@ -136,6 +137,8 @@ const UNIT_REWARDS := {
 	"stage40": {"gravity_up": 1, "gravity_invert": 1, "gravity_off": 1},
 	# T79: 단원 9(46~50) 지름길이 쓸 종류 — 48 능력 무효 · 49 중력 강화 · 50 제거(탐색으로 확정). docs/stages/stage45.md
 	"stage45": {"ability_off": 1, "gravity_up": 1, "gravity_off": 1},
+	# T86: 51~ 지름길용 = 46~50 지름길이 쓴 종류 보충(48·50 능력 무효, 49 강화) + 제거 1(45 보상 몫을 50이 안 씀). docs/stages/stage50.md
+	"stage50": {"ability_off": 2, "gravity_up": 1, "gravity_off": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
