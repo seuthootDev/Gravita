@@ -30,7 +30,7 @@ const FUEL_BOOST := 1.5
 ## 보호막이 막는 실패 사유. 블랙홀·맵 밖·과열은 막지 않는다(설계 1절).
 ## T58: 태양 코로나(CORONA)·플라즈마 폭풍(STORM)도 막는다.
 ## T80: 자이언트 제트 빔(JET)도 막는다(TGF 잠김은 실패가 아니라 막을 것이 없다).
-const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET"]
+const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET", "SGR"]
 ## 태양 그룹(T58, Sun.GROUP). _apply_hazards()가 코로나 겹침을 본다.
 const SUN_GROUP := "sun"
 ## 보호막이 깨진 뒤, 막는 위험물과 마지막으로 겹친 프레임에서 이만큼(0.5초) 더 무적(통과 방식). 시뮬 sim13 SHIELD_GRACE.
@@ -97,6 +97,8 @@ var jet_frames := 0
 ## TGF 추진 잠김(T80): frame < tgf_lock_until 이면 추진 무시. 잠긴 물리 프레임 수(테스트용, 시뮬 sim19 `lock_f`).
 var tgf_lock_until := -1
 var tgf_locked_frames := 0
+## T91: 마그네타 영역 안 프레임 수(마그네타마다 셈, 시뮬 sim20 mgr_f, 테스트용).
+var mgr_frames := 0
 ## 보호막(T56): READY = 걸림, BROKEN = 첫 충돌에서 깨져 통과 중, SPENT = 다 씀. 깨진 프레임은 효과·테스트용.
 var shield_state := Shield.NONE
 var shield_break_frame := -1
@@ -105,6 +107,8 @@ var _shield_areas: Array[Area2D] = []
 ## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
 var _stay_frames := 0
 ## 피날레 구간(T85, 선택): 스테이지 직속 자식 FinaleZone. 진입하면 finished = true인 채로 연출만 돈다(frame은 진입에서 멈춤).
+## T91: 이번 프레임 시작 위치(SGR 링이 한 프레임 사이에 우주선을 넘어갔는지 본다).
+var _frame_pos := Vector2.ZERO
 var finale: Node2D = null
 var finale_active := false
 var _finale_age := 0
@@ -188,6 +192,7 @@ func _physics_process(_delta: float) -> void:
 		# T64 은하수 길: 탄 동안은 중력·접촉 오브젝트·능력 영역을 모두 건너뛰고 길을 따라간다(위험물·코로나·맵 밖은 그대로).
 		var was_riding := ship.riding != null
 		var frame_pos := ship.global_position
+		_frame_pos = frame_pos
 		# T80 TGF: 프레임 시작 위치로 섬광 판정 → 잠긴 동안 추진 무시(연료도 안 씀). 길 위 프레임은 판정하지 않는다.
 		if not was_riding:
 			_apply_tgf(frame_pos)
@@ -259,6 +264,7 @@ func _apply_abilities() -> void:
 	var mag := false
 	var spark := false
 	var turn := 0
+	var mturn := 0  # T91 마그네타 spin 합
 	for p in planets:
 		if p.in_zone(pos):
 			if p.is_ice():
@@ -269,6 +275,10 @@ func _apply_abilities() -> void:
 				spark = true
 			elif p.is_wind():
 				pass  # T74: 바람은 _wind_accel()이 중력과 같은 자리에서 더한다
+			elif p.is_magnetar():
+				mag = true
+				mturn += int(p.spin)
+				mgr_frames += 1
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
 				turn += int(p.spin)
@@ -278,10 +288,7 @@ func _apply_abilities() -> void:
 			turn += g.spin_at(frame)
 	if frost:
 		ship.velocity *= 1.0 - BodyClass.ICE_DRAG * DT
-	if turn != 0:
-		ship.velocity = ship.velocity.rotated(turn * BodyClass.MAG_TURN * DT)
-		if ship.velocity.length_squared() > 1.0:
-			ship.rotation = ship.velocity.angle()
+	_rotate_ship(turn, mturn)
 	# T58 붉은 요정: 연료가 차고(상한 = 탱크) 열이 화염의 SPRITE_HEAT배로 오른다(화염 영역도 안이면 화염 값).
 	if spark:
 		sprite_frames += 1
@@ -304,6 +311,29 @@ func _apply_abilities() -> void:
 	if heat >= 1.0 and not finished:
 		ship.explode()
 		game_over("HEAT")
+
+
+## 자기장 회전(T42·T91): 자기장 행성·지자기 spin 합 turn, 마그네타 spin 합 mturn. 마그네타가 없으면 T42와 같은 값(시뮬 sim20).
+func _rotate_ship(turn: int, mturn: int) -> void:
+	if turn == 0 and mturn == 0:
+		return
+	ship.velocity = ship.velocity.rotated((turn * BodyClass.MAG_TURN + mturn * BodyClass.MGR_TURN) * DT)
+	if ship.velocity.length_squared() > 1.0:
+		ship.rotation = ship.velocity.angle()
+
+
+## 진짜 물리 피날레(T91): 자기장 행성·마그네타 영역 회전만(서리·열·요정·구름·지자기·SGR 링 없음). 시뮬 sim20 lay['fin'].
+func _finale_mag_turn() -> void:
+	var turn := 0
+	var mturn := 0
+	var pos := ship.global_position
+	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
+		if (p.is_mag() or p.is_magnetar()) and p.in_zone(pos):
+			if p.is_mag():
+				turn += int(p.spin)
+			else:
+				mturn += int(p.spin)
+	_rotate_ship(turn, mturn)
 
 
 ## 바람(T74): 직선 띠와 바람 능력 행성의 가속 합(연료 안 씀). 중력처럼 sim_step 전에 더해 속도 상한이 그대로 걸린다.
@@ -353,7 +383,7 @@ func _frb_accel(prev: Vector2, pos: Vector2) -> Vector2:
 	return w
 
 
-## 태양 코로나(T58): 선체 캡슐이 코로나 안이면 CORONA(T80: 켜진 자이언트 제트 빔 안이면 JET)(frame++ 전 판정, 맵 밖보다 먼저). 보호막이 막는다.
+## 태양 코로나(T58): 선체 캡슐이 코로나 안이면 CORONA(T80: 켜진 자이언트 제트 빔 안이면 JET, T91: SGR 링에 닿으면 SGR)(frame++ 전 판정, 맵 밖보다 먼저). 보호막이 막는다.
 func _apply_hazards() -> void:
 	if finished:
 		return
@@ -364,6 +394,9 @@ func _apply_hazards() -> void:
 	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):  # T80 자이언트 제트: 켜진 빔 안(우주선 중심)
 		if p.is_giant() and p.giant_hits(ship.global_position, frame):
 			game_over("JET")
+			return
+		if p.is_magnetar() and p.sgr_hits(_frame_pos, ship.global_position, frame):  # T91 SGR 링
+			game_over("SGR")
 			return
 
 
@@ -495,6 +528,8 @@ func _update_shield() -> void:
 				_shield_last_in = frame
 		for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
 			if p.is_giant() and p.giant_hits(ship.global_position, frame):
+				_shield_last_in = frame
+			if p.is_magnetar() and p.sgr_hits(_frame_pos, ship.global_position, frame):
 				_shield_last_in = frame
 		if frame - _shield_last_in > SHIELD_GRACE:
 			shield_state = Shield.SPENT
@@ -645,6 +680,8 @@ func _finale_ride_step() -> void:
 			ship.sim_step(DT, false, f)
 			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
 				c.ship_contact(ship, f)
+			if ship.riding == null:
+				_finale_mag_turn()  # T91: 자기장 행성·마그네타 회전(마그네타 피날레 = 쌍 줄)
 		_frb_prev = pos
 		var arrived := ship.global_position.distance_to(goal.global_position) <= GOAL_REACH
 		var lost := not world_bounds.grow(bounds_margin).has_point(ship.global_position)

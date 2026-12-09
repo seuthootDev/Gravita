@@ -133,5 +133,13 @@ if [ -n "$blank" ]; then
   bad "built stage with blank SLOT_NAMES:$blank" "fill the slot name when adding a stage to STAGES"
 else pass "every built stage has a slot name"; fi
 
+# C13 — (T91) a magnetar's field zone must not overlap another magnetic zone (magnet planet or magnetar), at most 2
+# magnetars per stage. why: overlapping strong fields turn the entry window into a needle (units 4~5 lesson,
+# PLAN 7th-goal common rule). Pairs of plain magnet planets are not checked (Stage 22 overlaps them on purpose).
+ov=$(python tools/mag_overlap.py 2>&1)
+if [ -n "$ov" ]; then
+  bad "magnetar field overlap: $ov" "move the magnetar so its zone (body+60) clears other magnetic zones"
+else pass "magnetar zones clear of other magnetic zones"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail

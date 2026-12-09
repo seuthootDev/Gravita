@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_blue.svg" id="t80_jet_blue"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_giant.svg" id="t80_jet_giant"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_tgf.svg" id="t80_jet_tgf"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/magnetar.svg" id="t91_magnetar"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -247,3 +248,8 @@ texture = ExtResource("t80_jet_giant")
 position = Vector2(1080, 610)
 scale = Vector2(0.24, 0.24)
 texture = ExtResource("t80_jet_tgf")
+
+[node name="magnetar" type="Sprite2D" parent="."]
+position = Vector2(870, 610)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("t91_magnetar")

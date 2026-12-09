@@ -1,0 +1,53 @@
+"""T91 자기장 영역 겹침 검사(loop/checks.sh C13). 스테이지 씬의 자기장 행성(Planet_Magnet, 영역 = 몸체 + MAG_MARGIN 90)과
+마그네타(Planet_Magnetar, 영역 = 몸체 + MGR_MARGIN 60) 영역 원이 마그네타와 겹치면 실패(자기장 행성끼리는 검사 안 함), 마그네타가 한 씬에 셋 이상이면 실패.
+왜: 센 자기장이 겹치면 들어가는 자리가 조금만 달라도 꺾이는 각이 크게 달라져 바늘 창이 된다(26~30 교훈, PLAN 7차 공통 기준).
+루트 직속 인스턴스만 본다(위치 = 씬 좌표). 등급은 인스턴스 → 프리팹 → Medium. 피날레 부스터도 센다(진입 뒤 켜짐).
+출력: 문제 줄들(없으면 빈 출력). 종료 코드 0/1."""
+import glob, math, re, sys
+
+BODY = {0: 40.0, 1: 50.0, 2: 62.0}
+KIND = {'Planet_Magnet.tscn': ('mag', 90.0), 'Planet_Magnetar.tscn': ('magnetar', 60.0)}
+
+
+def prefab_class(name):
+    m = re.search(r'^size_class = (\d)', open('scenes/objects/planets/' + name, encoding='utf-8').read(), re.M)
+    return int(m.group(1)) if m else 1
+
+
+def scan(path):
+    txt = open(path, encoding='utf-8').read()
+    ids = {}
+    for m in re.finditer(r'\[ext_resource [^\]]*path="res://scenes/objects/planets/(Planet_Magnet(?:ar)?\.tscn)" id="([^"]+)"', txt):
+        ids[m.group(2)] = m.group(1)
+    zones = []
+    for blk in re.split(r'\n(?=\[)', txt):
+        m = re.match(r'\[node name="([^"]+)" parent="\." instance=ExtResource\("([^"]+)"\)\]', blk)
+        if not m or m.group(2) not in ids:
+            continue
+        prefab = ids[m.group(2)]; kind, margin = KIND[prefab]
+        p = re.search(r'^position = Vector2\(([-\d.]+), ([-\d.]+)\)', blk, re.M)
+        c = re.search(r'^size_class = (\d)', blk, re.M)
+        cls = int(c.group(1)) if c else prefab_class(prefab)
+        zones.append((m.group(1), kind, float(p.group(1)) if p else 0.0, float(p.group(2)) if p else 0.0, BODY[cls] + margin))
+    return zones
+
+
+def main():
+    bad = []
+    for path in sorted(glob.glob('scenes/stages/stage*/*.tscn')):
+        z = scan(path)
+        if sum(1 for q in z if q[1] == 'magnetar') > 2:
+            bad.append('%s: magnetar > 2' % path)
+        for i in range(len(z)):
+            for j in range(i + 1, len(z)):
+                a, b = z[i], z[j]
+                if 'magnetar' not in (a[1], b[1]):
+                    continue  # 자기장 행성끼리는 예전 스테이지(22)가 일부러 겹친다 — 규칙은 마그네타에만
+                if math.hypot(a[2] - b[2], a[3] - b[3]) < a[4] + b[4]:
+                    bad.append('%s: %s/%s zones overlap' % (path, a[0], b[0]))
+    print('\n'.join(bad))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

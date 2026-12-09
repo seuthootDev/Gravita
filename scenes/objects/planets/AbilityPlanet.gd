@@ -20,8 +20,12 @@ extends "res://scenes/objects/planets/PlanetGravity.gd"
 ##   GIANT = 영향권 끝까지 닿는 빔이 주기로 켜짐(jet_phase), 켜진 빔 안 = 실패 JET(StageBase._apply_hazards, 보호막이 막음).
 ##   TGF = 고리 영역에 주기 섬광, 섬광 때 영역 안이면 추진 잠김(StageBase._apply_tgf). 셋 다 in_zone은 늘 false.
 
+## T91: 마그네타(MAGNETAR, BodyClass 마그네타 표) = 좁은 자기장 영역(몸체 + MGR_MARGIN) 안이면 자기장 행성처럼 속도가 돈다
+##   (StageBase._apply_abilities, spin × MGR_TURN) + SGR_PERIOD_F 프레임마다 몸체에서 폭발 링이 퍼져 닿으면 실패 SGR
+##   (StageBase._apply_hazards, sgr_hits). 능력 무효면 둘 다 꺼진다. 위상 = sgr_phase(초).
+
 const GROUP := "ability_planet"
-enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF }
+enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 
 @export var ability: Ability = Ability.ICE:
 	set(value):
@@ -60,6 +64,12 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF }
 		jet_phase = value
 		queue_redraw()
 
+## SGR 링 위상(초, T91): 프레임 f의 링 나이 = (f + round(sgr_phase·60)) % SGR_PERIOD_F. 0 = 프레임 0에 터짐. MAGNETAR에만 쓴다.
+@export var sgr_phase := 0.0:
+	set(value):
+		sgr_phase = value
+		queue_redraw()
+
 var ability_on := true:
 	set(value):
 		ability_on = value
@@ -81,6 +91,9 @@ const C_BLUE_HOT := Color(0.78, 0.9, 1.0)
 const C_GIANT := Color(1.0, 0.3, 0.62)
 const C_GIANT_HOT := Color(1.0, 0.78, 0.92)
 const C_TGF := Color(0.96, 0.97, 1.0)
+const C_MGR := Color(0.93, 0.9, 1.0)
+const C_SGR := Color(1.0, 0.42, 0.86)
+const C_SGR_HOT := Color(1.0, 0.86, 0.97)
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -216,6 +229,35 @@ func tgf_hits(world_pos: Vector2, f: int) -> bool:
 		and world_pos.distance_to(global_position) < body_radius + BodyClass.TGF_MARGIN
 
 
+func is_magnetar() -> bool:
+	return ability == Ability.MAGNETAR
+
+
+## 프레임 f의 SGR 링 나이(0 ~ SGR_PERIOD_F − 1).
+func sgr_age(f: int) -> int:
+	return posmod(f + roundi(sgr_phase * 60.0), BodyClass.SGR_PERIOD_F)
+
+
+## 나이 k인 링의 반경. 살아 있음 = 반경 < 영향권.
+func sgr_radius(k: int) -> float:
+	return body_radius + k * BodyClass.SGR_STEP
+
+
+## SGR 링: 프레임 f에 살아 있는 링이 우주선 중심(끝 위치 pos)에서 SGR_HALF_W 안이거나, 프레임 시작 위치(prev)와 끝 위치 사이에
+## 링이 우주선을 넘어갔으면 true(실패 SGR). 능력이 꺼졌으면 false. 시뮬 sim20과 같은 식.
+func sgr_hits(prev: Vector2, pos: Vector2, f: int) -> bool:
+	if ability != Ability.MAGNETAR or not ability_on:
+		return false
+	var k := sgr_age(f)
+	var r1 := sgr_radius(k)
+	if r1 >= gravity_radius:
+		return false
+	var s1 := pos.distance_to(global_position) - r1
+	if absf(s1) <= BodyClass.SGR_HALF_W:
+		return true
+	return k >= 1 and (prev.distance_to(global_position) - (r1 - BodyClass.SGR_STEP)) * s1 < 0.0
+
+
 ## 열 게이지를 올리는 능력인가(화염·붉은 요정). StageBase.has_heat_planet이 HUD 열 게이지를 보일지 정한다.
 func is_hot() -> bool:
 	return ability == Ability.FIRE or ability == Ability.SPRITE
@@ -242,6 +284,8 @@ func zone_radius() -> float:
 			return gravity_radius * BodyClass.BLUE_REACH
 		Ability.TGF:
 			return body_radius + BodyClass.TGF_MARGIN
+		Ability.MAGNETAR:
+			return body_radius + BodyClass.MGR_MARGIN
 	return body_radius + BodyClass.MAG_MARGIN
 
 
@@ -254,7 +298,7 @@ func fan_inner() -> float:
 
 ## 우주선 중심이 능력 영역 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	if not ability_on or ability >= Ability.FRB:  # FRB·제트 셋은 영역 능력이 아니다(_apply_abilities 밖)
+	if not ability_on or (ability >= Ability.FRB and ability != Ability.MAGNETAR):  # FRB·제트 셋은 영역 능력이 아니다(_apply_abilities 밖)
 		return false
 	var d := world_pos.distance_to(global_position)
 	if ability == Ability.WIND:
@@ -296,6 +340,8 @@ func _draw() -> void:
 			_draw_giant()
 		Ability.TGF:
 			_draw_tgf(zr)
+		Ability.MAGNETAR:
+			_draw_magnetar(zr)
 
 
 ## 빔 직사각형 꼭짓점(로컬): 축 a0 ~ a1, 반폭 w.
@@ -390,6 +436,48 @@ func _draw_tgf(zr: float) -> void:
 		var a0 := -PI / 2.0
 		draw_arc(Vector2.ZERO, zr, a0, a0 + TAU * u, 96, Color(C_TGF, 0.45 + 0.5 * u), 3.0, true)
 		draw_arc(Vector2.ZERO, zr - 4.0, a0, a0 + TAU * u, 96, Color(C_TGF, 0.1 + 0.15 * u), 8.0, true)
+
+
+## 마그네타: 좁은 영역 = 옅은 흰-보라 원판 + 실선 링 + 몸체를 촘촘히 감는 흰 자기력선 호 세 겹(spin 방향으로 빠르게 흐름, 화살촉) /
+## 예고 = 터지기 SGR_WARN_F 전부터 몸체 둘레가 흰-자홍으로 부풀어 오름 / 링 = 흰-자홍 반투명 원 두세 겹(판정 = 가운데 선 ± SGR_HALF_W).
+func _draw_magnetar(zr: float) -> void:
+	var f := roundi(_t * 60.0)
+	var k := sgr_age(f)
+	var rb := body_radius
+	var s := float(spin)
+	draw_circle(Vector2.ZERO, zr, Color(C_MGR, 0.05))
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_MGR, 0.5), 2.0, true)
+	var span := zr - rb
+	for ring in 3:
+		var r := rb + span * (0.25 + 0.3 * ring)
+		var n := 6 + 2 * ring
+		var speed := 2.6 - 0.6 * ring  # rad/s(그림만): 안쪽이 빠르다 = "센" 자기장
+		var arc_len := 0.5 - 0.08 * ring
+		for i in n:
+			var a0 := i * TAU / n + s * _t * speed + ring * 0.4
+			var a1 := a0 + arc_len
+			draw_arc(Vector2.ZERO, r, a0, a1, 10, Color(C_MGR, 0.8 - 0.15 * ring), 1.8, true)
+			var tip_a := a1 if s > 0 else a0
+			var tip := Vector2.RIGHT.rotated(tip_a) * r
+			var fwd := Vector2.RIGHT.rotated(tip_a + s * PI / 2.0)
+			var side := Vector2.RIGHT.rotated(tip_a)
+			draw_colored_polygon(PackedVector2Array([tip + fwd * 5.0, tip - fwd * 2.0 + side * 3.5, tip - fwd * 2.0 - side * 3.5]),
+				Color(C_MGR, 0.9 - 0.15 * ring))
+	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.SGR_WARN_F
+	if k >= warn_k:
+		var u := float(k - warn_k) / BodyClass.SGR_WARN_F  # 0 → 1
+		draw_circle(Vector2.ZERO, rb + 4.0 + 10.0 * u, Color(C_SGR, 0.12 + 0.3 * u))
+		draw_circle(Vector2.ZERO, rb + 2.0 + 4.0 * u, Color(C_SGR_HOT, 0.1 + 0.35 * u))
+		draw_arc(Vector2.ZERO, rb + 4.0 + 10.0 * u, 0.0, TAU, 64, Color(C_SGR_HOT, 0.5 + 0.45 * u), 2.0 + 1.5 * u, true)
+	var r := sgr_radius(k)
+	if r < gravity_radius:
+		var fade := 1.0 - (r - rb) / (gravity_radius - rb)  # 1 → 0
+		if k < 8:
+			draw_circle(Vector2.ZERO, rb + 12.0, Color(C_SGR_HOT, 0.45 * (1.0 - k / 8.0)))
+		var w := BodyClass.SGR_HALF_W
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR, 0.18 + 0.12 * fade), w * 2.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR, 0.35 + 0.3 * fade), w, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
 
 
 ## 전파 돌풍: 예고(터지기 FRB_WARN_F 프레임 전부터 몸체 둘레 호가 위에서 시계로 한 바퀴 차오르며 밝아짐) +

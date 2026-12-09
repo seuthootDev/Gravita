@@ -116,6 +116,17 @@ const TGF_MARGIN := 90.0
 const TGF_FLASH_F := 12
 const TGF_LOCK_F := 60
 
+## 마그네타(T91, AbilityPlanet MAGNETAR). 시뮬 tools/stage_sim/sim20.py 상단과 같아야 한다. 중력·몸체는 행성 등급 그대로.
+## 자기장: 중심 거리 < 몸체 + MGR_MARGIN이면 속도를 spin × MGR_TURN × DT 돌린다(자기장 행성과 같은 자리, 각을 더함).
+## SGR 링: SGR_PERIOD_F 프레임마다 몸체에서 SGR_STEP px/프레임으로 퍼져 영향권에서 사라짐. 우주선 중심이 링 선에서
+## SGR_HALF_W 안이거나 한 프레임 사이에 링이 우주선을 넘어가면 실패 SGR(보호막이 막음). 예고 = 터지기 SGR_WARN_F 프레임 전부터.
+const MGR_MARGIN := 60.0
+const MGR_TURN := 3.5
+const SGR_PERIOD_F := 300
+const SGR_STEP := 5.0
+const SGR_HALF_W := 8.0
+const SGR_WARN_F := 60
+
 ## 피날레 구간(T85, 보이기 전용 자동 비행 — 시뮬에 없음). 진입 = 우주선 중심 거리 < FinaleZone.radius.
 ## 진입 속력에서 FINALE_SPEED까지 FINALE_ACCEL로 올리며 경로를 따라 Goal로, 도착 뒤 FINALE_HOLD 프레임 섬광 → 결과 패널.
 const FINALE_SPEED := 720.0

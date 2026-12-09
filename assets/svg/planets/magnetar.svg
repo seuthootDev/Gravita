@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- gravita: magnetar, 256x256, 원점=중심, 몸체 R=112 (T91). 짙은 남보라 몸체 + 가운데 작은 흰 중성자별 + 극을 잇는 흰 쌍극 자기력선 + 자홍 극 빛 + 연보라 림. 영역 자기력선·SGR 링·예고는 코드 -->
+  <defs>
+    <radialGradient id="body" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#4B3A9E"/>
+      <stop offset="0.55" stop-color="#241A5C"/>
+      <stop offset="1" stop-color="#0C0822"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F4EEFF"/>
+      <stop offset="1" stop-color="#C9B8FF"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(128 128)">
+    <circle r="112" fill="url(#body)"/>
+    <!-- 그림자 반달 -->
+    <path d="M 60 -94 A 112 112 0 0 1 -94 60 A 120 120 0 0 0 60 -94 Z" fill="#06040F" opacity="0.35"/>
+    <!-- 쌍극 자기력선(위아래 극을 잇는 고리 세 쌍) -->
+    <g fill="none" stroke="#F2ECFF" stroke-linecap="round">
+      <path d="M 0 -30 C 34 -70 34 70 0 30" stroke-width="3" opacity="0.85"/>
+      <path d="M 0 -30 C -34 -70 -34 70 0 30" stroke-width="3" opacity="0.85"/>
+      <path d="M 0 -30 C 62 -96 62 96 0 30" stroke-width="2.5" opacity="0.6"/>
+      <path d="M 0 -30 C -62 -96 -62 96 0 30" stroke-width="2.5" opacity="0.6"/>
+      <path d="M 0 -30 C 88 -118 88 118 0 30" stroke-width="2" opacity="0.35"/>
+      <path d="M 0 -30 C -88 -118 -88 118 0 30" stroke-width="2" opacity="0.35"/>
+    </g>
+    <!-- 극 빛(자홍, 위아래 짧은 원뿔) -->
+    <path d="M -9 -30 L 0 -96 L 9 -30 Z" fill="#FF6BDB" opacity="0.55"/>
+    <path d="M -9 30 L 0 96 L 9 30 Z" fill="#FF6BDB" opacity="0.55"/>
+    <path d="M -4 -30 L 0 -78 L 4 -30 Z" fill="#FFD9F6" opacity="0.8"/>
+    <path d="M -4 30 L 0 78 L 4 30 Z" fill="#FFD9F6" opacity="0.8"/>
+    <!-- 중성자별 핵 + 글로우(반투명 원 겹침) -->
+    <circle r="40" fill="#B9A3FF" opacity="0.14"/>
+    <circle r="32" fill="#D9CCFF" opacity="0.22"/>
+    <circle r="24" fill="url(#core)"/>
+    <circle r="11" fill="#FFFFFF"/>
+    <!-- 하이라이트 원호 -->
+    <path d="M -78 -48 A 92 92 0 0 1 -30 -86" fill="none" stroke="#9C8BFF" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+    <!-- 림 라이트 -->
+    <circle r="110" fill="none" stroke="#B8A6FF" stroke-width="3" opacity="0.85"/>
+  </g>
+</svg>

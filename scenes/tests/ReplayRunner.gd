@@ -145,6 +145,18 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "finale_ignores_input_hazard", "scene": "T85_Finale.tscn", "thrust": [30, 2000],
 		"props": {"Planet": {"position": Vector2(920, 300)}}, "expect": "WIN", "frames": 95, "star": false},
 	{"name": "finale_removed", "scene": "T85_Finale.tscn", "remove": "FinaleZone", "expect": "FAIL(MAP_OUT)", "frames": 354},
+	# T91 마그네타(tools/stage_sim/t91.py, sim20). mgrf = 마그네타 영역 프레임(StageBase.mgr_frames), arrived = 피날레 Goal 도착.
+	{"name": "mgr_ccw_bend", "scene": "T91_Magnetar.tscn", "expect": "WIN", "frames": 163, "mgrf": 22},
+	{"name": "mgr_cw_crash", "scene": "T91_Magnetar.tscn", "props": {"Planet": {"spin": 1}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 131, "mgrf": 10},  # mgrf 시뮬 9 + 1(몸 충돌은 엔진이 한 프레임 늦음 = 영역 한 프레임 더)
+	{"name": "mgr_ability_off", "scene": "T91_Magnetar.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 134, "mgrf": 0},
+	{"name": "mgr_gravity_up", "scene": "T91_Magnetar.tscn", "items": {"Planet": "gravity_up"}, "expect": "WIN", "frames": 169, "mgrf": 23},
+	{"name": "mgr_gravity_off", "scene": "T91_Magnetar.tscn", "items": {"Planet": "gravity_off"}, "expect": "FAIL(MAP_OUT)", "frames": 226, "mgrf": 20},
+	{"name": "sgr_between", "scene": "T91_Ring.tscn", "expect": "WIN", "frames": 270},
+	{"name": "sgr_hit", "scene": "T91_Ring.tscn", "launch_frame": 240, "expect": "FAIL(SGR)", "frames": 316},
+	{"name": "sgr_shield", "scene": "T91_Ring.tscn", "launch_frame": 240, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 390},
+	{"name": "sgr_ability_off", "scene": "T91_Ring.tscn", "launch_frame": 240, "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 390},
+	{"name": "fin_mag_arrive", "scene": "T91_FinaleMag.tscn", "expect": "WIN", "frames": 72, "arrived": true},
+	{"name": "fin_mag_flip", "scene": "T91_FinaleMag.tscn", "props": {"Booster": {"spin": -1}}, "expect": "WIN", "frames": 72, "arrived": false},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -235,10 +247,13 @@ func _ready() -> void:
 		if t.has("pushes"):  # T76a: 전파 돌풍에 밀린 횟수(StageBase.frb_pushes = 시뮬 frb_n)
 			hid += " pushes=%d expect_pushes=%d" % [r1.pushes, t.pushes]
 			_objects_ok = _objects_ok and r1.pushes == t.pushes and r2.pushes == t.pushes
+		if t.has("arrived"):  # T91: 진짜 물리 피날레가 Goal에 닿았나(StageBase.finale_arrived)
+			hid += " arrived=%s expect_arrived=%s" % [r1.arrived, t.arrived]
+			_objects_ok = _objects_ok and r1.arrived == t.arrived and r2.arrived == t.arrived
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"]]:  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"]]:  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
@@ -275,7 +290,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -296,6 +311,8 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.pushes = stage.get("frb_pushes")
 	result.jet = stage.get("jet_frames")
 	result.locked = stage.get("tgf_locked_frames")
+	result.mgr = stage.get("mgr_frames")
+	result.arrived = stage.get("finale_arrived")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()
