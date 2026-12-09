@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -62,44 +63,43 @@ position = Vector2(1279, 532)
 rotation = -2.8379
 size = Vector2(300, 160)
 
+[node name="FinRail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1168, 210, 1215, 245, 1280, 274, 1360, 260)
+
 [node name="FinJet1" parent="." instance=ExtResource("7")]
 size_class = 0
-jet_dir_deg = 40.0
-position = Vector2(1216, 138)
+jet_dir_deg = 24.9
+position = Vector2(1419, 166)
 
 [node name="FinJet2" parent="." instance=ExtResource("7")]
-size_class = 0
-jet_dir_deg = 40.0
-position = Vector2(1326, 98)
+size_class = 1
+jet_dir_deg = -58.9
+position = Vector2(1592, 315)
 
 [node name="FinJet3" parent="." instance=ExtResource("7")]
-size_class = 0
-jet_dir_deg = 40.0
-position = Vector2(1476, 83)
+size_class = 1
+jet_dir_deg = -56.7
+position = Vector2(1723, 284)
 
 [node name="FinJet4" parent="." instance=ExtResource("7")]
-size_class = 0
-jet_dir_deg = 40.0
-position = Vector2(1626, 83)
-
-[node name="FinJet5" parent="." instance=ExtResource("7")]
-size_class = 0
-jet_dir_deg = 40.0
-position = Vector2(1776, 98)
+size_class = 1
+jet_dir_deg = 24.9
+position = Vector2(1853, 67)
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1200, 216)
 radius = 72.0
-boost_accel = 1400.0
-boost_max_speed = 1100.0
-boosters = Array[NodePath]([NodePath("../FinJet1"), NodePath("../FinJet2"), NodePath("../FinJet3"), NodePath("../FinJet4"), NodePath("../FinJet5")])
+ride = true
+
+
+boosters = Array[NodePath]([NodePath("../FinJet1"), NodePath("../FinJet2"), NodePath("../FinJet3"), NodePath("../FinJet4")])
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(100, 357)
 initial_velocity = Vector2(260, 0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1995, 200)
+position = Vector2(1870, 290)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

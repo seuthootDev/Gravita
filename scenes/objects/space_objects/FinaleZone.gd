@@ -1,6 +1,7 @@
 extends Node2D
 
-## 피날레 구간(T85): 퍼즐을 푼 뒤의 볼거리. 우주선 중심이 진입 원(radius)에 들어온 프레임에 StageBase가 WIN을 확정하고
+## 피날레 구간(T85): 퍼즐을 푼 뒤의 볼거리. 사람 결정(2026-12-09): 새 피날레는 ride = true(진짜 물리, 아래 export)로 만든다.
+## 아래 경로·볼거리 설명은 ride = false(T85 경로 모드, 테스트 씬)일 때다. 우주선 중심이 진입 원(radius)에 들어온 프레임에 StageBase가 WIN을 확정하고
 ## (기록·리플레이 frames), 그 뒤 추진·충돌·맵 밖을 무시한 채 우주선을 이 경로로 Goal까지 자동으로 옮긴다(StageBase._finale_step).
 ## 경로 = [진입 순간 우주선 위치, 진행 방향으로 한 점] + boosters 빔 지나는 점 + points(노드 기준 오프셋) + Goal
 ## → 균일 Catmull-Rom(은하수 길과 같은 식). boosters가 있으면 빔 안에서만 빨라진다(엔진 불꽃 없음, 빔이 밀어 줌).
@@ -33,6 +34,12 @@ const BOOST_WIN := 34.0  # 빔 지나는 점 앞뒤 이 거리(px) 안에서 가
 ## 빔 하나를 지날 때 가속(px/s²)과 피날레 최고 속력. boosters가 있을 때만 쓴다(없으면 BodyClass.FINALE_* 고르게 가속).
 @export var boost_accel := 2600.0
 @export var boost_max_speed := 980.0
+## 진짜 물리 피날레(사람 결정 2026-12-09): true면 정해진 경로·볼거리 없이, 진입 뒤에도 우주선이 게임 물리 그대로
+## (중력·바람·블루 빔 등) 날아 Goal까지 간다. 입력·실패(충돌·위험·맵 밖)만 무시한다. boosters는 진입 순간 켜진다.
+## 속도 상한은 ride_max_speed로 풀린다. ride_max_frames 안에 Goal에 못 닿으면 그대로 결과로 넘어간다(실패 없음).
+@export var ride := false
+@export var ride_max_speed := 900.0
+@export var ride_max_frames := 600
 ## 경로 조절점(노드 기준 오프셋). boosters 다음, Goal 앞에 붙는다. 비워도 된다.
 @export var points := PackedVector2Array()
 
@@ -73,6 +80,15 @@ func _disarm_jets() -> void:
 		j.remove_from_group("ability_planet")
 		j.collision_layer = 0
 		j.set_deferred("monitoring", false)
+
+
+## 진짜 물리 피날레 진입 순간: 무대 장치를 진짜 기믹으로 켠다(중력·능력). 충돌은 켜지 않는다(피날레는 실패가 없다).
+func arm_jets() -> void:
+	active = true
+	for j in _jets:
+		j.add_to_group(Gravity.GROUP)
+		j.add_to_group("ability_planet")
+	queue_redraw()
 
 
 ## 블루 빔 안에서 경로가 지날 점(행성 중심에서 빔 방향으로 몸체와 빔 끝 사이).
@@ -214,6 +230,8 @@ func _bolt(anchor: Vector2, dir: Vector2, age: int) -> PackedVector2Array:
 
 
 func _draw() -> void:
+	if ride:
+		return
 	if not active:
 		if show_gate:
 			_draw_gate(1.0)

@@ -112,6 +112,9 @@ var _finale_s := 0.0
 var _finale_speed := 0.0
 var _finale_done := false
 var _done_age_mark := 0
+## 진짜 물리 피날레(ride): Goal 판정 거리(Goal 반경 26 + Reach 18)와 도착 여부(테스트용).
+const GOAL_REACH := 44.0
+var finale_arrived := false
 var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 
 
@@ -204,16 +207,17 @@ func _physics_process(_delta: float) -> void:
 			ship.add_external_accel(a)
 			ship.sim_step(DT, thrust, frame)
 		_update_shield()
-		if not was_riding:
-			# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23·은하수 길 입구 T64)는 Area 시그널 지연 없이 여기서 판정한다.
-			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
-				c.ship_contact(ship, frame)
-		# T85 피날레: 진입 프레임에 WIN 확정. 이 프레임의 능력·위험·맵 밖 판정은 하지 않는다.
+		# T85 피날레: 진입 프레임에 WIN 확정. 이 프레임의 접촉·능력·위험·맵 밖 판정은 하지 않는다
+		# (진짜 물리 피날레의 은하수 길 입구 같은 접촉 오브젝트는 진입 뒤 프레임부터 — 퍼즐 길을 바꾸지 않는다).
 		if finale != null and finale.contains(ship.global_position):
 			_start_finale()
 			frame += 1
 			sim_time = frame * DT
 			return
+		if not was_riding:
+			# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23·은하수 길 입구 T64)는 Area 시그널 지연 없이 여기서 판정한다.
+			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
+				c.ship_contact(ship, frame)
 		if ship.riding == null:
 			_apply_abilities()
 		_apply_hazards()
@@ -577,13 +581,21 @@ func _start_finale() -> void:
 	_finale_result = [star_collected, fuel_ratio()]
 	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
 	GameState.record_clear(stage_id, star_collected, _finale_result[1])
-	_finale_speed = maxf(ship.velocity.length(), BodyClass.FINALE_MIN_SPEED)
-	finale.begin(ship.global_position, ship.velocity, goal.global_position)
+	if finale.ride:
+		finale.arm_jets()
+		ship.max_speed = finale.ride_max_speed
+		ship.stop_booster()
+	else:
+		_finale_speed = maxf(ship.velocity.length(), BodyClass.FINALE_MIN_SPEED)
+		finale.begin(ship.global_position, ship.velocity, goal.global_position)
 	finale_started.emit()
 
 
 ## 피날레 한 프레임(보이기 전용): 이동체는 계속 돌고, 우주선은 경로를 따라 빨라지며 Goal로. 도착 + FINALE_HOLD 뒤 결과.
 func _finale_step() -> void:
+	if finale.ride:
+		_finale_ride_step()
+		return
 	_finale_age += 1
 	var t := (frame + _finale_age) * DT
 	for m in get_tree().get_nodes_in_group("sim_mover"):
@@ -606,6 +618,42 @@ func _finale_step() -> void:
 			ship.stop_booster()
 			_done_age_mark = _finale_age
 	finale.set_progress(_finale_s, _finale_age, _finale_done)
+	if _finale_done and _finale_age - _done_age_mark >= BodyClass.FINALE_HOLD:
+		finale_active = false
+		stage_cleared.emit(_finale_result[0], _finale_result[1])
+
+
+## 진짜 물리 피날레 한 프레임: 입력 없이 평소 물리(중력·바람·블루 빔·돌풍·접촉 오브젝트·은하수 길)만 돈다.
+## finished라 충돌·위험·맵 밖은 무시된다. Goal 도착(중심 거리 ≤ 44) 또는 ride_max_frames → FINALE_HOLD 뒤 결과.
+func _finale_ride_step() -> void:
+	_finale_age += 1
+	var f := frame + _finale_age
+	var t := f * DT
+	for m in get_tree().get_nodes_in_group("sim_mover"):
+		m.sim_tick(t)
+	if not _finale_done:
+		var pos := ship.global_position
+		if ship.riding != null:
+			ship.ride_step(DT, false, f)
+		else:
+			var a := Vector2.ZERO
+			for g in get_tree().get_nodes_in_group(Gravity.GROUP):
+				a += g.get_gravity_accel(pos) * float(_item_mult.get(g, 1.0))
+			a += _wind_accel(pos)
+			a += _frb_accel(_frb_prev, pos)
+			ship.add_external_accel(a)
+			ship.sim_step(DT, false, f)
+			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
+				c.ship_contact(ship, f)
+		_frb_prev = pos
+		var arrived := ship.global_position.distance_to(goal.global_position) <= GOAL_REACH
+		var lost := not world_bounds.grow(bounds_margin).has_point(ship.global_position)
+		if arrived or lost or _finale_age >= finale.ride_max_frames:
+			_finale_done = true
+			finale_arrived = arrived
+			ship.velocity = Vector2.ZERO
+			ship.stop_booster()
+			_done_age_mark = _finale_age
 	if _finale_done and _finale_age - _done_age_mark >= BodyClass.FINALE_HOLD:
 		finale_active = false
 		stage_cleared.emit(_finale_result[0], _finale_result[1])
