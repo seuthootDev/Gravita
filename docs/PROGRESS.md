@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T88. 6차 마감 QA 🔍 — PLAN T88 절(리플레이 1~50 기본·별·지름길, 결정성, IDLE, 아이템·오브젝트 테스트, FlowRunner 50 → 피날레 → 엔딩 → 보상, BACKLOG 분류, 사람 확인 목록 `docs/tasks/T88-qa.md`, 마감 = 상태 DONE + `loop/STOP`)
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** 없음 — 6차(41~50) 마감. 사람 플레이 테스트(`docs/tasks/T88-qa.md` 사람 확인 목록) → INBOX로 7차(51~60) 계획 지시 대기
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -100,14 +100,15 @@
 - [x] T85. 피날레 구간 (엔진) 🔍 (`FinaleZone` 노드: 진입 원 = WIN 프레임·기록 → 입력·충돌·맵 밖 무시하고 경로 따라 Goal + 빛줄기·번개·별똥별 → 결과 패널, OBJ 3줄) — 2026-12-09
 - [x] T86. Stage 50 — 번개의 탑 (큰 맵: 블루 빔에 밀려 비껴 → 자이언트 빔이 꺼진 틈에 떠나(L 60~203) 0.67초 이상 밀기 → TGF가 아래에서 휘돌려 → 바람 띠가 피날레 진입 원(r72)으로 감아 올림 → 피날레 → Goal → 엔딩, 별 = 기다렸다 끝까지 꾹(빔 위 높은 길), 지름길 = 자이언트 능력 무효, 보상 무효 2·강화 1·제거 1) — 2026-12-09
 - [x] T87. Stage 51~60 아이디어 문서 (만들지 않음 — `docs/superpowers/specs/2026-12-09-stage51-60-ideas.md`: 단원 10 마그네타 51~55 · 단원 11 중력 렌즈 56~60 · TDE 버림 · 보기 요소 쓸 곳 · 단원 1~11 피날레안 · 61~130 단락) — 2026-12-09
-- [ ] T88. 6차 마감 QA 🔍
+- [x] T88. 6차 마감 QA 🔍 — 2026-12-09
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T87 끝(2026-12-09):** 51~60 아이디어 문서 = `docs/superpowers/specs/2026-12-09-stage51-60-ideas.md`(코드 변경 없음). 추천: 단원 10 마그네타(좁고 센 자기장 + SGR 위험 링) 51~55, 단원 11 중력 렌즈(그림만 어긋남) 56~60, TDE는 기믹 버림, 새 단원 마무리(55·60~)마다 피날레. 근거 = `docs/tasks/T87-ideas.md`.
-- 다음 **T88 = 6차 마감 QA 🔍**(PLAN T88 절). `docs/tasks/T88-qa.md` 사람 확인 목록에 넣을 것: 41~50 정답 요약·막히기 쉬운 곳, 지름길 6개(43 무효 · 44 제거 · 45 약화 · 48 무효 · 49 강화 · 50 무효), FRB(원형 바람 대신 고른 것), 피날레 느낌 + **이미 만든 10~45에 피날레를 붙일지**(아이디어 문서 6절 단원별 피날레안), 에셋 선택 대기, **51~60 아이디어 문서 위치와 추천 4가지**(렌즈 56~60·TDE 버림·새 단원 피날레·보기 요소 쓸 곳). 마감 = 상태 `DONE` + `loop/STOP`.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 50 | sed 's/^/stage/'; echo objects) | xargs -P 6 -I{} sh -c '"$0" ... -- {}' "$G"`(약 90초). 끝나면 `_tmp` 지운다.
-- **FlowRunner는 에디터에서만**(약 60초). 결과는 `logs_read`나 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`(`grep -a "FLOW] DONE"`)로 본다 — `sleep` 단독은 막히니 `until grep ...; do sleep 3; done`.
-- **비행·피날레 스크린샷:** `_tmp/show.gd`가 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= FREEZE_AT`(피날레는 `st._finale_age >= FREEZE_AGE`)이면 `process_mode = DISABLED`. 첫 `editor_screenshot`은 검은 화면 → 한 번 더.
+- **T88 끝(2026-12-09) = 6차 마감.** 상태 `DONE` + `loop/STOP`. 리플레이 1~50 + objects 81개 모두 true(51묶음 63초), FlowRunner `ok=true`(PASS 108), 코드 변경 없음. 사람 확인 목록 = `docs/tasks/T88-qa.md`.
+- **사람에게 묻는 것(❓ 2개):** ① 45·49·40의 "안 밀어도 WIN" 지름길이 너무 쉬운지(추천 그대로) ② 이미 만든 단원 마무리에도 피날레를 붙일지(추천: 50을 해 보고 좋으면 새 단원부터, 기존은 몰아서). 에셋 선택 대기 4개(제트 셋·FRB).
+- 다음 바퀴: INBOX에 사람 지시(플레이 결과·7차 계획)가 올 때까지 없음. 7차 시작이면 51~60 아이디어 문서(`docs/superpowers/specs/2026-12-09-stage51-60-ideas.md`)로 PLAN T89~ 를 짠다.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `(seq 1 50 | sed 's/^/stage/'; echo objects) | xargs -P 6 -I{} sh -c '"$0" ... -- {}' "$G"`. 한 판만 따로 재는 임시 스크립트는 `_ready` 첫 줄에 `GameState.replay_mode = true`(없으면 TIMEOUT). 끝나면 `_tmp` 지운다.
+- **FlowRunner는 에디터에서만**(약 60초). 결과는 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`(`until grep -aq "FLOW\] DONE" ...; do sleep 3; done`).
+- 선택 화면 특정 페이지 스크린샷: 임시 씬에서 `StageSelect.tscn`을 instantiate → 한 프레임 뒤 `set_page(n)`. 첫 `editor_screenshot`은 검은 화면 → 한 번 더.
 - Python으로 파일을 고칠 때 `open(..., newline='')`, 바꿀 문자열은 `assert old in s`. Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -190,9 +191,9 @@
 - [T79] Stage 45 정거장을 없애면(엔진) 기본 해법이 행성 둘레를 계속 돈다(TIMEOUT, 실패 없이 R). 막이 행성은 길 오르막 오른쪽이라 "길이 넘는 산"보다 "길 옆 산"으로 보인다. 큰 맵 비행 중 조작 안내 글자가 띠 위에, 준비 단계 둘러보기 안내가 띠 아래 끝 바로 밑에 온다(그림만). 판단 ②가 두 갈래(길에서 다 쓰기/정거장 뒤에 쓰기)라 창 안 WIN 비율 0.36. T88 사람 확인 목록에 "Stage 45 길에서 쓸지 정거장 뒤에 쓸지가 읽히는지 · 예고 호 보고 떠나기 · 약화 지름길(안 밀기)이 너무 쉬운지".
 - [T80] 블루 제트에 밀릴 때 우주선 효과가 없다(빔 안 갈매기 화살촉·속도 숫자로만). 자이언트 예고(뿌리에서 옅게 차오르는 빔 면)가 켜진 빔으로 오인되는지, TGF 잠김 호가 "엔진이 막혔다"로 읽히는지 T88 사람 확인 목록에 넣는다. 자이언트 판정은 우주선 중심(선체 끝이 살짝 닿아도 산다).
 - [T81] Stage 46은 우주선이 빔을 거슬러(빔 끝을 스치며) 지나 행성 바깥으로 밀린다 — PLAN 문장 "빔 방향으로 지나가면 튕겨 나간다"(따라 지나기)와 다르다(빔이 방사 방향이라 따라 지나는 배치가 탐색에서 안 나옴). 블루 약화 = 방치 WIN(A 창 204, 판단 ① 사라짐, 41 약화와 같은 모양, 6차 지름길 수에 안 셈). 튕길 때 우주선 효과 없음(T80 한계). T88 사람 확인 목록에 "Stage 46 빔에 튕겨 난 게 보이는지 · 튕긴 뒤에 민다는 게 읽히는지 · 약화로 쉬워지는 게 괜찮은지".
-- [T81] FlowRunner(에디터)가 stage3 delay=348(준비 단계에서 기다렸다 출발) 도중 에러 없이 멈췄다(두 번 연속, 소행성은 움직임 = 세계는 돎). 앞 검사(stage46 클리어·5페이지·엔딩·보상)는 모두 PASS. [T13d]·[T17]과 같은 모양(3·4회째) — T88에서 원인 조사(출발 대기가 물리 프레임이 아니라 실시간·포커스에 묶였는지).
+- [T81] FlowRunner(에디터)가 stage3 delay=348(준비 단계에서 기다렸다 출발) 도중 에러 없이 멈췄다(두 번 연속, 소행성은 움직임 = 세계는 돎). 앞 검사(stage46 클리어·5페이지·엔딩·보상)는 모두 PASS. [T13d]·[T17]과 같은 모양(3·4회째) — T88에서 원인 조사(출발 대기가 물리 프레임이 아니라 실시간·포커스에 묶였는지). → T88: 재현 안 됨(delay 348 끝까지 돎), 기다림은 `physics_frame` 기준이라 코드 원인 없음 → 알려진 한계(환경).
 - [T82] Stage 47 자이언트 Small **약화**가 판단 ②(넉넉히 밀기)를 지운다(창 148, 방치 WIN 73 — 46의 블루 약화와 같은 모양). 입문이라 지름길 수에 안 셈 → T88 사람 확인 목록에.
-- [T82] `docs/stages/stage46.md` 구현 결과의 "블루 `ability = 0`(제트 끔) + 기본 PLANET 64"는 tscn `ability = 0` = ICE(서리 행성)로 잰 값이다. 시뮬 `t81c` 제트 끔(WIN 0)과 결론은 같지만 엔진 대조는 `ability_on = false`로 다시 재야 한다(T88 QA 때).
+- [T82] `docs/stages/stage46.md` 구현 결과의 "블루 `ability = 0`(제트 끔) + 기본 PLANET 64"는 tscn `ability = 0` = ICE(서리 행성)로 잰 값이다. 시뮬 `t81c` 제트 끔(WIN 0)과 결론은 같지만 엔진 대조는 `ability_on = false`로 다시 재야 한다(T88 QA 때). → T88 처리: 엔진 `ability_on = false` = PLANET 64(같음), stage46 문서 고침.
 - [T83] Stage 48은 덜 밀면(N 18~71) 묶인 궤도로 TGF 행성을 계속 돈다(실패도 WIN도 아님, R로 다시). 도는 동안 남은 연료로 다시 밀어 이기는 두 번 밀기 계획은 재지 않았다(나쁜 L의 "잠김 뒤 다시 꾹"은 맵 밖 확인). T88 사람 확인 목록에 "덜 밀면 계속 도는 것이 어색한지"를 올린다.
 - [T84] Stage 49 블루는 판단이 아니라 길(밀려 비껴감)만 만든다 — 판단 둘은 자이언트 때 + 길이. 자이언트 **강화** 지름길은 밀지 않아도 되는 만큼 강하다(40 역중력과 같은 모양). T88 사람 확인 목록에 "Stage 49 파란 빔이 밀어 주는 게 보이는지 · 강화 지름길이 너무 쉬운지".
 - [T85] 피날레 경로는 스테이지가 `points`로 손으로 정한다 — 경로가 별 위를 지나도(별 안 먹음) 자기 교차해도 검사가 없다. 테스트 씬은 둘 다 한다(일부러). 피날레가 Stage 50 하나에서 좋으면 45 같은 단원 마무리로 넓힐지는 사람 플레이 뒤(아이디어 문서 6절 🅰 (나)). T88 사람 확인 목록에 "피날레 느낌·길이(약 2초 + 0.8초 섬광)·진입 문이 끝으로 읽히는지".
