@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T77. Stage 43 — 맞바람 제동 (PLAN T75–T79 표, 지름길 = 능력 무효)
+**다음 태스크:** T78. Stage 44 — 돌풍 + 직선 바람 (PLAN T75–T79 표, 지름길 = 중력 제거)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -89,7 +89,7 @@
 - [~] T76. Stage 42 — 바람 고리 (원형 바람판, 2026-12-09 완료했으나 INBOX 2026-12-09로 취소 → T76a·T76b로 다시 함. T76b에서 42칸을 돌풍판으로 바꿈)
 - [x] T76a. 전파 돌풍 행성(FRB) 🔍 — 2026-12-09
 - [x] T76b. Stage 42 다시 만들기 — 돌풍 타기 (행성 위를 지나다 중력에 휘어 떨어지는 길을 파면이 오른쪽으로 밀어 냄 → 예고 호가 차오르기 시작하면 출발(창 60~129), 늦을수록 더 밀기, 별 = 딱 닿을 만큼만, 지름길 없음) — 2026-12-09
-- [ ] T77. Stage 43 — 맞바람 제동
+- [x] T77. Stage 43 — 맞바람 제동 (빠르게 출발 → 맞바람 띠가 240 → 93으로 깎음 → 그대로 두면 행성이 끌어당겨 충돌, 띠를 지난 뒤 밀어 행성 아래를 돌아 Goal(A 103~242), 별 = 조금 더 밀어 낮게, 지름길 = 띠 능력 무효로 처음부터 꾹) — 2026-12-09
 - [ ] T78. Stage 44 — 돌풍 + 직선 바람
 - [ ] T79. Stage 45 — 단원 8 마무리 (큰 맵, 직선 바람·돌풍 + 충전 정거장 + 이전 단원 하나)
 - [ ] T80. 번개 제트 행성 셋: 블루·자이언트·TGF 🔍
@@ -103,14 +103,15 @@
 - [ ] T88. 6차 마감 QA 🔍
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T76b 끝(2026-12-09):** Stage 42 = "돌풍 타기"(FRB Small (452,401) `burst_phase` 0.8833, 우주선 (100,326)·(240,0), Goal (732,396), 별 (624,414), 연료 1.2). 출발 창 L 60~129(70), 늦을수록 더 밀기, 꾹 WIN, 별 = 가장 짧은 WIN. 돌풍 끔·중력 끔 WIN 0. 표·경계 = `docs/stages/stage42.md` 구현 결과. 칸 이름·`frb` 아이콘(`SpinPlanet.KINDS`) 바꿈, 옛 원형 바람 탐색 `t76c/g/star.py` 지움.
-- 탐색 도구(돌풍용) = `t76bg`(L × N Goal 칸 지도, `GOFF=1` 중력 끔 칸 제외, `GMIN` Goal–행성 거리) → `t76bc [map|items|sol L N]`(env `T76B`, L은 `phase + L/60`으로 바꿔 L 0에서 돌림 = 엔진과 같음) → `t76bstar`(`SMIN=3`). 6병렬 × 40배치 ≈ 2.5분(③-16: 120배치는 5분 넘음).
-- 다음 **T77** = Stage 43 맞바람 제동(직선 바람으로 행성에 잡힌다, 지름길 = 능력 무효: 바람을 꺼도 길이 남게 + 폭 2배). 41 직선 띠 탐색 `t75g`/`t75c`/`t75star`(sim17)이 틀, 43부터는 sim18. 6차 지름길 5개 이상 = 43·44·45 + 48·49·50 중 — 배치 탐색 첫 단계 조건에 넣는다(PLAN 6차 기준).
-- 이어서 T78(돌풍 + 직선 바람, 지름길 중력 제거) → T79(마무리 큰 맵).
+- **T77 끝(2026-12-09):** Stage 43 = "맞바람 제동"(우주선 (100,284)·(240,0), 띠 (437,316) 202×184 165°, Small Rocky (841,343), Goal (924,324), 별 (752,438), 연료 1.2). A 창 103~242(140), 별 A 창 67, 방치 = 행성 충돌. 지름길 = 띠 능력 무효(처음부터 꾹 WIN, 판단 ①·② 사라짐, 저장 `item_solution_*`). 표·경계 = `docs/stages/stage43.md` 구현 결과.
+- 6차 지름길 수(기존 5종): 43 = 1개. 남은 자리 44·45·48·49·50에서 4개 이상 필요(PLAN 6차 기준 5개 이상).
+- 탐색 도구 = `t77g`(지름길을 첫 단계 조건에: 칸마다 기본 A 창 + 아이템 A 창, "아이템에서 방치·이른 추진 WIN = 판단 사라짐"도 인정 — 2배 폭만으로는 1800배치에 1개뿐) → `t77c [map|items|sol A N]`(env `T77`) → `t77star`. 6병렬 × 300배치 ≈ 2분 반.
+- 다음 **T78** = Stage 44 돌풍 + 직선 바람(돌풍이 띠 안·밖으로 밀어 넣음, 지름길 = 중력 제거). `t77g`의 아이템 자리를 `planets item='gravity_off'`로, 돌풍 위상은 `t76bg`처럼 L을 `phase + L/60`으로 바꿔 L 0에서 계산. sim18.
+- 이어서 T79(단원 8 마무리 큰 맵, 직선 바람·돌풍 + 충전 정거장 + 이전 단원 하나, 지름길 역중력 또는 약화, 첫 클리어 보상 = 46~50 지름길 종류).
 - 상한 410에 닿으면 더 밀어도 그대로 → 길이 판단 "지나침"을 원하면 상한 아래 속력대 배치나 낮은 상한.
-- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `seq 1 42 | xargs -P 5` + 인자 `objects`로 OBJ. 엔진 경계는 같은 틀에서 `GameState.replay_mode = true` 뒤 `_run(path, false, {"thrust","launch_frame","items"}, items)`. 끝나면 `_tmp` 지운다.
-- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로. 실행 후 몇 초 기다렸다 찍는다(첫 장은 검은 화면·준비 단계일 수 있음).
+- 병렬 탐색: `OMP_NUM_THREADS=1` + `cmd & ... ; wait`. bash 호출 사이에 `export`가 안 남는다 — env `T77`은 같은 명령 안에서 넣는다. 엔진 프레임 = 시뮬(WIN = fr, MAP_OUT = fr − 1, 행성 = fr + 1).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `--headless --fixed-fps 60` 필수. `seq 1 43 | xargs -P 5` + 인자 `objects`로 OBJ. 엔진 경계는 같은 틀에서 `GameState.replay_mode = true` 뒤 `_run(path, false, {"thrust","launch_frame","items"}, items)`. 끝나면 `_tmp` 지운다.
+- **비행 화면 스크린샷:** `_tmp` 씬이 `GameState.replay_mode = true` 뒤 스테이지를 instantiate하고 `st.frame >= N`이면 `st.process_mode = DISABLED`. `_tmp` 파일은 `filesystem_manage(write_text)`로. 실행 후 몇 초 기다렸다 찍는다.
 - Godot 실행 파일: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -185,3 +186,4 @@
 - [T76] Stage 42는 "거슬러 돌면 붙잡힘"을 직접 겪지 않는다(바람 끔·능력 무효 = 충돌로만) → 43이 맡는다. 이른 톡 갈래(A 0~96, N 9~20 = 0.15~0.3초)가 별 길과 같아 별 길이 폭이 4~7프레임. 6차 마감 QA(T88) 사람 확인 목록에 "Stage 42 바람이 끌고 도는 게 보이는지 · 돌며 미는 때가 읽히는지 · 별(짧게 톡) 난이도".
 - [T76a] 돌풍에 밀릴 때 우주선 효과가 없다(속도 숫자와 파면이 지나는 것으로만 읽힘). 파면 그림은 행성 흔들림(`bob`)을 따라가지만 시뮬 sim18은 흔들림을 모른다(FRB 행성에 bob을 주지 말 것). 6차 마감 QA(T88) 사람 확인 목록에 "돌풍에 밀린 게 보이는지 · 예고 호로 터질 때를 맞출 수 있는지".
 - [T76b] Stage 42는 꾹이 출발 창 전체에서 WIN(상한 410에 걸려 지나침 없음)이라 판단 ②는 "늦으면 더 밀기(덜 밀면 맵 밖)"·별(딱 닿을 만큼)로만 읽힌다. 행성 약화는 출발 창 70 → 114(1.6배, 2배 미만이라 지름길로 세지 않음). 준비 단계에서 Small 영향권 점선 오른쪽 아래가 아이템 바 뒤를 지난다(그림만). T88 사람 확인 목록에 "Stage 42 예고 호를 보고 떠나는 게 읽히는지 · 파면에 밀린 게 보이는지 · 꾹이 너무 쉬운지".
+- [T77] Stage 43 맞바람은 "고마운 브레이크"보다 바로 가는 길을 막는 벽에 가깝다(교훈 = 맞바람 속에서 밀면 헛힘, 다 깎인 뒤 느린 배로 행성을 돌아 나감). 행성 약화도 방치 WIN을 만들고(창 262), 보호막은 모든 A WIN(셈 밖). T88 사람 확인 목록에 "Stage 43 맞바람 속에서 밀지 말아야 한다는 게 읽히는지 · 능력 무효 지름길(꾹)이 너무 쉬운지 · 별(조금 더 밀어 낮게)".
