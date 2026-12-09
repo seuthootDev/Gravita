@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Frb.tscn" id="3"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/ChargeStation.tscn" id="charge"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage45" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage45"
+display_name = "Stage 45 — 바람 길 끝"
+fuel_seconds = 0.5
+world_bounds = Rect2(0, 0, 1400, 756)
+solution_thrust = PackedInt32Array(213, 243, 331, 336)
+launch_frame = 102
+star_solution_thrust = PackedInt32Array(192, 196, 333, 355)
+star_launch_frame = 81
+item_solution_thrust = PackedInt32Array(219, 219)
+item_launch_frame = 108
+item_solution_items = {
+"Planet": "gravity_down"
+}
+
+[node name="Planet" parent="." instance=ExtResource("3")]
+size_class = 1
+burst_phase = 0.6
+position = Vector2(1074, 135)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("4")
+
+[node name="Ridge" parent="." instance=ExtResource("rocky")]
+size_class = 1
+position = Vector2(760, 420)
+
+[node name="GravityViz" type="Node2D" parent="Ridge"]
+script = ExtResource("4")
+
+[node name="WindBelt" parent="." instance=ExtResource("wind")]
+position = Vector2(320, 540)
+rotation = -1.5707964
+size = Vector2(280, 200)
+
+[node name="MilkyWay" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(513, 482, 603, 422, 631, 231, 729, 181)
+
+[node name="ChargeStation" parent="." instance=ExtResource("charge")]
+position = Vector2(900, 109)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(110, 600)
+initial_velocity = Vector2(200, 0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1164, 300)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(996, 204)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

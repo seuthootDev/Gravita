@@ -16,7 +16,7 @@ const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
 	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "마지막 항로",
 	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "보라에 떠나기", "근점 점화", "하늘길 끝",
-	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "", "", "", "", "", ""]
+	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "바람 길 끝", "", "", "", "", ""]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -77,6 +77,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage42", "icon": "frb", "name": "Stage 42 — 돌풍 타기", "path": "res://scenes/stages/stage42/Stage42.tscn"},
 	{"id": "stage43", "icon": "rocky", "name": "Stage 43 — 맞바람 제동", "path": "res://scenes/stages/stage43/Stage43.tscn"},
 	{"id": "stage44", "icon": "frb", "name": "Stage 44 — 바람 끝 돌풍", "path": "res://scenes/stages/stage44/Stage44.tscn"},
+	{"id": "stage45", "icon": "frb", "name": "Stage 45 — 바람 길 끝", "path": "res://scenes/stages/stage45/Stage45.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
@@ -128,6 +129,8 @@ const UNIT_REWARDS := {
 	"stage35": {"gravity_up": 1, "gravity_down": 2, "ability_off": 1},
 	# T70: 단원 7 지름길이 쓴 종류 보충(39 블랙홀 강화, 40 행성 역중력) + 제거 1(아이디어 문서 0절). docs/stages/stage40.md
 	"stage40": {"gravity_up": 1, "gravity_invert": 1, "gravity_off": 1},
+	# T79: 단원 9(46~50) 지름길이 쓸 종류 — 48 능력 무효 · 49 중력 강화 · 50 제거(탐색으로 확정). docs/stages/stage45.md
+	"stage45": {"ability_off": 1, "gravity_up": 1, "gravity_off": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
