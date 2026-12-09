@@ -139,6 +139,12 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "tgf_clear", "scene": "T80_Tgf.tscn", "expect": "WIN", "frames": 232, "locked": 0},
 	{"name": "tgf_lock", "scene": "T80_Tgf.tscn", "launch_frame": 0, "thrust": [0, 400], "expect": "FAIL(PLANET_COLLISION)", "frames": 90, "locked": 71},
 	{"name": "tgf_ability_off", "scene": "T80_Tgf.tscn", "launch_frame": 0, "thrust": [0, 400], "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 172, "locked": 0},
+	# T85 피날레 구간(시뮬 없음, 직선 접근이라 손 계산: 진입 x > 472 → 방치 116·꾹 95, 지우면 행성에 조금 휜 직선 → 맵 밖): 진입 프레임 = WIN, 진입 뒤 경로 위 별은 안 먹음(star = 기대 별).
+	# 꾹 + 행성을 경로 위로 옮겨도 같은 진입 WIN(입력·충돌 무시), 피날레 노드를 지우면 직선으로 맵 밖.
+	{"name": "finale_entry_win", "scene": "T85_Finale.tscn", "expect": "WIN", "frames": 116, "star": false},
+	{"name": "finale_ignores_input_hazard", "scene": "T85_Finale.tscn", "thrust": [30, 2000],
+		"props": {"Planet": {"position": Vector2(920, 300)}}, "expect": "WIN", "frames": 95, "star": false},
+	{"name": "finale_removed", "scene": "T85_Finale.tscn", "remove": "FinaleZone", "expect": "FAIL(MAP_OUT)", "frames": 354},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -229,6 +235,9 @@ func _ready() -> void:
 		if t.has("pushes"):  # T76a: 전파 돌풍에 밀린 횟수(StageBase.frb_pushes = 시뮬 frb_n)
 			hid += " pushes=%d expect_pushes=%d" % [r1.pushes, t.pushes]
 			_objects_ok = _objects_ok and r1.pushes == t.pushes and r2.pushes == t.pushes
+		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
+			hid += " star=%s expect_star=%s" % [r1.star, t.star]
+			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
 		for key in [["jetf", "jet"], ["locked", "locked"]]:  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]

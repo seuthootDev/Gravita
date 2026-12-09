@@ -116,6 +116,14 @@ const TGF_MARGIN := 90.0
 const TGF_FLASH_F := 12
 const TGF_LOCK_F := 60
 
+## 피날레 구간(T85, 보이기 전용 자동 비행 — 시뮬에 없음). 진입 = 우주선 중심 거리 < FinaleZone.radius.
+## 진입 속력에서 FINALE_SPEED까지 FINALE_ACCEL로 올리며 경로를 따라 Goal로, 도착 뒤 FINALE_HOLD 프레임 섬광 → 결과 패널.
+const FINALE_SPEED := 720.0
+const FINALE_ACCEL := 900.0
+const FINALE_MIN_SPEED := 160.0
+const FINALE_HOLD := 50
+const FINALE_SUBDIV := 16
+
 
 static func hitbox(body_radius: float) -> float:
 	return body_radius * HITBOX_SCALE

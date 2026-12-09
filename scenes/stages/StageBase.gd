@@ -9,6 +9,8 @@ extends Node2D
 signal stage_cleared(star: bool, fuel_ratio: float)
 signal stage_failed(reason: String)
 signal stage_launched
+## 피날레 구간(T85) 진입 = WIN 확정 프레임(기록은 이때). stage_cleared는 연출이 끝난 뒤에 온다.
+signal finale_started
 
 const DT := 1.0 / 60.0
 ## ship_contact(ship, frame)를 가진 노드 그룹(T23). 출발 뒤 ship.sim_step 바로 다음, 맵 밖 검사 전에 부른다.
@@ -102,6 +104,15 @@ var _shield_last_in := -1
 var _shield_areas: Array[Area2D] = []
 ## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
 var _stay_frames := 0
+## 피날레 구간(T85, 선택): 스테이지 직속 자식 FinaleZone. 진입하면 finished = true인 채로 연출만 돈다(frame은 진입에서 멈춤).
+var finale: Node2D = null
+var finale_active := false
+var _finale_age := 0
+var _finale_s := 0.0
+var _finale_speed := 0.0
+var _finale_done := false
+var _done_age_mark := 0
+var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 
 
 func _ready() -> void:
@@ -117,6 +128,9 @@ func _ready() -> void:
 	_rebuild_item_mult()
 	_apply_ship_items()
 	_heat_on = has_heat_planet()
+	for c in get_children():
+		if c.is_in_group("finale_zone"):
+			finale = c
 	# Goal은 우주선 몸(선체)이 아니라 Reach Area를 본다(T15c: 선체만 줄이고 유리한 판정은 그대로).
 	goal.collision_mask = BodyClass.REACH_LAYER
 	goal.area_entered.connect(_on_goal_area_entered)
@@ -159,6 +173,8 @@ func _setup_camera_limits() -> void:
 func _physics_process(_delta: float) -> void:
 	_stay_frames += 1
 	if finished:
+		if finale_active:
+			_finale_step()
 		return
 	if not launched and input.should_launch(frame):
 		launch()
@@ -192,6 +208,12 @@ func _physics_process(_delta: float) -> void:
 			# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23·은하수 길 입구 T64)는 Area 시그널 지연 없이 여기서 판정한다.
 			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
 				c.ship_contact(ship, frame)
+		# T85 피날레: 진입 프레임에 WIN 확정. 이 프레임의 능력·위험·맵 밖 판정은 하지 않는다.
+		if finale != null and finale.contains(ship.global_position):
+			_start_finale()
+			frame += 1
+			sim_time = frame * DT
+			return
 		if ship.riding == null:
 			_apply_abilities()
 		_apply_hazards()
@@ -544,6 +566,46 @@ func _take_stay_seconds() -> float:
 	var s := _stay_frames * DT
 	_stay_frames = 0
 	return s
+
+
+## 피날레 진입(T85): win()과 같은 기록을 지금 하고, 결과 시그널은 연출 뒤(_finale_step)로 미룬다.
+## finished = true라 이후 game_over·win·별·입력·맵 밖은 모두 무시된다.
+func _start_finale() -> void:
+	finished = true
+	finale_active = true
+	ship.riding = null
+	_finale_result = [star_collected, fuel_ratio()]
+	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
+	GameState.record_clear(stage_id, star_collected, _finale_result[1])
+	_finale_speed = maxf(ship.velocity.length(), BodyClass.FINALE_MIN_SPEED)
+	finale.begin(ship.global_position, ship.velocity, goal.global_position)
+	finale_started.emit()
+
+
+## 피날레 한 프레임(보이기 전용): 이동체는 계속 돌고, 우주선은 경로를 따라 빨라지며 Goal로. 도착 + FINALE_HOLD 뒤 결과.
+func _finale_step() -> void:
+	_finale_age += 1
+	var t := (frame + _finale_age) * DT
+	for m in get_tree().get_nodes_in_group("sim_mover"):
+		m.sim_tick(t)
+	if not _finale_done:
+		_finale_speed = move_toward(_finale_speed, BodyClass.FINALE_SPEED, BodyClass.FINALE_ACCEL * DT)
+		_finale_s = minf(_finale_s + _finale_speed * DT, finale.length)
+		var sm: Array = finale.sample(_finale_s)
+		var dir: Vector2 = sm[1]
+		ship.global_position = sm[0]
+		ship.rotation = dir.angle()
+		ship.velocity = dir * _finale_speed
+		ship.set_booster(true, frame + _finale_age)
+		if _finale_s >= finale.length:
+			_finale_done = true
+			ship.velocity = Vector2.ZERO
+			ship.stop_booster()
+			_done_age_mark = _finale_age
+	finale.set_progress(_finale_s, _finale_age, _finale_done)
+	if _finale_done and _finale_age - _done_age_mark >= BodyClass.FINALE_HOLD:
+		finale_active = false
+		stage_cleared.emit(_finale_result[0], _finale_result[1])
 
 
 func _finish() -> void:

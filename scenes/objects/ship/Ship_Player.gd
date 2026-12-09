@@ -150,6 +150,11 @@ func _update_booster(on: bool, frame: int) -> void:
 		booster_sprite.modulate.a = 0.85 + 0.15 * sin(frame * 2.9)
 
 
+## 피날레(T85) 자동 비행 연출: 연료와 상관없이 불꽃만 켠다.
+func set_booster(on: bool, frame: int) -> void:
+	_update_booster(on, frame)
+
+
 func stop_booster() -> void:
 	booster_sprite.visible = false
 
