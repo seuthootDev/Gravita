@@ -114,6 +114,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "venus_ccw", "scene": "T74_Venus.tscn", "props": {"Planet": {"spin": -1}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 136},
 	{"name": "venus_ability_off", "scene": "T74_Venus.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 138},
 	{"name": "venus_gravity_off", "scene": "T74_Venus.tscn", "items": {"Planet": "gravity_off"}, "expect": "WIN", "frames": 218},
+	# T76a 전파 돌풍(tools/stage_sim/t76a.py, sim18). pushes = 밀린 횟수. 출발 60 = 파면이 행성 오른쪽 위에서 잡아 위로 밀어 Goal /
+	# 출발 120 = 파면이 비켜 가 아래 맵 밖 / 능력 무효 = 같은 아래 / 중력 제거(출발 90) = 직진하다 밀려 위로 맵 밖 / 상한 210 = 늦게 WIN /
+	# 한 번만: 파면보다 빨리 달아나다 밀린 뒤 같은 파면에 또 따라잡혀도 안 밀려 되돌아와 충돌(기억이 없으면 두 번 밀려 맵 밖).
+	{"name": "frb_push", "scene": "T76a_Frb.tscn", "expect": "WIN", "frames": 307, "pushes": 1},
+	{"name": "frb_miss", "scene": "T76a_Frb.tscn", "launch_frame": 120, "expect": "FAIL(MAP_OUT)", "frames": 488, "pushes": 0},
+	{"name": "frb_ability_off", "scene": "T76a_Frb.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 428, "pushes": 0},
+	{"name": "frb_gravity_off", "scene": "T76a_Frb.tscn", "launch_frame": 90, "items": {"Planet": "gravity_off"}, "expect": "FAIL(MAP_OUT)", "frames": 354, "pushes": 1},
+	{"name": "frb_cap", "scene": "T76a_Frb.tscn", "props": {".": {"max_speed": 210.0}}, "expect": "WIN", "frames": 327, "pushes": 1},
+	{"name": "frb_once", "scene": "T76a_Frb.tscn", "launch_frame": 4,
+		"props": {"Ship": {"position": Vector2(646, 324), "initial_velocity": Vector2(300, 0)}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 173, "pushes": 1},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -201,6 +211,9 @@ func _ready() -> void:
 		if t.has("hidden"):
 			hid = " hidden=%d expect_hidden=%d" % [r1.hidden, t.hidden]
 			_objects_ok = _objects_ok and r1.hidden == t.hidden and r2.hidden == t.hidden
+		if t.has("pushes"):  # T76a: 전파 돌풍에 밀린 횟수(StageBase.frb_pushes = 시뮬 frb_n)
+			hid += " pushes=%d expect_pushes=%d" % [r1.pushes, t.pushes]
+			_objects_ok = _objects_ok and r1.pushes == t.pushes and r2.pushes == t.pushes
 		print("[REPLAY] OBJ %s %s frames=%d expect=%s@%d%s" % [t.name, res, r1.frames, t.expect, t.frames, hid])
 		_objects_ok = _objects_ok and res == t.expect and r1.frames == t.frames and r1.frames == r2.frames and r1.win == r2.win
 	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s objects_ok=%s" % [
@@ -234,7 +247,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -252,6 +265,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	if not done[0]:
 		result.frames = stage.frame
 	result.hidden = stage.get("cloud_frames")
+	result.pushes = stage.get("frb_pushes")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

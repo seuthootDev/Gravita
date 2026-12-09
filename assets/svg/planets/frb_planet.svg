@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: frb_planet (T76a 전파 돌풍 행성, 반복형 빠른 전파 폭발), 256x256, 원점=중심, 몸체 R_svg=112. 짙은 남보라 몸체 + 가운데 아쿠아마린 방출점 + 방출점에서 퍼지는 동심 물결 호 3겹. 예고·퍼지는 파면은 코드(AbilityPlanet FRB) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.38" r="0.72">
+<stop offset="0" stop-color="#4A3C8C"/>
+<stop offset="0.55" stop-color="#2A2160"/>
+<stop offset="1" stop-color="#120E30"/>
+</radialGradient>
+<radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.45" stop-color="#A8FFEA"/>
+<stop offset="1" stop-color="#66FFD9" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#66FFD9" fill-opacity="0.05"/>
+<circle cx="128" cy="128" r="119" fill="#66FFD9" fill-opacity="0.09"/>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g clip-path="url(#c)" fill="none" stroke-linecap="round">
+<path d="M 190 40 A 120 120 0 0 1 232 200 A 120 120 0 0 1 60 232" stroke="#0B1020" stroke-width="40" opacity="0.35"/>
+<circle cx="128" cy="128" r="34" stroke="#66FFD9" stroke-width="7" opacity="0.75"/>
+<circle cx="128" cy="128" r="60" stroke="#66FFD9" stroke-width="5" opacity="0.45" stroke-dasharray="60 18"/>
+<circle cx="128" cy="128" r="86" stroke="#66FFD9" stroke-width="4" opacity="0.25" stroke-dasharray="40 22"/>
+</g>
+<circle cx="128" cy="128" r="22" fill="url(#core)"/>
+<circle cx="128" cy="128" r="7" fill="#FFFFFF"/>
+<path d="M 56 80 A 84 84 0 0 1 116 44" fill="none" stroke="#C9C0FF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#66FFD9" stroke-width="2" opacity="0.8"/>
+</svg>

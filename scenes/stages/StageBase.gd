@@ -85,6 +85,10 @@ var cloud_frames := 0
 var sprite_frames := 0
 ## 출발 뒤 바람(직선 띠·원형 고리)을 받은 물리 프레임 수(T74, 테스트용. 시뮬 sim17 `wind_f`).
 var wind_frames := 0
+## 출발 뒤 전파 돌풍 파면에 밀린 횟수(T76a, 테스트용. 시뮬 sim18 `frb_n`).
+var frb_pushes := 0
+## 직전 물리 프레임 시작의 우주선 위치(T76a 파면 지남 판정). launch()에서 초기화.
+var _frb_prev := Vector2.ZERO
 ## 보호막(T56): READY = 걸림, BROKEN = 첫 충돌에서 깨져 통과 중, SPENT = 다 씀. 깨진 프레임은 효과·테스트용.
 var shield_state := Shield.NONE
 var shield_break_frame := -1
@@ -158,6 +162,7 @@ func _physics_process(_delta: float) -> void:
 	if launched:
 		# T64 은하수 길: 탄 동안은 중력·접촉 오브젝트·능력 영역을 모두 건너뛰고 길을 따라간다(위험물·코로나·맵 밖은 그대로).
 		var was_riding := ship.riding != null
+		var frame_pos := ship.global_position
 		_record_thrust(thrust and ship.fuel_remaining > 0.0)
 		if was_riding:
 			ship.ride_step(DT, thrust, frame)
@@ -166,6 +171,7 @@ func _physics_process(_delta: float) -> void:
 			for g in get_tree().get_nodes_in_group(Gravity.GROUP):
 				a += g.get_gravity_accel(ship.global_position) * float(_item_mult.get(g, 1.0))
 			a += _wind_accel(ship.global_position)
+			a += _frb_accel(_frb_prev, ship.global_position)
 			ship.add_external_accel(a)
 			ship.sim_step(DT, thrust, frame)
 		_update_shield()
@@ -176,6 +182,7 @@ func _physics_process(_delta: float) -> void:
 		if ship.riding == null:
 			_apply_abilities()
 		_apply_hazards()
+		_frb_prev = frame_pos
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
@@ -278,6 +285,19 @@ func _wind_accel(pos: Vector2) -> Vector2:
 	return w
 
 
+## 전파 돌풍(T76a): 이번 프레임에 파면이 지난 FRB 행성마다 바깥쪽 FRB_PUSH를 가속(÷DT)으로 바꿔 더한다 → 적분에서
+## 속도 += push, 속도 상한 그대로. 연료 안 씀, 중력 아이템 배율 밖(능력 무효면 frb_push가 0). 시뮬 sim18과 같은 식.
+func _frb_accel(prev: Vector2, pos: Vector2) -> Vector2:
+	var w := Vector2.ZERO
+	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
+		if p.is_frb():
+			var v: Vector2 = p.frb_push(prev, pos, frame)
+			if v != Vector2.ZERO:
+				w += v / DT
+				frb_pushes += 1
+	return w
+
+
 ## 태양 코로나(T58): 선체 캡슐이 코로나 안이면 CORONA(frame++ 전 판정, 맵 밖보다 먼저). 보호막이 막는다.
 func _apply_hazards() -> void:
 	if finished:
@@ -302,6 +322,7 @@ func launch() -> void:
 		return
 	launched = true
 	launched_at_frame = frame
+	_frb_prev = ship.global_position
 	GameState.record_launch(stage_id)
 	ship.release()
 	peak_speed = ship.velocity.length()

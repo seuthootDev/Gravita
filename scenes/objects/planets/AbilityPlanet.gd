@@ -11,8 +11,12 @@ extends "res://scenes/objects/planets/PlanetGravity.gd"
 ## T74: 바람(WIND, 금성 초회전) = 고리(몸체 + WIND_MARGIN ~ 영향권 × WIND_OUTER) 안이면 접선 × spin 방향 고정 가속
 ##   (StageBase가 중력과 같은 자리에서 wind_accel()을 더한다, 연료 안 씀, 상한 그대로). 구름 줄무늬 호가 spin 방향으로 돈다.
 
+## T76a: 전파 돌풍(FRB) = BodyClass.FRB_PERIOD_F 프레임마다 몸체에서 고리 파면이 퍼지고(영향권에서 사라짐), 파면이 우주선을
+##   지나는 프레임에 바깥쪽으로 FRB_PUSH를 한 번(파면 하나에 한 번). 영역 능력이 아니라 in_zone은 늘 false.
+##   StageBase._frb_accel()이 바람과 같은 자리에서 frb_push()/DT를 더한다. 터지기 FRB_WARN_F 프레임 전부터 몸체 둘레가 차오른다.
+
 const GROUP := "ability_planet"
-enum Ability { ICE, FIRE, MAG, SPRITE, WIND }
+enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB }
 
 @export var ability: Ability = Ability.ICE:
 	set(value):
@@ -31,6 +35,12 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND }
 		fan_dir_deg = value
 		queue_redraw()
 
+## 전파 돌풍 위상(초, T76a): 프레임 f의 파면 나이 = (f + round(burst_phase·60)) % FRB_PERIOD_F. 0 = 프레임 0에 터짐. FRB에만 쓴다.
+@export var burst_phase := 0.0:
+	set(value):
+		burst_phase = value
+		queue_redraw()
+
 var ability_on := true:
 	set(value):
 		ability_on = value
@@ -46,6 +56,7 @@ const C_MAG := Color(1.0, 0.95, 0.48)
 const C_SPRITE := Color(1.0, 0.25, 0.3)
 const C_SPRITE_HOT := Color(1.0, 0.62, 0.7)
 const C_WIND := Color(1.0, 0.86, 0.62)
+const C_FRB := Color(0.4, 1.0, 0.85)
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -86,6 +97,45 @@ func wind_accel(world_pos: Vector2) -> Vector2:
 	return rel.normalized().rotated(PI / 2.0) * float(spin) * BodyClass.WIND_ACCEL
 
 
+func is_frb() -> bool:
+	return ability == Ability.FRB
+
+
+func _frb_shift() -> int:
+	return roundi(burst_phase * 60.0)
+
+
+## 프레임 f의 파면 반경(몸체에서 출발). 영향권에 닿으면 사라진다 → 살아 있음은 frb_front(f) < gravity_radius.
+func frb_front(f: int) -> float:
+	var k := posmod(f + _frb_shift(), BodyClass.FRB_PERIOD_F)
+	return body_radius + k * BodyClass.FRB_STEP
+
+
+## 마지막으로 민 파면 번호(파면 하나는 한 번만 민다).
+var _frb_last_wave := -2147483648
+
+
+## 파면이 이번 프레임에 우주선을 지났으면 바깥쪽 속도(px/s)를, 아니면 0. 지남 = 직전 프레임 시작 위치(prev)는 그때 파면 밖,
+## 이번 프레임 시작 위치(pos)는 지금 파면 안(경계 포함). 능력이 꺼졌으면 0. 시뮬 sim18과 같은 식.
+func frb_push(prev: Vector2, pos: Vector2, f: int) -> Vector2:
+	if ability != Ability.FRB or not ability_on:
+		return Vector2.ZERO
+	var g := f + _frb_shift()
+	var wave := floori(float(g) / BodyClass.FRB_PERIOD_F)
+	if wave == _frb_last_wave:
+		return Vector2.ZERO
+	var k := g - wave * BodyClass.FRB_PERIOD_F
+	var r_now := body_radius + k * BodyClass.FRB_STEP
+	if r_now >= gravity_radius:
+		return Vector2.ZERO
+	var r_prev := body_radius + (k - 1) * BodyClass.FRB_STEP
+	var d := pos.distance_to(global_position)
+	if d > r_now or prev.distance_to(global_position) <= r_prev:
+		return Vector2.ZERO
+	_frb_last_wave = wave
+	return (pos - global_position).normalized() * BodyClass.FRB_PUSH
+
+
 ## 열 게이지를 올리는 능력인가(화염·붉은 요정). StageBase.has_heat_planet이 HUD 열 게이지를 보일지 정한다.
 func is_hot() -> bool:
 	return ability == Ability.FIRE or ability == Ability.SPRITE
@@ -106,6 +156,8 @@ func zone_radius() -> float:
 			return gravity_radius
 		Ability.WIND:
 			return gravity_radius * BodyClass.WIND_OUTER
+		Ability.FRB:
+			return gravity_radius
 	return body_radius + BodyClass.MAG_MARGIN
 
 
@@ -118,7 +170,7 @@ func fan_inner() -> float:
 
 ## 우주선 중심이 능력 영역 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	if not ability_on:
+	if not ability_on or ability == Ability.FRB:
 		return false
 	var d := world_pos.distance_to(global_position)
 	if ability == Ability.WIND:
@@ -152,6 +204,36 @@ func _draw() -> void:
 			_draw_sprite(zr)
 		Ability.WIND:
 			_draw_wind(zr)
+		Ability.FRB:
+			_draw_frb(zr)
+
+
+## 전파 돌풍: 예고(터지기 FRB_WARN_F 프레임 전부터 몸체 둘레 호가 위에서 시계로 한 바퀴 차오르며 밝아짐) +
+## 파면(반경 frb_front 링, 영향권에 가까울수록 옅어짐) + 뒤따르는 옅은 잔물결 링 둘. 프레임은 sim_time에서 계산(그림만).
+func _draw_frb(zr: float) -> void:
+	var f := roundi(_t * 60.0)
+	var k := posmod(f + _frb_shift(), BodyClass.FRB_PERIOD_F)
+	var rb := body_radius
+	# 늘 보이는 몸체 둘레 얇은 링(어떤 행성인지 알려 줌).
+	draw_arc(Vector2.ZERO, rb + 7.0, 0.0, TAU, 64, Color(C_FRB, 0.22), 2.0, true)
+	var warn_k := BodyClass.FRB_PERIOD_F - BodyClass.FRB_WARN_F
+	if k >= warn_k:
+		var u := float(k - warn_k) / BodyClass.FRB_WARN_F  # 0 → 1
+		var a0 := -PI / 2.0
+		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(C_FRB, 0.5 + 0.45 * u), 4.0, true)
+		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(C_FRB, 0.12 + 0.18 * u), 12.0, true)
+	var r := rb + k * BodyClass.FRB_STEP
+	if r < zr:
+		var fade := 1.0 - (r - rb) / (zr - rb)  # 1 → 0
+		# 터진 직후 몸체 번쩍임.
+		if k < 8:
+			draw_circle(Vector2.ZERO, rb + 10.0, Color(C_FRB, 0.25 * (1.0 - k / 8.0)))
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.18 * fade + 0.05), 10.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.55 * fade + 0.3), 2.5, true)
+		for j in 2:
+			var rr := r - 14.0 * (j + 1)
+			if rr > rb + 4.0:
+				draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(C_FRB, (0.22 - 0.08 * j) * fade), 1.5, true)
 
 
 ## 바람 고리: 옅은 연노랑 고리 면 + 안·밖 경계 + spin 방향으로 도는 구름 줄무늬 호(세 겹, 안쪽이 빠름) + 화살촉.

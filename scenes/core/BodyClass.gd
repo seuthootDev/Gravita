@@ -93,6 +93,14 @@ const WIND_ACCEL := 120.0
 const WIND_MARGIN := 30.0
 const WIND_OUTER := 0.7
 
+## 전파 돌풍 행성(T76a, AbilityPlanet FRB). 시뮬 tools/stage_sim/sim18.py 상단과 같아야 한다.
+## FRB_PERIOD_F 프레임마다 몸체에서 파면이 FRB_STEP px/프레임으로 퍼지고 영향권에서 사라진다.
+## 파면이 우주선을 지나는 프레임에 바깥쪽으로 FRB_PUSH px/s를 한 번 더한다(파면 하나에 한 번). 예고 = 터지기 FRB_WARN_F 프레임 전부터.
+const FRB_PERIOD_F := 180
+const FRB_STEP := 4.0
+const FRB_PUSH := 120.0
+const FRB_WARN_F := 60
+
 
 static func hitbox(body_radius: float) -> float:
 	return body_radius * HITBOX_SCALE
