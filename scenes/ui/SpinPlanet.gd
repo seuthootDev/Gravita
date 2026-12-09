@@ -24,6 +24,7 @@ const KINDS := {
 	"venus": [Color("#FFDDA0"), Color("#C3954F"), 0],
 	"frb": [Color("#2A2160"), Color("#66FFD9"), 1],
 	"jet_blue": [Color("#1A3A7A"), Color("#5CA8FF"), 1],
+	"jet_giant": [Color("#3E1234"), Color("#FF4D9E"), 1],
 }
 
 var kind := "rocky"
