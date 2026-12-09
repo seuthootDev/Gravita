@@ -21,7 +21,7 @@ script = ExtResource("1")
 stage_id = "stage50"
 display_name = "Stage 50 — 번개의 탑"
 fuel_seconds = 1.6
-world_bounds = Rect2(0, 0, 1600, 900)
+world_bounds = Rect2(0, 0, 2100, 900)
 solution_thrust = PackedInt32Array(150, 230)
 launch_frame = 150
 star_solution_thrust = PackedInt32Array(245, 341)
@@ -62,17 +62,44 @@ position = Vector2(1279, 532)
 rotation = -2.8379
 size = Vector2(300, 160)
 
+[node name="FinJet1" parent="." instance=ExtResource("7")]
+size_class = 0
+jet_dir_deg = 40.0
+position = Vector2(1216, 138)
+
+[node name="FinJet2" parent="." instance=ExtResource("7")]
+size_class = 0
+jet_dir_deg = 40.0
+position = Vector2(1326, 98)
+
+[node name="FinJet3" parent="." instance=ExtResource("7")]
+size_class = 0
+jet_dir_deg = 40.0
+position = Vector2(1476, 83)
+
+[node name="FinJet4" parent="." instance=ExtResource("7")]
+size_class = 0
+jet_dir_deg = 40.0
+position = Vector2(1626, 83)
+
+[node name="FinJet5" parent="." instance=ExtResource("7")]
+size_class = 0
+jet_dir_deg = 40.0
+position = Vector2(1776, 98)
+
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1200, 216)
 radius = 72.0
-points = PackedVector2Array(-50, -95, 70, -140, 190, -115)
+boost_accel = 1400.0
+boost_max_speed = 1100.0
+boosters = Array[NodePath]([NodePath("../FinJet1"), NodePath("../FinJet2"), NodePath("../FinJet3"), NodePath("../FinJet4"), NodePath("../FinJet5")])
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(100, 357)
 initial_velocity = Vector2(260, 0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1470, 140)
+position = Vector2(1995, 200)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

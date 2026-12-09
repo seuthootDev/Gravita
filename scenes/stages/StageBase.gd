@@ -589,14 +589,17 @@ func _finale_step() -> void:
 	for m in get_tree().get_nodes_in_group("sim_mover"):
 		m.sim_tick(t)
 	if not _finale_done:
-		_finale_speed = move_toward(_finale_speed, BodyClass.FINALE_SPEED, BodyClass.FINALE_ACCEL * DT)
+		_finale_speed = finale.next_speed(_finale_speed, _finale_s, DT)
 		_finale_s = minf(_finale_s + _finale_speed * DT, finale.length)
 		var sm: Array = finale.sample(_finale_s)
 		var dir: Vector2 = sm[1]
 		ship.global_position = sm[0]
 		ship.rotation = dir.angle()
 		ship.velocity = dir * _finale_speed
-		ship.set_booster(true, frame + _finale_age)
+		if finale.ship_thrusts():
+			ship.set_booster(true, frame + _finale_age)
+		else:
+			ship.stop_booster()
 		if _finale_s >= finale.length:
 			_finale_done = true
 			ship.velocity = Vector2.ZERO
