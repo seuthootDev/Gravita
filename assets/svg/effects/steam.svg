@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- gravita: steam (김, 서리·열 상쇄 T96j), 128x128, 원점=중심, 덩이 반경 R=48. 반투명 원 겹침만(필터 없음) -->
+  <defs>
+    <radialGradient id="puff" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4FBFF" stop-opacity="0.85"/>
+      <stop offset="0.6" stop-color="#DDEFFA" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#C9E4F5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="48" fill="#E6F3FB" fill-opacity="0.10"/>
+  <circle cx="50" cy="74" r="26" fill="url(#puff)"/>
+  <circle cx="78" cy="72" r="24" fill="url(#puff)"/>
+  <circle cx="64" cy="54" r="28" fill="url(#puff)"/>
+  <circle cx="44" cy="52" r="16" fill="url(#puff)"/>
+  <circle cx="84" cy="48" r="15" fill="url(#puff)"/>
+  <circle cx="64" cy="34" r="14" fill="url(#puff)"/>
+  <path d="M48 60 Q56 50 64 58 Q72 66 80 56" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+</svg>

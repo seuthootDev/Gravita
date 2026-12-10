@@ -170,6 +170,11 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "lens_removed", "scene": "T97_Lens.tscn", "remove": "Lens", "expect": "WIN", "frames": 217},
 	{"name": "lens_seen_goal_miss", "scene": "T97_Lens.tscn", "props": {"Goal": {"position": Vector2(650, 264)}}, "expect": "FAIL(MAP_OUT)", "frames": 294, "lensf": 65},
 	{"name": "lens_seen_goal_removed", "scene": "T97_Lens.tscn", "remove": "Lens", "props": {"Goal": {"position": Vector2(650, 264)}}, "expect": "FAIL(MAP_OUT)", "frames": 294},
+	# T96j 서리·열 상쇄(tools/stage_sim/t96j.py obj, sim25). 얼음 M·화염 M 가운데 선을 곧게 지남: 겹친 곳에서 둘 다 효과 없음 → WIN
+	# (규칙 없는 sim24 = HEAT@430). steamf = 상쇄 프레임(StageBase.steam_frames). 화염 끔 = 서리에 붙잡혀 TIMEOUT.
+	{"name": "steam_cancel", "scene": "T96j_Steam.tscn", "expect": "WIN", "frames": 283, "steamf": 13},
+	{"name": "steam_ice_off", "scene": "T96j_Steam.tscn", "ability_off": "IcePlanet", "expect": "WIN", "frames": 283, "steamf": 0},
+	{"name": "steam_fire_off", "scene": "T96j_Steam.tscn", "ability_off": "Planet", "expect": "FAIL(TIMEOUT)", "frames": 7200, "steamf": 0},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -266,7 +271,7 @@ func _ready() -> void:
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
@@ -303,7 +308,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -329,6 +334,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.finage = stage.get("_done_age_mark")
 	result.lens = stage.get("lens_frames")
 	result.lensfull = stage.get("lens_full_frames")
+	result.steam = stage.get("steam_frames")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

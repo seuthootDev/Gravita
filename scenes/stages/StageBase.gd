@@ -106,6 +106,8 @@ var tgf_lock_until := -1
 var tgf_locked_frames := 0
 ## T91: 마그네타 영역 안 프레임 수(마그네타마다 셈, 시뮬 sim20 mgr_f, 테스트용).
 var mgr_frames := 0
+## 출발 뒤 서리·열 상쇄(T96j) 프레임 수(테스트용. 시뮬 sim25 `steam_f`).
+var steam_frames := 0
 ## 보호막(T56): READY = 걸림, BROKEN = 첫 충돌에서 깨져 통과 중, SPENT = 다 씀. 깨진 프레임은 효과·테스트용.
 var shield_state := Shield.NONE
 var shield_break_frame := -1
@@ -143,6 +145,7 @@ func _ready() -> void:
 	_apply_ship_items()
 	_heat_on = has_heat_planet()
 	_lenses = get_tree().get_nodes_in_group(LENS_GROUP)
+	SteamVeil.attach_all(self)
 	for c in get_children():
 		if c.is_in_group("finale_zone"):
 			finale = c
@@ -327,6 +330,11 @@ func _apply_abilities() -> void:
 		if g.in_zone(pos):
 			mag = true
 			turn += g.spin_at(fr)
+	# T96j 서리·열 상쇄: 서리 영역과 화염 열 영역 안에 동시에 있으면 둘 다 효과 없음(감속 없음, 열 그대로). 시뮬 sim25 steam_f.
+	var steam := frost and hot
+	if steam:
+		steam_frames += 1
+		frost = false
 	if frost:
 		ship.velocity *= 1.0 - BodyClass.ICE_DRAG * DT
 	_rotate_ship(turn, mturn)
@@ -336,7 +344,9 @@ func _apply_abilities() -> void:
 		ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + BodyClass.SPRITE_FUEL * DT)
 	if _heat_on:
 		var rate := -BodyClass.HEAT_COOL
-		if hot:
+		if steam:
+			rate = 0.0
+		elif hot:
 			rate = BodyClass.HEAT_RATE
 		elif spark:
 			rate = BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT
