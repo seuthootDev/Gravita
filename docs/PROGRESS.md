@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T103 7차 마감 QA 🔍
+**다음 태스크:** T104 난이도 수치표 + 곡선 (Stage 1~60)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -133,20 +133,20 @@
 - [x] T100. Stage 58 — 꺾일 자리 고르기 (행성 위 호를 넘는 렌즈 속에서 밀기 시작(A 51~88)이 마그네타 영역에 들어가는 자리를 정해 꺾여 아래 → 행성을 감아 Goal, 링이 꺾임 자리를 지난 뒤 출발(L 51~267 = 219), 별 = 조금 더 참았다 밀어 위쪽 길, 지름길 = ~~마그네타 능력 무효~~ → **마그네타 중력 제거**(2.3배 — 무효는 꺾임이 핵심이라 WIN 0, 무효 지름길은 몸체 스침 배치뿐)) — 2026-12-11
 - [x] T101. Stage 59 — 나오자마자 밀기 (웜홀 출구가 렌즈 안 → 출구 앞 자이언트 빔이 꺼질 때 출발(창 141/240) → 나오자마자(A 56~85, 렌즈 그림보다 먼저) 충분히 밀어 Medium 행성에 덜 끌려 Goal, 별 = 딱 닿을 만큼, 지름길 = 행성 중력 약화 11.9배) — 2026-12-11
 - [x] T102. Stage 60 — 일찍 조금만 (큰 맵 2850×900: FRB 파면·SGR 링 박자로 출발(900 중 636) → Large 행성 둘레 렌즈 안에서 일찍(≤ 0.95초) 조금만(길면 행성 충돌) 밀기 → 마그네타가 꺾어 은하수 길 입구 = 퍼즐 끝 → 꺾쇠 반사판 벽 통과 → 웜홀 2쌍 + 반사판 → 블루 제트 → Goal(입력 없이 99.8%) → 엔딩, 별 = 더 길게 밀어 크게 돌기, 지름길 = 마그네타 약화(방치 WIN), 보상 약화 2·제거 1·무효 1) — 2026-12-11
-- [ ] T103. 7차 마감 QA 🔍 (마감에 `DONE`+STOP 하지 않음 → T104로)
+- [x] T103. 7차 마감 QA 🔍 (리플레이 1~60 + objects 61줄 전부 true · 아이템 지름길 14개 WIN · FlowRunner `ok=true`(stage3 delay 1848도 PASS) · 피날레 50·55·60 엔진 하네스 길 탄 진입 모두 Goal(58/57/75) · 결함 0, 코드 변경 없음 · `docs/tasks/T103-qa.md` 사람 확인 목록) — 2026-12-11
 - [ ] T104. 난이도 수치표 + 곡선 (Stage 1~60) — 끝나면 `DONE` + `loop/STOP` (2026-12-10 INBOX)
 - [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(T104 STOP 뒤 사람이 8차를 열면) (2026-12-10 INBOX)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T102(이번, 완료):** Stage 60 "일찍 조금만" = FRB + SGR 박자 · Large P 둘레 렌즈 밀기 · 마그네타 꺾임 → 은하수 길 입구(퍼즐 끝) → 꺾쇠 반사판 벽 → 웜홀 2쌍 + 반사판 → 블루 제트 → Goal → 엔딩. 결과·대안은 `docs/stages/stage60.md`. 도구 `t102g`(배치) · `t102c [sum|items|sol|map|star|plot]`(env `T102` = `tools/stage_sim/t102_full.json`) · `t102f [chk|plot|lay]`(피날레, env `FIN`) · `t102fs`(블루·Goal 탐색), 모두 sim26.
-- **T103(다음):** 7차 마감 QA — PLAN T103 절. 리플레이 1~60(이번 바퀴 61줄 전부 true), FlowRunner(에디터, 시작 → … → 60 → 피날레 → 엔딩 → 보상 — T96g~T102는 안 돌림), 피날레 55·60 하네스, BACKLOG 분류, `docs/tasks/T103-qa.md` 사람 확인 목록. 마감은 `ACTIVE` 그대로 → T104. 10~45 피날레 중 T96n(35)만 사람 결정 대기.
-- **배운 것(T102):** ① 큰 맵 피날레는 빗나간 퍼즐 길이 맵 전체를 덮어 열린 Goal은 새 WIN을 낳는다 → 꺾쇠 반사판 벽(빗나간 길을 위·아래 맵 밖으로) + 은하수 길로 벽 통과(길 위는 반사판 판정 없음). ② FinaleZone `ride_max_speed`를 퍼즐 상한보다 올리면 문을 스친 급강하 길이 살아 새 WIN — 60은 410. ③ 웜홀·반사판 줄은 길 끝 방향 1°·중력 영향권에 민감 → 길 끝 수평, 입구를 영향권 밖에. ④ sim의 스칼라 `L`(run마다)은 FRB·SGR·제트를 모두 옮긴다(`shift`는 SGR·지자기만).
-- **헤드리스 리플레이:** `scenes/tests/_tmp/`(커밋 안 함, 마감 때 지움 — 없으면 다시 만듦) `q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn` + `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- <id>` | grep REPLAY) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 + objects 약 3분). 진입 하네스 = `h.gd`(같은 부모, `_run(path, false, {"thrust": [...], "launch_frame": L})` 반복).
-- **화면 확인:** `_tmp/shot.gd`(루트 `PROCESS_MODE_ALWAYS`, `GameState.replay_mode = true` 뒤 스테이지 add_child(`PAUSABLE`), `stage.frame >= AT`에서 pause, AT 0 = 끝까지, `STAR`면 `solution_thrust = star_solution_thrust`). 고칠 때마다 `filesystem_manage(write_text)` → 2~3초 뒤 `project_run(autosave=false)`. 기다림 `ping -n N 127.0.0.1`.
+- **T103(이번, 완료):** 7차 마감 QA. 리플레이 1~60 + objects 헤드리스(3병렬 2분 14초) 61줄 `DONE` 전부 true, FlowRunner(에디터 약 4분) `DONE ok=true`, 로그 에러 0, 스크린샷 4장. 결함 0, 코드 변경 없음. 결과·BACKLOG 분류·사람 확인 목록 = `docs/tasks/T103-qa.md`.
+- **T104(다음):** 난이도 수치표 + 곡선(PLAN T104 절). Stage 1~60 행: 출발 창 폭, 연료 사용률, 판단 횟수, 별 해법·폭, 아이템 지름길, 맵 크기, 섞은 기믹 수 → `docs/stages/difficulty.md` + 곡선 그림 + 튀는 목록(고치지 않음) + 갱신 규칙(ARCHITECTURE 또는 PROMPT). 값은 스테이지 문서·시뮬에서, 없으면 "없음" + 이유(추측 금지). 마감 = `DONE` + `loop/STOP`, T103-qa.md 끝 "난이도 표" 줄에 링크.
+- **배운 것(T103):** ① 피날레 하네스는 `finale_active`(문)만 보면 꺾쇠 벽에 튕기는 빗나간 진입까지 세어 60이 75%로 보인다 → **`ship.riding`(은하수 길 탑승) 기준**으로 세야 "퍼즐 WIN 진입"과 맞다. ② FlowRunner stage3 fps 의존 FAIL은 이번에 재현 안 됨.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/`(커밋 안 함, 마감 때 지움 — 없으면 다시 만듦) `q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn` + `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- <id>` | grep REPLAY) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 + objects). 피날레 하네스 `h.gd` = 자체 `_run2`로 매 프레임 `finale_active`·`ship.riding` 기록.
+- **화면 확인:** `_tmp/shot.gd`(루트 `PROCESS_MODE_ALWAYS`, `GameState.replay_mode = true` 뒤 스테이지 add_child(`PAUSABLE`), `stage.frame >= AT`에서 pause), 선택 화면 = `StageSelect.tscn` 인스턴스 + `set_page(n)`. `filesystem_manage(write_text)`는 게임 실행 중엔 거부 → stop 뒤 쓰기, 2~3초 뒤 `project_run(autosave=false)`. 기다림 `ping -n N 127.0.0.1`.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. `filesystem_manage(write_text)`는 내용을 통째로 덮으니 자리표시 문자열을 절대 넣지 말 것.
 - **줄 끝:** docs/*.md는 대개 CRLF(일부 LF — 원래대로), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
-- **FlowRunner는 에디터에서만**(약 3분, T103에서). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T96n] Stage 35 피날레에 태양을 어떻게 넣을까 — (가) 지금 WIP에서 장식 태양을 빼고 "웜홀 → 붉은 요정 새총 → 웜홀 → Goal"로 확정(96.8%, 맵을 2080으로 넓혀 고리가 화면 안에 보이게, 흘러가는 줄 다시 확인) · (나) 태양 스윙을 넣고 90% 기준을 이 스테이지만 낮춤(새 WIN 0 지키면 약 60%) · (다) 다른 조합(예: 태양 대신 퍼즐의 고정 폭풍·웜홀 릴레이). **추천 (가)** — 태양은 퍼즐 본편(스침)에 이미 있고, 피날레에서 진짜로 길을 만드는 건 요정이다 — `docs/stages/stage35.md` "T96n 피날레 결과"
@@ -162,6 +162,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T103] Stage 60 피날레 탈출 길(피날레 중 밀어 벗어나는 곳)은 T102·T103 모두 안 잼 — 수집품 자리 정할 때(다음 피날레 태스크 또는 TQ) 잰다. T103 분류 표 `docs/tasks/T103-qa.md`.
 - [T102] Stage 60 지름길이 "안 밀어도 WIN"(마그네타 약화 — 비율 2배 아이템이 없어서)이라 T88 ❓ ①(40·45·49)과 같은 질문에 걸린다. 창 안 WIN 비율 0.22로 59보다 쉽고(출발 박자가 대신 길다), 반사판 벽에 튕겨 돌아와 길에 타는 행운 WIN이 드물게 있다(톡 N2 76/35,173). 블루 빔은 Goal에 꼭 필요하지 않다(빔 끔이어도 대부분 Goal). 피날레 탈출 길은 재지 않음. T103 사람 확인 목록에 "60 렌즈 안 일찍·조금만이 읽히는지 · FRB 파면 + 링 박자 · 꺾쇠 벽이 무엇인지 보이는지 · 피날레 길이(입구 탑승 뒤 약 6.4초) · 지름길이 너무 쉬운지".
 - [T99] Stage 57 판단 ①의 이른 끝(A 91)은 화염과 무관한 "아직 휘는 중"이고, 렌즈가 늦게 보이게 해도 창(40프레임)이 넓어 늦은 끝(HEAT)에 닿으려면 별을 노릴 때뿐이다 — 렌즈가 기본 해법 판단을 얼마나 흔드는지는 사람 확인 필요. 능력 무효를 쓰면 WIN 약 1.9배(입문이라 지름길로 안 셈). 별이 열 고리 가장자리에 걸쳐 보임(그림만). T103 사람 확인 목록에 "57 게이지가 식을 때 민다가 읽히는지 · 렌즈 그림이 고리 안에 보이는 게 헷갈리지 않는지 · 별 난이도(별/WIN 0.41)".
 - [T98] Stage 56 별이 쉬운 편(별/WIN 0.49 — 손 떼기 창 15프레임을 별·기본이 반씩 나눔) · 결과 패널이 렌즈 반대쪽(오른쪽)으로 비켜 반사판 뒤 길·Goal을 가림(T97 규칙, 렌즈 구간은 보임) · 준비 예시 점선이 `shift`에 수직이라 실제 길과 엇갈려 그려짐. T103 사람 확인 목록에 "56 렌즈가 손 떼기에 읽히는지 · 손 떼기 창(0.25초) 난이도 · 별 난이도 · 결과 패널 자리".
