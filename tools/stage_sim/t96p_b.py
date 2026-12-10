@@ -28,7 +28,7 @@ def puzzle(c):
                         lost_win=int(((N['res'] != 1) & (T['res'] == 1)).sum()))
     return out
 if __name__ == '__main__':
-    c = json.loads(sys.argv[2]) if len(sys.argv) > 2 else CFG
+    c = json.loads(sys.argv[2]) if (len(sys.argv) > 2 and sys.argv[1] == "check") else CFG
     if sys.argv[1] == 'check':
         import time; t = time.time()
         E, o = goal_rate(c); win = o['res'] == 1
@@ -36,8 +36,8 @@ if __name__ == '__main__':
             print(nm, 'goal %d/%d' % ((win & m).sum(), m.sum()), K.cnt(o['res'][m]))
         ff = (o['fr'] - E[:, 6])[win]; print('finale frames', np.percentile(ff, [0, 50, 100]) if len(ff) else '-', 'star kept', int((o['got'] & win & (E[:, 7] == 1)).sum()))
         print('puzzle', puzzle(c), '%.0fs' % (time.time() - t))
-FIN = dict(H=972, X1=(150, 790), rail=[(150, 790), (220, 800), (600, 800), (900, 800), (975, 825), (1000, 865), (965, 898), (900, 900)],
-           belts=[(770, 900, 240, 100, 180), (510, 900, 240, 100, 180), (255, 900, 190, 100, 180)], ch=[(365, 900)], G=(110, 900), vmax=900.0)
+FIN = dict(H=972, X1=(150, 775), rail=[(150, 775), (220, 782), (600, 782), (900, 782), (975, 800), (1000, 835), (965, 868), (900, 870)],
+           belts=[(770, 870, 240, 80, 180), (510, 870, 240, 80, 180), (255, 870, 190, 80, 180)], ch=[(365, 870)], G=(110, 870), vmax=900.0)  # 비행 중 조작 안내 글자(화면 아래)를 피해 y 870
 def sol(c):
     for nm, L, (a, b, a2, b2) in K.SOL:
         l = lay(c, L, nm == 'item'); o = K.S.run(l, [a], [b], A2=[a2], B2=[b2], maxf=4000)
@@ -46,3 +46,18 @@ if __name__ == '__main__' and sys.argv[1] == 'fin':
     E, o = goal_rate(FIN); win = o['res'] == 1; print('goal %d/%d' % (win.sum(), len(win)), 'star kept', int((o['got'] & (E[:, 7] == 1)).sum()), '/', int(E[:, 7].sum()))
     ff = (o['fr'] - E[:, 6]); print('finale frames', np.percentile(ff, [0, 50, 100]), 'entry fr', np.percentile(E[:, 6], [0, 50, 100]))
     print('puzzle', puzzle(FIN)); sol(FIN)
+if __name__ == '__main__' and sys.argv[1] == 'harness':  # python t96p_b.py harness out.json n  — 진입 n줄(약화 지름길 1/4) + 피날레 안에서 밀기 8줄
+    E, o = goal_rate(FIN); rng = np.random.default_rng(0)
+    ib = np.where(E[:, 1] == 0)[0]; ii = np.where(E[:, 1] == 1)[0]; n = int(sys.argv[3])
+    idx = sorted(rng.choice(ib, n - n//4, replace=False).tolist() + rng.choice(ii, n//4, replace=False).tolist())
+    out = []
+    for i in idx:
+        L, it, a, b, a2, b2 = (int(v) for v in E[i, :6])
+        out.append(dict(L=L, item=bool(it), thrust=[L + a, L + b, L + a2, L + b2], res=K.NAMES.get(int(o['res'][i])), fr=int(o['fr'][i]) + L + 1, star=bool(o['got'][i])))
+    for i, (d, nn) in zip(idx[:8], ((0, 12), (40, 30), (100, 60), (200, 30), (300, 20), (360, 30), (250, 6), (150, 60))):
+        L, it, a, b, a2, b2 = (int(v) for v in E[i, :6]); fe = int(E[i, 6])
+        q = K.run_rows(lambda L_, it_: lay(FIN, L_, it_), np.array([[L, it, a, b, a2, b2, 0, 0]]), maxf=4000)
+        r = K.S.run(lay(FIN, L, bool(it)), [a], [b], A2=[a2], B2=[b2], A3=[fe + d], B3=[fe + d + nn], maxf=4000)
+        out.append(dict(L=L, item=bool(it), thrust=[L + a, L + b, L + a2, L + b2, L + fe + d, L + fe + d + nn], res=K.NAMES.get(int(r['res'][0])),
+                        fr=int(r['fr'][0]) + L + 1, star=bool(r['got'][0]), push=[d, nn], nopush_fr=int(q['fr'][0]) + L + 1))
+    json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})

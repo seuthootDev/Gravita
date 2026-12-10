@@ -80,7 +80,7 @@ scale = Vector2(0.4645, 0.4645)
 shape = SubResource("CircleShape2D_finin")
 
 [node name="FinOut" parent="." instance=ExtResource("4w")]
-position = Vector2(150, 790)
+position = Vector2(150, 775)
 partner_path = NodePath("../FinIn")
 arrival_offset = Vector2(0, 0)
 
@@ -90,25 +90,25 @@ a_path = NodePath("../FinIn")
 b_path = NodePath("../FinOut")
 
 [node name="FinRail" parent="." instance=ExtResource("mw")]
-points = PackedVector2Array(150, 790, 220, 800, 600, 800, 900, 800, 975, 825, 1000, 865, 965, 898, 900, 900)
+points = PackedVector2Array(150, 775, 220, 782, 600, 782, 900, 782, 975, 800, 1000, 835, 965, 868, 900, 870)
 
 [node name="FinWind1" parent="." instance=ExtResource("wind")]
-position = Vector2(770, 900)
+position = Vector2(770, 870)
 rotation = 3.1415927
-size = Vector2(240, 100)
+size = Vector2(240, 80)
 
 [node name="FinWind2" parent="." instance=ExtResource("wind")]
-position = Vector2(510, 900)
+position = Vector2(510, 870)
 rotation = 3.1415927
-size = Vector2(240, 100)
+size = Vector2(240, 80)
 
 [node name="FinCharge" parent="." instance=ExtResource("charge")]
-position = Vector2(365, 900)
+position = Vector2(365, 870)
 
 [node name="FinWind3" parent="." instance=ExtResource("wind")]
-position = Vector2(255, 900)
+position = Vector2(255, 870)
 rotation = 3.1415927
-size = Vector2(190, 100)
+size = Vector2(190, 80)
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1164, 300)
@@ -118,7 +118,7 @@ ride_max_speed = 900.0
 finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinRail"), NodePath("../FinWind1"), NodePath("../FinWind2"), NodePath("../FinCharge"), NodePath("../FinWind3")])
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(110, 900)
+position = Vector2(110, 870)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
