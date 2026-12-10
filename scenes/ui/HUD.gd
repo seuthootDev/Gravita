@@ -627,8 +627,9 @@ func _open_panel(title: String, color: Color, sub := "") -> VBoxContainer:
 	# T97 중력 렌즈: 막 위·패널 아래에 실제 궤적(그림이 어긋났던 길과 함께).
 	# 패널은 렌즈(궤적이 갈라지는 곳)를 가리지 않게 렌즈 반대쪽 화면 40%로 비켜 둔다.
 	var side := 0
+	var trail: Control = null
 	if _stage and _stage.get("lens_trail") != null and _stage.lens_trail.size() > 1:
-		var trail := preload("res://scenes/ui/LensTrail.gd").new()
+		trail = preload("res://scenes/ui/LensTrail.gd").new()
 		trail.stage = _stage
 		_overlay.add_child(trail)
 		side = trail.panel_side()
@@ -640,6 +641,8 @@ func _open_panel(title: String, color: Color, sub := "") -> VBoxContainer:
 	_overlay.add_child(center)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(380, 0)
+	if side != 0:
+		trail.mask = pc
 	var sb := UiKit.panel_box(28)
 	sb.border_color = Color(1, 1, 1, 0.11)
 	sb.border_width_top = 2

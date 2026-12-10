@@ -8,6 +8,8 @@ const C_REAL := Color(1, 1, 1, 0.9)
 const C_SEEN := Color(1.0, 0.84, 0.45, 0.85)
 
 var stage: Node
+## 결과 패널(이 상자 안에는 궤적을 그리지 않는다 — 반투명 패널 위로 선이 비치지 않게).
+var mask: Control
 
 
 func _ready() -> void:
@@ -44,9 +46,28 @@ func _draw() -> void:
 			off += l.offset_at(p)
 		real.append(xf * p)
 		seen.append(xf * (p + off))
+	var box := Rect2()
+	if mask != null and is_instance_valid(mask):
+		box = Rect2(mask.global_position - global_position, mask.size).grow(6.0)
 	for i in range(0, seen.size() - 1, 2):
-		if seen[i] != real[i] or seen[i + 1] != real[i + 1]:
+		if (seen[i] != real[i] or seen[i + 1] != real[i + 1]) and not box.has_point(seen[i]) and not box.has_point(seen[i + 1]):
 			draw_line(seen[i], seen[i + 1], C_SEEN, 2.0, true)
-	draw_polyline(real, Color(0, 0, 0, 0.5), 5.0, true)
-	draw_polyline(real, C_REAL, 2.5, true)
-	draw_circle(real[real.size() - 1], 4.0, C_REAL)
+	# 실제 궤적: 패널 상자 밖 구간만 이어 그린다.
+	var run := PackedVector2Array()
+	for p in real:
+		if box.has_point(p):
+			_flush(run)
+			run = PackedVector2Array()
+		else:
+			run.append(p)
+	_flush(run)
+	var last := real[real.size() - 1]
+	if not box.has_point(last):
+		draw_circle(last, 4.0, C_REAL)
+
+
+func _flush(run: PackedVector2Array) -> void:
+	if run.size() < 2:
+		return
+	draw_polyline(run, Color(0, 0, 0, 0.5), 5.0, true)
+	draw_polyline(run, C_REAL, 2.5, true)
