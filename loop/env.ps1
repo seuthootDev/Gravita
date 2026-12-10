@@ -29,3 +29,10 @@ $LoopExtraPath = @(
     "C:\Program Files\Git\cmd",          # git
     "C:\Program Files\Git\bin"           # bash (used by loop/checks.sh)
 )
+
+# Temperature watchdog (loop.ps1): above LoopHotC (deg C) cap max CPU at LoopHotCpuPct until
+# it cools to LoopCoolC. Polled every LoopTempPollSeconds while a round runs.
+$LoopHotC             = 88
+$LoopCoolC            = 78
+$LoopHotCpuPct        = 60
+$LoopTempPollSeconds  = 5

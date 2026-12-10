@@ -57,9 +57,24 @@ function Set-MaxCpu([int]$pct) {
 }
 Set-MaxCpu 99
 
+# Temperature watchdog (2026-12-10, human request after repeated thermal power-offs).
+# While a round runs, read the CPU thermal zone every few seconds. Above $LoopHotC the max CPU
+# state drops to $LoopHotCpuPct (processes keep running, just slower: no killed sims, no lost
+# results); once it cools below $LoopCoolC it goes back to 99%. Throttling, not suspending, so
+# `timeout`-wrapped sims are not stalled into timeouts.
+function Get-CpuTempC {
+    try {
+        $s = (Get-Counter '\Thermal Zone Information(*)\Temperature' -ErrorAction Stop).CounterSamples |
+             Where-Object { $_.InstanceName -match 'thrm' } | Select-Object -First 1
+        if (-not $s) { $s = (Get-Counter '\Thermal Zone Information(*)\Temperature').CounterSamples | Sort-Object CookedValue -Descending | Select-Object -First 1 }
+        if ($s -and $s.CookedValue -gt 200) { return [math]::Round($s.CookedValue - 273.15) }
+    } catch { }
+    return $null
+}
+
 $round = 0
 $fails = 0
-Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, max-cpu 99%)"
+Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, max-cpu 99%, temp watchdog ${LoopHotC}C->${LoopHotCpuPct}%/${LoopCoolC}C)"
 
 try {
 while ($true) {
@@ -96,7 +111,21 @@ while ($true) {
     $proc = Start-Process -FilePath $claudeCmd -ArgumentList $cliArgs -NoNewWindow -PassThru `
                           -RedirectStandardOutput $log -RedirectStandardError $errLog
     $null = $proc.Handle   # PS5.1: cache handle or ExitCode comes back empty
-    $proc.WaitForExit()
+    $hot = $false; $peak = 0; $hotCount = 0
+    while (-not $proc.WaitForExit($LoopTempPollSeconds * 1000)) {
+        $t = Get-CpuTempC
+        if ($null -eq $t) { continue }
+        if ($t -gt $peak) { $peak = $t }
+        if (-not $hot -and $t -ge $LoopHotC) {
+            Set-MaxCpu $LoopHotCpuPct; $hot = $true; $hotCount++
+            Write-LoopLog "temp $t C >= $LoopHotC -> max-cpu $LoopHotCpuPct%"
+        } elseif ($hot -and $t -le $LoopCoolC) {
+            Set-MaxCpu 99; $hot = $false
+            Write-LoopLog "temp $t C <= $LoopCoolC -> max-cpu 99%"
+        }
+    }
+    if ($hot) { Set-MaxCpu 99 }
+    if ($peak -gt 0) { Write-LoopLog "round $round temp peak=${peak}C throttled=$hotCount" }
     $code = $proc.ExitCode
 
     # Pull the final report text out of the stream for the summary log.
