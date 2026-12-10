@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96d Stage 55 피날레 다시 (새 기준)
+**다음 태스크:** T96e Stage 50 피날레 다시 (새 기준)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -112,7 +112,7 @@
 - [x] T96. Stage 55 — 자석별 항로 (큰 맵 2832×900: 링이 지난 뒤 떠나 은하수 길에서 밀고 → 정거장 급유(탱크 0.75 < 필요 ≈ 0.9초, 정거장 끔 WIN 0) → 마그네타가 다발로 꺾음 → 급유 바로 뒤 다시 밀어 Medium 행성을 넘어 피날레 문 → 문 안 길 + 반대 돌기 마그네타 2쌍 + 바람 띠 → Goal, 별 = 길에서 덜 쓰고 급유 뒤 0.33초 기다렸다 밀기, 지름길 = 첫 마그네타 중력 제거(길 위 꾹만), 보상 약화 2·강화 1·무효 1) — 2026-12-10
 - [x] T96b. 스테이지 제목 셋 힌트형으로 (30 급유 뒤 한 번 더 · 40 한 바퀴 참았다가 · 45 받은 만큼만) + 제목 규칙 PROMPT ③-19 (INBOX) — 2026-12-10
 - [x] T96c. 피날레 기믹 = 평소 기믹 (엔진) 🔍 (부스터 끄기/켜기 없앰 · `finale_path` · ride에서 움직임 능력 · sim22 · 테스트 `T96c_FinaleRide`, Stage 50 리플레이 깨짐 → T96e) — 2026-12-10
-- [ ] T96d. Stage 55 피날레 다시 (새 기준)
+- [x] T96d. Stage 55 피날레 다시 (새 기준) (배치 그대로 — Small 영향권 200이라 피날레 마그네타가 퍼즐 길에 안 닿음: sim22 퍼즐 표 T96과 숫자 전부 같음, 진입 상태 43개 시뮬 = 엔진 모두 Goal, `boosters` → `finale_path`, `t96d.py`) — 2026-12-10
 - [ ] T96e. Stage 50 피날레 다시 (새 기준)
 - [ ] T96f. 가려진 Goal 화살표 (엔진, 작음) (2026-12-10 INBOX — 준비 단계 UI에 가려진 Goal만 화살표, 출발하면 끔)
 - [ ] T97. 중력 렌즈 🔍
@@ -129,11 +129,10 @@
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
 - **⛔ T97 끝나면 STOP(사람 지시, INBOX 2026-12-10):** 이번 실행은 T97(중력 렌즈)까지만. 순서는 PLAN 그대로(T96d → T96e → T96f → T97). **T97을 마치는 바퀴의 끝에서 `loop/STOP`을 만든다** — 상태는 `ACTIVE` 유지, **다음 태스크 = T106 시뮬 가속**(T98 아님, INBOX 2026-12-10 앞당김 — 다음 실행의 첫 태스크). 다음 바퀴들은 HANDOFF를 교체할 때 이 줄을 T97 바퀴까지 계속 옮겨 적는다.
-- **T96c 끝(엔진):** 피날레 기믹 = 평소 기믹. `FinaleZone.boosters`는 ride에서 **무동작**(퍼즐 중 끄기·`arm_jets` 없음) → 50·55의 피날레 기믹이 이제 퍼즐 중에도 중력·능력·충돌·SGR 링. 새 export `finale_path`(동작 없음, C13용). ride에서 `_apply_abilities(true, f)` = 움직임 효과(서리·회전·요정 급유·구름)만, 열·카운터·실패 없음. 피날레 프레임 f = `frame + 나이 − 1`(옛 +0은 한 프레임 건너뜀). 문서 `docs/tasks/T96c-finale-real-gimmicks.md`.
-- **리플레이 현황:** 1~49·51~55 + objects 통과. **Stage 50 FAIL(MAP_OUT) 580**(기본·아이템, 별은 WIN) → T96e. Stage 55는 WIN이지만 피날레 도착은 T96d에서 엔진 하네스로 다시.
-- **T96d 할 일:** 55 씬 `boosters` → `finale_path`, 피날레 마그네타 2쌍·바람 띠가 퍼즐 길에 닿는지 확인(sim22로 기본·별·지름길·방치·제외 조건 다시), 피날레 진입 상태 여러 개가 Goal에 닿는지(엔진 하네스). 링(SGR)은 이제 퍼즐 중에도 실패 — 퍼즐 길에 닿으면 퍼즐 기믹으로 셈. C13 개수 규칙은 `finale_path` 목록 밖만.
-- **시뮬:** 피날레 있는 탐색은 **`sim22.run`**(`lay['fin']['boosters']`는 처음부터 planets에 합쳐짐 — 옛 t96fin·t89 표는 sim20 기준이라 다시 돌려야 맞음). 표 = `tools/stage_sim/t96c_fin.py`(엔진 OBJ `fin_ride_*`·`finage`와 일치).
-- **탐색 틀(55):** `t96c <seed> <수>` → `t96y [sum|items|sol L N1 D2 N2|map L]`(env `T96`) → `t96star` → `t96fin [states|check|search]`. **import를 sim22로 바꿔서** 써야 새 기준. 임시 파일 `tools/stage_sim/_tmp`.
+- **T96d 끝:** Stage 55는 배치를 안 바꿨다 — FinMag1(1965,463)의 영향권 200이 문(x ≤ 1572)에 못 닿음. 씬 `boosters` → `finale_path`. `tools/stage_sim/t96d.py`(t96y·t96fin을 sim22로 바꿔 끼우고 피날레 기믹 + 맵 폭 2832) = 퍼즐 표 T96과 같음, 진입 43개 시뮬 = 엔진 하네스 모두 Goal. 결과 `docs/stages/stage55.md` "T96d".
+- **T96e 할 일(Stage 50):** 리플레이 **FAIL(MAP_OUT) 580**(기본·아이템), 별 WIN, 방치 FAIL(PLANET_COLLISION) 368, 아이템 FAIL(MAP_OUT) 450. 피날레 블루 제트 4개가 퍼즐 중에도 작용해서다(55와 달리 퍼즐 길에 닿음). 블루 제트를 멀리 두거나 퍼즐 쪽도 다시 탐색, `boosters` → `finale_path`, 6차 기준·보상(무효 2·강화 1·제거 1) 유지, FlowRunner(50 → 피날레 → 다음 단원).
+- **t96d 방식 재사용:** 옛 탐색 틀이 `import sim21`이면 `sys.modules['sim21'] = sim22` 뒤 import, 피날레 기믹을 `planets`에 + `wb` 맵 전체 → 퍼즐 표가 새 기준. 엔진 하네스 = ReplayRunner를 extends한 임시 스크립트에서 `_run(path, false, {thrust, launch_frame, items: true}, items)`를 상태마다 부르고 frames·`arrived`·`finage`를 시뮬과 비교(43개 약 40초).
+- **시뮬:** 피날레 있는 탐색은 **`sim22.run`**(`lay['fin']['boosters']`는 처음부터 planets에 합쳐짐). 표 = `tools/stage_sim/t96c_fin.py`. 50 옛 탐색 틀은 sim19~20 기준이라 그대로 쓰면 옛 결과.
 - **지름길 셈(7차):** 53 약화 · 55 제거 → **58·59·60이 모두 지름길**이어야 "6자리 중 5개"(PLAN T95 줄). 배치 탐색 첫 단계 조건에 넣을 것.
 - **마그네타 교훈(51~55):** 마그네타는 속력이 달라도 길을 한 방향으로 모은다 → 속력·길이 판단은 마그네타 **뒤 행성 중력**이 가른다.
 - **헤드리스 리플레이(빨라짐):** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 6 -n 1 sh one.sh < list.txt`(stage1~55 + objects). **`--fixed-fps 60`이면 실시간 동기를 꺼서 전체 약 1분**(없으면 약 6분 → 5분 제한 넘김). 끝나면 `_tmp` 지운다.
