@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96e Stage 50 피날레 다시 (새 기준)
+**다음 태스크:** T96f 가려진 Goal 화살표 (엔진, 작음)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -113,7 +113,7 @@
 - [x] T96b. 스테이지 제목 셋 힌트형으로 (30 급유 뒤 한 번 더 · 40 한 바퀴 참았다가 · 45 받은 만큼만) + 제목 규칙 PROMPT ③-19 (INBOX) — 2026-12-10
 - [x] T96c. 피날레 기믹 = 평소 기믹 (엔진) 🔍 (부스터 끄기/켜기 없앰 · `finale_path` · ride에서 움직임 능력 · sim22 · 테스트 `T96c_FinaleRide`, Stage 50 리플레이 깨짐 → T96e) — 2026-12-10
 - [x] T96d. Stage 55 피날레 다시 (새 기준) (배치 그대로 — Small 영향권 200이라 피날레 마그네타가 퍼즐 길에 안 닿음: sim22 퍼즐 표 T96과 숫자 전부 같음, 진입 상태 43개 시뮬 = 엔진 모두 Goal, `boosters` → `finale_path`, `t96d.py`) — 2026-12-10
-- [ ] T96e. Stage 50 피날레 다시 (새 기준)
+- [x] T96e. Stage 50 피날레 다시 (새 기준) (퍼즐 그대로, 피날레 무대 +300 · 맵 2400 · `finale_path` · 50·55 피날레 기믹에 중력 링) — 2026-12-10
 - [ ] T96f. 가려진 Goal 화살표 (엔진, 작음) (2026-12-10 INBOX — 준비 단계 UI에 가려진 Goal만 화살표, 출발하면 끔)
 - [ ] T97. 중력 렌즈 🔍
 - [ ] T106. 시뮬 가속 (numba `sim23`, sim22와 결과 한 프레임도 같게) — **T97 바로 다음·T98 전, 다음 실행의 첫 태스크** (2026-12-10 INBOX로 T105 뒤에서 앞당김)
@@ -128,16 +128,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **⛔ T97 끝나면 STOP(사람 지시, INBOX 2026-12-10):** 이번 실행은 T97(중력 렌즈)까지만. 순서는 PLAN 그대로(T96d → T96e → T96f → T97). **T97을 마치는 바퀴의 끝에서 `loop/STOP`을 만든다** — 상태는 `ACTIVE` 유지, **다음 태스크 = T106 시뮬 가속**(T98 아님, INBOX 2026-12-10 앞당김 — 다음 실행의 첫 태스크). 다음 바퀴들은 HANDOFF를 교체할 때 이 줄을 T97 바퀴까지 계속 옮겨 적는다.
-- **T96d 끝:** Stage 55는 배치를 안 바꿨다 — FinMag1(1965,463)의 영향권 200이 문(x ≤ 1572)에 못 닿음. 씬 `boosters` → `finale_path`. `tools/stage_sim/t96d.py`(t96y·t96fin을 sim22로 바꿔 끼우고 피날레 기믹 + 맵 폭 2832) = 퍼즐 표 T96과 같음, 진입 43개 시뮬 = 엔진 하네스 모두 Goal. 결과 `docs/stages/stage55.md` "T96d".
-- **T96e 할 일(Stage 50):** 리플레이 **FAIL(MAP_OUT) 580**(기본·아이템), 별 WIN, 방치 FAIL(PLANET_COLLISION) 368, 아이템 FAIL(MAP_OUT) 450. 피날레 블루 제트 4개가 퍼즐 중에도 작용해서다(55와 달리 퍼즐 길에 닿음). 블루 제트를 멀리 두거나 퍼즐 쪽도 다시 탐색, `boosters` → `finale_path`, 6차 기준·보상(무효 2·강화 1·제거 1) 유지, FlowRunner(50 → 피날레 → 다음 단원).
-- **t96d 방식 재사용:** 옛 탐색 틀이 `import sim21`이면 `sys.modules['sim21'] = sim22` 뒤 import, 피날레 기믹을 `planets`에 + `wb` 맵 전체 → 퍼즐 표가 새 기준. 엔진 하네스 = ReplayRunner를 extends한 임시 스크립트에서 `_run(path, false, {thrust, launch_frame, items: true}, items)`를 상태마다 부르고 frames·`arrived`·`finage`를 시뮬과 비교(43개 약 40초).
-- **시뮬:** 피날레 있는 탐색은 **`sim22.run`**(`lay['fin']['boosters']`는 처음부터 planets에 합쳐짐). 표 = `tools/stage_sim/t96c_fin.py`. 50 옛 탐색 틀은 sim19~20 기준이라 그대로 쓰면 옛 결과.
+- **⛔ T97 끝나면 STOP(사람 지시, INBOX 2026-12-10):** 이번 실행은 T97(중력 렌즈)까지만. 순서는 PLAN 그대로(T96f → T97). **T97을 마치는 바퀴의 끝에서 `loop/STOP`을 만든다** — 상태는 `ACTIVE` 유지, **다음 태스크 = T106 시뮬 가속**(T98 아님, INBOX 2026-12-10 앞당김 — 다음 실행의 첫 태스크). 다음 바퀴들은 HANDOFF를 교체할 때 이 줄을 T97 바퀴까지 계속 옮겨 적는다.
+- **T96e 끝:** Stage 50 퍼즐은 그대로, 피날레 무대(FinRail 끝 세 조절점·FinJet1~4·Goal)만 +300(맵 2400). `tools/stage_sim/t96e.py cmp 300` = 제트 없음 표와 WIN·별·방치 같음, 엔진 하네스 17개 = 시뮬. 리플레이 50 = T86 값 그대로. 50 FinJet·55 FinMag에 `GravityViz`(중력 링, INBOX). 결과 `docs/stages/stage50.md` "T96e". INBOX 55·50 항목 처리됨.
+- **T96f 할 일:** PLAN T96f — 준비 단계에 아이템 바·출발 패널·HUD에 가려진 Goal만 화살표(큰 맵 `GoalArrow`와 합쳐도 됨), 가림 영역은 HUD 컨트롤 사각형에서 읽기, 출발하면 끔(비행 중 남는 HUD 글자 영역은 계속). 수용: 가려진 Goal 하나에서 보이고 출발 뒤 꺼짐, 안 가려진 스테이지는 안 뜸, 리플레이 1~55 그대로.
+- **피날레 기믹 규칙(T96c~e):** 피날레 기믹은 퍼즐 중에도 평소 기믹이다 → 새 피날레(T102 Stage 60)는 퍼즐 길과 영향권이 안 닿게 멀리 두는 게 가장 싸다(50: 무대 평행 이동, 55: 원래 멀었음). 피날레 기믹에도 `GravityViz`를 붙인다.
 - **지름길 셈(7차):** 53 약화 · 55 제거 → **58·59·60이 모두 지름길**이어야 "6자리 중 5개"(PLAN T95 줄). 배치 탐색 첫 단계 조건에 넣을 것.
 - **마그네타 교훈(51~55):** 마그네타는 속력이 달라도 길을 한 방향으로 모은다 → 속력·길이 판단은 마그네타 **뒤 행성 중력**이 가른다.
-- **헤드리스 리플레이(빨라짐):** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 6 -n 1 sh one.sh < list.txt`(stage1~55 + objects). **`--fixed-fps 60`이면 실시간 동기를 꺼서 전체 약 1분**(없으면 약 6분 → 5분 제한 넘김). 끝나면 `_tmp` 지운다.
-- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `finale_active and _finale_age >= N`(또는 `frame >= N`)이면 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`. 스크린샷 첫 호출은 타임아웃/검은 화면 — 한 번 더.
-- **FlowRunner는 에디터에서만**(약 3분). stage3 delay=1848 fps 의존 FAIL이 다시 나옴(BACKLOG). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 6 -n 1 sh one.sh < list.txt`(stage1~55 + objects, 약 1분 20초). 엔진 하네스는 `_run`을 직접 부를 때 **`GameState.replay_mode = true`를 먼저**(안 하면 출발 안 함). 끝나면 `_tmp` 지운다.
+- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `finale_active and _finale_age >= N`이면 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`.
+- **FlowRunner는 에디터에서만**(약 3분). 마지막으로 만든 스테이지(지금 55)의 클리어 흐름만 돌고 50은 보상 줄만 본다. stage3 delay=1848 fps 의존 FAIL이 가끔(BACKLOG). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
