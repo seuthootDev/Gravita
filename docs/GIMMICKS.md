@@ -1,40 +1,42 @@
 # 기믹 목록 (이름 사전)
 
 게임에 나오는 기믹 전체를 한곳에서 찾아보는 표다. 자세한 규칙과 수치는 `docs/ARCHITECTURE.md`·`BodyClass`·각 태스크 문서가 기준이고, 이 파일은 **이름·한 줄 규칙·위치**만 적는다.
-**갱신:** 새 기믹을 구현하거나 계획·강화판 후보가 바뀌면 이 파일도 같이 고친다. 새 기믹을 구현하면 "그림" 칸에 에셋(SVG)과 스크린샷 링크를 붙이고 "계획됨"에서 "구현됨"으로 옮긴다.
+**갱신:** 새 기믹을 구현하거나 계획·강화판 후보가 바뀌면 이 파일도 같이 고친다. 새 기믹을 구현하면 "그림" 칸에 에셋 PNG(`docs/gimmicks/`에 SVG를 높이 56px로 변환, 마크다운 `![]()` 문법 — SVG·`<img>` 태그는 뷰어에 따라 안 보임)와 스크린샷 링크를 붙이고 "계획됨"에서 "구현됨"으로 옮긴다.
 
 ## 1. 구현됨 (Stage 1~60)
 
 | 단원 | 스테이지 | 기믹 | 한 줄 규칙 | 씬·프리팹 | 그림 |
 |---|---|---|---|---|---|
-| 1 | 1~10 | 행성 (암석·가스·고리·화산·얼음·독성) | 등급별 중력 + 충돌. 생김새는 등급과 무관한 그림 | `Planet_Rocky` 외 5 | <img src="../assets/svg/planets/rocky.svg" width="36"> <img src="../assets/svg/planets/gas.svg" width="36"> <img src="../assets/svg/planets/ringed.svg" width="36"> <img src="../assets/svg/planets/volcanic.svg" width="36"> <img src="../assets/svg/planets/ice.svg" width="36"> <img src="../assets/svg/planets/toxic.svg" width="36"> [화면](screenshots/T15b-bodies.png) |
-| 1 | 2·7·9 | 위성 | 공전하는 약한 중력원 | `Obstacle_NaturalSatellite` | <img src="../assets/svg/space/moon.svg" width="44"> |
-| 1 | 2 | 인공위성 | 공전하는 장애물(닿으면 실패) | `Obstacle_ArtificialSatellite` | <img src="../assets/svg/space/satellite.svg" width="44"> |
-| 1 | 3 | 소행성 · 잔해 | 표류하는 장애물(출발 전에도 움직임) | `Obstacle_Asteroid`·`Obstacle_Debris` | <img src="../assets/svg/space/asteroid_a.svg" width="44"> <img src="../assets/svg/space/debris.svg" width="44"> [화면](screenshots/T9-03-stage3-asteroid.png) |
-| 1 | 4 | 블랙홀 | 아주 센 중력, 가장자리를 스치면 크게 가속 | `BlackHole` | <img src="../assets/svg/space/blackhole.svg" width="44"> [화면](screenshots/T7-stage4-skim.png) |
-| 1 | 5·10 | 웜홀 | 속도를 유지한 채 순간이동 | `WormholeEndpoint`·`WormholeLink` | <img src="../assets/svg/space/wormhole.svg" width="44"> <img src="../assets/svg/space/wormhole_amber.svg" width="44"> [화면](screenshots/T8-stage5-thread.png) |
-| 2 | 11~15 | 펄서 | 켜짐/꺼짐 주기로 중력이 생겼다 사라짐 | `Pulsar` | <img src="../assets/svg/space/pulsar.svg" width="44"> [켜짐](screenshots/T23-pulsar-on.png) [꺼짐](screenshots/T23-pulsar-off.png) |
-| 2 | 12~15 | 반사판 | 부딪히면 튕겨 나감(죽지 않음) | `Reflector` | <img src="../assets/svg/space/reflector.svg" width="44"> [화면](screenshots/T23-reflector.png) |
-| 2 | 13·15 | 충전 정거장 | 지나가면 연료 보충(한 판 한 번) | `ChargeStation` | <img src="../assets/svg/space/charger.svg" width="44"> [화면](screenshots/T23-charger-before.png) |
-| 3 | 16~20 | 얼음(서리) 행성 | 서리 영역 안에서 감속 | `Planet_Frost` | <img src="../assets/svg/planets/frost.svg" width="44"> [화면](screenshots/T30-ice.png) |
-| 3 | 17~20 | 화염 행성 | 열 영역 안에서 열 게이지가 차고, 가득 차면 폭발 | `Planet_Blaze` | <img src="../assets/svg/planets/blaze.svg" width="44"> [화면](screenshots/T30-abilities.png) |
-| 4 | 21~25 | 자기장 행성 | 영역 안에서 속력은 그대로, 방향만 돌림(시계/반시계) | `Planet_Magnet` | <img src="../assets/svg/planets/magnet.svg" width="44"> [화면](screenshots/T42-magnet.png) |
-| 4 | 23~25 | 가스 구름 | 안에 있는 동안 우주선이 안 보임 | `GasCloud` | <img src="../assets/svg/space/gas_cloud.svg" width="44"> [화면](screenshots/T42-cloud.png) |
+| 1 | 1~10 | 행성 (암석·가스·고리·화산·얼음·독성) | 등급별 중력 + 충돌. 생김새는 등급과 무관한 그림 | `Planet_Rocky` 외 5 | ![rocky](gimmicks/planets_rocky.png) ![gas](gimmicks/planets_gas.png) ![ringed](gimmicks/planets_ringed.png) ![volcanic](gimmicks/planets_volcanic.png) ![ice](gimmicks/planets_ice.png) ![toxic](gimmicks/planets_toxic.png) [화면](screenshots/T15b-bodies.png) |
+| 1 | 2·7·9 | 위성 | 공전하는 약한 중력원 | `Obstacle_NaturalSatellite` | ![moon](gimmicks/space_moon.png) |
+| 1 | 2 | 인공위성 | 공전하는 장애물(닿으면 실패) | `Obstacle_ArtificialSatellite` | ![satellite](gimmicks/space_satellite.png) |
+| 1 | 3 | 소행성 · 잔해 | 표류하는 장애물(출발 전에도 움직임) | `Obstacle_Asteroid`·`Obstacle_Debris` | ![asteroid_a](gimmicks/space_asteroid_a.png) ![debris](gimmicks/space_debris.png) [화면](screenshots/T9-03-stage3-asteroid.png) |
+| 1 | 4 | 블랙홀 | 아주 센 중력, 가장자리를 스치면 크게 가속 | `BlackHole` | ![blackhole](gimmicks/space_blackhole.png) [화면](screenshots/T7-stage4-skim.png) |
+| 1 | 5·10 | 웜홀 | 속도를 유지한 채 순간이동 | `WormholeEndpoint`·`WormholeLink` | ![wormhole](gimmicks/space_wormhole.png) ![wormhole_amber](gimmicks/space_wormhole_amber.png) [화면](screenshots/T8-stage5-thread.png) |
+| 2 | 11~15 | 펄서 | 켜짐/꺼짐 주기로 중력이 생겼다 사라짐 | `Pulsar` | ![pulsar](gimmicks/space_pulsar.png) [켜짐](screenshots/T23-pulsar-on.png) [꺼짐](screenshots/T23-pulsar-off.png) |
+| 2 | 12~15 | 반사판 | 부딪히면 튕겨 나감(죽지 않음) | `Reflector` | ![reflector](gimmicks/space_reflector.png) [화면](screenshots/T23-reflector.png) |
+| 2 | 13·15 | 충전 정거장 | 지나가면 연료 보충(한 판 한 번) | `ChargeStation` | ![charger](gimmicks/space_charger.png) [화면](screenshots/T23-charger-before.png) |
+| 3 | 16~20 | 얼음(서리) 행성 | 서리 영역 안에서 감속 | `Planet_Frost` | ![frost](gimmicks/planets_frost.png) [화면](screenshots/T30-ice.png) |
+| 3 | 17~20 | 화염 행성 | 열 영역 안에서 열 게이지가 차고, 가득 차면 폭발 | `Planet_Blaze` | ![blaze](gimmicks/planets_blaze.png) [화면](screenshots/T30-abilities.png) |
+| 4 | 21~25 | 자기장 행성 | 영역 안에서 속력은 그대로, 방향만 돌림(시계/반시계) | `Planet_Magnet` | ![magnet](gimmicks/planets_magnet.png) [화면](screenshots/T42-magnet.png) |
+| 4 | 23~25 | 가스 구름 | 안에 있는 동안 우주선이 안 보임 | `GasCloud` | ![gas_cloud](gimmicks/space_gas_cloud.png) [화면](screenshots/T42-cloud.png) |
 | 5 | 26~30 | (새 기믹 없음, 조합 단원) | — | — | — |
-| 6 | 31~35 | 태양 | 센 중력 + 코로나(닿으면 실패), 플레어 때 코로나가 커짐 | `Sun` | <img src="../assets/svg/space/sun.svg" width="44"> [플레어](screenshots/T58-sun-flare.png) |
-| 6 | 32~35 | 붉은 요정 행성 | 부채꼴 영역에서 연료 보충, 대신 열이 쌓임 | `Planet_Sprite` | <img src="../assets/svg/planets/sprite.svg" width="44"> [화면](screenshots/T58-sprite.png) |
-| 6 | 33~35 | 플라즈마 폭풍 | 고정 또는 공전하는 위험 소용돌이 | `PlasmaStorm` | <img src="../assets/svg/space/plasma_storm.svg" width="44"> [화면](screenshots/T58-storm.png) |
-| 7 | 36~40 | 은하수 길 | 입구에 닿으면 정해진 길(레일)을 타고 출구로 | `MilkyWay` | <img src="../assets/svg/space/milkyway_gate.svg" width="44"> [화면](screenshots/T64-milkyway.png) |
+| 6 | 31~35 | 태양 | 센 중력 + 코로나(닿으면 실패), 플레어 때 코로나가 커짐 | `Sun` | ![sun](gimmicks/space_sun.png) [플레어](screenshots/T58-sun-flare.png) |
+| 6 | 32~35 | 붉은 요정 행성 | 부채꼴 영역에서 연료 보충, 대신 열이 쌓임 | `Planet_Sprite` | ![sprite](gimmicks/planets_sprite.png) [화면](screenshots/T58-sprite.png) |
+| 6 | 33~35 | 플라즈마 폭풍 | 고정 또는 공전하는 위험 소용돌이 | `PlasmaStorm` | ![plasma_storm](gimmicks/space_plasma_storm.png) [화면](screenshots/T58-storm.png) |
+| 7 | 36~40 | 은하수 길 | 입구에 닿으면 정해진 길(레일)을 타고 출구로 | `MilkyWay` | ![milkyway_gate](gimmicks/space_milkyway_gate.png) [화면](screenshots/T64-milkyway.png) |
 | 7 | 37~40 | 지자기 폭풍 + 오로라 | 영역 회전 방향이 주기로 뒤집힘(초록 = 시계, 보라 = 반시계) | `GeoStorm` | (코드 그림) [초록](screenshots/T65-geostorm.png) [보라](screenshots/T65-geostorm-purple.png) |
-| 8 | 41~45 | 바람(직선 바람 띠 · 금성 바람 행성) | 영역 안에서 정해진 방향으로 밀어 줌(연료 안 씀) | `WindBelt`·`Planet_Venus` | <img src="../assets/svg/planets/venus_wind.svg" width="44"> [바람 띠](screenshots/T74-wind-belt.png) [금성](screenshots/T74-wind.png) |
-| 8 | 42~45 | 전파 돌풍(FRB) 행성 | 주기적으로 퍼지는 파면 | `Planet_Frb` | <img src="../assets/svg/planets/frb_planet.svg" width="44"> [화면](screenshots/T76a-frb.png) |
-| 9 | 46~50 | 블루 제트 행성 | 짧은 가속 빔(지나가면 빔 방향으로 밀림) | `Planet_JetBlue` | <img src="../assets/svg/planets/jet_blue.svg" width="44"> [화면](screenshots/T80-jets.png) |
-| 9 | 47~50 | 자이언트 제트 행성 | 영향권 끝까지 닿는 주기 위험 빔(1초 전 예고) | `Planet_JetGiant` | <img src="../assets/svg/planets/jet_giant.svg" width="44"> [예고](screenshots/T80-jets-warn.png) |
-| 9 | 48~50 | TGF 행성 | 섬광 때 영역 안이면 추진 1초 잠김 | `Planet_JetTgf` | <img src="../assets/svg/planets/jet_tgf.svg" width="44"> [잠김](screenshots/T83-stage48-lock.png) |
+| 8 | 41~45 | 바람(직선 바람 띠 · 금성 바람 행성) | 영역 안에서 정해진 방향으로 밀어 줌(연료 안 씀) | `WindBelt`·`Planet_Venus` | ![venus_wind](gimmicks/planets_venus_wind.png) [바람 띠](screenshots/T74-wind-belt.png) [금성](screenshots/T74-wind.png) |
+| 8 | 42~45 | 전파 돌풍(FRB) 행성 | 주기적으로 퍼지는 파면 | `Planet_Frb` | ![frb_planet](gimmicks/planets_frb_planet.png) [화면](screenshots/T76a-frb.png) |
+| 9 | 46~50 | 블루 제트 행성 | 짧은 가속 빔(지나가면 빔 방향으로 밀림) | `Planet_JetBlue` | ![jet_blue](gimmicks/planets_jet_blue.png) [화면](screenshots/T80-jets.png) |
+| 9 | 47~50 | 자이언트 제트 행성 | 영향권 끝까지 닿는 주기 위험 빔(1초 전 예고) | `Planet_JetGiant` | ![jet_giant](gimmicks/planets_jet_giant.png) [예고](screenshots/T80-jets-warn.png) |
+| 9 | 48~50 | TGF 행성 | 섬광 때 영역 안이면 추진 1초 잠김 | `Planet_JetTgf` | ![jet_tgf](gimmicks/planets_jet_tgf.png) [잠김](screenshots/T83-stage48-lock.png) |
 | 9 | 50~ | 피날레 구간 | 진입하면 입력·실패를 무시하고, 줄지어 놓인 기믹을 진짜 물리로 타고 Goal까지 | `FinaleZone` | (코드) [화면](screenshots/T86-stage50-finale-jets.png) |
-| 10 | 51~55 | 마그네타(SGR) | 작고 아주 센 자기장(크게 꺾임) + 5초마다 퍼지는 위험 링 | `Planet_Magnetar` | <img src="../assets/svg/planets/magnetar.svg" width="44"> [화면](screenshots/T91-magnetar.png) [링 예고](screenshots/T91-magnetar-warn.png) |
+| 10 | 51~55 | 마그네타(SGR) | 작고 아주 센 자기장(크게 꺾임) + 5초마다 퍼지는 위험 링 | `Planet_Magnetar` | ![magnetar](gimmicks/planets_magnetar.png) [화면](screenshots/T91-magnetar.png) [링 예고](screenshots/T91-magnetar-warn.png) |
 
-**아이템:** <img src="../assets/svg/ui/item_gravity_up.svg" width="28" title="gravity_up"> <img src="../assets/svg/ui/item_gravity_down.svg" width="28" title="gravity_down"> <img src="../assets/svg/ui/item_gravity_off.svg" width="28" title="gravity_off"> <img src="../assets/svg/ui/item_gravity_invert.svg" width="28" title="gravity_invert"> <img src="../assets/svg/ui/item_ability_off.svg" width="28" title="ability_off"> <img src="../assets/svg/ui/item_fuel_boost.svg" width="28" title="fuel_boost"> <img src="../assets/svg/ui/item_shield.svg" width="28" title="shield"><br>중력 강화(×1.5) · 중력 약화(×0.5) · 중력 제거(×0) · 역중력(×−1) · 능력 무효 · 연료 1.5배 · 보호막.
+**아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
+
+중력 강화(×1.5) · 중력 약화(×0.5) · 중력 제거(×0) · 역중력(×−1) · 능력 무효 · 연료 1.5배 · 보호막.
 
 ## 2. 계획됨 (아직 구현 안 함)
 
