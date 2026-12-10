@@ -30,13 +30,20 @@ $LoopExtraPath = @(
     "C:\Program Files\Git\bin"           # bash (used by loop/checks.sh)
 )
 
-# Temperature watchdog (loop.ps1): above LoopHotC (deg C) cap max CPU at LoopHotCpuPct until
-# it cools to LoopCoolC. Polled every LoopTempPollSeconds while a round runs.
-# 2026-12-10 (human): 95/85/5s was too slow - numba sims reached the ACPI critical trip
-# (_TZ.THRM _CRT = 100 C, hard power-off) within seconds of 95 C. Now 85/75/1s.
+# CPU boost while the loop runs (loop.ps1 sets PERFBOOSTMODE). 2026-12-10 (human): numba sims
+# with boost on reached the ACPI critical trip (_TZ.THRM _CRT = 100 C, hard power-off) within
+# seconds. On this Ryzen 7 8845HS, max processor state (PROCTHROTTLEMAX 60-99%) does NOT lower the
+# clock (perf counter stayed 115-122%); only boost off does (~97%). Measured with boost off,
+# t96d sum x6 back to back: 4 threads 4.4 s/run peak 73 C, 8 threads 2.7 s/run peak 77 C.
+# 0 = off (loop), 2 = aggressive (this plan's normal value, restored on loop exit).
+$LoopBoostMode        = 0
+$LoopBoostNormal      = 2
+
+# Temperature monitor (loop.ps1): read the CPU thermal zone every LoopTempPollSeconds while a
+# round runs; log each time it reaches LoopHotC (and when it is back at LoopCoolC) and the
+# per-round peak. Log only: boost is already off, and no other power setting lowers the clock.
 $LoopHotC             = 85
 $LoopCoolC            = 75
-$LoopHotCpuPct        = 60
 $LoopTempPollSeconds  = 1
 
 # Numba threads for stage_sim (sim23/sim24), exported as NUMBA_NUM_THREADS to every round.

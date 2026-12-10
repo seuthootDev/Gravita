@@ -47,24 +47,26 @@ Add-Type -Namespace Gravita -Name Power -MemberDefinition '[DllImport("kernel32.
 $ES_CONTINUOUS = [uint32]2147483648; $ES_SYSTEM_REQUIRED = [uint32]1; $ES_DISPLAY_REQUIRED = [uint32]2
 $null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_REQUIRED -bor $ES_DISPLAY_REQUIRED)
 
-# Cap max processor state at 99% while the loop runs (turns off turbo boost). 2026-12-06/08/09:
-# the laptop hard-powered-off (no bugcheck/dump) within ~30s of heavy stage_sim searches, likely
-# thermal. Restored to 100 in the finally below; after a crash it stays 99 until the next loop exit.
-function Set-MaxCpu([int]$pct) {
-    powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX $pct | Out-Null
-    powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX $pct | Out-Null
+# Turn CPU boost off while the loop runs. 2026-12-06..10: the laptop hard-powered-off (ACPI
+# critical trip at 100 C) within seconds of heavy stage_sim searches. The old approach (max
+# processor state 99%, 60% when hot) did not lower the clock on this AMD CPU; boost off does
+# (see env.ps1). Restored in the finally below; after a crash it stays off until the next loop exit.
+function Set-Boost([int]$mode) {
+    powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PERFBOOSTMODE $mode | Out-Null
+    powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PERFBOOSTMODE $mode | Out-Null
     powercfg /setactive SCHEME_CURRENT | Out-Null
 }
-Set-MaxCpu 99
+# Undo the old cap if an earlier version of this script left it below 100.
+powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX 100 | Out-Null
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX 100 | Out-Null
+Set-Boost $LoopBoostMode
 
 # Numba thread cap (2026-12-10, human): inherited by claude -> bash -> python in every round.
 $env:NUMBA_NUM_THREADS = "$LoopNumbaThreads"
 
-# Temperature watchdog (2026-12-10, human request after repeated thermal power-offs).
-# While a round runs, read the CPU thermal zone every few seconds. Above $LoopHotC the max CPU
-# state drops to $LoopHotCpuPct (processes keep running, just slower: no killed sims, no lost
-# results); once it cools below $LoopCoolC it goes back to 99%. Throttling, not suspending, so
-# `timeout`-wrapped sims are not stalled into timeouts.
+# Temperature monitor (2026-12-10, human request after repeated thermal power-offs).
+# While a round runs, read the CPU thermal zone every $LoopTempPollSeconds and log when it
+# reaches $LoopHotC, when it is back at $LoopCoolC, and the per-round peak. Log only.
 function Get-CpuTempC {
     try {
         $s = (Get-Counter '\Thermal Zone Information(*)\Temperature' -ErrorAction Stop).CounterSamples |
@@ -77,7 +79,7 @@ function Get-CpuTempC {
 
 $round = 0
 $fails = 0
-Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, max-cpu 99%, temp watchdog ${LoopHotC}C->${LoopHotCpuPct}%/${LoopCoolC}C every ${LoopTempPollSeconds}s, numba threads $LoopNumbaThreads)"
+Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, cpu boost mode $LoopBoostMode, temp log ${LoopHotC}C/${LoopCoolC}C every ${LoopTempPollSeconds}s, numba threads $LoopNumbaThreads)"
 
 try {
 while ($true) {
@@ -120,15 +122,14 @@ while ($true) {
         if ($null -eq $t) { continue }
         if ($t -gt $peak) { $peak = $t }
         if (-not $hot -and $t -ge $LoopHotC) {
-            Set-MaxCpu $LoopHotCpuPct; $hot = $true; $hotCount++
-            Write-LoopLog "temp $t C >= $LoopHotC -> max-cpu $LoopHotCpuPct%"
+            $hot = $true; $hotCount++
+            Write-LoopLog "temp $t C >= $LoopHotC (hot)"
         } elseif ($hot -and $t -le $LoopCoolC) {
-            Set-MaxCpu 99; $hot = $false
-            Write-LoopLog "temp $t C <= $LoopCoolC -> max-cpu 99%"
+            $hot = $false
+            Write-LoopLog "temp $t C <= $LoopCoolC (cooled)"
         }
     }
-    if ($hot) { Set-MaxCpu 99 }
-    if ($peak -gt 0) { Write-LoopLog "round $round temp peak=${peak}C throttled=$hotCount" }
+    if ($peak -gt 0) { Write-LoopLog "round $round temp peak=${peak}C hot=$hotCount" }
     $code = $proc.ExitCode
 
     # Pull the final report text out of the stream for the summary log.
@@ -155,6 +156,6 @@ while ($true) {
 }
 } finally {
     $null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS)   # allow sleep again
-    Set-MaxCpu 100
+    Set-Boost $LoopBoostNormal
 }
 Write-LoopLog "loop exit"
