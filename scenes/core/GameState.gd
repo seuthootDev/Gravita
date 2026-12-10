@@ -14,9 +14,9 @@ const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 const SLOT_COUNT := 60
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
-	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "마지막 항로",
-	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "보라에 떠나기", "근점 점화", "하늘길 끝",
-	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "바람 길 끝", "제트 튕김", "빔 사이로", "섬광 전에", "튕기고 빔 너머", "번개의 탑",
+	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "급유 뒤 한 번 더",
+	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "보라에 떠나기", "근점 점화", "한 바퀴 참았다가",
+	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "받은 만큼만", "제트 튕김", "빔 사이로", "섬광 전에", "튕기고 빔 너머", "번개의 탑",
 	"첫 꺾임", "링 사이로", "S자 꺾임", "두 박자", "자석별 항로", "", "", "", "", ""]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
@@ -65,7 +65,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage27", "icon": "blaze", "name": "Stage 27 — 남겨 둔 연료", "path": "res://scenes/stages/stage27/Stage27.tscn"},
 	{"id": "stage28", "icon": "toxic", "name": "Stage 28 — 안개 너머 지름길", "path": "res://scenes/stages/stage28/Stage28.tscn"},
 	{"id": "stage29", "icon": "blackhole", "name": "Stage 29 — 늦춰야 감긴다", "path": "res://scenes/stages/stage29/Stage29.tscn"},
-	{"id": "stage30", "icon": "magnet", "name": "Stage 30 — 마지막 항로", "path": "res://scenes/stages/stage30/Stage30.tscn"},
+	{"id": "stage30", "icon": "magnet", "name": "Stage 30 — 급유 뒤 한 번 더", "path": "res://scenes/stages/stage30/Stage30.tscn"},
 	{"id": "stage31", "icon": "sun", "name": "Stage 31 — 태양 스침", "path": "res://scenes/stages/stage31/Stage31.tscn"},
 	{"id": "stage32", "icon": "sprite", "name": "Stage 32 — 번개 아래 급유", "path": "res://scenes/stages/stage32/Stage32.tscn"},
 	{"id": "stage33", "icon": "sun", "name": "Stage 33 — 폭풍 뒤를 따라", "path": "res://scenes/stages/stage33/Stage33.tscn"},
@@ -75,12 +75,12 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage37", "icon": "toxic", "name": "Stage 37 — 초록 커튼", "path": "res://scenes/stages/stage37/Stage37.tscn"},
 	{"id": "stage38", "icon": "ice", "name": "Stage 38 — 보라에 떠나기", "path": "res://scenes/stages/stage38/Stage38.tscn"},
 	{"id": "stage39", "icon": "blackhole", "name": "Stage 39 — 근점 점화", "path": "res://scenes/stages/stage39/Stage39.tscn"},
-	{"id": "stage40", "icon": "volcanic", "name": "Stage 40 — 하늘길 끝", "path": "res://scenes/stages/stage40/Stage40.tscn"},
+	{"id": "stage40", "icon": "volcanic", "name": "Stage 40 — 한 바퀴 참았다가", "path": "res://scenes/stages/stage40/Stage40.tscn"},
 	{"id": "stage41", "icon": "gas", "name": "Stage 41 — 바람 타기", "path": "res://scenes/stages/stage41/Stage41.tscn"},
 	{"id": "stage42", "icon": "frb", "name": "Stage 42 — 돌풍 타기", "path": "res://scenes/stages/stage42/Stage42.tscn"},
 	{"id": "stage43", "icon": "rocky", "name": "Stage 43 — 맞바람 제동", "path": "res://scenes/stages/stage43/Stage43.tscn"},
 	{"id": "stage44", "icon": "frb", "name": "Stage 44 — 바람 끝 돌풍", "path": "res://scenes/stages/stage44/Stage44.tscn"},
-	{"id": "stage45", "icon": "frb", "name": "Stage 45 — 바람 길 끝", "path": "res://scenes/stages/stage45/Stage45.tscn"},
+	{"id": "stage45", "icon": "frb", "name": "Stage 45 — 받은 만큼만", "path": "res://scenes/stages/stage45/Stage45.tscn"},
 	{"id": "stage46", "icon": "jet_blue", "name": "Stage 46 — 제트 튕김", "path": "res://scenes/stages/stage46/Stage46.tscn"},
 	{"id": "stage47", "icon": "jet_giant", "name": "Stage 47 — 빔 사이로", "path": "res://scenes/stages/stage47/Stage47.tscn"},
 	{"id": "stage48", "icon": "jet_tgf", "name": "Stage 48 — 섬광 전에", "path": "res://scenes/stages/stage48/Stage48.tscn"},
