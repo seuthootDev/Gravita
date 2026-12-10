@@ -16,6 +16,7 @@
 | `docs/PROGRESS.md` | 상태, 다음 태스크, HANDOFF, BACKLOG | 매 바퀴 |
 | `docs/PLAN.md` | 전체 목표, 게임 규칙, 태스크 T0~T9 | 거의 고정 |
 | `docs/ARCHITECTURE.md` | 코드 구조와 규약 | 규약이 바뀔 때 |
+| `docs/RULES.md` | 규칙 이력표: 규칙·생긴 날·적용 구간·종류(품질/난이도 곡선)·검사 | 규칙이 생기거나 바뀔 때 |
 | `docs/GIMMICKS.md` | 기믹 이름 사전: 구현됨·계획됨·강화판 후보·보기 요소·버림 | 기믹이 늘거나 바뀔 때 |
 | `docs/RELEASE.md` | 출시 결정(스팀 $1.99·GitHub 무료), 라이선스, 출시 전 체크리스트 | 출시 결정이 바뀔 때 |
 | `docs/ASSETS.md` | SVG 아트 가이드, 필수 에셋 목록 | 에셋 규약이 바뀔 때 |
