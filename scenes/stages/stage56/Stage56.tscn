@@ -29,7 +29,7 @@ star_launch_frame = 60
 position = Vector2(400, 505)
 rotation = -0.29
 radii = Vector2(130, 80)
-shift = Vector2(-58, 17)
+shift = Vector2(-56, -30)
 preview = true
 
 [node name="Planet" parent="." instance=ExtResource("3")]
