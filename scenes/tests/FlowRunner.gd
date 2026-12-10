@@ -117,6 +117,7 @@ func _ready() -> void:
 	await _check_delayed_launch()
 	await _check_items()
 	await _check_big_map()
+	await _check_goal_cover()
 	await _check_stats()
 
 	GameState.goto_stage_select()
@@ -837,6 +838,38 @@ func _check_big_map() -> void:
 	else:
 		GameState._cfg.erase_section_key(GameState.INVENTORY_SECTION, "gravity_up")
 		GameState._cfg.save(GameState.SAVE_PATH)
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
+
+
+## T96f: Goal이 HUD에 가려지면 화살표. Stage 1(Goal 안 가려짐) → 화살표 없음 → Goal을 출발 패널 밑으로 옮기면
+## 준비 단계 가림 화살표(촉은 패널 밖) → 출발하면 꺼짐 → 비행 중 왼쪽 위 글자 밑이면 다시 켜짐.
+func _check_goal_cover() -> void:
+	var st := _open_scene("res://scenes/stages/stage1/Stage1.tscn")
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var hud := st.get_node("HUD")
+	var arrow := st.get_node("GoalArrowLayer/GoalArrow") as GoalArrow
+	_check("goal cover: stage1 prep, goal visible -> no arrow", not arrow.showing)
+	var inv := st.get_viewport().get_canvas_transform().affine_inverse()
+	var dock: Rect2 = (hud._prep as Control).get_global_rect()
+	st.goal.global_position = inv * dock.get_center()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	print("[FLOW] goal cover: dock=%s tip=%s dir=%s" % [dock, arrow._tip, arrow._dir])
+	_check("goal cover: goal under launch panel -> arrow outside panel", arrow.showing and arrow.covered
+		and not dock.has_point(arrow._tip))
+	st.launch()
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("goal cover: launch -> panel gone, arrow off", hud._prep == null and not arrow.showing)
+	var top: Rect2 = (hud._top_box as Control).get_global_rect()
+	st.goal.global_position = st.get_viewport().get_canvas_transform().affine_inverse() * top.get_center()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("goal cover: in flight under top-left text -> arrow stays", arrow.showing and arrow.covered and not top.has_point(arrow._tip))
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")
 

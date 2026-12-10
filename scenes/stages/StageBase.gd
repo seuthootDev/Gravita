@@ -160,21 +160,27 @@ func _setup_camera_limits() -> void:
 		var sc := StageCamera.new()
 		sc.setup(self)
 		add_child(sc)
-		var layer := CanvasLayer.new()
-		layer.name = "GoalArrowLayer"
-		layer.layer = 9  # HUD(10) 아래
-		var arrow := GoalArrow.new()
-		arrow.name = "GoalArrow"
-		arrow.goal = goal
-		layer.add_child(arrow)
-		add_child(layer)
+		_add_goal_arrow()
 		return
+	_add_goal_arrow()
 	if not cam:
 		return
 	cam.limit_left = int(world_bounds.position.x)
 	cam.limit_top = int(world_bounds.position.y)
 	cam.limit_right = int(world_bounds.position.x + world_bounds.size.x)
 	cam.limit_bottom = int(world_bounds.position.y + world_bounds.size.y)
+
+
+## Goal 화살표(T48 큰 맵 화면 밖 + T96f HUD에 가려진 Goal, 모든 스테이지). 보이기 전용.
+func _add_goal_arrow() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "GoalArrowLayer"
+	layer.layer = 9  # HUD(10) 아래
+	var arrow := GoalArrow.new()
+	arrow.name = "GoalArrow"
+	arrow.goal = goal
+	layer.add_child(arrow)
+	add_child(layer)
 
 
 func _physics_process(_delta: float) -> void:

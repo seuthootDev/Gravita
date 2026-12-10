@@ -44,6 +44,9 @@ var _hover: Node2D
 var _hint_override := ""
 ## T48 큰 맵 둘러보기 안내 줄(준비 단계만).
 var _look_hint: Label
+## T96f 가림 사각형 출처: 왼쪽 위 글자 묶음, 아래 조작 안내 줄(둘 다 비행 중에도 남는다).
+var _top_box: Control
+var _key_hint: Control
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
@@ -102,6 +105,7 @@ func _build_hud() -> void:
 	box.position = Vector2(24, 12)
 	box.add_theme_constant_override("separation", 3)
 	add_child(box)
+	_top_box = box
 
 	var sid0 := str(_stage.get("stage_id")) if _stage else ""
 	var slot := GameState.slot_of(sid0)
@@ -147,12 +151,25 @@ func _build_hud() -> void:
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	hint.position = Vector2(24, hint.position.y - 36)
 	add_child(hint)
+	_key_hint = hint
 	# T48: 큰 맵 준비 단계에만 둘러보기 키 안내(출발하면 지운다).
 	if _stage and _stage.has_method("is_big_map") and _stage.is_big_map() and not _stage.get("launched"):
 		_look_hint = UiKit.mono_label("휠 확대·축소    드래그·방향키 이동    F 전체 보기", 13, UiKit.C_PERI)
 		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 		_look_hint.position = Vector2(24, _look_hint.position.y - 60)
 		add_child(_look_hint)
+
+
+## T96f: Goal을 가릴 수 있는 HUD 컨트롤의 화면 사각형(GoalArrow가 매 프레임 읽는다, 좌표 하드코딩 없음).
+## 늘 = 왼쪽 위 글자·아래 조작 안내. 준비 단계만 = 둘러보기 안내·준비 묶음(아이템 바 + 출발 줄). 결과 패널은 넣지 않는다.
+func goal_cover_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for c in [_top_box, _key_hint, _look_hint, _prep]:
+		if c != null and is_instance_valid(c) and (c as Control).is_visible_in_tree() and not (c as Control).is_queued_for_deletion():
+			var r := (c as Control).get_global_rect()
+			if r.has_area():
+				out.append(r)
+	return out
 
 
 ## 열 게이지 줄(T30). 이 줄이 있는 스테이지는 HUD가 y≈125까지 내려온다 → 출발 위치를 x<370, y<130에 두지 않는다.

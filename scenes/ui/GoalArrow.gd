@@ -1,34 +1,45 @@
 class_name GoalArrow
 extends Node2D
 
-## 큰 맵(T48): Goal이 화면 밖이면 화면 가장자리에 Goal 쪽을 가리키는 화살표를 그린다.
-## StageBase가 큰 맵일 때만 화면 고정 CanvasLayer 안에 만든다. 보이기 전용(시뮬 무관).
+## Goal 화살표. StageBase가 모든 스테이지에 화면 고정 CanvasLayer(HUD 아래) 안에 만든다. 보이기 전용(시뮬 무관).
+## - 큰 맵(T48): Goal이 화면 밖이면 화면 가장자리에 Goal 쪽 화살표.
+## - 가림(T96f): Goal이 화면 안인데 HUD 컨트롤(`HUD.goal_cover_rects()`)에 가려지면, 그 사각형 바깥 가장 가까운 변에서
+##   Goal 쪽을 가리킨다. 준비 묶음(아이템 바·출발 패널)은 출발하면 사라지므로 그 가림 화살표도 꺼진다.
 
 const MARGIN := 40.0
 const SIZE := 24.0
 ## 이만큼 화면 안쪽까지 들어와야 "보인다"로 친다(Goal 링 반경 근처).
 const INSIDE_PAD := 20.0
+## 가림 판정: Goal 중심이 사각형을 이만큼 넓힌 안이면 가려졌다고 본다(링 가장자리만 걸쳐도 중심이 덮이면 안 보인다).
+const COVER_PAD := 8.0
+## 가림 화살표 촉과 가림 사각형 변 사이 간격.
+const COVER_GAP := 6.0
 
 var goal: Node2D
 ## 지금 화살표를 그리는가(FlowRunner 검사용).
 var showing := false
+## 지금 화살표가 "가림" 화살표인가(T96f, FlowRunner 검사용).
+var covered := false
 var _tip := Vector2.ZERO
 var _dir := Vector2.RIGHT
 
 
 func _process(_delta: float) -> void:
-	# 위치는 바꾸지 않고 그림만 다시 그린다(카메라 위치를 읽기만 한다).
+	# 위치는 바꾸지 않고 그림만 다시 그린다(카메라 위치·HUD 사각형을 읽기만 한다).
 	_update()
 	queue_redraw()
 
 
 func _update() -> void:
 	showing = false
+	covered = false
 	if goal == null or not is_instance_valid(goal):
 		return
 	var vp := get_viewport_rect().size
 	var p := get_viewport().get_canvas_transform() * goal.global_position
-	if Rect2(Vector2.ZERO, vp).grow(-INSIDE_PAD).has_point(p):
+	var screen := Rect2(Vector2.ZERO, vp)
+	if screen.grow(-INSIDE_PAD).has_point(p):
+		_update_cover(p, screen)
 		return
 	var c := vp * 0.5
 	var d := p - c
@@ -40,6 +51,54 @@ func _update() -> void:
 	_tip = c + d * s
 	_dir = d.normalized()
 	showing = true
+
+
+## T96f: Goal(화면 점 p)이 HUD 사각형에 가려졌으면 그 사각형 바깥 변에 화살표를 둔다.
+func _update_cover(p: Vector2, screen: Rect2) -> void:
+	var stage := _stage()
+	if stage == null or stage.get("finished"):
+		return
+	var hud := stage.get_node_or_null("HUD")
+	if hud == null or not hud.has_method("goal_cover_rects"):
+		return
+	var rects: Array[Rect2] = hud.goal_cover_rects()
+	for r in rects:
+		if not r.grow(COVER_PAD).has_point(p):
+			continue
+		# 네 변 후보(바깥으로 SIZE + GAP 떨어진 촉 자리) 중 Goal에서 가장 가깝고, 화면 안이며, 다른 가림 사각형 밖인 것.
+		var out := r.grow(COVER_GAP)
+		var cands := [
+			[Vector2(p.x, out.position.y), Vector2.DOWN],
+			[Vector2(p.x, out.end.y), Vector2.UP],
+			[Vector2(out.position.x, p.y), Vector2.RIGHT],
+			[Vector2(out.end.x, p.y), Vector2.LEFT],
+		]
+		cands.sort_custom(func(a, b) -> bool: return (a[0] as Vector2).distance_to(p) < (b[0] as Vector2).distance_to(p))
+		for cand in cands:
+			var tip: Vector2 = cand[0]
+			var dir: Vector2 = cand[1]
+			var tail := tip - dir * (SIZE + 22.0)
+			if not screen.grow(-4.0).has_point(tail) or not screen.grow(-4.0).has_point(tip):
+				continue
+			var blocked := false
+			for o in rects:
+				if o != r and (o.has_point(tip) or o.has_point(tail)):
+					blocked = true
+					break
+			if blocked:
+				continue
+			_tip = tip
+			_dir = dir
+			showing = true
+			covered = true
+			return
+		return
+
+
+func _stage() -> Node:
+	# GoalArrowLayer는 스테이지 직속 자식이다.
+	var layer := get_parent()
+	return layer.get_parent() if layer else null
 
 
 func _draw() -> void:
