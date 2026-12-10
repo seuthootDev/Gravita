@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96l Stage 25 피날레 — 자기장 행성 쌍 4줄
+**다음 태스크:** T96m Stage 30 피날레 — 웜홀 + 자기장 행성
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -123,7 +123,7 @@
 - [x] T96i. Stage 15 피날레 — 반사판 6~7개 (옛 Goal 자리 = 진입 원 r 44, 평행 반사판 7장 통로(축 28.8°, 폭 92), 맵 폭 1680, Goal (1523,478), 입력 없이 Goal 95.6%(기본 길 100%·별 길 61%), 새 WIN 0·새 끝없음 0, 해법 판 9번, 탈출 길 없음) — 2026-12-10
 - [x] T96j. 서리·열 상쇄 규칙 (엔진, 모든 스테이지) + 김 그림 🔍 (서리 + 화염 열 영역 동시 = 감속 없음·열 그대로(요정은 대상 아님) · `SteamVeil` 김 · sim25 `steam_f` · 테스트 `T96j_Steam` WIN@283(규칙 없으면 HEAT) · 1~55 겹침 0 → 결과 변화 0) — 2026-12-10
 - [x] T96k. Stage 20 피날레 — 화염·얼음 김 홈통 (옛 Goal 자리 웜홀 입구(판정 26 = 옛 Goal) → 넓힌 맵(1760) 출구 → 판 4장으로 닫힌 홈통 밖 S 화염·얼음 4쌍 좌우 번갈아 = 홈통 전체가 김, Goal (1480,88), 입력 없이 Goal 100%(기본 63·늦은 47·별 23), 새 WIN 0·새 끝없음 0, 탈출 길 없음, sim26 · `SteamVeil` z −1 + 덩이 자리 겹침 건너뛰기) — 2026-12-10
-- [ ] T96l. Stage 25 피날레 — 자기장 행성 쌍 4줄
+- [x] T96l. Stage 25 피날레 — 자기장 행성 쌍 4줄 (옛 Goal 자리 웜홀 입구(판정 26) → 넓힌 맵(1920) 오른쪽 아래 출구 (1290,510) → S 자기장 행성 4쌍 반대 회전(위 +1·아래 −1, 축 −25°) → Goal (1834,256), 입력 없이 Goal 99.9%(1041/1042, 별 338/338), 새 WIN 0·새 끝없음 0, 탈출 길 없음) — 2026-12-11
 - [ ] T96m. Stage 30 피날레 — 웜홀 + 자기장 행성
 - [ ] T96n. Stage 35 피날레 — 태양 + 붉은 요정 + 웜홀
 - [ ] T96o. Stage 40 피날레 — 은하수 길 5~6개 + 급유 + 탈출 길(황도 12궁 첫 자리)
@@ -139,15 +139,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96k(이번):** Stage 20 피날레 = 옛 Goal 웜홀(판정 26) → 닫힌 반사판 홈통 + S 화염·얼음 4쌍(김 길). 수치·대안 `docs/stages/stage20.md` T96k 절. 시뮬 **sim26**(= sim25 + 웜홀 끝점별 반경 `r`), 도구 `t96k.py [ent|check|harness]`·`t96k_chute.py`(홈통 생성기 + `puzzle_check`)·`t96k_exp.py`.
-- **T96l(다음):** Stage 25 피날레 — 자기장 행성 쌍 4줄로 빠르게. 탐색은 sim26(웜홀 안 쓰면 sim25와 같음). 먼저 `ent`로 진입 방향·속력 분포를 갈래별로 잰다(Stage 20은 두 갈래가 145° 달랐다).
-- **배운 것:** 두 인력 사이 가운데 길은 안장점이라 ±3°만 어긋나도 충돌 → 진입이 넓게 퍼지면 판(벽)이나 웜홀 재정렬이 필요. 옛 Goal이 맵 끝에 있고 진입이 갈리면 "웜홀 입구(판정 26) → 넓힌 맵 무대"가 빠르다. 판정 22면 옛 Goal 테두리만 스친 진입(Stage 20에선 19%)을 놓친다.
-- **새 피날레 만드는 법(T96h·T96i·T96k):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim으로 돌려 진입 원소의 추진을 진입에서 잘라(`B = min(B, 옛 fr)`) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표에서 새 WIN 0 + 새 끝없음 0**(4000프레임). 빗나간 길이 무대 중력에 감겨 옛 입구로 돌아올 수 있다 → 무대 자리를 ±80 흔들어 이웃까지 0인 곳.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` → `xargs -P 3 -n 1 sh one.sh < list.txt`(stage1~55 약 1분, objects 약 70초). 진입 하네스 = 같은 틀에서 `_run(path, false, {"thrust": [a, b], "launch_frame": 30})`를 JSON 목록만큼(110개 약 85초). 끝나면 `_tmp` 지운다.
+- **T96l(이번):** Stage 25 피날레 = 옛 Goal 웜홀(판정 26) → 오른쪽 아래 출구 → S 자기장 행성 4쌍 반대 회전 길 → Goal. 수치·대안 `docs/stages/stage25.md` T96l 절. 도구 `t96l.py [ent|wide|check|harness <json> [n]]`·`t96l_lane.py <seed> <개수>`(쌍 길 생성기 `lane()` + `puzzle_check`). 시뮬 sim26 그대로.
+- **T96m(다음):** Stage 30 피날레 — 웜홀 + 자기장 행성. 먼저 `ent`(진입 분포)와 `wide`(맵만 넓혔을 때 빗나간 길이 가는 곳)부터. 자기장 쌍 길은 `t96l_lane.lane()`을 옛 배치만 바꿔 다시 쓸 수 있다.
+- **배운 것:** 반대 회전 자기장 쌍(진행 방향 왼쪽 +1·오른쪽 −1)은 판 없이도 길잡이가 된다(한쪽 영역만 들면 가운데로 꺾임). 진입 방향이 ±8° 안이면 탐색 상위가 100% 근처. 맵을 넓힐 땐 `wide`로 빗나간 길 지도를 보고 비어 있는 쪽에 무대를 둔다(여기선 오른쪽 아래).
+- **새 피날레 만드는 법(T96h~T96l):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim으로 돌려 진입 원소의 추진을 진입에서 잘라(`B = min(B, 옛 fr)`) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표에서 새 WIN 0 + 새 끝없음 0**(4000프레임). 무대 자리를 ±30~40 흔들어 이웃까지 0인 곳.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` → `xargs -P 3 -n 1 sh one.sh < list.txt`. **실측(T96l): 3병렬로 스테이지 약 15개가 4분** → 1~25·26~41·42~55 세 번에 나눠 `timeout 290`. objects 한 번은 5분을 넘긴다(TIMEOUT 7200 테스트 ×2) — 엔진을 바꾼 바퀴만 백그라운드로. 진입 하네스(`_run(path,false,{"thrust":[a,b],"launch_frame":30})`)는 1개 약 8초 → 표본 30개쯤.
+- **주의:** Godot `_console.exe`는 실제 exe를 띄우는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터(가장 큰 메모리) 말고 남은 것을 `taskkill //F //PID`.
 - **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= AT`에서 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`, 실행 후 약 14초 기다려 찍는다.
-- **줄 끝:** docs/*.md는 대개 CRLF(stage20.md 등 일부 LF — 원래대로 둔다), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
-- **GIMMICKS PNG:** 헤드리스 `--script`로 `Image.load_svg_from_string(svg, 56/높이)` → `save_png`(T96j).
-- **FlowRunner는 에디터에서만**(약 3분, T96g~T96k는 안 돌림). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **줄 끝:** docs/*.md는 대개 CRLF(stage20·25.md 등 일부 LF — 원래대로 둔다), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
+- **FlowRunner는 에디터에서만**(약 3분, T96g~T96l은 안 돌림). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 

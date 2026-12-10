@@ -18,7 +18,7 @@
 | 2 | 13·15 | 충전 정거장 | 지나가면 연료 보충(한 판 한 번) | `ChargeStation` | ![charger](gimmicks/space_charger.png) [화면](screenshots/T23-charger-before.png) |
 | 3 | 16~20 | 얼음(서리) 행성 | 서리 영역 안에서 감속. **열 영역과 겹친 곳은 상쇄**(T96j: 감속 없음·열 그대로, 김 그림 ![steam](gimmicks/effects_steam.png) [화면](screenshots/T96j-steam.png) · [Stage 20 피날레 김 홈통](screenshots/T96k-stage20-finale.png)) | `Planet_Frost` | ![frost](gimmicks/planets_frost.png) [화면](screenshots/T30-ice.png) |
 | 3 | 17~20 | 화염 행성 | 열 영역 안에서 열 게이지가 차고, 가득 차면 폭발. 서리 영역과 겹친 곳은 상쇄(열 그대로, T96j) | `Planet_Blaze` | ![blaze](gimmicks/planets_blaze.png) [화면](screenshots/T30-abilities.png) |
-| 4 | 21~25 | 자기장 행성 | 영역 안에서 속력은 그대로, 방향만 돌림(시계/반시계) | `Planet_Magnet` | ![magnet](gimmicks/planets_magnet.png) [화면](screenshots/T42-magnet.png) |
+| 4 | 21~25 | 자기장 행성 | 영역 안에서 속력은 그대로, 방향만 돌림(시계/반시계). 반대 회전 쌍을 길 양옆에 두면 길잡이(한쪽 영역만 들면 가운데로 꺾임, 가운데는 상쇄 — Stage 25 피날레, T96l) | `Planet_Magnet` | ![magnet](gimmicks/planets_magnet.png) [화면](screenshots/T42-magnet.png) |
 | 4 | 23~25 | 가스 구름 | 안에 있는 동안 우주선이 안 보임 | `GasCloud` | ![gas_cloud](gimmicks/space_gas_cloud.png) [화면](screenshots/T42-cloud.png) |
 | 5 | 26~30 | (새 기믹 없음, 조합 단원) | — | — | — |
 | 6 | 31~35 | 태양 | 센 중력 + 코로나(닿으면 실패), 플레어 때 코로나가 커짐 | `Sun` | ![sun](gimmicks/space_sun.png) [플레어](screenshots/T58-sun-flare.png) |
@@ -31,7 +31,7 @@
 | 9 | 46~50 | 블루 제트 행성 | 짧은 가속 빔(지나가면 빔 방향으로 밀림) | `Planet_JetBlue` | ![jet_blue](gimmicks/planets_jet_blue.png) [화면](screenshots/T80-jets.png) |
 | 9 | 47~50 | 자이언트 제트 행성 | 영향권 끝까지 닿는 주기 위험 빔(1초 전 예고) | `Planet_JetGiant` | ![jet_giant](gimmicks/planets_jet_giant.png) [예고](screenshots/T80-jets-warn.png) |
 | 9 | 48~50 | TGF 행성 | 섬광 때 영역 안이면 추진 1초 잠김 | `Planet_JetTgf` | ![jet_tgf](gimmicks/planets_jet_tgf.png) [잠김](screenshots/T83-stage48-lock.png) |
-| 9 | 50~ | 피날레 구간 | 손 안 대도 굴러가게 줄지어 놓인 평소 기믹을 진짜 물리로 타고 Goal까지(입력·실패 평소대로, 진입은 속도 상한만 풀기, T96g) | `FinaleZone` | (코드) [50 제트](screenshots/T96g-stage50-finale.png) [55 자기장 행성 쌍](screenshots/T96g-stage55-finale.png) |
+| 9 | 50~ | 피날레 구간 | 손 안 대도 굴러가게 줄지어 놓인 평소 기믹을 진짜 물리로 타고 Goal까지(입력·실패 평소대로, 진입은 속도 상한만 풀기, T96g) | `FinaleZone` | (코드) [50 제트](screenshots/T96g-stage50-finale.png) [55 자기장 행성 쌍](screenshots/T96g-stage55-finale.png) [25 자기장 쌍 길](screenshots/T96l-stage25-finale.png) |
 | 10 | 51~55 | 마그네타(SGR) | 작고 아주 센 자기장(크게 꺾임) + 5초마다 퍼지는 위험 링 | `Planet_Magnetar` | ![magnetar](gimmicks/planets_magnetar.png) [화면](screenshots/T91-magnetar.png) [링 예고](screenshots/T91-magnetar-warn.png) |
 | 11 | 56~60 | 중력 렌즈 | 렌즈(타원) 안에서 우주선 그림만 고리 위 화살표만큼 옮겨 보임(경계 20px 보간). 물리·판정은 실제 자리, 결과 패널에 실제 궤적 | `GravLens` | (코드 그림) [비행](screenshots/T97-grav-lens-flight.png) [예시 점선](screenshots/T97-grav-lens-preview.png) [결과 궤적](screenshots/T97-grav-lens.png) |
 
