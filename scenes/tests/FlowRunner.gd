@@ -138,6 +138,8 @@ func _check_unit_rewards() -> void:
 		"gravity_off": 1})
 	_check("rewards: stage50 ability_off2 up1 off1 (T86)", GameState.unit_reward("stage50") == {"ability_off": 2, "gravity_up": 1,
 		"gravity_off": 1})
+	_check("rewards: stage55 down2 up1 ability_off1 (T96)", GameState.unit_reward("stage55") == {"gravity_down": 2, "gravity_up": 1,
+		"ability_off": 1})
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 
