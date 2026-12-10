@@ -16,6 +16,7 @@
 | `docs/PROGRESS.md` | 상태, 다음 태스크, HANDOFF, BACKLOG | 매 바퀴 |
 | `docs/PLAN.md` | 전체 목표, 게임 규칙, 태스크 T0~T9 | 거의 고정 |
 | `docs/ARCHITECTURE.md` | 코드 구조와 규약 | 규약이 바뀔 때 |
+| `docs/GIMMICKS.md` | 기믹 이름 사전: 구현됨·계획됨·강화판 후보·보기 요소·버림 | 기믹이 늘거나 바뀔 때 |
 | `docs/ASSETS.md` | SVG 아트 가이드, 필수 에셋 목록 | 에셋 규약이 바뀔 때 |
 | `docs/tasks/`, `docs/stages/` | 태스크별 설계와 구현 결과 | 해당 태스크 |
 | `loop/checks.sh` | 기계 검사 (`bash loop/checks.sh`) | 반복된 실수가 생길 때 |
