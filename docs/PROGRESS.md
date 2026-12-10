@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96o Stage 40 피날레 — 은하수 길 5~6개 + 급유 + 탈출 길(황도 12궁 첫 자리)
+**다음 태스크:** T96p Stage 45 피날레 — 바람 띠 3개 일직선 + 급유
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -126,7 +126,7 @@
 - [x] T96l. Stage 25 피날레 — 자기장 행성 쌍 4줄 (옛 Goal 자리 웜홀 입구(판정 26) → 넓힌 맵(1920) 오른쪽 아래 출구 (1290,510) → S 자기장 행성 4쌍 반대 회전(위 +1·아래 −1, 축 −25°) → Goal (1834,256), 입력 없이 Goal 99.9%(1041/1042, 별 338/338), 새 WIN 0·새 끝없음 0, 탈출 길 없음) — 2026-12-11
 - [x] T96m. Stage 30 피날레 — 웜홀 릴레이 + 자기장 행성 쌍 (옛 Goal 자리 웜홀 입구(판정 26) → 넓힌 맵(2280) 오른쪽 출구 → S 자기장 쌍 2개 → 둘째 입구(판정 34) → 위 줄 출구 → 쌍 2개 → Goal (1685,338), 두 줄 나란히 140°, 입력 없이 Goal 97.5%(2422/2483, 별 347/350), 새 WIN 0·새 끝없음 0, 탈출 길 없음, 상한 250 그대로) — 2026-12-11
 - [ ] T96n. Stage 35 피날레 — 태양 + 붉은 요정 + 웜홀 (WIP 2026-12-11: 요정 새총 + 웜홀 둘 96.8%, 태양은 장식 — 태양을 길에 넣으면 90% 못 넘음) ⏸ 사람 결정 대기
-- [ ] T96o. Stage 40 피날레 — 은하수 길 5~6개 + 급유 + 탈출 길(황도 12궁 첫 자리)
+- [x] T96o. Stage 40 피날레 — 은하수 길 사슬 + 급유 + 탈출 길 (옛 Goal 웜홀(판정 26) → 넓힌 맵(2400) → 은하수 길 4개 + 충전 정거장 3개 지그재그 → Small 행성 굽이 → Goal (2183,508), 피날레 상한 170(진입 속도를 하나로), 입력 없이 Goal 100%(지름길 진입 포함), 새 WIN 0·새 끝없음 0, 탈출 = 굽이에서 밀기 → 숨은 장소 (2340,550)) — 2026-12-11
 - [ ] T96p. Stage 45 피날레 — 바람 띠 3개 일직선 + 급유
 - [ ] T98. Stage 56 — 렌즈 입문(손 떼기) + 반사판
 - [ ] T99. Stage 57 — 렌즈 속 밀기 시작 + 화염 행성
@@ -139,15 +139,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96n(이번, ⏸):** Stage 35 피날레 WIP 씬 커밋(옛 Goal 웜홀 → 출구 → 요정 새총 고리 → 모으는 웜홀(판정 34) → Goal, 맵 2000, 입력 없이 96.8%, 퍼즐 그대로·리플레이 1~55 WIN). 하지만 **태양을 지워도 같다**(장식) → 사람 결정 대기. 해 본 것·이유는 `docs/stages/stage35.md` "T96n 피날레 결과". 도구 `t96n.py`(진입·`drift_rows`)·`t96n_chk.py`(Goal 비율·퍼즐)·`t96n_r.py`/`t96n_r2.py`(흔들기, 환경 변수 `T96N_TURN`·`T96N_DRIFT`·`T96N_PEN`·`T96N_W`)·`t96n_fin.py`(최종)·`t96n_sun.py`.
-- **T96o(다음):** Stage 40 피날레 — 은하수 길 5~6개 + 급유 + 탈출 길(황도 12궁 첫 자리). 먼저 `t96n.py`처럼 진입 분포(방향·속도 퍼짐)와 `wide`, 그리고 **넓힌 쪽으로 흘러가는 옛 MAP_OUT 줄 수**(`drift_rows`)를 잰다. 은하수 길은 레일이라 속도·방향 퍼짐을 지워 줄 수 있다(태양·행성 스윙은 퍼짐을 키운다).
-- **배운 것(T96n):** ① 탐색 점수가 "돎 ≥ N°"만 보면 다른 천체가 대신 돌려도 통과한다 → **후보마다 기믹 하나씩 지워 Goal 비율이 떨어지는지(필수성) 먼저** 본 뒤 화면을 찍는다. ② 센 중력 스윙은 진입 퍼짐을 키운다(속도 190~364면 90% 어렵다). 피날레 상한으로 속도를 깎으면 태양 곁에서 에너지를 잃어 붙잡힌다. ③ 넓힌 맵의 새 WIN은 "흘러가는 옛 줄" 몇 백 개만 따로 돌려 빨리 잡는다(전체 표 7만 줄 대신).
-- **새 피날레 만드는 법(T96h~T96m):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim으로 돌려 진입 원소의 추진을 진입에서 잘라(두 번 밀기면 둘째도) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표에서 새 WIN 0 + 새 끝없음 0**(4000프레임). 무대 자리를 ±15~40 흔들어 이웃까지 0인 곳.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://…/q.tscn -- <id>`) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~55 약 65초). 진입 하네스는 `_run(path,false,{"thrust":[a,b,c,d],"launch_frame":0})` — **`_ready`를 직접 쓰면 `GameState.replay_mode = true`를 먼저**. `_tmp`는 마감 전에 지운다(gitignore 아님).
+- **T96o(이번, 완료):** Stage 40 피날레 = 옛 Goal 웜홀 → 은하수 길 4개 + 정거장 3개 → Small 행성 굽이 → Goal. 결과·대안은 `docs/stages/stage40.md` "T96o". 도구 `t96o*.py`(`t96o_fin.py check|sol|esc|harness`).
+- **T96p(다음):** Stage 45 피날레 — 바람 띠 3개 일직선 + 급유. 먼저 `t96o.py`처럼 옛 표·진입 분포(속도·방향)·`drift_rows`(넓힌 쪽으로 흘러가는 옛 실패 줄)를 잰다.
+- **배운 것(T96o):** ① **피날레 상한(`ride_max_speed`)을 모든 진입 속도 아래로 두면 진입이 한 속도로 모인다** → 길(방향·자리 모음)과 합치면 사슬 전체가 결정적(100%). 지름길(아이템) 진입 속도도 재서 그보다 낮게(40: 기본 193~313, 역중력 174 → 170). ② 중력 굽이의 탈출(밀면 덜 휨)은 굽이를 도는 동안 속도가 상한 아래로 떨어져야 먹힌다. ③ 넓힌 쪽 전체를 옛 실패 줄이 지나가면 빈 자리를 찾지 말고, 사슬 전체를 평행 이동·굽이 모양 무작위 탐색(`t96o_rs.py`, 후보당 흘러가는 줄만 0.2초)으로 새 WIN 0 자리를 고른다. Goal은 속도 거름(굽이) 바로 뒤에.
+- **새 피날레 만드는 법(T96h~T96o):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim으로 돌려 진입 원소의 추진을 진입에서 잘라(두 번 밀기면 둘째도) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표(지름길 표 포함)에서 새 WIN 0 + 새 끝없음 0**(4000프레임). 무대 자리를 ±10 흔들어 이웃까지 0인 곳.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://…/q.tscn -- <id>`) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~55 + objects 약 2분). 진입 하네스 `h.gd`: json 줄마다 `_run(path,false,{"thrust":[..],"launch_frame":L})`, **`GameState.replay_mode = true`를 먼저**. 엔진 프레임 = L + 시뮬 fr + 1. `_tmp`는 마감 전에 지운다(gitignore 아님).
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`.
-- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= AT`에서 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`, 실행 후 약 14초 기다려 찍는다.
-- **줄 끝:** docs/*.md는 대개 CRLF(stage20·25·30·35.md·PLAN 등 일부 LF — 원래대로 둔다), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
-- **FlowRunner는 에디터에서만**(약 3분, T96g~T96n은 안 돌림). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= AT`에서 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`. 게임은 실시간이라 AT/60초 뒤 찍는다(기다림은 `ping -n N 127.0.0.1`, `sleep` 막힘).
+- **줄 끝:** docs/*.md는 대개 CRLF(stage20·25·30·35·40.md·PLAN 등 일부 LF — 원래대로 둔다), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
+- **FlowRunner는 에디터에서만**(약 3분, T96g~T96o는 안 돌림). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T96n] Stage 35 피날레에 태양을 어떻게 넣을까 — (가) 지금 WIP에서 장식 태양을 빼고 "웜홀 → 붉은 요정 새총 → 웜홀 → Goal"로 확정(96.8%, 맵을 2080으로 넓혀 고리가 화면 안에 보이게, 흘러가는 줄 다시 확인) · (나) 태양 스윙을 넣고 90% 기준을 이 스테이지만 낮춤(새 WIN 0 지키면 약 60%) · (다) 다른 조합(예: 태양 대신 퍼즐의 고정 폭풍·웜홀 릴레이). **추천 (가)** — 태양은 퍼즐 본편(스침)에 이미 있고, 피날레에서 진짜로 길을 만드는 건 요정이다 — `docs/stages/stage35.md` "T96n 피날레 결과"
