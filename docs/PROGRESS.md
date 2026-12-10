@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T104 난이도 수치표 + 곡선 (Stage 1~60)
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** T105 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 (사람이 8차를 열면 — 지금은 `loop/STOP`)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -134,18 +134,19 @@
 - [x] T101. Stage 59 — 나오자마자 밀기 (웜홀 출구가 렌즈 안 → 출구 앞 자이언트 빔이 꺼질 때 출발(창 141/240) → 나오자마자(A 56~85, 렌즈 그림보다 먼저) 충분히 밀어 Medium 행성에 덜 끌려 Goal, 별 = 딱 닿을 만큼, 지름길 = 행성 중력 약화 11.9배) — 2026-12-11
 - [x] T102. Stage 60 — 일찍 조금만 (큰 맵 2850×900: FRB 파면·SGR 링 박자로 출발(900 중 636) → Large 행성 둘레 렌즈 안에서 일찍(≤ 0.95초) 조금만(길면 행성 충돌) 밀기 → 마그네타가 꺾어 은하수 길 입구 = 퍼즐 끝 → 꺾쇠 반사판 벽 통과 → 웜홀 2쌍 + 반사판 → 블루 제트 → Goal(입력 없이 99.8%) → 엔딩, 별 = 더 길게 밀어 크게 돌기, 지름길 = 마그네타 약화(방치 WIN), 보상 약화 2·제거 1·무효 1) — 2026-12-11
 - [x] T103. 7차 마감 QA 🔍 (리플레이 1~60 + objects 61줄 전부 true · 아이템 지름길 14개 WIN · FlowRunner `ok=true`(stage3 delay 1848도 PASS) · 피날레 50·55·60 엔진 하네스 길 탄 진입 모두 Goal(58/57/75) · 결함 0, 코드 변경 없음 · `docs/tasks/T103-qa.md` 사람 확인 목록) — 2026-12-11
-- [ ] T104. 난이도 수치표 + 곡선 (Stage 1~60) — 끝나면 `DONE` + `loop/STOP` (2026-12-10 INBOX)
+- [x] T104. 난이도 수치표 + 곡선 (Stage 1~60) (`docs/stages/difficulty.md` 60행 — 창 L·A·길이 폭·엔진 실측 연료·판단·별·지름길·맵·기믹 수, 곡선 = `tools/difficulty/curve.py`, 튀는 목록 고치지 않음, 갱신 규칙 PROMPT ④-8) — 2026-12-11
 - [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(T104 STOP 뒤 사람이 8차를 열면) (2026-12-10 INBOX)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T103(이번, 완료):** 7차 마감 QA. 리플레이 1~60 + objects 헤드리스(3병렬 2분 14초) 61줄 `DONE` 전부 true, FlowRunner(에디터 약 4분) `DONE ok=true`, 로그 에러 0, 스크린샷 4장. 결함 0, 코드 변경 없음. 결과·BACKLOG 분류·사람 확인 목록 = `docs/tasks/T103-qa.md`.
-- **T104(다음):** 난이도 수치표 + 곡선(PLAN T104 절). Stage 1~60 행: 출발 창 폭, 연료 사용률, 판단 횟수, 별 해법·폭, 아이템 지름길, 맵 크기, 섞은 기믹 수 → `docs/stages/difficulty.md` + 곡선 그림 + 튀는 목록(고치지 않음) + 갱신 규칙(ARCHITECTURE 또는 PROMPT). 값은 스테이지 문서·시뮬에서, 없으면 "없음" + 이유(추측 금지). 마감 = `DONE` + `loop/STOP`, T103-qa.md 끝 "난이도 표" 줄에 링크.
-- **배운 것(T103):** ① 피날레 하네스는 `finale_active`(문)만 보면 꺾쇠 벽에 튕기는 빗나간 진입까지 세어 60이 75%로 보인다 → **`ship.riding`(은하수 길 탑승) 기준**으로 세야 "퍼즐 WIN 진입"과 맞다. ② FlowRunner stage3 fps 의존 FAIL은 이번에 재현 안 됨.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/`(커밋 안 함, 마감 때 지움 — 없으면 다시 만듦) `q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn` + `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- <id>` | grep REPLAY) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 + objects). 피날레 하네스 `h.gd` = 자체 `_run2`로 매 프레임 `finale_active`·`ship.riding` 기록.
-- **화면 확인:** `_tmp/shot.gd`(루트 `PROCESS_MODE_ALWAYS`, `GameState.replay_mode = true` 뒤 스테이지 add_child(`PAUSABLE`), `stage.frame >= AT`에서 pause), 선택 화면 = `StageSelect.tscn` 인스턴스 + `set_page(n)`. `filesystem_manage(write_text)`는 게임 실행 중엔 거부 → stop 뒤 쓰기, 2~3초 뒤 `project_run(autosave=false)`. 기다림 `ping -n N 127.0.0.1`.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. `filesystem_manage(write_text)`는 내용을 통째로 덮으니 자리표시 문자열을 절대 넣지 말 것.
-- **줄 끝:** docs/*.md는 대개 CRLF(일부 LF — 원래대로), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
+- **T104(이번, 완료 → 상태 `DONE` + `loop/STOP`):** 난이도 수치표 `docs/stages/difficulty.md`(1~60, 빈칸 0 — 없는 값은 `없음 — 이유`) + 곡선 `difficulty-curve.svg/.png`(표에서 `python tools/difficulty/curve.py`로 그림) + 튀는 목록(고치지 않음) + 갱신 규칙(PROMPT ④-8, RULES 루프 운영). T103-qa 사람 확인 목록 끝에 링크. 코드 변경 없음.
+- **사람이 볼 것:** difficulty.md "튀는 스테이지" — 어려움 6·14·20·26(좁은 창)·별 바늘 13·15·22·25·27, 쉬움 = 방치 WIN 지름길 40·44·45·49·53·60(T88 ❓ ①), 51~53·55 넓은 출발 창, 54~59 쉬운 별, 60이 58·59보다 쉬움. 고를 것은 INBOX로.
+- **T105(다음, 사람이 8차를 열면):** PLAN T105 절(은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍).
+- **61~ 스테이지 마감마다:** difficulty.md에 행 추가(연료 = 마감 리플레이 `fuel_left` — **남은 비율**이라 사용률 = 1 − 값, 급유 스테이지는 ²·피날레 정거장이 채우면 문서 값 ¹). 10개마다 곡선 다시 그리기 + curve.py `units`에 단원 추가.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/`(커밋 안 함, 마감 때 지움) `q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn` + `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- <id>` | grep REPLAY) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 약 1분 14초).
+- **화면 확인:** `_tmp/shot.gd`(루트 `PROCESS_MODE_ALWAYS`, `GameState.replay_mode = true` 뒤 스테이지 add_child(`PAUSABLE`), `stage.frame >= AT`에서 pause). `filesystem_manage(write_text)`는 게임 실행 중엔 거부 → stop 뒤 쓰기. 기다림 `ping -n N 127.0.0.1`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 문서 그림 PNG 변환 = `cairosvg`(한글은 SVG `font-family`에 Malgun Gothic 필요).
+- **줄 끝:** docs/*.md는 대개 LF(일부 CRLF — 원래대로), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
 - Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
