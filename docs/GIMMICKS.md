@@ -31,7 +31,7 @@
 | 9 | 46~50 | 블루 제트 행성 | 짧은 가속 빔(지나가면 빔 방향으로 밀림) | `Planet_JetBlue` | ![jet_blue](gimmicks/planets_jet_blue.png) [화면](screenshots/T80-jets.png) |
 | 9 | 47~50 | 자이언트 제트 행성 | 영향권 끝까지 닿는 주기 위험 빔(1초 전 예고) | `Planet_JetGiant` | ![jet_giant](gimmicks/planets_jet_giant.png) [예고](screenshots/T80-jets-warn.png) |
 | 9 | 48~50 | TGF 행성 | 섬광 때 영역 안이면 추진 1초 잠김 | `Planet_JetTgf` | ![jet_tgf](gimmicks/planets_jet_tgf.png) [잠김](screenshots/T83-stage48-lock.png) |
-| 9 | 50~ | 피날레 구간 | 진입하면 입력·실패를 무시하고, 줄지어 놓인 기믹을 진짜 물리로 타고 Goal까지 | `FinaleZone` | (코드) [화면](screenshots/T86-stage50-finale-jets.png) |
+| 9 | 50~ | 피날레 구간 | 진입하면 입력·실패를 무시하고, 줄지어 놓인 기믹을 진짜 물리로 타고 Goal까지 | `FinaleZone` | (코드) [화면](screenshots/T86-stage50-finale-jets.png) [55 마그네타 쌍](screenshots/T96-stage55.png) |
 | 10 | 51~55 | 마그네타(SGR) | 작고 아주 센 자기장(크게 꺾임) + 5초마다 퍼지는 위험 링 | `Planet_Magnetar` | ![magnetar](gimmicks/planets_magnetar.png) [화면](screenshots/T91-magnetar.png) [링 예고](screenshots/T91-magnetar-warn.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
