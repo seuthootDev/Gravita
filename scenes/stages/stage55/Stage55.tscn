@@ -86,7 +86,7 @@ size = Vector2(200, 140)
 position = Vector2(1500, 372)
 radius = 72.0
 ride = true
-boosters = Array[NodePath]([NodePath("../FinMag1"), NodePath("../FinMag2"), NodePath("../FinMag3"), NodePath("../FinMag4")])
+finale_path = Array[NodePath]([NodePath("../FinMag1"), NodePath("../FinMag2"), NodePath("../FinMag3"), NodePath("../FinMag4")])
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(100, 780)

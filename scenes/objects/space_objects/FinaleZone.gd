@@ -30,7 +30,7 @@ const BOOST_WIN := 34.0  # 빔 지나는 점 앞뒤 이 거리(px) 안에서 가
 @export var show_gate := false
 ## 경로 모드(ride = false, T85)에서만: 경로가 지날 블루 제트 AbilityPlanet(지나는 순서대로). 빔 안에서 빨라진다.
 ## ride = true에서는 아무 동작도 없다(T96c 사람 결정: 피날레 기믹 = 평소 기믹. 옛 퍼즐 중 끄기·진입 때 켜기는 없앰).
-## 50·55 씬의 옛 목록은 T96d·T96e가 finale_path로 옮긴다.
+## 55 씬은 T96d에서 finale_path로 옮김. 50 씬의 옛 목록은 T96e가 옮긴다.
 @export var boosters: Array[NodePath] = []
 ## 피날레 길 기믹 목록(동작 없음, T96c). tools/mag_overlap.py(C13)가 읽어 자기장 겹침·개수에서 뺀다.
 ## 퍼즐 길에 닿는 기믹은 넣지 않는다(퍼즐 기믹). 이 기믹들도 출발 때부터 중력·능력·충돌이 평소대로 켜져 있다.
