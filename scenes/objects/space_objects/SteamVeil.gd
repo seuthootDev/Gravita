@@ -20,11 +20,14 @@ var fire  # AbilityPlanet(FIRE)
 var _t := 0.0
 var _pts: Array[Vector2] = []
 var _size := 20.0
+## attach_all이 넘기는 스테이지 공유 목록: 앞 김들이 이미 쓴 덩이 자리(T96k — 쌍이 여럿 겹치면 같은 자리에 쌓여 하얀 덩어리가 됐다).
+var taken: Array[Vector2] = []
 
 
 ## 겹치는 얼음·화염 쌍마다 김 하나. 그룹은 자식 _ready에서 들어가므로 StageBase._ready에서 부른다.
 static func attach_all(stage: Node) -> void:
 	var planets := stage.get_tree().get_nodes_in_group("ability_planet")  # AbilityPlanet.GROUP (class_name 없음)
+	var shared: Array[Vector2] = []
 	for a in planets:
 		if not a.has_method("is_ice") or not a.is_ice():
 			continue
@@ -36,11 +39,12 @@ static func attach_all(stage: Node) -> void:
 				v.name = "Steam_%s_%s" % [a.name, b.name]
 				v.ice = a
 				v.fire = b
+				v.taken = shared
 				stage.add_child(v)
 
 
 func _ready() -> void:
-	z_index = 2
+	z_index = -1  # 우주선·행성·판 아래(T96k: 김 길 안을 지나는 우주선이 가려졌다), 배경 위
 	add_to_group("sim_mover")
 	_build()
 
@@ -59,13 +63,22 @@ func _build() -> void:
 	var all: Array[Vector2] = []
 	for i in CANDIDATES:
 		var p := c0 + Vector2.RIGHT.rotated(i * 2.39996) * r0 * sqrt((i + 0.5) / CANDIDATES)
-		if p.distance_to(ci) < ri - margin and p.distance_to(cf) < rf - margin:
+		if p.distance_to(ci) < ri - margin and p.distance_to(cf) < rf - margin and not _near_taken(p):
 			all.append(p)
 	var step := maxf(1.0, float(all.size()) / MAX_PUFFS)  # 렌즈 전체에 고르게
 	var k := 0.0
 	while int(k) < all.size():
 		_pts.append(all[int(k)])
 		k += step
+	taken.append_array(_pts)
+
+
+## 다른 김이 이미 덩이를 둔 자리(덩이 크기 0.8배 안)는 건너뛴다.
+func _near_taken(p: Vector2) -> bool:
+	for q in taken:
+		if p.distance_to(q) < _size * 0.8:
+			return true
+	return false
 
 
 func sim_tick(t: float) -> void:
