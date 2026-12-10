@@ -29,3 +29,10 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'sol':
     fr0 = r0['fr'][w]
     for d in (0, 20, 40, 60, 90):
         q = K.run(lay, C, maxf=K.LF+3000, A3=fr0 + d, B3=fr0 + d + 200); print('burn at +%d' % d, {K.NAMES[int(k)]: int(v) for k, v in zip(*np.unique(q['res'], return_counts=True))})
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'harness':
+    import json
+    lay = Rl.relay(**FIN); q = K.run(lay, C, maxf=K.LF+3000)
+    idx = np.random.default_rng(0).choice(len(C), int(sys.argv[3]), replace=False)
+    out = [dict(thrust=[int(v) for v in (C[i] if C[i][3] > 0 else C[i][:2])], res=K.NAMES[int(q['res'][i])], fr=int(q['fr'][i]), star=bool(q['got'][i])) for i in sorted(idx)]
+    json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})
