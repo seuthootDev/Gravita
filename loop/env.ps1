@@ -47,5 +47,6 @@ $LoopCoolC            = 75
 $LoopTempPollSeconds  = 1
 
 # Numba threads for stage_sim (sim23/sim24), exported as NUMBA_NUM_THREADS to every round.
-# 2026-12-10 (human): 8 -> 4 after two power-offs during 8-thread sim23 runs.
-$LoopNumbaThreads     = 4
+# 2026-12-10 (human): 8 -> 4 after two power-offs during 8-thread sim23 runs (boost on).
+# 2026-12-10 21:50 (human): back to 8 now that boost is off (8 threads peaked at 77 C).
+$LoopNumbaThreads     = 8
