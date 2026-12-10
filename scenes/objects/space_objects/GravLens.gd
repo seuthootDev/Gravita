@@ -77,7 +77,7 @@ func _ellipse(k: float) -> PackedVector2Array:
 	return pts
 
 
-## 화살표·예시 길 방향: shift에 수직, 화면 위쪽(없으면 오른쪽) 쪽.
+## 예시 길 방향: shift에 수직, 화면 위쪽(없으면 오른쪽) 쪽.
 func _side_dir(s_local: Vector2) -> Vector2:
 	if s_local.length_squared() < 1e-6:
 		return Vector2.UP
@@ -108,11 +108,11 @@ func _draw() -> void:
 		_draw_preview(s, d)
 	if s.length_squared() < 1.0:
 		return
-	# 고리 위 화살표: 꼬리(빈 원) = 실제 자리, 머리 = 보이는 자리. 길이 = |shift|.
-	var p := _on_ring(d)
-	var a := p - s * 0.5
-	var b := p + s * 0.5
+	# 고리 위 화살표: 꼬리(빈 원)를 shift 반대쪽 고리에 두고 안쪽으로. 꼬리 = 실제 자리, 머리 = 보이는 자리, 길이 = |shift|.
+	# (예시 점선은 shift에 수직인 지름이라 화살표와 겹치지 않는다. |shift| < 반축이어야 고리 안에 머문다.)
 	var u := s.normalized()
+	var a := _on_ring(-u)
+	var b := a + s
 	draw_line(a, b - u * 9.0, Color(C_ARROW, 0.95), 3.0, true)
 	draw_colored_polygon(PackedVector2Array([b, b - u * 12.0 + u.orthogonal() * 7.0, b - u * 12.0 - u.orthogonal() * 7.0]), C_ARROW)
 	draw_arc(a, 4.5, 0.0, TAU, 20, Color(C_ARROW, 0.95), 2.0, true)
@@ -128,10 +128,14 @@ func _draw_preview(s: Vector2, d: Vector2) -> void:
 		var q := d * lerpf(-reach, reach, float(i) / n)
 		real.append(q)
 		seen.append(q + s * _weight_local(q))
-	_dashed(real, Color(C_REAL, 0.55))
-	_dashed(seen, Color(C_ARROW, 0.8))
+	_dashed(real, Color(C_REAL, 0.55), real)
+	_dashed(seen, Color(C_ARROW, 0.85), real)
 
 
-func _dashed(pts: PackedVector2Array, c: Color) -> void:
+## 점선. skip과 같은 구간(어긋나지 않은 곳)은 건너뛴다 — 보이는 길은 렌즈 안에서만 그린다(자기 자신을 넘기면 다 그림).
+func _dashed(pts: PackedVector2Array, c: Color, skip: PackedVector2Array) -> void:
+	var own := pts == skip
 	for i in range(0, pts.size() - 1, 2):
+		if not own and pts[i] == skip[i] and pts[i + 1] == skip[i + 1]:
+			continue
 		draw_line(pts[i], pts[i + 1], c, 2.0, true)

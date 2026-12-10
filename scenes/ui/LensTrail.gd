@@ -15,6 +15,16 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
+## 결과 패널을 둘 쪽: 렌즈들(화면 좌표) 평균이 화면 왼쪽 반이면 +1(오른쪽), 아니면 −1(왼쪽).
+func panel_side() -> int:
+	var xf := get_viewport().get_canvas_transform()
+	var sx := 0.0
+	for l in stage._lenses:
+		sx += (xf * l.global_position).x
+	sx /= maxf(1.0, stage._lenses.size())
+	return 1 if sx < get_viewport().get_visible_rect().size.x * 0.5 else -1
+
+
 func _process(_delta: float) -> void:
 	queue_redraw()
 
