@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96i Stage 15 피날레 — 반사판 6~7개
+**다음 태스크:** T96j 서리·열 상쇄 규칙 (엔진, 모든 스테이지) + 김 그림 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -120,7 +120,7 @@
 - [x] T106. 시뮬 가속 (numba `sim23`: sim22와 비트까지 같음(`t106 eq` 약 22만 원소 차이 0), 실제 탐색 `t96d sum` 39.1→2.1초 ×19 · 피날레 check ×53, 기본 8스레드 한 프로세스) — 2026-12-10
 - [x] T96g. 피날레 규칙 바꿈 🔍 (엔진: 입력·실패 받음, Goal에서만 WIN, 진입 = 속도 상한만 · sim24 · 입력 없이 Goal 50 93.6%(길 입구 옮김)·55 94.5%(무대 = 자기장 행성 쌍 둘)) — 2026-12-10
 - [x] T96h. Stage 10 피날레 — 웜홀 5~6개 연속 (옛 Goal 자리 = 첫 입구 + 진입 원 r 44, 웜홀 5쌍 물결(퍼즐 파랑 쌍까지 6번), 맵 폭 1840, Goal (1689,239), 입력 없이 Goal 99.94%, 새 WIN 0·끝없는 고리 0, 탈출 길 없음) — 2026-12-10
-- [ ] T96i. Stage 15 피날레 — 반사판 6~7개
+- [x] T96i. Stage 15 피날레 — 반사판 6~7개 (옛 Goal 자리 = 진입 원 r 44, 평행 반사판 7장 통로(축 28.8°, 폭 92), 맵 폭 1680, Goal (1523,478), 입력 없이 Goal 95.6%(기본 길 100%·별 길 61%), 새 WIN 0·새 끝없음 0, 해법 판 9번, 탈출 길 없음) — 2026-12-10
 - [ ] T96j. 서리·열 상쇄 규칙 (엔진, 모든 스테이지) + 김 그림 🔍
 - [ ] T96k. Stage 20 피날레 — 화염·얼음 겹친 길 (T96j 필요)
 - [ ] T96l. Stage 25 피날레 — 자기장 행성 쌍 4줄
@@ -139,15 +139,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96h(이번):** Stage 10 피날레 = 옛 Goal 자리에 첫 웜홀 + `FinaleZone`(r 44 = 옛 Goal 판정, `ride_max_speed` 410 = 상한 그대로 → 시뮬은 "Goal만 옮긴 배치"와 같아 lag 시뮬도 됨). 웜홀 5쌍 물결 → Goal. 리플레이 314(옛 228). `tools/stage_sim/t96h.py [ent|check]`·`t96h_search.py <seed> <수>`·`t96h_plot.py`. 수치·리뷰 `docs/stages/stage10.md` 끝 절.
-- **새 피날레 만드는 법(T96i~):** 무대 기믹은 퍼즐 길 영향권 밖, `finale_path`에 넣음. 퍼즐 표를 sim24로 돌려 피날레 진입 원소의 추진을 진입에서 잘라(`t96g.cut_at_entry`, 피날레 없이 옛 Goal = 진입이면 `B = min(B, 옛 fr)`) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표에서 새 WIN 0 + 끝없는 결과(res 0) 0**. 해법 셋 남은 연료로 진입 뒤 밀어 보는 걸로 탈출 길 한 줄(PLAN 수집품 자리 후보).
-- **빠른 거름(T96h):** 닿아야만 작용하는 무대(웜홀·반사판)는 "옛 비WIN 입력 중 무대 쪽까지 가는 것"(`t96h.candidates`, 맵 넓혀 x > 기준)만 돌리면 탐색이 빠르다. 맵을 넓히면 옛 맵 밖 길이 무대로 계속 날아간다 — 그 길이 무대를 타고 Goal에 가면 새 WIN.
-- **T96i 주의(Stage 15 반사판):** 반사판은 양면·각도 보존이 아니라 반사라 웜홀처럼 위치가 다시 맞춰지지 않는다 → 진입 방향 퍼짐이 판마다 쌓인다. 먼저 `t96h.entry_states` 방식으로 옛 Goal 도착 방향·속력 퍼짐을 재고, 판 간격을 짧게. 15는 급유(정거장)도 있어 진입 연료가 다양.
-- **무대 교훈:** 시각에 따라 실패하는 기믹(SGR 링)은 진입 시각이 퍼져 비율이 반토막 → 링 없는 기믹으로. 실패가 문 바로 뒤에 몰리면 **피날레 길 입구 자리**를 먼저 옮겨 본다(50).
-- **56(T98) 할 일 메모:** 입문 스테이지는 렌즈 `preview = true`. `|shift|` < 반축, 렌즈끼리 안 겹침. 판단 폭 보조 지표 = "보인 자리 기준으로 반응해도 WIN인가". 지름길 셈(7차): 58·59·60이 모두 지름길이어야 "6자리 중 5개".
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 3 -n 1 sh one.sh < list.txt`(stage1~55 + objects, 약 2분). **진입 상태 하네스:** 같은 틀에서 `_ready`가 `GameState.replay_mode = true`(빠뜨리면 출발 안 해 TIMEOUT) 뒤 `_run(path, false, {"thrust": [a, b], "launch_frame": 0})`를 목록대로. GDScript는 `_run` 결과를 `var r: Dictionary`로 받는다(추론 불가 파스 에러). 끝나면 `_tmp` 지운다.
-- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= AT`에서 `get_tree().paused = true`. 첫 스크린샷이 검게 나오면 몇 초 뒤 다시 찍는다. 새 파일은 `filesystem_manage(write_text)`.
-- **FlowRunner는 에디터에서만**(약 3분, T96g·T96h는 안 돌림 — 피날레 WIN이 평소 `win()` 길). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **T96i(이번):** Stage 15 피날레 = 옛 Goal (1008,168)에 `FinaleZone`(r 44, `ride_max_speed` 410 = 상한 그대로 → 시뮬은 "Goal만 옮긴 배치"). 평행 반사판 7장 통로 → Goal (1523,478). 리플레이 556/605(옛 250/252). `tools/stage_sim/t96i.py [ent|check|harness <json>]`·`t96i_search2.py <seed> <초> [phi_lo phi_hi]`(`NS_MIN` 환경변수)·`t96i_refine2.py`. 수치·리뷰 `docs/stages/stage15.md` 끝 두 절.
+- **알려진 약점:** 별 길 진입 39%가 피날레에서 실패(기본 길 100%). 빗나간 길과 같은 자리라 퍼즐 그대로는 못 고침 — BACKLOG [T96i].
+- **새 피날레 만드는 법(T96k~):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim24로 돌려 피날레 진입 원소의 추진을 진입에서 잘라(`B = min(B, 옛 fr)`) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표에서 새 WIN 0 + 새 끝없는 결과(res 0) 0**(옛 궤도 갇힘은 그대로 둠). 해법 셋·꾹이 WIN인지 탐색 거름에 넣는다(T96i: 첫 후보가 별 해법을 맵 밖으로 보냄). **진입 방향을 길별(기본·별)로 나눠 재고**, 별 길 비율도 따로 적는다.
+- **빠른 거름:** 닿아야만 작용하는 무대(웜홀·반사판)는 옛 비WIN 중 무대 쪽까지 가는 입력(`candidates`)만 돌린다. sim은 한 프로세스씩(③-16 — 두 탐색을 동시에 띄우지 말 것).
+- **T96j(다음, 엔진):** PLAN T96j 줄 — 서리·열 영역이 겹치면 둘 다 효과 없음 + 김 그림(새 SVG → 에셋 선택 대기). 16·18·19·20·29 겹침 검사, 리플레이가 바뀌면 배치만 조금 또는 ③-9. 시뮬도 같은 규칙(새 sim25, sim24는 그대로), GIMMICKS·RULES 한 줄.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 3 -n 1 sh one.sh < list.txt`(stage1~55 + objects, 약 2분). **진입 상태 하네스:** 같은 틀에서 `_ready`가 `GameState.replay_mode = true` 뒤 `_run(path, false, {"thrust": [a, b], "launch_frame": 30})`를 JSON 목록대로(`var r: Dictionary`로 받음, 200개 약 70초). 끝나면 `_tmp` 지운다.
+- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= AT`에서 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`, 실행 후 약 14초 기다려 찍는다.
+- **파이썬으로 씬·문서를 쓸 때** `open(..., 'w')`는 Windows에서 CRLF가 된다 → `newline=''` 또는 바이트로 LF 유지.
+- **FlowRunner는 에디터에서만**(약 3분, T96g~T96i는 안 돌림 — 피날레 WIN이 평소 `win()` 길). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
@@ -161,6 +161,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T96i] Stage 15 피날레: 별 길 진입(57° 넘게 가파름)의 39%가 통로 입구 아래 벽 끝을 맞고 실패(행성·맵 밖·궤도). 받아 주는 턱 판은 옛 Goal을 왼쪽으로 빗나간 입력 1,594개를 새 WIN으로 만든다. 고치려면 퍼즐(별 자리 등)을 건드려야 함 → 사람 판단(별 먹고 피날레에서 실패하는 게 괜찮은지, 130 뒤 품질 점검 후보).
 - [T96] Stage 55 판단 ②는 "충분히 밀기"라 꾹(처음부터 끝까지 누름)도 WIN이다(52·53과 같은 약점). 출발 창은 꾹 기준 240/300(링). 별/WIN 0.46. 피날레 부스터 마그네타 넷과 바람 띠가 퍼즐 중에도 보인다(BACKLOG [T91] 질문과 같음 — 문 오른쪽이라 퍼즐 길과 안 겹침). T103 사람 확인 목록에 "정거장 들르기·급유 뒤 밀기가 읽히는지 · 꾹이 너무 쉬운지 · 별 난이도 · 피날레(마그네타 쌍 지그재그 약 3.4초) 느낌".
 - [T96] FlowRunner "stage3: launch one period later == launch at once"가 다시 FAIL(delay=1848 → MAP_OUT, 두 번째 실행 / 첫 실행 PASS). T48에서 고친 fps 의존([T22]·[T42]) 계열이 남아 있다 — T103에서 원인 조사.
 - [T95] Stage 54 별이 쉬운 편(별/WIN 0.46: 1.8초 이상 기다렸다 밀면 대부분 별). "기다리면 자석별이 끌어 올린다"는 다른 판단이라 그대로 둠. 지름길 없음(PLAN T95 줄). T103 사람 확인 목록에 "54 별 난이도 · 두 박자(초록 + 링)가 읽히는지 · 덜 밀면 링에 잡히는 게 이해되는지".

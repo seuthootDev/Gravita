@@ -93,3 +93,12 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'check':
     print('new WIN on whole table', int(((n['res'] == 1) & (o['r0']['res'] != 1)).sum()), 'star kept', int(((n['res'] == 1) & n['got']).sum()), '/', int(((o['r0']['res'] == 1) & o['r0']['got']).sum()))
     for nm, a, b in (('sol', 30, 138), ('star', 30, 133), ('idle', 0, 0), ('hold', 30, 2000), ('late', 150, 260), ('wait-hold', 198, 2000), ('l0', 0, 108)):
         r = S.run(lay, [a], [b], L=LF, maxf=3000); print(nm, NAMES[int(r['res'][0])], int(r['fr'][0]), bool(r['got'][0]), 'bounces', int(r['bounces'][0]), 'fuel', round(float(r['fuel'][0]), 2))
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'harness':
+    # 엔진 하네스 목록: 입력 없이(진입에서 추진 자름) 무작위 180 + 실패(끝없음 제외) 20 → JSON [{a,b,res,fr}]
+    import json
+    lay = fin_lay(); o = old_sets(); r0 = o['r0']; w = np.where(r0['res'] == 1)[0]; Bc = np.minimum(o['B'][w], r0['fr'][w])
+    cn = S.run(lay, o['A'][w], Bc, L=LF, maxf=LF+3000); rng = np.random.default_rng(0)
+    pick = list(rng.choice(np.where(cn['res'] != 0)[0], 180, replace=False)) + list(rng.choice(np.where((cn['res'] != 0) & (cn['res'] != 1))[0], 20, replace=False))
+    out = [dict(a=int(o['A'][w][i]), b=int(Bc[i]), res=NAMES[int(cn['res'][i])], fr=int(cn['fr'][i]), star=bool(r0['got'][w][i])) for i in pick]
+    json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})
