@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96j 서리·열 상쇄 규칙 (엔진, 모든 스테이지) + 김 그림 🔍
+**다음 태스크:** T96k Stage 20 피날레 — 화염·얼음 겹친 길
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -121,7 +121,7 @@
 - [x] T96g. 피날레 규칙 바꿈 🔍 (엔진: 입력·실패 받음, Goal에서만 WIN, 진입 = 속도 상한만 · sim24 · 입력 없이 Goal 50 93.6%(길 입구 옮김)·55 94.5%(무대 = 자기장 행성 쌍 둘)) — 2026-12-10
 - [x] T96h. Stage 10 피날레 — 웜홀 5~6개 연속 (옛 Goal 자리 = 첫 입구 + 진입 원 r 44, 웜홀 5쌍 물결(퍼즐 파랑 쌍까지 6번), 맵 폭 1840, Goal (1689,239), 입력 없이 Goal 99.94%, 새 WIN 0·끝없는 고리 0, 탈출 길 없음) — 2026-12-10
 - [x] T96i. Stage 15 피날레 — 반사판 6~7개 (옛 Goal 자리 = 진입 원 r 44, 평행 반사판 7장 통로(축 28.8°, 폭 92), 맵 폭 1680, Goal (1523,478), 입력 없이 Goal 95.6%(기본 길 100%·별 길 61%), 새 WIN 0·새 끝없음 0, 해법 판 9번, 탈출 길 없음) — 2026-12-10
-- [ ] T96j. 서리·열 상쇄 규칙 (엔진, 모든 스테이지) + 김 그림 🔍
+- [x] T96j. 서리·열 상쇄 규칙 (엔진, 모든 스테이지) + 김 그림 🔍 (서리 + 화염 열 영역 동시 = 감속 없음·열 그대로(요정은 대상 아님) · `SteamVeil` 김 · sim25 `steam_f` · 테스트 `T96j_Steam` WIN@283(규칙 없으면 HEAT) · 1~55 겹침 0 → 결과 변화 0) — 2026-12-10
 - [ ] T96k. Stage 20 피날레 — 화염·얼음 겹친 길 (T96j 필요)
 - [ ] T96l. Stage 25 피날레 — 자기장 행성 쌍 4줄
 - [ ] T96m. Stage 30 피날레 — 웜홀 + 자기장 행성
@@ -139,19 +139,21 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96i(이번):** Stage 15 피날레 = 옛 Goal (1008,168)에 `FinaleZone`(r 44, `ride_max_speed` 410 = 상한 그대로 → 시뮬은 "Goal만 옮긴 배치"). 평행 반사판 7장 통로 → Goal (1523,478). 리플레이 556/605(옛 250/252). `tools/stage_sim/t96i.py [ent|check|harness <json>]`·`t96i_search2.py <seed> <초> [phi_lo phi_hi]`(`NS_MIN` 환경변수)·`t96i_refine2.py`. 수치·리뷰 `docs/stages/stage15.md` 끝 두 절.
-- **알려진 약점:** 별 길 진입 39%가 피날레에서 실패(기본 길 100%). 빗나간 길과 같은 자리라 퍼즐 그대로는 못 고침 — BACKLOG [T96i].
-- **새 피날레 만드는 법(T96k~):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim24로 돌려 피날레 진입 원소의 추진을 진입에서 잘라(`B = min(B, 옛 fr)`) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표에서 새 WIN 0 + 새 끝없는 결과(res 0) 0**(옛 궤도 갇힘은 그대로 둠). 해법 셋·꾹이 WIN인지 탐색 거름에 넣는다(T96i: 첫 후보가 별 해법을 맵 밖으로 보냄). **진입 방향을 길별(기본·별)로 나눠 재고**, 별 길 비율도 따로 적는다.
-- **빠른 거름:** 닿아야만 작용하는 무대(웜홀·반사판)는 옛 비WIN 중 무대 쪽까지 가는 입력(`candidates`)만 돌린다. sim은 한 프로세스씩(③-16 — 두 탐색을 동시에 띄우지 말 것).
-- **T96j(다음, 엔진):** PLAN T96j 줄 — 서리·열 영역이 겹치면 둘 다 효과 없음 + 김 그림(새 SVG → 에셋 선택 대기). 16·18·19·20·29 겹침 검사, 리플레이가 바뀌면 배치만 조금 또는 ③-9. 시뮬도 같은 규칙(새 sim25, sim24는 그대로), GIMMICKS·RULES 한 줄.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 3 -n 1 sh one.sh < list.txt`(stage1~55 + objects, 약 2분). **진입 상태 하네스:** 같은 틀에서 `_ready`가 `GameState.replay_mode = true` 뒤 `_run(path, false, {"thrust": [a, b], "launch_frame": 30})`를 JSON 목록대로(`var r: Dictionary`로 받음, 200개 약 70초). 끝나면 `_tmp` 지운다.
+- **T96j(이번, 엔진):** `StageBase._apply_abilities` — 서리 안 + 화염 열 안 = 감속 없음, 열 rate 0, `steam_frames`. 김 그림 `SteamVeil.gd`(`_ready`에서 겹치는 얼음·화염 쌍마다 자동). 시뮬 **sim25**(= sim24 + 상쇄, 출력 `steam_f`). `tools/stage_sim/t96j.py [eq|obj|scan]`. 수치 `docs/tasks/T96j-frost-heat-cancel.md`.
+- **T96k(다음):** Stage 20 피날레 — 화염·얼음 쌍 여럿을 영역이 겹치게 늘어놓은 길(상쇄 길)로 Goal까지. **탐색은 sim25**(sim24는 상쇄 없음). 상쇄 길 밖으로 벗어나면 서리(감속)·열(HEAT)이 그대로라 "길 가운데로"가 자연스럽게 생긴다. 두 M을 가운데 선 위아래에 두면 세로 중력이 상쇄돼 곧게 지난다(테스트 씬 배치 참고).
+- **새 피날레 만드는 법(T96h·T96i):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim25로 돌려 피날레 진입 원소의 추진을 진입에서 잘라(`B = min(B, 옛 fr)`) 입력 없이 Goal ≥ 90%. **퍼즐 그대로 = 옛 표에서 새 WIN 0 + 새 끝없는 결과(res 0) 0**. 해법 셋·꾹이 WIN인지 탐색 거름에 넣는다. 진입 방향을 길별(기본·별)로 나눠 재고 별 길 비율도 따로 적는다. 틀은 `t96i.py`·`t96h.py check`.
+- **Stage 20 지금:** 화염 M (503,308)·얼음 S (189,334)는 안 겹침(거리 315 > 230). 피날레 무대 기믹이 퍼즐 길에 닿아 상쇄가 생기면 퍼즐 결과가 바뀐다 — 무대는 영향권 밖에.
+- **빠른 거름:** 닿아야만 작용하는 무대는 옛 비WIN 중 무대 쪽까지 가는 입력만 돌린다. sim은 한 프로세스씩(③-16).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 3 -n 1 sh one.sh < list.txt`(stage1~55 약 1분, objects 약 70초). 끝나면 `_tmp` 지운다.
 - **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= AT`에서 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`, 실행 후 약 14초 기다려 찍는다.
-- **파이썬으로 씬·문서를 쓸 때** `open(..., 'w')`는 Windows에서 CRLF가 된다 → `newline=''` 또는 바이트로 LF 유지.
-- **FlowRunner는 에디터에서만**(약 3분, T96g~T96i는 안 돌림 — 피날레 WIN이 평소 `win()` 길). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **줄 끝:** docs/*.md는 CRLF, .gd는 LF. Edit 도구가 .gd를 CRLF로 바꿀 수 있다 → 커밋 전 `grep -c $''`로 확인. 파이썬으로 쓸 때 `newline=''`/바이트.
+- **GIMMICKS PNG:** 헤드리스 `--script`로 `Image.load_svg_from_string(svg, 56/높이)` → `save_png`(T96j에서 씀).
+- **FlowRunner는 에디터에서만**(약 3분, T96g~T96j는 안 돌림). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- [T96j] `assets/svg/effects/steam.svg` — 김(서리·열 영역이 겹친 곳에 피어오르는 흰-연청 덩이, 배치·움직임은 `SteamVeil.gd`)
 - [T91] `assets/svg/planets/magnetar.svg` — 마그네타 몸체(짙은 남보라 + 흰 중성자별 핵 + 흰 쌍극 자기력선 + 자홍 극 빛). 영역 호·SGR 링·예고는 코드
 - [T80] `assets/svg/planets/jet_blue.svg` — 블루 제트 행성 몸체(남청 + 흰-파랑 원뿔, 빔 방향으로 돎). 빔·화살촉은 코드
 - [T80] `assets/svg/planets/jet_giant.svg` — 자이언트 제트 행성 몸체(자두색 + 붉은-보라 기둥). 주기 빔·예고는 코드

@@ -16,8 +16,8 @@
 | 2 | 11~15 | 펄서 | 켜짐/꺼짐 주기로 중력이 생겼다 사라짐 | `Pulsar` | ![pulsar](gimmicks/space_pulsar.png) [켜짐](screenshots/T23-pulsar-on.png) [꺼짐](screenshots/T23-pulsar-off.png) |
 | 2 | 12~15 | 반사판 | 부딪히면 튕겨 나감(죽지 않음) | `Reflector` | ![reflector](gimmicks/space_reflector.png) [화면](screenshots/T23-reflector.png) |
 | 2 | 13·15 | 충전 정거장 | 지나가면 연료 보충(한 판 한 번) | `ChargeStation` | ![charger](gimmicks/space_charger.png) [화면](screenshots/T23-charger-before.png) |
-| 3 | 16~20 | 얼음(서리) 행성 | 서리 영역 안에서 감속 | `Planet_Frost` | ![frost](gimmicks/planets_frost.png) [화면](screenshots/T30-ice.png) |
-| 3 | 17~20 | 화염 행성 | 열 영역 안에서 열 게이지가 차고, 가득 차면 폭발 | `Planet_Blaze` | ![blaze](gimmicks/planets_blaze.png) [화면](screenshots/T30-abilities.png) |
+| 3 | 16~20 | 얼음(서리) 행성 | 서리 영역 안에서 감속. **열 영역과 겹친 곳은 상쇄**(T96j: 감속 없음·열 그대로, 김 그림 ![steam](gimmicks/effects_steam.png) [화면](screenshots/T96j-steam.png)) | `Planet_Frost` | ![frost](gimmicks/planets_frost.png) [화면](screenshots/T30-ice.png) |
+| 3 | 17~20 | 화염 행성 | 열 영역 안에서 열 게이지가 차고, 가득 차면 폭발. 서리 영역과 겹친 곳은 상쇄(열 그대로, T96j) | `Planet_Blaze` | ![blaze](gimmicks/planets_blaze.png) [화면](screenshots/T30-abilities.png) |
 | 4 | 21~25 | 자기장 행성 | 영역 안에서 속력은 그대로, 방향만 돌림(시계/반시계) | `Planet_Magnet` | ![magnet](gimmicks/planets_magnet.png) [화면](screenshots/T42-magnet.png) |
 | 4 | 23~25 | 가스 구름 | 안에 있는 동안 우주선이 안 보임 | `GasCloud` | ![gas_cloud](gimmicks/space_gas_cloud.png) [화면](screenshots/T42-cloud.png) |
 | 5 | 26~30 | (새 기믹 없음, 조합 단원) | — | — | — |

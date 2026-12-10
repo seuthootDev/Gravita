@@ -9,8 +9,8 @@ const STEAM_TEX := preload("res://assets/svg/effects/steam.svg")
 ## steam.svg 덩이 반경(viewBox 128, 중심 64).
 const SVG_R := 48.0
 ## 렌즈 안 후보 점 수(황금각 나선). 두 원 안에 드는 점만 덩이가 된다.
-const CANDIDATES := 40
-const MAX_PUFFS := 14
+const CANDIDATES := 120
+const MAX_PUFFS := 18
 ## 덩이 한 개가 피어올라 사라지는 주기(초)와 그동안 떠오르는 거리(px).
 const CYCLE := 4.0
 const RISE := 18.0
@@ -52,16 +52,20 @@ func _build() -> void:
 	var ri: float = ice.zone_radius()
 	var rf: float = fire.zone_radius()
 	var depth := ri + rf - ci.distance_to(cf)  # 렌즈 두께
-	_size = clampf(depth * 0.35, 12.0, 34.0)
+	_size = clampf(depth * 0.5, 18.0, 34.0)
 	var c0 := ci if ri <= rf else cf
 	var r0 := minf(ri, rf)
-	var margin := _size * 0.5
+	var margin := _size * 0.25
+	var all: Array[Vector2] = []
 	for i in CANDIDATES:
 		var p := c0 + Vector2.RIGHT.rotated(i * 2.39996) * r0 * sqrt((i + 0.5) / CANDIDATES)
 		if p.distance_to(ci) < ri - margin and p.distance_to(cf) < rf - margin:
-			_pts.append(p)
-		if _pts.size() >= MAX_PUFFS:
-			break
+			all.append(p)
+	var step := maxf(1.0, float(all.size()) / MAX_PUFFS)  # 렌즈 전체에 고르게
+	var k := 0.0
+	while int(k) < all.size():
+		_pts.append(all[int(k)])
+		k += step
 
 
 func sim_tick(t: float) -> void:
@@ -75,7 +79,7 @@ func _draw() -> void:
 	var sc := _size / SVG_R
 	for i in _pts.size():
 		var age := fposmod(_t / CYCLE + i * 0.37, 1.0)  # 덩이마다 위상이 다름
-		var a := sin(age * PI) * 0.75  # 피어올랐다 사라짐
+		var a := 0.25 + sin(age * PI) * 0.7  # 피어올랐다 사라짐
 		var p := to_local(_pts[i]) + Vector2(0.0, -RISE * age)
 		var s := sc * (0.8 + 0.4 * age)
 		draw_set_transform(p, 0.0, Vector2.ONE * s)
