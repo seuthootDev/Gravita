@@ -11,4 +11,4 @@ __pycache__/
 # 녹화 영상
 exports/
 tools/stage_sim/_cand.npy
-tools/stage_sim/_plot.png
+tools/stage_sim/_plot.png*
