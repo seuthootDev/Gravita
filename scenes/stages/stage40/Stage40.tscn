@@ -11,8 +11,16 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/ChargeStation.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_finin"]
 radius = 26.0
 
 [node name="Stage40" type="Node2D"]
@@ -20,7 +28,7 @@ script = ExtResource("1")
 stage_id = "stage40"
 display_name = "Stage 40 — 한 바퀴 참았다가"
 fuel_seconds = 0.5
-world_bounds = Rect2(0, 0, 1400, 756)
+world_bounds = Rect2(0, 0, 2400, 756)
 solution_thrust = PackedInt32Array(625, 647)
 launch_frame = 200
 star_solution_thrust = PackedInt32Array(625, 651)
@@ -55,8 +63,64 @@ length = 129.0
 position = Vector2(230, 650)
 initial_velocity = Vector2(0, -200)
 
-[node name="Goal" type="Area2D" parent="."]
+[node name="FinIn" parent="." instance=ExtResource("4w")]
 position = Vector2(972, 324)
+partner_path = NodePath("../FinOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="Sprite2D" parent="FinIn" index="0"]
+scale = Vector2(0.4645, 0.4645)
+
+[node name="CollisionShape2D" parent="FinIn" index="1"]
+shape = SubResource("CircleShape2D_finin")
+
+[node name="FinOut" parent="." instance=ExtResource("4w")]
+position = Vector2(1751, 687)
+partner_path = NodePath("../FinIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="FinLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FinIn")
+b_path = NodePath("../FinOut")
+
+[node name="FinRail1" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1751, 687, 1751, 617, 1786, 572, 1841, 557, 1901, 557)
+
+[node name="FinCharge1" parent="." instance=ExtResource("7")]
+position = Vector2(1941, 557)
+
+[node name="FinRail2" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1981, 557, 2041, 557, 2076, 517, 2076, 457, 2041, 417, 1981, 407, 1931, 407)
+
+[node name="FinCharge2" parent="." instance=ExtResource("7")]
+position = Vector2(1891, 407)
+
+[node name="FinRail3" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1851, 407, 1801, 407, 1766, 367, 1771, 307, 1811, 277, 1871, 277)
+
+[node name="FinCharge3" parent="." instance=ExtResource("7")]
+position = Vector2(1911, 277)
+
+[node name="FinRail4" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1951, 277, 2011, 277, 2051, 247, 2101, 246, 2151, 247)
+
+[node name="FinBend" parent="." instance=ExtResource("rocky")]
+size_class = 0
+position = Vector2(2129, 355)
+
+[node name="GravityViz" type="Node2D" parent="FinBend"]
+script = ExtResource("4")
+
+[node name="FinaleZone" parent="." instance=ExtResource("fz")]
+position = Vector2(972, 324)
+radius = 44.0
+ride = true
+ride_max_speed = 170.0
+finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinRail1"), NodePath("../FinCharge1"), NodePath("../FinRail2"), NodePath("../FinCharge2"), NodePath("../FinRail3"), NodePath("../FinCharge3"), NodePath("../FinRail4"), NodePath("../FinBend")])
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(2183, 508)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
