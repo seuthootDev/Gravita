@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnetar.tscn" id="3"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ringed.tscn" id="ring"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GeoStorm.tscn" id="geo"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage54" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage54"
+display_name = "Stage 54 — 두 박자"
+fuel_seconds = 0.4
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(269, 287)
+launch_frame = 214
+star_solution_thrust = PackedInt32Array(313, 324)
+star_launch_frame = 204
+
+[node name="Magnetar" parent="." instance=ExtResource("3")]
+size_class = 0
+spin = 1
+sgr_phase = 1.6
+position = Vector2(392, 102)
+
+[node name="GravityViz" type="Node2D" parent="Magnetar"]
+script = ExtResource("4")
+
+[node name="Planet" parent="." instance=ExtResource("ring")]
+size_class = 1
+position = Vector2(650, 102)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("4")
+
+[node name="GeoStorm" parent="." instance=ExtResource("geo")]
+position = Vector2(534, 255)
+radius = 77.0
+flip_seconds = 2.5
+phase_seconds = 0.0
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90, 173)
+initial_velocity = Vector2(86, 0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(708, 348)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(296, 128)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
