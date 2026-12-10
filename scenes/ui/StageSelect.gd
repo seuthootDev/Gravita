@@ -81,11 +81,11 @@ func _ready() -> void:
 	_units_scroll = ScrollContainer.new()
 	_units_scroll.position = Vector2(28, 116)
 	var list_h := int(get_viewport_rect().size.y) - 116 - 64
-	_units_scroll.size = Vector2(206, list_h - list_h % UNIT_ROW_H)
+	_units_scroll.size = Vector2(194, list_h - list_h % UNIT_ROW_H)
 	_units_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(_units_scroll)
 	_units_box = VBoxContainer.new()
-	_units_box.custom_minimum_size = Vector2(190, 0)
+	_units_box.custom_minimum_size = Vector2(180, 0)
 	_units_box.add_theme_constant_override("separation", UNIT_ROW_H - 32)
 	_units_scroll.add_child(_units_box)
 	_build_units()
@@ -262,7 +262,7 @@ func _build_units() -> void:
 		var btn := Button.new()
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		btn.custom_minimum_size = Vector2(190, 32)
+		btn.custom_minimum_size = Vector2(180, 32)
 		btn.text = "%02d   %s" % [u.unit, UNIT_NAMES.get(u.unit, "")]
 		btn.add_theme_font_override("font", UiKit.sans())
 		btn.add_theme_font_size_override("font_size", 13)
