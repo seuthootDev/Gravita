@@ -155,8 +155,13 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "sgr_hit", "scene": "T91_Ring.tscn", "launch_frame": 240, "expect": "FAIL(SGR)", "frames": 316},
 	{"name": "sgr_shield", "scene": "T91_Ring.tscn", "launch_frame": 240, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 390},
 	{"name": "sgr_ability_off", "scene": "T91_Ring.tscn", "launch_frame": 240, "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 390},
-	{"name": "fin_mag_arrive", "scene": "T91_FinaleMag.tscn", "expect": "WIN", "frames": 72, "arrived": true},
-	{"name": "fin_mag_flip", "scene": "T91_FinaleMag.tscn", "props": {"Booster": {"spin": -1}}, "expect": "WIN", "frames": 72, "arrived": false},
+	{"name": "fin_mag_arrive", "scene": "T91_FinaleMag.tscn", "expect": "WIN", "frames": 72, "arrived": true, "finage": 84},
+	{"name": "fin_mag_flip", "scene": "T91_FinaleMag.tscn", "props": {"Booster": {"spin": -1}}, "expect": "WIN", "frames": 72, "arrived": false, "finage": 196},
+	# T96c 피날레 기믹 = 평소 기믹(시뮬 sim22 표 tools/stage_sim/t96c_fin.py): 피날레 길의 얼음·마그네타가 처음부터 켜짐.
+	# 서리가 피날레에서 돌아 Goal에 닿음(능력 무효 = 못 닿음), 마그네타 SGR 링은 피날레 중 지나가도 실패 아님, 피날레를 지우면 퍼즐 중 링에 SGR.
+	{"name": "fin_ride_frost", "scene": "T96c_FinaleRide.tscn", "expect": "WIN", "frames": 72, "arrived": true, "finage": 145},
+	{"name": "fin_ride_frost_off", "scene": "T96c_FinaleRide.tscn", "items": {"Ice": "ability_off"}, "expect": "WIN", "frames": 72, "arrived": false, "finage": 219},
+	{"name": "fin_ride_removed", "scene": "T96c_FinaleRide.tscn", "remove": "FinaleZone", "expect": "FAIL(SGR)", "frames": 108},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -253,7 +258,7 @@ func _ready() -> void:
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"]]:  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
@@ -290,7 +295,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -313,6 +318,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.locked = stage.get("tgf_locked_frames")
 	result.mgr = stage.get("mgr_frames")
 	result.arrived = stage.get("finale_arrived")
+	result.finage = stage.get("_done_age_mark")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

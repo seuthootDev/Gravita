@@ -4,10 +4,10 @@
 #   위로 꺾여 Goal (705,125) / 시계 = 행성 쪽으로 꺾여 충돌 / 능력 무효 = 중력만이라 충돌 / 중력 강화 = 그래도 꺾여 WIN / 제거 = 맵 밖.
 # 링: 같은 마그네타, 우주선 (176,194)·(300,0)이 영역 밖(중심 거리 ≥ 130)으로 영향권을 지남. 출발 120 = 링 사이 WIN (960,347) /
 #   출발 240 = 링에 닿아 SGR / 보호막·능력 무효 = WIN.
-# 피날레: FinaleZone (400,470) r60 ride, 부스터 = Small 마그네타 (640,422) spin 1(퍼즐 중 꺼짐). 우주선 (160,470)·(260,0), 출발 30.
+# 피날레: FinaleZone (400,470) r60 ride, 피날레 길(T96c 전 부스터) = Small 마그네타 (640,422) spin 1(T96c부터 처음부터 켜짐, 퍼즐 길엔 안 닿음). 우주선 (160,470)·(260,0), 출발 30.
 #   진입 72 → 마그네타 영역에서 아래로 꺾여 Goal (737,598) 도착 / spin −1 = 위로 꺾여 못 닿음(맵 밖 끝, 결과는 둘 다 WIN 72).
 # 꺾임 각 표(진입 위치 ±20px → 차이): python t91bend.py <MGR_MARGIN> <MGR_TURN>.
-from sim20 import run
+from sim22 import run  # T96c: sim20과 같은 결과(피날레 기믹이 퍼즐 길에 안 닿음)
 CODE = {0: 'TIMEOUT', 1: 'WIN', 2: 'PLANET_COLLISION', 4: 'MAP_OUT', 12: 'LOST', 13: 'FTIME', 14: 'SGR'}
 MP = dict(p=(576, 324), cls=0, ab='magnetar', spin=-1, phase=0.0)
 BEND = dict(ship=(176, 276), v0=(300, 0), fuel=1.0, G=(705, 125), planets=[MP])

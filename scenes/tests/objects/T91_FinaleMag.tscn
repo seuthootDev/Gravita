@@ -32,7 +32,7 @@ script = ExtResource("viz")
 position = Vector2(400, 470)
 radius = 60.0
 ride = true
-boosters = Array[NodePath]([NodePath("../Booster")])
+finale_path = Array[NodePath]([NodePath("../Booster")])
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(160, 470)

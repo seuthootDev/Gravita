@@ -28,14 +28,18 @@ const BOOST_WIN := 34.0  # 빔 지나는 점 앞뒤 이 거리(px) 안에서 가
 ## 실제 기믹을 타고 가는 길이다 → 진입 판정은 보이지 않게, 눈에 보이는 건 boosters).
 @export var radius := 48.0
 @export var show_gate := false
-## 피날레 기믹(스테이지 직속 블루 제트 AbilityPlanet 경로, 지나는 순서대로). 경로가 각 빔 안을 지나고, 지날 때 그 빔이 밀어 빨라진다.
-## 이 행성들은 피날레 전용 무대 장치라 출발 전에 중력·능력·충돌을 끈다(퍼즐 길을 바꾸지 않는다). GravityViz는 달지 않는다.
+## 경로 모드(ride = false, T85)에서만: 경로가 지날 블루 제트 AbilityPlanet(지나는 순서대로). 빔 안에서 빨라진다.
+## ride = true에서는 아무 동작도 없다(T96c 사람 결정: 피날레 기믹 = 평소 기믹. 옛 퍼즐 중 끄기·진입 때 켜기는 없앰).
+## 50·55 씬의 옛 목록은 T96d·T96e가 finale_path로 옮긴다.
 @export var boosters: Array[NodePath] = []
+## 피날레 길 기믹 목록(동작 없음, T96c). tools/mag_overlap.py(C13)가 읽어 자기장 겹침·개수에서 뺀다.
+## 퍼즐 길에 닿는 기믹은 넣지 않는다(퍼즐 기믹). 이 기믹들도 출발 때부터 중력·능력·충돌이 평소대로 켜져 있다.
+@export var finale_path: Array[NodePath] = []
 ## 빔 하나를 지날 때 가속(px/s²)과 피날레 최고 속력. boosters가 있을 때만 쓴다(없으면 BodyClass.FINALE_* 고르게 가속).
 @export var boost_accel := 2600.0
 @export var boost_max_speed := 980.0
 ## 진짜 물리 피날레(사람 결정 2026-12-09): true면 정해진 경로·볼거리 없이, 진입 뒤에도 우주선이 게임 물리 그대로
-## (중력·바람·블루 빔 등) 날아 Goal까지 간다. 입력·실패(충돌·위험·맵 밖)만 무시한다. boosters는 진입 순간 켜진다.
+## (중력·바람·블루 빔·능력 영역 등) 날아 Goal까지 간다. 입력·실패(충돌·위험·맵 밖·열·SGR 링)만 무시한다.
 ## 속도 상한은 ride_max_speed로 풀린다. ride_max_frames 안에 Goal에 못 닿으면 그대로 결과로 넘어간다(실패 없음).
 @export var ride := false
 @export var ride_max_speed := 900.0
@@ -43,7 +47,7 @@ const BOOST_WIN := 34.0  # 빔 지나는 점 앞뒤 이 거리(px) 안에서 가
 ## 경로 조절점(노드 기준 오프셋). boosters 다음, Goal 앞에 붙는다. 비워도 된다.
 @export var points := PackedVector2Array()
 
-var _jets: Array = []  # boosters 노드
+var _jets: Array = []  # boosters 노드(경로 모드만)
 var _jet_s := PackedFloat64Array()  # 빔 지나는 점마다 경로 위 거리
 
 var active := false
@@ -64,30 +68,17 @@ var _meteors: Array = []  # [age, 시작점, 방향]
 func _ready() -> void:
 	add_to_group("finale_zone")
 	add_to_group("sim_mover")
-	for p in boosters:
-		var n := get_node_or_null(p)
-		if n != null:
-			_jets.append(n)
-	# 행성 _ready가 그룹에 들어간 뒤에 뺀다(형제 순서와 상관없이).
-	_disarm_jets.call_deferred()
+	if not ride:  # 경로 모드(T85)만: 빔 지나는 점. ride에서 피날레 기믹은 평소 기믹이다(T96c).
+		for p in boosters:
+			var n := get_node_or_null(p)
+			if n != null:
+				_jets.append(n)
 	queue_redraw()
 
 
-## 피날레 무대 장치는 퍼즐 중에 아무 영향이 없다: 중력·능력(빔 가속)·충돌·아이템 대상에서 뺀다.
-func _disarm_jets() -> void:
-	for j in _jets:
-		j.remove_from_group(Gravity.GROUP)
-		j.remove_from_group("ability_planet")
-		j.collision_layer = 0
-		j.set_deferred("monitoring", false)
-
-
-## 진짜 물리 피날레 진입 순간: 무대 장치를 진짜 기믹으로 켠다(중력·능력). 충돌은 켜지 않는다(피날레는 실패가 없다).
-func arm_jets() -> void:
+## 진짜 물리 피날레 진입 순간(T96c): 기믹은 처음부터 평소대로 켜져 있으니 그림 상태만 바꾼다.
+func begin_ride() -> void:
 	active = true
-	for j in _jets:
-		j.add_to_group(Gravity.GROUP)
-		j.add_to_group("ability_planet")
 	queue_redraw()
 
 

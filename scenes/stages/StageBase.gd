@@ -252,7 +252,9 @@ func _unhandled_input(event: InputEvent) -> void:
 ## 열 1 → 폭발 + HEAT(frame++ 전 판정, 맵 밖보다 먼저). 수치는 BodyClass 능력 표. 시뮬 sim12와 같은 식.
 ## T42: 자기장 영역들의 spin 합 × MAG_TURN × DT만큼 속도를 돌린다(속력 그대로, 회전 = 속도 방향).
 ##   가스 구름 안이면 우주선을 숨긴다(물리 없음). 순서: 서리 → 자기장(+ T65 지자기 폭풍) → 열 → 구름.
-func _apply_abilities() -> void:
+## T96c: fin = true(진짜 물리 피날레, at_frame = frame + 나이)면 움직임 효과(서리·회전·요정 급유·구름)만 — 열·통계 카운터·HEAT 판정은 하지 않는다. 시뮬 sim22.
+func _apply_abilities(fin := false, at_frame := -1) -> void:
+	var fr := frame if at_frame < 0 else at_frame  # 피날레는 frame이 멈춰 있어 frame + 나이를 넘긴다
 	var planets := get_tree().get_nodes_in_group(ABILITY_GROUP)
 	var clouds := get_tree().get_nodes_in_group(CLOUD_GROUP)
 	var geos := get_tree().get_nodes_in_group(GEO_GROUP)
@@ -278,22 +280,24 @@ func _apply_abilities() -> void:
 			elif p.is_magnetar():
 				mag = true
 				mturn += int(p.spin)
-				mgr_frames += 1
+				if not fin:
+					mgr_frames += 1
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
 				turn += int(p.spin)
 	for g in geos:  # T65: 이 프레임의 방향(시뮬 sim16 geo와 같은 frame)
 		if g.in_zone(pos):
 			mag = true
-			turn += g.spin_at(frame)
+			turn += g.spin_at(fr)
 	if frost:
 		ship.velocity *= 1.0 - BodyClass.ICE_DRAG * DT
 	_rotate_ship(turn, mturn)
 	# T58 붉은 요정: 연료가 차고(상한 = 탱크) 열이 화염의 SPRITE_HEAT배로 오른다(화염 영역도 안이면 화염 값).
 	if spark:
-		sprite_frames += 1
+		if not fin:
+			sprite_frames += 1
 		ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + BodyClass.SPRITE_FUEL * DT)
-	if _heat_on:
+	if _heat_on and not fin:
 		var rate := -BodyClass.HEAT_COOL
 		if hot:
 			rate = BodyClass.HEAT_RATE
@@ -304,10 +308,10 @@ func _apply_abilities() -> void:
 	for c in clouds:
 		if c.hides(pos):
 			hidden = true
-	if hidden:
+	if hidden and not fin:
 		cloud_frames += 1
 	ship.set_cloaked(hidden)
-	ship.show_ability(frost, heat, mag, frame)
+	ship.show_ability(frost, heat, mag, fr)
 	if heat >= 1.0 and not finished:
 		ship.explode()
 		game_over("HEAT")
@@ -320,20 +324,6 @@ func _rotate_ship(turn: int, mturn: int) -> void:
 	ship.velocity = ship.velocity.rotated((turn * BodyClass.MAG_TURN + mturn * BodyClass.MGR_TURN) * DT)
 	if ship.velocity.length_squared() > 1.0:
 		ship.rotation = ship.velocity.angle()
-
-
-## 진짜 물리 피날레(T91): 자기장 행성·마그네타 영역 회전만(서리·열·요정·구름·지자기·SGR 링 없음). 시뮬 sim20 lay['fin'].
-func _finale_mag_turn() -> void:
-	var turn := 0
-	var mturn := 0
-	var pos := ship.global_position
-	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
-		if (p.is_mag() or p.is_magnetar()) and p.in_zone(pos):
-			if p.is_mag():
-				turn += int(p.spin)
-			else:
-				mturn += int(p.spin)
-	_rotate_ship(turn, mturn)
 
 
 ## 바람(T74): 직선 띠와 바람 능력 행성의 가속 합(연료 안 씀). 중력처럼 sim_step 전에 더해 속도 상한이 그대로 걸린다.
@@ -617,7 +607,7 @@ func _start_finale() -> void:
 	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
 	GameState.record_clear(stage_id, star_collected, _finale_result[1])
 	if finale.ride:
-		finale.arm_jets()
+		finale.begin_ride()
 		ship.max_speed = finale.ride_max_speed
 		ship.stop_booster()
 	else:
@@ -658,11 +648,11 @@ func _finale_step() -> void:
 		stage_cleared.emit(_finale_result[0], _finale_result[1])
 
 
-## 진짜 물리 피날레 한 프레임: 입력 없이 평소 물리(중력·바람·블루 빔·돌풍·접촉 오브젝트·은하수 길)만 돈다.
+## 진짜 물리 피날레 한 프레임: 입력 없이 평소 물리(중력·바람·블루 빔·돌풍·접촉 오브젝트·은하수 길·능력 영역 움직임)가 돈다.
 ## finished라 충돌·위험·맵 밖은 무시된다. Goal 도착(중심 거리 ≤ 44) 또는 ride_max_frames → FINALE_HOLD 뒤 결과.
 func _finale_ride_step() -> void:
 	_finale_age += 1
-	var f := frame + _finale_age
+	var f := frame + _finale_age - 1  # T96c: 진입 프레임 다음 = frame(이미 +1) — 이동체가 한 프레임 건너뛰지 않게(시뮬 f와 같다)
 	var t := f * DT
 	for m in get_tree().get_nodes_in_group("sim_mover"):
 		m.sim_tick(t)
@@ -680,8 +670,8 @@ func _finale_ride_step() -> void:
 			ship.sim_step(DT, false, f)
 			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
 				c.ship_contact(ship, f)
-			if ship.riding == null:
-				_finale_mag_turn()  # T91: 자기장 행성·마그네타 회전(마그네타 피날레 = 쌍 줄)
+		if ship.riding == null:
+			_apply_abilities(true, f)  # T96c: 평소 프레임과 같은 자리(길에서 내린 프레임 포함), 움직임 효과만
 		_frb_prev = pos
 		var arrived := ship.global_position.distance_to(goal.global_position) <= GOAL_REACH
 		var lost := not world_bounds.grow(bounds_margin).has_point(ship.global_position)
