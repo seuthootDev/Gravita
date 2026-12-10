@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96g 피날레 규칙 바꿈 (엔진) + 50·55 다시 확인 🔍
+**다음 태스크:** T96h Stage 10 피날레 — 웜홀 5~6개 연속
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -118,7 +118,7 @@
 - [x] T97. 중력 렌즈 🔍 (`GravLens`: 렌즈 안 우주선 그림만 `shift`만큼(경계 20px 보간), 물리·판정은 실제 자리, 결과 패널 실제 궤적 + 패널 비킴, `preview` 예시 점선, 시뮬 변경 없음, OBJ `lens_*`) — 2026-12-10
 - [x] T97b. INBOX 세 건 PLAN 반영 (문서만: 피날레 규칙 바꿈 → T96g · 10~45 피날레 → T96h~T96p(+T96j 서리·열 상쇄 엔진) · 차수 단위·수집품 자리 후보 → PLAN 로드맵) — 2026-12-10
 - [x] T106. 시뮬 가속 (numba `sim23`: sim22와 비트까지 같음(`t106 eq` 약 22만 원소 차이 0), 실제 탐색 `t96d sum` 39.1→2.1초 ×19 · 피날레 check ×53, 기본 8스레드 한 프로세스) — 2026-12-10
-- [ ] T96g. 피날레 규칙 바꿈 (엔진: 입력·실패 받음, Goal에서만 WIN) + 50·55 입력 없이 Goal ≥ 90% 확인 🔍 — T106 바로 뒤 (2026-12-10 INBOX)
+- [x] T96g. 피날레 규칙 바꿈 🔍 (엔진: 입력·실패 받음, Goal에서만 WIN, 진입 = 속도 상한만 · sim24 · 입력 없이 Goal 50 93.6%(길 입구 옮김)·55 94.5%(무대 = 자기장 행성 쌍 둘)) — 2026-12-10
 - [ ] T96h. Stage 10 피날레 — 웜홀 5~6개 연속
 - [ ] T96i. Stage 15 피날레 — 반사판 6~7개
 - [ ] T96j. 서리·열 상쇄 규칙 (엔진, 모든 스테이지) + 김 그림 🔍
@@ -139,16 +139,16 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T106(이번):** `tools/stage_sim/sim23.py` = sim22의 numba 판(인자·출력 같음, 결과 비트까지 같음). 새 탐색은 sim23, 옛 스크립트는 `sys.modules['sim22'] = sim23`(t96y·t96fin처럼 sim21을 import하면 `'sim21'`)로 바꿔 끼운다. 8스레드 한 프로세스 — `xargs -P`로 시뮬 여러 개 금지(PROMPT ③-16). 수치 `docs/tasks/T106-sim-numba.md`.
-- **sim23 주의:** 스크립트가 바꿔 끼우는 상수는 `KF`·`KN` 목록만 먹는다(numba 전역 고정). 시뮬 규칙을 바꾸면 sim24(= sim23 복사)에서 고치고 `t106.py eq`는 sim22 대조라 그때는 엔진 테스트 표로 확인.
-- **T96g 할 일(다음):** PLAN T96g: `FinaleZone` ride에서 입력 무시·실패 무시·게이트 WIN 확정 없앰(Goal에서만 WIN), 시뮬도 같게(sim24 = sim23 + 새 피날레 규칙), RULES 피날레 줄·PLAN 피날레 절 갱신, 50·55에서 퍼즐 WIN 진입 상태 입력 없이 Goal ≥ 90% 재기. 그 뒤 T96h~T96p(10~45 피날레) → T98.
-- **56(T98) 할 일 메모:** 입문 스테이지는 렌즈 `preview = true`. `|shift|` < 반축, 렌즈끼리 안 겹침. 판단 폭 보조 지표 = "보인 자리 기준으로 반응해도 WIN인가"(궤적 + `shift × weight`, `GravLens.weight`와 같은 식).
-- **피날레 기믹 규칙(T96c~e):** 피날레 기믹은 퍼즐 중에도 평소 기믹 → 새 피날레는 퍼즐 길과 영향권이 안 닿게 멀리. 피날레 기믹에도 `GravityViz`.
+- **T96g(이번):** 피날레 = 평소 구간. `StageBase._enter_ride_finale`은 속도 상한(900)만 풀고, 입력·실패·별·Goal은 평소대로(승리 = Goal만). 시뮬 `sim24`(= sim23 + 새 피날레, 기본 4스레드). `t96g.py`: `eq`·`obj`(= OBJ `fin_*`)·`s50`·`s55`(입력 없이 Goal 비율)·`f50`·`f55`(무대 탐색). 수치 `docs/tasks/T96g-finale-normal.md`.
+- **새 피날레 만드는 법(T96h~):** 무대 기믹은 퍼즐 길 영향권 밖, `finale_path`에 넣음. 퍼즐 표를 sim24로 돌려 `fin_f ≥ 0` 원소의 추진을 진입에서 잘라(`t96g.cut_at_entry`) 입력 없이 Goal ≥ 90%. 진입 원소 수가 무대 넣기 전과 같으면 퍼즐 그대로. 해법 셋 남은 연료로 진입 뒤 밀어 보는 걸로 탈출 길 한 줄(PLAN 수집품 자리 후보).
+- **무대 교훈:** 시각에 따라 실패하는 기믹(SGR 링)은 진입 시각이 퍼져 비율이 반토막(55 ≈ 50%) → 링 없는 기믹으로. 실패가 문 바로 뒤에 몰리면 기믹보다 **피날레 길 입구 자리**(문 안)를 먼저 옮겨 본다(50: 84.7 → 93.6%).
+- **T96h 주의:** Stage 10은 웜홀. sim24는 `lag != 0`(웜홀 지연) + 피날레를 assert로 막는다(lag 폴백 sim22가 옛 피날레 규칙). 10이 lag을 쓰면 sim24 커널에 lag을 넣거나 웜홀 피날레를 lag 0으로 — 먼저 stage10 문서의 시뮬 줄 확인.
+- **56(T98) 할 일 메모:** 입문 스테이지는 렌즈 `preview = true`. `|shift|` < 반축, 렌즈끼리 안 겹침. 판단 폭 보조 지표 = "보인 자리 기준으로 반응해도 WIN인가".
 - **지름길 셈(7차):** 53 약화 · 55 제거 → **58·59·60이 모두 지름길**이어야 "6자리 중 5개"(PLAN T95 줄).
 - **마그네타 교훈(51~55):** 마그네타는 속력이 달라도 길을 한 방향으로 모은다 → 속력·길이 판단은 마그네타 **뒤 행성 중력**이 가른다.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 6 -n 1 sh one.sh < list.txt`(stage1~55 + objects, 약 1분 20초, Godot 리플레이라 ③-16 시뮬 금지와 별개). 끝나면 `_tmp` 지운다.
-- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), 원하는 `frame`에서 `get_tree().paused = true`. 준비 화면은 `launch_frame = 100000`. 새 파일은 `filesystem_manage(write_text)`.
-- **FlowRunner는 에디터에서만**(약 3분). stage3 delay=1848 fps 의존 FAIL이 가끔(BACKLOG). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` = Godot console `--headless --fixed-fps 60 --path <proj> res://scenes/tests/_tmp/q.tscn -- <id>` → `xargs -P 4 -n 1 sh one.sh < list.txt`(stage1~55 + objects, 약 1분 40초). 끝나면 `_tmp` 지운다.
+- **화면 확인:** 임시 씬 루트(`PROCESS_MODE_ALWAYS`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= AT`에서 `get_tree().paused = true`. 준비 화면은 `launch_frame = 100000`. 새 파일은 `filesystem_manage(write_text)`.
+- **FlowRunner는 에디터에서만**(약 3분, T96g는 안 돌림 — 피날레 WIN이 평소 `win()` 길). stage3 delay=1848 fps 의존 FAIL이 가끔(BACKLOG). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
