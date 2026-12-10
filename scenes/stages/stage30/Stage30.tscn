@@ -12,16 +12,23 @@
 [ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_finin"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_finin2"]
+radius = 34.0
 
 [node name="Stage30" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage30"
 display_name = "Stage 30 — 급유 뒤 한 번 더"
 fuel_seconds = 1.23
-world_bounds = Rect2(0, 0, 1728, 756)
+world_bounds = Rect2(0, 0, 2280, 756)
 solution_thrust = PackedInt32Array(90, 160, 485, 505)
 launch_frame = 30
 max_speed = 250.0
@@ -65,8 +72,121 @@ spin = 1
 [node name="GravityViz" type="Node2D" parent="Magnet"]
 script = ExtResource("4")
 
-[node name="Goal" type="Area2D" parent="."]
+[node name="FinIn" parent="." instance=ExtResource("4w")]
 position = Vector2(1092, 108)
+partner_path = NodePath("../FinOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="Sprite2D" parent="FinIn" index="0"]
+scale = Vector2(0.4645, 0.4645)
+
+[node name="CollisionShape2D" parent="FinIn" index="1"]
+shape = SubResource("CircleShape2D_finin")
+
+[node name="FinOut" parent="." instance=ExtResource("4w")]
+position = Vector2(2133, 426)
+partner_path = NodePath("../FinIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="FinLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FinIn")
+b_path = NodePath("../FinOut")
+
+[node name="FinIn2" parent="." instance=ExtResource("4w")]
+position = Vector2(1934.6, 592.5)
+partner_path = NodePath("../FinOut2")
+arrival_offset = Vector2(0, 0)
+
+[node name="Sprite2D" parent="FinIn2" index="0"]
+scale = Vector2(0.6074, 0.6074)
+
+[node name="CollisionShape2D" parent="FinIn2" index="1"]
+shape = SubResource("CircleShape2D_finin2")
+
+[node name="FinOut2" parent="." instance=ExtResource("4w")]
+position = Vector2(1883, 171)
+partner_path = NodePath("../FinIn2")
+arrival_offset = Vector2(0, 0)
+
+[node name="FinLink2" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FinIn2")
+b_path = NodePath("../FinOut2")
+
+[node name="FinMag1" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(2004, 392)
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="FinMag1"]
+script = ExtResource("4")
+
+[node name="FinMag2" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(2144.1, 559)
+spin = 1
+
+[node name="GravityViz" type="Node2D" parent="FinMag2"]
+script = ExtResource("4")
+
+[node name="FinMag3" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(1910.5, 470.4)
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="FinMag3"]
+script = ExtResource("4")
+
+[node name="FinMag4" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(2050.6, 637.4)
+spin = 1
+
+[node name="GravityViz" type="Node2D" parent="FinMag4"]
+script = ExtResource("4")
+
+[node name="FinMag5" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(1754, 137)
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="FinMag5"]
+script = ExtResource("4")
+
+[node name="FinMag6" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(1894.1, 304)
+spin = 1
+
+[node name="GravityViz" type="Node2D" parent="FinMag6"]
+script = ExtResource("4")
+
+[node name="FinMag7" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(1660.5, 215.4)
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="FinMag7"]
+script = ExtResource("4")
+
+[node name="FinMag8" parent="." instance=ExtResource("8")]
+size_class = 0
+position = Vector2(1800.6, 382.4)
+spin = 1
+
+[node name="GravityViz" type="Node2D" parent="FinMag8"]
+script = ExtResource("4")
+
+[node name="FinaleZone" parent="." instance=ExtResource("fz")]
+position = Vector2(1092, 108)
+radius = 44.0
+ride = true
+ride_max_speed = 250.0
+finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinMag1"), NodePath("../FinMag2"), NodePath("../FinMag3"), NodePath("../FinMag4"), NodePath("../FinIn2"), NodePath("../FinOut2"), NodePath("../FinMag5"), NodePath("../FinMag6"), NodePath("../FinMag7"), NodePath("../FinMag8")])
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1685, 338)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
