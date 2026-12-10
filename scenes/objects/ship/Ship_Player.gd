@@ -218,6 +218,24 @@ func set_cloaked(on: bool) -> void:
 			_sparks.visible = false
 
 
+## 중력 렌즈(T97): 그림(선체·불꽃·전기 불꽃·잠김·보호막)만 월드 벡터 world_off만큼 옮겨 그린다.
+## 충돌체·Reach·카메라는 그대로(판정은 실제 자리). 회전이 매 프레임 바뀌므로 StageBase가 매 프레임 부른다.
+var lens_offset := Vector2.ZERO
+const BOOSTER_POS := Vector2(-31, 0)
+
+
+func set_lens_offset(world_off: Vector2) -> void:
+	if world_off == Vector2.ZERO and lens_offset == Vector2.ZERO:
+		return
+	lens_offset = world_off
+	var local := world_off.rotated(-rotation)
+	$ShipSprite.position = local
+	booster_sprite.position = BOOSTER_POS + local
+	for n in [_sparks, _lock, _shield]:
+		if n:
+			n.position = local
+
+
 ## 과열 폭발(T30): 선체를 숨기고 폭발 연출을 붙인다. 결과가 난 뒤에만 부른다.
 func explode() -> void:
 	stop_booster()

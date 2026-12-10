@@ -84,6 +84,13 @@ var heat := 0.0
 var _heat_on := false
 ## 출발 뒤 우주선이 가스 구름에 숨은 물리 프레임 수(T42, ReplayRunner OBJ 검사용. 시뮬 sim12 `cloud_f`).
 var cloud_frames := 0
+## 중력 렌즈(T97, GravLens.GROUP): 보이기만. 렌즈가 있을 때만 출발 뒤 실제 위치를 기록(결과 패널 궤적, HUD LensTrail)하고
+## 그림이 어긋난 프레임(weight > 0)·다 어긋난 프레임(weight = 1)을 센다(ReplayRunner OBJ 검사용).
+const LENS_GROUP := "grav_lens"
+var _lenses: Array = []
+var lens_trail := PackedVector2Array()
+var lens_frames := 0
+var lens_full_frames := 0
 ## 출발 뒤 붉은 요정 영역 안에 있던 물리 프레임 수(T58, 테스트용. 시뮬 sim14 `sprite_f`).
 var sprite_frames := 0
 ## 출발 뒤 바람(직선 띠·원형 고리)을 받은 물리 프레임 수(T74, 테스트용. 시뮬 sim17 `wind_f`).
@@ -135,6 +142,7 @@ func _ready() -> void:
 	_rebuild_item_mult()
 	_apply_ship_items()
 	_heat_on = has_heat_planet()
+	_lenses = get_tree().get_nodes_in_group(LENS_GROUP)
 	for c in get_children():
 		if c.is_in_group("finale_zone"):
 			finale = c
@@ -188,6 +196,7 @@ func _physics_process(_delta: float) -> void:
 	if finished:
 		if finale_active:
 			_finale_step()
+			_update_lens(false)
 		return
 	if not launched and input.should_launch(frame):
 		launch()
@@ -236,8 +245,30 @@ func _physics_process(_delta: float) -> void:
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
+	_update_lens(launched)
 	frame += 1
 	sim_time = frame * DT
+
+
+## 중력 렌즈(T97): 우주선 그림만 렌즈 어긋남 합만큼 옮긴다(준비·비행·피날레, 결과 뒤엔 마지막 그림 그대로). 물리·판정과 무관.
+## count = 출발 뒤 평소 프레임이면 실제 위치를 lens_trail에 넣고 프레임을 센다.
+func _update_lens(count: bool) -> void:
+	if _lenses.is_empty():
+		return
+	var pos := ship.global_position
+	var off := Vector2.ZERO
+	var w := 0.0
+	for l in _lenses:
+		var lw: float = l.weight(pos)
+		off += l.shift * lw
+		w = maxf(w, lw)
+	ship.set_lens_offset(off)
+	if count:
+		lens_trail.append(pos)
+		if w > 0.0:
+			lens_frames += 1
+		if w >= 1.0:
+			lens_full_frames += 1
 
 
 func _unhandled_input(event: InputEvent) -> void:

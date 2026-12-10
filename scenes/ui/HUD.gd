@@ -624,6 +624,11 @@ func _open_panel(title: String, color: Color, sub := "") -> VBoxContainer:
 	dim.color = Color(C_INK, 0.45)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_overlay.add_child(dim)
+	# T97 중력 렌즈: 막 위·패널 아래에 실제 궤적(그림이 어긋났던 길과 함께).
+	if _stage and _stage.get("lens_trail") != null and _stage.lens_trail.size() > 1:
+		var trail := preload("res://scenes/ui/LensTrail.gd").new()
+		trail.stage = _stage
+		_overlay.add_child(trail)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_overlay.add_child(center)
