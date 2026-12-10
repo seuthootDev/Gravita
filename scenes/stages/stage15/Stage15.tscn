@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -19,7 +20,7 @@ script = ExtResource("1")
 stage_id = "stage15"
 display_name = "Stage 15 — 되돌아 급유"
 fuel_seconds = 1.5
-world_bounds = Rect2(0, 0, 1152, 648)
+world_bounds = Rect2(0, 0, 1680, 648)
 solution_thrust = PackedInt32Array(30, 138)
 launch_frame = 30
 star_solution_thrust = PackedInt32Array(30, 133)
@@ -44,8 +45,50 @@ length = 220.0
 [node name="ChargeStation" parent="." instance=ExtResource("7")]
 position = Vector2(354, 310)
 
-[node name="Goal" type="Area2D" parent="."]
+[node name="FinTop1" parent="." instance=ExtResource("8")]
+position = Vector2(1146, 218)
+rotation = 0.503
+length = 137.0
+
+[node name="FinTop2" parent="." instance=ExtResource("8")]
+position = Vector2(1266, 284)
+rotation = 0.503
+length = 137.0
+
+[node name="FinTop3" parent="." instance=ExtResource("8")]
+position = Vector2(1385, 350)
+rotation = 0.503
+length = 137.0
+
+[node name="FinTop4" parent="." instance=ExtResource("8")]
+position = Vector2(1505, 416)
+rotation = 0.503
+length = 137.0
+
+[node name="FinBot1" parent="." instance=ExtResource("8")]
+position = Vector2(1084, 289)
+rotation = 0.503
+length = 199.0
+
+[node name="FinBot2" parent="." instance=ExtResource("8")]
+position = Vector2(1259, 385)
+rotation = 0.503
+length = 199.0
+
+[node name="FinBot3" parent="." instance=ExtResource("8")]
+position = Vector2(1434, 481)
+rotation = 0.503
+length = 199.0
+
+[node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1008, 168)
+radius = 44.0
+ride = true
+ride_max_speed = 410.0
+finale_path = Array[NodePath]([NodePath("../FinTop1"), NodePath("../FinTop2"), NodePath("../FinTop3"), NodePath("../FinTop4"), NodePath("../FinBot1"), NodePath("../FinBot2"), NodePath("../FinBot3")])
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1523, 478)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
