@@ -32,7 +32,7 @@ $LoopExtraPath = @(
 
 # Temperature watchdog (loop.ps1): above LoopHotC (deg C) cap max CPU at LoopHotCpuPct until
 # it cools to LoopCoolC. Polled every LoopTempPollSeconds while a round runs.
-$LoopHotC             = 88
-$LoopCoolC            = 78
+$LoopHotC             = 95
+$LoopCoolC            = 85
 $LoopHotCpuPct        = 60
 $LoopTempPollSeconds  = 5
