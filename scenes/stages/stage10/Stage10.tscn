@@ -22,7 +22,7 @@ script = ExtResource("1")
 stage_id = "stage10"
 display_name = "Stage 10 — 갈림길"
 fuel_seconds = 1.5
-world_bounds = Rect2(0, 0, 1960, 648)
+world_bounds = Rect2(0, 0, 1840, 648)
 solution_thrust = PackedInt32Array(0, 76)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
@@ -77,12 +77,12 @@ pair_style = 1
 position = Vector2(150, 540)
 
 [node name="FinIn1" parent="." instance=ExtResource("4w")]
-position = Vector2(843, 181)
+position = Vector2(835, 178)
 partner_path = NodePath("../FinOut1")
 arrival_offset = Vector2(25, 15)
 
 [node name="FinOut1" parent="." instance=ExtResource("4w")]
-position = Vector2(953, 182)
+position = Vector2(894, 260)
 partner_path = NodePath("../FinIn1")
 arrival_offset = Vector2(25, 15)
 
@@ -92,12 +92,12 @@ a_path = NodePath("../FinIn1")
 b_path = NodePath("../FinOut1")
 
 [node name="FinIn2" parent="." instance=ExtResource("4w")]
-position = Vector2(1064, 249)
+position = Vector2(1018, 334)
 partner_path = NodePath("../FinOut2")
 arrival_offset = Vector2(25, 15)
 
 [node name="FinOut2" parent="." instance=ExtResource("4w")]
-position = Vector2(1215, 245)
+position = Vector2(1083, 283)
 partner_path = NodePath("../FinIn2")
 arrival_offset = Vector2(25, 15)
 
@@ -107,12 +107,12 @@ a_path = NodePath("../FinIn2")
 b_path = NodePath("../FinOut2")
 
 [node name="FinIn3" parent="." instance=ExtResource("4w")]
-position = Vector2(1351, 327)
+position = Vector2(1207, 357)
 partner_path = NodePath("../FinOut3")
 arrival_offset = Vector2(25, 15)
 
 [node name="FinOut3" parent="." instance=ExtResource("4w")]
-position = Vector2(1371, 216)
+position = Vector2(1299, 217)
 partner_path = NodePath("../FinIn3")
 arrival_offset = Vector2(25, 15)
 
@@ -122,12 +122,12 @@ a_path = NodePath("../FinIn3")
 b_path = NodePath("../FinOut3")
 
 [node name="FinIn4" parent="." instance=ExtResource("4w")]
-position = Vector2(1495, 290)
+position = Vector2(1423, 291)
 partner_path = NodePath("../FinOut4")
 arrival_offset = Vector2(25, 15)
 
 [node name="FinOut4" parent="." instance=ExtResource("4w")]
-position = Vector2(1463, 385)
+position = Vector2(1526, 236)
 partner_path = NodePath("../FinIn4")
 arrival_offset = Vector2(25, 15)
 
@@ -137,12 +137,12 @@ a_path = NodePath("../FinIn4")
 b_path = NodePath("../FinOut4")
 
 [node name="FinIn5" parent="." instance=ExtResource("4w")]
-position = Vector2(1587, 459)
+position = Vector2(1637, 303)
 partner_path = NodePath("../FinOut5")
 arrival_offset = Vector2(25, 15)
 
 [node name="FinOut5" parent="." instance=ExtResource("4w")]
-position = Vector2(1683, 419)
+position = Vector2(1578, 172)
 partner_path = NodePath("../FinIn5")
 arrival_offset = Vector2(25, 15)
 
@@ -159,7 +159,7 @@ ride_max_speed = 410.0
 finale_path = Array[NodePath]([NodePath("../FinIn1"), NodePath("../FinOut1"), NodePath("../FinIn2"), NodePath("../FinOut2"), NodePath("../FinIn3"), NodePath("../FinOut3"), NodePath("../FinIn4"), NodePath("../FinOut4"), NodePath("../FinIn5"), NodePath("../FinOut5")])
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1807, 493)
+position = Vector2(1689, 239)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

@@ -124,10 +124,10 @@ def candidates(xmin=780, maxf=2400):
     w = (o['r0']['res'] == 1) | (o['r1']['res'] == 1)
     return np.where(~w & (mx > xmin))[0]
 
-# T96h 최종 배치(무작위 탐색 seed 2 후보 b)
-FIN_DA = (7, 2)
-FIN_JS = [(110, 1), (151, -4), (20, -111), (-32, 95), (96, -40)]
-FIN_DS = [100, 130, 115, 115, 115]
+# T96h 최종 배치(t96h_search seed 3 — 끝없는 고리 0. seed 2의 첫 후보는 수평에 가까운 짝 둘이 느리고 얕은 길을 출구↔입구 오프셋 고리에 가뒀다)
+FIN_DA = (-1, -1)
+FIN_JS = [(59, 82), (65, -51), (92, -140), (103, -55), (-59, -131)]
+FIN_DS = [115, 115, 115, 100, 100]
 def fin_lay():
     return H_build()
 def H_build():
@@ -138,3 +138,8 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'check':
     print('wb', lay['wb'], 'G', tuple(round(v) for v in lay['G']))
     for a, b in pairs: print(' pair', tuple(round(v) for v in a), '->', tuple(round(v) for v in b))
     print(evaluate(lay))
+    o = old_sets(); n = S.run(lay, o['A'], o['B'], maxf=4000)
+    print('endless (res 0 at 4000)', int((n['res'] == 0).sum()))
+    for nm, a, b in (('sol', 0, 76), ('idle', 0, 0)):
+        for lg in (0, 1):
+            r = S.run(lay, [a], [b], maxf=2400, lag=lg); print(nm, 'lag', lg, int(r['res'][0]), int(r['fr'][0]), bool(r['got'][0]))

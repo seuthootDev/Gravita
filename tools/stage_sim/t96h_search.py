@@ -16,9 +16,11 @@ for it in range(N):
     if min(p[1] for p in pts)<110 or max(p[1] for p in pts)>560 or lay['wb'][2]>2000: cnt['geo']+=1; continue
     # 끝점끼리 거리 ≥ 90
     if min(np.hypot(p[0]-q[0],p[1]-q[1]) for i,p in enumerate(pts) for q in pts[i+1:])<75: cnt['dist']+=1; continue
-    nw=int((S.run(lay,A[cand],B[cand],maxf=2400)['res']==1).sum())
+    rc=S.run(lay,A[cand],B[cand],maxf=3000)['res']; nw=int((rc==1).sum())+1000*int((rc==0).sum())
     if nw>0: cnt['nw']+=1; continue
-    c=S.run(lay,A[w],Bc,maxf=2400); keep=float((c['res']==1).mean())
+    c=S.run(lay,A[w],Bc,maxf=3000); keep=float((c['res']==1).mean())
+    if (c['res']==0).any(): cnt['loop']=cnt.get('loop',0)+1; continue
+    if (S.run(lay,A[w],B[w],maxf=3000)['res']==0).any(): cnt['loop']=cnt.get('loop',0)+1; continue
     res.append((keep,dA,Js,Ds,lay['wb'][2]))
     print('%.4f'%keep,dA,Js,Ds,lay['wb'][2],'%.0fs'%(time.time()-t),flush=True)
     if time.time()-t>270: break
