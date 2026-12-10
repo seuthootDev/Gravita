@@ -36,11 +36,11 @@ func _show_intro() -> void:
 	for i in [0, 1, 2, 3, 4, 9]:
 		sel._cells[i].grab_focus()
 		await _wait(45)
-	sel.set_page(1, 10)
+	sel.set_page(sel._page_of(10), 10)
 	for i in [10, 11, 12]:
 		sel._cells[i].grab_focus()
 		await _wait(45)
-	sel.set_page(2, 20)
+	sel.set_page(sel._page_of(20), 20)
 	for i in [20, 21, 22]:
 		sel._cells[i].grab_focus()
 		await _wait(45)

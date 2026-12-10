@@ -101,11 +101,11 @@ func _ready() -> void:
 		_check("stage15 first clear reward off=2 invert=1 (T29)", GameState.item_count("gravity_off") == 2
 			and GameState.item_count("gravity_invert") == 1 and GameState.shown_items() == ["gravity_off", "gravity_invert"])
 	_check("final stage is stage60", GameState.is_final_stage("stage60") and not GameState.is_final_stage("stage50"))
-	# T22: 마지막 칸 전이면 "스테이지 선택" → 선택 화면은 새로 열린 칸의 페이지(Stage 10 클리어 → 2페이지)로 연다.
+	# T22·T95b: 마지막 칸 전이면 "스테이지 선택" → 선택 화면은 새로 열린 칸의 단원 페이지(Stage 10 클리어 → 2페이지 = 단원 2)로 연다.
 	if not GameState.is_final_stage(last_id):
 		btn.pressed.emit()
 		var sel := await _wait_scene("StageSelect")
-		var want_page := floori((GameState.slot_of(last_id) + 1) / 10.0)
+		var want_page := GameState.unit_of(GameState.slot_of(last_id) + 1) - 1
 		print("[FLOW] select after %s clear: page=%d" % [last_id, sel.page])
 		_check("select after %s clear opens page %d" % [last_id, want_page + 1], sel.page == want_page
 			and sel._cells[GameState.slot_of(last_id) + 1].visible)
@@ -142,79 +142,74 @@ func _check_unit_rewards() -> void:
 		and GameState.unit_reward("stage21").is_empty())
 
 
-## T22·T41·T57·T73·T90: 선택 화면 60칸·페이지(10칸, 5×2). E/Q·가장자리 ←/→로 넘기고, 2페이지 제목은 단원 2·3, 3페이지는 단원 4·5, 4페이지는 단원 6·7, 5페이지는 단원 8·9, 6페이지는 단원 10·11.
+## T95b: 선택 화면 한 페이지 = 한 단원(UNITS). 60칸 = 11페이지, 단원 1 = 10칸(5×2), 그 뒤 5칸. E/Q·가장자리 ←/→·단원 목록 클릭으로 넘긴다.
 func _check_select_pages() -> void:
 	var sel := get_tree().current_scene
 	var cells := sel.find_children("*", "Button", true, false).filter(
 		func(b: Button) -> bool: return b.custom_minimum_size.y >= 100)
 	var shown := cells.filter(func(b: Button) -> bool: return b.visible)
-	_check("select: %d slot cells, %d on page 1 (2 rows)" % [cells.size(), shown.size()], cells.size() == GameState.SLOT_COUNT
-		and GameState.SLOT_COUNT == 60 and sel.page_count() == 6 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
+	_check("select: %d slot cells, %d on page 1 (2 rows), %d pages" % [cells.size(), shown.size(), sel.page_count()],
+		cells.size() == GameState.SLOT_COUNT and GameState.SLOT_COUNT == 60 and sel.page_count() == GameState.UNITS.size()
+		and sel.page_count() == 11 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
 		and cells[5].global_position.y > cells[0].global_position.y)
 	_key(KEY_E, true)
 	_key(KEY_E, false)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	var p2: bool = sel.page == 1 and cells[10].visible and not cells[0].visible and sel._unit_label.text.contains("단원 2")
+	await _frames(2)
+	var shown2 := cells.filter(func(b: Button) -> bool: return b.visible)
+	var p2: bool = sel.page == 1 and shown2.size() == 5 and cells[10].visible and cells[14].visible and not cells[15].visible 		and sel._unit_label.text.contains("단원 2") and not sel._unit_label.text.contains("단원 3")
 	_key(KEY_Q, true)
 	_key(KEY_Q, false)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	_check("select: E -> page 2 (unit 2), Q -> page 1", p2 and sel.page == 0 and sel._unit_label.text.contains("단원 1"))
-	# T41: 3페이지(단원 4·5, 칸 21~30). T57: 4페이지(단원 6·7, 칸 31~40 = 준비 중), 마지막 페이지에서 E는 그대로.
-	for k in [KEY_E, KEY_E]:
-		_key(k, true)
-		_key(k, false)
-		await get_tree().process_frame
-		await get_tree().process_frame
-	var t3: String = sel._unit_label.text
-	_check("select: E E -> page 3 (unit 4 · 21-25, unit 5 · 26-30)", sel.page == 2
-		and t3.contains("단원 4") and t3.contains("단원 5") and cells[20].visible and cells[29].visible and not cells[19].visible)
-	for k in [KEY_E]:
-		_key(k, true)
-		_key(k, false)
-		await get_tree().process_frame
-		await get_tree().process_frame
-	var t: String = sel._unit_label.text
-	print("[FLOW] select page 4 title: %s" % t)
-	# T73: 4페이지(단원 6·7)는 이제 다 만든 칸(dev_unlock_all은 FlowRunner가 끔 → 진행도 없으면 잠김, 활성 여부는 안 본다).
-	_check("select: E -> page 4 (unit 6 · 31-35, unit 7 · 36-40)", sel.page == 3
-		and t.contains("단원 6") and t.contains("단원 7") and cells[30].visible and cells[39].visible and not cells[29].visible)
-	# T73: 5페이지(단원 8·9). T90: 이제 다 만든 칸(활성 여부는 안 본다).
-	for k in [KEY_E]:
-		_key(k, true)
-		_key(k, false)
-		await get_tree().process_frame
-		await get_tree().process_frame
-	var t5: String = sel._unit_label.text
-	print("[FLOW] select page 5 title: %s" % t5)
-	_check("select: E -> page 5 (unit 8 · 41-45, unit 9 · 46-50)", sel.page == 4
-		and t5.contains("단원 8") and t5.contains("단원 9") and cells[40].visible and cells[49].visible and not cells[39].visible)
-	# T90: 6페이지(단원 10·11, 칸 51~60 = 준비 중), 마지막 페이지에서 E는 그대로.
-	for k in [KEY_E, KEY_E]:
-		_key(k, true)
-		_key(k, false)
-		await get_tree().process_frame
-		await get_tree().process_frame
-	var t6: String = sel._unit_label.text
-	print("[FLOW] select page 6 title: %s" % t6)
-	_check("select: E E -> page 6 (unit 10 · 51-55, unit 11 · 56-60), cells 51~60 not playable", sel.page == 5
-		and t6.contains("단원 10") and t6.contains("단원 11") and cells[50].visible and cells[59].visible and not cells[49].visible
-		and cells.slice(50, 60).all(func(b: Button) -> bool: return b.disabled))
+	await _frames(2)
+	_check("select: E -> page 2 (unit 2 only, 5 cells), Q -> page 1", p2 and sel.page == 0 and sel._unit_label.text.contains("단원 1"))
+	# 단원마다 한 페이지: E를 누를 때마다 다음 단원, 마지막(단원 11 · 56–60)에서 E는 그대로.
+	var each := true
+	for p in range(1, 11):
+		_key(KEY_E, true)
+		_key(KEY_E, false)
+		await _frames(2)
+		var u: Dictionary = GameState.UNITS[p]
+		var vis := cells.filter(func(b: Button) -> bool: return b.visible)
+		each = each and sel.page == p and vis.size() == int(u.last) - int(u.first) + 1 and vis[0] == cells[int(u.first) - 1] 			and sel._unit_label.text.begins_with("단원 %d " % u.unit)
+	_key(KEY_E, true)
+	_key(KEY_E, false)
+	await _frames(2)
+	print("[FLOW] select last page title: %s" % sel._unit_label.text)
+	_check("select: E x10 -> one unit per page up to unit 11 · 56-60 (stays), cells 56~60 not playable", each and sel.page == 10
+		and sel._unit_label.text.contains("56–60") and cells[55].visible and not cells[54].visible
+		and cells.slice(55, 60).all(func(b: Button) -> bool: return b.disabled))
+	# 가장자리: 단원 1 윗줄 끝(5) → = 단원 2 첫 칸(11), ← = 다시 5. 단원 2 끝(15) → = 단원 3 첫 칸(16), ← = 15.
 	sel.set_page(0)
 	cells[4].grab_focus()
 	_key(KEY_RIGHT, true)
 	_key(KEY_RIGHT, false)
-	await get_tree().process_frame
-	await get_tree().process_frame
+	await _frames(2)
 	var r: bool = sel.page == 1 and get_viewport().gui_get_focus_owner() == cells[10]
 	_key(KEY_LEFT, true)
 	_key(KEY_LEFT, false)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	_check("select: right at edge -> page 2 cell 11, left -> page 1 cell 5", r and sel.page == 0
-		and get_viewport().gui_get_focus_owner() == cells[4])
+	await _frames(2)
+	var l: bool = sel.page == 0 and get_viewport().gui_get_focus_owner() == cells[4]
+	sel.set_page(1)
+	cells[14].grab_focus()
+	_key(KEY_RIGHT, true)
+	_key(KEY_RIGHT, false)
+	await _frames(2)
+	var r2: bool = sel.page == 2 and get_viewport().gui_get_focus_owner() == cells[15]
+	_key(KEY_LEFT, true)
+	_key(KEY_LEFT, false)
+	await _frames(2)
+	_check("select: edge right/left 5<->11, 15<->16", r and l and r2 and sel.page == 1 and get_viewport().gui_get_focus_owner() == cells[14])
+	# 단원 목록: 단원 4 줄을 누르면 4번째 페이지(칸 21~25), 강조는 그 줄 하나.
+	sel._unit_btns[3].pressed.emit()
+	await _frames(2)
+	_check("select: unit list click -> unit 4 page", sel.page == 3 and cells[20].visible and not cells[25].visible
+		and sel._unit_label.text.contains("21–25"))
+	sel.set_page(0)
 	cells[0].grab_focus()
+
+
+func _frames(n: int) -> void:
+	for k in n:
+		await get_tree().process_frame
 
 
 ## T13d: Stage3 소행성은 출발 전에도 움직이고 STAGE3_PERIOD_FRAMES마다 되풀이한다.

@@ -1,17 +1,18 @@
 extends Control
 
 ## 스테이지 선택(UI 개편 2026-12-08, 설계 3절): 왼쪽 단원 목록 · 가운데 별자리 지도(칸 = 자전하는 대표 천체) · 오른쪽 정보 패널.
-## 페이지 = PAGE_SIZE칸(T22): 단원 1은 한 페이지, 그 뒤는 두 단원(위 줄·아래 줄). 페이지 제목(_unit_label) = 걸친 단원과 칸 범위.
+## 페이지 = 단원 하나(T95b, `GameState.UNITS`의 한 줄): 단원 1은 10칸(5×2), 그 뒤는 5칸 별자리를 지도 전체에 키워 그린다. 페이지 제목(_unit_label) = 단원 번호·이름·칸 범위.
 ## 키보드: 방향키 이동(가장자리 칸에서 ←/→는 페이지 넘김), Q/E·PageUp/PageDown 페이지, Enter·Space 선택, Esc 메뉴.
 ## 마우스: 행성 클릭, 왼쪽 단원 클릭, 지도 양옆 화살표.
 
 const CELL_SIZE := Vector2(116, 104)
 const COLUMNS := 5
-const PAGE_SIZE := 10
 const ICON_PX := 34.0
+const ICON_PX_BIG := 46.0  ## 5칸 이하 단원 페이지(T95b: 칸이 적으니 키운다)
+const UNIT_ROW_H := 34  ## 단원 목록 한 줄(버튼 32 + 간격 2)
 const UNIT_NAMES := {1: "첫 궤도들", 2: "박자와 반사", 3: "얼음과 불", 4: "자기장의 들판", 5: "큰 하늘", 6: "별의 곁", 7: "하늘의 길", 8: "바람의 길", 9: "번개의 탑", 10: "자석별", 11: "비틀린 빛"}
 ## 단원별 별자리 모양(사람: "다 M 자라 별로" → 단원마다 다른 모양). 띠 안 비율 좌표, 스테이지 순서.
-## 10칸 단원(단원 1)은 지도 전체, 5칸 단원은 페이지의 위 띠(앞 단원)·아래 띠(뒤 단원).
+## 한 페이지 = 한 단원이라 모양은 늘 지도 전체 띠에 그린다(T95b).
 const UNIT_SHAPES := {
 	1: [Vector2(0.06, 0.40), Vector2(0.25, 0.28), Vector2(0.45, 0.22), Vector2(0.66, 0.12), Vector2(0.90, 0.06),
 		Vector2(0.08, 0.62), Vector2(0.27, 0.74), Vector2(0.45, 0.92), Vector2(0.67, 0.84), Vector2(0.90, 0.64)],
@@ -37,6 +38,8 @@ var _prev_btn: Button
 var _next_btn: Button
 var _map: Control
 var _units_box: VBoxContainer
+var _units_scroll: ScrollContainer
+var _unit_btns: Array[Button] = []
 var _focus_i := -1
 var _p_caps: Label
 var _p_title: Label
@@ -71,12 +74,21 @@ func _ready() -> void:
 	rule.offset_bottom = 61
 	add_child(rule)
 
-	# 왼쪽 단원 목록.
+	# 왼쪽 단원 목록(T95b: 단원이 많아도 아래 조작 안내와 겹치지 않게 스크롤, 지금 단원이 가운데 오게 맞춘다).
+	var caps := UiKit.caps_label("UNITS", 10)
+	caps.position = Vector2(28, 92)
+	add_child(caps)
+	_units_scroll = ScrollContainer.new()
+	_units_scroll.position = Vector2(28, 116)
+	var list_h := int(get_viewport_rect().size.y) - 116 - 64
+	_units_scroll.size = Vector2(206, list_h - list_h % UNIT_ROW_H)
+	_units_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(_units_scroll)
 	_units_box = VBoxContainer.new()
-	_units_box.position = Vector2(28, 92)
 	_units_box.custom_minimum_size = Vector2(190, 0)
-	_units_box.add_theme_constant_override("separation", 2)
-	add_child(_units_box)
+	_units_box.add_theme_constant_override("separation", UNIT_ROW_H - 32)
+	_units_scroll.add_child(_units_box)
+	_build_units()
 
 	# 가운데 지도.
 	_unit_label = UiKit.mono_label("", 12, UiKit.C_MUTED)
@@ -146,12 +158,32 @@ func _process(delta: float) -> void:
 	_map.queue_redraw()
 
 
+## 칸 i(0부터)가 있는 페이지 = 그 단원의 `UNITS` 인덱스.
 func _page_of(i: int) -> int:
-	return floori(i / float(PAGE_SIZE))
+	for p in GameState.UNITS.size():
+		if i + 1 >= int(GameState.UNITS[p].first) and i + 1 <= int(GameState.UNITS[p].last):
+			return p
+	return GameState.UNITS.size() - 1
 
 
 func page_count() -> int:
-	return ceili(float(GameState.SLOT_COUNT) / PAGE_SIZE)
+	return GameState.UNITS.size()
+
+
+## 페이지 p의 칸 범위 [x, y) (0부터).
+func _page_range(p: int) -> Vector2i:
+	var u: Dictionary = GameState.UNITS[p]
+	return Vector2i(int(u.first) - 1, mini(int(u.last), GameState.SLOT_COUNT))
+
+
+## 칸 i 페이지가 5칸 이하(한 줄 별자리)인가.
+func _small_page(i: int) -> bool:
+	var r := _page_range(_page_of(i))
+	return r.y - r.x <= COLUMNS
+
+
+func _icon_px(i: int) -> float:
+	return ICON_PX_BIG if _small_page(i) else ICON_PX
 
 
 ## 가장자리 칸의 ←/→는 포커스 이동 대신 페이지를 넘긴다(포커스 이동보다 먼저 받아야 해서 _input).
@@ -160,13 +192,16 @@ func _input(event: InputEvent) -> void:
 	var i := _cells.find(f)
 	if i < 0:
 		return
-	var col := (i % PAGE_SIZE) % COLUMNS
+	# 왼쪽 열의 ← = 앞 페이지 윗줄 오른쪽 끝 칸, 오른쪽 열(또는 마지막 칸)의 → = 다음 페이지 첫 칸.
+	var r := _page_range(page)
+	var col := (i - r.x) % COLUMNS
 	if event.is_action_pressed("ui_left") and col == 0 and page > 0:
 		get_viewport().set_input_as_handled()
-		set_page(page - 1, i - PAGE_SIZE + COLUMNS - 1)
-	elif event.is_action_pressed("ui_right") and col == COLUMNS - 1 and page < page_count() - 1:
+		var q := _page_range(page - 1)
+		set_page(page - 1, q.x + mini(COLUMNS, q.y - q.x) - 1)
+	elif event.is_action_pressed("ui_right") and (col == COLUMNS - 1 or i == r.y - 1) and page < page_count() - 1:
 		get_viewport().set_input_as_handled()
-		set_page(page + 1, i + PAGE_SIZE - COLUMNS + 1)
+		set_page(page + 1, _page_range(page + 1).x)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -187,8 +222,10 @@ func _turn(d: int) -> void:
 	var p := clampi(page + d, 0, page_count() - 1)
 	if p == page:
 		return
+	# 같은 순번 칸으로(새 페이지가 더 짧으면 끝 칸).
 	var f := _cells.find(get_viewport().gui_get_focus_owner())
-	set_page(p, f + (p - page) * PAGE_SIZE if f >= 0 else -1)
+	var q := _page_range(p)
+	set_page(p, mini(q.x + f - _page_range(page).x, q.y - 1) if f >= 0 else -1)
 
 
 ## 페이지를 바꾸고 칸 focus_idx(전체 번호)에 포커스. -1이면 그 페이지의 기본 칸.
@@ -199,43 +236,29 @@ func set_page(p: int, focus_idx := -1) -> void:
 	_unit_label.text = _unit_text(page)
 	_arrow_state(_prev_btn, page > 0)
 	_arrow_state(_next_btn, page < page_count() - 1)
-	_build_units()
+	_style_units()
 	if focus_idx < 0 or focus_idx >= _cells.size() or _page_of(focus_idx) != page:
 		focus_idx = _default_cell(page)
 	_cells[focus_idx].grab_focus()
 
 
-## 페이지 제목: 그 페이지에 걸친 단원과 칸 범위. 예) "단원 2 · 11–15      단원 3 · 16–20"
+## 페이지 제목: 단원 번호 · 이름 · 칸 범위. 예) "단원 2  ·  박자와 반사  ·  11–15"
 func _unit_text(p: int) -> String:
-	var a := p * PAGE_SIZE + 1
-	var b := mini(a + PAGE_SIZE - 1, GameState.SLOT_COUNT)
-	var parts: PackedStringArray = []
-	for u in GameState.UNITS:
-		var lo := maxi(int(u.first), a)
-		var hi := mini(int(u.last), b)
-		if lo <= hi:
-			parts.append("단원 %d  ·  %d–%d" % [u.unit, lo, hi])
-	return "      ".join(parts)
+	var u: Dictionary = GameState.UNITS[p]
+	var r := _page_range(p)
+	return "단원 %d  ·  %s  ·  %d–%d" % [u.unit, UNIT_NAMES.get(u.unit, ""), r.x + 1, r.y]
 
 
-## 왼쪽 단원 목록: 번호 · 이름 · 클리어 수. 지금 페이지에 걸친 단원 = 페리윙클 막대. 누르면 그 단원 페이지로.
+## 왼쪽 단원 목록: 번호 · 이름 · 클리어 수. 한 번만 만들고 페이지가 바뀌면 _style_units가 강조만 바꾼다. 누르면 그 단원 페이지로.
 func _build_units() -> void:
-	for c in _units_box.get_children():
-		c.queue_free()
-	_units_box.add_child(UiKit.caps_label("UNITS", 10))
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 6)
-	_units_box.add_child(gap)
-	var a := page * PAGE_SIZE + 1
-	var b := mini(a + PAGE_SIZE - 1, GameState.SLOT_COUNT)
-	for u in GameState.UNITS:
+	for p in GameState.UNITS.size():
+		var u: Dictionary = GameState.UNITS[p]
 		var lo := int(u.first)
 		var hi := int(u.last)
 		var cleared := 0
 		for s in range(lo, hi + 1):
 			if GameState.is_cleared(GameState.slot_id(s - 1)):
 				cleared += 1
-		var on := lo <= b and hi >= a
 		var btn := Button.new()
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -243,16 +266,8 @@ func _build_units() -> void:
 		btn.text = "%02d   %s" % [u.unit, UNIT_NAMES.get(u.unit, "")]
 		btn.add_theme_font_override("font", UiKit.sans())
 		btn.add_theme_font_size_override("font_size", 13)
-		btn.add_theme_color_override("font_color", UiKit.C_TEXT if on else UiKit.C_MUTED)
 		btn.add_theme_color_override("font_hover_color", UiKit.C_PERI)
-		var st := StyleBoxFlat.new()
-		st.bg_color = Color(UiKit.C_PERI, 0.08 if on else 0.0)
-		st.border_color = UiKit.C_PERI
-		st.border_width_left = 2 if on else 0
-		st.content_margin_left = 10
-		for k in ["normal", "hover", "pressed", "focus"]:
-			btn.add_theme_stylebox_override(k, st)
-		var n := UiKit.mono_label("%d/%d" % [cleared, hi - lo + 1], 11, UiKit.C_PERI if on else UiKit.C_DIM)
+		var n := UiKit.mono_label("%d/%d" % [cleared, hi - lo + 1], 11, UiKit.C_DIM)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -262,8 +277,28 @@ func _build_units() -> void:
 		n.offset_left = -60
 		n.offset_right = -10
 		btn.add_child(n)
-		btn.pressed.connect(func() -> void: set_page(_page_of(lo - 1), lo - 1))
+		btn.set_meta("count", n)
+		btn.pressed.connect(func() -> void: set_page(p))
 		_units_box.add_child(btn)
+		_unit_btns.append(btn)
+
+
+## 지금 페이지 단원 = 페리윙클 막대. 목록이 길면 지금 단원 줄이 가운데 오게 스크롤(줄 높이로 계산 — 레이아웃 전에도 맞다).
+func _style_units() -> void:
+	for p in _unit_btns.size():
+		var on := p == page
+		var btn := _unit_btns[p]
+		btn.add_theme_color_override("font_color", UiKit.C_TEXT if on else UiKit.C_MUTED)
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color(UiKit.C_PERI, 0.08 if on else 0.0)
+		st.border_color = UiKit.C_PERI
+		st.border_width_left = 2 if on else 0
+		st.content_margin_left = 10
+		for k in ["normal", "hover", "pressed", "focus"]:
+			btn.add_theme_stylebox_override(k, st)
+		(btn.get_meta("count") as Label).add_theme_color_override("font_color", UiKit.C_PERI if on else UiKit.C_DIM)
+	var want := maxi(0, page * UNIT_ROW_H - int(_units_scroll.size.y - UNIT_ROW_H) / 2)
+	_units_scroll.set_deferred("scroll_vertical", want)
 
 
 ## 화살표는 숨기지 않고 흐리게 한다.
@@ -292,8 +327,9 @@ func _focus_default() -> void:
 
 ## 페이지의 기본 칸: 그 페이지 마지막 플레이 가능 칸, 없으면 첫 칸.
 func _default_cell(p: int) -> int:
-	var pick := p * PAGE_SIZE
-	for i in range(p * PAGE_SIZE, mini((p + 1) * PAGE_SIZE, _cells.size())):
+	var r := _page_range(p)
+	var pick := r.x
+	for i in range(r.x, mini(r.y, _cells.size())):
 		if not _cells[i].disabled:
 			pick = i
 	return pick
@@ -301,19 +337,23 @@ func _default_cell(p: int) -> int:
 
 func _cell_center(i: int) -> Vector2:
 	var u := GameState.unit_of(i)
-	var first := 1
-	var last := 1
-	for d in GameState.UNITS:
-		if int(d.unit) == u:
-			first = int(d.first)
-			last = int(d.last)
-	var k := i - (first - 1)
+	var k := i - _page_range(_page_of(i)).x
 	var shape: Array = UNIT_SHAPES.get(u, UNIT_SHAPES[7])
 	var s: Vector2 = shape[k % shape.size()]
-	var band := Vector2(0.04, 0.96)
-	if last - first + 1 <= PAGE_SIZE / 2:
-		band = Vector2(0.04, 0.42) if (first - 1) % PAGE_SIZE == 0 else Vector2(0.58, 0.96)
-	return _map.size * Vector2(s.x, lerpf(band.x, band.y, s.y))
+	return _map.size * Vector2(s.x, lerpf(0.04, 0.96, s.y))
+
+
+## 5칸 페이지의 ↑/↓: 같은 페이지에서 그 방향(dir -1 위, 1 아래)으로 가장 가까운 칸, 없으면 제자리.
+func _nearest_v(i: int, r: Vector2i, dir: int) -> int:
+	var c := _cell_center(i)
+	var best := i
+	var best_d := INF
+	for j in range(r.x, r.y):
+		var d := _cell_center(j) - c
+		if j != i and d.y * dir > 20.0 and d.length() < best_d:
+			best = j
+			best_d = d.length()
+	return best
 
 
 ## 칸 = 투명 버튼(행성 + 번호 + 이름). 포커스 표시는 지도(_draw_map)가 궤도 고리·위성으로 그린다.
@@ -323,11 +363,12 @@ func _make_cell(i: int) -> Button:
 	var idx := GameState.stage_index(id)
 	var built := idx >= 0
 	var playable := unlocked and built
+	var icon := _icon_px(i)
 
 	var b := Button.new()
 	b.custom_minimum_size = CELL_SIZE
 	b.size = CELL_SIZE
-	b.position = _cell_center(i) - Vector2(CELL_SIZE.x * 0.5, ICON_PX * 0.5 + 10)
+	b.position = _cell_center(i) - Vector2(CELL_SIZE.x * 0.5, icon * 0.5 + 10)
 	var empty := StyleBoxEmpty.new()
 	for k in ["normal", "hover", "pressed", "focus", "disabled"]:
 		b.add_theme_stylebox_override(k, empty)
@@ -340,8 +381,8 @@ func _make_cell(i: int) -> Button:
 	var kind := "rocky"
 	if built:
 		kind = str(GameState.STAGES[idx].get("icon", "rocky"))
-	var pl := SpinPlanet.new(kind, ICON_PX, float(i))
-	pl.position = Vector2((CELL_SIZE.x - ICON_PX) * 0.5, 10)
+	var pl := SpinPlanet.new(kind, icon, float(i))
+	pl.position = Vector2((CELL_SIZE.x - icon) * 0.5, 10)
 	if not playable:
 		pl.set_spin(0.0)
 		pl.set_alpha(0.28)
@@ -349,27 +390,33 @@ func _make_cell(i: int) -> Button:
 	_planets.append(pl)
 
 	var num := UiKit.mono_label("%d" % (i + 1), 12, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
-	num.position = Vector2(0, ICON_PX + 18)
+	num.position = Vector2(0, icon + 18)
 	num.size.x = CELL_SIZE.x
 	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(num)
 	var nm := UiKit.label(GameState.SLOT_NAMES[i] if built else "준비 중", 12, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
-	nm.position = Vector2(0, ICON_PX + 34)
+	nm.position = Vector2(0, icon + 34)
 	nm.size.x = CELL_SIZE.x
 	nm.clip_text = true
 	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(nm)
 	if built and GameState.has_star(id):
 		var st := UiKit.label("★", 12, UiKit.C_PEACH)
-		st.position = Vector2(CELL_SIZE.x * 0.5 + ICON_PX * 0.5 - 2, 2)
+		st.position = Vector2(CELL_SIZE.x * 0.5 + icon * 0.5 - 2, 2)
 		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(st)
 	b.set_meta("labels", [num, nm])
 
-	# 키 이동: 같은 페이지 안 좌우 = 앞뒤 칸, 위아래 = 줄 바꿈(가장자리 좌우는 _input이 페이지를 넘긴다).
-	var base := _page_of(i) * PAGE_SIZE
-	var k := i - base
-	b.set_meta("nb", [base + clampi(k - 1, 0, 9), base + clampi(k + 1, 0, 9), base + (k - 5 if k >= 5 else k), base + (k + 5 if k < 5 else k)])
+	# 키 이동: 같은 페이지 안 좌우 = 앞뒤 칸, 위아래 = 10칸 페이지는 줄 바꿈·5칸 페이지는 위/아래로 가장 가까운 칸
+	# (가장자리 좌우는 _input이 페이지를 넘긴다).
+	var r := _page_range(_page_of(i))
+	var k := i - r.x
+	var n := r.y - r.x
+	if n > COLUMNS:
+		b.set_meta("nb", [r.x + maxi(k - 1, 0), r.x + mini(k + 1, n - 1), r.x + (k - COLUMNS if k >= COLUMNS else k),
+			r.x + (k + COLUMNS if k + COLUMNS < n else k)])
+	else:
+		b.set_meta("nb", [r.x + maxi(k - 1, 0), r.x + mini(k + 1, n - 1), _nearest_v(i, r, -1), _nearest_v(i, r, 1)])
 	return b
 
 
@@ -427,8 +474,9 @@ func _go_focused() -> void:
 
 ## 지도: 칸 사이 선(같은 단원끼리, 깬 구간 = 페리윙클, 아니면 점선) + 지금 칸 궤도 고리·위성.
 func _draw_map() -> void:
-	var a := page * PAGE_SIZE
-	var b := mini(a + PAGE_SIZE, _cells.size())
+	var r := _page_range(page)
+	var a := r.x
+	var b := mini(r.y, _cells.size())
 	var ic := Vector2.ZERO
 	for i in range(a, b - 1):
 		if GameState.unit_of(i) != GameState.unit_of(i + 1):
@@ -441,7 +489,8 @@ func _draw_map() -> void:
 			_map.draw_dashed_line(p, q, UiKit.C_DIM, 1.0, 4.0, true)
 	if _focus_i >= a and _focus_i < b:
 		var c := _cell_center(_focus_i) + ic
-		_map.draw_arc(c, 30.0, 0, TAU, 64, Color(UiKit.C_PERI, 0.55), 1.0, true)
-		_map.draw_arc(c, 40.0, 0, TAU, 64, Color(UiKit.C_PERI, 0.15), 1.0, true)
+		var ring := _icon_px(_focus_i) * 0.5 + 13.0
+		_map.draw_arc(c, ring, 0, TAU, 64, Color(UiKit.C_PERI, 0.55), 1.0, true)
+		_map.draw_arc(c, ring + 10.0, 0, TAU, 64, Color(UiKit.C_PERI, 0.15), 1.0, true)
 		var ang := _orbit_t * 1.3
-		_map.draw_circle(c + Vector2(cos(ang), sin(ang)) * 30.0, 3.0, UiKit.C_TEXT)
+		_map.draw_circle(c + Vector2(cos(ang), sin(ang)) * ring, 3.0, UiKit.C_TEXT)
