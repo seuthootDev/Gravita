@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T94 — Stage 53 꺾임 + 굽음 S자(자기장 행성), 지름길 = 마그네타 능력 무효 (PLAN T92–T96 표)
+**다음 태스크:** T95 — Stage 54 링 박자 둘(지자기 폭풍), 지름길 = 폭풍 곁 행성 중력 강화 (PLAN T92–T96 표)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -106,7 +106,7 @@
 - [x] T91. 마그네타(SGR) 🔍 (영역 몸체 + 60·회전 3.5 rad/s = 0.45초에 ~90° 꺾임, SGR 링 5초마다 300 px/s = 닿으면 실패·보호막 막음, 능력 무효 = 둘 다 끔, 피날레 ride 자기장 회전, sim20, C13 영역 겹침) — 2026-12-09
 - [x] T92. Stage 51 — 첫 꺾임 (블루가 튕겨 마그네타 영역으로 → 링이 지나간 뒤 떠나기(L 55~292) → 꺾이기 전 0.3~0.8초 밀어 덜 꺾여 위쪽 Goal, 안 밀거나 꺾인 뒤 밀면 많이 꺾여 오른쪽 맵 밖, 별 = 덜/늦게 밀어 조금 더 꺾이기, 지름길 없음) — 2026-12-10
 - [x] T93. Stage 52 — 링 사이로 (바람 띠 안에서 0.65초 이상 밀어 마그네타에 뛰어들면 영역 안을 한 바퀴 휘감겨 아래 Goal로, 링이 지난 뒤 떠나기(L 48~258 = 213), 별 = 띠 끝에서 꾹 → 더 넓게 돎, 지름길 없음) — 2026-12-10
-- [ ] T94. Stage 53 — 꺾임 + 굽음 S자(자기장 행성), 지름길 = 마그네타 능력 무효
+- [x] T94. Stage 53 — S자 꺾임 (마그네타가 아래로 꺾고 반대 돌기 자기장 행성 Small이 되감아 Goal, 링이 지난 뒤 떠나기(L 42~264 = 228), 연료 0.5초를 일찍(A ≤ 60) 25프레임 이상, 별 = 꺾이는 순간 밀기, 지름길 = 자기장 행성 **약화**(방치 WIN — 시작안 마그네타 무효는 혼돈 배치뿐이라 바꿈)) — 2026-12-10
 - [ ] T95. Stage 54 — 링 박자 둘(지자기 폭풍), 지름길 = 행성 중력 강화
 - [ ] T96. Stage 55 — 단원 10 마무리(큰 맵, 은하수 길 + 정거장) + 피날레, 지름길 = 마그네타 중력 제거
 - [ ] T97. 중력 렌즈 🔍
@@ -119,17 +119,16 @@
 - [ ] T104. 난이도 수치표 + 곡선 (Stage 1~60) — 끝나면 `DONE` + `loop/STOP` (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T93 끝(2026-12-10).** Stage 52 "링 사이로" = 바람 띠(+46°) + 마그네타 Small(spin −1, `sgr_phase` 3.3). 기록 `docs/stages/stage52.md`(구현 결과 표 + "다음 스테이지가 알아야 할 것"). `DONE`+STOP은 T104 뒤(T103 아님).
-- **다음 T94 = Stage 53**(PLAN T92~T96 표 + 아이디어 문서 4절): 마그네타 꺾임 + 반대 돌기 자기장 행성(영역 겹침 금지, C13)으로 S자, **지름길 = 마그네타 능력 무효**(배치 탐색 첫 단계 조건). 7차 공통 기준 + "Stage 51~ 난이도 곡선".
-- **51·52 교훈(꼭 읽기):** 마그네타를 지난 경로는 다발로 모인다 → 추진 판단은 **꺾이기 전 속도**에. 영역 가장자리로 빠르게 뛰어들면 영역 안을 거의 한 바퀴 휘감아 돈다(52) — 링 노출이 길어져 링이 진짜 판단이 된다.
-- **탐색 틀(52):** `t93g <seed> <수>`(무작위 배치 생성, 링 끔 경로로 Goal 칸 후보: 방치·톡·끔 3종 안 닿음 + 좋은 A가 모두 띠 안 + 링 반경 노출) → `t93h`(그림) → `t93cov`(Goal 칸, 링 켬) → `t93star`(별 칸) → `t93x [sum|sol L A N|items]`. env `T93` = 배치 json(stage52.md에 있음). `tools/stage_sim/_tmp`가 있어야 한다(`mkdir -p _tmp`). 8병렬 × 120배치 ≈ 1분.
-- **화면 배치:** 아래 오른쪽(아이템 바·SHIP 패널 x 570~1128, y 485~632)에 영역·별을 두지 말 것. 탐색 결과가 거기 걸리면 위아래 뒤집기(y → 648 − y, spin·바람 각 부호 반대)로 물리 그대로 옮긴다(52에서 시뮬 표 완전히 같음).
-- 마그네타 강화는 방치 WIN을 만들기 쉽다(51). 52는 강화·제거 WIN 0, 약화는 WIN 줄어듦.
-- 선택 화면 아이콘 종류 `magnetar`(`SpinPlanet.KINDS`)를 53~55도 쓰면 됨.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. 한 스테이지 실행 스크립트(`one.sh <id>`)를 파일로 쓰고 `xargs -P 5 -n 1 sh one.sh < list.txt`(목록 stage1~52 + objects)로 약 90초(긴 인라인 따옴표 명령은 안전 검사에 막힌다). 끝나면 `_tmp` 지운다.
-- **화면 확인:** 임시 씬 루트(process_mode 기본!) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(별 길은 add_child 전에 `solution_thrust = star_solution_thrust`·`launch_frame`), `stage.frame >= N`이면 `get_tree().paused = true`. 루트를 ALWAYS로 두면 스테이지는 도는데 물리 서버가 멈춰 Goal 판정이 없어 가짜 실패가 난다(T93). 스크린샷은 첫 호출이 시간 초과/검은 화면이면 다시 찍는다.
-- **FlowRunner는 에디터에서만**(약 60초). 결과는 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`. T88 ❓ 둘은 BACKLOG(추천안으로 가정 금지).
-- Python으로 파일을 고칠 때 `open(..., newline='')`, `assert old in s`. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **T94 끝(2026-12-10).** Stage 53 "S자 꺾임" = 마그네타 Small(spin +1, `sgr_phase` 3.7) + 자기장 행성 Small(spin −1), 연료 0.5초. 기록 `docs/stages/stage53.md`(구현 결과 표 + "다음 스테이지가 알아야 할 것"). `DONE`+STOP은 T104 뒤.
+- **다음 T95 = Stage 54**(PLAN T92~T96 표 + 아이디어 문서 4절): 마그네타 링 + 지자기 폭풍 색(두 박자 겹침 = 창), 지름길 = 폭풍 곁 행성 중력 강화(배치 탐색 첫 단계 조건). 7차 공통 기준 + "Stage 51~ 난이도 곡선".
+- **51~53 교훈(꼭 읽기):** 마그네타를 지난 경로는 다발로 모인다 → Goal이 넓다. 판단은 꺾이기 전 속도·밀기 시작 때·**연료량**(53은 1.0초면 아무 때나 0.4초 밀어도 WIN이라 0.5초로 줄여 판단을 만듦). 무효 지름길은 켬 길(바깥 꺾임)과 무효 길(중력으로 안쪽)이 반대로 벌어져 같은 Goal이 어렵다(53에서 약화로 바꾼 이유).
+- **혼돈 거르기(53):** 결과가 1~3프레임마다 WIN·충돌·맵 밖으로 뒤섞이는 배치(몸체 스침)는 읽히지 않는다. `t94rank`(후보 칸마다 A 줄별 WIN 덩어리 수)와 1프레임 A 훑기로 확인하고 버린다. 4프레임 격자 지도만 보면 놓친다.
+- **탐색 틀(53):** `t94g <seed> <수>`(env `CLEAR`·`SC`·`GEN=2`) → `t94rank` → `t94h`·`t94cov`·`t94star`(env `AMAX`) → `t94x [sum|sol L A N|items]`(env `T94`). `tools/stage_sim/_tmp`가 있어야 한다(`mkdir -p _tmp`). 16병렬 × 200배치 ≈ 1분. 여러 줄 env는 파일에 두고 `T94=$(cat f.json)`.
+- **화면 배치:** HUD 왼쪽 위(x < 380, y < 100), 조작 안내 왼쪽 아래, 아이템 바·SHIP 패널 오른쪽 아래(x 570~1128, y 485~632, 준비 단계만). 걸리면 뒤집기·옮기기(물리 대칭은 시뮬 표로 확인).
+- **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>`(콘솔 exe → grep `[REPLAY]` → `out_<id>.txt`)를 파일로 쓰고 `xargs -P 6 -n 1 sh one.sh < list.txt`(stage1~53 + objects) 약 85초. 끝나면 `_tmp` 지운다.
+- **화면 확인:** 임시 씬 루트(process_mode 기본) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(별 길은 그 전에 해법 바꿈), `stage.frame >= N`이면 `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`로 한 번 써야 에디터가 본다. 스크린샷 첫 호출은 자주 시간 초과 → 다시 찍는다. `project_manage stop`과 `project_run`을 같은 메시지에 병렬로 부르지 말 것(순서가 꼬임).
+- **T94 중 이상:** 에디터에 열려 있던 Stage50.tscn이 디스크에 다시 저장됐다(uid·`unique_id`·GravityViz 값 박힘, `size_class = 1` 줄 빠짐). 손대지 않고 커밋하지 않았다(사람 작업일 수 있음, BACKLOG). 다음 바퀴 시작 때 `git status`가 더러우면 이 파일만이면 ⑤-4 "알 수 없는 변경"으로 보지 말고 BACKLOG 참고.
+- **FlowRunner는 에디터에서만**(약 60초). Python 파일 수정은 `open(..., newline='')`, `assert old in s`. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
@@ -143,6 +142,8 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T94] 에디터가 열린 `scenes/stages/stage50/Stage50.tscn`을 T94 화면 확인 중 디스크에 다시 저장했다(uid·unique_id 추가, GravityViz `radius`·`dash_color`·`width`·`visible = false` 값이 박히고 노드 `size_class = 1` 줄이 빠짐 — 기본값이 1이면 같은 뜻). 같은 때 누군가 에디터에서 Stage 53을 손으로 플레이하고 있었다. 되돌리기(git checkout)는 자동 모드가 막아 그대로 두고 커밋하지 않았다. 이 저장 때문에 작업 트리의 `checks.sh`가 FAIL(GravityViz `dash_color` = 링 색 덮어쓰기 검사) — 커밋된 트리는 PASS. 사람이 판단: 의도한 저장이 아니면 `git checkout -- scenes/stages/stage50/Stage50.tscn` 후 리플레이 stage50 확인.
+- [T94] Stage 53 판단 ②는 "일찍 시작해 연료(0.5초)를 거의 다 쓰기"라 꾹도 WIN이다(52와 비슷). 별(꺾이는 순간 밀기)은 A 105~111 × N 23~30으로 좁고 구멍이 섞인다. 마그네타 **강화**를 걸면 모든 WIN이 별을 먹는다(아이템으로만 먹는 별은 아님). 지름길을 시작안(마그네타 무효) 대신 자기장 행성 약화로 바꿨다 — 55의 "첫 마그네타 중력 제거"와 50 보상(무효 2·강화 1·제거 1) 예산은 그대로. T103 사람 확인 목록에 "Stage 53 S자가 읽히는지 · 별 난이도 · 약화 지름길이 괜찮은지".
 - [T93] Stage 52 판단 ②(띠 안에서 N ≥ 약 38)는 꾹도 WIN이라 "충분히 밀기"로만 읽힌다(덜 밀면 스쳐 맵 밖). 별은 띠 끝(A 44~51) × N 48~60으로 좁은 편이고 별이 영역 경계 고리에 붙어 보인다(그림만). T103 사람 확인 목록에 "Stage 52 링을 보고 떠나기 · 띠 안에서 밀면 휘감긴다가 읽히는지 · 별 난이도".
 - [T92] Stage 51 마그네타 **강화**가 방치 WIN을 만든다(판단 ② 사라짐 — 41·46·47 약화와 같은 모양, 입문이라 7차 지름길 수에 안 셈). 보호막은 링을 막아 출발 창 300. 판단 ②가 아이디어 문서의 "꺾인 뒤 미는 길이"가 아니라 "꺾이기 전 미는 길이"(이유 `docs/stages/stage51.md` 리뷰). 별 갈래 중 A 0~20 쪽은 N 19~22(4프레임)로 좁고, 넓은 쪽은 0.37~0.47초 기다렸다 밀기. T103 사람 확인 목록에 "Stage 51 빨리 지나면 덜 꺾인다가 읽히는지 · 링을 보고 떠나기 · 강화로 쉬워지는 게 괜찮은지".
 - [T91] 피날레 부스터(블루·마그네타)는 퍼즐 중 효과가 없는데 빔·영역·SGR 링 그림은 그대로 보인다. T96(55 피날레)에서 부스터 마그네타 링이 퍼즐 판단을 헷갈리게 하면 진입 전 그림을 숨길지 정한다(Stage 50 블루 부스터는 사람이 그대로 받아들임).
