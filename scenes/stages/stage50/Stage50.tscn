@@ -71,20 +71,32 @@ size_class = 0
 jet_dir_deg = 24.9
 position = Vector2(1719, 166)
 
+[node name="GravityViz" type="Node2D" parent="FinJet1"]
+script = ExtResource("4")
+
 [node name="FinJet2" parent="." instance=ExtResource("7")]
 size_class = 1
 jet_dir_deg = -58.9
 position = Vector2(1892, 315)
+
+[node name="GravityViz" type="Node2D" parent="FinJet2"]
+script = ExtResource("4")
 
 [node name="FinJet3" parent="." instance=ExtResource("7")]
 size_class = 1
 jet_dir_deg = -56.7
 position = Vector2(2023, 284)
 
+[node name="GravityViz" type="Node2D" parent="FinJet3"]
+script = ExtResource("4")
+
 [node name="FinJet4" parent="." instance=ExtResource("7")]
 size_class = 1
 jet_dir_deg = 24.9
 position = Vector2(2153, 67)
+
+[node name="GravityViz" type="Node2D" parent="FinJet4"]
+script = ExtResource("4")
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1200, 216)
