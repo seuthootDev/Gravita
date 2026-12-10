@@ -30,7 +30,7 @@ Get-Content logs\loop.log -Tail 20              # 바퀴별 요약 (비용, 턴,
 git log --oneline -10                           # 바퀴별 커밋
 ```
 
-**발열 대비:** 루프가 도는 동안 CPU 최대치를 99%로 두고(터보 끔), 바퀴마다 5초 간격으로 CPU 온도를 읽는다. 95°C 이상이면 CPU 최대치를 60%로 낮추고 85°C 이하로 식으면 99%로 되돌린다(프로세스는 멈추지 않고 느려지기만 한다). 낮춘 때와 바퀴별 최고 온도는 `logs/loop.log`에 남는다. 숫자는 `loop/env.ps1`의 `$LoopHotC`·`$LoopCoolC`·`$LoopHotCpuPct`.
+**발열 대비:** 루프가 도는 동안 CPU 최대치를 99%로 두고(터보 끔), 바퀴마다 1초 간격으로 CPU 온도를 읽는다. 85°C 이상이면 CPU 최대치를 60%로 낮추고 75°C 이하로 식으면 99%로 되돌린다(프로세스는 멈추지 않고 느려지기만 한다). 낮춘 때와 바퀴별 최고 온도는 `logs/loop.log`에 남는다. 숫자는 `loop/env.ps1`의 `$LoopHotC`·`$LoopCoolC`·`$LoopHotCpuPct`·`$LoopTempPollSeconds`. numba 시뮬 스레드는 `$LoopNumbaThreads`(4)를 `NUMBA_NUM_THREADS`로 넘긴다(CPU 임계 100°C에서 펌웨어가 전원을 끊음).
 
 ### 루프가 스스로 멈추는 경우 (`loop/STOP` 생성)
 | 상황 | PROGRESS 상태 | 사람이 할 일 |

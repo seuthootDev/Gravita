@@ -32,7 +32,13 @@ $LoopExtraPath = @(
 
 # Temperature watchdog (loop.ps1): above LoopHotC (deg C) cap max CPU at LoopHotCpuPct until
 # it cools to LoopCoolC. Polled every LoopTempPollSeconds while a round runs.
-$LoopHotC             = 95
-$LoopCoolC            = 85
+# 2026-12-10 (human): 95/85/5s was too slow - numba sims reached the ACPI critical trip
+# (_TZ.THRM _CRT = 100 C, hard power-off) within seconds of 95 C. Now 85/75/1s.
+$LoopHotC             = 85
+$LoopCoolC            = 75
 $LoopHotCpuPct        = 60
-$LoopTempPollSeconds  = 5
+$LoopTempPollSeconds  = 1
+
+# Numba threads for stage_sim (sim23/sim24), exported as NUMBA_NUM_THREADS to every round.
+# 2026-12-10 (human): 8 -> 4 after two power-offs during 8-thread sim23 runs.
+$LoopNumbaThreads     = 4

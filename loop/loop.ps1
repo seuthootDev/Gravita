@@ -57,6 +57,9 @@ function Set-MaxCpu([int]$pct) {
 }
 Set-MaxCpu 99
 
+# Numba thread cap (2026-12-10, human): inherited by claude -> bash -> python in every round.
+$env:NUMBA_NUM_THREADS = "$LoopNumbaThreads"
+
 # Temperature watchdog (2026-12-10, human request after repeated thermal power-offs).
 # While a round runs, read the CPU thermal zone every few seconds. Above $LoopHotC the max CPU
 # state drops to $LoopHotCpuPct (processes keep running, just slower: no killed sims, no lost
@@ -74,7 +77,7 @@ function Get-CpuTempC {
 
 $round = 0
 $fails = 0
-Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, max-cpu 99%, temp watchdog ${LoopHotC}C->${LoopHotCpuPct}%/${LoopCoolC}C)"
+Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, max-cpu 99%, temp watchdog ${LoopHotC}C->${LoopHotCpuPct}%/${LoopCoolC}C every ${LoopTempPollSeconds}s, numba threads $LoopNumbaThreads)"
 
 try {
 while ($true) {

@@ -3,7 +3,7 @@
 #  배치 해석(표·폴리라인·각도 cos/sin·round(phase*60))과 프레임에만 의존하는 값(소행성·폭풍 자리, 코로나 반경, 펄서 켜짐)은
 #  파이썬에서 sim22와 같은 코드로 미리 계산한다. 커널은 sim22 프레임 안 순서·식(덧셈 순서 포함)을 그대로 옮긴 것이다.
 #  규칙: 시뮬 규칙을 바꾸려면 sim24를 만들고 sim22 쪽 설명을 따른다(이 파일의 식은 sim22와 1:1).
-#  lag != 0(웜홀 지연)은 sim22로 넘긴다. 스레드 수: 기본 8(CPU 16논리 코어의 반 — 열), 환경변수 NUMBA_NUM_THREADS 또는 run(..., threads=k).
+#  lag != 0(웜홀 지연)은 sim22로 넘긴다. 스레드 수: 기본 4(2026-12-10 사람 결정: 8스레드에서 과열 전원 꺼짐 두 번), 환경변수 NUMBA_NUM_THREADS 또는 run(..., threads=k).
 #  바꿔 끼울 수 있는 상수(호출마다 모듈 값을 읽음): KF·KN 목록(SGR_STEP·MGR_* 등). 그 밖의 상수(PLANET·DT 등)는 컴파일 때 고정.
 #  첫 import 뒤 첫 호출은 컴파일(캐시 __pycache__, 다음부터 ~1초 안).
 import math
@@ -23,7 +23,7 @@ from sim12 import REF_HALF, REF_DAMP
 # sim22 식과 같은 순서로 미리 계산한 상수
 THDT = TH*DT
 import os
-if 'NUMBA_NUM_THREADS' not in os.environ: numba.set_num_threads(min(8, numba.config.NUMBA_NUM_THREADS))
+if 'NUMBA_NUM_THREADS' not in os.environ: numba.set_num_threads(min(4, numba.config.NUMBA_NUM_THREADS))
 ICE_K = 1 - ICE_DRAG*DT
 R_FIRE = HEAT_RATE*DT; R_SPR = HEAT_RATE*SPRITE_HEAT*DT; R_COOL = -HEAT_COOL*DT
 SPR_FUEL = SPRITE_FUEL*DT
