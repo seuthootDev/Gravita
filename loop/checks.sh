@@ -138,6 +138,8 @@ else pass "every built stage has a slot name"; fi
 # PLAN 7th-goal common rule). Pairs of plain magnet planets are not checked (Stage 22 overlaps them on purpose).
 # The 2-per-stage cap counts puzzle magnetars only: FinaleZone boosters (off until the finale) are exempt (T96, Stage 55
 # finale = two magnetar pairs), but their zones are still overlap-checked.
+# The cap applies to Stage 51~60 only (CAP_STAGES in tools/mag_overlap.py): from 61 there is no magnetar count limit
+# (2026-12-10 INBOX, human decision — the cap was a loop safety guard). Overlap is checked on every stage.
 ov=$(python tools/mag_overlap.py 2>&1)
 if [ -n "$ov" ]; then
   bad "magnetar field overlap: $ov" "move the magnetar so its zone (body+60) clears other magnetic zones"

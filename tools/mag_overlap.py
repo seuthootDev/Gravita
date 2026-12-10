@@ -3,10 +3,12 @@
 왜: 센 자기장이 겹치면 들어가는 자리가 조금만 달라도 꺾이는 각이 크게 달라져 바늘 창이 된다(26~30 교훈, PLAN 7차 공통 기준).
 루트 직속 인스턴스만 본다(위치 = 씬 좌표). 등급은 인스턴스 → 프리팹 → Medium. 피날레 부스터도 겹침은 센다(진입 뒤 켜짐).
 '둘까지'는 퍼즐 마그네타만 센다 — FinaleZone boosters(퍼즐 중 꺼짐)는 빼고 센다(T96: 55 피날레 = 마그네타 2쌍 줄, PLAN T96 줄).
+'둘까지'는 Stage 51~60에만 건다(CAP_STAGES). 61~는 개수 제한 없음 — 루프 안전장치였고 51~55에서 문제 없어서 풂(2026-12-10 INBOX, 사람 결정). 겹침 검사는 모든 스테이지.
 출력: 문제 줄들(없으면 빈 출력). 종료 코드 0/1."""
 import glob, math, re, sys
 
 BODY = {0: 40.0, 1: 50.0, 2: 62.0}
+CAP_STAGES = range(51, 61)  # 마그네타 '둘까지'를 거는 스테이지 번호
 KIND = {'Planet_Magnet.tscn': ('mag', 90.0), 'Planet_Magnetar.tscn': ('magnetar', 60.0)}
 
 
@@ -39,7 +41,8 @@ def main():
     bad = []
     for path in sorted(glob.glob('scenes/stages/stage*/*.tscn')):
         z = scan(path)
-        if sum(1 for q in z if q[1] == 'magnetar') > 2:
+        n = re.search(r'stage(\d+)[/\\]', path)
+        if n and int(n.group(1)) in CAP_STAGES and sum(1 for q in z if q[1] == 'magnetar') > 2:
             bad.append('%s: magnetar > 2' % path)
         for i in range(len(z)):
             for j in range(i + 1, len(z)):
