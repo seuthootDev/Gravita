@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 미처리 1개 — 규칙 둘 조정 + Goal 화살표(PLAN·PROMPT·RULES 문구, C13 겹침 = 퍼즐 기믹만, HUD 가림 반목표 없앰, RULES에 "출처" 칸, Goal 화살표 엔진 태스크를 PLAN에) → 그 뒤 T96c 피날레 기믹 = 평소 기믹 (엔진)
+**다음 태스크:** T96c 피날레 기믹 = 평소 기믹 (엔진) 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -114,6 +114,7 @@
 - [ ] T96c. 피날레 기믹 = 평소 기믹 (엔진) 🔍 (2026-12-10 INBOX — 부스터 끄기/켜기 없앰, ride에서 움직임 능력도 돎, 시뮬 `lay['fin']` 같게)
 - [ ] T96d. Stage 55 피날레 다시 (새 기준)
 - [ ] T96e. Stage 50 피날레 다시 (새 기준)
+- [ ] T96f. 가려진 Goal 화살표 (엔진, 작음) (2026-12-10 INBOX — 준비 단계 UI에 가려진 Goal만 화살표, 출발하면 끔)
 - [ ] T97. 중력 렌즈 🔍
 - [ ] T98. Stage 56 — 렌즈 입문(손 떼기) + 반사판
 - [ ] T99. Stage 57 — 렌즈 속 밀기 시작 + 화염 행성
@@ -127,13 +128,12 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **INBOX 바퀴(2026-12-10): 피날레 기믹도 평소 기믹 그대로(사람 결정).** PLAN "피날레 기준" 절 새 줄 + **T97 앞에 T96c(엔진) → T96d(55 다시) → T96e(50 다시)**, T102(60)은 처음부터 새 기준. ARCHITECTURE 피날레 절 "바뀔 기준" 줄(T96c 전까지 `boosters` 설명이 현재 코드 — T96c 끝나면 그 문장들을 새 기준으로 바꿀 것), RULES 피날레 줄. 코드 그대로.
+- **INBOX 바퀴(2026-12-10): 규칙 둘 조정 + Goal 화살표(사람 결정).** ① C13 겹침 = **퍼즐 기믹끼리만** — `tools/mag_overlap.py`가 `FinaleZone`의 `boosters`·`finale_path` 목록 기믹을 겹침·개수에서 뺌(PLAN 7차 기준 새 줄). ② "HUD·아이템 바·출발 패널이 가리지 않음" 반목표 없앰(RULES 줄 취소선, PROMPT ⑥에 "결함 아님·배치 옮기지 않음") → 대신 **T96f 가려진 Goal 화살표**(PLAN, T96e 뒤). ③ RULES에 "출처" 칸(사람 결정 / 사람 피드백 → 루프 숫자 / 루프 경험·안전장치 / 차수 설계).
+- **T96c 추가:** 끄기/켜기는 없애되 피날레 길 목록은 `FinaleZone` export `finale_path`(동작 없음, C13용)로 남긴다(PLAN T96c 줄). 50·55 씬 `boosters` → `finale_path`는 T96d·T96e. 퍼즐 길에 닿는 자기장은 목록에 넣지 않는다.
 - **T96c 요점:** `boosters` 끄기/`arm_jets` 없앰 → 50·55 피날레 기믹이 퍼즐 중에도 작용 → **50·55 리플레이가 깨질 수 있음**(T96c에서 고치지 말고 T96d·T96e로). ride에서 `_apply_abilities` 움직임 효과(서리·지자기·요정 급유·구름)는 돌리고 실패(열·SGR 링)만 무시. 시뮬 `lay['fin']`도 같게 + T85·T91 피날레 테스트 씬으로 엔진 대조.
-- **INBOX 미처리 1개(다음 바퀴):** 규칙 둘 조정 + Goal 화살표 — C13 겹침 = 퍼즐 기믹만(피날레 길 제외, 퍼즐 길에 닿는 자기장은 퍼즐), HUD 가림 반목표 없앰(RULES 줄 → 없앰 표시), RULES에 "출처" 칸, 가려진 Goal 화살표 엔진 태스크를 PLAN에(작음).
 - **지름길 셈(7차):** 53 약화 · 55 제거 → **58·59·60이 모두 지름길**이어야 "6자리 중 5개"(PLAN T95 줄). 배치 탐색 첫 단계 조건에 넣을 것.
 - **마그네타 교훈(51~55):** 마그네타는 속력이 달라도 길을 한 방향으로 모은다 → 속력·길이 판단은 마그네타 **뒤 행성 중력**이 가른다. 별 자리도 다발 끝에선 안 나온다(55는 행성에 덜/더 휘는 가장자리).
 - **탐색 틀(55):** `t96c <seed> <수>`(12병렬 × 400 ≈ 4.4분) → `t96y [sum|items|sol L N1 D2 N2|map L]`(env `T96`) → `t96star` → `t96fin [states|check|search]`(피날레). 원판은 WIN 셈 46px·제외 조건 84px로 따로(한 원판이면 정밀 표와 어긋남). 임시 파일 `tools/stage_sim/_tmp`.
-- **화면 배치:** HUD 왼쪽 위(x < 380, y < 100), 조작 안내 왼쪽 아래, 아이템 바·SHIP 패널 오른쪽 아래(x 570~1128, y 485~632, 준비 단계만). 큰 맵 전체 보기는 맵 아래쪽 오른편을 가린다.
 - **헤드리스 리플레이:** `scenes/tests/_tmp/q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn`. `one.sh <id>` → `xargs -P 6 -n 1 sh one.sh < list.txt`(stage1~55 + objects, 약 6분 → 백그라운드). **돌고 있는 동안 에디터는 "playing"으로 보여 MCP 쓰기가 막힌다**(헤드리스 게임 helper가 붙음) — 끝난 뒤 화면 확인. 끝나면 `_tmp` 지운다.
 - **화면 확인:** 임시 씬 루트(`process_mode = 3`) 스크립트가 `GameState.replay_mode = true` 뒤 스테이지를 add_child(`PROCESS_MODE_PAUSABLE`), `stage.frame >= N`이면(피날레는 `finale_active and _finale_age >= N`) `get_tree().paused = true`. 새 파일은 `filesystem_manage(write_text)`. 스크린샷 첫 호출은 검은 화면. 리플레이는 실시간이라 N에 닿을 때까지 몇 초 기다린다.
 - **FlowRunner는 에디터에서만**(약 3분 — 다 돌기 전에 멈추면 DONE 줄이 없다). stage3 delay=1848 fps 의존 FAIL이 다시 나옴(BACKLOG). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.

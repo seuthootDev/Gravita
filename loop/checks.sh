@@ -136,8 +136,9 @@ else pass "every built stage has a slot name"; fi
 # C13 — (T91) a magnetar's field zone must not overlap another magnetic zone (magnet planet or magnetar), at most 2
 # magnetars per stage. why: overlapping strong fields turn the entry window into a needle (units 4~5 lesson,
 # PLAN 7th-goal common rule). Pairs of plain magnet planets are not checked (Stage 22 overlaps them on purpose).
-# The 2-per-stage cap counts puzzle magnetars only: FinaleZone boosters (off until the finale) are exempt (T96, Stage 55
-# finale = two magnetar pairs), but their zones are still overlap-checked.
+# Puzzle gimmicks only: finale-path gimmicks (FinaleZone `boosters`, after T96c `finale_path`) are exempt from both the
+# cap and the overlap check (2026-12-10 INBOX, human decision — the finale ignores input/failure, so no needle window).
+# A magnetic zone the puzzle path touches is a puzzle gimmick and must not be listed as finale path.
 # The cap applies to Stage 51~60 only (CAP_STAGES in tools/mag_overlap.py): from 61 there is no magnetar count limit
 # (2026-12-10 INBOX, human decision — the cap was a loop safety guard). Overlap is checked on every stage.
 ov=$(python tools/mag_overlap.py 2>&1)
