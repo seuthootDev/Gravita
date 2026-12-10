@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T100 Stage 58 — 렌즈 + 마그네타, 지름길 = 마그네타 능력 무효
+**다음 태스크:** T101 Stage 59 — 렌즈 + 웜홀 + 자이언트 제트, 지름길 = 행성 중력 약화
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -130,7 +130,7 @@
 - [x] T96p. Stage 45 피날레 — 바람 띠 3개 일직선 + 급유 (옛 Goal 웜홀(판정 26) → 맵을 아래로 넓힘(1400×972) → 깨끗한 왼쪽 출구 → 은하수 길이 동쪽으로 갔다 U턴 → 서쪽 바람 띠 3개 + 정거장 → Goal (110,870), 입력 없이 Goal 100%(약화 지름길 진입 포함), 새 WIN 0·새 끝없음 0, 탈출 길 없음) — 2026-12-11
 - [x] T98. Stage 56 — 보이는 것보다 먼저 (렌즈 입문: 출발 직선 위 렌즈(뒤 45·행성 쪽 45 어긋남, 예시 점선) 안에서 손 떼기 → Small 행성에 휘는 각 → 반사판 → Goal, A 0~102 × N 39~53(15프레임), 늦게 밀기 = 행성 충돌, 꾹 = 위로 맵 밖, 별 = 덜 밀기, 지름길 없음) — 2026-12-11
 - [x] T99. Stage 57 — 식을 때 떠나기 (렌즈 속 밀기 시작: 열 영역 안에서 출발해 Medium 화염 행성을 반 바퀴 → 게이지 93% → 영역 밖 아래-왼쪽 호(렌즈)에서 식는 동안 밀기 A 91~130, 이르면 맵 밖·늦으면 HEAT(화염 끄면 WIN 317 → 615), 그림은 열 고리 안처럼 보임, 별 = 더 식은 뒤 밀어 안쪽 호, 지름길 없음) — 2026-12-11
-- [ ] T100. Stage 58 — 렌즈 + 마그네타, 지름길 = 마그네타 능력 무효
+- [x] T100. Stage 58 — 꺾일 자리 고르기 (행성 위 호를 넘는 렌즈 속에서 밀기 시작(A 51~88)이 마그네타 영역에 들어가는 자리를 정해 꺾여 아래 → 행성을 감아 Goal, 링이 꺾임 자리를 지난 뒤 출발(L 51~267 = 219), 별 = 조금 더 참았다 밀어 위쪽 길, 지름길 = ~~마그네타 능력 무효~~ → **마그네타 중력 제거**(2.3배 — 무효는 꺾임이 핵심이라 WIN 0, 무효 지름길은 몸체 스침 배치뿐)) — 2026-12-11
 - [ ] T101. Stage 59 — 렌즈 + 웜홀 + 자이언트 제트, 지름길 = 행성 중력 약화
 - [ ] T102. Stage 60 — 단원 11 마무리(큰 맵) + 피날레 → 엔딩
 - [ ] T103. 7차 마감 QA 🔍 (마감에 `DONE`+STOP 하지 않음 → T104로)
@@ -139,15 +139,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T99(이번, 완료):** Stage 57 "식을 때 떠나기" = 렌즈 + Medium 화염 행성, 정지 배치. 결과·대안은 `docs/stages/stage57.md`. 도구 `t99s`(배치 + Goal 격자 훑기, 능력 켬/끔) · `t99goal` · `t99star` · `t99c [sum|sol|items|plot]`(env `T99`·`LF`), 모두 sim23. `t99g`는 실패한 첫 시도.
-- **T100(다음):** Stage 58 — 렌즈 + 마그네타(꺾임 들어가는 자리, 링 박자), 지름길 = 마그네타 능력 무효. PLAN T98–T102 표 + 아이디어 문서 2·4절 + stage57 구현 결과. 10~45 피날레 중 T96n(35)만 사람 결정 대기.
-- **배운 것(T99):** ① 섞은 기믹이 판단을 맡는지는 **능력 켬/끔 WIN 표 비교**로 탐색 첫 단계에서 건다(화염은 열 영역 안 출발에서만 늦은 끝을 정함). ② 거친 24칸 점유 탐색은 이른 밀기 WIN을 못 걸러 낸다 → 배치마다 실제 Goal 반경으로 격자 훑기(`t99s`, 점유 칸 미리 거르기로 배치 약 80개/분). ③ 렌즈 `shift` 규칙(뒤 45 + 행성 쪽 45, 장축 = 길)은 56·57 같음.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/`(커밋 안 함, 마감 때 지움 — 없으면 다시 만듦) `q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn` + `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- <id>` | grep REPLAY) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~57 + objects 약 2~3분, 백그라운드로).
+- **T100(이번, 완료):** Stage 58 "꺾일 자리 고르기" = 렌즈 + Medium 행성 + 마그네타, 정지 배치(L은 링만). 결과·대안은 `docs/stages/stage58.md`. 도구 `t100g`(배치 생성 + 24px Goal 칸, L × A × N 한 run, 지름길 = 5종 × 두 천체) · `t100c [sum|items|map|sol|goal|star|plot]`(env `T100`) · `_t100d.py`(A 줄별 마그네타 최소 거리), 모두 sim23.
+- **T101(다음):** Stage 59 — 렌즈 + 웜홀(출구가 렌즈 안) + 자이언트 제트, 지름길 = 자이언트 곁 행성 중력 약화. PLAN T98–T102 표 + 아이디어 문서 4절 + stage58 구현 결과. 10~45 피날레 중 T96n(35)만 사람 결정 대기.
+- **배운 것(T100):** ① 거친 표가 "기믹을 지나는 WIN"만 세면 정밀 표에서 우회 길·몸체 스침 WIN이 튀어나온다 → **지나지 않는 WIN 비율·몸체 거리를 첫 단계 조건에**. ② 마그네타 꺾임이 핵심인 길은 능력 무효 지름길이 거의 없다 → 지름길 후보를 5종 × 천체 전부로 넓혀 첫 단계에. ③ 렌즈 `shift` 규칙(뒤 45 + 행성 쪽 45)은 56~58 같음.
+- **헤드리스 리플레이:** `scenes/tests/_tmp/`(커밋 안 함, 마감 때 지움 — 없으면 다시 만듦) `q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn` + `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- <id>` | grep REPLAY) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~58 + objects 약 3분, 백그라운드로).
 - **화면 확인:** `_tmp/shot.gd`(루트 `PROCESS_MODE_ALWAYS`, `GameState.replay_mode = true` 뒤 스테이지 add_child(`PAUSABLE`), `stage.frame >= AT`에서 pause, AT 0 = 끝까지, `STAR`면 `solution_thrust = star_solution_thrust`). 고칠 때마다 `filesystem_manage(write_text)` → 2~3초 뒤 `project_run(autosave=false)`. 기다림 `ping -n N 127.0.0.1`.
 - **피날레 만드는 법(T96h~T96p, T102에서 씀):** 무대 기믹은 `finale_path`에. 퍼즐 표를 sim(sim24~)으로 돌려 진입 원소의 추진을 진입에서 잘라 입력 없이 Goal ≥ 90%. 퍼즐 그대로 = 옛 표(지름길 표 포함)에서 새 WIN 0 + 새 끝없음 0. 진입 하네스 `h.gd` — 자세히는 `docs/stages/stage45.md` T96p.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. `filesystem_manage(write_text)`는 내용을 통째로 덮으니 자리표시 문자열을 절대 넣지 말 것.
 - **줄 끝:** docs/*.md는 대개 CRLF(일부 LF — 원래대로), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
-- **FlowRunner는 에디터에서만**(약 3분, T96g~T99는 안 돌림 — T103에서). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **FlowRunner는 에디터에서만**(약 3분, T96g~T100은 안 돌림 — T103에서). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T96n] Stage 35 피날레에 태양을 어떻게 넣을까 — (가) 지금 WIP에서 장식 태양을 빼고 "웜홀 → 붉은 요정 새총 → 웜홀 → Goal"로 확정(96.8%, 맵을 2080으로 넓혀 고리가 화면 안에 보이게, 흘러가는 줄 다시 확인) · (나) 태양 스윙을 넣고 90% 기준을 이 스테이지만 낮춤(새 WIN 0 지키면 약 60%) · (다) 다른 조합(예: 태양 대신 퍼즐의 고정 폭풍·웜홀 릴레이). **추천 (가)** — 태양은 퍼즐 본편(스침)에 이미 있고, 피날레에서 진짜로 길을 만드는 건 요정이다 — `docs/stages/stage35.md` "T96n 피날레 결과"
@@ -249,3 +249,4 @@
 - [T83] Stage 48은 덜 밀면(N 18~71) 묶인 궤도로 TGF 행성을 계속 돈다(실패도 WIN도 아님, R로 다시). 도는 동안 남은 연료로 다시 밀어 이기는 두 번 밀기 계획은 재지 않았다(나쁜 L의 "잠김 뒤 다시 꾹"은 맵 밖 확인). T88 사람 확인 목록에 "덜 밀면 계속 도는 것이 어색한지"를 올린다.
 - [T84] Stage 49 블루는 판단이 아니라 길(밀려 비껴감)만 만든다 — 판단 둘은 자이언트 때 + 길이. 자이언트 **강화** 지름길은 밀지 않아도 되는 만큼 강하다(40 역중력과 같은 모양). T88 사람 확인 목록에 "Stage 49 파란 빔이 밀어 주는 게 보이는지 · 강화 지름길이 너무 쉬운지".
 - [T85] 피날레 경로는 스테이지가 `points`로 손으로 정한다 — 경로가 별 위를 지나도(별 안 먹음) 자기 교차해도 검사가 없다. 테스트 씬은 둘 다 한다(일부러). 피날레가 Stage 50 하나에서 좋으면 45 같은 단원 마무리로 넓힐지는 사람 플레이 뒤(아이디어 문서 6절 🅰 (나)). T88 사람 확인 목록에 "피날레 느낌·길이(약 2초 + 0.8초 섬광)·진입 문이 끝으로 읽히는지".
+- [T100] Stage 58 지름길을 PLAN 시작안(마그네타 능력 무효)에서 마그네타 중력 제거로 바꿨다(무효 WIN 0). 결과 패널이 왼쪽으로 비켜 마그네타 일부를 덮는다(길·Goal은 보임). 별이 마그네타 영역 경계 바로 밖이라 영역 화살표에 붙어 보인다. T103 사람 확인 목록에 "58 렌즈 속 밀기 시작 = 꺾임 자리가 읽히는지 · 링 박자(창 219/300)가 느껴지는지 · 별 난이도(별/WIN 0.48)".
