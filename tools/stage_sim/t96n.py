@@ -54,8 +54,9 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'wide':
         for xx, yy in zip(x[::5, k], y[::5, k]):
             if -100 <= yy < 900 and 0 <= xx < W+200: H[min(int((yy+100)//100), 9), int(xx//100)] += 1
     np.set_printoptions(linewidth=250); print(H)
-def drift_rows(W=2000, H=648):  # 옛 MAP_OUT 중 넓힌 맵에서 더 오래 사는 줄(넓힌 쪽으로 흘러가는 퍼즐 길)
-    if 'D' in _O: return _O['D']
+def drift_rows(W=None, H=648):
+    W = W or int(__import__('os').environ.get('T96N_W', 2000)); key = 'D%d' % W  # 옛 MAP_OUT 중 넓힌 맵에서 더 오래 사는 줄(넓힌 쪽으로 흘러가는 퍼즐 길)
+    if key in _O: return _O[key]
     R, r0 = old_sets(); lay = old_lay(); lay['wb'] = (0, 0, W, H)
     r = run(lay, R, maxf=4000); m = (r0['res'] != 1) & ((r['res'] != r0['res']) | (r['fr'] > r0['fr']))
-    _O['D'] = R[m]; return _O['D']
+    _O[key] = R[m]; return _O[key]

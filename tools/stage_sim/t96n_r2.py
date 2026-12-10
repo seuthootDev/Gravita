@@ -4,7 +4,7 @@ import sys, time, numpy as np, t96n as K, t96n_s as T, t96n_r as Rr
 RC, DG = 34.0, 65.0
 PEN = [float(__import__("os").environ.get("T96N_PEN", 0.05))]
 def build(E, P, fan, Sn, X2, c2, arr):
-    l = T.lay(E, P, fan, Sn, (0, 0), 2000, 648, extra=[dict(p=tuple(c2), partner=5, off=(0, 0), r=RC), dict(p=tuple(X2), partner=4, off=(0, 0))])
+    l = T.lay(E, P, fan, Sn, (0, 0), int(__import__('os').environ.get('T96N_W', 2000)), 648, extra=[dict(p=tuple(c2), partner=5, off=(0, 0), r=RC), dict(p=tuple(X2), partner=4, off=(0, 0))])
     l['G'] = (round(X2[0] + DG*np.cos(np.radians(arr))), round(X2[1] + DG*np.sin(np.radians(arr)))); return l
 def x2ok(X2, E, P, Sn, c2):
     if not (1250 <= X2[0] <= 1960 and 60 <= X2[1] <= 588): return False
