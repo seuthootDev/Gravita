@@ -38,12 +38,11 @@ const BOOST_WIN := 34.0  # 빔 지나는 점 앞뒤 이 거리(px) 안에서 가
 ## 빔 하나를 지날 때 가속(px/s²)과 피날레 최고 속력. boosters가 있을 때만 쓴다(없으면 BodyClass.FINALE_* 고르게 가속).
 @export var boost_accel := 2600.0
 @export var boost_max_speed := 980.0
-## 진짜 물리 피날레(사람 결정 2026-12-09): true면 정해진 경로·볼거리 없이, 진입 뒤에도 우주선이 게임 물리 그대로
-## (중력·바람·블루 빔·능력 영역 등) 날아 Goal까지 간다. 입력·실패(충돌·위험·맵 밖·열·SGR 링)만 무시한다.
-## 속도 상한은 ride_max_speed로 풀린다. ride_max_frames 안에 Goal에 못 닿으면 그대로 결과로 넘어간다(실패 없음).
+## 진짜 물리 피날레(사람 결정 2026-12-09·2026-12-10): true면 정해진 경로·볼거리 없이, 진입 뒤에도 평소 구간 그대로다
+## (T96g: 입력·실패·별·Goal 판정 모두 평소대로, 승리는 Goal에 닿을 때만). 진입이 바꾸는 것은 속도 상한(ride_max_speed)뿐.
+## 손 안 대도 굴러가게 무대를 설계한다(퍼즐 WIN 진입 상태에서 입력 없이 Goal ≥ 90%, PLAN 피날레 기준).
 @export var ride := false
 @export var ride_max_speed := 900.0
-@export var ride_max_frames := 600
 ## 경로 조절점(노드 기준 오프셋). boosters 다음, Goal 앞에 붙는다. 비워도 된다.
 @export var points := PackedVector2Array()
 

@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Gas.tscn" id="gas"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/ChargeStation.tscn" id="charge"]
-[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnet.tscn" id="mag"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
@@ -22,7 +22,7 @@ script = ExtResource("1")
 stage_id = "stage55"
 display_name = "Stage 55 — 자석별 항로"
 fuel_seconds = 0.75
-world_bounds = Rect2(0, 0, 2832, 900)
+world_bounds = Rect2(0, 0, 2881, 900)
 solution_thrust = PackedInt32Array(200, 236, 355, 374)
 launch_frame = 200
 star_solution_thrust = PackedInt32Array(200, 224, 389, 419)
@@ -57,42 +57,37 @@ script = ExtResource("4")
 [node name="FinRail" parent="." instance=ExtResource("mw")]
 points = PackedVector2Array(1488, 398, 1580, 402, 1680, 392, 1770, 372)
 
-[node name="FinMag1" parent="." instance=ExtResource("3")]
+[node name="FinMag1" parent="." instance=ExtResource("mag")]
 size_class = 0
+position = Vector2(2008, 481)
 spin = -1
-position = Vector2(1965, 463)
 
 [node name="GravityViz" type="Node2D" parent="FinMag1"]
 script = ExtResource("4")
 
-[node name="FinMag2" parent="." instance=ExtResource("3")]
+[node name="FinMag2" parent="." instance=ExtResource("mag")]
 size_class = 0
+position = Vector2(2230, 289)
 spin = 1
-position = Vector2(2144, 244)
 
 [node name="GravityViz" type="Node2D" parent="FinMag2"]
 script = ExtResource("4")
 
-[node name="FinMag3" parent="." instance=ExtResource("3")]
+[node name="FinMag3" parent="." instance=ExtResource("mag")]
 size_class = 0
+position = Vector2(2414, 492)
 spin = -1
-position = Vector2(2367, 463)
 
 [node name="GravityViz" type="Node2D" parent="FinMag3"]
 script = ExtResource("4")
 
-[node name="FinMag4" parent="." instance=ExtResource("3")]
+[node name="FinMag4" parent="." instance=ExtResource("mag")]
 size_class = 0
+position = Vector2(2561, 292)
 spin = 1
-position = Vector2(2532, 246)
 
 [node name="GravityViz" type="Node2D" parent="FinMag4"]
 script = ExtResource("4")
-
-[node name="WindBelt" parent="." instance=ExtResource("wind")]
-position = Vector2(2450, 332)
-rotation = -0.1535
-size = Vector2(200, 140)
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1500, 372)
@@ -105,7 +100,7 @@ position = Vector2(100, 780)
 initial_velocity = Vector2(180, 0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(2611, 361)
+position = Vector2(2606, 406)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

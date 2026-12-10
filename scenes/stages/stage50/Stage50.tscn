@@ -64,7 +64,7 @@ rotation = -2.8379
 size = Vector2(300, 160)
 
 [node name="FinRail" parent="." instance=ExtResource("mw")]
-points = PackedVector2Array(1168, 210, 1215, 245, 1280, 274, 1515, 245, 1580, 274, 1660, 260)
+points = PackedVector2Array(1230, 206, 1215, 245, 1280, 274, 1515, 245, 1580, 274, 1660, 260)
 
 [node name="FinJet1" parent="." instance=ExtResource("7")]
 size_class = 0

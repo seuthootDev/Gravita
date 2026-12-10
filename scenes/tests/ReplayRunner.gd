@@ -155,12 +155,14 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "sgr_hit", "scene": "T91_Ring.tscn", "launch_frame": 240, "expect": "FAIL(SGR)", "frames": 316},
 	{"name": "sgr_shield", "scene": "T91_Ring.tscn", "launch_frame": 240, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 390},
 	{"name": "sgr_ability_off", "scene": "T91_Ring.tscn", "launch_frame": 240, "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 390},
-	{"name": "fin_mag_arrive", "scene": "T91_FinaleMag.tscn", "expect": "WIN", "frames": 72, "arrived": true, "finage": 84},
-	{"name": "fin_mag_flip", "scene": "T91_FinaleMag.tscn", "props": {"Booster": {"spin": -1}}, "expect": "WIN", "frames": 72, "arrived": false, "finage": 196},
-	# T96c 피날레 기믹 = 평소 기믹(시뮬 sim22 표 tools/stage_sim/t96c_fin.py): 피날레 길의 얼음·마그네타가 처음부터 켜짐.
-	# 서리가 피날레에서 돌아 Goal에 닿음(능력 무효 = 못 닿음), 마그네타 SGR 링은 피날레 중 지나가도 실패 아님, 피날레를 지우면 퍼즐 중 링에 SGR.
-	{"name": "fin_ride_frost", "scene": "T96c_FinaleRide.tscn", "expect": "WIN", "frames": 72, "arrived": true, "finage": 145},
-	{"name": "fin_ride_frost_off", "scene": "T96c_FinaleRide.tscn", "items": {"Ice": "ability_off"}, "expect": "WIN", "frames": 72, "arrived": false, "finage": 219},
+	# T96g 피날레 = 평소 구간(시뮬 sim24 표 tools/stage_sim/t96g.py obj): 진입은 속도 상한만 풀고 입력·실패·Goal은 평소대로(승리는 Goal에서만).
+	# finage = 진입 프레임부터 결과까지. 마그네타 반대 돌기 = 피날레 안 행성 충돌(실패), 진입 뒤 추진이 먹힘(더 빨리 Goal, 연료 씀).
+	{"name": "fin_mag_arrive", "scene": "T91_FinaleMag.tscn", "expect": "WIN", "frames": 156, "arrived": true, "finage": 85},
+	{"name": "fin_mag_flip", "scene": "T91_FinaleMag.tscn", "props": {"Booster": {"spin": -1}}, "expect": "FAIL(PLANET_COLLISION)", "frames": 129, "arrived": false, "finage": 58},
+	{"name": "fin_mag_thrust", "scene": "T91_FinaleMag.tscn", "thrust": [90, 150], "expect": "WIN", "frames": 146, "arrived": true, "finage": 75},
+	# 피날레 길의 마그네타 SGR 링이 피날레 안에서 우주선을 지나면 실패(SGR, 피날레를 지워도 같은 프레임), 링 끄면(능력 무효) 서리가 돌며 Goal.
+	{"name": "fin_ride_ring", "scene": "T96c_FinaleRide.tscn", "expect": "FAIL(SGR)", "frames": 108, "arrived": false, "finage": 37},
+	{"name": "fin_ride_ring_off", "scene": "T96c_FinaleRide.tscn", "items": {"Mag": "ability_off"}, "expect": "WIN", "frames": 217, "arrived": true, "finage": 146},
 	{"name": "fin_ride_removed", "scene": "T96c_FinaleRide.tscn", "remove": "FinaleZone", "expect": "FAIL(SGR)", "frames": 108},
 	# T97 중력 렌즈(보이기만, 시뮬 없음): 렌즈가 있어도 지워도 결과·프레임이 같다(= T42 구름 테스트와 같은 길 217).
 	# lensf = 그림이 어긋난 프레임(weight > 0), lensfull = 다 어긋난 프레임(weight = 1). 보이는 그림의 길 위 Goal은 안 닿는다(판정 = 실제 자리).

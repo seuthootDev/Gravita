@@ -113,7 +113,7 @@ var _shield_last_in := -1
 var _shield_areas: Array[Area2D] = []
 ## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
 var _stay_frames := 0
-## 피날레 구간(T85, 선택): 스테이지 직속 자식 FinaleZone. 진입하면 finished = true인 채로 연출만 돈다(frame은 진입에서 멈춤).
+## 피날레 구간(T85, 선택): 스테이지 직속 자식 FinaleZone. ride(T96g) = 진입 뒤 속도 상한만 풀린 평소 구간, 경로 모드 = 진입에서 WIN 확정 + 연출.
 ## T91: 이번 프레임 시작 위치(SGR 링이 한 프레임 사이에 우주선을 넘어갔는지 본다).
 var _frame_pos := Vector2.ZERO
 var finale: Node2D = null
@@ -123,8 +123,8 @@ var _finale_s := 0.0
 var _finale_speed := 0.0
 var _finale_done := false
 var _done_age_mark := 0
-## 진짜 물리 피날레(ride): Goal 판정 거리(Goal 반경 26 + Reach 18)와 도착 여부(테스트용).
-const GOAL_REACH := 44.0
+## 진짜 물리 피날레(ride): 진입 프레임, Goal 도착 여부(테스트용). 도착 = 평소 Goal 판정(Reach Area).
+var _finale_enter_frame := -1
 var finale_arrived := false
 var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 
@@ -194,7 +194,7 @@ func _add_goal_arrow() -> void:
 func _physics_process(_delta: float) -> void:
 	_stay_frames += 1
 	if finished:
-		if finale_active:
+		if finale_active and not finale.ride:
 			_finale_step()
 			_update_lens(false)
 		return
@@ -227,13 +227,16 @@ func _physics_process(_delta: float) -> void:
 			ship.add_external_accel(a)
 			ship.sim_step(DT, thrust, frame)
 		_update_shield()
-		# T85 피날레: 진입 프레임에 WIN 확정. 이 프레임의 접촉·능력·위험·맵 밖 판정은 하지 않는다
-		# (진짜 물리 피날레의 은하수 길 입구 같은 접촉 오브젝트는 진입 뒤 프레임부터 — 퍼즐 길을 바꾸지 않는다).
-		if finale != null and finale.contains(ship.global_position):
-			_start_finale()
-			frame += 1
-			sim_time = frame * DT
-			return
+		# 피날레 진입. 진짜 물리(ride, T96g): 속도 상한만 풀고 이 프레임부터 평소 그대로(접촉·능력·위험·맵 밖·입력·Goal).
+		# 경로 모드(T85 테스트 씬만): 진입 프레임에 WIN 확정, 이 프레임의 접촉·능력·위험·맵 밖 판정은 하지 않는다.
+		if finale != null and not finale_active and finale.contains(ship.global_position):
+			if finale.ride:
+				_enter_ride_finale()
+			else:
+				_start_finale()
+				frame += 1
+				sim_time = frame * DT
+				return
 		if not was_riding:
 			# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23·은하수 길 입구 T64)는 Area 시그널 지연 없이 여기서 판정한다.
 			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
@@ -289,9 +292,8 @@ func _unhandled_input(event: InputEvent) -> void:
 ## 열 1 → 폭발 + HEAT(frame++ 전 판정, 맵 밖보다 먼저). 수치는 BodyClass 능력 표. 시뮬 sim12와 같은 식.
 ## T42: 자기장 영역들의 spin 합 × MAG_TURN × DT만큼 속도를 돌린다(속력 그대로, 회전 = 속도 방향).
 ##   가스 구름 안이면 우주선을 숨긴다(물리 없음). 순서: 서리 → 자기장(+ T65 지자기 폭풍) → 열 → 구름.
-## T96c: fin = true(진짜 물리 피날레, at_frame = frame + 나이)면 움직임 효과(서리·회전·요정 급유·구름)만 — 열·통계 카운터·HEAT 판정은 하지 않는다. 시뮬 sim22.
-func _apply_abilities(fin := false, at_frame := -1) -> void:
-	var fr := frame if at_frame < 0 else at_frame  # 피날레는 frame이 멈춰 있어 frame + 나이를 넘긴다
+func _apply_abilities() -> void:
+	var fr := frame
 	var planets := get_tree().get_nodes_in_group(ABILITY_GROUP)
 	var clouds := get_tree().get_nodes_in_group(CLOUD_GROUP)
 	var geos := get_tree().get_nodes_in_group(GEO_GROUP)
@@ -317,8 +319,7 @@ func _apply_abilities(fin := false, at_frame := -1) -> void:
 			elif p.is_magnetar():
 				mag = true
 				mturn += int(p.spin)
-				if not fin:
-					mgr_frames += 1
+				mgr_frames += 1
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
 				turn += int(p.spin)
@@ -331,10 +332,9 @@ func _apply_abilities(fin := false, at_frame := -1) -> void:
 	_rotate_ship(turn, mturn)
 	# T58 붉은 요정: 연료가 차고(상한 = 탱크) 열이 화염의 SPRITE_HEAT배로 오른다(화염 영역도 안이면 화염 값).
 	if spark:
-		if not fin:
-			sprite_frames += 1
+		sprite_frames += 1
 		ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + BodyClass.SPRITE_FUEL * DT)
-	if _heat_on and not fin:
+	if _heat_on:
 		var rate := -BodyClass.HEAT_COOL
 		if hot:
 			rate = BodyClass.HEAT_RATE
@@ -345,7 +345,7 @@ func _apply_abilities(fin := false, at_frame := -1) -> void:
 	for c in clouds:
 		if c.hides(pos):
 			hidden = true
-	if hidden and not fin:
+	if hidden:
 		cloud_frames += 1
 	ship.set_cloaked(hidden)
 	ship.show_ability(frost, heat, mag, fr)
@@ -604,6 +604,7 @@ func game_over(reason: String) -> void:
 		return
 	if _shield_absorbs(reason):
 		return
+	_mark_finale_end(false)
 	_finish()
 	stage_failed.emit(reason)
 
@@ -611,6 +612,7 @@ func game_over(reason: String) -> void:
 func win() -> void:
 	if finished or not launched:
 		return
+	_mark_finale_end(true)
 	_finish()
 	var ratio := fuel_ratio()
 	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
@@ -634,7 +636,7 @@ func _take_stay_seconds() -> float:
 	return s
 
 
-## 피날레 진입(T85): win()과 같은 기록을 지금 하고, 결과 시그널은 연출 뒤(_finale_step)로 미룬다.
+## 경로 모드 피날레 진입(T85, ride = false — 테스트 씬만): win()과 같은 기록을 지금 하고, 결과 시그널은 연출 뒤(_finale_step)로 미룬다.
 ## finished = true라 이후 game_over·win·별·입력·맵 밖은 모두 무시된다.
 func _start_finale() -> void:
 	finished = true
@@ -643,21 +645,30 @@ func _start_finale() -> void:
 	_finale_result = [star_collected, fuel_ratio()]
 	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
 	GameState.record_clear(stage_id, star_collected, _finale_result[1])
-	if finale.ride:
-		finale.begin_ride()
-		ship.max_speed = finale.ride_max_speed
-		ship.stop_booster()
-	else:
-		_finale_speed = maxf(ship.velocity.length(), BodyClass.FINALE_MIN_SPEED)
-		finale.begin(ship.global_position, ship.velocity, goal.global_position)
+	_finale_speed = maxf(ship.velocity.length(), BodyClass.FINALE_MIN_SPEED)
+	finale.begin(ship.global_position, ship.velocity, goal.global_position)
 	finale_started.emit()
 
 
-## 피날레 한 프레임(보이기 전용): 이동체는 계속 돌고, 우주선은 경로를 따라 빨라지며 Goal로. 도착 + FINALE_HOLD 뒤 결과.
+## 진짜 물리 피날레 진입(ride, T96g 사람 결정 2026-12-10): 피날레 = 손 안 대도 굴러가게 설계한 평소 구간.
+## 입력·실패·별·Goal 모두 평소대로이고, 바뀌는 것은 속도 상한(ride_max_speed)뿐. 결과는 win()/game_over()가 낸다.
+func _enter_ride_finale() -> void:
+	finale_active = true
+	_finale_enter_frame = frame
+	finale.begin_ride()
+	ship.max_speed = finale.ride_max_speed
+	finale_started.emit()
+
+
+## 진짜 물리 피날레 중 결과(테스트 OBJ arrived·finage): Goal에 닿았나, 진입부터 결과까지 프레임 수.
+func _mark_finale_end(arrived: bool) -> void:
+	if finale_active and finale.ride:
+		finale_arrived = arrived
+		_done_age_mark = frame - _finale_enter_frame
+
+
+## 경로 모드 피날레 한 프레임(보이기 전용): 이동체는 계속 돌고, 우주선은 경로를 따라 빨라지며 Goal로. 도착 + FINALE_HOLD 뒤 결과.
 func _finale_step() -> void:
-	if finale.ride:
-		_finale_ride_step()
-		return
 	_finale_age += 1
 	var t := (frame + _finale_age) * DT
 	for m in get_tree().get_nodes_in_group("sim_mover"):
@@ -680,44 +691,6 @@ func _finale_step() -> void:
 			ship.stop_booster()
 			_done_age_mark = _finale_age
 	finale.set_progress(_finale_s, _finale_age, _finale_done)
-	if _finale_done and _finale_age - _done_age_mark >= BodyClass.FINALE_HOLD:
-		finale_active = false
-		stage_cleared.emit(_finale_result[0], _finale_result[1])
-
-
-## 진짜 물리 피날레 한 프레임: 입력 없이 평소 물리(중력·바람·블루 빔·돌풍·접촉 오브젝트·은하수 길·능력 영역 움직임)가 돈다.
-## finished라 충돌·위험·맵 밖은 무시된다. Goal 도착(중심 거리 ≤ 44) 또는 ride_max_frames → FINALE_HOLD 뒤 결과.
-func _finale_ride_step() -> void:
-	_finale_age += 1
-	var f := frame + _finale_age - 1  # T96c: 진입 프레임 다음 = frame(이미 +1) — 이동체가 한 프레임 건너뛰지 않게(시뮬 f와 같다)
-	var t := f * DT
-	for m in get_tree().get_nodes_in_group("sim_mover"):
-		m.sim_tick(t)
-	if not _finale_done:
-		var pos := ship.global_position
-		if ship.riding != null:
-			ship.ride_step(DT, false, f)
-		else:
-			var a := Vector2.ZERO
-			for g in get_tree().get_nodes_in_group(Gravity.GROUP):
-				a += g.get_gravity_accel(pos) * float(_item_mult.get(g, 1.0))
-			a += _wind_accel(pos)
-			a += _frb_accel(_frb_prev, pos)
-			ship.add_external_accel(a)
-			ship.sim_step(DT, false, f)
-			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
-				c.ship_contact(ship, f)
-		if ship.riding == null:
-			_apply_abilities(true, f)  # T96c: 평소 프레임과 같은 자리(길에서 내린 프레임 포함), 움직임 효과만
-		_frb_prev = pos
-		var arrived := ship.global_position.distance_to(goal.global_position) <= GOAL_REACH
-		var lost := not world_bounds.grow(bounds_margin).has_point(ship.global_position)
-		if arrived or lost or _finale_age >= finale.ride_max_frames:
-			_finale_done = true
-			finale_arrived = arrived
-			ship.velocity = Vector2.ZERO
-			ship.stop_booster()
-			_done_age_mark = _finale_age
 	if _finale_done and _finale_age - _done_age_mark >= BodyClass.FINALE_HOLD:
 		finale_active = false
 		stage_cleared.emit(_finale_result[0], _finale_result[1])
