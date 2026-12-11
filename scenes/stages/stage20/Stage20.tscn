@@ -61,7 +61,7 @@ scale = Vector2(0.4645, 0.4645)
 shape = SubResource("CircleShape2D_finin")
 
 [node name="FinOut" parent="." instance=ExtResource("4w")]
-position = Vector2(1477, 596.9)
+position = Vector2(1478.4, 596.1)
 partner_path = NodePath("../FinIn")
 arrival_offset = Vector2(0, 0)
 
@@ -71,83 +71,83 @@ a_path = NodePath("../FinIn")
 b_path = NodePath("../FinOut")
 
 [node name="FinWallR1" parent="." instance=ExtResource("8")]
-position = Vector2(1553.4, 588)
-rotation = -0.6353
-length = 188.1
+position = Vector2(1554.5, 587.1)
+rotation = -0.644
+length = 188.7
 
 [node name="FinWallR2" parent="." instance=ExtResource("8")]
-position = Vector2(1595.4, 427)
-rotation = -1.864
-length = 226.3
+position = Vector2(1594.4, 424)
+rotation = -1.8762
+length = 229.8
 
 [node name="FinWallR3" parent="." instance=ExtResource("8")]
-position = Vector2(1644.4, 259.9)
-rotation = -0.6423
-length = 206.6
+position = Vector2(1641.7, 255.1)
+rotation = -0.6458
+length = 207.5
 
 [node name="FinWallL1" parent="." instance=ExtResource("8")]
-position = Vector2(1486.4, 542.5)
-rotation = -0.6353
+position = Vector2(1486.5, 541.9)
+rotation = -0.644
 length = 134.3
 
 [node name="FinWallL2" parent="." instance=ExtResource("8")]
-position = Vector2(1506.7, 397.7)
-rotation = -1.864
-length = 225.9
+position = Vector2(1504.7, 395.2)
+rotation = -1.8762
+length = 229.6
 
 [node name="FinWallL3" parent="." instance=ExtResource("8")]
-position = Vector2(1577.2, 214.8)
-rotation = -0.6423
-length = 260.0
+position = Vector2(1573.7, 210)
+rotation = -0.6458
+length = 261.9
 
 [node name="FinFloor" parent="." instance=ExtResource("8")]
-position = Vector2(1456.6, 611.9)
-rotation = -2.2061
-length = 84.4
+position = Vector2(1457.5, 611.8)
+rotation = -2.2148
+length = 84.9
 
 [node name="FinCap" parent="." instance=ExtResource("8")]
-position = Vector2(1702.6, 168.7)
-rotation = -2.2131
-length = 84.4
+position = Vector2(1699.9, 163.1)
+rotation = -2.2166
+length = 84.9
 
 [node name="FinFire1" parent="." instance=ExtResource("3")]
 size_class = 0
-position = Vector2(1646.9, 424.4)
+position = Vector2(1646.1, 421.1)
 
 [node name="GravityViz" type="Node2D" parent="FinFire1"]
 script = ExtResource("4")
 
 [node name="FinIce1" parent="." instance=ExtResource("frost")]
 size_class = 0
-position = Vector2(1477.9, 475.4)
+position = Vector2(1477, 474.4)
 
 [node name="GravityViz" type="Node2D" parent="FinIce1"]
 script = ExtResource("4")
 
 [node name="FinFire2" parent="." instance=ExtResource("3")]
 size_class = 0
-position = Vector2(1519.3, 195.5)
+position = Vector2(1513.1, 192.8)
 
 [node name="GravityViz" type="Node2D" parent="FinFire2"]
 script = ExtResource("4")
 
 [node name="FinIce2" parent="." instance=ExtResource("frost")]
 size_class = 0
-position = Vector2(1625.1, 336.9)
+position = Vector2(1619.8, 334.4)
 
 [node name="GravityViz" type="Node2D" parent="FinIce2"]
 script = ExtResource("4")
 
 [node name="FinFire3" parent="." instance=ExtResource("3")]
 size_class = 0
-position = Vector2(1711.9, 271.9)
+position = Vector2(1706.3, 269.2)
 
 [node name="GravityViz" type="Node2D" parent="FinFire3"]
 script = ExtResource("4")
 
 [node name="FinIce3" parent="." instance=ExtResource("frost")]
 size_class = 0
-position = Vector2(1606.1, 130.5)
+position = Vector2(1599.6, 127.6)
 
 [node name="GravityViz" type="Node2D" parent="FinIce3"]
 script = ExtResource("4")
@@ -160,7 +160,7 @@ ride_max_speed = 410.0
 finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinWallR1"), NodePath("../FinWallR2"), NodePath("../FinWallR3"), NodePath("../FinWallL1"), NodePath("../FinWallL2"), NodePath("../FinWallL3"), NodePath("../FinFloor"), NodePath("../FinCap"), NodePath("../FinFire1"), NodePath("../FinIce1"), NodePath("../FinFire2"), NodePath("../FinIce2"), NodePath("../FinFire3"), NodePath("../FinIce3")])
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1671, 192)
+position = Vector2(1668, 187)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

@@ -187,12 +187,16 @@ def rkw(kw):
     r = lambda v: round(float(v), 1)
     return {k: ((r(v[0]), r(v[1])) if k == 'X' else [r(x) for x in v] if isinstance(v, list) else r(v)) for k, v in kw.items()}
 
-GMIN = [38.0]; SW = [0.25]
+GMIN = [38.0]; SW = [0.25]; ROB = [False]
 def score(kw, A, Bc, fr, base, npair=3):
     kw = rkw(kw); lay = zig(**kw)
     dG = min(seg_d(lay['G'], b) for b in lay['refl'])
     if not zig_ok(lay, npair): return -1, None
     a, b, l, q = evl(lay, A, Bc, base); win = q['res'] == 1
+    if ROB[0]:  # 견고성: 출구 ±1.5 흔든 둘의 최소 승률, 끝 열·피날레 길이 벌점
+        for dx, dy in ((1.5, -1.0), (-1.5, 1.0)):
+            l2 = zig(**dict(kw, X=(kw['X'][0]+dx, kw['X'][1]+dy))); l2['wb'] = lay['wb']; a = min(a, evl(l2, A, Bc, base)[0])
+        a -= 0.5*max(0.0, float(q['heat'].max()) - 0.6) + 0.002*max(0.0, float((q['fr']-fr).max()) - 220)
     sf = float(np.median(q['steam_f'][win]/np.maximum((q['fr']-fr)[win], 1))) if win.any() else 0
     dmin = min(abs(kw['angs'][i+1]-kw['angs'][i]) for i in range(len(kw['angs'])-1))
     return a + SW[0]*sf - max(0.0, DMIN[0]-dmin)/DMIN[0] - max(0.0, GMIN[0]-dG)/10, (a, b, l, sf, float(np.median(q['bounces'][win])) if win.any() else 0)
@@ -200,7 +204,7 @@ def score(kw, A, Bc, fr, base, npair=3):
 if __name__ == '__main__' and sys.argv[1] == 'refine':
     import time, pickle
     src, idx, seed = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); HH[0] = int(sys.argv[5]) if len(sys.argv) > 5 else 648
-    DMIN[0] = float(sys.argv[7]) if len(sys.argv) > 7 else 0.0; SW[0] = float(sys.argv[8]) if len(sys.argv) > 8 else 0.25
+    DMIN[0] = float(sys.argv[7]) if len(sys.argv) > 7 else 0.0; SW[0] = float(sys.argv[8]) if len(sys.argv) > 8 else 0.25; ROB[0] = len(sys.argv) > 9
     L = pickle.load(open(src, 'rb'))
     kw = L[idx][5] if isinstance(L, list) else L
     rng = np.random.default_rng(seed); A, Bc, got, fr, base = noinput(); t0 = time.time()
@@ -215,7 +219,7 @@ if __name__ == '__main__' and sys.argv[1] == 'refine':
 def fin_lay():
     """T96s 최종 배치(zig 탐색 seed 4 → refine: 꺾임 ≥ 70°, 값 0.1 반올림, Goal이 모든 벽에서 ≥ 38 — 벽 밖 길이 Goal 판정 44에 안 닿게)."""
     return zig(**FIN)
-FIN = dict(X=(1477.0, 596.9), angs=[-36.4, -106.8, -36.8], lens=[157.2, 222.1, 229.3], w=76.4, bot=25.3, sp=108.4, s0=12.2, gap=10.1, gy=39.1)
+FIN = dict(X=(1478.4, 596.1), angs=[-36.9, -107.5, -37.0], lens=[157.5, 225.7, 230.7], w=76.9, bot=26.1, sp=108.3, s0=13.7, gap=10.2, gy=40.2)
 
 if __name__ == '__main__' and sys.argv[1] == 'check':
     import t96k_chute as C
