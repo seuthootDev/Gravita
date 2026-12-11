@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T105 은하 준비 (8차 첫 태스크 — 8차 태스크 등록·에셋 규칙 바꿈은 2026-12-11 INBOX 처리 바퀴에서 끝남)
+**다음 태스크:** T108 Stage 61~80 아이디어 문서 (만들지 않음)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -150,7 +150,7 @@
 - [x] T96g2. Stage 55 피날레 마그네타로 다시 (INBOX 2026-12-11: 자기장 행성 2쌍 → 마그네타 Small 2쌍 + SGR 링 위상 맞춤 101/71/40/3프레임(링 끈 궤적에서 "죽는 위상"을 구해 맞춤), Goal (2542,328), 맵 2761, 입력 없이 Goal 기본 88.7%·지름길 86.4%, 섞은 안 표본 92.5%는 기록만, 새 WIN 0·새 끝없음 0, 하나씩 빼면 24/18/2/67%, 엔진 하네스 56/56, 리플레이 1~60 + objects, `t96g2.py`) — 2026-12-11
 - [x] T107. 결과 궤적 (모든 스테이지) + 렌즈 경로 표시는 튜토리얼만 🔍 (INBOX 2026-12-11: `flight_trail` + `ResultTrail` 반투명 점선(웜홀 끊음), 큰 맵 결과 뒤 전체 보기로 물러남 + 둘러보기, 패널 = 궤적 끝을 덮지 않고 궤적이 적은 쪽 + V 접기, 금색 보였던 길 56·57만, 리플레이 1~60 + objects 그대로) — 2026-12-11
 - [x] T107b. 결과 궤적 추진 구간 색 🔍 (INBOX 2026-12-11: `flight_burn` + 추진 마디 굵은 불꽃 주황 점선 3.5px, 리플레이 1~60 + objects 그대로) — 2026-12-11
-- [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(2026-12-10 INBOX, 2026-12-11 INBOX로 8차 열림)
+- [x] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 (섹션 `milkyway/<id>` + 옛 섹션 한 번 옮기기, `GalaxyTheme` 표(값 그대로, 화면 변화 없음), `GALAXIES` 표, FlowRunner 은하 옮기기 검사, 리플레이 1~60 + objects 그대로) — 2026-12-12
 - [x] INBOX 8차 열기 (2026-12-11 사람 결정: PLAN "8차 목표 태스크" T108~T121 등록, 차수 단위 예외 "61~80 한 번에·70 QA STOP 없음", 에셋 선택으로 안 멈춤 — PROMPT ③-11·README·RULES·ASSETS "사람 선택 대기(나중에)") — 2026-12-11
 - [ ] T108. Stage 61~80 아이디어 문서 (만들지 않음)
 - [ ] T109. 70칸 + 선택 화면 7페이지 🔍
@@ -165,13 +165,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-11):** INBOX "8차를 연다" 처리만(문서). PLAN 끝 "8차 목표 태스크"(T105, T108~T121), 차수 단위 예외 줄(61~80 한 차수, 70 QA STOP 없음, 80 QA 뒤 `DONE` + STOP), 에셋 규칙: PROMPT ③-11 = 추천안 바로 적용·`docs/ASSETS.md` "사람 선택 대기(나중에)"에 쌓음(⛳·`CHECKPOINT: 에셋` 폐지), README·RULES 두 줄. 코드 변경 없음.
-- **다음 T105(은하 준비):** PLAN T105 절 그대로(저장 키 은하 구분 + 옛 키 옮기기 테스트, 테마 표 = 화면 변화 없음, STAGES·UNITS 묶음). 그 뒤 T108 아이디어 문서가 T110~T120 세부(단원·무기 나눔·번호)를 확정한다.
+- **이번(2026-12-12):** T105 은하 준비. 저장 섹션 = `milkyway/<stageN|inventory>`(`GameState.sec()`), 옛 섹션은 `load_progress()`가 한 번 옮김. 색 원본 = `scenes/core/GalaxyTheme.gd`(preload, `class_name` 없음 — 새 전역 클래스는 헤드리스에서 안 보임). 규약 = ARCHITECTURE "저장 키 = 은하 섹션"·"은하 테마". 리플레이 전부 true, FlowRunner 은하 옮기기 PASS.
+- **다음 T108(61~80 아이디어 문서):** PLAN "8차 목표 태스크" + "Stage 51~ 난이도 곡선"(61~90: 기믹 3~4개·판단 3번 이상) + `docs/feedback/ideas-2026-12-08.md` 10절(외계 문명 무기). T110~T120 세부(단원·무기 나눔·번호)를 확정한다.
+- **사람 저장 파일 주의:** 테스트 중 에디터 게임(00:00 시작)이 FlowRunner 테스트 저장을 읽어 계속 덮어씀. 원본 = `%APPDATA%/Godot/app_userdata/Gravita/progress.before-T105.cfg` → 게임 닫은 뒤 `progress.cfg`로 복사(보고에도 적음). 다음부터 FlowRunner·스크린샷 전에 `progress.cfg`를 백업하고 끝나면 되돌린다.
+- **FlowRunner:** 창 모드(`--path . --fixed-fps 60 res://scenes/tests/FlowRunner.tscn`, 헤드리스는 카메라·클릭 검사 실패). `ok=false` 1건 = Stage 20 heat 0.10(BACKLOG [T105]).
 - **사람 확인 거리:** T107 패널 자리·V 접기, T107b 주황 굵기(3.5px). 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋.
-- **화면 확인(에디터에서 사람이 게임을 돌리는 중일 때 — 이번 바퀴 시작 때도 `is_playing` Stage57):** `_tmp/shot.gd`식 임시 씬을 콘솔 exe 창 모드(`--path . --fixed-fps 60 res://_tmp/x.tscn`)로 돌리고 결과 패널 뒤 `get_viewport().get_texture().get_image().save_png(...)` → `get_tree().quit()`. `_tmp/`는 커밋하지 말고 지운다.
+- **화면 확인(에디터에서 게임이 도는 중일 때):** `_tmp/shot.gd`식 임시 씬(`get_tree().current_scene = null`, `GameState.replay_mode = true`)을 콘솔 exe 창 모드로 돌리고 `get_viewport().get_texture().get_image().save_png(...)` → `get_tree().quit()`. `_tmp/`는 커밋하지 말고 지운다.
 - **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16.
 - **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -188,6 +190,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T105] FlowRunner "unit3: late push wins with fire off (no heat)"가 FAIL — Stage 20 피날레 재설계(T96s3) 뒤 피날레 화염·얼음 S 쌍이 heat 0.10을 줌(WIN은 그대로). 검사를 "피날레 전 heat 0" 또는 "HEAT 실패 아님"으로 고치는 게 맞아 보임. 70 QA(T117)에서.
 - [T96g2] 55 새 피날레의 탈출 길(남은 연료로 벗어나는 곳)을 아직 안 잼 — 지름길 해법은 0.30초가 남는다. 수집품 자리 후보 정리 때 잰다.
 - [T96u] "피날레 기믹은 끄면 달라지는 것만"(RULES 새 줄) 검사를 30·35(T96v: 태양만 장식, 사람 결정으로 둠)에만 했다 — 10·15·20·25·40·45·50·55·60 피날레는 기믹(쌍·판·웜홀) 하나씩 빼기를 안 잼. 40은 T96w에서 잼(길·행성 모두 필요, 정거장은 탈출용). 남은 T96x는 그 바퀴에서, 나머지는 TQ에서.
 - [T103] Stage 60 피날레 탈출 길(피날레 중 밀어 벗어나는 곳)은 T102·T103 모두 안 잼 — 수집품 자리 정할 때(다음 피날레 태스크 또는 TQ) 잰다. T103 분류 표 `docs/tasks/T103-qa.md`.
