@@ -30,7 +30,7 @@ Get-Content logs\loop.log -Tail 20              # 바퀴별 요약 (비용, 턴,
 git log --oneline -10                           # 바퀴별 커밋
 ```
 
-**발열 대비:** 루프가 도는 동안 CPU 터보부스트를 끄고(전원 설정 "프로세서 성능 강화 모드" = 사용 안 함, 끝나면 "적극적"으로 되돌림), 바퀴마다 1초 간격으로 CPU 온도를 읽어 `logs/loop.log`에 남긴다. 85°C에 닿은 때와 75°C로 식은 때, 그리고 바퀴별 최고 온도를 적는다(기록만 하고 다른 조치는 하지 않음). 이 노트북(Ryzen 7 8845HS)에서는 "최대 프로세서 상태"를 99%·60%로 낮춰도 클럭이 내려가지 않았고, 터보를 끄는 것만 효과가 있었다. 숫자는 `loop/env.ps1`의 `$LoopBoostMode`·`$LoopHotC`·`$LoopCoolC`·`$LoopTempPollSeconds`. numba 시뮬 스레드는 `$LoopNumbaThreads`(8)를 `NUMBA_NUM_THREADS`로 넘긴다(CPU 임계 100°C에서 펌웨어가 전원을 끊음).
+**발열 대비:** 루프가 도는 동안 CPU 터보부스트를 끄고(전원 설정 "프로세서 성능 강화 모드" = 사용 안 함, 끝나면 "적극적"으로 되돌림), 바퀴마다 1초 간격으로 CPU 온도를 읽어 `logs/loop.log`에 남긴다. 85°C에 닿은 때와 75°C로 식은 때, 그리고 바퀴별 최고 온도를 적는다(기록만 하고 다른 조치는 하지 않음). 이 노트북(Ryzen 7 8845HS)에서는 "최대 프로세서 상태"를 99%·60%로 낮춰도 클럭이 내려가지 않았고, 터보를 끄는 것만 효과가 있었다. 숫자는 `loop/env.ps1`의 `$LoopBoostMode`·`$LoopHotC`·`$LoopCoolC`·`$LoopTempPollSeconds`. numba 시뮬 스레드는 `$LoopNumbaThreads`(12)를 `NUMBA_NUM_THREADS`로 넘긴다(CPU 임계 100°C에서 펌웨어가 전원을 끊음).
 
 ### 루프가 스스로 멈추는 경우 (`loop/STOP` 생성)
 | 상황 | PROGRESS 상태 | 사람이 할 일 |
