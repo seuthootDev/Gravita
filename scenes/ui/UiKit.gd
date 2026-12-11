@@ -3,16 +3,18 @@ extends RefCounted
 
 ## 공용 UI 헬퍼. "현대 천문대" 토큰(설계 `docs/superpowers/specs/2026-12-08-ui-observatory-design.md` 1절).
 ## 미드나잇 바탕 + 페리윙클(강조: 선택·진행·출발) + 피치(보조: 별·기록). 게임 속 그림(에셋) 색은 docs/ASSETS.md.
+## 색 값의 원본 = 은하 테마 표 GalaxyTheme(T105). 여기 토큰은 그 표를 읽는다.
 
-const C_BG := Color("#0B0C18")
-const C_TEXT := Color("#ECEBF5")
-const C_MUTED := Color("#8D8CA8")
-const C_DIM := Color("#5D5C78")
-const C_PERI := Color("#A9B3FF")
-const C_PEACH := Color("#F0BFA0")
+const GalaxyTheme := preload("res://scenes/core/GalaxyTheme.gd")
+const C_BG: Color = GalaxyTheme.MILKYWAY["ui_bg"]
+const C_TEXT: Color = GalaxyTheme.MILKYWAY["ui_text"]
+const C_MUTED: Color = GalaxyTheme.MILKYWAY["ui_muted"]
+const C_DIM: Color = GalaxyTheme.MILKYWAY["ui_dim"]
+const C_PERI: Color = GalaxyTheme.MILKYWAY["ui_accent"]
+const C_PEACH: Color = GalaxyTheme.MILKYWAY["ui_peach"]
 ## 격자(흰 7%) / 테두리·구분선(흰 11%).
-const C_GRID := Color(1, 1, 1, 0.07)
-const C_LINE := Color(1, 1, 1, 0.11)
+const C_GRID: Color = GalaxyTheme.MILKYWAY["ui_grid"]
+const C_LINE: Color = GalaxyTheme.MILKYWAY["ui_line"]
 
 ## 예전 이름(HUD·선택 화면·StageCamera가 쓴다)은 새 토큰으로 잇는다.
 const C_INK := C_BG

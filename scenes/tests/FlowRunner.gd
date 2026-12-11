@@ -22,10 +22,11 @@ func _ready() -> void:
 	var disk := ConfigFile.new()
 	var loaded := disk.load(GameState.SAVE_PATH) == OK
 	print("[FLOW] persisted from previous run: file=%s stage1_cleared=%s stage1_star=%s stage5_cleared=%s slot2_unlocked=%s inventory_up=%s inventory_down=%s" % [
-		loaded, disk.get_value("stage1", "cleared", false), disk.get_value("stage1", "star", false),
-		disk.get_value("stage5", "cleared", false), GameState.is_slot_unlocked(1),
-		disk.get_value("inventory", "gravity_up", 0), disk.get_value("inventory", "gravity_down", 0)])
+		loaded, disk.get_value(GameState.sec("stage1"), "cleared", false), disk.get_value(GameState.sec("stage1"), "star", false),
+		disk.get_value(GameState.sec("stage5"), "cleared", false), GameState.is_slot_unlocked(1),
+		disk.get_value(GameState.sec("inventory"), "gravity_up", 0), disk.get_value(GameState.sec("inventory"), "gravity_down", 0)])
 	_check_migration()
+	_check_galaxy_migration()
 	GameState.reset_progress()
 	_check("fresh: stage2 locked", not GameState.is_slot_unlocked(1))
 
@@ -94,8 +95,8 @@ func _ready() -> void:
 			got = got and GameState.item_count(item) == want_reward[item]
 		_check("%s clear: reward added to inventory" % last_id, got)
 		# T47: 아래 아이템 검사(_check_items)는 빈 인벤토리에서 시작한다 → 마지막 칸 보상을 지운다(받은 적 없는 상태로).
-		if GameState._cfg.has_section(GameState.INVENTORY_SECTION):
-			GameState._cfg.erase_section(GameState.INVENTORY_SECTION)
+		if GameState._cfg.has_section(GameState.sec(GameState.INVENTORY_SECTION)):
+			GameState._cfg.erase_section(GameState.sec(GameState.INVENTORY_SECTION))
 		GameState._cfg.save(GameState.SAVE_PATH)
 	if last_id == "stage15":
 		_check("stage15 first clear reward off=2 invert=1 (T29)", GameState.item_count("gravity_off") == 2
@@ -319,7 +320,7 @@ func _check_stats() -> void:
 		GameState.get_stat(id, "first_clear_attempts") == 2.0 and is_equal_approx(fcs, GameState.get_stat(id, "play_seconds")) and fcs > t1)
 	var disk := ConfigFile.new()
 	disk.load(GameState.SAVE_PATH)
-	_check("stats: saved to disk", int(disk.get_value(id, "attempts", 0)) == 2 and int(disk.get_value(id, "first_clear_attempts", 0)) == 2)
+	_check("stats: saved to disk", int(disk.get_value(GameState.sec(id), "attempts", 0)) == 2 and int(disk.get_value(GameState.sec(id), "first_clear_attempts", 0)) == 2)
 	GameState.restart_stage()
 	await _wait_reload(st.get_instance_id())
 	st = await _wait_scene("Stage4")
@@ -504,7 +505,7 @@ func _check_items() -> void:
 	disk.load(GameState.SAVE_PATH)
 	_check("items: clear consumes (down 1->0, up stays 2), disarms, saved", res[0].begins_with("WIN") and GameState.item_count("gravity_down") == 0
 		and GameState.item_count("gravity_up") == 2 and GameState.armed_items("stage10").is_empty()
-		and disk.get_value("inventory", "gravity_down", -1) == 0 and disk.get_value("inventory", "gravity_up", -1) == 2)
+		and disk.get_value(GameState.sec("inventory"), "gravity_down", -1) == 0 and disk.get_value(GameState.sec("inventory"), "gravity_up", -1) == 2)
 	_check("items: count 0 cannot be armed", not GameState.arm_item("stage10", "Planet", "gravity_down"))
 	GameState.arm_item("stage10", "Planet", "gravity_up")
 	GameState.goto_stage_select()
@@ -700,7 +701,30 @@ func _check_migration() -> void:
 		GameState.is_cleared("stage1") and GameState.is_cleared("stage2") and not GameState.has_star("stage1")
 		and GameState.is_slot_unlocked(2) and not GameState.is_slot_unlocked(3) and GameState.total_stars() == 0
 		and is_equal_approx(GameState.get_best_fuel("stage1"), 0.5)
-		and not disk.has_section_key("stage1", "stars") and disk.get_value("stage1", "cleared", false) == true)
+		and not disk.has_section_key(GameState.sec("stage1"), "stars") and disk.get_value(GameState.sec("stage1"), "cleared", false) == true)
+
+
+## T105: 은하 구분 전 형식(섹션 = "stage1", "inventory")을 읽으면 "milkyway/…"로 옮기고, 진행도·별·기록·인벤토리가 남는다.
+func _check_galaxy_migration() -> void:
+	var old := ConfigFile.new()
+	old.set_value("stage1", "cleared", true)
+	old.set_value("stage1", "star", true)
+	old.set_value("stage1", "best_fuel", 0.4)
+	old.set_value("stage1", "attempts", 3)
+	old.set_value("stage2", "cleared", true)
+	old.set_value("inventory", "gravity_up", 2)
+	old.set_value("inventory", "shield", 0)
+	old.save(GameState.SAVE_PATH)
+	GameState.load_progress()
+	var disk := ConfigFile.new()
+	disk.load(GameState.SAVE_PATH)
+	_check("galaxy migrate: old sections -> milkyway/*, progress·star·stats·inventory kept, slot3 unlocked",
+		GameState.is_cleared("stage1") and GameState.has_star("stage1") and GameState.is_cleared("stage2")
+		and is_equal_approx(GameState.get_best_fuel("stage1"), 0.4) and GameState.get_stat("stage1", "attempts") == 3.0
+		and GameState.is_slot_unlocked(2) and not GameState.is_slot_unlocked(3) and GameState.total_stars() == 1
+		and GameState.item_count("gravity_up") == 2 and GameState.shown_items() == ["gravity_up", "shield"]
+		and not disk.has_section("stage1") and not disk.has_section("inventory")
+		and disk.get_value("milkyway/stage1", "star", false) == true and disk.get_value("milkyway/inventory", "gravity_up", 0) == 2)
 
 
 ## 씬 재로드(R)가 끝날 때까지 기다린다. 옛 씬은 해제되므로 객체 대신 instance id로 비교한다.
@@ -750,7 +774,7 @@ func _first_button(n: Node) -> Button:
 ## T48: 큰 맵 카메라(BigMapTest 2304×972, STAGES 밖 테스트 씬). 전체 보기 배율, 휠 확대(마우스 아래 점 유지),
 ## 확대·이동 상태에서 클릭 걸기, 방향키·드래그 이동 한계, F 전체 보기, Goal 화살표, 출발 뒤 따라가기, R = 전체 보기.
 func _check_big_map() -> void:
-	var had_up := GameState._cfg.has_section_key(GameState.INVENTORY_SECTION, "gravity_up")
+	var had_up := GameState._cfg.has_section_key(GameState.sec(GameState.INVENTORY_SECTION), "gravity_up")
 	var prev_up := GameState.item_count("gravity_up")
 	# 2개 이상: 하나를 건 뒤에도 선택이 남아 같은 아이템 클릭 = 해제를 볼 수 있다.
 	GameState.set_item_count("gravity_up", prev_up + 2)
@@ -836,7 +860,7 @@ func _check_big_map() -> void:
 	if had_up:
 		GameState.set_item_count("gravity_up", prev_up)
 	else:
-		GameState._cfg.erase_section_key(GameState.INVENTORY_SECTION, "gravity_up")
+		GameState._cfg.erase_section_key(GameState.sec(GameState.INVENTORY_SECTION), "gravity_up")
 		GameState._cfg.save(GameState.SAVE_PATH)
 	GameState.goto_stage_select()
 	await _wait_scene("StageSelect")

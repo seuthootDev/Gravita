@@ -45,8 +45,9 @@ def fmt_time(s):
     return "%d:%02d" % (s // 60, s % 60)
 
 
-def stage_num(name):
-    m = re.fullmatch(r"stage(\d+)", name)
+def stage_num(name, galaxy="milkyway"):
+    """섹션 이름 → 칸 번호. T105부터 "<은하>/stageN"(옛 파일의 "stageN"도 읽는다)."""
+    m = re.fullmatch(r"(?:%s/)?stage(\d+)" % re.escape(galaxy), name)
     return int(m.group(1)) if m else None
 
 

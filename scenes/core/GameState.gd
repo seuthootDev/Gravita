@@ -33,6 +33,15 @@ const UNITS: Array[Dictionary] = [
 	{"unit": 11, "first": 56, "last": 60},
 ]
 
+## 은하(T105): 은하마다 칸 범위·단원·테마. 저장 섹션은 은하마다 따로("<id>/stage1"). 지금은 우리은하 하나 = 칸 1~SLOT_COUNT 전부.
+## 다음 은하를 넣을 때 그 은하의 STAGES·SLOT_NAMES·UNITS 묶음을 여기 항목에 단다(지금 표들은 우리은하 몫).
+const DEFAULT_GALAXY := "milkyway"
+const GALAXIES: Array[Dictionary] = [
+	{"id": "milkyway", "name": "우리은하", "first": 1, "last": SLOT_COUNT, "theme": "milkyway"},
+]
+const GalaxyTheme := preload("res://scenes/core/GalaxyTheme.gd")
+const SKY_MATERIAL := "res://materials/starfield_bg.tres"
+
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
 ## icon = 선택 화면 자전 아이콘 종류(SpinPlanet.KINDS, 그 판의 핵심 천체 — UI 개편 2026-12-08).
 const STAGES: Array[Dictionary] = [
@@ -169,30 +178,71 @@ var current_stage_id := ""
 ## 마지막 record_clear가 준 단원 보상 {아이템 id: 개수}(없으면 빈 사전).
 var last_reward := {}
 
+## 지금 은하 id(GALAXIES). 저장 섹션 접두사와 테마를 정한다.
+var galaxy := DEFAULT_GALAXY
 var _cfg := ConfigFile.new()
+var _sky: ShaderMaterial
 ## 지금 스테이지에 건 아이템(메모리만, 디스크에 저장하지 않음). R(재시작)을 넘어 유지되고, 다른 스테이지·선택·메뉴로 가면 지운다.
 var _armed_stage := ""
 var _armed := {}  # 스테이지 루트 기준 노드 경로(String) -> 아이템 id
 
 
 func _ready() -> void:
+	apply_theme()
 	load_progress()
 
 
-## 디스크에서 진행도를 읽는다(없으면 빈 상태). 1차 형식(`stars` 1~3)은 `cleared = stars > 0`, `star = false`로 옮긴다.
+## 디스크에서 진행도를 읽는다(없으면 빈 상태).
+## T105: 은하 접두사(`/`) 없는 옛 섹션(`stage1`, `inventory` …)은 `milkyway/<섹션>`으로 한 번 옮기고 저장한다(새 섹션 값이 있으면 그것이 이김).
+## 1차 형식(`stars` 1~3)은 그 뒤에 `cleared = stars > 0`, `star = false`로 옮긴다.
 func load_progress() -> void:
 	_cfg = ConfigFile.new()
 	_cfg.load(SAVE_PATH)
 	var migrated := false
-	for id in _cfg.get_sections():
-		if _cfg.has_section_key(id, "stars"):
-			var old := int(_cfg.get_value(id, "stars", 0))
-			_cfg.set_value(id, "cleared", is_cleared(id) or old > 0)
-			_cfg.set_value(id, "star", has_star(id))
-			_cfg.erase_section_key(id, "stars")
+	for old_sec in _cfg.get_sections():
+		if "/" in old_sec:
+			continue
+		var new_sec := DEFAULT_GALAXY + "/" + old_sec
+		for key in _cfg.get_section_keys(old_sec):
+			if not _cfg.has_section_key(new_sec, key):
+				_cfg.set_value(new_sec, key, _cfg.get_value(old_sec, key))
+		_cfg.erase_section(old_sec)
+		migrated = true
+	var prefix := galaxy + "/"
+	for full in _cfg.get_sections():
+		if not full.begins_with(prefix):
+			continue
+		var id := full.trim_prefix(prefix)
+		if _cfg.has_section_key(full, "stars"):
+			var old := int(_cfg.get_value(full, "stars", 0))
+			_cfg.set_value(full, "cleared", is_cleared(id) or old > 0)
+			_cfg.set_value(full, "star", has_star(id))
+			_cfg.erase_section_key(full, "stars")
 			migrated = true
 	if migrated:
 		_cfg.save(SAVE_PATH)
+
+
+## 저장 파일 섹션 이름(T105): "<은하 id>/<이름>". 이름 = 스테이지 id 또는 INVENTORY_SECTION. 모든 _cfg 접근은 이걸 거친다.
+func sec(name: String) -> String:
+	return galaxy + "/" + name
+
+
+## 지금 은하의 테마 표(GalaxyTheme)를 별 배경 공유 재질에 씌운다. 재질을 붙잡아 두어 모든 씬이 같은 인스턴스를 쓴다.
+func apply_theme() -> void:
+	var t: Dictionary = GalaxyTheme.get_theme(galaxy_info().theme)
+	_sky = load(SKY_MATERIAL)
+	_sky.set_shader_parameter("bg_a", t.sky_top)
+	_sky.set_shader_parameter("bg_b", t.sky_bottom)
+	_sky.set_shader_parameter("star_color", t.sky_star)
+
+
+## 지금 은하의 GALAXIES 항목.
+func galaxy_info() -> Dictionary:
+	for g in GALAXIES:
+		if g.id == galaxy:
+			return g
+	return GALAXIES[0]
 
 
 # --- 조회 ---------------------------------------------------------------
@@ -251,15 +301,15 @@ func is_unlocked(id: String) -> bool:
 
 
 func is_cleared(id: String) -> bool:
-	return bool(_cfg.get_value(id, "cleared", false))
+	return bool(_cfg.get_value(sec(id), "cleared", false))
 
 
 func has_star(id: String) -> bool:
-	return bool(_cfg.get_value(id, "star", false))
+	return bool(_cfg.get_value(sec(id), "star", false))
 
 
 func get_best_fuel(id: String) -> float:
-	return float(_cfg.get_value(id, "best_fuel", 0.0))
+	return float(_cfg.get_value(sec(id), "best_fuel", 0.0))
 
 
 func has_next_stage(id: String) -> bool:
@@ -279,7 +329,7 @@ func fail_text(reason: String) -> String:
 # --- 아이템 ---------------------------------------------------------
 
 func item_count(item: String) -> int:
-	return int(_cfg.get_value(INVENTORY_SECTION, item, 0))
+	return int(_cfg.get_value(sec(INVENTORY_SECTION), item, 0))
 
 
 ## 아이템 바에 보일 아이템: 받은 적 있는(인벤토리에 키가 있는) 것만, ITEMS 표 순서(= 숫자 키). T29.
@@ -287,7 +337,7 @@ func item_count(item: String) -> int:
 func shown_items() -> Array:
 	var out := []
 	for item in ITEMS:
-		if _cfg.has_section_key(INVENTORY_SECTION, item):
+		if _cfg.has_section_key(sec(INVENTORY_SECTION), item):
 			out.append(item)
 	return out
 
@@ -371,7 +421,7 @@ func clear_armed() -> void:
 
 ## 테스트(FlowRunner)용: 인벤토리 개수를 직접 정한다.
 func set_item_count(item: String, n: int) -> void:
-	_cfg.set_value(INVENTORY_SECTION, item, maxi(n, 0))
+	_cfg.set_value(sec(INVENTORY_SECTION), item, maxi(n, 0))
 	_cfg.save(SAVE_PATH)
 
 
@@ -386,20 +436,20 @@ func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 	# 건 아이템은 클리어하는 순간에만 소모된다(실패·R은 그대로, 2차 공통 주의점 5).
 	for p in armed_items(id):
 		var item: String = _armed[p]
-		_cfg.set_value(INVENTORY_SECTION, item, maxi(item_count(item) - 1, 0))
+		_cfg.set_value(sec(INVENTORY_SECTION), item, maxi(item_count(item) - 1, 0))
 	if id == _armed_stage:
 		clear_armed()
 	if first_clear:
 		var reward := unit_reward(id)
 		for item in reward:
-			_cfg.set_value(INVENTORY_SECTION, item, item_count(item) + int(reward[item]))
+			_cfg.set_value(sec(INVENTORY_SECTION), item, item_count(item) + int(reward[item]))
 		last_reward = reward
 	if first_clear:
-		_cfg.set_value(id, "first_clear_attempts", int(get_stat(id, "attempts")))
-		_cfg.set_value(id, "first_clear_seconds", get_stat(id, "play_seconds"))
-	_cfg.set_value(id, "cleared", true)
-	_cfg.set_value(id, "star", star or has_star(id))
-	_cfg.set_value(id, "best_fuel", maxf(fuel_ratio, get_best_fuel(id)))
+		_cfg.set_value(sec(id), "first_clear_attempts", int(get_stat(id, "attempts")))
+		_cfg.set_value(sec(id), "first_clear_seconds", get_stat(id, "play_seconds"))
+	_cfg.set_value(sec(id), "cleared", true)
+	_cfg.set_value(sec(id), "star", star or has_star(id))
+	_cfg.set_value(sec(id), "best_fuel", maxf(fuel_ratio, get_best_fuel(id)))
 	_cfg.save(SAVE_PATH)
 
 
@@ -407,7 +457,7 @@ func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 ## attempts = 출발 횟수, play_seconds = 머문 시간 합(준비 단계·결과 패널 포함, StageBase가 센 물리 프레임 × DT),
 ## first_clear_attempts·first_clear_seconds = 첫 클리어 순간의 두 값. 리플레이 모드·테스트 씬은 기록하지 않는다.
 func get_stat(id: String, key: String) -> float:
-	return float(_cfg.get_value(id, key, 0))
+	return float(_cfg.get_value(sec(id), key, 0))
 
 
 func _stats_on(id: String) -> bool:
@@ -417,7 +467,7 @@ func _stats_on(id: String) -> bool:
 func record_launch(id: String) -> void:
 	if not _stats_on(id):
 		return
-	_cfg.set_value(id, "attempts", int(get_stat(id, "attempts")) + 1)
+	_cfg.set_value(sec(id), "attempts", int(get_stat(id, "attempts")) + 1)
 	_cfg.save(SAVE_PATH)
 
 
@@ -425,7 +475,7 @@ func record_launch(id: String) -> void:
 func add_play_seconds(id: String, seconds: float, save := true) -> void:
 	if not _stats_on(id) or seconds <= 0.0:
 		return
-	_cfg.set_value(id, "play_seconds", snappedf(get_stat(id, "play_seconds") + seconds, 0.01))
+	_cfg.set_value(sec(id), "play_seconds", snappedf(get_stat(id, "play_seconds") + seconds, 0.01))
 	if save:
 		_cfg.save(SAVE_PATH)
 
