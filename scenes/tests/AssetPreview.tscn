@@ -42,6 +42,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_giant.svg" id="t80_jet_giant"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_tgf.svg" id="t80_jet_tgf"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/magnetar.svg" id="t91_magnetar"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_laser.svg" id="t110a_laser"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_shell.svg" id="t110a_shell"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -253,3 +255,11 @@ texture = ExtResource("t80_jet_tgf")
 position = Vector2(870, 610)
 scale = Vector2(0.24, 0.24)
 texture = ExtResource("t91_magnetar")
+
+[node name="turret_laser" type="Sprite2D" parent="."]
+position = Vector2(1080, 540)
+texture = ExtResource("t110a_laser")
+
+[node name="turret_shell" type="Sprite2D" parent="."]
+position = Vector2(1130, 540)
+texture = ExtResource("t110a_shell")

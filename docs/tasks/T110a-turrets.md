@@ -21,7 +21,19 @@
 - **검증 방법:** checks PASS, `t110a.py eq` fails 0, `t110a.py obj` = ReplayRunner OBJ(결과·프레임·`locked`·`seals`), objects_ok=true, 리플레이 1~60 true. 스크린샷: 예고·발사 빔·날아가는 탄·잠김 고리.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (작성 예정)
+- 스크린샷: `docs/screenshots/T110a-turrets.png`(임시 진열 씬을 프레임 75에 멈춤: 왼쪽부터 레이저 발사 · 레이저 예고 · 봉인탄 비행 · 봉인탄 포구 반짝임(아이템 바에 일부 가림) · 오른쪽 능력 무효 레이저(회색), 오른쪽 위 = 몸체 후보 A 위 줄 / B 아래 줄), `docs/screenshots/T110a-seal-lock.png`(T110a_Shell 프레임 95: 탄에 맞아 잠김 고리, 불꽃 꺼짐, 탄 사라짐).
+- 몸체: A 육각 받침 / B 둥근 돔 → **A**. 둥근 몸체는 이 게임에서 "크기 = 중력"인 천체로 읽힌다. 육각은 중력 없는 구조물로 읽히고 24px에서도 포신 방향이 보인다. B는 `_candidates/`(ASSETS "사람 선택 대기").
+- 빔 굵기: 판정 폭(±10) 그대로 옅은 바깥 띠 + 8px 빨강 + 3px 흰 핵 → 닿는 범위가 그림 폭과 같다. 대안(가는 선 하나)은 판정보다 얇아 "안 닿았는데 죽음"으로 보인다.
+- 정해진 선: 늘 옅은 점선 + 끝 눈금(준비 단계부터 길·사거리가 보임, "운으로 죽지 않음"). 대안(예고 때만 선)은 탄 길이 처음엔 안 보여 버림.
+- 레이저 예고 = 가는 빨간 선이 점점 빨리 깜빡임 + 포구 점이 부풂(신호 하나). 봉인탄 예고 = 포구 흰 고리가 부풂. 탄 = 청회 원 + 흰 테(TGF 색) + 꼬리 — 레이저(빨강)와 색으로 갈림.
+- 잠김 그림은 TGF 그대로(`TgfLock`) → 같은 효과 = 같은 그림, 따로 배울 것 없음.
 
 ## 구현 결과 (마감 시 작성)
-- (작성 예정)
+- **만든 것·바꾼 것:** 설계대로. `Turret.gd` + 프리팹 2, SVG 2(+ 후보 2), `BodyClass` 포대 표, `FAIL_TEXT["LASER"]`, `StageBase`(`_apply_shells`, `_apply_hazards`·`_update_shield` 포대, `SHIELD_BLOCKS` LASER, `seal_hits`), `sim28.py`·`t110a.py`, 테스트 씬 2 + OBJ 10줄(키 `seals`), `AssetPreview`, GIMMICKS PNG 2.
+- **튜닝 값:** 주기 240, 레이저 예고 60·발사 30·반폭 10, 탄 예고 30·260 px/s·맞음 14·잠김 60, 몸체 18(충돌 18×0.85 + 5). 봉인탄 사거리 상한 = 18 + 260 × (period − 30)/60(240이면 928).
+- **엔진 = 시뮬(헤드리스 OBJ, 둘째 시도 일치):** laser_off_pass WIN 257 · laser_on_fail LASER 86 · laser_shield·laser_ability_off WIN 197 · laser_body_hit HAZARD 140 · laser_finale_stops WIN 197(arrived) · shell_hit_lock WIN 178(locked 60, seals 1) · shell_dodge WIN 264 · shell_shield·shell_ability_off WIN 164. 첫 시도는 정수 좌표 동률 둘(우주선 x 490.0이 빔 경계, Goal 거리 44.0)로 1프레임 어긋남 → 우주선 x 200→201, Goal x 1050→1051(T74 교훈 그대로).
+- **sim28 = sim27:** `t110a.py eq 0 30` 77배치 31,724입력 fails 0(포대 없음).
+- **리플레이 1~60 + objects:** 헤드리스 전체 DONE 모두 true(약 3분 11초).
+- **스크린샷:** `docs/screenshots/T110a-turrets.png`, `docs/screenshots/T110a-seal-lock.png`
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 ✓
+- **알려진 한계:** 봉인탄은 탄 하나만 살아 있음(사거리 상한). 탄이 날아가는 동안 맞는 판정은 프레임 시작 점 하나(상대 속도 < 28px/프레임이면 안 빠짐 — 우주선 상한 410 + 탄 260 = 11px/프레임). 구조 보상(셋째 발 막음·탄 효과 절반)은 T118a.

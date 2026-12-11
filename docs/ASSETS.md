@@ -57,6 +57,7 @@
 | `planets/jet_giant.svg` | 256×256 | 자이언트 제트 행성(T80). 짙은 자두 `#6E2458`→`#180614` 몸체 + 몸체를 위아래로 꿰뚫는 붉은-보라 `#FF4D9E` 기둥·번개 + 가로 고리 + 림, R=112. 빔 방향으로 돈다. 주기 빔·예고는 코드(`_draw_giant`) |
 | `planets/jet_tgf.svg` | 256×256 | TGF 행성(T80). 청회색 `#5A6680`→`#11151F` 뇌운 몸체 + 가운데 흰 네 갈래 섬광 별 + 끊긴 흰 고리 + 갈라지는 번개 3 + 흰 림, R=112. 섬광 영역·예고는 코드(`_draw_tgf`), 잠김 표시는 `TgfLock.gd` |
 | `planets/magnetar.svg` | 256×256 | 마그네타(T91). 짙은 남보라 `#4B3A9E`→`#0C0822` 몸체 + 가운데 흰 중성자별 핵(반투명 원 글로우) + 위아래 극을 잇는 흰 쌍극 자기력선 세 쌍 + 자홍 `#FF6BDB` 극 빛 원뿔 + 연보라 `#B8A6FF` 림, R=112. 영역 호·SGR 링·예고는 코드(`_draw_magnetar`) |
+| `space/turret_laser.svg`, `turret_shell.svg` | 64×64 | 적 포대(T110a). 같은 청회 육각 받침 `#2A3142`(R=18 꼭짓점, scale 1) + 돔 + 포신 +X(`aim_deg`로 돎). 레이저 = 가는 포신 + `danger` 포구·돔 핵, 봉인탄 = 굵은 포신 + 흰 테 포구·돔 고리(TGF 색). 정해진 선 점선·예고·빔·탄은 코드(`Turret._draw`) |
 | `space/milkyway_gate.svg` | 96×96 | 은하수 길 입구(T64). 연보라 `#B8B0FF` 별빛 고리 R=30 + 흰 점선 + 가운데 네 갈래 별 + 둘레 별 점 5(scale = 입구 반경 20 × 1.15 / 30). 띠·흐르는 별 점·출구 화살촉은 코드(`MilkyWay._draw`) |
 | `space/moon.svg` | 128×128 | 회색 위성. 크레이터 3~4개 |
 | `space/asteroid_a.svg`, `asteroid_b.svg` | 96×96 | 불규칙한 다각형 암석, 서로 다른 실루엣 |
@@ -95,4 +96,4 @@
 - **쓰는 법:** `- [T<n>] 파일 — 용도 · 후보(파일·한 줄 차이) · 추천 이유 · 바꾸는 법(어느 씬·스크립트의 무엇을 바꾸는지)`. 안 고른 후보 SVG는 `assets/svg/_candidates/`에 둔다(게임에서 안 씀).
 - 이 목록이 생기기 전 항목(T62~T96j)은 `docs/PROGRESS.md` "에셋 선택 대기"에 그대로 있다.
 
-(아직 없음)
+- [T110a] `space/turret_laser.svg`·`turret_shell.svg` — 적 포대 몸체 · 후보 A 육각 받침(적용) / B 둥근 돔(`_candidates/turret_*_round.svg`) · 추천 이유: 둥근 몸체는 "크기 = 중력"인 천체로 읽힘, 육각은 중력 없는 구조물로 읽히고 24px에서도 포신 방향이 보임(`docs/screenshots/T110a-turrets.png` 오른쪽 위 비교) · 바꾸는 법: `Turret_Laser.tscn`·`Turret_Shell.tscn`의 `Body` 텍스처

@@ -3,7 +3,7 @@
 게임에 나오는 기믹 전체를 한곳에서 찾아보는 표다. 자세한 규칙과 수치는 `docs/ARCHITECTURE.md`·`BodyClass`·각 태스크 문서가 기준이고, 이 파일은 **이름·한 줄 규칙·위치**만 적는다.
 **갱신:** 새 기믹을 구현하거나 계획·강화판 후보가 바뀌면 이 파일도 같이 고친다. 새 기믹을 구현하면 "그림" 칸에 에셋 PNG(`docs/gimmicks/`에 SVG를 높이 56px로 변환, 마크다운 `![]()` 문법 — SVG·`<img>` 태그는 뷰어에 따라 안 보임)와 스크린샷 링크를 붙이고 "계획됨"에서 "구현됨"으로 옮긴다.
 
-## 1. 구현됨 (Stage 1~60)
+## 1. 구현됨 (Stage 1~60 + 61~ 오브젝트)
 
 | 단원 | 스테이지 | 기믹 | 한 줄 규칙 | 씬·프리팹 | 그림 |
 |---|---|---|---|---|---|
@@ -34,6 +34,8 @@
 | 9 | 50~ | 피날레 구간 | 손 안 대도 굴러가게 줄지어 놓인 평소 기믹을 진짜 물리로 타고 Goal까지(입력·실패 평소대로, 진입은 속도 상한만 풀기, T96g) | `FinaleZone` | (코드) [50 제트](screenshots/T96g-stage50-finale.png) [55 마그네타 2쌍 + 링 위상(T96g2)](screenshots/T96g2-stage55-finale.png) [25 자기장 쌍 길](screenshots/T96l-stage25-finale.png) [30 웜홀 릴레이 + 자기장 쌍(T96u2: 쌍 2개)](screenshots/T96u2-stage30-finale.png) [35 웜홀 → 붉은 요정 새총 → 웜홀(T96v)](screenshots/T96v-stage35-finale.png) [40 은하수 길 사슬 + 급유 + 굽이](screenshots/T96o-stage40-finale.png) [45 바람 깔때기(안쪽으로 부는 벽 둘) + 급유 5(T96x)](screenshots/T96x-stage45-finale.png) |
 | 10 | 51~55 | 마그네타(SGR) | 작고 아주 센 자기장(크게 꺾임) + 5초마다 퍼지는 위험 링 | `Planet_Magnetar` | ![magnetar](gimmicks/planets_magnetar.png) [화면](screenshots/T91-magnetar.png) [링 예고](screenshots/T91-magnetar-warn.png) |
 | 11 | 56~60 | 중력 렌즈 | 렌즈(타원) 안에서 우주선 그림만 고리 위 화살표만큼 옮겨 보임(경계 20px 보간). 물리·판정은 실제 자리. 결과 패널 궤적 점선은 모든 스테이지 공통(T107), 렌즈 "보였던 길" 금색 점선은 56·57만, 준비 예시 점선은 56만 | `GravLens` | (코드 그림) [비행](screenshots/T97-grav-lens-flight.png) [예시 점선](screenshots/T97-grav-lens-preview.png) [결과 궤적](screenshots/T97-grav-lens.png) |
+| 12 | 61~65 | 레이저 포대 (적) | 정해진 선(`aim_deg`·`reach`)을 4초마다 쏨: 1초 조준선 깜빡임 → 0.5초 빔, 빔(±10px)에 닿으면 실패 `LASER`. 포대 몸체도 충돌. 능력 무효 = 침묵, 보호막이 막음, 피날레 진입 뒤 멈춤 | `Turret_Laser` | ![turret_laser](gimmicks/space_turret_laser.png) [빔·예고](screenshots/T110a-turrets.png) |
+| 12 | 61~65 | 추진 봉인탄 (적) | 4초마다 0.5초 포구 반짝임 → 탄이 260px/s로 곧게 `reach`까지. 맞으면 탄이 사라지고 추진 1초 잠김(TGF 잠김 재사용, 길 위에서도). 능력 무효 = 침묵, 보호막 = 대신 깨짐 | `Turret_Shell` | ![turret_shell](gimmicks/space_turret_shell.png) [잠김](screenshots/T110a-seal-lock.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -43,10 +45,8 @@
 
 | 구간 | 기믹 | 한 줄 규칙 | 출처 |
 |---|---|---|---|
-| 61~65 | 레이저 포대 (적) | 정해진 선을 주기적으로 쏨(4초 주기, 0.5초 빔), 1초 전 조준선 깜빡임, 닿으면 실패. 능력 무효 = 포대 침묵 | ideas 10절, [T108 스펙](superpowers/specs/2026-12-12-stage61-80-ideas.md) |
 | 71~75 | 중력건 (적) | 정해진 선으로 행성에 탄, 그 행성 중력 ×1.5 또는 ×0.5가 3초(아이템과 곱). 탄은 우주선에 무해 | INBOX 2026-12-10, T108 스펙 |
 | 66~70 | 빙결탄 (적) | 맞으면 0.5초 그 자리에 멈춤(세계는 돎), 풀리면 같은 속도로 다시 감 — 서리 = 속도를 잃음, 빙결 = 시간을 잃음 | INBOX 2026-12-10, T108 스펙 |
-| 61~65 | 추진 봉인탄 (적) | 정해진 선으로 곧게 나는 탄, 맞으면 추진 1초 잠김(TGF 잠김 재사용) | INBOX 2026-12-10, T108 스펙 |
 | 76~80 | 기믹 설치탄 (적) | 착탄 자리(점선 원 + 아이콘 예고)에 자기장 영역·바람 띠·플라즈마 폭풍을 4초 설치(기본은 피함, 잘 쓰면 도움) | INBOX 2026-12-10, T108 스펙 |
 | 66~70 | 아군 급유선 | 5초마다 정해진 선으로 연료 캡슐(지급량 25%)을 쏨 | ideas 10절, T108 스펙 |
 | 71~75 | 구조 캡슐 | 행성 쪽으로 표류하는 아군에 닿으면 끌고(추진 가속 ×0.75) 함께 Goal로, 선택. 구조하면 다음 칸에서 아군이 레이저 셋째 발을 막고 탄 효과 절반 | ideas 10절, T108 스펙 |
