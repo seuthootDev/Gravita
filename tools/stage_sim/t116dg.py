@@ -202,6 +202,10 @@ def gen(rng):
     g_s = 30 + int(round((d0 - S.TU_BODY)/(S.SHELL_SPEED/60))) + int(rng.integers(-SOFF, SOFF + 1))
     lay['turret'].append(dict(p=[round(sp[0]), round(sp[1])], kind='shell', aim=round(float(np.degrees(ang)), 1), reach=round(reach), period=PER,
                               phase=round(float((g_s - js) % PER)/60, 4)))
+    # T116d: 마그네타를 둔 뒤 모든 포대 선을 모든 천체 몸체 + 12 밖으로 다시 확인(e2 캡슐 선이 마그네타 몸체를 지났음)
+    for t_ in lay['turret']:
+        a_ = np.radians(t_['aim']); p0 = np.asarray(t_['p'], float)
+        if not seg_clear(p0, p0 + np.array([np.cos(a_), np.sin(a_)])*t_['reach'], lay['planets'], margin=12): return None
     return lay
 
 

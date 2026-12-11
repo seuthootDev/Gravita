@@ -21,9 +21,9 @@ stage_id = "stage69"
 display_name = "Stage 69 — 비켜서 받는다"
 fuel_seconds = 0.75
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(253, 293, 426, 438)
+solution_thrust = PackedInt32Array(253, 293, 424, 436)
 launch_frame = 215
-star_solution_thrust = PackedInt32Array(253, 292, 423, 437)
+star_solution_thrust = PackedInt32Array(253, 292, 421, 435)
 star_launch_frame = 215
 item_solution_thrust = PackedInt32Array(238, 280)
 item_launch_frame = 215
@@ -48,11 +48,11 @@ position = Vector2(512, 500)
 script = ExtResource("4")
 
 [node name="Tanker" parent="." instance=ExtResource("8")]
-position = Vector2(653, 412)
-aim_deg = 157.7
-reach = 517.0
+position = Vector2(659, 343)
+aim_deg = 147.7
+reach = 420.0
 period_frames = 300
-phase_seconds = 4.7167
+phase_seconds = 4.9833
 
 [node name="TurretShell" parent="." instance=ExtResource("9")]
 position = Vector2(421, 587)

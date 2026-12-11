@@ -25,6 +25,9 @@ CANDS = {
     'e2': ({"fuel": 0.75, "ship": [334, 483], "v0": [198, 53], "planets": [{"cls": 1, "p": [350, 383]}, {"cls": 0, "p": [512, 500], "ab": "magnetar", "spin": -1, "phase": 0.2333}],
             "turret": [{"p": [653, 412], "kind": "tanker", "aim": 157.7, "reach": 517, "period": 300, "phase": 4.7167},
                        {"p": [421, 587], "kind": "shell", "aim": -142.0, "reach": 404, "period": 300, "phase": 4.9167}]}, (84, 420)),
+    'e3': ({"fuel": 0.75, "ship": [334, 483], "v0": [198, 53], "planets": [{"cls": 1, "p": [350, 383]}, {"cls": 0, "p": [512, 500], "ab": "magnetar", "spin": -1, "phase": 0.2333}],
+            "turret": [{"p": [659, 343], "kind": "tanker", "aim": 147.7, "reach": 420, "period": 300, "phase": 4.9833},
+                       {"p": [421, 587], "kind": "shell", "aim": -142.0, "reach": 404, "period": 300, "phase": 4.9167}]}, (84, 460)),
 }
 KEY = os.environ.get('KEY', 'a1'); lay0, G = CANDS[KEY]; LAY = dict(lay0, G=list(G), star=None)
 if os.environ.get('GX'): LAY['G'] = [int(os.environ['GX']), int(os.environ['GY'])]
