@@ -92,6 +92,8 @@ const LENS_GROUP := "grav_lens"
 var _lenses: Array = []
 ## 결과 궤적(T107, 모든 스테이지): 출발 뒤 결과까지 물리 프레임마다 실제 위치. 결과·실패 패널의 HUD ResultTrail이 그린다(보이기만).
 var flight_trail := PackedVector2Array()
+## flight_trail와 같은 길이: 그 점까지 오는 프레임에 연료가 탔으면 1(T107b, 결과 궤적 추진 구간 색).
+var flight_burn := PackedByteArray()
 ## 결과 패널에 렌즈 "보였던 길"(금색 점선)도 그린다 — 렌즈 튜토리얼(56·57)만 켠다(2026-12-11 사람 결정).
 @export var lens_result_paths := false
 var lens_frames := 0
@@ -260,6 +262,7 @@ func _physics_process(_delta: float) -> void:
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
 		flight_trail.append(ship.global_position)
+		flight_burn.append(1 if thrust_spans.size() > 0 and thrust_spans[-1].y == frame + 1 else 0)
 	_update_lens(launched)
 	frame += 1
 	sim_time = frame * DT
