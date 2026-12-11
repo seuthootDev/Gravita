@@ -134,3 +134,10 @@ if __name__ == '__main__' and sys.argv[1] == 'check':
     print('noinput %.4f base %.4f star %.4f' % (w.mean(), w[~got].mean(), w[got].mean()), 'bounces win min/med/max', q['bounces'][w].min(), int(np.median(q['bounces'][w])), q['bounces'][w].max(), 'b>=3 %.3f' % (q['bounces'][w] >= 3).mean())
     for nm, a, b in (('sol', 30, 138), ('star', 30, 133), ('idle', 0, 0), ('hold', 30, 2000), ('late', 150, 260), ('wait-hold', 198, 2000), ('l0', 0, 108)):
         r = S.run(lay, [a], [b], L=LF, maxf=3000); print(nm, I.NAMES[int(r['res'][0])], int(r['fr'][0]), bool(r['got'][0]), 'bounces', int(r['bounces'][0]), 'fuel', round(float(r['fuel'][0]), 2))
+
+if __name__ == '__main__' and sys.argv[1] == 'harness':
+    # 엔진 하네스 목록: 입력 없이(진입에서 추진 자름) 무작위 180 + 실패 20 → JSON [{a,b,res,fr}]
+    lay = fin_lay(); A, Bc, got, fr = R.noinput(); cn = S.run(lay, A, Bc, L=LF, maxf=LF+3000); rng = np.random.default_rng(0)
+    pick = list(rng.choice(np.where(cn['res'] != 0)[0], 180, replace=False)) + list(rng.choice(np.where((cn['res'] != 0) & (cn['res'] != 1))[0], 20, replace=False))
+    out = [dict(a=int(A[i]), b=int(Bc[i]), res=I.NAMES[int(cn['res'][i])], fr=int(cn['fr'][i]), star=bool(got[i])) for i in pick]
+    json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})

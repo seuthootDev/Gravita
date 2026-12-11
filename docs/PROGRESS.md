@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96t Stage 25 피날레 — 자기장 회전 방향 반대로 재고 빠르면 바꿈 (2026-12-11 INBOX 사람 리뷰, T96t~T96x를 T105보다 먼저)
+**다음 태스크:** T96s2 Stage 20 피날레 다시 — 이어 붙인 Z 홈통 대신 띄엄띄엄 짧은 판 + 화염·얼음 쌍 (2026-12-11 INBOX, T96r2와 같은 기준, ~87% 허용·80% 아래면 물음) → 그 뒤 T96t~T96x
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -138,6 +138,8 @@
 - [x] T96q. Stage 10 피날레 — 주황 웜홀에도 가짜 피날레 (주황 출구를 (866,413)으로 → 파랑 아래 나란히 주황 쌍 5개 → 새 블랙홀 (1512,608), 주황 입력 99.8%가 6번 다 타고 블랙홀, 새 WIN 0·끝없음 0, 옛 주황 출구를 거꾸로 타던 우연 WIN 4개 사라짐, 입력 없이 Goal 99.8%) — 2026-12-11
 - [x] T96r. Stage 15 피날레 — 핀볼처럼 (평행 통로 → 곡면 범퍼 11장(기본·별 두 타원이 가상 점광원을 모음) + V자 홈 판 2장, Goal (1274,411), 맵 1584, 입력 없이 Goal 96.8%(기본 97.9·별 88.0 — [T96i] 61% 해결), 해법 튕김 4번, 새 WIN 0·새 끝없음 0, 탈출 길 없음) — 2026-12-11
 - [x] T96s. Stage 20 피날레 — 일렬 홈통 대신 번개 굽이 (곧은 판 4장 홈통 → 3마디 Z 홈통(꺾임 70°×2, 폭 76.9, 판 8장) + S 화염·얼음 쌍 3개, Goal (1668,187), 맵 1848, 입력 없이 Goal 100%(110/110), 엔진 하네스 110/110, 새 WIN 0·새 끝없음 0, 열린 핀볼 상자는 쌍 중력 때문에 버림, 탈출 길 없음) — 2026-12-11
+- [x] T96r2. Stage 15 피날레 다시 — 띄엄띄엄 짧은 판 (INBOX 2026-12-11: 곡면 범퍼 벽 + V자 홈 → 프레넬 배치 짧은 판 5장 + 뒤 판 1장(판 사이 ≥ 74px, 길이 35~108), Goal (1206,289), 맵 1488, 입력 없이 Goal 93.6%(기본 95.0·별 83.0), 해법 튕김 4번, 새 WIN 0·새 끝없음 0, 엔진 하네스 199/200, 탈출 길 없음) — 2026-12-11
+- [ ] T96s2. Stage 20 피날레 다시 — 띄엄띄엄 짧은 판 + 화염·얼음 쌍 (INBOX 2026-12-11, T96s Z 홈통은 이어 붙인 관)
 - [ ] T96t. Stage 25 피날레 — 자기장 회전 방향 반대로 재고 빠르면 바꿈
 - [ ] T96u. Stage 30 피날레 — 단순하게(자기장 행성이 하는 일 재기)
 - [ ] T96v. Stage 35 피날레 — 지금 그대로 마감(T96n 닫기) + 맵 밖 0.5초만 고칠 수 있으면
@@ -147,17 +149,16 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96s(이번, 2026-12-11):** Stage 20 번개 홈통 피날레 — 결과·수치는 stage20.md "T96s" 절, 배치 `tools/stage_sim/t96s.py FIN`(탐색 `zig`·`refine`, 검사 `check`). 리플레이 1~60 + objects 모두 true.
-- **T96s에서 배운 것:** 홈통 Goal은 모든 벽에서 ≥ 38(아니면 벽 밖 길이 Goal 판정 44에 닿아 새 WIN). 탐색 평가는 씬에 넣을 반올림 값 그대로(`rkw`). 엔진과 어긋나는 길은 오래 헤매는 길 → 끝 열·피날레 길이를 벌점으로.
-- **T96t(다음):** Stage 25 — 자기장 쌍 회전 방향 반대로(위 −1·아래 +1) 시간·입력 없이 Goal 비율을 지금과 나란히 표로, 빠르고 기준 지키면 바꿈. 지금 배치는 stage25.md T96l 절.
-- **화면 확인:** 에디터에서 게임이 돌고 있으면(`is_playing`) 멈추지 말고 `scenes/tests/_tmp/shot.gd`(창 모드 Godot, `-- <stage> <프레임> <png> [star]`)로 PNG — 이번 바퀴에서 다시 만들었고 마감 때 지움(아래 헤드리스 리플레이처럼 다시 만든다).
-- **하네스 팁:** 엔진 대조는 `GameState.replay_mode = true` 뒤 `await _run(path, false, {"thrust": [a,b], "launch_frame": <스테이지 L>})` — `await` 빠지면 파스 에러로 아무것도 안 돈다(T96s). a·b는 시뮬과 같은 절대 프레임.
-- **T96v(35):** 사람이 지금 그대로 승인 — WIP(커밋 4a5cf89, stage35.md T96n 결과 절)를 완료로, 맵 밖 0.5초만 선택 수정.
-- **T96x 뒤:** 다음 = T105(사람이 8차를 열면 — 그 전에 상태 `DONE` + `loop/STOP`, T104 마감과 같게).
-- **61~ 스테이지 마감마다:** difficulty.md에 행 추가(연료 = 마감 리플레이 `fuel_left` — **남은 비율**이라 사용률 = 1 − 값). 10개마다 곡선 다시 그리기 + curve.py `units`에 단원 추가.
-- **헤드리스 리플레이:** `scenes/tests/_tmp/`(커밋 안 함) `q.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()` + `q.tscn` + `one.sh <id>`(Godot `--headless --fixed-fps 60 --path . res://scenes/tests/_tmp/q.tscn -- <id>` | grep REPLAY) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 + objects 약 1분 반).
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터·에디터가 띄운 게임 말고 남은 것을 `taskkill //F //PID`. 문서 그림 PNG 변환 = `cairosvg`.
-- **줄 끝:** docs/*.md는 대개 LF(일부 CRLF — 원래대로), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
+- **T96r2(이번, 2026-12-11):** Stage 15 띄엄띄엄 판 피날레 — 결과·수치는 stage15.md "T96r2" 절, 배치 `tools/stage_sim/t96r2.py fin_lay`(= `t96r2_best.json`, 탐색 `search <seed> <초> <시작 json>`, 검사 `check`, 하네스 목록 `harness`). 리플레이 1~60 + objects 모두 true.
+- **T96r2에서 배운 것(= T96s2 방법):** 프레넬 거울 — 진입 부채꼴(가상 점광원, T96r `waist`)을 각도 조각으로 나눠 조각마다 짧은 판 하나를 서로 다른 반지름에 두면 점광원 쪽에선 빈틈없고 화면에선 틈이 보인다. 판은 G'(Goal을 뒤 판에 비춘 상)을 겨냥 → 뒤 판이 Goal로. 겹침·길이는 벌점(소프트)으로 두어야 탐색이 움직인다. 기본·별 해법 WIN을 점수 조건에 넣는다(안 넣으면 기본 해법이 실패하는 배치가 뽑혔다).
+- **T96s2(다음):** Stage 20 — T96s Z 홈통(판 8장 이어 붙임)을 띄엄띄엄 짧은 판 4~7장 + 화염·얼음 쌍으로. 사람 결정: ~87% 허용, 80% 아래면 수치·스크린샷 적고 물음(③-9). T96s 기록: 쌍 사이 안장점(진입각 ±3°), 열린 핀볼 상자는 쌍 중력 때문에 버림 — stage20.md T96k·T96s 절. 진입이 웜홀 출구라 점광원이 하나일 수 있음(먼저 `waist`로 잰다).
+- **그 뒤:** T96t(25 자기장 회전 반대로) … T96x → T105(사람이 8차를 열면 — 그 전에 상태 `DONE` + `loop/STOP`, T104 마감과 같게). T96v(35)는 사람이 지금 그대로 승인 — WIP(4a5cf89)를 완료로, 맵 밖 0.5초만 선택 수정.
+- **화면 확인:** `scenes/tests/_tmp/shot.gd`(창 모드 Godot `--fixed-fps 60 --path . res://scenes/tests/_tmp/shot.tscn -- <stage> <프레임> <png 절대경로> [star]`): `GameState.replay_mode = true` 뒤 스테이지를 붙이고 frame까지 기다렸다 `get_viewport().get_texture().get_image().save_png`. 마감 때 지움 — 다시 만든다(15줄).
+- **하네스:** `_tmp/h.gd` = ReplayRunner 상속, `only_stage = "none"`, JSON 목록마다 `await _run(path, false, {"thrust": [a,b], "launch_frame": L})`. `await` 빠지면 파스 에러.
+- **헤드리스 리플레이:** `_tmp/q.gd`(`only_stage = 인자`, `hold_frames = 0`, `await super._ready(); get_tree().quit()`) + `one.sh <id>`(`--headless --fixed-fps 60 … | grep REPLAY | tail -3` — head로 자르면 objects의 DONE이 잘림) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 + objects 약 2분 20초).
+- **61~ 스테이지 마감마다:** difficulty.md에 행 추가(연료 = 마감 리플레이 `fuel_left` — 남은 비율). 10개마다 곡선 다시 그리기.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 문서 그림 PNG 변환 = `cairosvg`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
+- **줄 끝:** docs/*.md는 대개 LF(INBOX는 CRLF), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
 - Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
