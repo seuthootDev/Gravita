@@ -15,6 +15,10 @@ var _stage: Node
 var _fuel_bar: ProgressBar
 var _fuel_fill: StyleBoxFlat
 var _overlay: Control
+## T107 결과 패널 접기(V): 패널(가운데 상자)·어둡게 깐 막·접혔을 때 안내 줄.
+var _result_panel: Control
+var _result_dim: Control
+var _result_hint: Label
 ## T15d 수치: 연료 바 옆 "62% · 1.24초", 그 아래 "속도 214 · 비행 3.2초".
 var _fuel_num: Label
 var _info: Label
@@ -388,6 +392,11 @@ func _pick(world: Vector2) -> Node2D:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var vk := event as InputEventKey
+	if vk and vk.pressed and not vk.echo and vk.keycode == KEY_V and _result_panel != null and is_instance_valid(_result_panel):
+		_toggle_result_panel()
+		get_viewport().set_input_as_handled()
+		return
 	if not _items_on or _stage.launched or _stage.finished:
 		return
 	if event is InputEventMouseMotion:
@@ -620,28 +629,33 @@ func _open_panel(title: String, color: Color, sub := "") -> VBoxContainer:
 	_overlay = Control.new()
 	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_overlay)
+	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var dim := ColorRect.new()
 	dim.color = Color(C_INK, 0.45)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.add_child(dim)
-	# T97 중력 렌즈: 막 위·패널 아래에 실제 궤적(그림이 어긋났던 길과 함께).
-	# 패널은 렌즈(궤적이 갈라지는 곳)를 가리지 않게 렌즈 반대쪽 화면 40%로 비켜 둔다.
+	_result_dim = dim
+	# T107 결과 궤적(모든 스테이지): 막 위·패널 아래에 실제로 날아간 길(반투명 점선, 렌즈 튜토리얼은 보였던 길도).
+	# 패널은 궤적이 가장 적은 쪽(가운데·왼쪽 40%·오른쪽 40%)에 둔다. V로 패널을 접어 궤적만 본다.
 	var side := 0
 	var trail: Control = null
-	if _stage and _stage.get("lens_trail") != null and _stage.lens_trail.size() > 1:
-		trail = preload("res://scenes/ui/LensTrail.gd").new()
+	if _stage and _stage.get("flight_trail") != null and _stage.flight_trail.size() > 1:
+		trail = preload("res://scenes/ui/ResultTrail.gd").new()
 		trail.stage = _stage
 		_overlay.add_child(trail)
 		side = trail.panel_side()
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if side != 0:
 		center.anchor_left = 0.6 if side > 0 else 0.0
 		center.anchor_right = 1.0 if side > 0 else 0.4
 	_overlay.add_child(center)
+	_result_panel = center
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(380, 0)
-	if side != 0:
+	if trail != null:
 		trail.mask = pc
 	var sb := UiKit.panel_box(28)
 	sb.border_color = Color(1, 1, 1, 0.11)
@@ -665,6 +679,22 @@ func _open_panel(title: String, color: Color, sub := "") -> VBoxContainer:
 	return v
 
 
+## T107: 결과 패널을 접고 펴기. 접으면 막도 걷어 궤적만 보이고, 아래에 되돌리는 안내 한 줄.
+func _toggle_result_panel() -> void:
+	var show := not _result_panel.visible
+	_result_panel.visible = show
+	_result_dim.visible = show
+	if _result_hint == null:
+		_result_hint = _hud_label("V 결과 다시 보기", 15, C_HULL)
+		_result_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		_result_hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		_result_hint.position.y -= 40
+		_result_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_result_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_overlay.add_child(_result_hint)
+	_result_hint.visible = not show
+
+
 func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -673,6 +703,10 @@ func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
 	for b in buttons:
 		b.disabled = true
 		row.add_child(b)
+	var look := "V 궤적만 보기"
+	if _stage and _stage.get_node_or_null(StageCamera.NAME) != null:
+		look += "  ·  휠·드래그·방향키 둘러보기  ·  F 전체"
+	panel.add_child(_label(look, 13, UiKit.C_DIM, true))
 	# await 대신 시그널 연결: 0.4초 안에 R로 재시작해 HUD가 해제되면 연결이 끊겨 해제된 객체에서 재개하지 않는다.
 	get_tree().create_timer(BUTTON_ARM_DELAY).timeout.connect(_arm_buttons.bind(buttons))
 

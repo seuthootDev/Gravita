@@ -17,6 +17,7 @@ radius = 26.0
 [node name="Stage56" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage56"
+lens_result_paths = true
 display_name = "Stage 56 — 보이는 것보다 먼저"
 fuel_seconds = 0.9
 world_bounds = Rect2(0, 0, 1152, 648)

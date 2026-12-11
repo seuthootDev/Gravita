@@ -4,6 +4,7 @@ extends Camera2D
 ## 큰 맵 카메라(T48). StageBase가 world_bounds가 화면보다 클 때만 만든다(작은 맵은 우주선 Camera2D 그대로).
 ## 준비 단계: 전체 보기로 시작, 휠 확대·축소(전체 보기 배율 ~ 1.0), 드래그·방향키 이동, F 전체 보기.
 ## 출발: FOLLOW_BLEND_FRAMES 동안 배율 1.0 + 우주선 중심으로 옮겨 가고, 그 뒤 우주선을 따라간다.
+## 결과·실패(T107): RESULT_BLEND_FRAMES 동안 전체 보기로 물러나 결과 궤적 전체가 보이고, 그 뒤 준비 단계 둘러보기 입력이 다시 켜진다.
 ## 보이는 것만 바꾼다(시뮬·판정·리플레이 무관). 위치는 _physics_process와 입력 처리에서만 바꾼다.
 
 const NAME := "StageCamera"
@@ -14,6 +15,8 @@ const PAN_SPEED := 900.0
 const FOLLOW_BLEND_FRAMES := 30
 ## 옮겨 간 뒤 따라가기 부드러움(1/초).
 const FOLLOW_RATE := 8.0
+## 결과 뒤 전체 보기로 물러나는 시간(물리 프레임, 0.5초).
+const RESULT_BLEND_FRAMES := 30
 
 var stage: Node2D
 var bounds := Rect2()
@@ -22,6 +25,8 @@ var fit_zoom := 1.0
 var _follow_f := -1
 var _from_zoom := 1.0
 var _from_pos := Vector2.ZERO
+## 결과 뒤 지난 물리 프레임(-1 = 결과 전).
+var _result_f := -1
 
 
 func setup(s: Node2D) -> void:
@@ -39,6 +44,9 @@ func _ready() -> void:
 	fit_view()
 	if stage.has_signal("stage_launched"):
 		stage.stage_launched.connect(_on_launched)
+	if stage.has_signal("stage_cleared"):
+		stage.stage_cleared.connect(func(_s, _f): _on_result())
+		stage.stage_failed.connect(func(_r): _on_result())
 	# 전체 보기에서 맵 가장자리(= 맵 밖 판정 근처)가 보이도록 흐린 테두리를 세계에 그린다.
 	var edge := MapEdge.new()
 	edge.rect = bounds
@@ -80,7 +88,17 @@ func visible_rect() -> Rect2:
 
 
 func _can_look() -> bool:
-	return _follow_f < 0 and not GameState.replay_mode and not stage.get("finished")
+	if GameState.replay_mode:
+		return false
+	if _result_f >= 0:
+		return _result_f >= RESULT_BLEND_FRAMES
+	return _follow_f < 0 and not stage.get("finished")
+
+
+## 결과 패널이 볼 화면 변환(물러난 뒤의 전체 보기). 패널 자리를 궤적이 적은 쪽으로 고를 때 쓴다.
+func result_canvas_xform() -> Transform2D:
+	var c := clamp_center(bounds.get_center(), fit_zoom)
+	return Transform2D(Vector2(fit_zoom, 0), Vector2(0, fit_zoom), view_size() * 0.5 - c * fit_zoom)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -107,6 +125,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _result_f >= 0 and _result_f < RESULT_BLEND_FRAMES:
+		_result_f += 1
+		var t := smoothstep(0.0, 1.0, float(_result_f) / RESULT_BLEND_FRAMES)
+		var z := lerpf(_from_zoom, fit_zoom, t)
+		zoom = Vector2(z, z)
+		position = clamp_center(_from_pos.lerp(bounds.get_center(), t), z)
+		return
 	if _follow_f < 0:
 		if not _can_look():
 			return
@@ -126,6 +151,13 @@ func _physics_process(delta: float) -> void:
 		position = clamp_center(_from_pos.lerp(target, t), z)
 	else:
 		position = position.lerp(target, 1.0 - exp(-FOLLOW_RATE * delta))
+
+
+func _on_result() -> void:
+	_follow_f = -1
+	_result_f = 0
+	_from_zoom = zoom.x
+	_from_pos = position
 
 
 func _on_launched() -> void:

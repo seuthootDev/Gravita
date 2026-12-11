@@ -86,11 +86,14 @@ var heat := 0.0
 var _heat_on := false
 ## 출발 뒤 우주선이 가스 구름에 숨은 물리 프레임 수(T42, ReplayRunner OBJ 검사용. 시뮬 sim12 `cloud_f`).
 var cloud_frames := 0
-## 중력 렌즈(T97, GravLens.GROUP): 보이기만. 렌즈가 있을 때만 출발 뒤 실제 위치를 기록(결과 패널 궤적, HUD LensTrail)하고
+## 중력 렌즈(T97, GravLens.GROUP): 보이기만. 렌즈가 있을 때만 출발 뒤
 ## 그림이 어긋난 프레임(weight > 0)·다 어긋난 프레임(weight = 1)을 센다(ReplayRunner OBJ 검사용).
 const LENS_GROUP := "grav_lens"
 var _lenses: Array = []
-var lens_trail := PackedVector2Array()
+## 결과 궤적(T107, 모든 스테이지): 출발 뒤 결과까지 물리 프레임마다 실제 위치. 결과·실패 패널의 HUD ResultTrail이 그린다(보이기만).
+var flight_trail := PackedVector2Array()
+## 결과 패널에 렌즈 "보였던 길"(금색 점선)도 그린다 — 렌즈 튜토리얼(56·57)만 켠다(2026-12-11 사람 결정).
+@export var lens_result_paths := false
 var lens_frames := 0
 var lens_full_frames := 0
 ## 출발 뒤 붉은 요정 영역 안에 있던 물리 프레임 수(T58, 테스트용. 시뮬 sim14 `sprite_f`).
@@ -256,13 +259,14 @@ func _physics_process(_delta: float) -> void:
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
+		flight_trail.append(ship.global_position)
 	_update_lens(launched)
 	frame += 1
 	sim_time = frame * DT
 
 
 ## 중력 렌즈(T97): 우주선 그림만 렌즈 어긋남 합만큼 옮긴다(준비·비행·피날레, 결과 뒤엔 마지막 그림 그대로). 물리·판정과 무관.
-## count = 출발 뒤 평소 프레임이면 실제 위치를 lens_trail에 넣고 프레임을 센다.
+## count = 출발 뒤 평소 프레임이면 어긋난 프레임을 센다.
 func _update_lens(count: bool) -> void:
 	if _lenses.is_empty():
 		return
@@ -275,7 +279,6 @@ func _update_lens(count: bool) -> void:
 		w = maxf(w, lw)
 	ship.set_lens_offset(off)
 	if count:
-		lens_trail.append(pos)
 		if w > 0.0:
 			lens_frames += 1
 		if w >= 1.0:
