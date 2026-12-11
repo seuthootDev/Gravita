@@ -39,3 +39,14 @@ if __name__ == '__main__':
     if m == 'sol':
         for nm, T in K.SOL:
             o = K.run(L(), np.array([T]), maxf=4000); print(nm, K.NAMES.get(int(o['res'][0])), int(o['fr'][0]), bool(o['got'][0]), 'fuel %.2f' % o['fuel'][0], 'charge_f', int(o['charge_f'][0]))
+    if m == 'harness':  # 엔진 하네스 JSON: 입력 없는 진입 n줄 + 굽이에서 밀기 8줄(연료는 길 위 정거장이 채움)
+        import json
+        l = L(); g, sw, sn, cn, q, C = goal(l)
+        idx = np.random.default_rng(0).choice(len(C), int(sys.argv[3]), replace=False)
+        out = [dict(L=int(C[i][0]), thrust=[int(C[i][0] + C[i][1]), int(C[i][0] + C[i][2])], res=K.NAMES.get(int(q['res'][i])), fr=int(q['fr'][i]), star=bool(q['got'][i])) for i in sorted(idx)]
+        ex = K.run(l, C, maxf=4000)['exit_f']
+        for i, (a, n) in zip(idx[:8], ((0, 12), (12, 12), (24, 18), (-8, 30), (40, 30), (60, 6), (100, 30), (16, 3))):
+            o = K.S.run(l, C[i:i+1, 1], C[i:i+1, 2], A3=ex[i:i+1] + a, B3=ex[i:i+1] + a + n, shift=C[i:i+1, 0], maxf=4000)
+            out.append(dict(L=int(C[i][0]), thrust=[int(C[i][0] + C[i][1]), int(C[i][0] + C[i][2]), int(C[i][0] + ex[i] + a), int(C[i][0] + ex[i] + a + n)],
+                            res=K.NAMES.get(int(o['res'][0])), fr=int(o['fr'][0]), star=bool(o['got'][0]), esc=[a, n]))
+        json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})
