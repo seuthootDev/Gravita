@@ -20,7 +20,7 @@ CANDS = {
                        {"p": [789, 575], "kind": "laser", "aim": -89.9, "reach": 293, "period": 240, "phase": 0.5}]}, (1044, 228)),
     'c1': ({"fuel": 1.0, "ship": [550, 129], "v0": [-101, 136], "planets": [{"cls": 1, "p": [691, 246]}, {"cls": 0, "p": [925, 245], "ab": "ice"}],
             "turret": [{"p": [698, 518], "kind": "freeze", "aim": -123.8, "reach": 451, "period": 240, "phase": 2.0667},
-                       {"p": [336, 188], "kind": "laser", "aim": 13.2, "reach": 326, "period": 240, "phase": 1.1}]}, (1020, 84)),
+                       {"p": [336, 188], "kind": "laser", "aim": 13.2, "reach": 280, "period": 240, "phase": 1.1}]}, (1020, 84)),
 }
 KEY = os.environ.get('KEY', 'c1'); lay0, G = CANDS[KEY]; LAY = dict(lay0, G=list(G), star=None)
 if os.environ.get('LAS'): LAY['turret'] = [LAY['turret'][0], dict(LAY['turret'][1], **json.loads(os.environ['LAS']))]

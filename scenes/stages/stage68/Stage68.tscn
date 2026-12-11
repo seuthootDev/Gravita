@@ -55,7 +55,7 @@ phase_seconds = 2.0667
 [node name="TurretLaser" parent="." instance=ExtResource("9")]
 position = Vector2(336, 188)
 aim_deg = 13.2
-reach = 326.0
+reach = 280.0
 period_frames = 240
 phase_seconds = 1.1
 
