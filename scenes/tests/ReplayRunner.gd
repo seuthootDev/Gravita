@@ -175,6 +175,19 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "steam_cancel", "scene": "T96j_Steam.tscn", "expect": "WIN", "frames": 283, "steamf": 13},
 	{"name": "steam_ice_off", "scene": "T96j_Steam.tscn", "ability_off": "IcePlanet", "expect": "WIN", "frames": 283, "steamf": 0},
 	{"name": "steam_fire_off", "scene": "T96j_Steam.tscn", "ability_off": "Planet", "expect": "FAIL(TIMEOUT)", "frames": 7200, "steamf": 0},
+	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
+	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
+	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.
+	{"name": "laser_off_pass", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "expect": "WIN", "frames": 257},
+	{"name": "laser_on_fail", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "launch_frame": 0, "expect": "FAIL(LASER)", "frames": 86},
+	{"name": "laser_shield", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "launch_frame": 0, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 197},
+	{"name": "laser_ability_off", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "launch_frame": 0, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 197},
+	{"name": "laser_body_hit", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "props": {"Turret": {"position": Vector2(500, 330)}}, "expect": "FAIL(HAZARD)", "frames": 140},
+	{"name": "laser_finale_stops", "scene": "T110a_Laser.tscn", "launch_frame": 0, "expect": "WIN", "frames": 197, "arrived": true},
+	{"name": "shell_hit_lock", "scene": "T110a_Shell.tscn", "launch_frame": 0, "expect": "WIN", "frames": 178, "locked": 60, "seals": 1},
+	{"name": "shell_dodge", "scene": "T110a_Shell.tscn", "launch_frame": 100, "thrust": [100, 500], "expect": "WIN", "frames": 264, "locked": 0, "seals": 0},
+	{"name": "shell_shield", "scene": "T110a_Shell.tscn", "launch_frame": 0, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 164, "locked": 0, "seals": 0},
+	{"name": "shell_ability_off", "scene": "T110a_Shell.tscn", "launch_frame": 0, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 164, "locked": 0, "seals": 0},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -271,7 +284,7 @@ func _ready() -> void:
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"], ["seals", "seals"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
@@ -308,7 +321,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -335,6 +348,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.lens = stage.get("lens_frames")
 	result.lensfull = stage.get("lens_full_frames")
 	result.steam = stage.get("steam_frames")
+	result.seals = stage.get("seal_hits")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

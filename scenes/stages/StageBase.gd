@@ -32,7 +32,10 @@ const FUEL_BOOST := 1.5
 ## 보호막이 막는 실패 사유. 블랙홀·맵 밖·과열은 막지 않는다(설계 1절).
 ## T58: 태양 코로나(CORONA)·플라즈마 폭풍(STORM)도 막는다.
 ## T80: 자이언트 제트 빔(JET)도 막는다(TGF 잠김은 실패가 아니라 막을 것이 없다).
-const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET", "SGR"]
+## T110a: 레이저 포대 빔(LASER)도 막는다. 포대 몸체는 HAZARD.
+const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET", "SGR", "LASER"]
+## 적 포대 그룹(T110a, Turret.gd): 봉인탄 = _apply_shells(프레임 시작 위치), 레이저·몸체 = _apply_hazards.
+const TURRET_GROUP := "turret"
 ## 태양 그룹(T58, Sun.GROUP). _apply_hazards()가 코로나 겹침을 본다.
 const SUN_GROUP := "sun"
 ## 보호막이 깨진 뒤, 막는 위험물과 마지막으로 겹친 프레임에서 이만큼(0.5초) 더 무적(통과 방식). 시뮬 sim13 SHIELD_GRACE.
@@ -111,6 +114,8 @@ var jet_frames := 0
 ## TGF 추진 잠김(T80): frame < tgf_lock_until 이면 추진 무시. 잠긴 물리 프레임 수(테스트용, 시뮬 sim19 `lock_f`).
 var tgf_lock_until := -1
 var tgf_locked_frames := 0
+## T110a 봉인탄에 맞아 잠긴 횟수(보호막이 막은 것 제외, 테스트용. 시뮬 sim28 `seal_n`).
+var seal_hits := 0
 ## T91: 마그네타 영역 안 프레임 수(마그네타마다 셈, 시뮬 sim20 mgr_f, 테스트용).
 var mgr_frames := 0
 ## 출발 뒤 서리·열 상쇄(T96j) 프레임 수(테스트용. 시뮬 sim25 `steam_f`).
@@ -221,6 +226,8 @@ func _physics_process(_delta: float) -> void:
 		# T80 TGF: 프레임 시작 위치로 섬광 판정 → 잠긴 동안 추진 무시(연료도 안 씀). 길 위 프레임은 판정하지 않는다.
 		if not was_riding:
 			_apply_tgf(frame_pos)
+		# T110a 봉인탄: 같은 자리(프레임 시작 위치), 길 위에서도 맞는다. 잠김은 TGF와 같은 변수·그림.
+		_apply_shells(frame_pos)
 		if frame < tgf_lock_until:
 			tgf_locked_frames += 1
 			thrust = false
@@ -418,6 +425,23 @@ func _apply_tgf(pos: Vector2) -> void:
 			tgf_lock_until = frame + BodyClass.TGF_LOCK_F
 
 
+## 추진 봉인탄(T110a): 프레임 시작 위치가 탄에 닿으면 그 탄이 사라지고 SEAL_LOCK_F 잠김(보호막 READY면 대신 깨짐). 피날레 중엔 쏘지 않는다.
+## 시뮬 sim28과 같은 식.
+func _apply_shells(pos: Vector2) -> void:
+	if finale_active:
+		return
+	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
+		if t.is_shell() and t.shell_hits(pos, frame):
+			if shield_state == Shield.READY:
+				shield_state = Shield.BROKEN
+				shield_break_frame = frame
+				_shield_last_in = frame
+				ship.show_shield(shield_state, frame, shield_break_frame)
+			else:
+				tgf_lock_until = frame + BodyClass.SEAL_LOCK_F
+				seal_hits += 1
+
+
 ## 전파 돌풍(T76a): 이번 프레임에 파면이 지난 FRB 행성마다 바깥쪽 FRB_PUSH를 가속(÷DT)으로 바꿔 더한다 → 적분에서
 ## 속도 += push, 속도 상한 그대로. 연료 안 씀, 중력 아이템 배율 밖(능력 무효면 frb_push가 0). 시뮬 sim18과 같은 식.
 func _frb_accel(prev: Vector2, pos: Vector2) -> Vector2:
@@ -445,6 +469,13 @@ func _apply_hazards() -> void:
 			return
 		if p.is_magnetar() and p.sgr_hits(_frame_pos, ship.global_position, frame):  # T91 SGR 링
 			game_over("SGR")
+			return
+	for t in get_tree().get_nodes_in_group(TURRET_GROUP):  # T110a 포대 몸체(HAZARD) + 레이저 빔(LASER, 피날레 중엔 안 쏨)
+		if t.body_hits(ship):
+			game_over("HAZARD")
+			return
+		if not finale_active and t.is_laser() and t.laser_hits(ship.global_position, frame):
+			game_over("LASER")
 			return
 
 
@@ -578,6 +609,9 @@ func _update_shield() -> void:
 			if p.is_giant() and p.giant_hits(ship.global_position, frame):
 				_shield_last_in = frame
 			if p.is_magnetar() and p.sgr_hits(_frame_pos, ship.global_position, frame):
+				_shield_last_in = frame
+		for t in get_tree().get_nodes_in_group(TURRET_GROUP):
+			if t.body_hits(ship) or (not finale_active and t.is_laser() and t.laser_hits(ship.global_position, frame)):
 				_shield_last_in = frame
 		if frame - _shield_last_in > SHIELD_GRACE:
 			shield_state = Shield.SPENT

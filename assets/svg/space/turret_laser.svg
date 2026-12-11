@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: turret_laser, 64x64, 원점=중심, 몸체 반경 R=18(육각 받침 꼭짓점), 포신 +X(오른쪽). 빔·예고는 코드(Turret._draw) -->
+<path d="M14 32 L23 16.4 L41 16.4 L50 32 L41 47.6 L23 47.6 Z" fill="#2A3142" stroke="#7A86A0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M50 32 L41 47.6 L23 47.6 L30 38 Z" fill="#0B1020" fill-opacity="0.4"/>
+<rect x="34" y="28.5" width="23" height="7" rx="2" fill="#4A5468" stroke="#9AA6BE" stroke-width="1.5"/>
+<rect x="55" y="27" width="5" height="10" rx="1.5" fill="#FF4D6D"/>
+<circle cx="32" cy="32" r="9.5" fill="#3E4860" stroke="#9AA6BE" stroke-width="1.5"/>
+<circle cx="32" cy="32" r="6.5" fill="#FF4D6D" fill-opacity="0.25"/>
+<circle cx="32" cy="32" r="3.8" fill="#FF4D6D"/>
+<path d="M25.5 29 A7.5 7.5 0 0 1 31 24.6" fill="none" stroke="#D8DEE9" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>

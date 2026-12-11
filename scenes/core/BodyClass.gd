@@ -127,6 +127,21 @@ const SGR_STEP := 5.0
 const SGR_HALF_W := 8.0
 const SGR_WARN_F := 60
 
+## 적 포대(T110a, Turret.gd: 레이저·추진 봉인탄). 시뮬 tools/stage_sim/sim28.py 상단과 같아야 한다. 중력 없음.
+## 나이 g = posmod(frame + round(phase·60), period). 몸체 = 선체 캡슐 축 거리 < TURRET_BODY × HITBOX_SCALE + 선체 반지름 → HAZARD.
+## 레이저: g < LASER_WARN_F 예고, LASER_WARN_F ≤ g < + LASER_ON_F 발사. 빔 = 축 거리 TURRET_BODY ≤ along < reach, |옆| < LASER_HALF_W(우주선 중심) → LASER.
+## 봉인탄: g = SHELL_WARN_F에 발사, SHELL_SPEED로 곧게, 포대 중심에서 거리 ≤ reach 동안 산다. 프레임 시작 위치와 중심 거리 < SHELL_HIT면
+## 추진 SEAL_LOCK_F 프레임 잠김(TGF 잠김과 같은 변수·그림).
+const TURRET_BODY := 18.0
+const TURRET_PERIOD_F := 240
+const LASER_WARN_F := 60
+const LASER_ON_F := 30
+const LASER_HALF_W := 10.0
+const SHELL_WARN_F := 30
+const SHELL_SPEED := 260.0
+const SHELL_HIT := 14.0
+const SEAL_LOCK_F := 60
+
 ## 피날레 구간(T85, 보이기 전용 자동 비행 — 시뮬에 없음). 진입 = 우주선 중심 거리 < FinaleZone.radius.
 ## 진입 속력에서 FINALE_SPEED까지 FINALE_ACCEL로 올리며 경로를 따라 Goal로, 도착 뒤 FINALE_HOLD 프레임 섬광 → 결과 패널.
 const FINALE_SPEED := 720.0

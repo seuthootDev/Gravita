@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/space_objects/Turret.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_laser.svg" id="2"]
+
+[node name="Turret_Laser" type="Node2D"]
+script = ExtResource("1")
+kind = 0
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2")

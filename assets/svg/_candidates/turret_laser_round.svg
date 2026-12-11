@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: turret_laser 후보 B(둥근 돔), 64x64, 원점=중심, 몸체 반경 R=18, 포신 +X -->
+<defs><radialGradient id="g" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#5A6680"/><stop offset="1" stop-color="#1A1F2C"/></radialGradient></defs>
+<rect x="30" y="28.5" width="28" height="7" rx="2" fill="#4A5468" stroke="#9AA6BE" stroke-width="1.5"/>
+<rect x="55" y="27" width="5" height="10" rx="1.5" fill="#FF4D6D"/>
+<circle cx="32" cy="32" r="17" fill="url(#g)" stroke="#FF4D6D" stroke-width="2"/>
+<circle cx="32" cy="32" r="5" fill="#FF4D6D"/>
+</svg>
