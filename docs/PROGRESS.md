@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T115 Stage 65 — 단원 12 마무리(큰 맵) + 피날레 (포대 둘이 지키는 은하수 길 → 충전 정거장 → 피날레(계속 가속: 바람 띠 + 블루 제트), 스펙 3절 65줄, 판단 ① 길 타는 때 ② 급유 뒤 밀기 ③ 빔 문 박자, 지름길 = 포대 능력 무효 또는 행성 제거, 보상 = 무효 1·약화 1·강화 1)
+**다음 태스크:** T110b 빙결탄 + 아군 급유선 (66~70용) 🔍 — T110a와 같은 방식(스펙 1·2절): 빙결 = 30f 그 자리 멈춤(세계는 돎), 급유 캡슐 = 지급량 25%, sim(sim29) 반영 + 엔진 프레임 일치, 테스트 씬, 새 SVG 추천안 적용 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨"
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -159,7 +159,7 @@
 - [x] T112. Stage 62 — 잠김 사이로 (행성 M에 휘어 TGF S 곁을 지나는 길을 봉인탄 길이 가로지름, 포대 주기 240 = TGF, 출발 창 115(나쁜 L = 탄 65~100·섬광 180~185), A 24~88이 박자 따라 앞쪽·뒤쪽으로 줄어듦, 길이 = 하한만(꾹 WIN), 별 = 기다렸다 더 길게(0.32), 지름길 없음, 리플레이 1~62 + objects 그대로) — 2026-12-12
 - [x] T113. Stage 63 — 잠겨도 바람이 민다 (행성 M에 휘어 바람 띠에 실려 레이저 빔 문을 지나는 길을 봉인탄이 가로지름, 포대 둘 주기 240, 출발 창 100(나쁜 L = 탄 105~155·빔 225~0), 일찍(A 12~32) 밀어 두면 탄에 잠겨도 띠가 실어 감, 별 = 더 일찍 짧게, 지름길 = 봉인 포대 능력 무효(창 220), 리플레이 1~63 + objects 그대로) — 2026-12-12
 - [x] T114. Stage 64 — 떼는 순간이 튕길 각 (행성 M에 휘어 자기장 행성 S 영역을 스친 뒤 반사판에 튕겨 행성 M 아래로 감아 Goal, 레이저 빔 한 줄이 튕기기 전·뒤 길을 둘 다 가로지름(나쁜 L 두 덩이), 출발 창 140, A 42~76 · 손 뗄 때가 튕길 각, 기본 80% · 별 = 늦게 A ≥ 60 짧게, 지름길 = 자기장 행성 약화 → 방치 WIN, 리플레이 1~64 + objects 그대로) — 2026-12-12
-- [ ] T115. Stage 65 (T108 스펙 3절 표, 65 = 마무리 + 피날레)
+- [x] T115. Stage 65 — 채우자마자 민다 (큰 맵 2350×900: 은하수 길을 레이저 빔이 가로지르고(같은 줄이 문 앞도 가로지름) → 정거장으로 봉인탄이 날아듦 → 급유 바로 뒤 밀어 행성 M을 넘어 문, 연료 0.75, 출발 창 100(L 90~185), 기본 83% · 별 = 더 밀어 높게 돎(0.27), 지름길 = 레이저 능력 무효(창 240), 피날레 = Stage 50 블루 제트 무대 평행 이동 + 바람 띠, 입력 없이 Goal 100%·새 WIN 0, 보상 무효 1·약화 1·강화 1, 리플레이 1~65 + objects 그대로) — 2026-12-12
 - [ ] T110b. 빙결탄 + 아군 급유선 (66~70용) 🔍
 - [ ] T116a–e. Stage 66–70 (70 = 단원 마무리 + 피날레)
 - [ ] T117. 70 중간 마감 QA 🔍 — **STOP 없음**, T117b로
@@ -172,15 +172,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T114 Stage 64 "떼는 순간이 튕길 각" = 행성 M + 자기장 행성 S + `Reflector` + `TurretLaser`(주기 240). 문서 `docs/stages/stage64.md`, 탐색 `tools/stage_sim/t114g.py`(env `LASER=two` = 빔이 튕기기 전·뒤 길을 둘 다 가로지름 + 변형 `m<seed>`)·`t114c.py`(표)·`t114s.py`(row·hold·star·sol, env `PITEM="<행성>:<아이템>"`).
-- **다음 T115(Stage 65 단원 12 마무리, 큰 맵 + 피날레):** 스펙 3절 65줄(포대 둘이 지키는 은하수 길 → 정거장 → 피날레 계속 가속(바람 띠 + 블루 제트)). 피날레 = 진짜 물리(PLAN "피날레 기준", ARCHITECTURE 피날레 절, sim28의 `lay['fin']`), 포대는 `finale_active`면 멈춤. 구간 연결 설계(구간표). 보상 = 무효 1·약화 1·강화 1(`UNIT_REWARDS`). 참고 = 55·60 문서(피날레)·T96d·T96e 도구.
-- **탐색 교훈(T114):** 레이저 하나로 출발 창을 200 아래로 줄이려면 빔이 길을 **두 번** 끊어야 한다(빔 켜짐 30f뿐 — 한 번이면 창 ≥ 200). 생성 후 연료를 줄여 기본 연료 70~95%에 맞춘다(연료는 N 상한만 바꿈).
-- **탐색 주의:** 24px 칸 원판 판정은 정밀 표와 어긋남 → `hits` 정밀 재검을 꼭 둔다. 판정 N 격자는 `NST` 3 이하. 포대·제트 위상은 L마다 `t112g.at_L`(sim28 `shift`는 SGR·지자기만).
-- **엔진 확인:** 64 엔진 = 시뮬(WIN = L + fr, LASER = L + fr − 1). 임의 입력 확인은 임시 ReplayRunner 자식에서 `_ready` 첫 줄 `GameState.replay_mode = true`.
-- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다(원본 `progress.before-T105.cfg`). T114는 리플레이 모드만 써서 안 건드림.
-- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0` + `_ready`에서 `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분. `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate·add_child → `stage.frame >= N`까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game, max_resolution 0)`(첫 호출은 시간 초과일 수 있음, 한 번 더).
-- **사람 확인 거리:** T114 길이 띠가 좁음(늦은 A 1~3프레임)·판 끝이 자기장 고리 안에 그려짐. T113 별이 띠 모서리·꾹 WIN(A ≥ 25). T112 포대가 TGF 고리 안·꾹 WIN. T111 늦은 A 꾹 WIN. T110a 포대 몸체(ASSETS 대기), 빔 굵기, 봉인탄 색. T109 단원 이름·별자리. T107 패널 자리, T107b 주황 굵기.
+- **이번(2026-12-12):** T115 Stage 65 "채우자마자 민다" = 은하수 길 + 충전 정거장 + `TurretLaser`(길 끝·문 앞 두 번 가로지름) + `TurretShell`(정거장으로) + 행성 M Gas, 피날레 = Stage 50 무대(−18,+454) + `FinWind`. 문서 `docs/stages/stage65.md`, 탐색 `tools/stage_sim/t115*.py`(배치 `t115_c.json`, 전체 `t115_full.json`).
+- **다음 T110b(빙결탄 + 아군 급유선):** T110a 방식 그대로 — `Turret.gd` 종류 더하기(빙결 = 30f 제자리 멈춤, 세계는 돎) + 급유선(캡슐 = 지급량 25%), sim28 → **sim29**(포대 없으면 sim28과 비트까지 같게, `t110a.py eq` 틀), 엔진 프레임 일치, 테스트 씬·OBJECT_TESTS, SVG 추천안 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨". 리플레이 1~65 + objects 그대로.
+- **탐색 교훈(T115):** 큰 맵은 ① 포대 없이 행성 × 문 칸 덮음(`t115g`) ② 포대를 "길 점·문 앞 점 잇는 선"·"정거장 뒤 점을 무작위 각"으로 무작위(`t115s`, 0.7초/개) ③ 피날레는 검증된 무대를 평행 이동(`t115f chk` = 퍼즐 WIN → Goal 비율·새 WIN). 은하수 길은 탑승 때 방향을 정하므로 진입 상태는 속력만 다르다 → 옛 무대 재사용이 잘 먹힘. 바람 띠 기울기 −20°는 0%(민감).
+- **탐색 주의:** 출발 L은 실제 출발 프레임(포대 나이 = 절대 프레임 + 위상) — `t115x.tab`이 L마다 `run(..., L=l)`. 급유 프레임은 L·N1마다 `chf`로 다시 구함.
+- **엔진 확인:** 65 엔진 = 시뮬(WIN = fr, LASER = fr − 1). 임의 입력 확인은 임시 ReplayRunner 자식에서 `_ready` 첫 줄 `GameState.replay_mode = true`.
+- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다(원본 `progress.before-T105.cfg`). T115는 리플레이 모드만 써서 안 건드림. **65 클리어 → 보상·단원 13 흐름은 FlowRunner로 안 돌렸다(T117에서).**
+- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0` + `_ready`에서 `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3~5분. `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate·add_child → `stage.frame >= N`까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game, max_resolution 0)`(첫 호출은 시간 초과·검은 화면·준비 화면일 수 있음, 한두 번 더).
+- **사람 확인 거리:** T115 기믹 5(행성 M 포함)·피날레 약 8초·봉인탄 길이 정거장과 겹쳐 그려짐. T114 길이 띠 좁음·판 끝이 자기장 고리 안. T113 별이 띠 모서리·꾹 WIN. T112 포대가 TGF 고리 안·꾹 WIN. T111 늦은 A 꾹 WIN. T110a 포대 몸체(ASSETS 대기), 빔 굵기, 봉인탄 색. T109 단원 이름·별자리. T107 패널 자리, T107b 주황 굵기.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
 - **에디터 로그 옛 에러 2줄**(`scenes/tests/_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러)은 무관 — 게임 실행은 정상.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
@@ -199,6 +199,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T115] Stage 65 기믹 수가 행성 M까지 세면 5(61~90 기준 3~4, 스펙 3절은 4로 셈). 피날레가 약 8초(Stage 50 무대 그대로)로 길다. 봉인탄 길이 정거장 위를 지나 그림이 겹친다. 65 클리어 → 보상(무효·약화·강화)·단원 13 첫 페이지 흐름은 FlowRunner로 안 돌림. 피날레 중 밀어 벗어나는 길(수집품 자리 후보)은 안 잼. T117 사람 확인 목록에 "65 급유 바로 뒤 밀기가 읽히는지 · 레이저 한 줄이 길과 문 앞을 둘 다 막는 게 보이는지".
 - [T114] Stage 64 길이 띠가 좁다(A 46 → 6프레임, A ≥ 64 → 1프레임 안팎, 별 길 A 62 → 3프레임). 꾹은 A 40~43에서만 WIN. 방치는 몇 바퀴(약 19초) 돈 뒤 빔에 맞아 실패. 판 위 끝이 자기장 영역 고리 안에 그려짐(그림만). T117 사람 확인 목록에 "64 손 뗄 때가 튕길 각이 읽히는지 · 길이 띠가 너무 좁지 않은지".
 - [T113] Stage 63 판단 ②가 출발 직후(A 12~32 = 0.2~0.53초)라 빠르고, A ≥ 25면 꾹도 WIN(길이 판단 약함). 바람 띠는 "밀고 난 뒤 실어 줌"이라 띠 안에서 미는 판단은 없다. 별이 띠 모서리에 붙어 보인다(그림만). T117 사람 확인 목록에 "63 일찍 밀어 두면 잠겨도 된다가 읽히는지".
 - [T112] Stage 62 판단 ③(길이)은 하한만 있어 A 띠 안에서 꾹도 WIN(52·53·55·59·61과 같은 약점). 길이 상한을 요구한 탐색(`HOLD=0.5`) 후보는 톡 바늘 WIN 혼돈뿐이었다. 봉인탄 포대가 TGF 고리(r 130) 안에 그려져 겹쳐 보인다(그림만). T117 사람 확인 목록에 "62 탄이 지나간 뒤/오기 전에 민다가 읽히는지 · 섬광 고리와 탄 길이 함께 보이는지 · 꾹이 너무 쉬운지".
