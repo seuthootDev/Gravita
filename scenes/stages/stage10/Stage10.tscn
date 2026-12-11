@@ -54,15 +54,15 @@ b_path = NodePath("../BlueOut")
 [node name="AmberIn" parent="." instance=ExtResource("4w")]
 position = Vector2(627, 423)
 partner_path = NodePath("../AmberOut")
-arrival_offset = Vector2(-6, 29)
+arrival_offset = Vector2(0, 30)
 
 [node name="Sprite2D" parent="AmberIn" index="0"]
 texture = ExtResource("4a")
 
 [node name="AmberOut" parent="." instance=ExtResource("4w")]
-position = Vector2(180, 440)
+position = Vector2(866, 413)
 partner_path = NodePath("../AmberIn")
-arrival_offset = Vector2(-6, 29)
+arrival_offset = Vector2(0, 30)
 
 [node name="Sprite2D" parent="AmberOut" index="0"]
 texture = ExtResource("4a")
@@ -150,6 +150,119 @@ arrival_offset = Vector2(25, 15)
 script = ExtResource("4l")
 a_path = NodePath("../FinIn5")
 b_path = NodePath("../FinOut5")
+
+[node name="FakeIn1" parent="." instance=ExtResource("4w")]
+position = Vector2(866, 523)
+partner_path = NodePath("../FakeOut1")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeIn1" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeOut1" parent="." instance=ExtResource("4w")]
+position = Vector2(995, 468)
+partner_path = NodePath("../FakeIn1")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeOut1" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeLink1" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FakeIn1")
+b_path = NodePath("../FakeOut1")
+pair_style = 1
+
+[node name="FakeIn2" parent="." instance=ExtResource("4w")]
+position = Vector2(995, 578)
+partner_path = NodePath("../FakeOut2")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeIn2" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeOut2" parent="." instance=ExtResource("4w")]
+position = Vector2(1083, 429)
+partner_path = NodePath("../FakeIn2")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeOut2" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeLink2" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FakeIn2")
+b_path = NodePath("../FakeOut2")
+pair_style = 1
+
+[node name="FakeIn3" parent="." instance=ExtResource("4w")]
+position = Vector2(1083, 539)
+partner_path = NodePath("../FakeOut3")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeIn3" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeOut3" parent="." instance=ExtResource("4w")]
+position = Vector2(1184, 495)
+partner_path = NodePath("../FakeIn3")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeOut3" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeLink3" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FakeIn3")
+b_path = NodePath("../FakeOut3")
+pair_style = 1
+
+[node name="FakeIn4" parent="." instance=ExtResource("4w")]
+position = Vector2(1184, 605)
+partner_path = NodePath("../FakeOut4")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeIn4" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeOut4" parent="." instance=ExtResource("4w")]
+position = Vector2(1295, 468)
+partner_path = NodePath("../FakeIn4")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeOut4" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeLink4" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FakeIn4")
+b_path = NodePath("../FakeOut4")
+pair_style = 1
+
+[node name="FakeIn5" parent="." instance=ExtResource("4w")]
+position = Vector2(1295, 578)
+partner_path = NodePath("../FakeOut5")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeIn5" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeOut5" parent="." instance=ExtResource("4w")]
+position = Vector2(1443, 498)
+partner_path = NodePath("../FakeIn5")
+arrival_offset = Vector2(0, 30)
+
+[node name="Sprite2D" parent="FakeOut5" index="0"]
+texture = ExtResource("4a")
+
+[node name="FakeLink5" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../FakeIn5")
+b_path = NodePath("../FakeOut5")
+pair_style = 1
+
+[node name="FakeBlackHole" parent="." instance=ExtResource("7")]
+position = Vector2(1512, 608)
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(836, 179)
