@@ -237,8 +237,3 @@ if __name__ == '__main__' and sys.argv[1] == 'check':
     for nm, a, b in (('base', 39, 87), ('star', 41, 88), ('idle', 0, 0), ('early hold', 30, 84), ('short', 40, 70), ('late', 50, 104), ('hold', 40, 94)):
         r = S.run(lay, [a], [b], L=LF, maxf=4000)
         print(nm, NAMES[int(r['res'][0])], int(r['fr'][0]), bool(r['got'][0]), 'steam', int(r['steam_f'][0]), 'bounces', int(r['bounces'][0]), 'warp', int(r['warped'][0]), 'fuel %.2f' % r['fuel'][0])
-    # 출구 자리 흔들기(±20): 새 WIN이 이웃에서도 0인지
-    import itertools
-    for dx, dy in itertools.product((-3, 0, 3), (-3, 0, 3)):
-        l2 = zig(**dict(FIN, X=(FIN['X'][0]+dx, FIN['X'][1]+dy)))
-        l2['wb'] = lay['wb']; q = S.run(l2, A, Bc, L=LF, maxf=LF+3000); print(' jitter', dx, dy, 'win %.3f' % (q['res'] == 1).mean())
