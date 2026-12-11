@@ -116,6 +116,11 @@ var tgf_lock_until := -1
 var tgf_locked_frames := 0
 ## T110a 봉인탄에 맞아 잠긴 횟수(보호막이 막은 것 제외, 테스트용. 시뮬 sim28 `seal_n`).
 var seal_hits := 0
+## T110b 빙결탄: frame < freeze_until 이면 이동 단계 전체를 건너뜀(우주선 멈춤, 세계는 돎). 테스트용 카운터(시뮬 sim29 frz_n·frz_f·cap_n).
+var freeze_until := -1
+var freeze_hits := 0
+var frozen_frames := 0
+var capsule_hits := 0
 ## T91: 마그네타 영역 안 프레임 수(마그네타마다 셈, 시뮬 sim20 mgr_f, 테스트용).
 var mgr_frames := 0
 ## 출발 뒤 서리·열 상쇄(T96j) 프레임 수(테스트용. 시뮬 sim25 `steam_f`).
@@ -232,8 +237,16 @@ func _physics_process(_delta: float) -> void:
 			tgf_locked_frames += 1
 			thrust = false
 		ship.show_lock(tgf_lock_until - frame, frame)
+		# T110b 빙결: 멈춘 프레임은 중력·추진·연료·접촉·능력·피날레 진입을 모두 건너뛴다(위험물·맵 밖·Goal은 그대로). 시뮬 sim29.
+		var frozen := frame < freeze_until
+		if frozen:
+			frozen_frames += 1
+			thrust = false
+		ship.show_freeze(freeze_until - frame, frame)
 		_record_thrust(thrust and ship.fuel_remaining > 0.0)
-		if was_riding:
+		if frozen:
+			ship.stop_booster()
+		elif was_riding:
 			ship.ride_step(DT, thrust, frame)
 		else:
 			var a := Vector2.ZERO
@@ -244,6 +257,17 @@ func _physics_process(_delta: float) -> void:
 			ship.add_external_accel(a)
 			ship.sim_step(DT, thrust, frame)
 		_update_shield()
+		if frozen:
+			_apply_hazards()
+			_frb_prev = frame_pos
+			if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
+				game_over("MAP_OUT")
+			flight_trail.append(ship.global_position)
+			flight_burn.append(0)
+			_update_lens(launched)
+			frame += 1
+			sim_time = frame * DT
+			return
 		# 피날레 진입. 진짜 물리(ride, T96g): 속도 상한만 풀고 이 프레임부터 평소 그대로(접촉·능력·위험·맵 밖·입력·Goal).
 		# 경로 모드(T85 테스트 씬만): 진입 프레임에 WIN 확정, 이 프레임의 접촉·능력·위험·맵 밖 판정은 하지 않는다.
 		if finale != null and not finale_active and finale.contains(ship.global_position):
@@ -426,17 +450,25 @@ func _apply_tgf(pos: Vector2) -> void:
 
 
 ## 추진 봉인탄(T110a): 프레임 시작 위치가 탄에 닿으면 그 탄이 사라지고 SEAL_LOCK_F 잠김(보호막 READY면 대신 깨짐). 피날레 중엔 쏘지 않는다.
-## 시뮬 sim28과 같은 식.
+## T110b: 빙결탄 = 같은 자리에서 FREEZE_F 멈춤(보호막 같음), 급유 캡슐 = 연료 + 지급량 × CAPSULE_RATIO(보호막 무관). 포대 트리 순서. 시뮬 sim29와 같은 식.
 func _apply_shells(pos: Vector2) -> void:
 	if finale_active:
 		return
 	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
-		if t.is_shell() and t.shell_hits(pos, frame):
+		if not t.fires_shot() or not t.shell_hits(pos, frame):
+			continue
+		if t.is_tanker():
+			ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + ship.fuel_max * BodyClass.CAPSULE_RATIO)
+			capsule_hits += 1
+		else:
 			if shield_state == Shield.READY:
 				shield_state = Shield.BROKEN
 				shield_break_frame = frame
 				_shield_last_in = frame
 				ship.show_shield(shield_state, frame, shield_break_frame)
+			elif t.is_freeze():
+				freeze_until = frame + BodyClass.FREEZE_F
+				freeze_hits += 1
 			else:
 				tgf_lock_until = frame + BodyClass.SEAL_LOCK_F
 				seal_hits += 1

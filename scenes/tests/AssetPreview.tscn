@@ -44,6 +44,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/magnetar.svg" id="t91_magnetar"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/turret_laser.svg" id="t110a_laser"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/turret_shell.svg" id="t110a_shell"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_freeze.svg" id="t110b_freeze"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/ally_tanker.svg" id="t110b_tanker"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -263,3 +265,11 @@ texture = ExtResource("t110a_laser")
 [node name="turret_shell" type="Sprite2D" parent="."]
 position = Vector2(1130, 540)
 texture = ExtResource("t110a_shell")
+
+[node name="turret_freeze" type="Sprite2D" parent="."]
+position = Vector2(1080, 590)
+texture = ExtResource("t110b_freeze")
+
+[node name="ally_tanker" type="Sprite2D" parent="."]
+position = Vector2(1130, 590)
+texture = ExtResource("t110b_tanker")

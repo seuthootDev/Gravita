@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: ally_tanker, 64x64, 원점=중심, 아군 급유선, 기수·발사관 +X(오른쪽), 몸체 반경 약 18. 둥근 천체·육각 포대와 다른 길쭉한 배 실루엣. 캡슐·포구 반짝임은 코드(Turret._draw) -->
+<path d="M12 22 L20 14 L24 22 Z" fill="#2E6B4A" stroke="#9EE8B8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M12 42 L20 50 L24 42 Z" fill="#2E6B4A" stroke="#9EE8B8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M10 24 L44 22 Q52 24 54 32 Q52 40 44 42 L10 40 Q6 32 10 24 Z" fill="#E8F2EC" stroke="#5FCB86" stroke-width="2" stroke-linejoin="round"/>
+<path d="M10 33 L44 35 Q50 37 53 34 Q52 40 44 42 L10 40 Q8 36 10 33 Z" fill="#0B1020" fill-opacity="0.18"/>
+<rect x="15" y="26" width="20" height="12" rx="6" fill="#5DF08A" stroke="#2E8A52" stroke-width="1.5"/>
+<path d="M21 28.5 L21 35.5 M29 28.5 L29 35.5" stroke="#2E8A52" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="52" y="28.5" width="8" height="7" rx="2" fill="#2E6B4A" stroke="#9EE8B8" stroke-width="1.4"/>
+<circle cx="44" cy="30" r="2.6" fill="#7FD0FF" stroke="#F5FBFF" stroke-width="1"/>
+<path d="M6 28 L10 28 M6 36 L10 36" stroke="#9EE8B8" stroke-width="2" stroke-linecap="round"/>
+</svg>

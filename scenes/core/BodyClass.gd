@@ -141,6 +141,14 @@ const SHELL_WARN_F := 30
 const SHELL_SPEED := 260.0
 const SHELL_HIT := 14.0
 const SEAL_LOCK_F := 60
+## T110b 빙결탄(kind FREEZE): 봉인탄과 같은 탄(예고·속도·맞음), 맞으면 우주선이 FREEZE_F 프레임 그 자리에 멈춤(이동 단계 전체를 건너뜀, 세계는 돎).
+## 아군 급유선(kind TANKER): 주기 TANKER_PERIOD_F, 예고 SHELL_WARN_F 뒤 캡슐을 CAPSULE_SPEED로, 프레임 시작 위치와 중심 거리 < CAPSULE_HIT면
+## 연료 += 지급량 × CAPSULE_RATIO(상한 지급량). 몸체 충돌 없음·아이템 대상 아님. 시뮬 sim29 상단과 같아야 한다.
+const FREEZE_F := 30
+const TANKER_PERIOD_F := 300
+const CAPSULE_SPEED := 180.0
+const CAPSULE_HIT := 24.0
+const CAPSULE_RATIO := 0.25
 
 ## 피날레 구간(T85, 보이기 전용 자동 비행 — 시뮬에 없음). 진입 = 우주선 중심 거리 < FinaleZone.radius.
 ## 진입 속력에서 FINALE_SPEED까지 FINALE_ACCEL로 올리며 경로를 따라 Goal로, 도착 뒤 FINALE_HOLD 프레임 섬광 → 결과 패널.

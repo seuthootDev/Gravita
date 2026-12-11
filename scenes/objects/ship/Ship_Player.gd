@@ -21,6 +21,7 @@ var cloaked := false
 var _sparks: Node2D = null
 var _shield: Node2D = null
 var _lock: Node2D = null
+var _ice: Node2D = null
 const SHIELD_PASS_Z := 4
 var _booster_base_scale := Vector2.ONE
 ## 은하수 길(T64): 탄 레일(MilkyWay, 없으면 null), 길 위 거리(px)·속력(px/초).
@@ -189,6 +190,20 @@ func show_lock(frames_left: int, frame: int) -> void:
 	_lock.visible = frames_left > 0 and not cloaked
 	if frames_left > 0:
 		_lock.set_state(frames_left, frame)
+
+
+## 빙결탄(T110b, 보이기만): frames_left > 0 이면 선체를 덮는 연청 육각 얼음 껍질 + 남은 멈춤 호(IceShell, frame 기준).
+func show_freeze(frames_left: int, frame: int) -> void:
+	if frames_left <= 0 and _ice == null:
+		return
+	if _ice == null:
+		_ice = Node2D.new()
+		_ice.set_script(preload("res://scenes/objects/ship/IceShell.gd"))
+		_ice.z_index = 1
+		add_child(_ice)
+	_ice.visible = frames_left > 0 and not cloaked
+	if frames_left > 0:
+		_ice.set_state(frames_left, frame)
 
 
 ## 보호막 아이템(T56, 보이기만): state = StageBase.Shield 값, frame = 스테이지 물리 프레임(연출 시계), break_frame = 깨진 프레임.

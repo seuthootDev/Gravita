@@ -188,6 +188,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "shell_dodge", "scene": "T110a_Shell.tscn", "launch_frame": 100, "thrust": [100, 500], "expect": "WIN", "frames": 264, "locked": 0, "seals": 0},
 	{"name": "shell_shield", "scene": "T110a_Shell.tscn", "launch_frame": 0, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 164, "locked": 0, "seals": 0},
 	{"name": "shell_ability_off", "scene": "T110a_Shell.tscn", "launch_frame": 0, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 164, "locked": 0, "seals": 0},
+	# T110b 빙결탄·아군 급유선(tools/stage_sim/t110b.py obj, sim29). 빙결: 출발 30 = 탄에 맞아 30프레임 멈춤(늦게 Goal), 0 = 먼저 지나감,
+	# 보호막 = 대신 깨짐, 능력 무효 = 안 쏨. Laser(위상 70f)를 두면 맞아 늦은 쪽만 빔에 걸림. 급유: 출발 20 = 캡슐을 잡아 연료 +0.25초 더 밀어 출발 뒤 185프레임에 Goal, 0 = 놓쳐 198프레임.
+	{"name": "freeze_hit", "scene": "T110b_Freeze.tscn", "remove": "Laser", "launch_frame": 30, "expect": "WIN", "frames": 302, "freezes": 1, "frozen": 30},
+	{"name": "freeze_dodge", "scene": "T110b_Freeze.tscn", "remove": "Laser", "expect": "WIN", "frames": 242, "freezes": 0, "frozen": 0},
+	{"name": "freeze_shield", "scene": "T110b_Freeze.tscn", "remove": "Laser", "launch_frame": 30, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 272, "freezes": 0, "frozen": 0},
+	{"name": "freeze_ability_off", "scene": "T110b_Freeze.tscn", "remove": "Laser", "launch_frame": 30, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 272, "freezes": 0, "frozen": 0},
+	{"name": "freeze_late_laser", "scene": "T110b_Freeze.tscn", "launch_frame": 30, "expect": "FAIL(LASER)", "frames": 236, "freezes": 1, "frozen": 30},
+	{"name": "freeze_dodge_laser", "scene": "T110b_Freeze.tscn", "expect": "WIN", "frames": 242, "freezes": 0, "frozen": 0},
+	{"name": "cap_catch", "scene": "T110b_Tanker.tscn", "expect": "WIN", "frames": 205, "caps": 1},
+	{"name": "cap_miss", "scene": "T110b_Tanker.tscn", "launch_frame": 0, "thrust": [0, 400], "expect": "WIN", "frames": 198, "caps": 0},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -284,7 +294,7 @@ func _ready() -> void:
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"], ["seals", "seals"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"], ["seals", "seals"], ["freezes", "freezes"], ["frozen", "frozen"], ["caps", "caps"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
@@ -321,7 +331,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -349,6 +359,9 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.lensfull = stage.get("lens_full_frames")
 	result.steam = stage.get("steam_frames")
 	result.seals = stage.get("seal_hits")
+	result.freezes = stage.get("freeze_hits")
+	result.frozen = stage.get("frozen_frames")
+	result.caps = stage.get("capsule_hits")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()
