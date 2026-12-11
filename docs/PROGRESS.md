@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T110b 빙결탄 + 아군 급유선 (66~70용) 🔍 — T110a와 같은 방식(스펙 1·2절): 빙결 = 30f 그 자리 멈춤(세계는 돎), 급유 캡슐 = 지급량 25%, sim(sim29) 반영 + 엔진 프레임 일치, 테스트 씬, 새 SVG 추천안 적용 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨"
+**다음 태스크:** T116a Stage 66 — 빙결탄 입문(스펙 3절: 맞으면 펄서 박자가 어긋남 — 피하거나 일부러 맞아 기다림, 판단 ① 출발 ② 맞을지 ③ 길이, 빙결·펄서·행성 M, 지름길 없음). 문서 `docs/stages/stage66.md`, 탐색 = sim29
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -160,7 +160,7 @@
 - [x] T113. Stage 63 — 잠겨도 바람이 민다 (행성 M에 휘어 바람 띠에 실려 레이저 빔 문을 지나는 길을 봉인탄이 가로지름, 포대 둘 주기 240, 출발 창 100(나쁜 L = 탄 105~155·빔 225~0), 일찍(A 12~32) 밀어 두면 탄에 잠겨도 띠가 실어 감, 별 = 더 일찍 짧게, 지름길 = 봉인 포대 능력 무효(창 220), 리플레이 1~63 + objects 그대로) — 2026-12-12
 - [x] T114. Stage 64 — 떼는 순간이 튕길 각 (행성 M에 휘어 자기장 행성 S 영역을 스친 뒤 반사판에 튕겨 행성 M 아래로 감아 Goal, 레이저 빔 한 줄이 튕기기 전·뒤 길을 둘 다 가로지름(나쁜 L 두 덩이), 출발 창 140, A 42~76 · 손 뗄 때가 튕길 각, 기본 80% · 별 = 늦게 A ≥ 60 짧게, 지름길 = 자기장 행성 약화 → 방치 WIN, 리플레이 1~64 + objects 그대로) — 2026-12-12
 - [x] T115. Stage 65 — 채우자마자 민다 (큰 맵 2350×900: 은하수 길을 레이저 빔이 가로지르고(같은 줄이 문 앞도 가로지름) → 정거장으로 봉인탄이 날아듦 → 급유 바로 뒤 밀어 행성 M을 넘어 문, 연료 0.75, 출발 창 100(L 90~185), 기본 83% · 별 = 더 밀어 높게 돎(0.27), 지름길 = 레이저 능력 무효(창 240), 피날레 = Stage 50 블루 제트 무대 평행 이동 + 바람 띠, 입력 없이 Goal 100%·새 WIN 0, 보상 무효 1·약화 1·강화 1, 리플레이 1~65 + objects 그대로) — 2026-12-12
-- [ ] T110b. 빙결탄 + 아군 급유선 (66~70용) 🔍
+- [x] T110b. 빙결탄 + 아군 급유선 (66~70용) 🔍 (`Turret.gd` kind FREEZE·TANKER + 프리팹 `Turret_Freeze`·`Ally_Tanker`, 빙결 = 30f 이동 단계 전체 건너뜀(위험물·세계는 돎, 얼음 껍질 `IceShell`), 캡슐 = 180 px/s·잡음 24·연료 +25%, 급유선 충돌·아이템 대상 없음, sim29 = sim28 비트까지(eq fails 0), OBJ 8줄 엔진 = 시뮬 첫 시도, 리플레이 1~65 + objects 그대로) — 2026-12-12
 - [ ] T116a–e. Stage 66–70 (70 = 단원 마무리 + 피날레)
 - [ ] T117. 70 중간 마감 QA 🔍 — **STOP 없음**, T117b로
 - [ ] T117b. 80칸 + 선택 화면 8페이지 🔍
@@ -172,15 +172,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T115 Stage 65 "채우자마자 민다" = 은하수 길 + 충전 정거장 + `TurretLaser`(길 끝·문 앞 두 번 가로지름) + `TurretShell`(정거장으로) + 행성 M Gas, 피날레 = Stage 50 무대(−18,+454) + `FinWind`. 문서 `docs/stages/stage65.md`, 탐색 `tools/stage_sim/t115*.py`(배치 `t115_c.json`, 전체 `t115_full.json`).
-- **다음 T110b(빙결탄 + 아군 급유선):** T110a 방식 그대로 — `Turret.gd` 종류 더하기(빙결 = 30f 제자리 멈춤, 세계는 돎) + 급유선(캡슐 = 지급량 25%), sim28 → **sim29**(포대 없으면 sim28과 비트까지 같게, `t110a.py eq` 틀), 엔진 프레임 일치, 테스트 씬·OBJECT_TESTS, SVG 추천안 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨". 리플레이 1~65 + objects 그대로.
-- **탐색 교훈(T115):** 큰 맵은 ① 포대 없이 행성 × 문 칸 덮음(`t115g`) ② 포대를 "길 점·문 앞 점 잇는 선"·"정거장 뒤 점을 무작위 각"으로 무작위(`t115s`, 0.7초/개) ③ 피날레는 검증된 무대를 평행 이동(`t115f chk` = 퍼즐 WIN → Goal 비율·새 WIN). 은하수 길은 탑승 때 방향을 정하므로 진입 상태는 속력만 다르다 → 옛 무대 재사용이 잘 먹힘. 바람 띠 기울기 −20°는 0%(민감).
-- **탐색 주의:** 출발 L은 실제 출발 프레임(포대 나이 = 절대 프레임 + 위상) — `t115x.tab`이 L마다 `run(..., L=l)`. 급유 프레임은 L·N1마다 `chf`로 다시 구함.
-- **엔진 확인:** 65 엔진 = 시뮬(WIN = fr, LASER = fr − 1). 임의 입력 확인은 임시 ReplayRunner 자식에서 `_ready` 첫 줄 `GameState.replay_mode = true`.
-- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다(원본 `progress.before-T105.cfg`). T115는 리플레이 모드만 써서 안 건드림. **65 클리어 → 보상·단원 13 흐름은 FlowRunner로 안 돌렸다(T117에서).**
-- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0` + `_ready`에서 `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3~5분. `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate·add_child → `stage.frame >= N`까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game, max_resolution 0)`(첫 호출은 시간 초과·검은 화면·준비 화면일 수 있음, 한두 번 더).
-- **사람 확인 거리:** T115 기믹 5(행성 M 포함)·피날레 약 8초·봉인탄 길이 정거장과 겹쳐 그려짐. T114 길이 띠 좁음·판 끝이 자기장 고리 안. T113 별이 띠 모서리·꾹 WIN. T112 포대가 TGF 고리 안·꾹 WIN. T111 늦은 A 꾹 WIN. T110a 포대 몸체(ASSETS 대기), 빔 굵기, 봉인탄 색. T109 단원 이름·별자리. T107 패널 자리, T107b 주황 굵기.
+- **이번(2026-12-12):** T110b 빙결탄 + 아군 급유선 = `Turret.gd` kind 2 `FREEZE`·3 `TANKER`(프리팹 `Turret_Freeze`·`Ally_Tanker`). 문서 `docs/tasks/T110b-freeze-tanker.md`, 시뮬 `tools/stage_sim/sim29.py`, 테스트 표 `t110b.py obj`(씬 `T110b_Freeze`·`T110b_Tanker`).
+- **다음 T116a(Stage 66 빙결탄 입문):** 스펙 3절 66줄(빙결·펄서·행성 M, 판단 ② = 맞을지). sim29 `lay['turret']`에 `dict(kind='freeze', ...)`, 급유선은 `kind='tanker'`(period 기본 300, item 무시). 출력 `frz_n`(맞은 수)·`frz_f`(멈춘 프레임)·`cap_n`(잡은 캡슐). 엔진 프레임 비교는 `t110a.engine_frames`.
+- **빙결 규칙 요약:** 맞은 프레임부터 30프레임 이동 단계 전체를 건너뜀(중력·추진·연료·접촉·능력·피날레 진입). 위험물·맵 밖·세계는 그대로 → 멈춘 자리에 빔·소행성이 오면 실패. 펄서 박자를 30f 어긋나게 쓰는 게 66의 깨달음.
+- **탐색 교훈(T115, 그대로):** 큰 맵은 ① 포대 없이 행성 × 문 칸 덮음 ② 포대를 "길 점·문 앞 점 잇는 선"으로 무작위 ③ 피날레는 검증된 무대 평행 이동. 출발 L은 실제 출발 프레임(포대 나이 = 절대 프레임 + 위상) — L마다 `run(..., L=l)`.
+- **엔진 확인:** 임의 입력 확인은 임시 ReplayRunner 자식에서 `_ready` 첫 줄 `GameState.replay_mode = true`. 헤드리스 전체 리플레이: 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0` + `_ready`에서 `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 4~6분(백그라운드로 돌리고 그동안 문서). `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate·add_child → 조건까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game, max_resolution 0)`(첫 호출은 검은 화면·시간 초과일 수 있음, 한두 번 더).
+- **새 SVG를 디스크에 먼저 만들면** loop_sync가 import 전에 읽어 에디터 로그에 "Failed loading resource" 2줄이 남는다(무해, `write_text` 뒤 정상). 후보 SVG(`_candidates/`)도 checks C11 대상이라 `write_text` 필요.
+- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다. T110b는 리플레이 모드만 써서 안 건드림. **65 클리어 → 보상·단원 13 흐름은 FlowRunner로 안 돌렸다(T117에서).**
+- **사람 확인 거리:** T110b 멈춤 그림(얼음 껍질)·캡슐 속도 180·급유선 몸체(ASSETS 대기). T115 기믹 5·피날레 약 8초·봉인탄 길이 정거장과 겹쳐 그려짐. T114 길이 띠 좁음. T113 별이 띠 모서리·꾹 WIN. T112 포대가 TGF 고리 안·꾹 WIN. T111 늦은 A 꾹 WIN. T110a 포대 몸체, 빔 굵기, 봉인탄 색. T109 단원 이름·별자리. T107 패널 자리, T107b 주황 굵기.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
 - **에디터 로그 옛 에러 2줄**(`scenes/tests/_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러)은 무관 — 게임 실행은 정상.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.

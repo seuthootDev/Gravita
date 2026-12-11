@@ -58,6 +58,7 @@
 | `planets/jet_tgf.svg` | 256×256 | TGF 행성(T80). 청회색 `#5A6680`→`#11151F` 뇌운 몸체 + 가운데 흰 네 갈래 섬광 별 + 끊긴 흰 고리 + 갈라지는 번개 3 + 흰 림, R=112. 섬광 영역·예고는 코드(`_draw_tgf`), 잠김 표시는 `TgfLock.gd` |
 | `planets/magnetar.svg` | 256×256 | 마그네타(T91). 짙은 남보라 `#4B3A9E`→`#0C0822` 몸체 + 가운데 흰 중성자별 핵(반투명 원 글로우) + 위아래 극을 잇는 흰 쌍극 자기력선 세 쌍 + 자홍 `#FF6BDB` 극 빛 원뿔 + 연보라 `#B8A6FF` 림, R=112. 영역 호·SGR 링·예고는 코드(`_draw_magnetar`) |
 | `space/turret_laser.svg`, `turret_shell.svg` | 64×64 | 적 포대(T110a). 같은 청회 육각 받침 `#2A3142`(R=18 꼭짓점, scale 1) + 돔 + 포신 +X(`aim_deg`로 돎). 레이저 = 가는 포신 + `danger` 포구·돔 핵, 봉인탄 = 굵은 포신 + 흰 테 포구·돔 고리(TGF 색). 정해진 선 점선·예고·빔·탄은 코드(`Turret._draw`) |
+| `space/turret_freeze.svg`, `ally_tanker.svg` | 64×64 | T110b. 빙결 포대 = T110a 육각 받침 + 연청 포신·육각 결정 포구·돔 핵. 아군 급유선 = 길쭉한 흰-초록 배(기수·발사관 +X, 초록 연료 탱크, 지느러미) — 둥근 천체·육각 포대와 다른 실루엣. 탄(결정·캡슐)·예고·점선은 코드(`Turret._draw`), 멈춘 우주선 얼음 껍질은 `IceShell.gd` |
 | `space/milkyway_gate.svg` | 96×96 | 은하수 길 입구(T64). 연보라 `#B8B0FF` 별빛 고리 R=30 + 흰 점선 + 가운데 네 갈래 별 + 둘레 별 점 5(scale = 입구 반경 20 × 1.15 / 30). 띠·흐르는 별 점·출구 화살촉은 코드(`MilkyWay._draw`) |
 | `space/moon.svg` | 128×128 | 회색 위성. 크레이터 3~4개 |
 | `space/asteroid_a.svg`, `asteroid_b.svg` | 96×96 | 불규칙한 다각형 암석, 서로 다른 실루엣 |
@@ -97,3 +98,4 @@
 - 이 목록이 생기기 전 항목(T62~T96j)은 `docs/PROGRESS.md` "에셋 선택 대기"에 그대로 있다.
 
 - [T110a] `space/turret_laser.svg`·`turret_shell.svg` — 적 포대 몸체 · 후보 A 육각 받침(적용) / B 둥근 돔(`_candidates/turret_*_round.svg`) · 추천 이유: 둥근 몸체는 "크기 = 중력"인 천체로 읽힘, 육각은 중력 없는 구조물로 읽히고 24px에서도 포신 방향이 보임(`docs/screenshots/T110a-turrets.png` 오른쪽 위 비교) · 바꾸는 법: `Turret_Laser.tscn`·`Turret_Shell.tscn`의 `Body` 텍스처
+- [T110b] `space/turret_freeze.svg`·`ally_tanker.svg` — 빙결 포대·아군 급유선 몸체 · 빙결: A 육각 받침(적용) / B 둥근 돔(`_candidates/turret_freeze_round.svg`, T110a 후보 B와 짝) · 급유선: A 길쭉한 배(적용) / B 네모 화물선 + 탱크 둘(`_candidates/ally_tanker_hauler.svg`) · 추천 이유: 빙결은 T110a와 같은 받침이라 "적 포대 한 가족"으로 읽힘(T110a를 B로 바꾸면 이것도 B). 급유선 A는 24px에서도 기수 방향이 보이는 "배"이고, B는 네모 몸체가 충전 정거장·구조물로 읽힘(cairosvg 96px·32px 나란히 비교) · 바꾸는 법: `Turret_Freeze.tscn`·`Ally_Tanker.tscn`의 `Body` 텍스처

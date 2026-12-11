@@ -36,6 +36,8 @@
 | 11 | 56~60 | 중력 렌즈 | 렌즈(타원) 안에서 우주선 그림만 고리 위 화살표만큼 옮겨 보임(경계 20px 보간). 물리·판정은 실제 자리. 결과 패널 궤적 점선은 모든 스테이지 공통(T107), 렌즈 "보였던 길" 금색 점선은 56·57만, 준비 예시 점선은 56만 | `GravLens` | (코드 그림) [비행](screenshots/T97-grav-lens-flight.png) [예시 점선](screenshots/T97-grav-lens-preview.png) [결과 궤적](screenshots/T97-grav-lens.png) |
 | 12 | 61~65 | 레이저 포대 (적) | 정해진 선(`aim_deg`·`reach`)을 4초마다 쏨: 1초 조준선 깜빡임 → 0.5초 빔, 빔(±10px)에 닿으면 실패 `LASER`. 포대 몸체도 충돌. 능력 무효 = 침묵, 보호막이 막음, 피날레 진입 뒤 멈춤 | `Turret_Laser` | ![turret_laser](gimmicks/space_turret_laser.png) [빔·예고](screenshots/T110a-turrets.png) |
 | 12 | 61~65 | 추진 봉인탄 (적) | 4초마다 0.5초 포구 반짝임 → 탄이 260px/s로 곧게 `reach`까지. 맞으면 탄이 사라지고 추진 1초 잠김(TGF 잠김 재사용, 길 위에서도). 능력 무효 = 침묵, 보호막 = 대신 깨짐 | `Turret_Shell` | ![turret_shell](gimmicks/space_turret_shell.png) [잠김](screenshots/T110a-seal-lock.png) |
+| 13 | 66~70 | 빙결탄 (적) | 4초마다 0.5초 연청 포구 반짝임 → 육각 결정 탄이 260px/s로 곧게. 맞으면 0.5초(30f) 그 자리에 멈춤(중력·추진·연료·접촉·능력 정지, 세계·위험물은 돎 — 멈춘 자리가 빔 위면 실패), 풀리면 같은 속도로 다시 감. 서리 = 속도를 잃음 / 빙결 = 시간을 잃음. 능력 무효 = 침묵, 보호막 = 대신 깨짐 | `Turret_Freeze` | ![turret_freeze](gimmicks/space_turret_freeze.png) [멈춤](screenshots/T110b-freeze.png) |
+| 13 | 66~70 | 아군 급유선 | 5초마다 0.5초 초록 포구 반짝임 → 연료 캡슐이 180px/s로 곧게(잡는 반경 24, 옅은 원). 잡으면 연료 + 지급량 25%(상한 지급량), 길 위에서도. 몸체 충돌·아이템 대상 없음 | `Ally_Tanker` | ![ally_tanker](gimmicks/space_ally_tanker.png) [캡슐](screenshots/T110b-tanker.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -46,9 +48,7 @@
 | 구간 | 기믹 | 한 줄 규칙 | 출처 |
 |---|---|---|---|
 | 71~75 | 중력건 (적) | 정해진 선으로 행성에 탄, 그 행성 중력 ×1.5 또는 ×0.5가 3초(아이템과 곱). 탄은 우주선에 무해 | INBOX 2026-12-10, T108 스펙 |
-| 66~70 | 빙결탄 (적) | 맞으면 0.5초 그 자리에 멈춤(세계는 돎), 풀리면 같은 속도로 다시 감 — 서리 = 속도를 잃음, 빙결 = 시간을 잃음 | INBOX 2026-12-10, T108 스펙 |
 | 76~80 | 기믹 설치탄 (적) | 착탄 자리(점선 원 + 아이콘 예고)에 자기장 영역·바람 띠·플라즈마 폭풍을 4초 설치(기본은 피함, 잘 쓰면 도움) | INBOX 2026-12-10, T108 스펙 |
-| 66~70 | 아군 급유선 | 5초마다 정해진 선으로 연료 캡슐(지급량 25%)을 쏨 | ideas 10절, T108 스펙 |
 | 71~75 | 구조 캡슐 | 행성 쪽으로 표류하는 아군에 닿으면 끌고(추진 가속 ×0.75) 함께 Goal로, 선택. 구조하면 다음 칸에서 아군이 레이저 셋째 발을 막고 탄 효과 절반 | ideas 10절, T108 스펙 |
 | 81~90 | 주황 블랙홀 → 테서랙트 방 | 빛 줄 격자 방, 포인트 3개 중 하나에 스윙바이로 닿기. 틀린 포인트면 본 맵에 정답 없음 | stage31-40-ideas 9절 |
 | 81~90 | 오렌지 변형 요소 | 고른 포인트에 맞는 요소가 본 맵에 생김(물리는 원본 그대로, 겉모습만 주황) | stage31-40-ideas 9절 |
