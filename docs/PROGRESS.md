@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T105 은하 준비 (INBOX 미처리 "8차를 연다" — 먼저 PLAN·PROGRESS에 61~80 태스크를 등록하고 PLAN 차수 단위 줄에 "61~80 한 번에, 70 QA는 STOP 없이"를 남긴다)
+**다음 태스크:** T105 은하 준비 (8차 첫 태스크 — 8차 태스크 등록·에셋 규칙 바꿈은 2026-12-11 INBOX 처리 바퀴에서 끝남)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -151,22 +151,33 @@
 - [x] T107. 결과 궤적 (모든 스테이지) + 렌즈 경로 표시는 튜토리얼만 🔍 (INBOX 2026-12-11: `flight_trail` + `ResultTrail` 반투명 점선(웜홀 끊음), 큰 맵 결과 뒤 전체 보기로 물러남 + 둘러보기, 패널 = 궤적 끝을 덮지 않고 궤적이 적은 쪽 + V 접기, 금색 보였던 길 56·57만, 리플레이 1~60 + objects 그대로) — 2026-12-11
 - [x] T107b. 결과 궤적 추진 구간 색 🔍 (INBOX 2026-12-11: `flight_burn` + 추진 마디 굵은 불꽃 주황 점선 3.5px, 리플레이 1~60 + objects 그대로) — 2026-12-11
 - [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(2026-12-10 INBOX, 2026-12-11 INBOX로 8차 열림)
+- [x] INBOX 8차 열기 (2026-12-11 사람 결정: PLAN "8차 목표 태스크" T108~T121 등록, 차수 단위 예외 "61~80 한 번에·70 QA STOP 없음", 에셋 선택으로 안 멈춤 — PROMPT ③-11·README·RULES·ASSETS "사람 선택 대기(나중에)") — 2026-12-11
+- [ ] T108. Stage 61~80 아이디어 문서 (만들지 않음)
+- [ ] T109. 70칸 + 선택 화면 7페이지 🔍
+- [ ] T110. 외계 문명 오브젝트 (61~70용, T108이 T110a·b…로 나눌 수 있음) 🔍
+- [ ] T111–T115. Stage 61–65 (T108 표)
+- [ ] T116a–e. Stage 66–70 (70 = 단원 마무리 + 피날레)
+- [ ] T117. 70 중간 마감 QA 🔍 — **STOP 없음**, T117b로
+- [ ] T117b. 80칸 + 선택 화면 8페이지 🔍
+- [ ] T118. 외계 문명 오브젝트 (71~80용) 🔍
+- [ ] T119a–e. Stage 71–75 · T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
+- [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T107b(이번, 2026-12-11):** 결과 궤적 추진 구간 = 굵은 불꽃 주황 점선. `StageBase.flight_burn` + `ResultTrail._dotted`. 문서 `docs/tasks/T107b-thrust-trail-color.md`.
-- **다음 T105(INBOX 미처리 "8차를 연다"):** 바퀴 처음에 PLAN·PROGRESS에 61~80 태스크(아이디어 문서 → 오브젝트 → 스테이지 → 70 QA(STOP 없음) → 71~80 → 80 QA 뒤 DONE + STOP)를 등록하고 PLAN 차수 단위 줄에 이 결정을 적은 뒤 T105를 한다. INBOX 항목은 등록을 마친 바퀴에 "처리됨"으로.
-- **사람 확인 거리:** T107 패널 자리·V 접기, T107b 주황 굵기(3.5px)가 지나치지 않은지. 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋.
-- **화면 확인(에디터에서 사람이 게임을 돌리는 중일 때):** `_tmp/shot.gd`식 임시 씬을 콘솔 exe 창 모드(`--path . --fixed-fps 60 res://_tmp/x.tscn`)로 돌리고 결과 패널 뒤 `get_viewport().get_texture().get_image().save_png(...)` → `get_tree().quit()`. 실패 입력은 `add_child` **뒤**에 `s.input = ThrustInput.replay(...)`. `_tmp/`는 커밋하지 말고 지운다.
+- **이번(2026-12-11):** INBOX "8차를 연다" 처리만(문서). PLAN 끝 "8차 목표 태스크"(T105, T108~T121), 차수 단위 예외 줄(61~80 한 차수, 70 QA STOP 없음, 80 QA 뒤 `DONE` + STOP), 에셋 규칙: PROMPT ③-11 = 추천안 바로 적용·`docs/ASSETS.md` "사람 선택 대기(나중에)"에 쌓음(⛳·`CHECKPOINT: 에셋` 폐지), README·RULES 두 줄. 코드 변경 없음.
+- **다음 T105(은하 준비):** PLAN T105 절 그대로(저장 키 은하 구분 + 옛 키 옮기기 테스트, 테마 표 = 화면 변화 없음, STAGES·UNITS 묶음). 그 뒤 T108 아이디어 문서가 T110~T120 세부(단원·무기 나눔·번호)를 확정한다.
+- **사람 확인 거리:** T107 패널 자리·V 접기, T107b 주황 굵기(3.5px). 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋.
+- **화면 확인(에디터에서 사람이 게임을 돌리는 중일 때 — 이번 바퀴 시작 때도 `is_playing` Stage57):** `_tmp/shot.gd`식 임시 씬을 콘솔 exe 창 모드(`--path . --fixed-fps 60 res://_tmp/x.tscn`)로 돌리고 결과 패널 뒤 `get_viewport().get_texture().get_image().save_png(...)` → `get_tree().quit()`. `_tmp/`는 커밋하지 말고 지운다.
 - **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분.
-- **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람이 에디터에서 낸 것으로 보임, 이 바퀴 아님)은 커밋하지 않고 남겨 둠 — 알 수 없는 변경이면 손대지 말 것.
-- **에디터 로그:** 옛 `_tmp/h.gd` 파싱 에러 1줄, T107 `ResultTrail.gd:50` 1줄(이미 고침, 로그만).
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스. `stage`(Node)에서 꺼낸 값은 Variant라 `:=` 추론 안 됨.
-- **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE·RULES·GIMMICKS는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
+- **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
+- (2026-12-11부터 새 에셋은 여기 말고 `docs/ASSETS.md` "사람 선택 대기(나중에)"에 후보·추천 이유와 함께 쌓는다. 아래는 그 전 항목)
 - [T96j] `assets/svg/effects/steam.svg` — 김(서리·열 영역이 겹친 곳에 피어오르는 흰-연청 덩이, 배치·움직임은 `SteamVeil.gd`)
 - [T91] `assets/svg/planets/magnetar.svg` — 마그네타 몸체(짙은 남보라 + 흰 중성자별 핵 + 흰 쌍극 자기력선 + 자홍 극 빛). 영역 호·SGR 링·예고는 코드
 - [T80] `assets/svg/planets/jet_blue.svg` — 블루 제트 행성 몸체(남청 + 흰-파랑 원뿔, 빔 방향으로 돎). 빔·화살촉은 코드
