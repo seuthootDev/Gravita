@@ -25,7 +25,7 @@ script = ExtResource("1")
 stage_id = "stage20"
 display_name = "Stage 20 — 불 넘어 얼음"
 fuel_seconds = 0.9
-world_bounds = Rect2(0, 0, 1864, 648)
+world_bounds = Rect2(0, 0, 1832, 648)
 solution_thrust = PackedInt32Array(39, 87)
 launch_frame = 30
 star_solution_thrust = PackedInt32Array(41, 88)
@@ -61,7 +61,7 @@ scale = Vector2(0.4645, 0.4645)
 shape = SubResource("CircleShape2D_finin")
 
 [node name="FinOut" parent="." instance=ExtResource("4w")]
-position = Vector2(1568.1, 416.1)
+position = Vector2(1525, 316.1)
 partner_path = NodePath("../FinIn")
 arrival_offset = Vector2(0, 0)
 
@@ -71,40 +71,30 @@ a_path = NodePath("../FinIn")
 b_path = NodePath("../FinOut")
 
 [node name="FinBoard1" parent="." instance=ExtResource("8")]
-position = Vector2(1561.5, 450.3)
-rotation = 0.3755
-length = 48.7
+position = Vector2(1509.2, 356.9)
+rotation = 0.4315
+length = 50.4
 
 [node name="FinBoard2" parent="." instance=ExtResource("8")]
-position = Vector2(1563.3, 311.5)
-rotation = 1.9971
-length = 88.4
+position = Vector2(1526.6, 228.2)
+rotation = 2.002
+length = 95.4
 
 [node name="FinBoard3" parent="." instance=ExtResource("8")]
-position = Vector2(1340.5, 192.9)
-rotation = 1.5348
-length = 84.7
-
-[node name="FinBoard4" parent="." instance=ExtResource("8")]
-position = Vector2(1391.6, 413)
-rotation = -0.4138
-length = 82
-
-[node name="FinBoard5" parent="." instance=ExtResource("8")]
-position = Vector2(1455.8, 86.4)
-rotation = -0.4703
-length = 48.4
+position = Vector2(1568.8, 99.5)
+rotation = -0.2658
+length = 97.9
 
 [node name="FinFire1" parent="." instance=ExtResource("3")]
 size_class = 0
-position = Vector2(1698.5, 337.4)
+position = Vector2(1669.6, 237.9)
 
 [node name="GravityViz" type="Node2D" parent="FinFire1"]
 script = ExtResource("4")
 
 [node name="FinIce1" parent="." instance=ExtResource("frost")]
 size_class = 0
-position = Vector2(1519.7, 279.7)
+position = Vector2(1480, 170)
 
 [node name="GravityViz" type="Node2D" parent="FinIce1"]
 script = ExtResource("4")
@@ -114,10 +104,10 @@ position = Vector2(84, 300)
 radius = 44.0
 ride = true
 ride_max_speed = 410.0
-finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinBoard1"), NodePath("../FinBoard2"), NodePath("../FinBoard3"), NodePath("../FinBoard4"), NodePath("../FinBoard5"), NodePath("../FinFire1"), NodePath("../FinIce1")])
+finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinBoard1"), NodePath("../FinBoard2"), NodePath("../FinBoard3"), NodePath("../FinFire1"), NodePath("../FinIce1")])
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1629, 244)
+position = Vector2(1637, 157)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
