@@ -94,7 +94,7 @@ a_path = NodePath("../FinIn")
 b_path = NodePath("../FinOut")
 
 [node name="FinIn2" parent="." instance=ExtResource("4w")]
-position = Vector2(1934.6, 592.5)
+position = Vector2(1971.5, 535.4)
 partner_path = NodePath("../FinOut2")
 arrival_offset = Vector2(0, 0)
 
@@ -116,7 +116,7 @@ b_path = NodePath("../FinOut2")
 
 [node name="FinMag1" parent="." instance=ExtResource("8")]
 size_class = 0
-position = Vector2(2004, 392)
+position = Vector2(1945.1, 440.1)
 spin = -1
 
 [node name="GravityViz" type="Node2D" parent="FinMag1"]
@@ -124,7 +124,7 @@ script = ExtResource("4")
 
 [node name="FinMag2" parent="." instance=ExtResource("8")]
 size_class = 0
-position = Vector2(2144.1, 559)
+position = Vector2(2069.8, 588.7)
 spin = 1
 
 [node name="GravityViz" type="Node2D" parent="FinMag2"]
@@ -132,7 +132,7 @@ script = ExtResource("4")
 
 [node name="FinMag3" parent="." instance=ExtResource("8")]
 size_class = 0
-position = Vector2(1910.5, 470.4)
+position = Vector2(1694.1, 188.5)
 spin = -1
 
 [node name="GravityViz" type="Node2D" parent="FinMag3"]
@@ -140,26 +140,10 @@ script = ExtResource("4")
 
 [node name="FinMag4" parent="." instance=ExtResource("8")]
 size_class = 0
-position = Vector2(2050.6, 637.4)
+position = Vector2(1832.9, 354)
 spin = 1
 
 [node name="GravityViz" type="Node2D" parent="FinMag4"]
-script = ExtResource("4")
-
-[node name="FinMag5" parent="." instance=ExtResource("8")]
-size_class = 0
-position = Vector2(1695.4, 190.1)
-spin = -1
-
-[node name="GravityViz" type="Node2D" parent="FinMag5"]
-script = ExtResource("4")
-
-[node name="FinMag6" parent="." instance=ExtResource("8")]
-size_class = 0
-position = Vector2(1831.6, 352.5)
-spin = 1
-
-[node name="GravityViz" type="Node2D" parent="FinMag6"]
 script = ExtResource("4")
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
@@ -167,10 +151,10 @@ position = Vector2(1092, 108)
 radius = 44.0
 ride = true
 ride_max_speed = 250.0
-finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinMag1"), NodePath("../FinMag2"), NodePath("../FinMag3"), NodePath("../FinMag4"), NodePath("../FinIn2"), NodePath("../FinOut2"), NodePath("../FinMag5"), NodePath("../FinMag6")])
+finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinMag1"), NodePath("../FinMag2"), NodePath("../FinIn2"), NodePath("../FinOut2"), NodePath("../FinMag3"), NodePath("../FinMag4")])
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1648, 379)
+position = Vector2(1671, 377)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
