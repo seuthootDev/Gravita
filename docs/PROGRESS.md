@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T116a Stage 66 — 빙결탄 입문(스펙 3절: 맞으면 펄서 박자가 어긋남 — 피하거나 일부러 맞아 기다림, 판단 ① 출발 ② 맞을지 ③ 길이, 빙결·펄서·행성 M, 지름길 없음). 문서 `docs/stages/stage66.md`, 탐색 = sim29
+**다음 태스크:** T116b Stage 67 — 급유선 입문(스펙 3절 67줄: 연료가 모자라 캡슐을 잡아야 Goal, 판단 ① 출발 ② 캡슐 잡는 밀기 ③ 급유 뒤 길이, 급유선·화염·레이저·행성 4종, 지름길 없음). 문서 `docs/stages/stage67.md`, 탐색 = sim29
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -161,7 +161,8 @@
 - [x] T114. Stage 64 — 떼는 순간이 튕길 각 (행성 M에 휘어 자기장 행성 S 영역을 스친 뒤 반사판에 튕겨 행성 M 아래로 감아 Goal, 레이저 빔 한 줄이 튕기기 전·뒤 길을 둘 다 가로지름(나쁜 L 두 덩이), 출발 창 140, A 42~76 · 손 뗄 때가 튕길 각, 기본 80% · 별 = 늦게 A ≥ 60 짧게, 지름길 = 자기장 행성 약화 → 방치 WIN, 리플레이 1~64 + objects 그대로) — 2026-12-12
 - [x] T115. Stage 65 — 채우자마자 민다 (큰 맵 2350×900: 은하수 길을 레이저 빔이 가로지르고(같은 줄이 문 앞도 가로지름) → 정거장으로 봉인탄이 날아듦 → 급유 바로 뒤 밀어 행성 M을 넘어 문, 연료 0.75, 출발 창 100(L 90~185), 기본 83% · 별 = 더 밀어 높게 돎(0.27), 지름길 = 레이저 능력 무효(창 240), 피날레 = Stage 50 블루 제트 무대 평행 이동 + 바람 띠, 입력 없이 Goal 100%·새 WIN 0, 보상 무효 1·약화 1·강화 1, 리플레이 1~65 + objects 그대로) — 2026-12-12
 - [x] T110b. 빙결탄 + 아군 급유선 (66~70용) 🔍 (`Turret.gd` kind FREEZE·TANKER + 프리팹 `Turret_Freeze`·`Ally_Tanker`, 빙결 = 30f 이동 단계 전체 건너뜀(위험물·세계는 돎, 얼음 껍질 `IceShell`), 캡슐 = 180 px/s·잡음 24·연료 +25%, 급유선 충돌·아이템 대상 없음, sim29 = sim28 비트까지(eq fails 0), OBJ 8줄 엔진 = 시뮬 첫 시도, 리플레이 1~65 + objects 그대로) — 2026-12-12
-- [ ] T116a–e. Stage 66–70 (70 = 단원 마무리 + 피날레)
+- [x] T116a. Stage 66 — 얼어서 한 박자 (빙결 포대가 행성 M으로 떨어지는 출발 길을 위로 쏨, 펄서 켜짐 1초/4초 = 포대 주기 240, 출발 창 125: L 80~115·215~230 = 탄을 피해야, L 120~200 = **일부러 맞아 0.5초 얼어야** WIN(WIN 중 빙결 54%), 기본 = 피함 L 90 A 28 N 34(76%) · 별 = 맞음 L 130 A 6(62%, 별/WIN 0.22), 펄서 끔 창 240, 지름길 없음, 리플레이 1~66 + objects 그대로) — 2026-12-12
+- [ ] T116b–e. Stage 67–70 (70 = 단원 마무리 + 피날레)
 - [ ] T117. 70 중간 마감 QA 🔍 — **STOP 없음**, T117b로
 - [ ] T117b. 80칸 + 선택 화면 8페이지 🔍
 - [ ] T118a. 구조 캡슐 + 중력건 (71~75용, ReplayRunner 구조 켬 줄) 🔍
@@ -172,17 +173,16 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T110b 빙결탄 + 아군 급유선 = `Turret.gd` kind 2 `FREEZE`·3 `TANKER`(프리팹 `Turret_Freeze`·`Ally_Tanker`). 문서 `docs/tasks/T110b-freeze-tanker.md`, 시뮬 `tools/stage_sim/sim29.py`, 테스트 표 `t110b.py obj`(씬 `T110b_Freeze`·`T110b_Tanker`).
-- **다음 T116a(Stage 66 빙결탄 입문):** 스펙 3절 66줄(빙결·펄서·행성 M, 판단 ② = 맞을지). sim29 `lay['turret']`에 `dict(kind='freeze', ...)`, 급유선은 `kind='tanker'`(period 기본 300, item 무시). 출력 `frz_n`(맞은 수)·`frz_f`(멈춘 프레임)·`cap_n`(잡은 캡슐). 엔진 프레임 비교는 `t110a.engine_frames`.
-- **빙결 규칙 요약:** 맞은 프레임부터 30프레임 이동 단계 전체를 건너뜀(중력·추진·연료·접촉·능력·피날레 진입). 위험물·맵 밖·세계는 그대로 → 멈춘 자리에 빔·소행성이 오면 실패. 펄서 박자를 30f 어긋나게 쓰는 게 66의 깨달음.
-- **탐색 교훈(T115, 그대로):** 큰 맵은 ① 포대 없이 행성 × 문 칸 덮음 ② 포대를 "길 점·문 앞 점 잇는 선"으로 무작위 ③ 피날레는 검증된 무대 평행 이동. 출발 L은 실제 출발 프레임(포대 나이 = 절대 프레임 + 위상) — L마다 `run(..., L=l)`.
-- **엔진 확인:** 임의 입력 확인은 임시 ReplayRunner 자식에서 `_ready` 첫 줄 `GameState.replay_mode = true`. 헤드리스 전체 리플레이: 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0` + `_ready`에서 `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 4~6분(백그라운드로 돌리고 그동안 문서). `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate·add_child → 조건까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game, max_resolution 0)`(첫 호출은 검은 화면·시간 초과일 수 있음, 한두 번 더).
-- **새 SVG를 디스크에 먼저 만들면** loop_sync가 import 전에 읽어 에디터 로그에 "Failed loading resource" 2줄이 남는다(무해, `write_text` 뒤 정상). 후보 SVG(`_candidates/`)도 checks C11 대상이라 `write_text` 필요.
-- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다. T110b는 리플레이 모드만 써서 안 건드림. **65 클리어 → 보상·단원 13 흐름은 FlowRunner로 안 돌렸다(T117에서).**
-- **사람 확인 거리:** T110b 멈춤 그림(얼음 껍질)·캡슐 속도 180·급유선 몸체(ASSETS 대기). T115 기믹 5·피날레 약 8초·봉인탄 길이 정거장과 겹쳐 그려짐. T114 길이 띠 좁음. T113 별이 띠 모서리·꾹 WIN. T112 포대가 TGF 고리 안·꾹 WIN. T111 늦은 A 꾹 WIN. T110a 포대 몸체, 빔 굵기, 봉인탄 색. T109 단원 이름·별자리. T107 패널 자리, T107b 주황 굵기.
-- **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
-- **에디터 로그 옛 에러 2줄**(`scenes/tests/_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러)은 무관 — 게임 실행은 정상.
+- **이번(2026-12-12):** T116a Stage 66 "얼어서 한 박자" = 빙결 포대 + 펄서 + 행성 M. 문서 `docs/stages/stage66.md`, 탐색 `tools/stage_sim/t116ag.py`(생성, t112g 틀: TGF → 펄서, 봉인 → 빙결, 정밀 단계에 빙결 비율)·`t116ac.py`(sum·hold·row·star·sol)·`t116astar.py`(별 자리, 궤적 한 번으로 자리마다 셈).
+- **다음 T116b(Stage 67 급유선 입문):** 스펙 3절 67줄(급유선·화염·레이저·행성, 판단 ② = 캡슐 잡는 밀기). sim29 `lay['turret']`에 `dict(kind='tanker', p, aim, reach, period 300, phase)` — 주기 300이라 `at_L`의 포대 주기도 300(t116ag `at_L`은 `t.get('period', 240)`을 씀, 레이저와 주기가 다르면 L 표 길이 = 최소공배수 1200 또는 같은 주기로 맞춤). 출력 `cap_n`. 화염 = `ab='fire'` 열 게이지(HEAT).
+- **탐색 교훈(T116a):** 행성 M 곁 출발은 A 0부터 WIN 띠가 이어져 `AMIN=12`·띠 하나 조건에서 0개 → `AMIN=0 NB=2`. 펄서 끔 조건은 "창·WIN이 달라짐"(abs)으로 — 펄서는 길을 막는 쪽(끄면 창 넓어짐). 씨앗 하나 270초에 배치 60~70개, 통과 0~1개 → 씨앗 3~4개 돌릴 각오.
+- **빙결 규칙 요약:** 맞은 프레임부터 30프레임 이동 단계 전체를 건너뜀. 엔진 입력 창은 절대 프레임이라 멈춘 동안 누른 프레임은 연료를 안 씀(맞는 L의 `used`가 N보다 작게 나옴).
+- **엔진 확인:** 헤드리스 전체 리플레이 = 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0` + `_ready`에서 `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60 --path . <씬> -- stage66` 약 5~7분(전체는 백그라운드로, 그동안 스크린샷·문서). `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate(별 해법이면 `solution_thrust`·`launch_frame`을 별 것으로) → add_child → 조건(`frozen_frames >= 12` 등)까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game, max_resolution 0)`(첫 호출은 시간 초과, 한 번 더).
+- **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다. T116a는 리플레이 모드 + 준비 화면만이라 안 건드림. **65 클리어 → 보상·단원 13 흐름은 FlowRunner로 안 돌렸다(T117에서).**
+- **사람 확인 거리:** T116a 길이 띠 좁음·준비 단계 탄이 우주선을 뚫고 지나는 그림. T110b 멈춤 그림·캡슐 속도 180·급유선 몸체(ASSETS 대기). T115 기믹 5·피날레 약 8초. T114 길이 띠 좁음. T113 별이 띠 모서리·꾹 WIN. T112 포대가 TGF 고리 안·꾹 WIN. T111 늦은 A 꾹 WIN. T110a 포대 몸체·빔 굵기·봉인탄 색. T109 단원 이름·별자리. T107 패널 자리, T107b 주황 굵기.
+- **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
+- **에디터 로그 옛 에러 4줄**(`_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러, T110b SVG 2줄 "Failed loading")은 무관 — 게임 로그 0.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -199,6 +199,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T116a] Stage 66 길이 띠가 좁다(피하는 L A 28 → N 31~37 = 7프레임). 별 자리가 빙결 길 전용이 아님(별 WIN 중 빙결 64%). 펄서 혼돈 바늘 WIN 몇 개(L 185 A 142 등). 준비 단계에 탄이 출발 자리의 우주선을 뚫고 지나는 그림(출발 전 판정 없음). 선택 화면 아이콘이 `pulsar`(포대 아이콘 없음, [T111]과 같은 질문). T117 사람 확인 목록에 "66 맞을지가 출발 박자로 갈리는 게 읽히는지 · 얼어서 기다리기가 보이는지".
 - [T115] Stage 65 기믹 수가 행성 M까지 세면 5(61~90 기준 3~4, 스펙 3절은 4로 셈). 피날레가 약 8초(Stage 50 무대 그대로)로 길다. 봉인탄 길이 정거장 위를 지나 그림이 겹친다. 65 클리어 → 보상(무효·약화·강화)·단원 13 첫 페이지 흐름은 FlowRunner로 안 돌림. 피날레 중 밀어 벗어나는 길(수집품 자리 후보)은 안 잼. T117 사람 확인 목록에 "65 급유 바로 뒤 밀기가 읽히는지 · 레이저 한 줄이 길과 문 앞을 둘 다 막는 게 보이는지".
 - [T114] Stage 64 길이 띠가 좁다(A 46 → 6프레임, A ≥ 64 → 1프레임 안팎, 별 길 A 62 → 3프레임). 꾹은 A 40~43에서만 WIN. 방치는 몇 바퀴(약 19초) 돈 뒤 빔에 맞아 실패. 판 위 끝이 자기장 영역 고리 안에 그려짐(그림만). T117 사람 확인 목록에 "64 손 뗄 때가 튕길 각이 읽히는지 · 길이 띠가 너무 좁지 않은지".
 - [T113] Stage 63 판단 ②가 출발 직후(A 12~32 = 0.2~0.53초)라 빠르고, A ≥ 25면 꾹도 WIN(길이 판단 약함). 바람 띠는 "밀고 난 뒤 실어 줌"이라 띠 안에서 미는 판단은 없다. 별이 띠 모서리에 붙어 보인다(그림만). T117 사람 확인 목록에 "63 일찍 밀어 두면 잠겨도 된다가 읽히는지".
