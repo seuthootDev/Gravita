@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96u2 Stage 30 피날레 자기장 행성 6 → 4 (INBOX 2026-12-11), 그다음 T96g2 Stage 55 피날레 마그네타로 다시 → 둘 다 끝나면 DONE + `loop/STOP`(T105는 사람이 8차를 열 때)
+**다음 태스크:** T96g2 Stage 55 피날레 마그네타로 다시 (INBOX 2026-12-11) → 끝나면 DONE + `loop/STOP`(T105는 사람이 8차를 열 때)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -146,20 +146,21 @@
 - [x] T96w. Stage 40 피날레 — 은하수 길 위에 급유 겹쳐 더 많이 (규칙: 정거장은 길 위에서도 급유(엔진 `ride_contact`·sim27, 45·55 리플레이 그대로) · 틈 정거장 3 → 길 위 6, 입력 없이 Goal 100%·새 WIN 0·새 끝없음 0, 길·행성 하나씩 빼면 0%, 정거장 없으면 굽이 탈출 47%, 상한 170 그대로(가속은 굽이를 빗나가게 함), `t96w.py`) — 2026-12-11
 - [x] T96x. Stage 45 피날레 — 은하수 길 빼고 바람 띠만 + 급유 겹쳐 더 많이 (길·띠 3개·정거장 1 → 바람 깔때기: 안쪽으로 부는 벽 띠 둘(accel 300) + 정거장 5개(벽 위), 맵 972 → 1230, 입력 없이 Goal 기본 92.5%·별 90.4%·약화 100%, 새 WIN 0·새 끝없음 0, 띠 없음 7%·왼벽 없음 0%·오른벽 없음 55%, 피날레 중앙 1.7초, 엔진 하네스 같은 프레임 진입 줄 모두 같음, 리플레이 1~60 + objects, `t96x.py`) — 2026-12-11
 - [x] T96s3. Stage 20 피날레 줄이기 — 튕기는 판만 (INBOX 2026-12-11: 판 5 → 3, 가림 판 빼고 셋 다 피날레 길을 튕기며 Goal도 가림, 출구 (1525,316)·Goal (1637,157)·맵 1832, 입력 없이 Goal 93.6%(기본 62/63·늦은 41/47·별 23/23), 판마다 빼면 56/18/64%, 새 WIN 0·새 끝없음 0, 엔진 하네스 110/110, 리플레이 1~60 + objects, `t96s3.py`) — 2026-12-11
-- [ ] T96u2. Stage 30 피날레 자기장 행성 6 → 4(2쌍), 넷 다 빼면 결과가 달라져야 함, 입력 없이 Goal ≥ 87% (INBOX 2026-12-11)
+- [x] T96u2. Stage 30 피날레 자기장 행성 6 → 4 (INBOX 2026-12-11: 줄마다 쌍 하나, 둘째 입구 `FinIn2`를 축 259 → 194로 당김 (1971.5,535.4), Goal (1671,377), 입력 없이 Goal 95.7%, 행성 하나씩 빼면 47/27/53/51%, 새 WIN 0·새 끝없음 0(±3~6 18곳도 0), 엔진 하네스 43/44, 리플레이 1~60 + objects, `t96u2.py`) — 2026-12-11
 - [ ] T96g2. Stage 55 피날레 자기장 행성 2쌍 → 마그네타 2쌍(SGR 링에 안 죽게), 87% 못 넘으면 마그네타 1쌍 + 자기장 1쌍도 재고 나은 쪽 (INBOX 2026-12-11)
 - [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(T104 STOP 뒤 사람이 8차를 열면) (2026-12-10 INBOX)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96s3(이번, 2026-12-11):** Stage 20 피날레 판 5 → 3(가림 판 금지, 셋 다 튕기는 판이 Goal 가림 겸함). 결과·대안은 stage20.md "T96s3" 절. 도구 `tools/stage_sim/t96s3.py base|drop|search`(t96s2 `build`·`score` 재사용 + 판마다 빼기 `need` 벌점, env `NB` 판 수·`NEED` 0.15·`T0`·`NWW`). 판 2장은 새 WIN 0을 못 찾음.
-- **INBOX:** 첫 항목(20·30)은 20만 처리 → 미처리에 그대로 두고 "20 처리됨" 표시. 다음 T96u2(30), 그다음 T96g2(55). 둘 다 끝나면 상태 DONE + `loop/STOP`.
-- **T96u2 요령:** `t96u.py cmp`(쌍마다 빼기)·`t96m_nb2.FIN` 배치에서 시작. 새 WIN은 옛 맵 밖 길 집합에 대해 4000프레임으로 센다(T96s2 `right_set` 방식).
-- **하네스(이번 방식):** 임시 `scenes/tests/_TmpH20.gd` = `extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `hold_frames = 0`·`max_frames = 1200`(안 줄이면 TIMEOUT 줄마다 7200프레임), `_ready` 첫 줄 **`GameState.replay_mode = true`**(빠뜨리면 출발 안 해 모두 TIMEOUT), 줄마다 `await _run(path, false, {"thrust": [a, b], "launch_frame": 30})`. 110줄 약 50초. 마감 때 지움.
-- **헤드리스 전체 리플레이:** 임시 씬 `extends ReplayRunner` + `hold_frames = 0` + `await super._ready(); get_tree().quit()` 하나로 stage1~60 + objects 약 3분 15초(`timeout 295` 안).
-- **화면 확인:** 임시 씬이 `replay_mode = true`로 스테이지를 붙이고 `stage.frame >= N`까지 `physics_frame` 기다린 뒤 `get_tree().paused = true` → `project_run(custom, autosave=false)` → 8초 뒤 `editor_screenshot(game, max_resolution=0)`.
-- **사람 확인 거리:** 45 피날레가 1~4초로 짧아짐 · 벽 띠 세기 300인데 그림은 기본 띠와 같음(BACKLOG [T96x]). 20 피날레는 판 셋·약 1초.
-- **도구 이름 주의:** `t96y.py`는 T96(Stage 55) 표 도구라 이미 있다 — 새 도구 이름은 `git ls-files tools/stage_sim/<이름>`으로 먼저 확인.
+- **T96u2(이번, 2026-12-11):** Stage 30 피날레 행성 6 → 4. 결과·대안은 stage30.md "T96u2" 절. 도구 `tools/stage_sim/t96u2.py base|search|refine|clean|pick|robust|harness`(`lay4` = 줄 1 쌍·줄 2 쌍·`FinIn2` 축 e1·옆 e2·Goal). 입구를 고정하면 89%에서 막혔다 — 기믹을 줄이면 다음 입구·Goal을 당기는 값을 탐색에 넣는다.
+- **INBOX:** 20·30 항목 처리됨으로 옮김. 남은 미처리 = 55 마그네타 피날레 → 다음 T96g2. 끝나면 상태 DONE + `loop/STOP`.
+- **T96g2 요령:** stage55.md T96g 절과 `t96y.py`(55 표 도구)부터. SGR 링 주기와 진입 시각이 맞물리는지 먼저 잰다. 퍼즐 검사는 탐색 안에(`t96u2.py clean`처럼) 넣는다.
+- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe **`--headless --fixed-fps 60`**(빠뜨리면 실시간이라 295초에 stage12까지만) stage1~60 + objects 3분 13초.
+- **하네스:** 임시 스크립트 `_init`에서 `hold_frames = 0`·`max_frames = 1600`, `_ready` 첫 줄 `GameState.replay_mode = true`, json 줄마다 `await _run(path, false, {"thrust": row.thrust, "launch_frame": 30})`. 44줄 1분 안. 마감 때 지움.
+- **화면 확인:** 임시 씬이 `replay_mode = true`로 스테이지를 붙이고 `stage.frame >= N`까지 기다린 뒤 `get_tree().paused = true` → `filesystem_manage(reimport)` → `project_run(custom, autosave=false)` → 13초 뒤 `editor_screenshot(game, max_resolution=0)`.
+- **사람 확인 거리:** 30 피날레 행성 넷·약 2.2초, 줄 2 쌍 옆 +10이면 44%로 민감(엔진 = 시뮬이라 문제 없음). 45 피날레 1~4초 · 벽 띠 그림(BACKLOG [T96x]). 20 피날레 판 셋.
+- **에디터 로그:** 옛 `res://scenes/tests/_tmp/h.gd` 파싱 에러 1줄이 남아 있다(파일 없음, 이번 변경과 무관).
+- **도구 이름 주의:** `t96y.py`는 T96(Stage 55) 표 도구 — 새 도구 이름은 `git ls-files tools/stage_sim/<이름>`으로 먼저 확인.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
 - **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
