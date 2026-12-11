@@ -148,7 +148,7 @@ script = ExtResource("4")
 
 [node name="FinMag5" parent="." instance=ExtResource("8")]
 size_class = 0
-position = Vector2(1754, 137)
+position = Vector2(1695.4, 190.1)
 spin = -1
 
 [node name="GravityViz" type="Node2D" parent="FinMag5"]
@@ -156,26 +156,10 @@ script = ExtResource("4")
 
 [node name="FinMag6" parent="." instance=ExtResource("8")]
 size_class = 0
-position = Vector2(1894.1, 304)
+position = Vector2(1831.6, 352.5)
 spin = 1
 
 [node name="GravityViz" type="Node2D" parent="FinMag6"]
-script = ExtResource("4")
-
-[node name="FinMag7" parent="." instance=ExtResource("8")]
-size_class = 0
-position = Vector2(1660.5, 215.4)
-spin = -1
-
-[node name="GravityViz" type="Node2D" parent="FinMag7"]
-script = ExtResource("4")
-
-[node name="FinMag8" parent="." instance=ExtResource("8")]
-size_class = 0
-position = Vector2(1800.6, 382.4)
-spin = 1
-
-[node name="GravityViz" type="Node2D" parent="FinMag8"]
 script = ExtResource("4")
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
@@ -183,10 +167,10 @@ position = Vector2(1092, 108)
 radius = 44.0
 ride = true
 ride_max_speed = 250.0
-finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinMag1"), NodePath("../FinMag2"), NodePath("../FinMag3"), NodePath("../FinMag4"), NodePath("../FinIn2"), NodePath("../FinOut2"), NodePath("../FinMag5"), NodePath("../FinMag6"), NodePath("../FinMag7"), NodePath("../FinMag8")])
+finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinMag1"), NodePath("../FinMag2"), NodePath("../FinMag3"), NodePath("../FinMag4"), NodePath("../FinIn2"), NodePath("../FinOut2"), NodePath("../FinMag5"), NodePath("../FinMag6")])
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1685, 338)
+position = Vector2(1648, 379)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
