@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T111 Stage 61 — 레이저 입문 (마그네타 + 행성 M, 스펙 3절 61줄)
+**다음 태스크:** T112 Stage 62 — 봉인탄 입문 (TGF + 행성 M, 스펙 3절 62줄)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -155,7 +155,8 @@
 - [x] T108. Stage 61~80 아이디어 문서 (만들지 않음) — 2026-12-12
 - [x] T109. 70칸 + 선택 화면 (단원 12 "포대의 선"·13 "얼음 탄", 한 단원 한 페이지라 13페이지, 엔딩 = 70 뒤, 리플레이 1~60 + objects 그대로) 🔍 — 2026-12-12
 - [x] T110a. 레이저 포대 + 추진 봉인탄 (`Turret.gd` 프리팹 2·SVG 육각 받침, 레이저 = 4초 주기 1초 예고·0.5초 빔 → LASER, 봉인탄 = 0.5초 반짝임 → 260px/s 탄 → 1초 잠김(TGF 재사용, 길 위에서도), 몸체 HAZARD, 능력 무효 = 침묵, 피날레 멈춤, sim28 = 엔진 OBJ 10줄, 리플레이 1~60 + objects 그대로) 🔍 — 2026-12-12
-- [ ] T111–T115. Stage 61–65 (T108 스펙 3절 표, 65 = 마무리 + 피날레)
+- [x] T111. Stage 61 — 빔이 쉬는 틈 (행성 M을 돌아 마그네타에 꺾여 Goal로 가는 길을 레이저 빔이 두 번 가로지름, 포대 주기 300 = SGR, 출발 창 170 = 빔 틈 + 링 틈, A 44~124 · N 6~10f, 기본 77% · 별 = 늦게 A 104~124, 지름길 없음, 리플레이 1~61 + objects 그대로) — 2026-12-12
+- [ ] T112–T115. Stage 62–65 (T108 스펙 3절 표, 65 = 마무리 + 피날레)
 - [ ] T110b. 빙결탄 + 아군 급유선 (66~70용) 🔍
 - [ ] T116a–e. Stage 66–70 (70 = 단원 마무리 + 피날레)
 - [ ] T117. 70 중간 마감 QA 🔍 — **STOP 없음**, T117b로
@@ -168,18 +169,17 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T110a 적 포대 = `scenes/objects/space_objects/Turret.gd` + `Turret_Laser`/`Turret_Shell`(export `aim_deg`·`reach`·`period_frames`·`phase_seconds`). 규약·수치 = ARCHITECTURE "단원 12 적 포대", 문서 `docs/tasks/T110a-turrets.md`.
-- **다음 T111(Stage 61 레이저 입문):** 스펙 3절 61줄(레이저·마그네타·행성 M, 판단 ① 출발(빔 박자) ② 밀기 시작 ③ 길이, 지름길 없음). 탐색 시뮬 = **`sim28`**(`lay['turret']`, 결과 15 LASER), 엔진 프레임 비교 = `t110a.py engine_frames`. 단원 12 첫 스테이지라 공통 기준 = PLAN "Stage 51~ 난이도 곡선" + 7차 공통 + RULES(포대 빔·탄은 천체를 지나지 않게, 탄 사거리는 천체 앞에서 끊음).
-- **포대 배치 주의:** 빔은 직선(그림자 없음)이라 천체를 가로지르게 두면 "빔이 행성을 뚫음"으로 보인다. 봉인탄 사거리 ≤ 18 + 260 × (period − 30)/60. 정수 좌표 동률(빔 경계·Goal 반경)에 엔진이 1프레임 어긋날 수 있다 → 1px 옮긴다.
-- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`를 백업하고 끝나면 되돌린다(원본 `progress.before-T105.cfg`). T110a는 FlowRunner를 안 돌렸고 진행도도 안 건드림(리플레이 모드).
-- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = ""`(objects만이면 `"objects"`)·`hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분 10초. `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate·add_child → `stage.frame >= N`까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game)`(첫 장은 검을 수 있음, 한 번 더).
-- **GIMMICKS PNG:** `-s` 스크립트(`extends SceneTree`, `Image.load_svg_from_string(텍스트, 56/높이)` → `save_png("res://docs/gimmicks/…")`)를 콘솔 exe `--headless`로(임시 파일은 지움).
-- **사람 확인 거리:** T110a 포대 몸체(육각 vs 둥근 돔 — ASSETS 대기), 빔 굵기·예고 깜빡임, 봉인탄 색. T109 단원 이름·별자리 12·13. T107 패널 자리·V 접기, T107b 주황 굵기. 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋. T108 빙결 효과·구조 무게.
+- **이번(2026-12-12):** T111 Stage 61 "빔이 쉬는 틈" = 행성 M + 마그네타 + `Turret_Laser`(`period_frames` 300 = SGR 주기라 출발 박자가 0~299 한 바퀴). 문서 `docs/stages/stage61.md`, 탐색 `tools/stage_sim/t111g.py`(생성: 행성 → 밀기 → 마그네타 → 꺾인 길을 빔이 가로지름)·`t111c.py`(L×A×N 요약).
+- **다음 T112(Stage 62 봉인탄 입문):** 스펙 3절 62줄(봉인탄*·TGF·행성 M, 판단 ① 출발 ② 탄 앞/뒤 밀기 ③ 길이, TGF 잠김 + 탄 잠김 두 박자 사이가 ②). 탐색 = `sim28`(`lay['turret']` kind 'shell', 출력 `seal_n`·`lock_f`). t111g 틀을 고쳐 쓰면 됨(포대 kind만 바꾸고 칸 조건에 "봉인탄 무효 창 ≥ 창 + 40").
+- **포대 시뮬 주의:** sim28 `shift`는 포대 위상을 안 옮긴다 → L마다 run을 나누고 `t111g.at_L`로 포대 `phase`에 L을 더한다(마그네타·TGF 등은 `shift`). 포대 주기는 같은 스테이지 박자 기믹 주기와 맞추면 출발 창이 깔끔하다(61 = 300). 봉인탄 사거리 ≤ 18 + 260 × (period − 30)/60(sim28 assert).
+- **포대 배치 주의:** 빔은 직선(그림자 없음)이라 천체를 가로지르게 두지 않는다. 정수 좌표 동률(빔 경계·Goal 반경)에 엔진이 1프레임 어긋날 수 있다 → 1px 옮긴다. 61은 엔진 = 시뮬(LASER·SGR = 시뮬 − 1) 확인함.
+- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`를 백업하고 끝나면 되돌린다(원본 `progress.before-T105.cfg`). T111은 리플레이 모드만 써서 안 건드림.
+- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0` + `_ready`에서 `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분. 임의 입력은 `await _run(path, false, {"thrust": …, "launch_frame": L})`. `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** 임시 Node 스크립트가 `GameState.replay_mode = true` → 씬 instantiate·add_child → `stage.frame >= N`까지 `await physics_frame` → `get_tree().paused = true` → `project_run(custom, autosave=false)` + `editor_screenshot(game)`(첫 장은 아직 준비 단계일 수 있음, 한 번 더).
+- **사람 확인 거리:** T111 포대 주기 300(스펙 240)·늦은 A 꾹 WIN(별 길). T110a 포대 몸체(육각 vs 둥근 돔 — ASSETS 대기), 빔 굵기·예고 깜빡임, 봉인탄 색. T109 단원 이름·별자리 12·13. T107 패널 자리·V 접기, T107b 주황 굵기. 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋. T108 빙결 효과·구조 무게.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
 - **에디터 로그 옛 에러 2줄**(`scenes/tests/_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러)은 무관 — 게임 실행은 정상.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. Python으로 docs를 고칠 때 CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS)은 `newline=''`로 읽고 쓴다.
-- **줄 끝:** docs/*.md는 대개 LF(위 다섯은 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
@@ -195,6 +195,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T111] 선택 화면 칸 아이콘(`SpinPlanet` 종류)에 포대가 없어 61은 `rocky`. 61~65 단원 페이지가 포대 스테이지인 게 안 보임 — 포대 아이콘 종류를 더할지 70 QA(T117)에서.
 - [T105] FlowRunner "unit3: late push wins with fire off (no heat)"가 FAIL — Stage 20 피날레 재설계(T96s3) 뒤 피날레 화염·얼음 S 쌍이 heat 0.10을 줌(WIN은 그대로). 검사를 "피날레 전 heat 0" 또는 "HEAT 실패 아님"으로 고치는 게 맞아 보임. 70 QA(T117)에서.
 - [T96g2] 55 새 피날레의 탈출 길(남은 연료로 벗어나는 곳)을 아직 안 잼 — 지름길 해법은 0.30초가 남는다. 수집품 자리 후보 정리 때 잰다.
 - [T96u] "피날레 기믹은 끄면 달라지는 것만"(RULES 새 줄) 검사를 30·35(T96v: 태양만 장식, 사람 결정으로 둠)에만 했다 — 10·15·20·25·40·45·50·55·60 피날레는 기믹(쌍·판·웜홀) 하나씩 빼기를 안 잼. 40은 T96w에서 잼(길·행성 모두 필요, 정거장은 탈출용). 남은 T96x는 그 바퀴에서, 나머지는 TQ에서.
