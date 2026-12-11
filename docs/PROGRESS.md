@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96u Stage 30 피날레 — 단순하게(자기장 행성이 하는 일 재기) → 그 뒤 T96v~T96x
+**다음 태스크:** T96v Stage 35 피날레 — 지금 그대로 마감(T96n 닫기) + 맵 밖 0.5초만 고칠 수 있으면 → 그 뒤 T96w·T96x
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -141,7 +141,7 @@
 - [x] T96r2. Stage 15 피날레 다시 — 띄엄띄엄 짧은 판 (INBOX 2026-12-11: 곡면 범퍼 벽 + V자 홈 → 프레넬 배치 짧은 판 5장 + 뒤 판 1장(판 사이 ≥ 74px, 길이 35~108), Goal (1206,289), 맵 1488, 입력 없이 Goal 93.6%(기본 95.0·별 83.0), 해법 튕김 4번, 새 WIN 0·새 끝없음 0, 엔진 하네스 199/200, 탈출 길 없음) — 2026-12-11
 - [x] T96s2. Stage 20 피날레 다시 — 띄엄띄엄 짧은 판 + 화염·얼음 쌍 (INBOX 2026-12-11: Z 홈통 → 판 5장(판 사이 ≥ 89px, 길이 48~88, 왼쪽 셋은 옛 맵 밖 길 가림) + 출구 바로 위 S 쌍 김 문, Goal (1629,244), 맵 1864, 입력 없이 Goal 100%(김 ≥ 10프레임 92.7%, 튕김 가운데 1, 피날레 가운데 0.8초), 엔진 하네스 110/110 프레임까지 같음, 새 WIN 0·새 끝없음 0) — 2026-12-11
 - [x] T96t. Stage 25 피날레 — 자기장 회전 방향 반대로 재고 빠르면 바꿈 (재기만, 바꾸지 않음: 같은 배치 반대 0.1%(행성 1041) · 반대에 맞춘 탐색 약 21,900배치 최고 53.5%·피날레 가운데 161~174프레임 vs 지금 99.9%·154 → 느리고 90% 못 넘음, 씬 그대로, `t96t.py`) — 2026-12-11
-- [ ] T96u. Stage 30 피날레 — 단순하게(자기장 행성이 하는 일 재기)
+- [x] T96u. Stage 30 피날레 — 단순하게(자기장 행성이 하는 일 재기) (잼: 8개 능력 끔 1.2%·제거 26.5%라 기믹은 필요, 그런데 줄 2 첫 쌍은 빼도 94.3% → 줄 2를 쌍 하나가 출구에서 먼 Goal (1648,379)까지 끌고 가게 다시 둠: 행성 8 → 6, 입력 없이 Goal 97.1%, 쌍마다 빼면 55/0/26%, 새 WIN 0·새 끝없음 0, 리플레이 1~60 + objects, `t96u.py`, RULES "끄면 달라지는 것만" 줄) — 2026-12-11
 - [ ] T96v. Stage 35 피날레 — 지금 그대로 마감(T96n 닫기) + 맵 밖 0.5초만 고칠 수 있으면
 - [ ] T96w. Stage 40 피날레 — 은하수 길 위에 급유 겹쳐 더 많이
 - [ ] T96x. Stage 45 피날레 — 은하수 길 빼고 바람 띠만 + 급유 겹쳐 더 많이
@@ -149,15 +149,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96t(이번, 2026-12-11):** Stage 25 자기장 쌍 회전 반대로 재기 — 바꾸지 않음. 표·결론은 stage25.md "T96t" 절, 도구 `tools/stage_sim/t96t.py`(`cmp` · `scan` · `rand <sgn> <seed> [hmin hmax]`, 한 번 4분). 씬·리플레이 변화 없음(회귀 안 돌림).
-- **T96t에서 배운 것:** 반대 회전 자기장 쌍은 "진행 방향 왼쪽 +1"일 때만 길이 된다. 반대면 한쪽 영역에 든 우주선을 그 행성 쪽으로 꺾어 박는다(같은 배치 0.1%, 다시 찾아도 최고 53.5%이고 더 느림). sim26 피날레 표 한 번 ≈ 0.02초라 무작위 1만 배치가 4분.
-- **T96u(다음):** Stage 30 — 피날레 자기장 행성 쌍(쌍 2개 ×2줄)을 빼도 결과가 같은지(웜홀 2쌍만과 차이) 잰다. 같으면 기믹을 줄이거나 자기장 행성이 실제로 길을 꺾게 다시 둔다(PLAN T96q–T96x 표). 배치는 stage30.md T96m 절.
-- **그 뒤:** T96v(35 지금 그대로 마감 — WIP 4a5cf89를 완료로, 맵 밖 0.5초만 선택 수정) → T96w → T96x → T105(사람이 8차를 열면 — 그 전에 상태 `DONE` + `loop/STOP`, T104 마감과 같게).
-- **화면 확인:** `scenes/tests/_tmp/shot.gd`(창 모드 Godot `--fixed-fps 60 --path . res://scenes/tests/_tmp/shot.tscn -- <stage> <프레임> <png 절대경로> [star]`): `GameState.replay_mode = true` 뒤 스테이지를 붙이고 frame까지 `physics_frame` 기다렸다 `frame_post_draw` 뒤 `save_png`. 마감 때 지움 — 다시 만든다. MCP `editor_screenshot(game)`은 시간 초과가 잦다.
-- **하네스:** `_tmp/h.gd` = ReplayRunner 상속, `only_stage = "none"`, JSON 목록마다 `await _run(path, false, {"thrust": [a,b], "launch_frame": L})`, 결과·프레임을 시뮬 `fr`과 그대로 비교(20은 같은 프레임).
-- **헤드리스 리플레이:** `_tmp/q.gd`(`only_stage = 인자`, `hold_frames = 0`, `await super._ready(); get_tree().quit()`) + `one.sh <id>`(`--headless --fixed-fps 60 … | grep REPLAY | tail -12`) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 + objects 약 2분).
+- **T96u(이번, 2026-12-11):** Stage 30 피날레 줄 2를 쌍 2개 → 1개로(하나는 빼도 94.3%라 하는 일 없음). 남은 쌍이 출구에서 먼 Goal (1648,379)까지 끌고 감 — 빼면 26%. 표·결론은 stage30.md "T96u" 절, 도구 `tools/stage_sim/t96u.py`(`cmp`·`pairs`·`bend`·`clean <seed>`·`pick`·`robust`·`harness`).
+- **T96u에서 배운 것:** 웜홀 출구 바로 앞 Goal은 그 뒤 기믹을 무의미하게 만든다. "끄면 달라지는 것만" 검사 = 쌍 하나씩 drop/off 뒤 입력 없이 Goal < 90%(RULES 새 줄, 다른 피날레는 안 잼 → BACKLOG). Goal을 옮기면 퍼즐의 느린 옛 MAP_OUT 길이 닿을 수 있어 `clean`처럼 탐색 안에서 `puzzle_check`.
+- **T96v(다음):** Stage 35 — WIP 4a5cf89(웜홀 → 붉은 요정 새총 → 웜홀 → Goal, 태양 장식, 96.8%)를 완료로, T96n 체크·BACKLOG [T96n] 닫기. 요정 고리가 맵 밖으로 약 0.5초 나가는 것만 퍼즐·비율 그대로일 때 고친다(PLAN T96q–T96x 표). 새 RULES 줄(끄면 달라지는 것만)도 35에 한 번 잰다.
+- **그 뒤:** T96w(40) → T96x(45) → T105(사람이 8차를 열면 — 그 전에 상태 `DONE` + `loop/STOP`, T104 마감과 같게).
+- **화면 확인:** `scenes/tests/_tmp/shot.gd`(창 모드 Godot `--fixed-fps 60 --path . res://scenes/tests/_tmp/shot.tscn -- <stage> <프레임> <png 절대경로> [star]`): `GameState.replay_mode = true` 뒤 스테이지를 붙이고 frame까지 `physics_frame` 기다렸다 `frame_post_draw` 뒤 `save_png`. 마감 때 지움 — 다시 만든다(약 15줄). MCP `editor_screenshot(game)`은 시간 초과가 잦다.
+- **하네스:** `_tmp/h.gd` = ReplayRunner 상속, `only_stage = "none"`, JSON 목록마다 `await _run(path, false, {"thrust": t, "launch_frame": 30})`, 결과·프레임을 시뮬 `fr`과 비교, `a.frames - a.finage` = 엔진 진입 프레임.
+- **헤드리스 리플레이:** `_tmp/q.gd`(`only_stage = 인자`, `hold_frames = 0`, `await super._ready(); get_tree().quit()`) + `one.sh <id>`(`timeout 280 … --headless --fixed-fps 60 … | grep REPLAY | tail -12`) → `xargs -P 3 -n 1 sh one.sh < list.txt`(1~60 + objects 약 2분). 에디터가 `_tmp` 스크립트를 파싱해 로그에 가짜 에러를 남길 수 있음(지우면 사라짐).
 - **61~ 스테이지 마감마다:** difficulty.md에 행 추가(연료 = 마감 리플레이 `fuel_left` — 남은 비율). 10개마다 곡선 다시 그리기.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 문서 그림 PNG 변환 = `cairosvg`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 시뮬 trace(`trace=True`)는 프레임마다 (5, n) 배열 목록 — `np.stack` 뒤 `[f, 0, k]`로 읽고 통째로 print하지 말 것. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
 - **줄 끝:** docs/*.md는 대개 LF(INBOX는 CRLF), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
 - Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -174,6 +174,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T96u] "피날레 기믹은 끄면 달라지는 것만"(RULES 새 줄) 검사를 30에만 했다 — 10·15·20·25·40·45·50·55·60 피날레는 기믹(쌍·판·웜홀) 하나씩 빼기를 안 잼. 남은 T96v~x는 그 바퀴에서, 나머지는 TQ에서.
 - [T103] Stage 60 피날레 탈출 길(피날레 중 밀어 벗어나는 곳)은 T102·T103 모두 안 잼 — 수집품 자리 정할 때(다음 피날레 태스크 또는 TQ) 잰다. T103 분류 표 `docs/tasks/T103-qa.md`.
 - [T102] Stage 60 지름길이 "안 밀어도 WIN"(마그네타 약화 — 비율 2배 아이템이 없어서)이라 T88 ❓ ①(40·45·49)과 같은 질문에 걸린다. 창 안 WIN 비율 0.22로 59보다 쉽고(출발 박자가 대신 길다), 반사판 벽에 튕겨 돌아와 길에 타는 행운 WIN이 드물게 있다(톡 N2 76/35,173). 블루 빔은 Goal에 꼭 필요하지 않다(빔 끔이어도 대부분 Goal). 피날레 탈출 길은 재지 않음. T103 사람 확인 목록에 "60 렌즈 안 일찍·조금만이 읽히는지 · FRB 파면 + 링 박자 · 꺾쇠 벽이 무엇인지 보이는지 · 피날레 길이(입구 탑승 뒤 약 6.4초) · 지름길이 너무 쉬운지".
 - [T99] Stage 57 판단 ①의 이른 끝(A 91)은 화염과 무관한 "아직 휘는 중"이고, 렌즈가 늦게 보이게 해도 창(40프레임)이 넓어 늦은 끝(HEAT)에 닿으려면 별을 노릴 때뿐이다 — 렌즈가 기본 해법 판단을 얼마나 흔드는지는 사람 확인 필요. 능력 무효를 쓰면 WIN 약 1.9배(입문이라 지름길로 안 셈). 별이 열 고리 가장자리에 걸쳐 보임(그림만). T103 사람 확인 목록에 "57 게이지가 식을 때 민다가 읽히는지 · 렌즈 그림이 고리 안에 보이는 게 헷갈리지 않는지 · 별 난이도(별/WIN 0.41)".

@@ -147,3 +147,11 @@ if __name__ == '__main__' and sys.argv[1] == 'clean':
 if __name__ == '__main__' and sys.argv[1] == 'robust':
     for d in [dict(s=PICK['s']+ds) for ds in (-6, -3, 3, 6)] + [dict(g1=PICK['g1']+dg) for dg in (-6, 6)] + [dict(g2=PICK['g2']+dg) for dg in (-6, 6)] + [dict(h=PICK['h']+dh) for dh in (-3, 3)]:
         print(d, L.puzzle_check(bend(**dict(PICK, **d))))
+
+if __name__ == '__main__' and sys.argv[1] == 'harness':  # python t96u.py harness <out.json> <n>
+    import json
+    R, r0, w, C = L.entries(); lay = bend(**PICK); q = K.run(lay, C, maxf=K.LF+3000)
+    idx = np.random.default_rng(0).choice(len(C), int(sys.argv[3]), replace=False)
+    fail = np.where(q['res'] != 1)[0][:4]; idx = np.unique(np.concatenate([idx, fail]))  # 실패 몇 개도 같이 대조
+    out = [dict(thrust=[int(v) for v in (C[i] if C[i][3] > 0 else C[i][:2])], res=K.NAMES[int(q['res'][i])], fr=int(q['fr'][i]), star=bool(q['got'][i])) for i in idx]
+    json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})
