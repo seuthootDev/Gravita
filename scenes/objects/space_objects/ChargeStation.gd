@@ -1,7 +1,7 @@
 extends Node2D
 
 ## 충전 정거장(T23): 우주선이 지나가면(중심 거리 < CHARGER_RADIUS + 우주선 Reach) 연료를 지급량 × CHARGER_RATIO만큼
-## 채운다(상한 지급량). 한 판에 한 번. StageBase가 출발 뒤 매 프레임 ship.sim_step 바로 다음에 ship_contact()를 부른다
+## 채운다(상한 지급량). 한 판에 한 번. 은하수 길을 타는 중에도 준다(T96w, 시뮬 sim27). StageBase가 출발 뒤 매 프레임 ship.sim_step 바로 다음에 ship_contact()를 부른다
 ## (Area 지연 없음, 시뮬 sim11과 같은 식). 쓰고 나면 빈 그림(charger_empty.svg)으로 바뀐다.
 
 @export var empty_texture: Texture2D
@@ -13,6 +13,7 @@ var _base_scale := Vector2.ONE
 
 func _ready() -> void:
 	add_to_group("ship_contact")  # StageBase.CONTACT_GROUP
+	add_to_group("ride_contact")  # StageBase.RIDE_CONTACT_GROUP — 은하수 길 위에서도 급유(T96w)
 	add_to_group("sim_mover")
 	if _sprite:
 		_base_scale = _sprite.scale

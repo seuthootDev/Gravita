@@ -88,22 +88,31 @@ b_path = NodePath("../FinOut")
 points = PackedVector2Array(1751, 687, 1751, 617, 1786, 572, 1841, 557, 1901, 557)
 
 [node name="FinCharge1" parent="." instance=ExtResource("7")]
-position = Vector2(1941, 557)
+position = Vector2(1811, 565)
 
 [node name="FinRail2" parent="." instance=ExtResource("mw")]
 points = PackedVector2Array(1981, 557, 2041, 557, 2076, 517, 2076, 457, 2041, 417, 1981, 407, 1931, 407)
 
 [node name="FinCharge2" parent="." instance=ExtResource("7")]
-position = Vector2(1891, 407)
+position = Vector2(2076, 487)
+
+[node name="FinCharge3" parent="." instance=ExtResource("7")]
+position = Vector2(2011, 412)
 
 [node name="FinRail3" parent="." instance=ExtResource("mw")]
 points = PackedVector2Array(1851, 407, 1801, 407, 1766, 367, 1771, 307, 1811, 277, 1871, 277)
 
-[node name="FinCharge3" parent="." instance=ExtResource("7")]
-position = Vector2(1911, 277)
+[node name="FinCharge4" parent="." instance=ExtResource("7")]
+position = Vector2(1768, 337)
 
 [node name="FinRail4" parent="." instance=ExtResource("mw")]
 points = PackedVector2Array(1951, 277, 2011, 277, 2051, 247, 2101, 246, 2151, 247)
+
+[node name="FinCharge5" parent="." instance=ExtResource("7")]
+position = Vector2(2031, 262)
+
+[node name="FinCharge6" parent="." instance=ExtResource("7")]
+position = Vector2(2101, 246)
 
 [node name="FinBend" parent="." instance=ExtResource("rocky")]
 size_class = 0
@@ -117,7 +126,7 @@ position = Vector2(972, 324)
 radius = 44.0
 ride = true
 ride_max_speed = 170.0
-finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinRail1"), NodePath("../FinCharge1"), NodePath("../FinRail2"), NodePath("../FinCharge2"), NodePath("../FinRail3"), NodePath("../FinCharge3"), NodePath("../FinRail4"), NodePath("../FinBend")])
+finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinRail1"), NodePath("../FinCharge1"), NodePath("../FinRail2"), NodePath("../FinCharge2"), NodePath("../FinCharge3"), NodePath("../FinRail3"), NodePath("../FinCharge4"), NodePath("../FinRail4"), NodePath("../FinCharge5"), NodePath("../FinCharge6"), NodePath("../FinBend")])
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(2183, 508)

@@ -15,6 +15,8 @@ signal finale_started
 const DT := 1.0 / 60.0
 ## ship_contact(ship, frame)를 가진 노드 그룹(T23). 출발 뒤 ship.sim_step 바로 다음, 맵 밖 검사 전에 부른다.
 const CONTACT_GROUP := "ship_contact"
+## 은하수 길 위에서도 부르는 접촉 오브젝트(T96w: 충전 정거장만). 길 위 프레임은 CONTACT_GROUP 대신 이 그룹만 부른다.
+const RIDE_CONTACT_GROUP := "ride_contact"
 ## 능력 행성 그룹(T30, AbilityPlanet.GROUP). 출발 뒤 ship_contact 다음에 _apply_abilities()가 본다.
 const ABILITY_GROUP := "ability_planet"
 ## 가스 구름 그룹(T42, GasCloud.GROUP). _apply_abilities()가 hides()로 우주선을 숨긴다.
@@ -243,6 +245,9 @@ func _physics_process(_delta: float) -> void:
 		if not was_riding:
 			# 우주선을 직접 바꾸는 오브젝트(반사판·충전 정거장, T23·은하수 길 입구 T64)는 Area 시그널 지연 없이 여기서 판정한다.
 			for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
+				c.ship_contact(ship, frame)
+		else:
+			for c in get_tree().get_nodes_in_group(RIDE_CONTACT_GROUP):
 				c.ship_contact(ship, frame)
 		if ship.riding == null:
 			_apply_abilities()
