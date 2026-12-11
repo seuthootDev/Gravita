@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96x Stage 45 피날레 — 은하수 길 빼고 바람 띠만 + 급유 겹쳐 더 많이 → 그 뒤 T105(사람이 8차를 열면)
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** T105 은하 준비 — 사람이 8차를 열면(INBOX). T96q–T96x 피날레 사람 리뷰 고치기 모두 끝, `loop/STOP`
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -144,22 +144,21 @@
 - [x] T96u. Stage 30 피날레 — 단순하게(자기장 행성이 하는 일 재기) (잼: 8개 능력 끔 1.2%·제거 26.5%라 기믹은 필요, 그런데 줄 2 첫 쌍은 빼도 94.3% → 줄 2를 쌍 하나가 출구에서 먼 Goal (1648,379)까지 끌고 가게 다시 둠: 행성 8 → 6, 입력 없이 Goal 97.1%, 쌍마다 빼면 55/0/26%, 새 WIN 0·새 끝없음 0, 리플레이 1~60 + objects, `t96u.py`, RULES "끄면 달라지는 것만" 줄) — 2026-12-11
 - [x] T96v. Stage 35 피날레 — 지금 그대로 마감(T96n 닫기) + 맵 밖 고리 (맵 2000 → 2160: WIN 궤적 x 최대 2137이라 2080은 12%가 아직 화면 밖, 숫자 전부 그대로 — 입력 없이 Goal 96.8%·새 WIN 0·새 끝없음 0·흘러가는 줄 나쁨 0, 빼기 검사 요정 0.7%·요정 능력 끔 10.2%·모으는 웜홀 0%·태양 96.8%(장식, 사람 결정으로 둠), 리플레이 1~60 + objects, `t96v.py`) — 2026-12-11
 - [x] T96w. Stage 40 피날레 — 은하수 길 위에 급유 겹쳐 더 많이 (규칙: 정거장은 길 위에서도 급유(엔진 `ride_contact`·sim27, 45·55 리플레이 그대로) · 틈 정거장 3 → 길 위 6, 입력 없이 Goal 100%·새 WIN 0·새 끝없음 0, 길·행성 하나씩 빼면 0%, 정거장 없으면 굽이 탈출 47%, 상한 170 그대로(가속은 굽이를 빗나가게 함), `t96w.py`) — 2026-12-11
-- [ ] T96x. Stage 45 피날레 — 은하수 길 빼고 바람 띠만 + 급유 겹쳐 더 많이
+- [x] T96x. Stage 45 피날레 — 은하수 길 빼고 바람 띠만 + 급유 겹쳐 더 많이 (길·띠 3개·정거장 1 → 바람 깔때기: 안쪽으로 부는 벽 띠 둘(accel 300) + 정거장 5개(벽 위), 맵 972 → 1230, 입력 없이 Goal 기본 92.5%·별 90.4%·약화 100%, 새 WIN 0·새 끝없음 0, 띠 없음 7%·왼벽 없음 0%·오른벽 없음 55%, 피날레 중앙 1.7초, 엔진 하네스 같은 프레임 진입 줄 모두 같음, 리플레이 1~60 + objects, `t96x.py`) — 2026-12-11
 - [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(T104 STOP 뒤 사람이 8차를 열면) (2026-12-10 INBOX)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96w(이번, 2026-12-11):** 엔진 규칙 하나 — 충전 정거장은 은하수 길을 타는 중에도 급유(`ChargeStation` 그룹 `ride_contact`, `StageBase.RIDE_CONTACT_GROUP`, 시뮬 **sim27**). 45·55 리플레이는 규칙 전·후 같음. Stage 40 피날레 정거장 3(길 사이 틈) → 6(길 위). 상한 170 그대로(이유: stage40.md "T96w" 리뷰). 도구 `tools/stage_sim/t96w.py eq|check|fuel|drop|sol|harness`.
-- **T96x(다음):** Stage 45 — 피날레에서 은하수 길을 빼고 바람 띠만으로 Goal, 정거장을 띠와 겹쳐 더 많이(PLAN T96q–T96x 표). 새 탐색은 sim27(`sys.modules['sim26'] = sim27`). 지금 45 피날레는 "길이 한 줄로 모으고 → 띠가 일직선 가속"(stage45.md) — 길을 빼면 진입 속도·방향(90~279)이 퍼지므로 띠만으로 모으는 배치를 찾아야 한다. "끄면 달라지는 것만"(띠 하나씩 빼기)도 잰다.
-- **그 뒤:** T105(사람이 8차를 열면 — 그 전에 상태 `DONE` + `loop/STOP`, T104 마감과 같게).
-- **화면 확인:** `scenes/tests/_tmp/shot.gd`(창 모드 Godot `--fixed-fps 60 --path . res://scenes/tests/_tmp/shot.tscn -- stage40 <프레임> <png 절대경로>`): `GameState.replay_mode = true` → 스테이지 붙이고 frame만큼 `physics_frame` → `frame_post_draw` → `save_png`. `.tscn` = Node + 스크립트 한 줄. 마감 때 지움(약 15줄).
-- **하네스:** `_tmp/h.gd` = ReplayRunner 상속, **`GameState.replay_mode = true` 먼저**(빠뜨리면 전부 TIMEOUT), `only_stage = "none"`, JSON 줄마다 `await _run(path, false, {"thrust": r.thrust, "launch_frame": r.L})`. 시뮬 thrust = L + A, 엔진 프레임 ≈ 시뮬 fr + L + 1.
-- **헤드리스 리플레이:** `_tmp/q.gd`(`only_stage = 인자`, `hold_frames = 0`, `await super._ready(); get_tree().quit()`) + `one.sh <id>`(`timeout 280 … --headless --fixed-fps 60 … -- $1 | grep REPLAY | tail -12`) → `xargs -P 3 -n 1 sh one.sh < list.txt`(stage1~60 + objects 약 2분). 에디터가 `_tmp` 스크립트를 파싱해 로그에 가짜 에러를 남김(지우면 사라짐).
-- **옛 엔진과 비교:** `git stash`는 추적 파일 변경이 없으면 아무것도 안 함 — `git checkout HEAD~1 -- <파일>`로 돌려 돌리고 `git checkout HEAD -- <파일>`로 되돌린다.
+- **T96x(이번, 2026-12-11):** Stage 45 피날레 = 바람 깔때기. 출구 (269,795) 아래 왼벽 `FinWindL`(동쪽)·오른벽 `FinWindR`(165°) 둘 다 `accel` 300, 정거장 `FinCharge1~5`, Goal (294,1120), 맵 1400×1230. 결과·대안은 stage45.md "T96x" 절. 도구 `tools/stage_sim/t96x.py fin|drop|push|harness|fsearch|climb`(sim27, 띠 6번째 칸 = accel).
+- **상태 DONE + `loop/STOP`:** T96q–T96x 끝. 다음 T105는 사람이 8차를 열 때(INBOX). TQ는 130 뒤.
+- **사람 확인 거리:** 45 피날레가 1~4초로 짧아짐 · 벽 띠 세기 300인데 그림은 기본 띠와 같음(BACKLOG [T96x]).
+- **피날레 띠 탐색 요령:** 고른 가속 띠는 속도를 모으지 못한다(보존장). 모으려면 "안쪽으로 부는 벽"(들어간 깊이만큼 되받아침)으로 가두고, 무작위 탐색에는 "띠 없이 Goal" 비율 벌점을 꼭 넣는다(없으면 출구 바로 아래 Goal만 나옴).
+- **화면 확인:** `scenes/tests/_tmp/shot.gd`(창 모드 Godot `--fixed-fps 60 --path . res://scenes/tests/_tmp/shot.tscn -- stage45 <프레임> <png 절대경로>`): `GameState.replay_mode = true` → 스테이지 붙이고 frame만큼 `physics_frame` → `frame_post_draw` → `save_png`. 마감 때 `_tmp` 지움. Goal이 맵 아래 끝 가까이면 카메라가 걸려 조작 안내 글자와 겹친다 → Goal 아래로 맵 여유 ≥ 110.
+- **하네스:** `_tmp/h.gd` = ReplayRunner 상속, **`GameState.replay_mode = true` 먼저**, `only_stage = "none"`, 줄마다 `await _run(path, false, {"thrust", "launch_frame", "items"}, {"Planet": "gravity_down"})`. `o.finage`(피날레 진입부터 프레임)·`o.arrived`로 퍼즐 궤적 차이(진입 안 함 = age 0)와 피날레 차이를 가른다.
+- **헤드리스 리플레이:** `_tmp/q.gd`(`only_stage = 인자`, `hold_frames = 0`, `await super._ready(); get_tree().quit()`) + `one.sh <id>` → `xargs -P 3 -n 1 sh one.sh < list.txt`(stage1~60 + objects 약 2분).
 - **61~ 스테이지 마감마다:** difficulty.md에 행 추가. 10개마다 곡선 다시 그리기.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → 끝나면 `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 시뮬 trace는 `np.stack(o['tr'])` = (프레임, 5, n). 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
-- **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE는 CRLF), .gd·.tscn은 LF. 파이썬으로 쓸 때 `newline=''`.
-- Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
+- **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
@@ -265,3 +264,4 @@
 - [T85] 피날레 경로는 스테이지가 `points`로 손으로 정한다 — 경로가 별 위를 지나도(별 안 먹음) 자기 교차해도 검사가 없다. 테스트 씬은 둘 다 한다(일부러). 피날레가 Stage 50 하나에서 좋으면 45 같은 단원 마무리로 넓힐지는 사람 플레이 뒤(아이디어 문서 6절 🅰 (나)). T88 사람 확인 목록에 "피날레 느낌·길이(약 2초 + 0.8초 섬광)·진입 문이 끝으로 읽히는지".
 - [T100] Stage 58 지름길을 PLAN 시작안(마그네타 능력 무효)에서 마그네타 중력 제거로 바꿨다(무효 WIN 0). 결과 패널이 왼쪽으로 비켜 마그네타 일부를 덮는다(길·Goal은 보임). 별이 마그네타 영역 경계 바로 밖이라 영역 화살표에 붙어 보인다. T103 사람 확인 목록에 "58 렌즈 속 밀기 시작 = 꺾임 자리가 읽히는지 · 링 박자(창 219/300)가 느껴지는지 · 별 난이도(별/WIN 0.48)".
 - [T101] Stage 59 판단 ③은 "충분히 밀기"라 A 띠(56~85) 안에서 꾹도 WIN이다(52·53·55와 같은 약점). 빔(자이언트)은 출발 L만 가르고 빔 꺼진 L에서는 WIN 표가 같다(순수 박자). 자이언트 강화(5.2배)·능력 무효(창 240)도 지름길이 된다. 별이 Goal 바로 왼쪽 아래(줄마다 최소 N)라 Goal과 붙어 보인다. T103 사람 확인 목록에 "59 출구가 렌즈 안일 때 나오자마자 미는 게 읽히는지 · 빔 박자 · 별 난이도".
+- [T96x] Stage 45 피날레 벽 띠 둘은 `accel` 300(기본 120의 2.5배)인데 그림(화살 점 밀도·속도)은 기본 띠와 같다. GIMMICKS 강화판 후보 "태양풍 폭풍"(가속 2배, 화살 빽빽·빠름)과 겹침 — 그림을 세기에 맞출지 사람 결정 거리(퍼즐·비율 무관).

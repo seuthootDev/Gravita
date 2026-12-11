@@ -27,7 +27,7 @@ script = ExtResource("1")
 stage_id = "stage45"
 display_name = "Stage 45 — 받은 만큼만"
 fuel_seconds = 0.5
-world_bounds = Rect2(0, 0, 1400, 1180)
+world_bounds = Rect2(0, 0, 1400, 1230)
 solution_thrust = PackedInt32Array(213, 243, 331, 336)
 launch_frame = 102
 star_solution_thrust = PackedInt32Array(192, 196, 333, 355)
@@ -101,16 +101,16 @@ size = Vector2(154, 263)
 accel = 300.0
 
 [node name="FinCharge1" parent="." instance=ExtResource("charge")]
-position = Vector2(238, 800)
+position = Vector2(232, 835)
 
 [node name="FinCharge2" parent="." instance=ExtResource("charge")]
-position = Vector2(238, 870)
+position = Vector2(232, 900)
 
 [node name="FinCharge3" parent="." instance=ExtResource("charge")]
-position = Vector2(238, 940)
+position = Vector2(232, 965)
 
 [node name="FinCharge4" parent="." instance=ExtResource("charge")]
-position = Vector2(238, 1010)
+position = Vector2(232, 1030)
 
 [node name="FinCharge5" parent="." instance=ExtResource("charge")]
 position = Vector2(300, 1035)

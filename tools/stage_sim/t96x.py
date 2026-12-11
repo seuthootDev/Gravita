@@ -115,7 +115,7 @@ if __name__ == '__main__' and sys.argv[1] == 'climb':  # python t96x.py climb H 
     print('best', s, json.dumps(p))
     c = funnel(p, H); print('full', rate(c)[0], 'none', rate(dict(c, belts=[]))[0], '-L', rate(dict(c, belts=c['belts'][1:]))[0], '-R', rate(dict(c, belts=c['belts'][:1]))[0])
 P_FIN = [269, 294, 1120, 192, 940, 103, 385, 0, 362, 936, 154, 263, 165, 300, 795]
-FIN = dict(funnel(P_FIN, 1180), ch=[(238, 800), (238, 870), (238, 940), (238, 1010), (300, 1035)])
+FIN = dict(funnel(P_FIN, 1230), ch=[(232, 835), (232, 900), (232, 965), (232, 1030), (300, 1035)])  # 맵 1230: Goal이 화면 아래 조작 안내 글자 위에 오게
 def puzzle_acc(c):
     out = {}
     for key, it in (('old', False), ('item', True)):
@@ -133,7 +133,8 @@ if __name__ == '__main__' and sys.argv[1] == 'fin':
     for nm, m in (('base', e[:, 1] == 0), ('star', (e[:, 1] == 0) & (e[:, 7] == 1)), ('item', e[:, 1] == 1)):
         print(nm, 'goal %d/%d = %.1f%%' % ((win & m).sum(), m.sum(), 100.0*(win & m).sum()/max(m.sum(), 1)), K.cnt(o['res'][m]))
     print('star kept', int((o['got'] & win & (e[:, 7] == 1)).sum()), 'finale frames', np.percentile((o['fr'] - e[:, 6])[win], [0, 50, 100]))
-    print('fuel at goal pct', np.percentile(o['fuel'][win], [0, 50, 100]) if 'fuel' in o else '-')
+    hit = np.array([[np.hypot(t[:, 0] - x, t[:, 1] - y).min() < 38 for (x, y) in FIN['ch']] for t in K.run_rows(lambda L, it: _lay_acc(FIN, L, it), e, trace=True)['tr']])
+    print('station pass rate', hit.mean(0).round(3), 'stations passed median', np.median(hit.sum(1)))
     print('puzzle', puzzle_acc(FIN)); sol(FIN)
 if __name__ == '__main__' and sys.argv[1] == 'drop':
     print('full %.4f' % rate(FIN)[0], 'none %.4f' % rate(dict(FIN, belts=[]))[0])
@@ -146,3 +147,16 @@ if __name__ == '__main__' and sys.argv[1] == 'push':  # 피날레 안에서 밀�
             idx = np.where((e[:, 0] == L) & (e[:, 1] == it))[0]; q = e[idx]
             r = K.S.run(_lay_acc(FIN, L, bool(it)), q[:, 2], q[:, 3], A2=q[:, 4], B2=q[:, 5], A3=q[:, 6] + d, B3=q[:, 6] + d + n, maxf=4000); res[idx] = r['res']
         print('push d %d n %d' % (d, n), 'goal %.3f' % (res == 1).mean(), 'goal among nopush-wins %.3f' % (res[base] == 1).mean())
+if __name__ == '__main__' and sys.argv[1] == 'harness':  # python t96x.py harness out.json n — 진입 n줄(약화 1/4) + 피날레 안에서 밀기 8줄
+    e = E(); o = K.run_rows(lambda L, it: _lay_acc(FIN, L, it), e); rng = np.random.default_rng(0); n = int(sys.argv[3])
+    ib = np.where(e[:, 1] == 0)[0]; ii = np.where(e[:, 1] == 1)[0]
+    idx = sorted(rng.choice(ib, n - n//4, replace=False).tolist() + rng.choice(ii, n//4, replace=False).tolist()); out = []
+    for i in idx:
+        L, it, a, b, a2, b2 = (int(v) for v in e[i, :6])
+        out.append(dict(L=L, item=bool(it), thrust=[L + a, L + b, L + a2, L + b2], res=K.NAMES.get(int(o['res'][i])), fr=int(o['fr'][i]) + L + 1, star=bool(o['got'][i]), age=int(o['fr'][i] - e[i, 6])))
+    for i, (d, nn) in zip(idx[:8], ((0, 12), (0, 30), (20, 30), (40, 30), (60, 12), (10, 60), (5, 6), (30, 20))):
+        L, it, a, b, a2, b2 = (int(v) for v in e[i, :6]); fe = int(e[i, 6])
+        r = K.S.run(_lay_acc(FIN, L, bool(it)), [a], [b], A2=[a2], B2=[b2], A3=[fe + d], B3=[fe + d + nn], maxf=4000)
+        out.append(dict(L=L, item=bool(it), thrust=[L + a, L + b, L + a2, L + b2, L + fe + d, L + fe + d + nn], res=K.NAMES.get(int(r['res'][0])),
+                        fr=int(r['fr'][0]) + L + 1, star=bool(r['got'][0]), push=[d, nn], age=int(r['fr'][0] - fe)))
+    json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})
