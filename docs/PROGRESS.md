@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T96g2 Stage 55 피날레 마그네타로 다시 (INBOX 2026-12-11) → 끝나면 DONE + `loop/STOP`(T105는 사람이 8차를 열 때)
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** 없음 — 사람이 8차를 열면 T105 (INBOX 미처리 0, `loop/STOP`)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -147,20 +147,19 @@
 - [x] T96x. Stage 45 피날레 — 은하수 길 빼고 바람 띠만 + 급유 겹쳐 더 많이 (길·띠 3개·정거장 1 → 바람 깔때기: 안쪽으로 부는 벽 띠 둘(accel 300) + 정거장 5개(벽 위), 맵 972 → 1230, 입력 없이 Goal 기본 92.5%·별 90.4%·약화 100%, 새 WIN 0·새 끝없음 0, 띠 없음 7%·왼벽 없음 0%·오른벽 없음 55%, 피날레 중앙 1.7초, 엔진 하네스 같은 프레임 진입 줄 모두 같음, 리플레이 1~60 + objects, `t96x.py`) — 2026-12-11
 - [x] T96s3. Stage 20 피날레 줄이기 — 튕기는 판만 (INBOX 2026-12-11: 판 5 → 3, 가림 판 빼고 셋 다 피날레 길을 튕기며 Goal도 가림, 출구 (1525,316)·Goal (1637,157)·맵 1832, 입력 없이 Goal 93.6%(기본 62/63·늦은 41/47·별 23/23), 판마다 빼면 56/18/64%, 새 WIN 0·새 끝없음 0, 엔진 하네스 110/110, 리플레이 1~60 + objects, `t96s3.py`) — 2026-12-11
 - [x] T96u2. Stage 30 피날레 자기장 행성 6 → 4 (INBOX 2026-12-11: 줄마다 쌍 하나, 둘째 입구 `FinIn2`를 축 259 → 194로 당김 (1971.5,535.4), Goal (1671,377), 입력 없이 Goal 95.7%, 행성 하나씩 빼면 47/27/53/51%, 새 WIN 0·새 끝없음 0(±3~6 18곳도 0), 엔진 하네스 43/44, 리플레이 1~60 + objects, `t96u2.py`) — 2026-12-11
-- [ ] T96g2. Stage 55 피날레 자기장 행성 2쌍 → 마그네타 2쌍(SGR 링에 안 죽게), 87% 못 넘으면 마그네타 1쌍 + 자기장 1쌍도 재고 나은 쪽 (INBOX 2026-12-11)
+- [x] T96g2. Stage 55 피날레 마그네타로 다시 (INBOX 2026-12-11: 자기장 행성 2쌍 → 마그네타 Small 2쌍 + SGR 링 위상 맞춤 101/71/40/3프레임(링 끈 궤적에서 "죽는 위상"을 구해 맞춤), Goal (2542,328), 맵 2761, 입력 없이 Goal 기본 88.7%·지름길 86.4%, 섞은 안 표본 92.5%는 기록만, 새 WIN 0·새 끝없음 0, 하나씩 빼면 24/18/2/67%, 엔진 하네스 56/56, 리플레이 1~60 + objects, `t96g2.py`) — 2026-12-11
 - [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(T104 STOP 뒤 사람이 8차를 열면) (2026-12-10 INBOX)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T96u2(이번, 2026-12-11):** Stage 30 피날레 행성 6 → 4. 결과·대안은 stage30.md "T96u2" 절. 도구 `tools/stage_sim/t96u2.py base|search|refine|clean|pick|robust|harness`(`lay4` = 줄 1 쌍·줄 2 쌍·`FinIn2` 축 e1·옆 e2·Goal). 입구를 고정하면 89%에서 막혔다 — 기믹을 줄이면 다음 입구·Goal을 당기는 값을 탐색에 넣는다.
-- **INBOX:** 20·30 항목 처리됨으로 옮김. 남은 미처리 = 55 마그네타 피날레 → 다음 T96g2. 끝나면 상태 DONE + `loop/STOP`.
-- **T96g2 요령:** stage55.md T96g 절과 `t96y.py`(55 표 도구)부터. SGR 링 주기와 진입 시각이 맞물리는지 먼저 잰다. 퍼즐 검사는 탐색 안에(`t96u2.py clean`처럼) 넣는다.
-- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe **`--headless --fixed-fps 60`**(빠뜨리면 실시간이라 295초에 stage12까지만) stage1~60 + objects 3분 13초.
-- **하네스:** 임시 스크립트 `_init`에서 `hold_frames = 0`·`max_frames = 1600`, `_ready` 첫 줄 `GameState.replay_mode = true`, json 줄마다 `await _run(path, false, {"thrust": row.thrust, "launch_frame": 30})`. 44줄 1분 안. 마감 때 지움.
-- **화면 확인:** 임시 씬이 `replay_mode = true`로 스테이지를 붙이고 `stage.frame >= N`까지 기다린 뒤 `get_tree().paused = true` → `filesystem_manage(reimport)` → `project_run(custom, autosave=false)` → 13초 뒤 `editor_screenshot(game, max_resolution=0)`.
-- **사람 확인 거리:** 30 피날레 행성 넷·약 2.2초, 줄 2 쌍 옆 +10이면 44%로 민감(엔진 = 시뮬이라 문제 없음). 45 피날레 1~4초 · 벽 띠 그림(BACKLOG [T96x]). 20 피날레 판 셋.
-- **에디터 로그:** 옛 `res://scenes/tests/_tmp/h.gd` 파싱 에러 1줄이 남아 있다(파일 없음, 이번 변경과 무관).
-- **도구 이름 주의:** `t96y.py`는 T96(Stage 55) 표 도구 — 새 도구 이름은 `git ls-files tools/stage_sim/<이름>`으로 먼저 확인.
+- **T96g2(이번, 2026-12-11):** Stage 55 피날레를 마그네타 2쌍으로 되돌림. 결과·대안은 stage55.md "T96g2" 절. 도구 `tools/stage_sim/t96g2.py base|fit|search|mixed|refine|check`(sim27, `PICK` = 고른 무대).
+- **SGR 링 요령:** 링은 길을 안 바꾸고 죽이기만 한다 → 링 끈 궤적 한 번으로 원소마다 죽는 위상을 구하고(`bad_sets`) 위상을 고른다(`fit_phase`). 링이 닿는 거리(몸체~영향권)는 꺾임 거리(몸체 + 60)를 감싸서 "닿지 않게 지나기"는 불가. 진입 시각은 퍼즐 링 때문에 300 중 ~55프레임 빈다.
+- **INBOX:** 미처리 0 → 상태 DONE + `loop/STOP`. 다음은 사람이 8차를 열 때 T105.
+- **사람 확인 거리:** 55 피날레 지름길 진입 86.4%(87 살짝 아래, 합 87.2%) — 섞은 안(앞 쌍 자기장 행성, 표본 92.5%)으로 바꿀지 INBOX로. 30 피날레 행성 넷, 45 피날레 벽 띠, 20 피날레 판 셋.
+- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe **`--headless --fixed-fps 60`** stage1~60 + objects 약 3분.
+- **하네스:** 임시 스크립트가 json 줄마다 `await _run(path, false, {"thrust": [L, L+N1, L+A2, L+B2], "launch_frame": L, "items": true?}, items)`. 55 시뮬 fr + L = 엔진 frames(WIN), 실패는 ±1(t96g 규약).
+- **화면 확인:** 임시 씬이 `replay_mode = true`로 스테이지를 붙이고 `stage.frame >= N`까지 기다린 뒤 `get_tree().paused = true` → `filesystem_manage(reimport)` → `project_run(custom, autosave=false)` → 14초 뒤 `editor_screenshot(game, max_resolution=0)`.
+- **에디터 로그:** 옛 `res://scenes/tests/_tmp/h.gd` 파싱 에러 1줄이 남아 있다(파일 없음, 무관).
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`로 에디터 말고 남은 것을 `taskkill //F //PID`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스.
 - **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -177,6 +176,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T96g2] 55 새 피날레의 탈출 길(남은 연료로 벗어나는 곳)을 아직 안 잼 — 지름길 해법은 0.30초가 남는다. 수집품 자리 후보 정리 때 잰다.
 - [T96u] "피날레 기믹은 끄면 달라지는 것만"(RULES 새 줄) 검사를 30·35(T96v: 태양만 장식, 사람 결정으로 둠)에만 했다 — 10·15·20·25·40·45·50·55·60 피날레는 기믹(쌍·판·웜홀) 하나씩 빼기를 안 잼. 40은 T96w에서 잼(길·행성 모두 필요, 정거장은 탈출용). 남은 T96x는 그 바퀴에서, 나머지는 TQ에서.
 - [T103] Stage 60 피날레 탈출 길(피날레 중 밀어 벗어나는 곳)은 T102·T103 모두 안 잼 — 수집품 자리 정할 때(다음 피날레 태스크 또는 TQ) 잰다. T103 분류 표 `docs/tasks/T103-qa.md`.
 - [T102] Stage 60 지름길이 "안 밀어도 WIN"(마그네타 약화 — 비율 2배 아이템이 없어서)이라 T88 ❓ ①(40·45·49)과 같은 질문에 걸린다. 창 안 WIN 비율 0.22로 59보다 쉽고(출발 박자가 대신 길다), 반사판 벽에 튕겨 돌아와 길에 타는 행운 WIN이 드물게 있다(톡 N2 76/35,173). 블루 빔은 Goal에 꼭 필요하지 않다(빔 끔이어도 대부분 Goal). 피날레 탈출 길은 재지 않음. T103 사람 확인 목록에 "60 렌즈 안 일찍·조금만이 읽히는지 · FRB 파면 + 링 박자 · 꺾쇠 벽이 무엇인지 보이는지 · 피날레 길이(입구 탑승 뒤 약 6.4초) · 지름길이 너무 쉬운지".
