@@ -805,7 +805,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - **수용 기준:** `docs/superpowers/specs/<날짜>-stage61-80-ideas.md`, 이 PLAN 아래 T109~T121 표를 그 문서대로 채움. 코드 변경 없음.
 
 ### T109. 70칸 + 선택 화면 7페이지 🔍
-- T90처럼: `SLOT_COUNT` 70, 단원 이름·`UNIT_SHAPES`(새 별자리), 엔딩 = Stage 70 뒤(T117b에서 80으로). FlowRunner 검사 숫자. **수용:** 리플레이 1~60 그대로, FlowRunner ok=true, 7페이지 스크린샷.
+- (T109 결과: T95b부터 한 페이지 = 한 단원이라 실제는 13페이지. 문서 `docs/tasks/T109-units1213.md`.) T90처럼: `SLOT_COUNT` 70, 단원 이름·`UNIT_SHAPES`(새 별자리), 엔딩 = Stage 70 뒤(T117b에서 80으로). FlowRunner 검사 숫자. **수용:** 리플레이 1~60 그대로, FlowRunner ok=true, 7페이지 스크린샷.
 
 ### 61~80 단원·태스크 표 (T108, 원본 = `docs/superpowers/specs/2026-12-12-stage61-80-ideas.md`)
 | 단원(시작안 이름) | 칸 | 새 것 | 오브젝트 태스크 | 스테이지 태스크 | 피날레 |
@@ -830,7 +830,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - T103처럼(리플레이 1~70 + objects, 아이템 지름길, FlowRunner, 피날레 하네스, 결함 분류) + `python tools/difficulty/curve.py`로 곡선 다시 그림 + 사람 확인 목록 `docs/tasks/T117-qa.md`. **`DONE`·STOP 하지 않고 T117b로.**
 
 ### T117b. 80칸 + 선택 화면 8페이지 🔍
-- T109와 같은 방식으로 80칸, 엔딩 = Stage 80 뒤. **수용:** 리플레이 1~70 그대로, FlowRunner ok=true, 8페이지 스크린샷.
+- (한 페이지 = 한 단원이라 실제는 15페이지.) T109와 같은 방식으로 80칸, 엔딩 = Stage 80 뒤. **수용:** 리플레이 1~70 그대로, FlowRunner ok=true, 8페이지 스크린샷.
 
 ### T118a. 구조 캡슐 + 중력건 (71~75용) 🔍
 - T110a와 같은 방식. 구조 = 선택(별처럼), 끄는 동안 추진 가속 ×0.75, 저장 `milkyway/stage<n>` 키 `rescued`, 다음 칸에서 아군 보호(레이저 셋째 발 막음·탄 효과 절반). **ReplayRunner에 구조 켬 줄**(n+1을 구조 켬으로 한 번 더, 둘 다 WIN). 중력건 = 행성 ×1.5/×0.5 180f, 아이템과 곱. `moon_titan.svg`(배경).

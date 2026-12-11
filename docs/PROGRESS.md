@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T109 70칸 + 선택 화면 7페이지 🔍
+**다음 태스크:** T110a 레이저 포대 + 추진 봉인탄 (61~65용) 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -153,7 +153,7 @@
 - [x] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 (섹션 `milkyway/<id>` + 옛 섹션 한 번 옮기기, `GalaxyTheme` 표(값 그대로, 화면 변화 없음), `GALAXIES` 표, FlowRunner 은하 옮기기 검사, 리플레이 1~60 + objects 그대로) — 2026-12-12
 - [x] INBOX 8차 열기 (2026-12-11 사람 결정: PLAN "8차 목표 태스크" T108~T121 등록, 차수 단위 예외 "61~80 한 번에·70 QA STOP 없음", 에셋 선택으로 안 멈춤 — PROMPT ③-11·README·RULES·ASSETS "사람 선택 대기(나중에)") — 2026-12-11
 - [x] T108. Stage 61~80 아이디어 문서 (만들지 않음) — 2026-12-12
-- [ ] T109. 70칸 + 선택 화면 7페이지 🔍
+- [x] T109. 70칸 + 선택 화면 (단원 12 "포대의 선"·13 "얼음 탄", 한 단원 한 페이지라 13페이지, 엔딩 = 70 뒤, 리플레이 1~60 + objects 그대로) 🔍 — 2026-12-12
 - [ ] T110a. 레이저 포대 + 추진 봉인탄 (61~65용) 🔍
 - [ ] T111–T115. Stage 61–65 (T108 스펙 3절 표, 65 = 마무리 + 피날레)
 - [ ] T110b. 빙결탄 + 아군 급유선 (66~70용) 🔍
@@ -168,14 +168,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T108 61~80 아이디어 문서 = `docs/superpowers/specs/2026-12-12-stage61-80-ideas.md`(문서만, 코드 변경 없음). 단원 12~15 = 레이저·봉인탄 / 빙결탄·급유선 / 구조·중력건 / 설치탄. PLAN 8차 절에 단원·태스크 표 + T110a·b, T118a·b. GIMMICKS 2절 줄·RULES 2줄(적 무기 정해진 선만, 구조는 쉬워지기만) + 렌즈 줄 56~80.
-- **다음 T109(70칸 + 7페이지):** T90(`docs/tasks/T90-units1011.md`)처럼 `SLOT_COUNT` 70, `UNITS`에 12(61~65)·13(66~70), 단원 이름 시작안 "포대의 선"·"얼음 탄"(스펙 0절), `UNIT_SHAPES` 새 별자리, 엔딩 = 70 뒤. 은하 규약(ARCHITECTURE "저장 키 = 은하 섹션"·"은하 테마") 지킬 것.
-- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`를 백업하고 끝나면 되돌린다(T105 때 에디터 게임이 테스트 저장을 덮어씀, 원본 `progress.before-T105.cfg`).
-- **FlowRunner:** 창 모드(`--path . --fixed-fps 60 res://scenes/tests/FlowRunner.tscn`, 헤드리스는 카메라·클릭 검사 실패). `ok=false` 1건 = Stage 20 heat 0.10(BACKLOG [T105]).
-- **사람 확인 거리:** T107 패널 자리·V 접기, T107b 주황 굵기(3.5px). 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋. T108 빙결 효과(0.5초 멈춤)·구조 무게(추진 ×0.75).
-- **화면 확인(에디터에서 게임이 도는 중일 때):** `_tmp/shot.gd`식 임시 씬(`get_tree().current_scene = null`, `GameState.replay_mode = true`)을 콘솔 exe 창 모드로 돌리고 `get_viewport().get_texture().get_image().save_png(...)` → `get_tree().quit()`. `_tmp/`는 커밋하지 말고 지운다.
-- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분.
+- **이번(2026-12-12):** T109 70칸 = `SLOT_COUNT` 70, `UNITS` 12(61~65 "포대의 선")·13(66~70 "얼음 탄"), `UNIT_SHAPES` 12 빔·13 오각 결정, 엔딩 = 70 뒤. 한 단원 한 페이지라 13페이지(PLAN "7페이지"는 옛 기준 — PLAN 줄에 적음). 문서 `docs/tasks/T109-units1213.md`.
+- **다음 T110a(레이저 포대 + 추진 봉인탄):** 스펙 `docs/superpowers/specs/2026-12-12-stage61-80-ideas.md` 1·2절. `sim_time`, sim23 반영 + 엔진 프레임 일치(`t106.py eq` 방식), 테스트 씬, SVG `turret_laser`·`turret_shell` 추천안 적용 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨", 봉인 = TGF 잠김(`TgfLock`) 재사용.
+- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`를 백업하고 끝나면 되돌린다(T109도 `progress.before-T109.cfg`로 백업·복원, 원본 `progress.before-T105.cfg`).
+- **FlowRunner:** 창 모드 콘솔 exe `--path . --fixed-fps 60`. T109는 임시 씬 `extends "res://scenes/tests/FlowRunner.gd"` + `await super._ready()` 뒤 `set_page`·`save_png`·`quit()`로 스크린샷까지 한 번에(약 2분). `ok=false` 1건 = Stage 20 heat 0.10(BACKLOG [T105]).
+- **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분. `_tmp/`는 커밋하지 말고 지운다.
+- **사람 확인 거리:** T109 단원 이름·별자리 12·13. T107 패널 자리·V 접기, T107b 주황 굵기(3.5px). 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋. T108 빙결 효과(0.5초 멈춤)·구조 무게(추진 ×0.75).
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
+- **에디터 로그 옛 에러 2줄**(`scenes/tests/_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러)은 이번 변경과 무관 — 게임 실행은 정상.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16.
 - **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
