@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T108 Stage 61~80 아이디어 문서 (만들지 않음)
+**다음 태스크:** T109 70칸 + 선택 화면 7페이지 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -152,24 +152,27 @@
 - [x] T107b. 결과 궤적 추진 구간 색 🔍 (INBOX 2026-12-11: `flight_burn` + 추진 마디 굵은 불꽃 주황 점선 3.5px, 리플레이 1~60 + objects 그대로) — 2026-12-11
 - [x] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 (섹션 `milkyway/<id>` + 옛 섹션 한 번 옮기기, `GalaxyTheme` 표(값 그대로, 화면 변화 없음), `GALAXIES` 표, FlowRunner 은하 옮기기 검사, 리플레이 1~60 + objects 그대로) — 2026-12-12
 - [x] INBOX 8차 열기 (2026-12-11 사람 결정: PLAN "8차 목표 태스크" T108~T121 등록, 차수 단위 예외 "61~80 한 번에·70 QA STOP 없음", 에셋 선택으로 안 멈춤 — PROMPT ③-11·README·RULES·ASSETS "사람 선택 대기(나중에)") — 2026-12-11
-- [ ] T108. Stage 61~80 아이디어 문서 (만들지 않음)
+- [x] T108. Stage 61~80 아이디어 문서 (만들지 않음) — 2026-12-12
 - [ ] T109. 70칸 + 선택 화면 7페이지 🔍
-- [ ] T110. 외계 문명 오브젝트 (61~70용, T108이 T110a·b…로 나눌 수 있음) 🔍
-- [ ] T111–T115. Stage 61–65 (T108 표)
+- [ ] T110a. 레이저 포대 + 추진 봉인탄 (61~65용) 🔍
+- [ ] T111–T115. Stage 61–65 (T108 스펙 3절 표, 65 = 마무리 + 피날레)
+- [ ] T110b. 빙결탄 + 아군 급유선 (66~70용) 🔍
 - [ ] T116a–e. Stage 66–70 (70 = 단원 마무리 + 피날레)
 - [ ] T117. 70 중간 마감 QA 🔍 — **STOP 없음**, T117b로
 - [ ] T117b. 80칸 + 선택 화면 8페이지 🔍
-- [ ] T118. 외계 문명 오브젝트 (71~80용) 🔍
-- [ ] T119a–e. Stage 71–75 · T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
+- [ ] T118a. 구조 캡슐 + 중력건 (71~75용, ReplayRunner 구조 켬 줄) 🔍
+- [ ] T119a–e. Stage 71–75 (75 = 마무리 + 피날레)
+- [ ] T118b. 기믹 설치탄 (76~80용) 🔍
+- [ ] T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
 - [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T105 은하 준비. 저장 섹션 = `milkyway/<stageN|inventory>`(`GameState.sec()`), 옛 섹션은 `load_progress()`가 한 번 옮김. 색 원본 = `scenes/core/GalaxyTheme.gd`(preload, `class_name` 없음 — 새 전역 클래스는 헤드리스에서 안 보임). 규약 = ARCHITECTURE "저장 키 = 은하 섹션"·"은하 테마". 리플레이 전부 true, FlowRunner 은하 옮기기 PASS.
-- **다음 T108(61~80 아이디어 문서):** PLAN "8차 목표 태스크" + "Stage 51~ 난이도 곡선"(61~90: 기믹 3~4개·판단 3번 이상) + `docs/feedback/ideas-2026-12-08.md` 10절(외계 문명 무기). T110~T120 세부(단원·무기 나눔·번호)를 확정한다.
-- **사람 저장 파일 주의:** 테스트 중 에디터 게임(00:00 시작)이 FlowRunner 테스트 저장을 읽어 계속 덮어씀. 원본 = `%APPDATA%/Godot/app_userdata/Gravita/progress.before-T105.cfg` → 게임 닫은 뒤 `progress.cfg`로 복사(보고에도 적음). 다음부터 FlowRunner·스크린샷 전에 `progress.cfg`를 백업하고 끝나면 되돌린다.
+- **이번(2026-12-12):** T108 61~80 아이디어 문서 = `docs/superpowers/specs/2026-12-12-stage61-80-ideas.md`(문서만, 코드 변경 없음). 단원 12~15 = 레이저·봉인탄 / 빙결탄·급유선 / 구조·중력건 / 설치탄. PLAN 8차 절에 단원·태스크 표 + T110a·b, T118a·b. GIMMICKS 2절 줄·RULES 2줄(적 무기 정해진 선만, 구조는 쉬워지기만) + 렌즈 줄 56~80.
+- **다음 T109(70칸 + 7페이지):** T90(`docs/tasks/T90-units1011.md`)처럼 `SLOT_COUNT` 70, `UNITS`에 12(61~65)·13(66~70), 단원 이름 시작안 "포대의 선"·"얼음 탄"(스펙 0절), `UNIT_SHAPES` 새 별자리, 엔딩 = 70 뒤. 은하 규약(ARCHITECTURE "저장 키 = 은하 섹션"·"은하 테마") 지킬 것.
+- **사람 저장 파일 주의:** FlowRunner·스크린샷 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg`를 백업하고 끝나면 되돌린다(T105 때 에디터 게임이 테스트 저장을 덮어씀, 원본 `progress.before-T105.cfg`).
 - **FlowRunner:** 창 모드(`--path . --fixed-fps 60 res://scenes/tests/FlowRunner.tscn`, 헤드리스는 카메라·클릭 검사 실패). `ok=false` 1건 = Stage 20 heat 0.10(BACKLOG [T105]).
-- **사람 확인 거리:** T107 패널 자리·V 접기, T107b 주황 굵기(3.5px). 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋.
+- **사람 확인 거리:** T107 패널 자리·V 접기, T107b 주황 굵기(3.5px). 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋. T108 빙결 효과(0.5초 멈춤)·구조 무게(추진 ×0.75).
 - **화면 확인(에디터에서 게임이 도는 중일 때):** `_tmp/shot.gd`식 임시 씬(`get_tree().current_scene = null`, `GameState.replay_mode = true`)을 콘솔 exe 창 모드로 돌리고 `get_viewport().get_texture().get_image().save_png(...)` → `get_tree().quit()`. `_tmp/`는 커밋하지 말고 지운다.
 - **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
