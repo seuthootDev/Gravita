@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T107b 결과 궤적 추진 구간 색 (INBOX 미처리 1 — 처리하면 DONE + `loop/STOP`, 그 뒤 사람이 8차를 열면 T105)
+**다음 태스크:** T105 은하 준비 (INBOX 미처리 "8차를 연다" — 먼저 PLAN·PROGRESS에 61~80 태스크를 등록하고 PLAN 차수 단위 줄에 "61~80 한 번에, 70 QA는 STOP 없이"를 남긴다)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -149,18 +149,19 @@
 - [x] T96u2. Stage 30 피날레 자기장 행성 6 → 4 (INBOX 2026-12-11: 줄마다 쌍 하나, 둘째 입구 `FinIn2`를 축 259 → 194로 당김 (1971.5,535.4), Goal (1671,377), 입력 없이 Goal 95.7%, 행성 하나씩 빼면 47/27/53/51%, 새 WIN 0·새 끝없음 0(±3~6 18곳도 0), 엔진 하네스 43/44, 리플레이 1~60 + objects, `t96u2.py`) — 2026-12-11
 - [x] T96g2. Stage 55 피날레 마그네타로 다시 (INBOX 2026-12-11: 자기장 행성 2쌍 → 마그네타 Small 2쌍 + SGR 링 위상 맞춤 101/71/40/3프레임(링 끈 궤적에서 "죽는 위상"을 구해 맞춤), Goal (2542,328), 맵 2761, 입력 없이 Goal 기본 88.7%·지름길 86.4%, 섞은 안 표본 92.5%는 기록만, 새 WIN 0·새 끝없음 0, 하나씩 빼면 24/18/2/67%, 엔진 하네스 56/56, 리플레이 1~60 + objects, `t96g2.py`) — 2026-12-11
 - [x] T107. 결과 궤적 (모든 스테이지) + 렌즈 경로 표시는 튜토리얼만 🔍 (INBOX 2026-12-11: `flight_trail` + `ResultTrail` 반투명 점선(웜홀 끊음), 큰 맵 결과 뒤 전체 보기로 물러남 + 둘러보기, 패널 = 궤적 끝을 덮지 않고 궤적이 적은 쪽 + V 접기, 금색 보였던 길 56·57만, 리플레이 1~60 + objects 그대로) — 2026-12-11
-- [ ] T107b. 결과 궤적 추진 구간 색 (INBOX 2026-12-11 별도 항목, T107 뒤)
-- [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(T104 STOP 뒤 사람이 8차를 열면) (2026-12-10 INBOX)
+- [x] T107b. 결과 궤적 추진 구간 색 🔍 (INBOX 2026-12-11: `flight_burn` + 추진 마디 굵은 불꽃 주황 점선 3.5px, 리플레이 1~60 + objects 그대로) — 2026-12-11
+- [ ] T105. 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 — 8차 첫 태스크(2026-12-10 INBOX, 2026-12-11 INBOX로 8차 열림)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **T107(이번, 2026-12-11):** 결과·실패 패널 궤적을 모든 스테이지에. 설계·결과는 `docs/tasks/T107-result-trail.md`, 구조는 ARCHITECTURE "결과 궤적(T107)" 줄.
-- **다음 T107b(INBOX 미처리):** 추진 구간만 다른 색. 추진 프레임은 `StageBase.thrust_spans`(Vector2i 프레임 구간, 출발 프레임 = `flight_trail[0]`의 프레임 — 출발 프레임을 기록해 인덱스를 맞출 것). `ResultTrail._dotted`가 구간별 색을 받게 고치면 된다. 그림만, 리플레이 그대로. 처리 뒤 INBOX 0 → 상태 DONE + `loop/STOP`.
-- **사람 확인 거리:** 55 피날레 지름길 진입 86.4%(섞은 안 92.5%), 30 행성 넷, 45 벽 띠, 20 판 셋. T107 패널 자리 규칙(끝을 덮지 않는 쪽 중 궤적이 적은 쪽)이 맞는지 · V 접기가 찾기 쉬운지.
-- **화면 확인(T107 방식):** 임시 씬 스크립트가 `GameState.replay_mode = true` → 스테이지 instantiate·add_child → (실패는 `s.input = ThrustInput.replay(PackedInt32Array(), s.launch_frame)`) → `HUD._result_panel != null`까지 기다림(ride 피날레 뒤 `finale_active`는 true로 남으니 그걸로 기다리지 말 것) → 60프레임 → (`HUD._toggle_result_panel()`) → `paused`. `filesystem_manage(reimport)` → `project_run(custom, autosave=false)` → 10~14초 → `editor_screenshot(game, max_resolution=0)`.
+- **T107b(이번, 2026-12-11):** 결과 궤적 추진 구간 = 굵은 불꽃 주황 점선. `StageBase.flight_burn` + `ResultTrail._dotted`. 문서 `docs/tasks/T107b-thrust-trail-color.md`.
+- **다음 T105(INBOX 미처리 "8차를 연다"):** 바퀴 처음에 PLAN·PROGRESS에 61~80 태스크(아이디어 문서 → 오브젝트 → 스테이지 → 70 QA(STOP 없음) → 71~80 → 80 QA 뒤 DONE + STOP)를 등록하고 PLAN 차수 단위 줄에 이 결정을 적은 뒤 T105를 한다. INBOX 항목은 등록을 마친 바퀴에 "처리됨"으로.
+- **사람 확인 거리:** T107 패널 자리·V 접기, T107b 주황 굵기(3.5px)가 지나치지 않은지. 55 지름길 86.4%, 30 행성 넷, 45 벽 띠, 20 판 셋.
+- **화면 확인(에디터에서 사람이 게임을 돌리는 중일 때):** `_tmp/shot.gd`식 임시 씬을 콘솔 exe 창 모드(`--path . --fixed-fps 60 res://_tmp/x.tscn`)로 돌리고 결과 패널 뒤 `get_viewport().get_texture().get_image().save_png(...)` → `get_tree().quit()`. 실패 입력은 `add_child` **뒤**에 `s.input = ThrustInput.replay(...)`. `_tmp/`는 커밋하지 말고 지운다.
 - **헤드리스 전체 리플레이:** 임시 씬 `extends "res://scenes/tests/ReplayRunner.gd"` + `_init`에서 `hold_frames = 0` + `await super._ready(); get_tree().quit()` → 콘솔 exe `--headless --fixed-fps 60` 약 3분.
-- **에디터 로그:** 옛 `_tmp/h.gd` 파싱 에러 1줄, 이번 바퀴 중간의 `ResultTrail.gd:50` 타입 추론 에러 1줄(고침, 로그만 남음).
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스. GDScript에서 `stage`(Node)에서 꺼낸 값은 Variant라 `:=` 추론이 안 된다 — 타입을 적을 것.
+- **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람이 에디터에서 낸 것으로 보임, 이 바퀴 아님)은 커밋하지 않고 남겨 둠 — 알 수 없는 변경이면 손대지 말 것.
+- **에디터 로그:** 옛 `_tmp/h.gd` 파싱 에러 1줄, T107 `ResultTrail.gd:50` 1줄(이미 고침, 로그만).
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬은 `NUMBA_NUM_THREADS=8` 한 프로세스. `stage`(Node)에서 꺼낸 값은 Variant라 `:=` 추론 안 됨.
 - **줄 끝:** docs/*.md는 대개 LF(INBOX·ARCHITECTURE·RULES·GIMMICKS는 CRLF), .gd·.tscn은 LF. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
