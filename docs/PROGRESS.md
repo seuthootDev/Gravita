@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** T105 은하 준비: 저장 키 은하 구분 + 은하 테마 데이터 🔍 (사람이 8차를 열면 — 지금은 `loop/STOP`)
 
 ## 태스크 체크리스트
