@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** T105 은하 준비 — 사람이 8차를 열면(INBOX). T96q–T96x 피날레 사람 리뷰 고치기 모두 끝, `loop/STOP`
 
 ## 태스크 체크리스트
