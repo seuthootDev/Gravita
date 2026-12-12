@@ -51,6 +51,10 @@ var _look_hint: Label
 ## T96f 가림 사각형 출처: 왼쪽 위 글자 묶음, 아래 조작 안내 줄(둘 다 비행 중에도 남는다).
 var _top_box: Control
 var _key_hint: Control
+## T126a 테서랙트 층 표시(위 가운데 "본 맵 · 테서랙트 · 본 맵", 지금 층 밝게). 테서랙트 스테이지만.
+var _layer_box: Control
+var _layer_labels: Array[Label] = []
+const C_TESS := Color(1.0, 0.70, 0.36)
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
@@ -76,8 +80,13 @@ func _ready() -> void:
 		_build_prep()
 		_stage.stage_launched.connect(_on_launched)
 		var sid := str(_stage.get("stage_id"))
-		if _stage.has_method("arm_item") and (GameState.has_any_item() or not GameState.armed_items(sid).is_empty()):
+		# T126a: 테서랙트 스테이지는 본 맵 2 준비 단계에서만 아이템 바(HUD _ready는 스테이지 _ready보다 먼저라 자식으로 본다).
+		var tess: bool = _stage.has_method("has_tesseract") and _stage.has_tesseract()
+		if _stage.has_method("arm_item") and not tess and (GameState.has_any_item() or not GameState.armed_items(sid).is_empty()):
 			_build_items()
+	if _stage and _stage.has_method("has_tesseract") and _stage.has_tesseract():
+		_build_layer_row()
+		_stage.tess_phase_changed.connect(_on_tess_phase)
 
 
 func _process(delta: float) -> void:
@@ -178,7 +187,7 @@ func _build_hud() -> void:
 ## 늘 = 왼쪽 위 글자·아래 조작 안내. 준비 단계만 = 둘러보기 안내·준비 묶음(아이템 바 + 출발 줄). 결과 패널은 넣지 않는다.
 func goal_cover_rects() -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	for c in [_top_box, _key_hint, _look_hint, _prep]:
+	for c in [_top_box, _key_hint, _look_hint, _prep, _layer_box]:
 		if c != null and is_instance_valid(c) and (c as Control).is_visible_in_tree() and not (c as Control).is_queued_for_deletion():
 			var r := (c as Control).get_global_rect()
 			if r.has_area():
@@ -210,6 +219,55 @@ func _build_heat_row(box: VBoxContainer) -> void:
 	_heat_num.add_theme_font_override("font", UiKit.mono())
 	_heat_num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_heat_num)
+
+
+# --- 테서랙트 층 (T126a) ------------------------------------------------------
+
+func _build_layer_row() -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.anchor_left = 0.5
+	row.anchor_right = 0.5
+	row.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	row.offset_top = 14
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(row)
+	_layer_box = row
+	var names := ["본 맵", "테서랙트", "본 맵"]
+	for i in names.size():
+		if i > 0:
+			var arrow := _hud_label("›", 15, UiKit.C_MUTED)
+			row.add_child(arrow)
+		var l := _hud_label(("●  " if i == 0 else ("■  " if i == 1 else "●  ")) + names[i], 14, UiKit.C_MUTED)
+		row.add_child(l)
+		_layer_labels.append(l)
+	_show_layer(0)
+
+
+func _show_layer(ph: int) -> void:
+	for i in _layer_labels.size():
+		var on := i == ph
+		_layer_labels[i].add_theme_color_override("font_color", C_TESS if on else Color(UiKit.C_MUTED, 0.7))
+		_layer_labels[i].add_theme_font_size_override("font_size", 15 if on else 13)
+
+
+## 층이 바뀜: 방이면 표시만, 본 맵 2면 준비 단계를 다시 만든다(출발 버튼 + 아이템 바 + 큰 맵 둘러보기 안내).
+func _on_tess_phase(ph: int) -> void:
+	_show_layer(ph)
+	if ph != 2:
+		return
+	if _prep:
+		_prep.free()
+		_prep = null
+	_build_prep()
+	var sid := str(_stage.get("stage_id"))
+	if GameState.has_any_item() or not GameState.armed_items(sid).is_empty():
+		_build_items()
+	if _look_hint == null and _stage.has_method("is_big_map") and _stage.is_big_map():
+		_look_hint = UiKit.mono_label("휠 확대·축소    드래그·방향키 이동    F 전체 보기", 13, UiKit.C_PERI)
+		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		_look_hint.position = Vector2(24, _look_hint.position.y - 60)
+		add_child(_look_hint)
 
 
 # --- 준비 단계 ---------------------------------------------------------------

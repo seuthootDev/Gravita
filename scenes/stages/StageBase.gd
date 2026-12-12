@@ -63,6 +63,15 @@ enum Shield { NONE, READY, BROKEN, SPENT }
 @export var item_solution_thrust := PackedInt32Array()
 @export var item_launch_frame := 0
 @export var item_solution_items := {}
+## T126a 테서랙트(스테이지 직속 자식 TesseractRoom이 있을 때만): 본 맵 1 + 방 입력 {"launch_frame": int, "thrust": [A,B,…]}
+## (프레임 = 스테이지 시작부터). solution_thrust·launch_frame·별·아이템 해법은 본 맵 2(MAIN2 시작 = frame 0부터).
+@export var tess_solution := {}
+## 탱크 1(본 맵 1 + 방) 연료 초. 본 맵 2는 fuel_seconds로 다시 가득.
+@export var tess_fuel_seconds := 5.0
+## 맞는 포인트 번호(ReplayRunner가 해법이 이 포인트에 닿는지 본다).
+@export var tess_answer := 0
+## 0 이상이면 _ready에서 바로 본 맵 2(그 포인트)로(ReplayRunner `WRONGk`·테스트). 게임 플레이는 -1.
+@export var force_point := -1
 
 @onready var ship: CharacterBody2D = $Ship
 @onready var goal: Area2D = $Goal
@@ -156,6 +165,18 @@ var _done_age_mark := 0
 var _finale_enter_frame := -1
 var finale_arrived := false
 var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
+## T126a 테서랙트 층. tess_room == null이면 늘 MAIN2 취급(옛 스테이지는 한 줄도 다르게 돌지 않는다).
+enum Tess { MAIN1, ROOM, MAIN2 }
+signal tess_phase_changed(phase: int)
+var tess_room: Node2D = null
+var tess_phase := Tess.MAIN2
+## 닿은 포인트 번호(-1 = 아직).
+var tess_point := -1
+var _tess_elements := {}  # 포인트 번호 -> [요소 노드, 원래 부모]
+var _tess_outlines: Array = []
+var _tess_items := {}  # 본 맵 1·방 동안 맡아 둔 건 아이템(본 맵 2 준비 단계에 돌려줌)
+var _ship_start_pos := Vector2.ZERO
+var _ship_start_rot := 0.0
 
 
 func _ready() -> void:
@@ -180,11 +201,167 @@ func _ready() -> void:
 	for c in get_children():
 		if c.is_in_group("finale_zone"):
 			finale = c
+		if c.has_method("is_tesseract_room"):
+			tess_room = c
+	_ship_start_pos = ship.global_position
+	_ship_start_rot = ship.rotation
+	if tess_room != null:
+		_setup_tesseract()
 	# Goal은 우주선 몸(선체)이 아니라 Reach Area를 본다(T15c: 선체만 줄이고 유리한 판정은 그대로).
 	goal.collision_mask = BodyClass.REACH_LAYER
 	goal.area_entered.connect(_on_goal_area_entered)
 	_fit_goal_sprite()
 	_setup_camera_limits()
+	if tess_room != null and force_point >= 0:
+		_start_main2(force_point)
+
+
+# --- 테서랙트(T126a) ---------------------------------------------------------
+
+## 본 맵 1 준비: 오렌지 요소를 트리에서 빼고(그룹·물리 없음) 자리에 윤곽만, 탱크 1 연료, 본 맵 1 입력, 건 아이템은 맡아 둔다.
+func _setup_tesseract() -> void:
+	tess_phase = Tess.MAIN1
+	for p in tess_room.points():
+		var el := p.get_node(p.element) as Node2D
+		var parent := el.get_parent()
+		var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
+		_tess_elements[p.index] = [el, parent]
+		parent.remove_child(el)
+		add_child(o)
+		_tess_outlines.append(o)
+	_tess_items = items
+	items = {}
+	_rebuild_item_mult()
+	_apply_ship_items()
+	ship.set_fuel(tess_fuel_seconds)
+	if GameState.replay_mode:
+		input = ThrustInput.replay(PackedInt32Array(tess_solution.get("thrust", [])), int(tess_solution.get("launch_frame", 0)))
+
+
+## 테서랙트 스테이지인가(HUD가 스테이지 _ready 전에 부르므로 자식을 본다).
+func has_tesseract() -> bool:
+	for c in get_children():
+		if c.has_method("is_tesseract_room"):
+			return true
+	return false
+
+
+## 층마다 맵 밖 판정 사각형(방 = room_bounds, 그 밖 = world_bounds).
+func _layer_rect() -> Rect2:
+	return tess_room.rect() if tess_room != null and tess_phase == Tess.ROOM else world_bounds
+
+
+## 본 맵 1 코어 → 방, 방 포인트 → 본 맵 2. 넘어가면 true(이번 프레임의 능력·위험 판정은 건너뜀). 적분·접촉 뒤에 부른다.
+func _tess_step() -> bool:
+	var pos := ship.global_position
+	if tess_phase == Tess.MAIN1:
+		for h in get_tree().get_nodes_in_group("orange_hole"):
+			if h.core_hits(pos):
+				_enter_room()
+				return true
+	elif tess_phase == Tess.ROOM:
+		for p in tess_room.points():
+			if p.hits(pos):
+				_start_main2(p.index)
+				return true
+	return false
+
+
+## 방 진입: 고정 자리·속도(들어간 상태와 무관), frame·입력·연료 탱크 1 이어짐.
+func _enter_room() -> void:
+	tess_phase = Tess.ROOM
+	ship.riding = null
+	ship.global_position = tess_room.global_position + tess_room.entry_pos
+	ship.velocity = tess_room.entry_vel
+	if ship.velocity.length_squared() > 1.0:
+		ship.rotation = ship.velocity.angle()
+	flight_trail = PackedVector2Array()
+	flight_burn = PackedByteArray()
+	_frb_prev = ship.global_position
+	_set_layer_view(tess_room.rect(), false)
+	tess_phase_changed.emit(tess_phase)
+
+
+## 본 맵 2: 고른 포인트의 요소를 넣고(주황), 윤곽·주황 블랙홀을 닫고, frame 0 준비 단계로 다시(연료 = fuel_seconds, 아이템 돌려줌).
+func _start_main2(k: int) -> void:
+	tess_point = k
+	tess_phase = Tess.MAIN2
+	if _tess_elements.has(k):
+		var pair: Array = _tess_elements[k]
+		pair[1].add_child(pair[0])
+		_orangeify(pair[0])
+	for o in _tess_outlines:
+		o.queue_free()
+	_tess_outlines = []
+	for h in get_tree().get_nodes_in_group("orange_hole"):
+		h.close()
+	tess_room.visible = false
+	frame = 0
+	sim_time = 0.0
+	launched = false
+	launched_at_frame = -1
+	thrust_spans = []
+	peak_speed = 0.0
+	flight_trail = PackedVector2Array()
+	flight_burn = PackedByteArray()
+	heat = 0.0
+	tgf_lock_until = -1
+	freeze_until = -1
+	star_collected = false
+	ship.riding = null
+	ship.global_position = _ship_start_pos
+	ship.rotation = _ship_start_rot
+	ship.max_speed = max_speed
+	ship.hold()
+	ship.show_lock(0, 0)
+	ship.show_freeze(0, 0)
+	items = _tess_items
+	_tess_items = {}
+	_rebuild_item_mult()
+	_apply_ship_items()
+	_heat_on = has_heat_planet()
+	if GameState.replay_mode:
+		input = ThrustInput.replay(solution_thrust, launch_frame)
+	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
+		if t.is_gun() and not _guns.has(t):
+			_guns.append(t)
+	_set_layer_view(world_bounds, true)
+	tess_phase_changed.emit(tess_phase)
+
+
+## 오렌지 요소 외형: 원본 그림 + 주황 modulate + 빛 줄 격자 테(orange_veil). 물리는 원본 그대로.
+func _orangeify(el: Node2D) -> void:
+	el.modulate = Color(1.0, 0.72, 0.42)
+	var veil := Sprite2D.new()
+	veil.name = "OrangeVeil"
+	veil.texture = preload("res://assets/svg/effects/orange_veil.svg")
+	var r = el.get("body_radius")
+	var rad := float(r) if r != null else 40.0
+	if el.get("length") != null:
+		rad = float(el.get("length")) * 0.5
+	elif el.get("size") is Vector2:
+		rad = (el.get("size") as Vector2).length() * 0.5
+	veil.scale = Vector2.ONE * (rad + 10.0) / 56.0
+	veil.z_index = 1
+	el.add_child(veil)
+
+
+## 층 카메라: 작은 맵 = 우주선 카메라 limit, 큰 맵 = StageCamera 범위. 방에서는 Goal 화살표를 숨긴다(보이기만).
+func _set_layer_view(r: Rect2, main: bool) -> void:
+	var arrow := get_node_or_null("GoalArrowLayer") as CanvasLayer
+	if arrow:
+		arrow.visible = main
+	var sc := get_node_or_null(StageCamera.NAME)
+	if sc:
+		sc.set_bounds(r, main)
+		return
+	var cam := ship.get_node_or_null("Camera2D") as Camera2D
+	if cam:
+		cam.limit_left = int(r.position.x)
+		cam.limit_top = int(r.position.y)
+		cam.limit_right = int(r.end.x)
+		cam.limit_bottom = int(r.end.y)
+		cam.reset_smoothing()
 
 
 ## 큰 맵(T48): world_bounds가 화면(뷰포트)보다 한 축이라도 크다. 크기는 스테이지마다(하드코딩 없음).
@@ -280,7 +457,7 @@ func _physics_process(_delta: float) -> void:
 		if frozen:
 			_apply_hazards()
 			_frb_prev = frame_pos
-			if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
+			if not _layer_rect().grow(bounds_margin).has_point(ship.global_position):
 				game_over("MAP_OUT")
 			if towing:
 				towing.follow()
@@ -307,12 +484,21 @@ func _physics_process(_delta: float) -> void:
 		else:
 			for c in get_tree().get_nodes_in_group(RIDE_CONTACT_GROUP):
 				c.ship_contact(ship, frame)
+		# T126a 테서랙트: 주황 블랙홀 코어 → 방, 방 포인트 → 본 맵 2(frame 0 준비 단계로 다시, frame++ 없음).
+		if tess_room != null and tess_phase != Tess.MAIN2 and _tess_step():
+			if tess_phase == Tess.MAIN2:
+				return
+			flight_trail.append(ship.global_position)
+			flight_burn.append(0)
+			frame += 1
+			sim_time = frame * DT
+			return
 		if ship.riding == null:
 			_apply_abilities()
 		_apply_hazards()
 		_frb_prev = frame_pos
 		peak_speed = maxf(peak_speed, ship.velocity.length())
-		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
+		if not _layer_rect().grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
 		if towing:
 			towing.follow()
@@ -574,7 +760,8 @@ func launch() -> void:
 	launched = true
 	launched_at_frame = frame
 	_frb_prev = ship.global_position
-	GameState.record_launch(stage_id)
+	if tess_room == null or tess_phase == Tess.MAIN1:  # T126a: 본 맵 2 출발은 같은 시도
+		GameState.record_launch(stage_id)
 	ship.release()
 	peak_speed = ship.velocity.length()
 	_shield_areas = []
@@ -597,6 +784,8 @@ func launch() -> void:
 
 ## 준비 단계에서 중력원(path = 루트 기준 노드 경로)에 아이템을 건다. 출발 뒤·개수 부족·중력원 아님이면 false.
 func arm_item(path: String, item: String) -> bool:
+	if tess_phase != Tess.MAIN2:  # T126a: 아이템은 본 맵 2 준비 단계에서만
+		return false
 	if launched or finished or not _is_item_target(path) or not GameState.item_fits(item, get_node(path)):
 		return false
 	if not GameState.arm_item(stage_id, path, item):
@@ -608,6 +797,8 @@ func arm_item(path: String, item: String) -> bool:
 
 ## 준비 단계에서 우주선 아이템(T56: 연료 1.5배·보호막)을 걸거나 푼다. 종류마다 하나, 천체 아이템과 함께 쓸 수 있다.
 func arm_ship_item(item: String) -> bool:
+	if tess_phase != Tess.MAIN2:
+		return false
 	if launched or finished or not GameState.is_ship_item(item):
 		return false
 	var key := GameState.ship_key(item)
@@ -728,7 +919,7 @@ func fuel_ratio() -> float:
 
 ## StarPickup이 부른다. 출발 전·결과가 난 뒤에는 무시하고 false를 돌려준다.
 func collect_star() -> bool:
-	if not launched or finished or star_collected:
+	if not launched or finished or star_collected or tess_phase != Tess.MAIN2:
 		return false
 	star_collected = true
 	return true
@@ -745,7 +936,7 @@ func game_over(reason: String) -> void:
 
 
 func win() -> void:
-	if finished or not launched:
+	if finished or not launched or tess_phase != Tess.MAIN2:  # T126a: Goal은 본 맵 2에서만
 		return
 	_mark_finale_end(true)
 	_finish()

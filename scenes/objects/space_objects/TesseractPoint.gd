@@ -1,0 +1,43 @@
+extends Node2D
+
+## 테서랙트 방 포인트(T126a). TesseractRoom 자식. 닿으면(우주선 중심 거리 < TESS_POINT_R + Reach = Goal과 같은 44)
+## 본 맵 2에 element(본 맵 노드, 오렌지 요소)가 생긴다. 판정은 StageBase 기하(프레임 정수, 시뮬 sim32 = 여러 Goal).
+## 기호: index 0 = ●, 1 = ▲, 2 = ◆ (본 맵 1 윤곽 TessOutline과 같은 기호).
+
+const C_POINT := Color(1.0, 0.72, 0.38)
+
+@export var index := 0
+## 이 포인트가 본 맵 2에 만드는 요소(스테이지 안 노드 경로, 이 노드 기준).
+@export var element: NodePath
+## 방에 적는 요소 이름(예: "반사판").
+@export var label := ""
+
+
+func is_tesseract_point() -> bool:
+	return true
+
+
+func hits(pos: Vector2) -> bool:
+	return pos.distance_to(global_position) < BodyClass.TESS_POINT_R + BodyClass.SHIP_REACH_RADIUS
+
+
+static func draw_symbol(ci: CanvasItem, c: Vector2, idx: int, s: float, col: Color) -> void:
+	match idx:
+		0:
+			ci.draw_circle(c, s * 0.8, col)
+		1:
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.95, s * 0.7), c + Vector2(-s * 0.95, s * 0.7)]), col)
+		_:
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.8, 0), c + Vector2(0, s), c + Vector2(-s * 0.8, 0)]), col)
+
+
+func _draw() -> void:
+	var r := BodyClass.TESS_POINT_R
+	draw_circle(Vector2.ZERO, r + 14, Color(C_POINT, 0.08))
+	draw_circle(Vector2.ZERO, r + 6, Color(C_POINT, 0.12))
+	draw_arc(Vector2.ZERO, r, 0, TAU, 48, Color(C_POINT, 0.9), 2.5, true)
+	draw_symbol(self, Vector2.ZERO, index, 10.0, Color(1, 0.93, 0.82))
+	if label != "":
+		var f := ThemeDB.fallback_font
+		var w := f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		draw_string(f, Vector2(-w * 0.5, r + 22), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(C_POINT, 0.85))

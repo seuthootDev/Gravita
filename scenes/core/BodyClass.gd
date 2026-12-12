@@ -17,6 +17,8 @@ const SHIP_HULL_OFFSET_X := 1.5
 ## 우주선 Reach(Goal·별·웜홀이 보는 Area, 층 비트 4) 반경. 유리한 판정이라 줄이지 않는다(T15c 전 몸 반경과 같다).
 const SHIP_REACH_RADIUS := 18.0
 const REACH_LAYER := 4
+## T126a 테서랙트 방 포인트 판정 반경(Goal과 같은 26, + Reach 18 = 44). 시뮬 sim32와 같은 값.
+const TESS_POINT_R := 26.0
 
 # body: 충돌·시각 반경, radius: 영향권, strength, min_dist, color/width: 링
 const PLANET := {

@@ -232,6 +232,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "dep_storm_late", "scene": "T118b_Storm.tscn", "launch_frame": 300, "expect": "WIN", "frames": 515},
 	{"name": "dep_storm_ability_off", "scene": "T118b_Storm.tscn", "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 215},
 	{"name": "dep_storm_shield", "scene": "T118b_Storm.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 215},
+	# T126a 테서랙트(엔진 헤드리스 훑기, 시뮬 sim32는 T126b): 출발 0 → 주황 블랙홀 코어(255) → 방 진입(120,324)·(150,0).
+	# 방(프레임 254부터)에서 밀기 길이로 포인트를 고름: 90f = P0 반사판(답) → 본 맵 2 해법 [0,60] 반사돼 Goal / 10f = P1 행성 S / 45f = P2 바람 띠 → 같은 해법 맵 밖.
+	# force_point = 방을 건너뛰고 본 맵 2(ReplayRunner WRONGk와 같은 길). 방에서 안 밀면 행성 둘레를 돌기만 함(포인트 없음).
+	{"name": "tess_answer", "scene": "T126a_Tess.tscn", "expect": "WIN", "frames": 179, "point": 0},
+	{"name": "tess_short_p1", "scene": "T126a_Tess.tscn", "tess": {"launch_frame": 0, "thrust": [254, 264]}, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 1},
+	{"name": "tess_mid_p2", "scene": "T126a_Tess.tscn", "tess": {"launch_frame": 0, "thrust": [254, 299]}, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 2},
+	{"name": "tess_force_p0", "scene": "T126a_Tess.tscn", "force_point": 0, "expect": "WIN", "frames": 179, "point": 0},
+	{"name": "tess_force_p1", "scene": "T126a_Tess.tscn", "force_point": 1, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 1},
+	{"name": "tess_force_p2", "scene": "T126a_Tess.tscn", "force_point": 2, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 2},
+	{"name": "tess_room_idle", "scene": "T126a_Tess.tscn", "tess": {"launch_frame": 0, "thrust": []}, "expect": "FAIL(TIMEOUT)", "frames": 7200, "point": -1},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -249,6 +259,7 @@ var _base_no_star := true
 var _items_det := true
 var _items_effect := true
 var _objects_ok := true
+var _wrong_fails := true
 
 
 func _ready() -> void:
@@ -296,6 +307,23 @@ func _ready() -> void:
 			var ib := await _run(entry.path, false, item_test, item_items)
 			_all_win = _all_win and ia.win and ib.win
 			_deterministic = _deterministic and ia.frames == ib.frames and ia.win == ib.win
+		# T126a 테서랙트: 답이 아닌 포인트(force_point = k)로 본 맵 2 해법(기본·별·아이템)이 모두 실패해야 한다(`<id> WRONGk`).
+		if a.tess_n > 0:
+			for k in a.tess_n:
+				if k == a.tess_answer:
+					continue
+				var runs := [["", base_test.duplicate()]]
+				if not star_sol.is_empty():
+					runs.append([" STAR", star_test.duplicate()])
+				if not item_sol.is_empty():
+					runs.append([" ITEM", item_test.duplicate()])
+				for pair in runs:
+					var tt: Dictionary = pair[1]
+					tt["ally"] = false
+					tt["force_point"] = k
+					var w := await _run(entry.path, false, tt, item_items if tt.has("items") else {})
+					print(_fmt(id, w).replace("[REPLAY] %s " % id, "[REPLAY] %s WRONG%d%s " % [id, k, pair[0]]))
+					_wrong_fails = _wrong_fails and not w.win
 		if star_sol.is_empty():
 			_all_star = _all_star and a.star and b.star
 			continue
@@ -324,7 +352,10 @@ func _ready() -> void:
 			break
 		var probe: Node = load(OBJ_DIR + t.scene).instantiate()
 		var test := {"thrust": t.get("thrust", probe.solution_thrust), "launch_frame": t.get("launch_frame", probe.launch_frame),
-			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", ""), "props": t.get("props", {}), "ally": t.get("ally", false)}
+			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", ""), "props": t.get("props", {}), "ally": t.get("ally", false),
+			"force_point": t.get("force_point", -1)}
+		if t.has("tess"):
+			test["tess"] = t.tess
 		if t.has("items"):
 			test["items"] = true
 		probe.free()
@@ -351,10 +382,13 @@ func _ready() -> void:
 		if t.has("rescued"):  # T118a: 끄는 채 WIN(StageBase.rescued = 시뮬 resc)
 			hid += " rescued=%s expect_rescued=%s" % [r1.rescued, t.rescued]
 			_objects_ok = _objects_ok and r1.rescued == t.rescued and r2.rescued == t.rescued
+		if t.has("point"):  # T126a: 닿은 테서랙트 포인트(StageBase.tess_point, -1 = 포인트 못 닿음)
+			hid += " point=%d expect_point=%d" % [r1.point, t.point]
+			_objects_ok = _objects_ok and r1.point == t.point and r2.point == t.point
 		print("[REPLAY] OBJ %s %s frames=%d expect=%s@%d%s" % [t.name, res, r1.frames, t.expect, t.frames, hid])
 		_objects_ok = _objects_ok and res == t.expect and r1.frames == t.frames and r1.frames == r2.frames and r1.win == r2.win
-	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s objects_ok=%s" % [
-		_all_win, _deterministic, _idle_fails, _all_star, _base_no_star, _items_det, _items_effect, _objects_ok])
+	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s objects_ok=%s wrong_fails=%s" % [
+		_all_win, _deterministic, _idle_fails, _all_star, _base_no_star, _items_det, _items_effect, _objects_ok, _wrong_fails])
 	GameState.replay_mode = false
 
 
@@ -371,15 +405,19 @@ func _has_capsule(path: String) -> bool:
 
 
 func _fmt(id: String, r: Dictionary) -> String:
+	var pt := (" point=%d" % r.point) if r.get("tess_n", 0) > 0 else ""
 	if r.win:
-		return "[REPLAY] %s WIN frames=%d fuel_left=%.2f star=%s" % [id, r.frames, r.fuel, r.star]
-	return "[REPLAY] %s FAIL(%s) frames=%d" % [id, r.reason, r.frames]
+		return "[REPLAY] %s WIN frames=%d fuel_left=%.2f star=%s%s" % [id, r.frames, r.fuel, r.star, pt]
+	return "[REPLAY] %s FAIL(%s) frames=%d%s" % [id, r.reason, r.frames, pt]
 
 
 func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	var stage: Node = load(path).instantiate()
+	var tess_sol: Dictionary = stage.get("tess_solution")
 	if idle:
 		stage.solution_thrust = PackedInt32Array()
+		if not tess_sol.is_empty():  # T126a: 방치 = 본 맵 1·방도 안 민다
+			stage.tess_solution = {"launch_frame": tess_sol.get("launch_frame", 0), "thrust": []}
 	if not test.is_empty():
 		stage.solution_thrust = PackedInt32Array(test.thrust)
 		stage.launch_frame = test.launch_frame
@@ -387,6 +425,10 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 			stage.items = items
 		if test.get("ally", false):
 			stage.ally_help = true
+		if int(test.get("force_point", -1)) >= 0:
+			stage.force_point = int(test.force_point)
+		if test.has("tess"):
+			stage.tess_solution = test.tess
 		var rm = test.get("remove", "")
 		if rm is String:
 			rm = [] if rm == "" else [rm]
@@ -398,7 +440,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0, "towf": -1, "gunf": 0, "rescued": false}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0, "towf": -1, "gunf": 0, "rescued": false, "point": -1, "tess_n": 0, "tess_answer": -1}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -432,6 +474,14 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.towf = stage.get("tow_frame")
 	result.gunf = stage.get("gun_frames")
 	result.rescued = stage.get("rescued")
+	# T126a: 테서랙트 스테이지는 답 포인트를 지나야 WIN으로 센다(force_point 실행은 그 포인트 그대로).
+	if stage.get("tess_room") != null:
+		result.tess_n = stage.tess_room.points().size()
+		result.tess_answer = stage.tess_answer
+		result.point = stage.tess_point
+		if result.win and stage.force_point < 0 and stage.tess_point != stage.tess_answer:
+			result.win = false
+			result.reason = "WRONG_POINT"
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

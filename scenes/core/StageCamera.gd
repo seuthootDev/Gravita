@@ -27,6 +27,7 @@ var _from_zoom := 1.0
 var _from_pos := Vector2.ZERO
 ## 결과 뒤 지난 물리 프레임(-1 = 결과 전).
 var _result_f := -1
+var _edge: Node2D = null
 
 
 func setup(s: Node2D) -> void:
@@ -49,9 +50,26 @@ func _ready() -> void:
 		stage.stage_failed.connect(func(_r): _on_result())
 	# 전체 보기에서 맵 가장자리(= 맵 밖 판정 근처)가 보이도록 흐린 테두리를 세계에 그린다.
 	var edge := MapEdge.new()
+	_edge = edge
 	edge.rect = bounds
 	edge.cam = self
 	stage.add_child.call_deferred(edge)
+
+
+## T126a 테서랙트 층 전환: 범위를 바꾼다. prep = 본 맵 2 준비 단계(전체 보기 + 둘러보기), 아니면(방) 따라가기 그대로 범위 안 중심으로.
+func set_bounds(r: Rect2, prep: bool) -> void:
+	bounds = r
+	var vp := view_size()
+	fit_zoom = minf(1.0, minf(vp.x / bounds.size.x, vp.y / bounds.size.y))
+	if _edge:
+		_edge.visible = prep
+	if prep:
+		_follow_f = -1
+		fit_view()
+	else:
+		_follow_f = FOLLOW_BLEND_FRAMES
+		zoom = Vector2.ONE
+		position = clamp_center(stage.get("ship").global_position, 1.0)
 
 
 func view_size() -> Vector2:

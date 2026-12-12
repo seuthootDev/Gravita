@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Orange.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="ice"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractPoint.gd" id="pt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="T126a_Tess" type="Node2D"]
+script = ExtResource("1")
+display_name = "T126a 테스트 — 테서랙트"
+fuel_seconds = 2.0
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(0, 60)
+launch_frame = 0
+tess_solution = {"launch_frame": 0, "thrust": [255, 345]}
+tess_fuel_seconds = 3.0
+tess_answer = 0
+
+[node name="OrangeHole" parent="." instance=ExtResource("hole")]
+position = Vector2(700, 324)
+
+[node name="OrangeRefl" parent="." instance=ExtResource("refl")]
+position = Vector2(560, 324)
+rotation = -0.785398
+length = 120.0
+
+[node name="OrangePlanet" parent="." instance=ExtResource("rocky")]
+position = Vector2(760, 240)
+size_class = 0
+
+[node name="OrangeWind" parent="." instance=ExtResource("wind")]
+position = Vector2(560, 324)
+rotation = 1.570796
+size = Vector2(160, 90)
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(4000, 0)
+script = ExtResource("room")
+entry_pos = Vector2(120, 324)
+entry_vel = Vector2(150, 0)
+
+[node name="RoomPlanet" parent="Room" instance=ExtResource("ice")]
+position = Vector2(600, 160)
+size_class = 1
+
+[node name="P0" type="Node2D" parent="Room"]
+position = Vector2(1000, 60)
+script = ExtResource("pt")
+index = 0
+element = NodePath("../../OrangeRefl")
+label = "반사판"
+
+[node name="P1" type="Node2D" parent="Room"]
+position = Vector2(265, 78)
+script = ExtResource("pt")
+index = 1
+element = NodePath("../../OrangePlanet")
+label = "행성 S"
+
+[node name="P2" type="Node2D" parent="Room"]
+position = Vector2(772, 30)
+script = ExtResource("pt")
+index = 2
+element = NodePath("../../OrangeWind")
+label = "바람 띠"
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(150, 324)
+initial_velocity = Vector2(80, 0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(560, 130)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
