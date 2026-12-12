@@ -60,7 +60,7 @@ fi
 
 # C8 — every completed stage scene stores a non-empty solution. Stage 11~ (T22) also needs a star
 # solution (base solution must skip the star; ReplayRunner checks that).
-for i in $(seq 1 80); do
+for i in $(seq 1 81); do
   if [ "$i" -le 5 ]; then t=$((i + 3))     # stage1~5 = T4~T8
   elif [ "$i" -le 10 ]; then t=$((i + 8))  # stage6~10 = T14~T18
   elif [ "$i" -le 15 ]; then t=$((i + 13)) # stage11~15 = T24~T28
@@ -77,7 +77,8 @@ for i in $(seq 1 80); do
   elif [ "$i" -le 65 ]; then t=$((i + 50)) # stage61~65 = T111~T115
   elif [ "$i" -le 70 ]; then t=116$(echo abcde | cut -c$((i - 65)))  # stage66~70 = T116a~T116e
   elif [ "$i" -le 75 ]; then t=119$(echo abcde | cut -c$((i - 70)))  # stage71~75 = T119a~T119e
-  else t=120$(echo abcde | cut -c$((i - 75))); fi  # stage76~80 = T120a~T120e
+  elif [ "$i" -le 80 ]; then t=120$(echo abcde | cut -c$((i - 75)))  # stage76~80 = T120a~T120e
+  else t=127$(echo abcde | cut -c$((i - 80))); fi  # stage81~85 = T127a~T127e
   [ "$i" -eq 42 ] && t=76b                 # stage42 = T76b (T76 cancelled, INBOX 2026-12-09)
   done_task "T$t" || continue
   f="scenes/stages/stage$i/Stage$i.tscn"
