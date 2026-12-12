@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt.tscn" id="wind"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatTelescope.tscn" id="sat_telescope"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -41,6 +42,12 @@ size = Vector2(202, 184)
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(100, 284)
 initial_velocity = Vector2(240, 0)
+
+[node name="SatTelescope" parent="." instance=ExtResource("sat_telescope")]
+orbit_target = NodePath("../Planet")
+orbit_radius = 184.0
+orbit_speed = 0.5
+phase_rad = 0.393
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(924, 324)

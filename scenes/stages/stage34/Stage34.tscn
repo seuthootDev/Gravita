@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Sun.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatStation.tscn" id="sat_station"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -41,6 +42,12 @@ position = Vector2(697, 317)
 flare_period_seconds = 0.0
 flare_on_seconds = 1.2
 phase_seconds = 0.0
+
+[node name="SatStation" parent="." instance=ExtResource("sat_station")]
+orbit_target = NodePath("../Sun")
+orbit_radius = 236.0
+orbit_speed = -0.22
+phase_rad = 1.178
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(840, 216)

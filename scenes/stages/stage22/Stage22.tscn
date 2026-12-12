@@ -8,7 +8,6 @@
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
-[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatRelay.tscn" id="sat_relay"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -43,12 +42,6 @@ spin = 1
 
 [node name="GravityViz" type="Node2D" parent="PlanetSmall"]
 script = ExtResource("4")
-
-[node name="SatRelay" parent="." instance=ExtResource("sat_relay")]
-orbit_target = NodePath("../PlanetSmall")
-orbit_radius = 73.0
-orbit_speed = -0.7
-phase_rad = 5.105
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(720, 218)
