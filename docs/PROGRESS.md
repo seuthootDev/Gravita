@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T127b. Stage 82 "블랙홀 반대편에 무게" — PLAN T127–T128 절 · 스펙 `docs/superpowers/specs/2026-12-13-stage81-90-ideas.md` 4절 82행 · `docs/stages/stage81.md` 구현 결과
+**다음 태스크:** T127c. Stage 83 "길 끝에 바람을" — PLAN T127–T128 절 · 스펙 `docs/superpowers/specs/2026-12-13-stage81-90-ideas.md` 4절 83행 · `docs/stages/stage82.md` 구현 결과
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -193,21 +193,21 @@
 - [x] T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍 — 2026-12-13
 - [x] T126b. 테서랙트 시뮬 (`sim32` = sim31 + `lay['tess']` 한 run 본 맵 1 + 방 → 16 POINT/17 CORE, `t126.py eq` 130 cases fails 0 · `obj` T126a_Tess OBJ 7줄 + 코어 254 ALL OK · `wrong_grid` P1·P2 WIN 0, 게임 코드 변경 없음) — 2026-12-13
 - [x] T127a. Stage 81 — 벽 뒤로 꺾을 판 (테서랙트 입문: 레이저 둘이 블랙홀 길을 끊음 → 출발 창 125/240 → 주황 블랙홀 코어 → 방 밀기 길이 ● 0~43 · ▲ 47~70 반사판 ✔ · ◆ 71~90 → 본 맵 2 행성 M(벽) 아래로 휘어 반사판 → Goal, N 32~45, 연료 75/86%, 별 (678,306) 늦게 밀기 별/WIN 0.07, 틀린 포인트 둘 격자 × 아이템 10설정 WIN 0, 엔진 = sim32 프레임 일치, `t127a.py`·`t127room.py`) — 2026-12-13
-- [ ] T127b~e. Stage 82~85 (단원 16, 85 = 마무리 + 피날레)
+- [x] T127b. Stage 82 — 블랙홀 반대편에 무게 (펄서가 꺼진 사이 출발 106/180 → 주황 블랙홀 코어 → 방 밀기 시작 ● A 0~44 · ▲ 48~92 · ◆ 100~144 행성 M ✔ → 본 맵 2 오렌지 행성 M이 블랙홀 반대편에서 당겨 N 14~33, 짧으면 행성·길면 블랙홀, 요소 없으면 모두 블랙홀, 연료 75/89%, 별 (642,332) 더 길게, 틀린 포인트 둘 격자 × 아이템 13설정 WIN 0, 펄서 = 본 맵 2 WIN 길 268px 밖, `t127b.py`·`t127broom.py`) — 2026-12-13
+- [ ] T127c~e. Stage 83~85 (단원 16, 85 = 마무리 + 피날레)
 - [ ] T128a~e. Stage 86~90 (단원 17, 90 = 마무리 + 피날레 → 엔딩)
 - [ ] T129. 9차 마감 QA 🔍 → `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** T127a Stage 81 — 결과 = `docs/stages/stage81.md` 구현 결과, 배치 = `tools/stage_sim/t127a_lay.py`(씬 값과 같게).
-- **다음:** T127b Stage 82 — 스펙 4절 82행(행성 M✔ · 자기장 · 반사판, 블랙홀 + 펄서). 81 판단 ②③이 모두 "길이"였으니 82는 밀기 시작·박자를 섞는다.
-- **순서(81에서 통함):** 본 맵 2 퍼즐 먼저(`t127a.py m2` 틀: 무작위 + 24px Goal 칸) → `ev2`/`sum` 정밀 → 방(`t127room.py` 띠 셋 + 지연 표) → 블랙홀 자리(코어 frame 표) → 박자 기믹 → 틀린 요소(`t127ps.py`, 아이템 10설정 전부 0) → 별(`t127star.py`) → 씬 → 헤드리스 리플레이.
-- **함정:** 요소 없이 **연료 ×1.5까지** WIN 0인지 먼저 본다(연료 증가 아이템이 틀린 포인트를 살림 — 81에서 Goal을 옮김). 틀린 행성 S는 대부분 자리에서 강화/약화 아이템으로 살아남 — 출발 길 곁에 둬야 0.
-- **sim32:** `t127a_lay.main1()`(방 포함)·`main2(k)` 틀 그대로. 방 진입 frame = 코어 frame, 방 밀기는 그 frame부터. 방치 본 맵 1 → 방 → 틀린 포인트여도 본 맵 2 방치가 실패면 IDLE 통과.
-- **엔진 확인:** `_tmp/rr.gd`(ReplayRunner 상속, `only_stage` = 인자) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage82`(몇 초). 전체 1~N은 `ReplayRunner.tscn` 백그라운드 4~5분. Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **방·본 맵 2 화면:** `_tmp/shot.gd`(창 있는 실행, `replay_mode`, 물리 tick 정해 `paused` → 10 process_frame + `frame_post_draw` → `save_png`). `_tmp/`는 바퀴 끝에 지움.
+- **이번(2026-12-13):** T127b Stage 82 — 결과 = `docs/stages/stage82.md` 구현 결과, 배치 = `tools/stage_sim/t127b_lay.py`(씬 값과 같게, 해법 상수 포함).
+- **다음:** T127c Stage 83 — 스펙 4절 83행(바람 띠✔ · 행성 S · 반사판, 은하수 길 → 판단 ② 길에서 내리는 때, 구조 캡슐은 본 맵 2에 **선택**만, 지름길 = 행성 M 약화).
+- **순서(81·82에서 통함):** 본 맵 2 먼저(`t127b.py m2` 틀: 무작위 + 24px Goal 칸 + 나쁜 설정 합집합 0 + 톡·꾹 거름) → `ev2` → 방(`t127broom.py` 시작 띠 / `t127room.py` 길이 띠) → 주황 블랙홀 자리(`oh`) → 박자 기믹(`pu` 틀: 본 맵 2 WIN 길 영향권 밖) → 틀린 요소(`t127bps.py`, `items82` 전부 0) → 별(`t127bstar2.py` 정확) → 씬 → 헤드리스 리플레이.
+- **함정:** 박자 기믹이 출발 곁이면 본 맵 2가 L마다 바뀌고 톡이 이김 — 본 맵 1 쪽(주황 블랙홀 곁)에 둔다. 방 시작 띠는 톡(N 2~4)이 다른 띠에 닿음 → 톡이 안 닿는 띠를 답으로. 틀린 자기장은 회전 방향에 따라 블랙홀 제거 아이템으로 살아남(82: 시계 38 → 반시계 0).
+- **sim32:** L은 run마다 하나(스칼라) — 출발 창은 L마다 따로 run. 방만 볼 때는 주황 블랙홀을 우주선 자리에 두면 코어 frame 0(`t127b.room_tab`).
+- **엔진 확인:** `_tmp/rr.gd`(ReplayRunner 상속, `only_stage` = 사용자 인자) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage83`(몇 초). 전체 1~N은 `ReplayRunner.tscn` 백그라운드 5분. Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **방·본 맵 2 화면:** `_tmp/shot.gd`(창 있는 실행, `GameState.replay_mode`, (`tess_phase`, `frame`)에 `paused` → 10 process_frame + `frame_post_draw` → `save_png`, Shot 노드 `process_mode` = 항상). `_tmp/`는 바퀴 끝에 지움.
 - **구조 캡슐:** 81~90은 선택으로만(83·88), 보상에 기대는 칸 금지. **DONE + STOP:** 90 마감 QA(T129) 뒤 한 번.
-- **선택 화면 아이콘:** 테서랙트 칸은 `blackhole`(주황 아이콘 없음 — BACKLOG).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
