@@ -33,9 +33,9 @@ item_solution_items = {
 }
 
 [node name="Lens" parent="." instance=ExtResource("8")]
-position = Vector2(468, 436)
+position = Vector2(458, 446)
 rotation = -0.7103
-radii = Vector2(110, 75)
+radii = Vector2(100, 72)
 shift = Vector2(-5, 63)
 
 [node name="Planet" parent="." instance=ExtResource("7")]
