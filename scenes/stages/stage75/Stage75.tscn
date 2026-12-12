@@ -31,7 +31,7 @@ solution_thrust = PackedInt32Array(224, 257)
 launch_frame = 200
 star_solution_thrust = PackedInt32Array(84, 98)
 star_launch_frame = 80
-item_solution_thrust = PackedInt32Array(200, 245)
+item_solution_thrust = PackedInt32Array(220, 260)
 item_launch_frame = 200
 item_solution_items = {
 "PlanetFrb": "gravity_off"
