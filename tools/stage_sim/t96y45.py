@@ -168,7 +168,7 @@ if __name__ == '__main__' and sys.argv[1] == 'climb2':
         if s2[0] > s[0]: p, s = q, s2; print([round(float(x), 3) for x in s], p, flush=True)
     print('best', [round(float(x), 3) for x in s], json.dumps(p))
 P_FIN = [395, 866, 875, 110, 160, 300, 60, 880]   # climb3 결과(정거장 급유 + 밀기 포함): 길 끝 (395,866) · 띠 가운데 y 875 두께 110 · 바람 160°(서쪽, 20° 아래) · accel 300 · Goal (60,880)
-FIN = dict(mk2(P_FIN), ch=[(355, 860), (295, 859), (235, 863), (175, 869), (115, 875)])   # 정거장 5개 = 궤적 가운데 y 위에 60px 간격(with_st)
+FIN = dict(mk2(P_FIN, H=1040), ch=[(355, 860), (295, 859), (235, 863), (175, 869), (125, 874)])   # 정거장 5개 = 궤적 가운데 y 위에 60px 간격(with_st). 맵 1040 = 비행 중 조작 안내 글자가 Goal·정거장을 안 덮게(972에서 겹침)
 if __name__ == '__main__' and sys.argv[1] == 'fin':
     t = time.time(); c = FIN; print(json.dumps(c)); r = ev(c, puz=True); print(r)
     f = lambda cc: round(float((run(cc)['res'] == 1).mean()), 4)
@@ -196,12 +196,12 @@ if __name__ == '__main__' and sys.argv[1] == 'harness':  # python t96y45.py harn
     idx = sorted(rng.choice(ib, n - n//4, replace=False).tolist() + rng.choice(ii, n//4, replace=False).tolist()); out = []
     for i in idx:
         L, it, a, b, a2, b2 = (int(v) for v in e[i, :6])
-        out.append(dict(L=L, item=bool(it), thrust=[L + a, L + b, L + a2, L + b2], res=K.NAMES.get(int(o['res'][i])), fr=int(o['fr'][i]) + L + 1, star=bool(o['got'][i])))
+        out.append(dict(L=L, item=bool(it), thrust=[L + a, L + b, L + a2, L + b2], res=K.NAMES.get(int(o['res'][i])), fr=int(o['fr'][i]) + L + 1, star=bool(o['got'][i]), age=int(o['fr'][i] - o['fin_f'][i])))
     for i, (d, nn) in zip(idx[:8], ((0, 12), (0, 30), (20, 30), (40, 30), (60, 12), (10, 60), (5, 6), (0, 400))):
         L, it, a, b, a2, b2 = (int(v) for v in e[i, :6]); fe = int(e[i, 6])
         r = K.S.run(lay(FIN, L, bool(it)), [a], [b], A2=[a2], B2=[b2], A3=[fe + d], B3=[fe + d + nn], maxf=4000)
         out.append(dict(L=L, item=bool(it), thrust=[L + a, L + b, L + a2, L + b2, L + fe + d, L + fe + d + nn], res=K.NAMES.get(int(r['res'][0])),
-                        fr=int(r['fr'][0]) + L + 1, star=bool(r['got'][0]), push=[d, nn]))
+                        fr=int(r['fr'][0]) + L + 1, star=bool(r['got'][0]), push=[d, nn], age=int(r['fr'][0] - r['fin_f'][0])))
     json.dump(out, open(sys.argv[2], 'w')); print(len(out), {k: sum(1 for x in out if x['res'] == k) for k in ('WIN', 'PLANET', 'MAP_OUT')})
 def with_st(c, e, n=5, gap=60):
     o, P = paths(c, e); x0 = c['rail'][-1][0] - 40; ch = []
