@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T126b. 테서랙트 시뮬 (sim32 + 엔진 일치 + 틀린 포인트 격자 도구) — PLAN T126b 절 · `docs/tasks/T126a-tesseract-engine.md` 구현 결과
+**다음 태스크:** T127a. Stage 81 "벽 뒤로 꺾을 판" (단원 16 첫 칸) — PLAN T127–T128 절 · 스펙 `docs/superpowers/specs/2026-12-13-stage81-90-ideas.md` 4절 81행 · `docs/tasks/T126b-tesseract-sim.md` 구현 결과
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -191,21 +191,23 @@
 - [x] T124. Stage 81~90 아이디어 문서 (`docs/superpowers/specs/2026-12-13-stage81-90-ideas.md`: 단원 16 "주황 블랙홀"(무엇을 고르나, 정지 방)·17 "격자 너머"(언제 들어가나, 방 안 달), 한 판 = 본 맵 1 → 방 → 본 맵 2, 엔진 = 한 씬 방은 먼 좌표·주황 블랙홀 링 보라·방 진입 고정·MAIN2 frame 0·아이템 MAIN2만·`tess_solution` + `WRONGk`·sim32, 81~90 표(포인트 셋·판단 구간·기믹 4), 80 보상 무효·약화·제거, T126 → a 엔진·b 시뮬, RULES 틀린 포인트 줄, 코드 변경 없음) — 2026-12-13
 - [x] T125. 90칸 + 선택 화면 🔍 (단원 16 "주황 블랙홀"·17 "격자 너머", 17페이지, 엔딩 = 90 뒤, stage80 보상 무효 1·약화 1·제거 1, 80 클리어 뒤 = 사람 규칙대로 단원 15 페이지(81 준비 중), 리플레이 1~80 + objects 그대로, FlowRunner ok=true) — 2026-12-13
 - [x] T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍 — 2026-12-13
-- [ ] T126b. 테서랙트 시뮬 (sim32 + 엔진 일치 + 틀린 포인트 격자 도구)
+- [x] T126b. 테서랙트 시뮬 (`sim32` = sim31 + `lay['tess']` 한 run 본 맵 1 + 방 → 16 POINT/17 CORE, `t126.py eq` 130 cases fails 0 · `obj` T126a_Tess OBJ 7줄 + 코어 254 ALL OK · `wrong_grid` P1·P2 WIN 0, 게임 코드 변경 없음) — 2026-12-13
 - [ ] T127a~e. Stage 81~85 (단원 16, 85 = 마무리 + 피날레)
 - [ ] T128a~e. Stage 86~90 (단원 17, 90 = 마무리 + 피날레 → 엔딩)
 - [ ] T129. 9차 마감 QA 🔍 → `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** T126a 테서랙트 엔진 — `StageBase` 층 MAIN1/ROOM/MAIN2(`TesseractRoom` 자식이 있을 때만), `BlackHole_Orange`(OrangeHole), `TesseractPoint`·`TessOutline`, HUD 층 표시, ReplayRunner `WRONGk`·`wrong_fails`·OBJ `point`/`force_point`/`tess`. 규약 = ARCHITECTURE "테서랙트(T126a)" 줄, 결과 = `docs/tasks/T126a-tesseract-engine.md`.
-- **다음:** T126b — `sim32` = sim31 + 여러 Goal(포인트 번호) + 주황 블랙홀 코어 = 방 진입(결과 15 `TESS` 또는 방까지 한 run: 코어에 닿으면 자리·속도를 `entry_pos/vel`(+방 좌표)로 바꾸고 계속, 포인트 = 여러 Goal). 엔진 판정 식: 코어 = 적분·접촉 뒤 우주선 중심 거리 < `hitbox(24)` = 20.4, 포인트 = 중심 거리 < 44, 넘어간 프레임은 능력·위험 없음. 일치 대상 = `T126a_Tess` OBJ 7줄(엔진 프레임: 코어 254, P0 WIN 179 등).
-- **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = 인자[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- objects`(OBJ만 약 1분, 전체 약 4~5분은 백그라운드). `_tmp/`는 바퀴 끝에 지움.
-- **새 SVG는 디스크에 쓴 뒤 `filesystem_manage(write_text)`로 import 시켜야 헤드리스 preload가 된다**(T126a: import 전엔 StageBase 파싱 실패).
-- **스테이지(T127a~) 메모:** 방 포인트는 y ≥ 80(층 표시 줄), 방 밀기 입력은 코어 frame부터, 웜홀 짝 요소는 `element` 하나라 아직 안 됨(85 전에 늘림), 큰 맵 `StageCamera.set_bounds`는 미검증.
+- **이번(2026-12-13):** T126b 테서랙트 시뮬 — `tools/stage_sim/sim32.py` + `t126.py`. 규약 = ARCHITECTURE 시뮬 "T126b~" 줄, 결과 = `docs/tasks/T126b-tesseract-sim.md`. 게임 코드 변경 없음.
+- **다음:** T127a Stage 81 — 스펙 4절 81행(포인트 셋·판단·기믹), 스테이지 문서 구간표 = 본 맵 1 · 방 · 본 맵 2. 첫 스테이지라 `docs/stages/stage81.md`를 `_TEMPLATE.md`로 만든다.
+- **sim32 쓰는 법:** 본 맵 1 + 방 = `sim32.run(lay1, A, B, L)`(`lay1['tess']` = hole·room(p, size, entry, vel)·points 전역, 방 천체는 `planets`에 먼 좌표로, `fuel` = `tess_fuel_seconds`) → `res` 16이면 `pt`(번호)·`pt_f`·`core_f`. 본 맵 2 = tess 없이 + 고른 포인트 요소 원본 항목(`t126.main2` 틀). 프레임 = 엔진 frame(코어·포인트), 본 맵 2는 frame 0부터.
+- **틀린 포인트:** `t126.wrong_grid(main2(k), Ls, As, Ns, items)` — 틀린 k 둘 모두 0이어야(저장 아이템 지름길 설정을 `items`에). 맞는 포인트는 > 0.
+- **씬 → 배치 옮길 때:** 프리팹 스크립트 확인(`Planet_Ice`는 그림뿐 — T126b에서 `ab='ice'`로 잘못 옮겨 두 줄 어긋남). 엔진 OBJ 프레임 변환 = `t110a.engine_frames`.
+- **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = 인자[0]`·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- objects`(OBJ 약 1분, 전체 4~5분은 백그라운드). `_tmp/`는 바퀴 끝에 지움. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`(래퍼라 `timeout`이 래퍼만 죽임 → `Get-CimInstance Win32_Process`로 확인, 에디터 `-e`는 건드리지 않음).
+- **새 SVG는 디스크에 쓴 뒤 `filesystem_manage(write_text)`로 import**(헤드리스 preload). **화면 찍기:** `_tmp/shot.gd`(노드 ALWAYS, 스테이지 PAUSABLE 자식, `replay_mode`, 조건 프레임에서 `paused` → 10 process_frame + `frame_post_draw` → `save_png`).
+- **스테이지 메모:** 방 포인트 y ≥ 80, 방 밀기 입력은 코어 frame부터, 웜홀 짝 요소는 `element` 하나라 아직 안 됨(85 전), 큰 맵 `StageCamera.set_bounds` 미검증, 층 전환 페이드 없음(BACKLOG).
 - **구조 캡슐:** 81~90은 선택으로만(83·88), 보상에 기대는 칸 금지. **DONE + STOP:** 90 마감 QA(T129) 뒤 한 번.
-- **화면 찍기:** `_tmp/shot.gd`(노드 ALWAYS, 스테이지 PAUSABLE 자식, `replay_mode`, 조건 프레임에서 `paused` → 10 process_frame + `frame_post_draw` → `save_png`), `project_run(custom, autosave=false)`.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `Get-CimInstance Win32_Process`로 확인(에디터 `-e` 프로세스는 건드리지 않음). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **에디터 로그:** 옛 `_tmp/shot.gd`·Stage76·ReplayRunner 474 파싱 에러 줄이 버퍼에 남아 있음(지난 바퀴 것, 지금 파일은 정상 — checks·OBJ 통과).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
