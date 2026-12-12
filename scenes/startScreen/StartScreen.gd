@@ -1,49 +1,48 @@
 extends Control
 
-## 홈(UI 개편 2026-12-08, 설계 2절): 왼쪽 = 라벨 + GRAVITA + 소개 + 세로 메뉴(이어하기·스테이지 선택·종료),
-## 오른쪽 = 궤도 관측도(좌표 격자·동심원·축 + 자전 행성 + 페리윙클 궤적 위를 가는 우주선 + 피치 GOAL).
+## 홈(UI 개편 2026-12-08, 설계 2절): 왼쪽 = 라벨 + GRAVITA + 소개 + 세로 메뉴(이어하기·스테이지 선택·종료).
+## 오른쪽 = "기믹 모음"(사람 2026-12-13, 시안 B 채택): 게임 별 바탕 위에 게임 안 그림(SVG)들이 둥둥 떠서 각자 제 동작만 조금씩.
+## 옛 관측도(격자·동심원·궤적선)는 뺐다. 그림 자리는 1152×648 기준 좌표, 창 크기에 맞춰 _layout이 비율로 옮긴다.
 
-const SHIP := preload("res://scenes/objects/ship/Ship_BoosterOn.tscn")
-## 관측도 중심(화면 비율)과 궤적 베지어 조절점(중심 기준 px).
-const CENTER := Vector2(0.71, 0.5)
-const PATH_PTS := [Vector2(-300, 170), Vector2(-190, 120), Vector2(-120, -110), Vector2(25, -118),
-	Vector2(170, -126), Vector2(200, -40), Vector2(262, -215)]
+const STARFIELD := preload("res://materials/starfield_bg.tres")
+const BASE := Vector2(1152, 648)
 
 var start_button: Button
 var quit_button: Button
-var _orbit: Control
-var _ship: Node2D
-var _curve := Curve2D.new()
+var _art: Node2D
+var _t := 0.0
+## [node, base_pos, bob_amp, bob_speed, phase, spin]
+var _floaters: Array = []
+var _flame: Sprite2D
+var _moon: Node2D
+var _star: Sprite2D
+## [node, start_pos, velocity, phase]
+var _sats: Array = []
 
 
 func _ready() -> void:
-	var bg := ObsBackdrop.new()
-	bg.rings_center = CENTER
-	bg.rings = PackedFloat32Array([96.0, 168.0, 250.0])
-	bg.axes = true
-	add_child(bg)
-
-	_orbit = Control.new()
-	_orbit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_orbit.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_orbit.draw.connect(_draw_orbit)
-	add_child(_orbit)
-	var planet := SpinPlanet.new("ringed", 84.0, 3.0)
-	planet.set_spin(0.08)
-	_orbit.add_child(planet)
-	_ship = SHIP.instantiate()
-	_ship.scale = Vector2(0.55, 0.55)
-	_orbit.add_child(_ship)
-	for i in range(0, PATH_PTS.size() - 1, 3):
-		var a: Vector2 = PATH_PTS[i]
-		var c1: Vector2 = PATH_PTS[i + 1]
-		var c2: Vector2 = PATH_PTS[i + 2]
-		var b: Vector2 = PATH_PTS[i + 3]
-		if i == 0:
-			_curve.add_point(a, Vector2.ZERO, c1 - a)
-		else:
-			_curve.set_point_out(_curve.point_count - 1, c1 - a)
-		_curve.add_point(b, c2 - b, Vector2.ZERO)
+	var sky := ColorRect.new()
+	sky.material = STARFIELD
+	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sky.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(sky)
+	# 왼쪽 글자가 별 바탕 위에서도 읽히게 옅은 그늘.
+	var shade := TextureRect.new()
+	var g := Gradient.new()
+	g.set_color(0, Color(0.03, 0.03, 0.07, 0.75))
+	g.set_color(1, Color(0.03, 0.03, 0.07, 0.0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_to = Vector2(1, 0)
+	shade.texture = gt
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.anchor_bottom = 1.0
+	shade.offset_right = 560
+	add_child(shade)
+	_art = Node2D.new()
+	add_child(_art)
+	_build_art()
 
 	var left := VBoxContainer.new()
 	left.position = Vector2(72, 150)
@@ -77,46 +76,84 @@ func _ready() -> void:
 	_layout()
 
 
+## 그림 묶음을 창 크기에 맞춘다(1152×648에서 그대로, 다른 크기면 비율 유지·오른쪽 아래 기준).
 func _layout() -> void:
-	var c := size * CENTER
-	var p: SpinPlanet = _orbit.get_child(0)
-	p.position = c - p.size * 0.5
-	_orbit.queue_redraw()
-
-
-func _process(_delta: float) -> void:
-	if _curve.point_count < 2:
+	if size.x <= 0.0 or size.y <= 0.0:
 		return
-	var L := _curve.get_baked_length()
-	var t := fmod(Time.get_ticks_msec() * 0.00006, 1.0)
-	var d := t * L
-	var c := size * CENTER
-	var pos := _curve.sample_baked(d)
-	var ahead := _curve.sample_baked(minf(d + 4.0, L))
-	_ship.position = c + pos
-	_ship.rotation = (ahead - pos).angle()
-	_ship.modulate.a = clampf(minf(t, 1.0 - t) * 12.0, 0.0, 1.0)
+	var k := minf(size.x / BASE.x, size.y / BASE.y)
+	_art.scale = Vector2.ONE * k
+	_art.position = size - BASE * k
 
 
-func _draw_orbit() -> void:
-	var c := size * CENTER
-	var pts := _curve.get_baked_points()
-	var shifted := PackedVector2Array()
-	for q in pts:
-		shifted.append(c + q)
-	if shifted.size() > 1:
-		_orbit.draw_polyline(shifted, Color(UiKit.C_PERI, 0.10), 7.0, true)
-		_orbit.draw_polyline(shifted, Color(UiKit.C_PERI, 0.85), 1.5, true)
-	var g: Vector2 = c + PATH_PTS[PATH_PTS.size() - 1]
-	_orbit.draw_arc(g, 9.0, 0, TAU, 32, UiKit.C_PEACH, 1.5, true)
-	_orbit.draw_circle(g, 2.5, UiKit.C_PEACH)
-	_orbit.draw_string(UiKit.mono(), g + Vector2(15, 4), "GOAL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.C_PEACH)
-	# 각도 눈금.
-	var tick := Color(1, 1, 1, 0.25)
-	_orbit.draw_line(c + Vector2(250, -5), c + Vector2(250, 5), tick)
-	_orbit.draw_string(UiKit.mono(), c + Vector2(254, -8), "0°", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiKit.C_DIM)
-	_orbit.draw_line(c + Vector2(-5, -250), c + Vector2(5, -250), tick)
-	_orbit.draw_string(UiKit.mono(), c + Vector2(8, -252), "90°", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiKit.C_DIM)
+func _sprite(path: String, px: float, pos: Vector2) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load(path)
+	s.scale = Vector2.ONE * (px / float(s.texture.get_width()))
+	s.position = pos
+	_art.add_child(s)
+	return s
+
+
+func _float(n: Node2D, amp: float, speed: float, phase: float, spin := 0.0) -> void:
+	_floaters.append([n, n.position, amp, speed, phase, spin])
+
+
+func _build_art() -> void:
+	var bh := _sprite("res://assets/svg/space/blackhole.svg", 150, Vector2(930, 190))
+	_float(bh, 3.0, 0.3, 0.2)
+	var sun := _sprite("res://assets/svg/space/sun.svg", 120, Vector2(690, 140))
+	_float(sun, 5.0, 0.4, 1.1)
+	var gas := _sprite("res://assets/svg/planets/gas.svg", 170, Vector2(760, 420))
+	_float(gas, 6.0, 0.25, 2.0)
+	var wh := _sprite("res://assets/svg/space/wormhole.svg", 84, Vector2(1060, 420))
+	_float(wh, 4.0, 0.5, 0.7, -0.9)
+	var pul := _sprite("res://assets/svg/space/pulsar.svg", 64, Vector2(1080, 90))
+	_float(pul, 3.0, 0.6, 2.6, 1.6)
+	var ice := _sprite("res://assets/svg/planets/ice.svg", 70, Vector2(560, 300))
+	_float(ice, 5.0, 0.45, 3.3)
+	var ast := _sprite("res://assets/svg/space/asteroid_a.svg", 40, Vector2(960, 560))
+	_float(ast, 8.0, 0.35, 0.9, 0.4)
+	_star = _sprite("res://assets/svg/space/star_pickup.svg", 38, Vector2(890, 330))
+	_float(_star, 6.0, 0.9, 0.0)
+	# 가스 행성을 도는 달(뒤로 갈 때는 행성 뒤).
+	_moon = _sprite("res://assets/svg/space/moon.svg", 30, Vector2(760, 420))
+	var sat := _sprite("res://assets/svg/space/sat_telescope.svg", 40, Vector2(600, 520))
+	_sats.append([sat, Vector2(600, 520), Vector2(10, -4), 0.0])
+	var ship := Node2D.new()
+	_flame = Sprite2D.new()
+	_flame.texture = load("res://assets/svg/ship/flame.svg")
+	_flame.position = Vector2(-31, 0) * 1.1
+	_flame.scale = Vector2.ONE * 0.66
+	ship.add_child(_flame)
+	var body := Sprite2D.new()
+	body.texture = load("res://assets/svg/ship/ship.svg")
+	body.scale = Vector2.ONE * 0.66
+	ship.add_child(body)
+	_art.add_child(ship)
+	ship.position = Vector2(640, 220)
+	ship.rotation = -0.5
+	_float(ship, 7.0, 0.55, 1.7)
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	for f in _floaters:
+		var n: Node2D = f[0]
+		n.position = f[1] + Vector2(0, sin(_t * f[3] * TAU * 0.5 + f[4]) * f[2])
+		n.rotation += f[5] * delta
+	for s in _sats:
+		var n: Node2D = s[0]
+		var loop := 26.0
+		var u := fmod(_t + s[3], loop)
+		n.position = s[1] + s[2] * u
+		n.rotation = sin(_t * 0.4 + s[3]) * 0.15
+		n.modulate.a = clampf(minf(u, loop - u) * 0.5, 0.0, 1.0)
+	var mang := _t * 0.6
+	_moon.position = Vector2(760, 420) + Vector2(cos(mang) * 130.0, sin(mang) * 38.0).rotated(0.25)
+	_moon.z_index = 1 if sin(mang) > 0.0 else -1
+	_flame.scale.x = 0.66 * (0.75 + 0.3 * sin(_t * 37.0))
+	_flame.modulate.a = 0.6 + 0.4 * absf(sin(_t * 1.3))
+	_star.scale = Vector2.ONE * (38.0 / float(_star.texture.get_width())) * (1.0 + 0.1 * sin(_t * 3.0))
 
 
 ## 세로 메뉴 항목: 글자만, 포커스 = 왼쪽 페리윙클 막대 + 옅은 바탕. sub = 오른쪽 작은 고정폭 글자.
