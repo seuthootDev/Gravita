@@ -18,16 +18,16 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage9"
 display_name = "Stage 9 — 두 달"
-fuel_seconds = 1.1
+fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(305, 367)
-launch_frame = 305
-star_solution_thrust = PackedInt32Array(235, 297)
-star_launch_frame = 235
+solution_thrust = PackedInt32Array(440, 497)
+launch_frame = 440
+star_solution_thrust = PackedInt32Array(350, 407)
+star_launch_frame = 350
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(80, 299)
-initial_velocity = Vector2(78, -12)
+initial_velocity = Vector2(61, -13)
 
 [node name="PlanetA" parent="." instance=ExtResource("3")]
 size_class = 1
@@ -65,18 +65,18 @@ width = 1.5
 size_class = 1
 orbit_target = NodePath("../PlanetA")
 orbit_radius = 173.0
-orbit_speed = -0.255
-phase_rad = 1.0611
+orbit_speed = -0.15
+phase_rad = 0.4707
 
 [node name="MoonB" parent="." instance=ExtResource("7")]
 size_class = 2
 orbit_target = NodePath("../PlanetB")
 orbit_radius = 155.0
-orbit_speed = 0.284
-phase_rad = 0.815
+orbit_speed = 0.1724
+phase_rad = 1.8928
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(720, 440)
+position = Vector2(760, 430)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -87,7 +87,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(600, 460)
+position = Vector2(520, 390)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
