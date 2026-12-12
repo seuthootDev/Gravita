@@ -55,6 +55,14 @@ var _key_hint: Control
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
 const ITEM_BAR_MIN_W := 440.0
+## 아이템 창 접기·반투명(사람 2026-12-13: 아이템 창이 맵을 가린다). 패널 = 아이템 바·SHIP 패널.
+## 평소 = 반투명(ITEMS_IDLE_ALPHA), 마우스를 올리거나 아이템을 고르는 중 = 진하게. H 또는 접기 버튼 = 접고 펼침(저장됨).
+const ITEMS_IDLE_ALPHA := 0.6
+const ITEMS_FADE_SPEED := 6.0
+const PREF_ITEMS_COLLAPSED := "items_collapsed"
+var _item_panels: Array[Control] = []
+var _items_toggle: Button
+var _items_collapsed := false
 
 
 func _ready() -> void:
@@ -72,7 +80,9 @@ func _ready() -> void:
 			_build_items()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if not _item_panels.is_empty():
+		_fade_item_panels(delta)
 	if _stage and _stage.has_method("fuel_ratio"):
 		var r: float = _stage.fuel_ratio()
 		_fuel_bar.value = r * 100.0
@@ -240,6 +250,8 @@ func _on_launched() -> void:
 	if _prep:
 		_prep.queue_free()
 		_prep = null
+	_item_panels.clear()
+	_items_toggle = null
 	# 걸린 링은 비행 중에도 남기고 커서·오버만 지운다.
 	_items_on = false
 	_selected = ""
@@ -272,6 +284,7 @@ func _build_items() -> void:
 	pc.add_theme_stylebox_override("panel", UiKit.panel_box(10))
 	_prep.add_child(pc)
 	_prep.move_child(pc, 0)
+	_item_panels.append(pc)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	pc.add_child(v)
@@ -289,6 +302,7 @@ func _build_items() -> void:
 		sp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		_prep_bottom.add_child(sp)
 		_prep_bottom.move_child(sp, 0)
+		_item_panels.append(sp)
 		ship_row = HBoxContainer.new()
 		ship_row.add_theme_constant_override("separation", 10)
 		sp.add_child(ship_row)
@@ -323,6 +337,64 @@ func _build_items() -> void:
 	_item_hint = UiKit.label("", 12, UiKit.C_MUTED)
 	v.add_child(_item_hint)
 	_refresh_items()
+	_build_items_toggle()
+
+
+## 접기 버튼: 출발 줄 맨 왼쪽(접혀도 남는다). 처음 상태 = 저장된 값.
+func _build_items_toggle() -> void:
+	_items_toggle = Button.new()
+	_items_toggle.focus_mode = Control.FOCUS_NONE
+	_items_toggle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_items_toggle.custom_minimum_size = Vector2(0, 32)
+	_items_toggle.add_theme_font_override("font", UiKit.mono())
+	_items_toggle.add_theme_font_size_override("font_size", 12)
+	for st in ["normal", "pressed", "focus"]:
+		var bx := _box(Color(C_INK, 0.75), Color(1, 1, 1, 0.11), 1, 3)
+		bx.content_margin_left = 10
+		bx.content_margin_right = 10
+		_items_toggle.add_theme_stylebox_override(st, bx)
+	var hv := _box(Color(C_ACCENT, 0.10), Color(C_ACCENT, 0.6), 1, 3)
+	hv.content_margin_left = 10
+	hv.content_margin_right = 10
+	_items_toggle.add_theme_stylebox_override("hover", hv)
+	_items_toggle.add_theme_color_override("font_color", Color(C_HULL, 0.8))
+	_items_toggle.add_theme_color_override("font_hover_color", C_HULL)
+	_items_toggle.pressed.connect(func() -> void: _set_items_collapsed(not _items_collapsed))
+	_prep_bottom.add_child(_items_toggle)
+	_prep_bottom.move_child(_items_toggle, 0)
+	_set_items_collapsed(bool(GameState.get_pref(PREF_ITEMS_COLLAPSED, false)), false)
+	for p in _item_panels:
+		p.modulate.a = ITEMS_IDLE_ALPHA
+	_items_toggle.modulate.a = ITEMS_IDLE_ALPHA
+
+
+func _set_items_collapsed(v: bool, save := true) -> void:
+	_items_collapsed = v
+	for p in _item_panels:
+		if is_instance_valid(p):
+			p.visible = not v
+	if _items_toggle:
+		_items_toggle.text = ("▴ 아이템  H" if v else "▾ 접기  H")
+		_items_toggle.tooltip_text = "아이템 창 펼치기 (H)" if v else "아이템 창 접기 — 맵을 가리지 않게 (H)"
+	if save:
+		GameState.set_pref(PREF_ITEMS_COLLAPSED, v)
+
+
+## 평소엔 반투명, 마우스가 패널·접기 버튼 위에 있거나 아이템을 고르는 중이면 진하게.
+func _fade_item_panels(delta: float) -> void:
+	var mouse := get_viewport().get_mouse_position()
+	var active := _selected != ""
+	for p in _item_panels:
+		if is_instance_valid(p) and p.visible and p.get_global_rect().grow(6).has_point(mouse):
+			active = true
+	if _items_toggle and is_instance_valid(_items_toggle) and _items_toggle.get_global_rect().has_point(mouse):
+		active = true
+	var target := 1.0 if active else ITEMS_IDLE_ALPHA
+	for p in _item_panels:
+		if is_instance_valid(p):
+			p.modulate.a = move_toward(p.modulate.a, target, ITEMS_FADE_SPEED * delta)
+	if _items_toggle and is_instance_valid(_items_toggle):
+		_items_toggle.modulate.a = move_toward(_items_toggle.modulate.a, target, ITEMS_FADE_SPEED * delta)
 
 
 ## 숫자 키·버튼: 고르지 않은 아이템이면 고른다. 이미 고른 아이템이면 커서 천체에 걸거나 해제한다(커서가 없으면 선택 취소).
@@ -418,7 +490,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		idx = k.keycode - KEY_1
 	elif k.keycode >= KEY_KP_1 and k.keycode <= KEY_KP_9:
 		idx = k.keycode - KEY_KP_1
-	if idx >= 0 and idx < keys.size():
+	if k.keycode == KEY_H:
+		_set_items_collapsed(not _items_collapsed)
+	elif idx >= 0 and idx < keys.size():
+		# 접혀 있을 때 숫자 키로 고르면 펼쳐서 무엇을 골랐는지 보이게 한다.
+		if _items_collapsed:
+			_set_items_collapsed(false)
 		_on_item_key(keys[idx])
 	elif k.keycode == KEY_TAB and not _targets.is_empty():
 		var step := -1 if k.shift_pressed else 1

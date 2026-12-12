@@ -208,6 +208,10 @@ var dev_unlock_all := true
 ## ReplayRunner가 켠다. 켜져 있으면 저장하지 않고 키 입력을 무시한다.
 var replay_mode := false
 var current_stage_id := ""
+## 이번 방문(goto_stage 뒤)에 깬 스테이지 id. 선택 화면이 다음 칸을 열지 정한다.
+var cleared_this_visit := ""
+## 선택 화면이 처음 열 칸(-1 = 진행도 기본). goto_stage_select가 정하고 StageSelect가 한 번 쓰고 지운다.
+var select_focus_slot := -1
 ## 마지막 record_clear가 준 단원 보상 {아이템 id: 개수}(없으면 빈 사전).
 var last_reward := {}
 
@@ -484,6 +488,7 @@ func record_clear(id: String, star: bool, fuel_ratio: float) -> void:
 	last_reward = {}
 	if replay_mode or stage_index(id) < 0:
 		return
+	cleared_this_visit = id
 	var first_clear := not is_cleared(id)
 	# 건 아이템은 클리어하는 순간에만 소모된다(실패·R은 그대로, 2차 공통 주의점 5).
 	for p in armed_items(id):
@@ -533,6 +538,22 @@ func add_play_seconds(id: String, seconds: float, save := true) -> void:
 
 
 ## 진행도 초기화(인벤토리·건 아이템 포함). 테스트(FlowRunner)용.
+## 화면 설정(은하와 무관): 섹션 "ui/prefs". 이름에 "/"가 있어 load_progress의 옛 섹션 옮기기에 걸리지 않는다.
+const PREFS_SECTION := "ui/prefs"
+
+
+func get_pref(key: String, default: Variant = null) -> Variant:
+	return _cfg.get_value(PREFS_SECTION, key, default)
+
+
+## 리플레이 중에는 저장하지 않는다(사람 세이브를 건드리지 않게).
+func set_pref(key: String, value: Variant) -> void:
+	if replay_mode:
+		return
+	_cfg.set_value(PREFS_SECTION, key, value)
+	_cfg.save(SAVE_PATH)
+
+
 func reset_progress() -> void:
 	_cfg = ConfigFile.new()
 	clear_armed()
@@ -548,6 +569,14 @@ func goto_menu() -> void:
 
 
 func goto_stage_select() -> void:
+	# 사람 2026-12-13: 게임 화면에서 선택 화면으로 가면 진행도 끝 단원이 아니라 하던 스테이지의 단원·칸을 연다.
+	# 이번에 깨고 나왔으면 다음 칸(T22·T95b: 깬 뒤 "스테이지 선택" = 새로 열린 칸의 단원).
+	select_focus_slot = -1
+	if current_stage_id != "" and stage_index(current_stage_id) >= 0:
+		var s := slot_of(current_stage_id)
+		if cleared_this_visit == current_stage_id and s + 1 < SLOT_COUNT and stage_index(slot_id(s + 1)) >= 0:
+			s += 1
+		select_focus_slot = s
 	current_stage_id = ""
 	clear_armed()
 	get_tree().change_scene_to_file(SELECT_SCENE)
@@ -567,6 +596,7 @@ func goto_stage(id: String) -> void:
 	if id != _armed_stage:
 		clear_armed()
 	current_stage_id = id
+	cleared_this_visit = ""
 	get_tree().change_scene_to_file(STAGES[i].path)
 
 

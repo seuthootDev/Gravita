@@ -324,6 +324,12 @@ func _page_button(text: String, d: int) -> Button:
 ## 처음 페이지 = 진행도로 열린 칸(첫 칸 또는 앞 칸 클리어) 중 가장 뒤 칸의 페이지(Stage 10 클리어 → 2페이지).
 ## dev_unlock_all은 보지 않는다(모든 칸이 열려 늘 "준비 중"뿐인 마지막 페이지로 열리기 때문, T41).
 func _focus_default() -> void:
+	# 게임 화면에서 왔으면 하던 스테이지(깼으면 다음 칸)의 단원·칸(사람 2026-12-13).
+	var want := GameState.select_focus_slot
+	GameState.select_focus_slot = -1
+	if want >= 0 and want < _cells.size():
+		set_page(_page_of(want), want)
+		return
 	var last := 0
 	for i in range(1, GameState.SLOT_COUNT):
 		if GameState.is_cleared(GameState.slot_id(i - 1)):
