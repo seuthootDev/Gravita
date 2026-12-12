@@ -27,7 +27,7 @@ script = ExtResource("1")
 stage_id = "stage45"
 display_name = "Stage 45 — 받은 만큼만"
 fuel_seconds = 0.5
-world_bounds = Rect2(0, 0, 1400, 1230)
+world_bounds = Rect2(0, 0, 1400, 972)
 solution_thrust = PackedInt32Array(213, 243, 331, 336)
 launch_frame = 102
 star_solution_thrust = PackedInt32Array(192, 196, 333, 355)
@@ -80,7 +80,7 @@ scale = Vector2(0.4645, 0.4645)
 shape = SubResource("CircleShape2D_finin")
 
 [node name="FinOut" parent="." instance=ExtResource("4w")]
-position = Vector2(269, 795)
+position = Vector2(430, 780)
 partner_path = NodePath("../FinIn")
 arrival_offset = Vector2(0, 0)
 
@@ -89,41 +89,39 @@ script = ExtResource("4l")
 a_path = NodePath("../FinIn")
 b_path = NodePath("../FinOut")
 
-[node name="FinWindL" parent="." instance=ExtResource("wind")]
-position = Vector2(192, 940)
-size = Vector2(103, 385)
-accel = 300.0
+[node name="FinRail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(430, 780, 438, 835, 420, 870, 395, 866)
 
-[node name="FinWindR" parent="." instance=ExtResource("wind")]
-position = Vector2(362, 936)
-rotation = 2.8797933
-size = Vector2(154, 263)
+[node name="FinWind" parent="." instance=ExtResource("wind")]
+position = Vector2(212.5, 875)
+rotation = 2.7925268
+size = Vector2(385, 110)
 accel = 300.0
 
 [node name="FinCharge1" parent="." instance=ExtResource("charge")]
-position = Vector2(232, 835)
+position = Vector2(355, 860)
 
 [node name="FinCharge2" parent="." instance=ExtResource("charge")]
-position = Vector2(232, 900)
+position = Vector2(295, 859)
 
 [node name="FinCharge3" parent="." instance=ExtResource("charge")]
-position = Vector2(232, 965)
+position = Vector2(235, 863)
 
 [node name="FinCharge4" parent="." instance=ExtResource("charge")]
-position = Vector2(232, 1030)
+position = Vector2(175, 869)
 
 [node name="FinCharge5" parent="." instance=ExtResource("charge")]
-position = Vector2(300, 1035)
+position = Vector2(115, 875)
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1164, 300)
 radius = 44.0
 ride = true
 ride_max_speed = 900.0
-finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinWindL"), NodePath("../FinWindR"), NodePath("../FinCharge1"), NodePath("../FinCharge2"), NodePath("../FinCharge3"), NodePath("../FinCharge4"), NodePath("../FinCharge5")])
+finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinRail"), NodePath("../FinWind"), NodePath("../FinCharge1"), NodePath("../FinCharge2"), NodePath("../FinCharge3"), NodePath("../FinCharge4"), NodePath("../FinCharge5")])
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(294, 1120)
+position = Vector2(60, 880)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
