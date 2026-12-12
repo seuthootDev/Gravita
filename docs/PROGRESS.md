@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T124. Stage 81~90 아이디어 문서 (만들지 않음) — PLAN "9차 목표 태스크"
+**다음 태스크:** T125. 90칸 + 선택 화면 🔍 — PLAN "9차 태스크 표"
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -188,21 +188,22 @@
 - [x] T121. 8차 마감 QA 🔍 (리플레이 1~80 + objects 전부 true, FlowRunner ok=true에 75 클리어 → 보상 → 76 흐름·보상 표 75/80 더함, 피날레 하네스 75·80 문 진입 모두 Goal, `curve.py` 단원 14·15 + difficulty 75·80 🎆 칸 고침 + 71~80 튀는 목록, 사람 확인 목록 `docs/tasks/T121-qa.md`, 게임 코드 변경 없음, `DONE` + STOP) — 2026-12-13
 - [x] T123. Stage 9 컨셉 다시 — 달이 떠오르면 (INBOX 2026-12-13 사람 플레이: 두 달 위상 맞추기 → 얼음 행성의 달 하나가 오른쪽 위로 떠오르면 출발 + 꾹, 화산 행성 정지·달 B 없앰, 같은 L 기준 창 516f(8.6초)·달 끔 WIN 0·첫 WIN 3.1초·방치 WIN 0, 연료 90/93%, 별 일찍 출발 362f, 리플레이 1~80 + objects 모두 true, `t123.py`, difficulty 9행, `DONE` + STOP) — 2026-12-13
 - [x] INBOX 9차 열기 (2026-12-13 사람 결정: PLAN "9차 목표 태스크" T124~T129 등록 · 차수 단위 줄 · 구조 캡슐은 81~90에서 선택으로만, 구조 보상에 기대는 설계 금지 → RULES 한 줄 + 사람 결정 대기 [T118a] · 코드 변경 없음) — 2026-12-13
-- [ ] T124. Stage 81~90 아이디어 문서 (만들지 않음)
-- [ ] T125. 90칸 + 선택 화면 🔍
-- [ ] T126. 주황 블랙홀 + 테서랙트 방 (엔진) 🔍 (T124가 나누면 a·b…)
+- [x] T124. Stage 81~90 아이디어 문서 (`docs/superpowers/specs/2026-12-13-stage81-90-ideas.md`: 단원 16 "주황 블랙홀"(무엇을 고르나, 정지 방)·17 "격자 너머"(언제 들어가나, 방 안 달), 한 판 = 본 맵 1 → 방 → 본 맵 2, 엔진 = 한 씬 방은 먼 좌표·주황 블랙홀 링 보라·방 진입 고정·MAIN2 frame 0·아이템 MAIN2만·`tess_solution` + `WRONGk`·sim32, 81~90 표(포인트 셋·판단 구간·기믹 4), 80 보상 무효·약화·제거, T126 → a 엔진·b 시뮬, RULES 틀린 포인트 줄, 코드 변경 없음) — 2026-12-13
+- [ ] T125. 90칸 + 선택 화면 🔍 (+ 80 보상·단원 16·17 이름)
+- [ ] T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍
+- [ ] T126b. 테서랙트 시뮬 (sim32 + 엔진 일치 + 틀린 포인트 격자 도구)
 - [ ] T127a~e. Stage 81~85 (단원 16, 85 = 마무리 + 피날레)
 - [ ] T128a~e. Stage 86~90 (단원 17, 90 = 마무리 + 피날레 → 엔딩)
 - [ ] T129. 9차 마감 QA 🔍 → `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** INBOX "9차 열기" 처리(문서만) — PLAN "9차 목표 (Definition of Done)" 절 + T124~T129, 차수 단위 줄, RULES 구조 캡슐 줄, 사람 결정 대기 [T118a] 구조 보상. 상태 ACTIVE, STOP 없음.
-- **다음:** T124 아이디어 문서. 원본 = ideas-2026-12-08 9절 · stage31-40-ideas 9절(사람 결정 다수 ✅) · GIMMICKS 53줄·94줄(이중 테서랙트는 91~). 엔진(T126)이 처음 보는 구조(한 씬 두 층·리플레이 두 묶음)라 T124에서 엔진 결정을 꼼꼼히 적는다.
-- **구조 캡슐:** 81~90은 선택으로만, 보상에 기대는 칸 금지(보상은 사람이 다시 정함 — 코드 그대로).
+- **이번(2026-12-13):** T124 아이디어 문서(문서만) — 스펙 `docs/superpowers/specs/2026-12-13-stage81-90-ideas.md`, PLAN "9차 태스크 표"·T125·T126a·T126b·T127/T128 절, GIMMICKS 2절, RULES 틀린 포인트 줄, `docs/tasks/T124-ideas.md`.
+- **다음:** T125 90칸 — T117b 방식 그대로 + `UNIT_REWARDS` stage80 = 무효 1·약화 1·제거 1, 단원 16 "주황 블랙홀"·17 "격자 너머", 엔딩 = 90 뒤. ③-18 SLOT_NAMES는 스테이지 넣을 때.
+- **T126a 핵심 결정(스펙 2절):** 방 = 본 맵 바깥 먼 좌표(중력 합산 무변경) · 주황 블랙홀 = 블랙홀 등급·링 보라 · 방 진입 고정 자리·속도(프레임 이어짐) · MAIN2 = frame 0 + 연료 다시 가득 + 준비 단계 · 아이템 MAIN2만 · 리플레이 `tess_solution` + 기존 해법, `WRONGk` 줄.
+- **구조 캡슐:** 81~90은 선택으로만(83·88), 보상에 기대는 칸 금지(보상은 사람이 다시 정함 — 코드 그대로).
 - **DONE + STOP:** 90 마감 QA(T129) 뒤 한 번. 85 끝엔 없음.
-- **탐색:** `tools/stage_sim/t123.py`(sim9m 달 하나, 배치 하나 약 1.5초) · 정밀 `_t123e.py '<lay json + G>'` · 별 자리 `_t123s.py <lay> L0 L1`.
-- **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage9`(전체 1~80 + objects 약 4분, 백그라운드). 점 검사는 같은 틀에 `GameState.replay_mode = true` 후 `_run(path, false, {"thrust":[A,B], "launch_frame":L, "remove":"MoonA"})`. `_tmp/`는 바퀴 끝에 지움.
+- **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage9`(전체 1~80 + objects 약 4분, 백그라운드). `_tmp/`는 바퀴 끝에 지움.
 - **화면 찍기:** 스테이지 = `_tmp/shot.gd`(노드 ALWAYS, 스테이지 PAUSABLE 자식, `replay_mode`, 목표 frame에서 pause → 10 process_frame + `frame_post_draw` → `save_png`). 선택 화면 = `StageSelect.tscn`을 자식으로 넣고 `set_page(p)`. `project_run(custom, autosave=false)`.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `Get-CimInstance Win32_Process`로 확인(에디터 `-e` 프로세스는 건드리지 않음). CRLF 파일은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
