@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** 없음 — 8차 끝(T121 마감 QA `DONE` + STOP). 사람이 `docs/tasks/T121-qa.md` 확인 목록을 보고 INBOX로 다음(81~ 또는 TQ)을 정한다
 
 ## 태스크 체크리스트
