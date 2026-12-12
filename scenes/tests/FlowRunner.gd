@@ -63,6 +63,7 @@ func _ready() -> void:
 	_check("after clear: slot2 unlocked", GameState.is_slot_unlocked(1))
 
 	await _check_mid_unit_clear("stage65")  # T117: 단원 마무리(마지막 칸 아님) 클리어 → 보상 → 다음 단원 첫 칸
+	await _check_mid_unit_clear("stage75")  # T121: 단원 14 마무리 → 보상(무효 2·약화 1) → 단원 15 첫 칸(76)
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -146,6 +147,8 @@ func _check_unit_rewards() -> void:
 	_check("rewards: stage60/65/70 (T102·T115·T116e)", GameState.unit_reward("stage60") == {"gravity_down": 2, "gravity_off": 1, "ability_off": 1}
 		and GameState.unit_reward("stage65") == {"ability_off": 1, "gravity_down": 1, "gravity_up": 1}
 		and GameState.unit_reward("stage70") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
+	_check("rewards: stage75 ability_off2 down1 · stage80 none (T119e·T120e)", GameState.unit_reward("stage75") == {"ability_off": 2,
+		"gravity_down": 1} and GameState.unit_reward("stage80").is_empty())
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 
