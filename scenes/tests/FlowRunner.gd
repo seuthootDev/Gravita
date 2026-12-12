@@ -62,7 +62,7 @@ func _ready() -> void:
 	_check("after clear: stage1 cleared + star saved", GameState.is_cleared("stage1") and GameState.has_star("stage1") and GameState.total_stars() == 1)
 	_check("after clear: slot2 unlocked", GameState.is_slot_unlocked(1))
 
-	await _check_mid_unit_clear("stage65")  # T117: 단원 마무리(마지막 칸 아님) 클리어 → 보상 → 다음 단원 페이지
+	await _check_mid_unit_clear("stage65")  # T117: 단원 마무리(마지막 칸 아님) 클리어 → 보상 → 다음 단원 첫 칸
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -150,7 +150,7 @@ func _check_unit_rewards() -> void:
 		and GameState.unit_reward("stage21").is_empty())
 
 
-## T117: 마지막 칸이 아닌 단원 마무리(예: 65)를 해법으로 클리어 → 보상 표 그대로 받음 → "스테이지 선택" → 다음 단원 페이지.
+## T117: 마지막 칸이 아닌 단원 마무리(예: 65)를 해법으로 클리어 → 보상 표 그대로 받음 → "다음 스테이지" → 다음 단원 첫 칸.
 ## 끝나면 받은 보상을 지워 뒤 검사(빈 인벤토리에서 시작)를 그대로 둔다.
 func _check_mid_unit_clear(id: String) -> void:
 	var path: String = GameState.STAGES[GameState.slot_of(id)].path
@@ -172,14 +172,19 @@ func _check_mid_unit_clear(id: String) -> void:
 	for item in want_reward:
 		got = got and GameState.item_count(item) == want_reward[item]
 	_check("%s clear: unit reward %s in notice + inventory" % [id, want_reward], got)
+	# 다음 칸이 있으면 "다음 스테이지"(HUD) → 다음 단원 첫 칸으로 바로 간다.
 	var btn := _first_button(st.get_node("HUD"))
-	_check("%s clear panel button: 스테이지 선택" % id, btn != null and btn.text == "스테이지 선택")
+	_check("%s clear panel button: 다음 스테이지" % id, btn != null and btn.text == "다음 스테이지")
+	var next_id: String = GameState.STAGES[GameState.slot_of(id) + 1].id
+	var next_name: String = String(GameState.STAGES[GameState.slot_of(id) + 1].path).get_file().get_basename()
 	btn.pressed.emit()
-	var sel := await _wait_scene("StageSelect")
-	var want_page := GameState.unit_of(GameState.slot_of(id) + 1) - 1
-	print("[FLOW] select after %s clear: page=%d (want %d)" % [id, sel.page, want_page])
-	_check("select after %s clear opens page %d with slot %d" % [id, want_page + 1, GameState.slot_of(id) + 2], sel.page == want_page
-		and sel._cells[GameState.slot_of(id) + 1].visible)
+	var nx := await _wait_scene(next_name)
+	print("[FLOW] after %s clear -> %s (unit %d)" % [id, next_id, GameState.unit_of(GameState.slot_of(next_id))])
+	_check("%s clear -> next stage %s (unit %d first slot) opens, slot unlocked" % [id, next_id, GameState.unit_of(GameState.slot_of(next_id))],
+		nx != null and GameState.is_slot_unlocked(GameState.slot_of(next_id))
+		and GameState.unit_of(GameState.slot_of(next_id)) == GameState.unit_of(GameState.slot_of(id)) + 1)
+	GameState.goto_stage_select()
+	await _wait_scene("StageSelect")
 	if GameState._cfg.has_section(GameState.sec(GameState.INVENTORY_SECTION)):
 		GameState._cfg.erase_section(GameState.sec(GameState.INVENTORY_SECTION))
 	GameState._cfg.save(GameState.SAVE_PATH)

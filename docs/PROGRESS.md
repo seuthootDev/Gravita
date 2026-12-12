@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T117 70 중간 마감 QA 🔍 (STOP 없음 — 리플레이 1~70 + objects, 아이템 지름길, FlowRunner(65·70 클리어 → 보상·단원 흐름 포함), 피날레 하네스 65·70, `tools/difficulty/curve.py`, `docs/tasks/T117-qa.md` 사람 확인 목록) → 끝나면 T117b
+**다음 태스크:** T117b 80칸 + 선택 화면 🔍 (T109 방식: `SLOT_COUNT` 80, 단원 14·15 이름·`UNIT_SHAPES`, 엔딩 = Stage 80 뒤, FlowRunner 숫자(70칸·13페이지 → 80칸·15페이지, `final stage is stage70`·`E x12`), 리플레이 1~70 그대로, 새 페이지 스크린샷. `DONE`·STOP 없음) → 끝나면 T118a
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -166,7 +166,7 @@
 - [x] T116c. Stage 68 — 멈춘 만큼 늦게 (서리 vs 빙결: 행성 M 출발 → 밀기 → 서리 행성 S 영역 가장자리 → Goal, 빙결탄이 출발 길을 마주 보며 쏨 — 맞는 박자(L 110~170)면 밀기 띠가 정확히 +30f 밀림, 레이저가 출발 길을 끊어 L 200~230 막힘, 서리가 길이 상한을 만듦(A 60 → N 45~50), 출발 창 205, WIN 17,733 → 서리 무효 ×1.94(방치 WIN = 지름길)·빙결 무효 ×1.33·레이저 무효 ×1.29, 기본 L 60 A 60 N 48(80%), 별 (828,318) = 늦게 A 111(별/WIN 0.16, 창 180), 아이템 = 서리 능력 무효 A 112 N 6, 레이저 사거리 326 → 280(빔 끝이 행성 안), 스펙 판단 ② "멈출 자리" → "멈춘 만큼 늦게", `t116cg`·`t116cc`·`t116cstar`) — 2026-12-12
 - [x] T116d. Stage 69 — 비켜서 받는다 (급유선 캡슐이 길을 거슬러 마주 옴 + 봉인탄이 캡슐 앞 길을 가로지름 + 마그네타가 급유 뒤 길을 꺾음 + 행성 M, 연료 0.75초, 출발 창 95(L 165~255), A1 34~46에 탱크를 비우며 탄을 비켜 캡슐 → N2 9~15, 봉인 무효 ×1.97 · 마그네타 무효 ×0.01, 지름길 = 마그네타 약화(캡슐 없이 한 번 밀기 WIN), 별 (84,372) 별/WIN 0.26, 리플레이 1~69 + objects) — 2026-12-12
 - [x] T116e. Stage 70 — 나와서 마저 민다 (단원 13 마무리 큰 맵 2300×648: 행성 M 곁 출발 → A1 6~10에 탱크를 거의 비워(N1 38~45) 행성 위를 넘으며 빙결탄을 피하거나 일부러 맞아 마주 오는 캡슐을 받음 → 웜홀 → 행성 아래 출구 → 나오자마자 N2 4~15 밀어 레이저 선을 지나 문(은하수 길) → 피날레 = 바람 띠(상한 400) + 블랙홀 나선 1¼바퀴 + 웜홀 → Goal, 출발 창 145(빙결 끔 105·레이저 끔 WIN ×1.59), 웜홀 끔 WIN 0, 지름길 = 행성 약화(한 번 톡, 창 300), 별 (912,192) 별/WIN 0.31, 입력 없이 Goal 100%·새 WIN 0·새 끝없음 0, 리플레이 1~70 + objects) — 2026-12-12
-- [ ] T117. 70 중간 마감 QA 🔍 — **STOP 없음**, T117b로
+- [x] T117. 70 중간 마감 QA 🔍 (리플레이 1~70 + objects 전부 true, FlowRunner ok=true에 65 클리어 → 보상 → 66 흐름·보상 표 60/65/70 더함, [T105] unit3 열 검사 = 피날레 진입 때 열 0으로 고침, 피날레 하네스 70 모두 Goal · 65 레이저 무효 길 문 가장자리 16/41 맵 밖 → BACKLOG, `curve.py` A1·A2 칸 읽기 고침 + 곡선 1~70, 61~70 튀는 목록, 사람 확인 목록 `docs/tasks/T117-qa.md`(❓ ② 포대 아이콘 새로), 게임 코드 변경 없음, STOP 없음) — 2026-12-12
 - [ ] T117b. 80칸 + 선택 화면 8페이지 🔍
 - [ ] T118a. 구조 캡슐 + 중력건 (71~75용, ReplayRunner 구조 켬 줄) 🔍
 - [ ] T119a–e. Stage 71–75 (75 = 마무리 + 피날레)
@@ -176,13 +176,13 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T116e Stage 70 "나와서 마저 민다" = 빙결 + 급유선 + 레이저 + 웜홀 + 행성 M(Toxic), 큰 맵 + 피날레(바람 띠 → 블랙홀 나선 → 웜홀). 문서 `docs/stages/stage70.md`, 탐색 `tools/stage_sim/t116eg.py`(생성: env `CAPIN`·`EXIN`·`N2W`·`CEL`·`NFS`·`HEAD`·`GXMIN`)·`t116ec.py`(sum·row·star·sol·dsc, `KEY=h1b`, 후보 `t116e_c.json`)·`t116ef.py`(probe·chk = 전체 배치)·`t116et.py`(포대 하나 위상·각 훑기)·`t116ex.py`(그림).
-- **다음 T117(70 중간 마감 QA, STOP 없음):** PLAN T117 줄. T103 방식 + 곡선 다시 그림 + `docs/tasks/T117-qa.md`. **65·70 클리어 → 보상(`UNIT_REWARDS` 65·70)·단원 13·14 흐름은 FlowRunner로 아직 안 돌렸다.** 70은 마지막 칸이라 클리어 → 엔딩(T117b에서 80으로). 끝나면 `DONE`·STOP 없이 T117b.
-- **탐색 교훈(T116e):** 캡슐 만남·웜홀 출구가 행성 영향권 밖이면 "밀기 합"만 맞추는 바늘 → 영향권 안으로. 생성기 거친 표가 놓친 한 번 밀기 WIN은 고운 표로 다시 거름. 피날레 진입 속력이 다르면 바람 띠로 상한까지 밀어 한 길로(ARCHITECTURE 급유 + 웜홀 줄). 산출 ~4.5분에 배치 200~330개, 쓸 만한 후보는 5~6씨앗에 하나.
-- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage70`(전체는 백그라운드 약 6~8분). `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** `_tmp/shot.gd` = `GameState.replay_mode = true` → 씬 instantiate → add_child → `while st.frame < N: await physics_frame` → `get_tree().paused = true`, `project_run(custom, autosave=false)` + 12~20초 뒤 `editor_screenshot(game, max_resolution 0)`.
-- **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
-- **사람 확인 거리:** T116e 한 번 밀기 바늘 하나(A1 7·N1 14, 행성 M을 한 바퀴 돌아 문 — 1프레임이라 둠)·지름길이 한 번 톡(2~4f)·피날레 약 8초·바람 띠 accel 400 그림이 기본 띠와 같음. T116d 출발 자리가 SGR 링 범위 안·별이 Goal 곁·급유 뒤 꾹 WIN. T116c 지름길이 강함(서리 무효면 방치 WIN). T116b 출발 창 넓음(285)·급유 뒤 꾹 WIN. T116a 길이 띠 좁음. T110b 멈춤 그림·캡슐 속도 180·급유선 몸체(ASSETS 대기). T115 기믹 5·피날레 약 8초.
+- **이번(2026-12-12):** T117 70 중간 마감 QA. 문서 `docs/tasks/T117-qa.md`(BACKLOG 분류·사람 확인 목록·❓ ① 안 밀어도 WIN 지름길·❓ ② 선택 화면 포대 아이콘). 게임 코드 변경 없음. FlowRunner에 `_check_mid_unit_clear(id)`(단원 마무리 클리어 → 보상 → "다음 스테이지") 더함 — 75 같은 칸에 다시 쓸 수 있다.
+- **다음 T117b(80칸):** PLAN T117b 줄 + `docs/tasks/T109-units1213.md` 방식. FlowRunner 숫자 바꿀 곳: `_check_select_pages`(70·13페이지·`E x12`·`slice(60, 70)`), `final stage is stage70`, 머리 주석. 71~80 칸은 스테이지가 없어 잠긴 채(C12 이름은 STAGES에 넣을 때). 끝나면 `DONE`·STOP 없이 T118a.
+- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage70`(전체 1~70 백그라운드 약 7분). `_tmp/`는 커밋하지 말고 지운다.
+- **피날레 하네스:** 해법 추진 프레임과 `launch_frame`을 함께 ±d 밀어 돌리고 `_finale_enter_frame >= 0`이면 진입, `finale_started` 때 `ship` 자리·속도를 찍으면 실패 원인이 보인다(T117 65: 문 가장자리).
+- **화면 멈춰 찍기:** `_tmp/shot.gd` = `GameState.replay_mode = true` → 씬 instantiate → add_child → `while st.frame < N: await physics_frame` → `get_tree().paused = true`. 선택 화면은 `StageSelect.tscn` instantiate → `set_page(p)`. `project_run(custom, autosave=false)` 뒤 첫 스크린샷은 검게 나올 때가 있다 → 한 번 더.
+- **FlowRunner 느림:** 에디터 게임 창에서 stage3 delay 1848 구간이 2~3분 걸린다(멈춘 게 아님, 로그가 늦게 옴). 전체 약 8분.
+- **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다(T117 되돌림 확인).
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
 - **에디터 로그 옛 에러 4줄**(`_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러, T110b SVG 2줄 "Failed loading")은 무관 — 게임 로그 0.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
@@ -201,6 +201,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T117] Stage 65 아이템 해법(레이저 무효)을 출발 L −20~−15·+11~+20으로 밀면 문(r 72) 가장자리(x ≥ 1228·≤ 1156)로 들어가 피날레 블루 제트 무대를 못 타고 약 2초 뒤 아래 맵 밖(16/41). 기본·별 진입은 41/41 Goal. 레이저 무효로 출발 박자가 풀릴 때만 — 다음 피날레 태스크·TQ에서 문 반지름·첫 제트 자리로 볼 것(`docs/tasks/T117-qa.md`).
 - [T116d] Stage 69 출발 자리가 마그네타 SGR 링 범위 안이라 틀린 박자(L 165~255 밖)면 출발 직후 링에 맞는다(L 0이면 8프레임 — 운으로 죽는 느낌인지). 급유 뒤 길이 N2는 꾹 WIN(67과 같은 약점). WIN 다발이 좁아 별이 Goal 위 88px. 첫 배치(e2)의 캡슐 선이 마그네타 몸체를 지나 급유선을 옮김(같은 만남 자리). 선택 화면 아이콘 `magnetar`(급유선·포대 아이콘 없음, [T111]과 같은 질문). T117 사람 확인 목록에 "69 탄을 비켜 캡슐을 받는 게 읽히는지 · 링 박자 출발이 억울하지 않은지".
 - [T116c] Stage 68 지름길이 강하다(서리 행성 능력 무효면 방치도 WIN — [T102] 60과 같은 "안 밀어도 WIN" 질문, 출발 창은 남음). 바늘 WIN(A 2~32에서 N 하나씩). 스펙 판단 ② "멈출 자리(빔 위면 실패)"를 "멈춘 만큼 늦게 밀기"로 바꿈(레이저를 멈춘 자리에 둔 후보는 레이저가 WIN을 거의 안 자름). 선택 화면 아이콘 `frost`([T111]과 같은 질문). T117 사람 확인 목록에 "68 얼면 밀기를 0.5초 늦춰야 하는 게 읽히는지 · 서리 영역이 길이를 깎는 게 보이는지 · 지름길이 너무 쉬운지".
 - [T116b] Stage 67 출발 창이 넓다(285 — 어느 L이든 A1으로 캡슐에 맞출 수 있음, 레이저는 L 185~195만 막음). 급유 뒤 길이는 하한만(꾹 = 남은 연료가 적어 늘 WIN). 별 해법이 다음 캡슐을 기다려 한 바퀴(약 7초). 선택 화면 아이콘 `blaze`(급유선·포대 아이콘 없음, [T111]과 같은 질문). T117 사람 확인 목록에 "67 먼저 비워야 캡슐이 채운다가 읽히는지 · 출발 자리 열 게이지가 오르는 게 보이는지".
@@ -209,8 +210,8 @@
 - [T114] Stage 64 길이 띠가 좁다(A 46 → 6프레임, A ≥ 64 → 1프레임 안팎, 별 길 A 62 → 3프레임). 꾹은 A 40~43에서만 WIN. 방치는 몇 바퀴(약 19초) 돈 뒤 빔에 맞아 실패. 판 위 끝이 자기장 영역 고리 안에 그려짐(그림만). T117 사람 확인 목록에 "64 손 뗄 때가 튕길 각이 읽히는지 · 길이 띠가 너무 좁지 않은지".
 - [T113] Stage 63 판단 ②가 출발 직후(A 12~32 = 0.2~0.53초)라 빠르고, A ≥ 25면 꾹도 WIN(길이 판단 약함). 바람 띠는 "밀고 난 뒤 실어 줌"이라 띠 안에서 미는 판단은 없다. 별이 띠 모서리에 붙어 보인다(그림만). T117 사람 확인 목록에 "63 일찍 밀어 두면 잠겨도 된다가 읽히는지".
 - [T112] Stage 62 판단 ③(길이)은 하한만 있어 A 띠 안에서 꾹도 WIN(52·53·55·59·61과 같은 약점). 길이 상한을 요구한 탐색(`HOLD=0.5`) 후보는 톡 바늘 WIN 혼돈뿐이었다. 봉인탄 포대가 TGF 고리(r 130) 안에 그려져 겹쳐 보인다(그림만). T117 사람 확인 목록에 "62 탄이 지나간 뒤/오기 전에 민다가 읽히는지 · 섬광 고리와 탄 길이 함께 보이는지 · 꾹이 너무 쉬운지".
-- [T111] 선택 화면 칸 아이콘(`SpinPlanet` 종류)에 포대가 없어 61은 `rocky`. 61~65 단원 페이지가 포대 스테이지인 게 안 보임 — 포대 아이콘 종류를 더할지 70 QA(T117)에서.
-- [T105] FlowRunner "unit3: late push wins with fire off (no heat)"가 FAIL — Stage 20 피날레 재설계(T96s3) 뒤 피날레 화염·얼음 S 쌍이 heat 0.10을 줌(WIN은 그대로). 검사를 "피날레 전 heat 0" 또는 "HEAT 실패 아님"으로 고치는 게 맞아 보임. 70 QA(T117)에서.
+- [T111] 선택 화면 칸 아이콘(`SpinPlanet` 종류)에 포대가 없어 61은 `rocky`. 61~65 단원 페이지가 포대 스테이지인 게 안 보임 — **T117: 사람 결정 ❓ ②로 올림(`docs/tasks/T117-qa.md`, 추천 (나) 포대 아이콘 종류 더함)**.
+- [T105] FlowRunner "unit3: late push wins with fire off (no heat)"가 FAIL — Stage 20 피날레 재설계(T96s3) 뒤 피날레 화염·얼음 S 쌍이 heat 0.10을 줌(WIN은 그대로). 검사를 "피날레 전 heat 0" 또는 "HEAT 실패 아님"으로 고치는 게 맞아 보임. → **T117 고침: `finale_started` 때 열 0 검사.**
 - [T96g2] 55 새 피날레의 탈출 길(남은 연료로 벗어나는 곳)을 아직 안 잼 — 지름길 해법은 0.30초가 남는다. 수집품 자리 후보 정리 때 잰다.
 - [T96u] "피날레 기믹은 끄면 달라지는 것만"(RULES 새 줄) 검사를 30·35(T96v: 태양만 장식, 사람 결정으로 둠)에만 했다 — 10·15·20·25·40·45·50·55·60 피날레는 기믹(쌍·판·웜홀) 하나씩 빼기를 안 잼. 40은 T96w에서 잼(길·행성 모두 필요, 정거장은 탈출용). 남은 T96x는 그 바퀴에서, 나머지는 TQ에서.
 - [T103] Stage 60 피날레 탈출 길(피날레 중 밀어 벗어나는 곳)은 T102·T103 모두 안 잼 — 수집품 자리 정할 때(다음 피날레 태스크 또는 TQ) 잰다. T103 분류 표 `docs/tasks/T103-qa.md`.
