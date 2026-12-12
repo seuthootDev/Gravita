@@ -12,7 +12,7 @@ const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 ## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage80)을 클리어하면 엔딩.
 ## 이름이 빈 칸은 아직 만들기 전이다(Stage 71~75는 T119a~T119e, 76~80은 T120a~T120e에서 채운다).
 const SLOT_COUNT := 80
-const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "두 달", "갈림길",
+const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "달이 떠오르면", "갈림길",
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
 	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "급유 뒤 한 번 더",
 	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "보라에 떠나기", "근점 점화", "한 바퀴 참았다가",
@@ -59,7 +59,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage6", "icon": "gas", "name": "Stage 6 — 반환점", "path": "res://scenes/stages/stage6/Stage6.tscn"},
 	{"id": "stage7", "icon": "rocky", "name": "Stage 7 — 달맞이", "path": "res://scenes/stages/stage7/Stage7.tscn"},
 	{"id": "stage8", "icon": "toxic", "name": "Stage 8 — 나눠 쓰기", "path": "res://scenes/stages/stage8/Stage8.tscn"},
-	{"id": "stage9", "icon": "ice", "name": "Stage 9 — 두 달", "path": "res://scenes/stages/stage9/Stage9.tscn"},
+	{"id": "stage9", "icon": "ice", "name": "Stage 9 — 달이 떠오르면", "path": "res://scenes/stages/stage9/Stage9.tscn"},
 	{"id": "stage10", "icon": "blackhole", "name": "Stage 10 — 갈림길", "path": "res://scenes/stages/stage10/Stage10.tscn"},
 	{"id": "stage11", "icon": "pulsar", "name": "Stage 11 — 박자", "path": "res://scenes/stages/stage11/Stage11.tscn"},
 	{"id": "stage12", "icon": "rocky", "name": "Stage 12 — 되튕김", "path": "res://scenes/stages/stage12/Stage12.tscn"},

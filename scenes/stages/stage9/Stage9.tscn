@@ -17,17 +17,17 @@ radius = 26.0
 [node name="Stage9" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage9"
-display_name = "Stage 9 — 두 달"
+display_name = "Stage 9 — 달이 떠오르면"
 fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(440, 497)
-launch_frame = 440
-star_solution_thrust = PackedInt32Array(350, 407)
-star_launch_frame = 350
+solution_thrust = PackedInt32Array(700, 754)
+launch_frame = 700
+star_solution_thrust = PackedInt32Array(500, 556)
+star_launch_frame = 500
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(80, 299)
-initial_velocity = Vector2(61, -13)
+initial_velocity = Vector2(82, -14)
 
 [node name="PlanetA" parent="." instance=ExtResource("3")]
 size_class = 1
@@ -39,7 +39,7 @@ script = ExtResource("4")
 [node name="MoonOrbit" type="Node2D" parent="PlanetA"]
 z_index = -1
 script = ExtResource("4")
-radius = 173.0
+radius = 180.0
 dash_color = Color(0.85, 0.87, 0.91, 0.22)
 dash_len = 4.0
 gap_len = 9.0
@@ -52,31 +52,15 @@ position = Vector2(749, 339)
 [node name="GravityViz" type="Node2D" parent="PlanetB"]
 script = ExtResource("4")
 
-[node name="MoonOrbit" type="Node2D" parent="PlanetB"]
-z_index = -1
-script = ExtResource("4")
-radius = 155.0
-dash_color = Color(0.85, 0.87, 0.91, 0.22)
-dash_len = 4.0
-gap_len = 9.0
-width = 1.5
-
 [node name="MoonA" parent="." instance=ExtResource("7")]
 size_class = 1
 orbit_target = NodePath("../PlanetA")
-orbit_radius = 173.0
-orbit_speed = -0.15
-phase_rad = 0.4707
-
-[node name="MoonB" parent="." instance=ExtResource("7")]
-size_class = 2
-orbit_target = NodePath("../PlanetB")
-orbit_radius = 155.0
-orbit_speed = 0.1724
-phase_rad = 1.8928
+orbit_radius = 180.0
+orbit_speed = -0.1224
+phase_rad = 0.2662
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(760, 430)
+position = Vector2(620, 400)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -87,7 +71,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(520, 390)
+position = Vector2(420, 330)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
