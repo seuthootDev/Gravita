@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T122c 인공위성 51~80 배치 (2026-12-12 INBOX, T121 앞 — PLAN T122 나눔, 끝나면 INBOX 처리됨) → 그다음 T121 8차 마감 QA 🔍
+**다음 태스크:** T121 8차 마감 QA 🔍 (T122 인공위성 1~80 끝, INBOX 비어 있음)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -184,16 +184,14 @@
 - [x] T39b. Stage 9 타이밍 크게 넓히기 (2026-12-12 INBOX 사람 플레이, T121 앞: 두 달 느리게 A −0.255 → −0.15·B 0.284 → 0.1724 + 연료 1.1 → 1.0 + v0 (61,−13), Goal (760,430), 별 (520,390), 같은 L 출발 창 119 → 246f(2.07배)·밀기 늦춤 폭 약 50 → 62~80f·별 창 62 → 168f, 길이는 그대로 꾹(56~60/60), 신호 = 두 달이 가운데 나란히, 리플레이 WIN 644f·별 557f(95%), `t39b.py`·`t39bm.py`) — 2026-12-13
 - [x] T122a. 인공위성 4종 + 배치 도구 + 1~20 (2026-12-12 INBOX, T121 앞: 통신·소형 정거장·우주 망원경·태양 돛 SVG + 프리팹 `Obstacle_Sat*`, `OrbitalObstacle` `face_orbit`·`spin`, `SatDump`(엔진 경로 JSON) + `tools/sat/place.py`·`put.py`·`dump.sh`, 3·5·6·8·10·12·13·16·18·20에 하나씩 — 저장 해법 여유 ≥ 23px(넉넉한 판정 밖)·주변 이긴 입력 손실 0%, 리플레이 1~80 + objects 모두 true, `docs/tasks/T122-satellites.md`) — 2026-12-13
 - [x] T122b. 인공위성 21~50 배치 (12칸 = 21·23·26·28·33·34·36·37·41·43·46·47, 단원마다 2, 통신 2·망원경 4·정거장 3·돛 3, 저장 해법 여유 ≥ 25px·주변 이긴 판 손실 0%·방치 실패 사유 그대로, 영역 그림 안 후보뿐인 22·31·32·42는 뺌 → RULES 인공위성 줄에 "영역 그림 안 금지·방치 사유 유지" 규칙, 리플레이 1~80 + objects, `docs/tasks/T122-satellites.md` T122b절) — 2026-12-13
-- [ ] T122c. 인공위성 51~80 배치 → INBOX 인공위성 항목 처리됨으로
+- [x] T122c. 인공위성 51~80 배치 (10칸 = 53·56·59·62·64·66·68·71·74·76, 통신 1·망원경 4·정거장 2·돛 3, 저장 해법 여유 ≥ 25px·주변 이긴 판 손실 0%·방치 실패 사유 그대로, 렌즈 타원·설치탄 영역·고리 끝을 지나는 54·58·78은 뺌 → 단원 11·16은 1칸, `place.py` `minr:`·`skip:`·`top:`, RULES 인공위성 줄 1~80, INBOX 처리됨, 리플레이 1~80 + objects, `docs/tasks/T122-satellites.md` T122c절) — 2026-12-13
 - [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** T122b = 21~50에 12칸(표·뺀 이유는 `docs/tasks/T122-satellites.md` T122b절). INBOX 인공위성 항목은 아직 **미처리 "진행 중"** — T122c가 끝나면 처리됨으로 옮긴다.
-- **다음 T122c(51~80):** 단원 11~16에서 단원마다 2칸. 피날레 칸(55·60·65·70·75·80)은 덤프하지 않는다. 한 단원에 3~4칸씩 덤프해 두고 고른다(영역 그림 때문에 절반쯤 탈락).
-  - `timeout 290 bash tools/sat/dump.sh stageN stageM`(한 칸 40~215초 — 2칸씩이 안전) → `python tools/sat/place.py _tmp/stageN.json [kind]` → `python tools/sat/put.py stageN kind Body R w ph`.
-  - 고를 때 **반경 > 그 행성 능력 영역 그림 반경**인지 먼저 본다(열·자기장·스프라이트 원뿔·FRB 고리·마그네타 등). 안이면 넣지 않는다(RULES).
-- **방치 사유 확인(필수):** 넣기 전/후 IDLE 줄 비교. `git stash push -- <scenes>` → 칸별 `RR.tscn -- stageN | grep IDLE` → `git stash pop`. 한 칸 헤드리스 리플레이는 약 3초.
+- **이번(2026-12-13):** T122c = 51~80에 10칸(표·뺀 이유는 `docs/tasks/T122-satellites.md` T122c절). T122 전체 끝 — 1~80 중 32칸, INBOX 인공위성 항목 처리됨. INBOX 미처리 없음.
+- **다음 T121 8차 마감 QA 🔍:** PLAN T121 절 그대로. 사람 확인 목록에 BACKLOG [T122a]·[T122b]·[T122c] 인공위성 질문(배경 생동감인지 · 위협적이지 않은지 · 안개 속·조준선 위 위성)을 넣는다.
+- **인공위성 다시 고를 때:** `timeout 290 bash tools/sat/dump.sh stageN stageM`(한 칸 50~250초, 2칸씩) → `python tools/sat/place.py _tmp/stageN.json [kind] minr:BODY=R skip:BODY top:N` → `put.py`. 렌즈·설치탄 영역처럼 행성이 아닌 그림은 place.py가 모름 — 스크린샷으로 본다(T122c에서 3칸 걸림).
 - **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage9`(전체 1~80 + objects는 `timeout 590` 백그라운드, 약 6~9분). `_tmp/`는 바퀴 끝에 지움.
 - **화면 찍기:** `_tmp/shot.gd`(노드 process_mode ALWAYS, 스테이지 PAUSABLE, `GameState.replay_mode = true`, `st.frame`이 목표에 닿으면 pause → 10 process_frame + `frame_post_draw` → `save_png`) + `Shot.tscn`을 `filesystem_manage(write_text)`로 쓰고 `project_run(custom, autosave=false)`. 실행 중에는 write_text가 막히니 먼저 stop.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
@@ -213,6 +211,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T122c] 단원 11(51~55)·16(76~80)은 인공위성 1칸뿐(54 고리 끝·58 렌즈·78 설치탄 폭풍 자리·79 중력건 포대 옆·51 블루 빔 — 깨끗한 궤도 없음). 66(주변 이긴 판 6)·71(15)·64(25)는 손실 추정이 거침. 68·71 위성 궤도가 포대 조준선(점선)을 가로지름(그림만). T121 사람 확인 목록에 "조준선 위를 지나는 위성이 헷갈리는지".
 - [T122b] 34(주변 이긴 판 15)·28(28)은 손실 추정이 거침. 28 망원경 궤도 일부가 안개 속을 지남(해법 여유 52px) — T121 사람 확인 목록에 "안개 속 위성이 불공정해 보이는지".
 - [T122a] 인공위성 4종을 `AssetPreview.tscn`에 안 넣음(오른쪽이 꽉 참 — 게임 스크린샷으로 검수). 8·20은 주변 이긴 판이 13~15개뿐이라 손실 추정이 거침. 5 망원경 궤도가 Goal 고리 바깥 약 14px를 지나 Goal을 지키는 듯 보일 수 있음. T121 사람 확인 목록에 "인공위성이 배경 생동감으로 보이는지 · 장애물로 너무 위협적이지 않은지 · 정거장 고리 그림 vs 후보 십자".
 - [T39b] Stage 9 길이 폭은 그대로 "꾹"(56~60/60 — 연료를 늘리면 꾹이 넘쳐 모두 실패) · 별 창 168f로 별이 쉬움(사람 "조금 어려워도 됨"은 허용일 뿐) · 별 (520,390)이 달 A 궤도선에서 약 29px. T121 사람 확인 목록에 "9 두 달이 가운데 나란히일 때 출발이 읽히는지 · 4초 창이 충분히 넉넉한지 · 꾹을 끝까지 누르는 게 자연스러운지".

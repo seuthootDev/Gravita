@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatTelescope.tscn" id="sat_telescope"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -72,6 +73,12 @@ b_path = NodePath("../WormOut")
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(941, 374)
 initial_velocity = Vector2(122, 128)
+
+[node name="SatTelescope" parent="." instance=ExtResource("sat_telescope")]
+orbit_target = NodePath("../Planet")
+orbit_radius = 90.0
+orbit_speed = -0.5
+phase_rad = 0.785
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(516, 420)
