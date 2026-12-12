@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GeoStorm.tscn" id="pay"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatRelay.tscn" id="sat_relay"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -56,6 +57,12 @@ steady_spin = -1
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(164, 341)
 initial_velocity = Vector2(237, 149)
+
+[node name="SatRelay" parent="." instance=ExtResource("sat_relay")]
+orbit_target = NodePath("../PlanetMagnet")
+orbit_radius = 137.0
+orbit_speed = 0.55
+phase_rad = 2.749
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(996, 324)

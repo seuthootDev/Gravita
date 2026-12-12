@@ -1,6 +1,8 @@
 # T122 인공위성 자리 고르기. 입력 = scenes/tests/SatDump.tscn이 쓴 JSON.
 #   python tools/sat/place.py _tmp/s1.json [kind ...]       kind: relay station telescope sail (기본 전부)
 #   python tools/sat/place.py _tmp/s1.json --check BODY R W PH KIND   한 후보만 수치
+#   minr:BODY=R (여럿 가능): 그 몸체 둘레 궤도 안쪽 끝(R - r_hit) 하한 — 능력 영역 그림 밖(T122c)
+#   skip:BODY : 그 몸체 둘레는 후보에서 뺀다(스프라이트 원뿔·블루 빔처럼 한쪽으로 뻗는 영역)
 # 판정(넉넉하게): 위성 중심 ~ 우주선 중심 < r_hit + 19(선체 캡슐 반지름 5 + 반길이 14)면 닿음.
 # 조건: 저장 해법(base/star/item) 여유 >= 8px, 주변 이긴 판 손실 <= MAXLOSS, 궤도가 다른 몸체·Goal·별·움직이는 것과 안 겹침, 맵 안.
 # 고르기: 손실 1% 이하 → 기본 해법이 25~90px로 스침(보이지만 덫은 아님) → 손실 → 가까움.
@@ -89,6 +91,8 @@ def main():
               eval_cand(d, b, float(R), float(w), float(ph), rh))
         return
     kinds = [a for a in sys.argv[2:] if a in KINDS] or list(KINDS)
+    minr = {a[5:].split('=')[0]: float(a.split('=')[1]) for a in sys.argv[2:] if a.startswith('minr:')}
+    skip = {a[5:] for a in sys.argv[2:] if a.startswith('skip:')}
     sv = [r for r in d['runs'] if r['kind'] in ('base', 'star', 'item')]
     nw = [r for r in d['runs'] if r['kind'].startswith('near') and r['win']]
     cat = lambda rs, k: np.concatenate([r[k] for r in rs]) if rs else np.zeros(0)
@@ -102,7 +106,9 @@ def main():
         hit = rh + HULL
         best = []
         for b in d['bodies']:
+            if b['name'] in skip: continue
             for R in np.arange(b['r'] + r0, b['r'] + r1 + 1, 8.0):
+                if R - rh < minr.get(b['name'], 0.0): continue
                 if not geom_ok(d, b, R, rh): continue
                 for wa in ws:
                     for w in (wa, -wa):

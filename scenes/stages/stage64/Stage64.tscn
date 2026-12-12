@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatTelescope.tscn" id="sat_telescope"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -61,6 +62,12 @@ phase_seconds = 1.45
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(361, 384)
 initial_velocity = Vector2(78, -184)
+
+[node name="SatTelescope" parent="." instance=ExtResource("sat_telescope")]
+orbit_target = NodePath("../Planet")
+orbit_radius = 90.0
+orbit_speed = -0.5
+phase_rad = 5.105
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(108, 324)

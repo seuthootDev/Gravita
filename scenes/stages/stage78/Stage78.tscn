@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Ally_Tanker.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatStation.tscn" id="sat_station"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -66,6 +67,12 @@ phase_seconds = 2.2
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(339, 545)
 initial_velocity = Vector2(135, -116)
+
+[node name="SatStation" parent="." instance=ExtResource("sat_station")]
+orbit_target = NodePath("../Planet")
+orbit_radius = 190.0
+orbit_speed = -0.22
+phase_rad = 1.571
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(972, 228)
