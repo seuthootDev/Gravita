@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T119b Stage 72 — 중력건 입문 (스펙 3절 72 줄: 강화된 3초 안에 지나야 휘어 Goal, 판단 ① 출발(건 박자) ② 밀기 시작 ③ 길이, 섞을 기믹 블루 제트(빔이 강화 행성 쪽으로 밀어 넣음 → ②), 기믹 중력건·블루·행성 M 3, 지름길 없음(입문). sim30, `docs/stages/stage72.md`, 리플레이 1~72 + `stage72 ALLY` 줄(71에 캡슐), difficulty 행, checks C8 범위 72)
+**다음 태스크:** T119c Stage 73 — 약화된 순간 화염 행성 곁으로 캡슐 (스펙 3절 73 줄: 판단 ① 출발 ② 열 게이지 ③ 길이, 섞을 기믹 화염 행성 → ②, 기믹 구조·중력건(약화 ×0.5)·화염·행성 4, 지름길 = 화염 행성 능력 무효(탐색). sim30, `docs/stages/stage73.md`, 리플레이 1~73 + `stage73 ALLY` 없음(72에 캡슐 없음) — 73에 캡슐이 있으니 74가 ALLY 줄, difficulty 행, checks C8 범위 73)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -170,22 +170,23 @@
 - [x] T117b. 80칸 + 선택 화면 (단원 14 "구조 신호"·15 "덫 놓기", 한 단원 한 페이지라 15페이지, 엔딩 = 80 뒤, Stage 70 클리어 → 단원 14 페이지, 리플레이 1~70 + objects 그대로, FlowRunner ok=true) 🔍 — 2026-12-12
 - [x] T118a. 구조 캡슐 + 중력건 (71~75용, ReplayRunner 구조 켬 줄) 🔍 — 2026-12-12
 - [x] T119a. Stage 71 — 끌면 더 길게 (구조 입문: 행성 M Ringed 곁 출발 → 레이저 2기(출발 직후 길·행성 사이 세로 빔, 주기 240) → 밀기 → 얼음 행성 S 서리 가장자리 → Goal, 연료 0.75, 출발 창 ≈170(거친 210, 레이저 무효 240·WIN ×1.47), A 6~60, 서리 무효 WIN ×2.3, 꾹 WIN 3.6%(A ≥ 55), 기본 L 60 A 56 N 38(84%) · 별 (828,204) 일찍 딱 필요한 만큼(42%, 별/WIN 0.19, 별 창 150), 구조 캡슐 = 선택(표류 끝 = 얼음 행성 표면, 구조 L 10~80 · A 50~59, 같은 L·A에서 N 아래 끝 +0~10), 방치 = 레이저, 엔진 = sim30, 리플레이 1~71 + objects, `t119ag/ac/al/ar/as.py`) — 2026-12-12
-- [ ] T119b–e. Stage 72–75 (75 = 마무리 + 피날레)
+- [x] T119b. Stage 72 — 세진 동안 지난다 (중력건 입문: 블루 제트 S 빔이 행성 M(Rocky) 쪽으로 밀어 넣고, 중력건(강화 ×1.5, 주기 360·효과 180)이 강화한 동안 행성 M이 위로 감아 오른쪽 Goal, 연료 0.7, 출발 창 160(L 50~200), A 0~20(빔 앞), N 위·아래 끝(A 0~4 = 4~37), 건 무효·건 약화·블루 무효 WIN 0, 꾹 0, 기본 L 120 A 2 N 32(76%) · 별 (804,516) 조금 기다렸다 짧게 A 8 N 8(19%, 별/WIN 0.17, 별 창 130), 방치 = 맵 밖, 지름길 없음(입문), ALLY 줄 WIN) — 2026-12-12
+- [ ] T119c–e. Stage 73–75 (75 = 마무리 + 피날레)
 - [ ] T118b. 기믹 설치탄 (76~80용) 🔍
 - [ ] T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
 - [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T119a Stage 71 "끌면 더 길게" — 행성 M(Ringed) + 레이저 2기 + 얼음(서리) 행성 S + 구조 캡슐(표류 끝 = 얼음 행성 표면). 기본 L 60·A 56·N 38(84%), 별 (828,204) A 28·N 19, 구조는 선택(L 10~80·A 50~59). 문서 `docs/stages/stage71.md`. 도구 `tools/stage_sim/t119ag.py`(생성)·`t119ac.py`(`sum`·`row L`·`sol L A N`, env `KEY=s5f`)·`t119al.py`(둘째 레이저)·`t119ar.py`(캡슐 자리)·`t119as.py`(별 칸), 배치 `t119a_c.json`.
-- **새 요령:** 캡슐이 있으면 시뮬을 `run(lay, A+L, A+N+L, L=L)`(실제 출발 프레임)로 돌린다 — 캡슐 표류가 절대 프레임이라 `at_L` 위상 옮기기로는 안 맞음. 캡슐은 **밀기 도중** 지나는 길 곁에 둬야 ×0.75가 길이에 걸린다(밀기 뒤에 잡히면 "구조 땐 더"가 거짓, `t119ar.py` dN·bw).
-- **다음 T119b(Stage 72):** 스펙 3절 72 줄. 71에 캡슐이 있어 ReplayRunner `stage72 ALLY` 줄이 처음 실제로 돈다(기본 ×2 + 별, 둘 다 WIN). 72에 레이저·봉인·빙결이 없으면 아군 보호는 효과 없음 — 그래도 줄은 WIN이어야. checks C8 범위 `seq 1 71` → 72(T 매핑 71~75 = T119a~e는 이미 있음).
-- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage70`(전체 1~70 + objects 백그라운드 약 6분, 출력은 파일로). `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → launch_frame·ally_help·노드 지우기 → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`로 써야 에디터가 봄. `project_run(custom, autosave=false)`.
-- **SVG import 함정(새로 겪음):** 디스크에 먼저 쓴 SVG를 같은 내용으로 `write_text`하면 md5가 같아 다시 import하지 않아 C11이 계속 실패한다 → 끝 줄바꿈 하나를 빼는 식으로 내용을 바꿔 한 번 더 `write_text`.
+- **이번(2026-12-12):** T119b Stage 72 "세진 동안 지난다" — 블루 제트 S + 행성 M(Rocky) + 중력건(강화, 주기 360). 기본 L 120·A 2·N 32(76%), 별 (804,516) A 8·N 8. 문서 `docs/stages/stage72.md`. 도구 `tools/stage_sim/t119bg.py`(생성, env PER·HOLDA·NB·AMIN, 건 무효는 WIN이 **줄어야** 통과)·`t119bx.py`(한 배치의 Goal 칸 훑기 + 꾹 비율)·`t119bc.py`(`sum`·`row L`·`sol L A N [x y]`, env `KEY=s11`)·`t119bs.py`(별 칸 + 별 길 A·N 평균), 배치 `t119b_c.json`.
+- **새 요령:** 생성기 조건에 **꾹 비율(holdA = N = 지급량 WIN인 (L,A) / WIN 있는 (L,A))**을 덮음 단계부터 넣어야 길이 위 끝이 있는 배치가 나온다(없으면 "충분히 밀기"만 남음 — s4가 그랬음). 덮음 단계 위치 거절 이유는 `RS` 카운터로 본다.
+- **다음 T119c(Stage 73):** 스펙 3절 73 줄. 구조 캡슐 + 중력건 **약화**(×0.5) + 화염 행성(열 게이지 = 판단 ②). 73에 캡슐이 있으니 ReplayRunner `stage74 ALLY`는 74가 생길 때. 지름길 = 화염 능력 무효(탐색으로 확인, 아이템 해법 저장). 캡슐은 밀기 도중 지나는 길 곁(71 요령: `run(lay, A+L, A+N+L, L=L)`).
+- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage72`(전체 1~72 + objects 백그라운드 약 6분, 출력은 파일로). `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`(게임 실행 중이면 먼저 stop, import 중이면 다시). `project_run(custom, autosave=false)`. 첫 game 스크린샷은 검거나 시간 초과일 수 있음 — 한 번 더 찍는다.
+- **SVG import 함정:** 디스크에 먼저 쓴 SVG를 같은 내용으로 `write_text`하면 md5가 같아 다시 import하지 않는다 → 내용을 조금 바꿔 한 번 더.
 - **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
-- **에디터 로그 옛 에러**(`_tmp/h.gd`, `ResultTrail.gd:50` 옛 파스 에러, loop_sync "Failed loading" SVG 줄 — T110b 2줄 + T118a `rescue_capsule`·`moon_titan` 2줄, import 중 일시적)는 무관 — 게임 로그 0.
+- **에디터 로그 옛 에러 6줄**(`_tmp/h.gd`, `ResultTrail.gd:50` 옛 파스 에러, loop_sync "Failed loading" SVG 4줄)은 무관 — 게임 로그 0.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -202,6 +203,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T119b] Stage 72 판단 ②가 A 0~20(출발 직후 빔 앞)이라 출발과 붙어 있고, 길이 띠가 넓다(N 4~37). 별이 준비 단계 아이템 바 아래. 선택 화면 아이콘 `jet_blue`(중력건 아이콘 없음, [T111]과 같은 질문). T121 사람 확인 목록에 "72 강화 고리를 보고 떠나는 것이 읽히는지 · 블루 빔이 밀어 넣는 게 보이는지"
 - [T119a] Stage 71 길이 띠가 A ≤ 50에서 1~7프레임으로 좁고 A ≥ 55면 꾹도 WIN(3.6%, 62·64와 같은 약점). 레이저 1은 L 140~160만 자른다(둘째 레이저가 나머지). 캡슐 표류 점선이 레이저 2 조준선과 엇갈림(캡슐은 빔에 무해 — 헷갈리는지). 방치는 행성 M 궤도를 돌다 레이저로만 실패(576프레임). 선택 화면 아이콘 `frost`(구조 아이콘 없음, [T111]과 같은 질문). T121 사람 확인 목록에 "71 끌면 더 길게 밀어야 한다가 읽히는지 · 구조 박자(캡슐이 표류)가 보이는지".
 - [T117] Stage 65 아이템 해법(레이저 무효)을 출발 L −20~−15·+11~+20으로 밀면 문(r 72) 가장자리(x ≥ 1228·≤ 1156)로 들어가 피날레 블루 제트 무대를 못 타고 약 2초 뒤 아래 맵 밖(16/41). 기본·별 진입은 41/41 Goal. 레이저 무효로 출발 박자가 풀릴 때만 — 다음 피날레 태스크·TQ에서 문 반지름·첫 제트 자리로 볼 것(`docs/tasks/T117-qa.md`).
 - [T116d] Stage 69 출발 자리가 마그네타 SGR 링 범위 안이라 틀린 박자(L 165~255 밖)면 출발 직후 링에 맞는다(L 0이면 8프레임 — 운으로 죽는 느낌인지). 급유 뒤 길이 N2는 꾹 WIN(67과 같은 약점). WIN 다발이 좁아 별이 Goal 위 88px. 첫 배치(e2)의 캡슐 선이 마그네타 몸체를 지나 급유선을 옮김(같은 만남 자리). 선택 화면 아이콘 `magnetar`(급유선·포대 아이콘 없음, [T111]과 같은 질문). T117 사람 확인 목록에 "69 탄을 비켜 캡슐을 받는 게 읽히는지 · 링 박자 출발이 억울하지 않은지".
