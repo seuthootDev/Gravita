@@ -108,10 +108,14 @@ func _ready() -> void:
 	if not GameState.is_final_stage(last_id):
 		btn.pressed.emit()
 		var sel := await _wait_scene("StageSelect")
-		var want_page := GameState.unit_of(GameState.slot_of(last_id) + 1) - 1
+		# 사람 2026-12-13(GameState.goto_stage_select): 다음 칸이 만들어져 있을 때만 다음 칸의 단원, 아니면("준비 중") 깬 칸의 단원.
+		var want_slot := GameState.slot_of(last_id)
+		if GameState.stage_index(GameState.slot_id(want_slot + 1)) >= 0:
+			want_slot += 1
+		var want_page := GameState.unit_of(want_slot) - 1
 		print("[FLOW] select after %s clear: page=%d" % [last_id, sel.page])
-		_check("select after %s clear opens page %d" % [last_id, want_page + 1], sel.page == want_page
-			and sel._cells[GameState.slot_of(last_id) + 1].visible)
+		_check("select after %s clear opens page %d (slot %d)" % [last_id, want_page + 1, want_slot + 1], sel.page == want_page
+			and sel._cells[want_slot].visible)
 	GameState.goto_ending()
 	_check("ending reached", await _wait_scene("Ending") != null)
 	_check_unit_rewards()

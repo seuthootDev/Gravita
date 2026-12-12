@@ -879,7 +879,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | T128a~e | 86 얼면 다른 문 · 87 세진 동안의 주황 · 88 설치될 자리 옆에 · 89 보이는 곳이 아닌 문 · 90 고른 중력으로 돌아간다(마무리 + 피날레 → 엔딩) |
 
 ### T125. 90칸 + 선택 화면 🔍
-- T117b와 같은 방식: `SLOT_COUNT` 90, 단원 16 "주황 블랙홀"·17 "격자 너머"(스펙 0절 시작안)·`UNIT_SHAPES`, 엔딩 = Stage 90 뒤, Stage 80 클리어 → 단원 16 페이지. `UNIT_REWARDS` stage80 = 무효 1·약화 1·제거 1(81~85 지름길용, 스펙 0절). **수용:** 리플레이 1~80 그대로, FlowRunner ok=true, 새 페이지 스크린샷.
+- T117b와 같은 방식: `SLOT_COUNT` 90, 단원 16 "주황 블랙홀"·17 "격자 너머"(스펙 0절 시작안)·`UNIT_SHAPES`, 엔딩 = Stage 90 뒤, Stage 80 클리어 → 선택 화면(81이 "준비 중"인 동안은 단원 15 페이지 — 사람 2026-12-13 `goto_stage_select` 규칙, T125에서 확인). `UNIT_REWARDS` stage80 = 무효 1·약화 1·제거 1(81~85 지름길용, 스펙 0절). **수용:** 리플레이 1~80 그대로, FlowRunner ok=true, 새 페이지 스크린샷.
 
 ### T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍
 - 스펙 1·2·5절대로: 한 씬 두 층(방 = 본 맵 바깥 먼 좌표 `TesseractRoom`, `StageBase.tess_phase` MAIN1/ROOM/MAIN2), `BlackHole_Orange`(블랙홀 등급, 링 보라, 코어 = 방 진입, MAIN2에서 닫힘), 방 진입 = 고정 자리·속도(프레임 이어짐), 포인트 셋 → 오렌지 요소(원본 기믹 + `orange_veil` 외형) + MAIN2 준비 단계·`frame` 0·연료 다시 가득, 아이템은 MAIN2에서만, 본 맵 1 준비에서 후보 셋 윤곽 + 기호, HUD 층 표시. 리플레이 `tess_solution` + 기존 해법, ReplayRunner `tess_point` 확인 + `<id> WRONGk` 줄. 새 SVG = 추천안 적용 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨"으로. 실패 문구 코드 하나 늘면 ARCHITECTURE 표에. **수용:** 테스트 씬(맞는 포인트 WIN · 틀린 포인트 둘 본 맵 해법 실패) 리플레이, 리플레이 1~80 + objects 그대로, 세 층 스크린샷.
