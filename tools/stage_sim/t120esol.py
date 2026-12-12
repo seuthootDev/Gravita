@@ -1,8 +1,8 @@
-# T120e Stage 80 전체 배치(퍼즐 e27r + 피날레, t120ef.full) 한 입력 결과.  사용: python t120esol.py L A N [item]   (item = laser → 레이저 능력 무효)
+# T120e Stage 80 전체 배치(퍼즐 KEY(기본 e27n) + 피날레, t120ef.full) 한 입력 결과.  사용: python t120esol.py L A N [item]   (item = laser → 레이저 능력 무효)
 #  env SX SY(별, 기본 756 612)
 import os, sys, json, numpy as np
 import sim31 as S, t120ef as F
-lay = F.full(dict(F.D['e27r'], star=[float(os.environ.get('SX', 756)), float(os.environ.get('SY', 612))]))
+lay = F.full(dict(F.D[os.environ.get('KEY', 'e27n')], star=[float(os.environ.get('SX', 756)), float(os.environ.get('SY', 612))]))
 a = sys.argv[1:]
 if a[0] == 'idle':
     for L in range(0, 480, 20):

@@ -7,7 +7,7 @@ import os, sys, json, numpy as np
 import sim31 as S
 from t111g import circ, bands
 D = json.load(open(os.path.join(os.path.dirname(__file__), 't120e_c.json'), encoding='utf-8'))
-lay = D[os.environ.get('KEY', 'e27')]
+lay = D[os.environ.get('KEY', 'e27n')]
 if os.environ.get('GX'): lay = dict(lay, G=[float(os.environ['GX']), float(os.environ['GY'])])
 if os.environ.get('FUEL'): lay = dict(lay, fuel=float(os.environ['FUEL']))
 nf = int(round(lay['fuel']*60)); PER = lay['turret'][0]['period']; LST = int(os.environ.get('LST', 10)); Ls = np.arange(0, PER, LST)

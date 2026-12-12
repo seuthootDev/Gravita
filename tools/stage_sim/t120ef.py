@@ -6,7 +6,7 @@
 import os, sys, json, numpy as np
 import sim31 as S
 D = json.load(open(os.path.join(os.path.dirname(__file__), 't120e_c.json'), encoding='utf-8'))
-PUZ = dict(D[os.environ.get('KEY', 'e27')], star=None)
+PUZ = dict(D[os.environ.get('KEY', 'e27n')], star=None)
 F65 = json.load(open(os.path.join(os.path.dirname(__file__), 't115_full.json'), encoding='utf-8'))
 FIN = dict(W=1152, H=1100, X0=1080, Y0=880, PRE=[[1125, 660], [1120, 800], [1075, 900]], SKIP=2)
 FIN.update(json.loads(os.environ.get('FIN', '{}')))

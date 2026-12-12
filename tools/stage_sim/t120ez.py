@@ -7,7 +7,7 @@ import os, sys, json, time, numpy as np
 import sim31 as S
 from t111g import circ, bands
 D = json.load(open(os.path.join(os.path.dirname(__file__), 't120e_c.json'), encoding='utf-8'))
-KEY = os.environ.get('KEY', 'e27'); base = D[KEY]
+KEY = os.environ.get('KEY', 'e27n'); base = D[KEY]
 nf = int(round(base['fuel']*60)); PER = 480; Ls = np.arange(0, PER, 10); As = np.arange(0, 201, 4); Ns = np.arange(0, nf + 1)
 AA, NN = np.meshgrid(As, Ns, indexing='ij'); AA = AA.ravel(); NN = NN.ravel(); sh = (len(Ls), len(As), len(Ns))
 MAXF = 1500
