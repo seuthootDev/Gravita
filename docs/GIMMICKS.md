@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|
 | 1 | 1~10 | 행성 (암석·가스·고리·화산·얼음·독성) | 등급별 중력 + 충돌. 생김새는 등급과 무관한 그림 | `Planet_Rocky` 외 5 | ![rocky](gimmicks/planets_rocky.png) ![gas](gimmicks/planets_gas.png) ![ringed](gimmicks/planets_ringed.png) ![volcanic](gimmicks/planets_volcanic.png) ![ice](gimmicks/planets_ice.png) ![toxic](gimmicks/planets_toxic.png) [화면](screenshots/T15b-bodies.png) |
 | 1 | 2·7·9 | 위성 | 공전하는 약한 중력원 | `Obstacle_NaturalSatellite` | ![moon](gimmicks/space_moon.png) |
-| 1 | 2 | 인공위성 | 공전하는 장애물(닿으면 실패) | `Obstacle_ArtificialSatellite` | ![satellite](gimmicks/space_satellite.png) |
+| 1 | 2 · (T122a) 3·5·6·8·10·12·13·16·18·20 | 인공위성 5종(기본·통신·소형 정거장·우주 망원경·태양 돛) | 행성 둘레를 공전하는 작은 장애물(중력 없음, 닿으면 실패). **보기 요소 겸 작은 장애물이라 기믹 개수(3~4)에 세지 않는다**(T122). 자리는 저장 해법·주변 이기는 입력을 피해 `tools/sat/place.py`로 고름 | `Obstacle_ArtificialSatellite`·`Obstacle_SatRelay`·`SatStation`·`SatTelescope`·`SatSail` | ![satellite](gimmicks/space_satellite.png) ![relay](gimmicks/space_sat_relay.png) ![station](gimmicks/space_sat_station.png) ![telescope](gimmicks/space_sat_telescope.png) ![sail](gimmicks/space_sat_sail.png) [화면](screenshots/T122-stage8.png) |
 | 1 | 3 | 소행성 · 잔해 | 표류하는 장애물(출발 전에도 움직임) | `Obstacle_Asteroid`·`Obstacle_Debris` | ![asteroid_a](gimmicks/space_asteroid_a.png) ![debris](gimmicks/space_debris.png) [화면](screenshots/T9-03-stage3-asteroid.png) |
 | 1 | 4 | 블랙홀 | 아주 센 중력, 가장자리를 스치면 크게 가속 | `BlackHole` | ![blackhole](gimmicks/space_blackhole.png) [화면](screenshots/T7-stage4-skim.png) |
 | 1 | 5·10 | 웜홀 | 속도를 유지한 채 순간이동 | `WormholeEndpoint`·`WormholeLink` | ![wormhole](gimmicks/space_wormhole.png) ![wormhole_amber](gimmicks/space_wormhole_amber.png) [화면](screenshots/T8-stage5-thread.png) |
@@ -98,6 +98,7 @@
 정할 것: 능력 무효 아이템이 강화판에도 먹히는지, 강화판 입문 방식(따로 입문 없이 섞기 — 단 "입문도 쉬워지지 않는다" 규칙 유지).
 
 ## 4. 보기 요소만 (규칙에 영향 없음)
+- 인공위성(T122): 보기 요소 겸 작은 장애물 — 닿으면 실패지만 해법·난이도에 관여하지 않게 둔다(1절 줄). 기믹 개수에 세지 않는다.
 - 야광운: 단원 배경
 - 타이탄 메탄: 외계 문명 단원의 고향 위성 배경(주황 안개 달) — 그림 `space/moon_titan.svg` 있음(T118a) ![moon_titan](gimmicks/space_moon_titan.png), 물리 = 위성 등급(Moon 그림만 바꿈)
 - 펄서팅 오로라: 배경

@@ -109,9 +109,9 @@ finale_path = Array[NodePath]([NodePath("../FinOut"), NodePath("../FinBoard1"), 
 
 [node name="SatSail" parent="." instance=ExtResource("sat_sail")]
 orbit_target = NodePath("../Planet")
-orbit_radius = 100.0
-orbit_speed = -0.28
-phase_rad = 0.393
+orbit_radius = 220.0
+orbit_speed = 0.35
+phase_rad = 2.749
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(1637, 157)

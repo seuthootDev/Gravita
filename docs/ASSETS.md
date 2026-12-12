@@ -69,6 +69,10 @@
 | `space/hazard_ring.svg` | 64×64 | 위험물 뒤에 겹치는 `danger` 점선 경고 링(T9, 소행성 프리팹) |
 | `space/star_pickup.svg` | 64×64 | 스테이지 별(T11). `#FFD34D` 별 + 반투명 원 글로우, R_svg=18, 충돌 반경 16 |
 | `space/satellite.svg` | 128×96 | 인공위성(본체 + 태양전지판 2장) |
+| `space/sat_relay.svg` | 48×48 | 통신 위성(T122). 금빛 몸체 R=7 + 흰 접시(−X, `face_orbit`로 행성을 봄) + 위아래 작은 패널 + 바깥쪽 붉은 비콘, scale 1 |
+| `space/sat_station.svg` | 80×48 | 소형 우주정거장(T122). 흰 바퀴 고리 R=14(바깥) + 십자 살 + 흰 허브 + 금빛 모듈 둘 + 좌우 태양전지판(장식), 천천히 자전, scale 1 |
+| `space/sat_telescope.svg` | 64×40 | 우주 망원경(T122). 은빛 통(몸체 R=9) + +X 입구(어두운 타원 + 열린 뚜껑, `face_orbit`로 바깥을 봄) + 위아래 패널, scale 1 |
+| `space/sat_sail.svg` | 56×56 | 태양 돛(T122). 반투명 금빛 큰 마름모 막(장식) + 진한 안쪽 마름모(몸체 R=11) + 흰 돛대 + 작은 핵, 천천히 자전, scale 1 |
 | `space/blackhole.svg` | 256×256 | 검은 코어 + 보라 강착원반 링(타원). 코어 반경을 문서화 |
 | `space/wormhole.svg` | 128×128 | `accent` 소용돌이 링 3겹. 회전은 코드로 |
 | `space/wormhole_amber.svg` | 128×128 | 두 번째 웜홀 쌍(T18). `wormhole.svg`와 같은 모양, `thrust` 주황 `#FFB547` |
@@ -103,4 +107,5 @@
 - [T110a] `space/turret_laser.svg`·`turret_shell.svg` — 적 포대 몸체 · 후보 A 육각 받침(적용) / B 둥근 돔(`_candidates/turret_*_round.svg`) · 추천 이유: 둥근 몸체는 "크기 = 중력"인 천체로 읽힘, 육각은 중력 없는 구조물로 읽히고 24px에서도 포신 방향이 보임(`docs/screenshots/T110a-turrets.png` 오른쪽 위 비교) · 바꾸는 법: `Turret_Laser.tscn`·`Turret_Shell.tscn`의 `Body` 텍스처
 - [T110b] `space/turret_freeze.svg`·`ally_tanker.svg` — 빙결 포대·아군 급유선 몸체 · 빙결: A 육각 받침(적용) / B 둥근 돔(`_candidates/turret_freeze_round.svg`, T110a 후보 B와 짝) · 급유선: A 길쭉한 배(적용) / B 네모 화물선 + 탱크 둘(`_candidates/ally_tanker_hauler.svg`) · 추천 이유: 빙결은 T110a와 같은 받침이라 "적 포대 한 가족"으로 읽힘(T110a를 B로 바꾸면 이것도 B). 급유선 A는 24px에서도 기수 방향이 보이는 "배"이고, B는 네모 몸체가 충전 정거장·구조물로 읽힘(cairosvg 96px·32px 나란히 비교) · 바꾸는 법: `Turret_Freeze.tscn`·`Ally_Tanker.tscn`의 `Body` 텍스처
 - [T118a] `space/rescue_capsule.svg`·`moon_titan.svg` — 구조 캡슐·단원 14 배경 위성 · 캡슐: A 둥근 캡슐 + 큰 창(적용) / B 가로 알약 구명정 + 위쪽 유리 돔(`_candidates/rescue_capsule_pill.svg`) · 타이탄: A 안개 띠 + 호수(적용) / B 띠 없이 북쪽 호수 셋(`_candidates/moon_titan_lakes.svg`) · 추천 이유: 캡슐 A는 생명체 얼굴이 창 한가운데라 24px에서도 "누가 타 있다"가 읽히고 둥근 몸이 표류 방향과 상관없이 같아 보임(B는 기울면 어색, 끌려올 때 우주선 꼬리와 실루엣이 겹침). 타이탄 A의 띠가 "두꺼운 대기 = 타이탄"을 보여 주고 회색 달·주황 행성과 구별됨 · 바꾸는 법: `Rescue_Capsule.tscn`의 `Body` 텍스처, 타이탄은 쓰는 스테이지 Moon 노드의 그림 텍스처
+- [T122] `space/sat_relay.svg`·`sat_station.svg`·`sat_telescope.svg`·`sat_sail.svg` — 인공위성 4종 · 정거장: A 바퀴 고리 + 허브(적용) / B 십자 모듈(`_candidates/sat_station_truss.svg`) · 추천 이유: 고리는 24px에서도 "정거장"으로 읽히고 다른 셋(네모·통·마름모)과 실루엣이 가장 다름, 십자는 기본 위성 몸체와 비슷함 · 나머지 셋은 후보 하나(종류마다 실루엣이 달라 비교 대상이 서로임) · 바꾸는 법: `scenes/objects/space_objects/Obstacle_SatStation.tscn`의 텍스처 경로를 후보로
 - [T118b] `space/turret_deploy.svg` — 기믹 설치탄 포대 몸체 · A 육각 받침 + 넓은 포신 + 경고 띠 포구(적용) / B 둥근 받침 + 노랑 돔 + 짧은 포구 둘(`_candidates/turret_deploy_dome.svg`) · 추천 이유: A는 다른 포대(T110a·T110b)와 같은 육각 받침이라 "적 포대 가족"으로 읽히고, 노랑·검정 경고 띠가 32px에서도 "설치탄 = 노랑"을 바로 알려 줌(B 돔은 노랑 면이 커서 Goal·별 같은 보상 물체로 보일 수 있음) · 바꾸는 법: `Turret_Deploy.tscn`의 `Body` 텍스처
