@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatRelay.tscn" id="sat_relay"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -270,6 +271,12 @@ radius = 44.0
 ride = true
 ride_max_speed = 410.0
 finale_path = Array[NodePath]([NodePath("../FinIn1"), NodePath("../FinOut1"), NodePath("../FinIn2"), NodePath("../FinOut2"), NodePath("../FinIn3"), NodePath("../FinOut3"), NodePath("../FinIn4"), NodePath("../FinOut4"), NodePath("../FinIn5"), NodePath("../FinOut5")])
+
+[node name="SatRelay" parent="." instance=ExtResource("sat_relay")]
+orbit_target = NodePath("../Planet")
+orbit_radius = 147.0
+orbit_speed = 0.7
+phase_rad = 3.534
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(1689, 239)

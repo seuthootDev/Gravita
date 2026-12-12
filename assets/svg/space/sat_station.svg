@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="48" viewBox="0 0 80 48">
+<!-- gravita: sat_station(T122), 80x48, 원점=중심, 몸체(바퀴 고리 바깥) R=14(충돌 반경, scale 1), 패널 팔은 장식 -->
+<path d="M8 24 H72" stroke="#8C9AB8" stroke-width="2"/>
+<g stroke="#4FD1FF" stroke-width="1.5">
+<rect x="2" y="15" width="18" height="18" rx="1.5" fill="#1F3C78"/>
+<rect x="60" y="15" width="18" height="18" rx="1.5" fill="#1F3C78"/>
+</g>
+<g stroke="#4FD1FF" stroke-opacity="0.45" stroke-width="1">
+<path d="M8 15 V33 M14 15 V33 M2 24 H20"/><path d="M66 15 V33 M72 15 V33 M60 24 H78"/>
+</g>
+<circle cx="40" cy="24" r="12.5" fill="none" stroke="#D8DEE9" stroke-width="3"/>
+<circle cx="40" cy="24" r="12.5" fill="none" stroke="#0B1020" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M40 11.5 V36.5 M27.5 24 H52.5" stroke="#AEB8C8" stroke-width="1.6"/>
+<g fill="#C9A24A" stroke="#F2D58A" stroke-width="1">
+<rect x="37" y="8" width="6" height="5" rx="1"/><rect x="37" y="35" width="6" height="5" rx="1"/>
+</g>
+<circle cx="40" cy="24" r="6" fill="#E9EEF5" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="40" cy="24" r="2.6" fill="#4FD1FF"/>
+<circle cx="47" cy="17" r="3" fill="#FF4D6D" fill-opacity="0.3"/><circle cx="47" cy="17" r="1.5" fill="#FF4D6D"/>
+</svg>

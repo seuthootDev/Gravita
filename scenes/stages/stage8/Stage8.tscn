@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ringed.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatStation.tscn" id="sat_station"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -38,6 +39,12 @@ position = Vector2(672, 195)
 
 [node name="GravityViz" type="Node2D" parent="PlanetB"]
 script = ExtResource("4")
+
+[node name="SatStation" parent="." instance=ExtResource("sat_station")]
+orbit_target = NodePath("../PlanetA")
+orbit_radius = 124.0
+orbit_speed = 0.38
+phase_rad = 3.142
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(820, 340)

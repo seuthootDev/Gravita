@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40">
+<!-- gravita: sat_telescope(T122), 64x40, 원점=중심, 몸체 R=9(충돌 반경, scale 1), 통 입구가 +X(바깥, face_orbit) -->
+<g stroke="#4FD1FF" stroke-width="1.2">
+<rect x="24" y="1" width="14" height="8" rx="1" fill="#1F3C78"/>
+<rect x="24" y="31" width="14" height="8" rx="1" fill="#1F3C78"/>
+</g>
+<path d="M31 9 V13 M31 27 V31" stroke="#8C9AB8" stroke-width="1.5"/>
+<rect x="16" y="13" width="28" height="14" rx="3" fill="#C8D0DC" stroke="#FFFFFF" stroke-width="1.5"/>
+<path d="M16 22 H44 V24 A3 3 0 0 1 41 27 H19 A3 3 0 0 1 16 24 Z" fill="#0B1020" fill-opacity="0.25"/>
+<path d="M24 13 V27 M34 13 V27" stroke="#8C9AB8" stroke-width="1"/>
+<rect x="12" y="15" width="5" height="10" rx="1.5" fill="#C9A24A" stroke="#F2D58A" stroke-width="1"/>
+<ellipse cx="44" cy="20" rx="2" ry="6" fill="#0B1020" stroke="#4FD1FF" stroke-width="1.2"/>
+<path d="M44 13 L52 6" stroke="#D8DEE9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="20" cy="17" r="2.5" fill="#FF4D6D" fill-opacity="0.3"/><circle cx="20" cy="17" r="1.2" fill="#FF4D6D"/>
+</svg>

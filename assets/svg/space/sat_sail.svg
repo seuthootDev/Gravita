@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+<!-- gravita: sat_sail(T122), 56x56, 원점=중심, 몸체 R=11(충돌 반경, scale 1) = 막 안쪽 진한 마름모, 바깥 얇은 막은 장식 -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#C98A2E"/></linearGradient></defs>
+<path d="M28 4 L52 28 L28 52 L4 28 Z" fill="url(#g)" fill-opacity="0.35" stroke="#FFD34D" stroke-opacity="0.7" stroke-width="1"/>
+<path d="M28 4 V52 M4 28 H52" stroke="#E9EEF5" stroke-opacity="0.75" stroke-width="1"/>
+<path d="M28 17 L39 28 L28 39 L17 28 Z" fill="url(#g)" fill-opacity="0.85" stroke="#FFE9A8" stroke-width="1.5"/>
+<circle cx="28" cy="28" r="4.5" fill="#D8DEE9" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="28" cy="28" r="1.8" fill="#4FD1FF"/>
+</svg>
