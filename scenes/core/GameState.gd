@@ -18,7 +18,7 @@ const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바
 	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "보라에 떠나기", "근점 점화", "한 바퀴 참았다가",
 	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "받은 만큼만", "제트 튕김", "빔 사이로", "섬광 전에", "튕기고 빔 너머", "번개의 탑",
 	"첫 꺾임", "링 사이로", "S자 꺾임", "두 박자", "자석별 항로", "보이는 것보다 먼저", "식을 때 떠나기", "꺾일 자리 고르기", "나오자마자 밀기", "일찍 조금만",
-	"빔이 쉬는 틈", "잠김 사이로", "잠겨도 바람이 민다", "떼는 순간이 튕길 각", "채우자마자 민다", "얼어서 한 박자", "비워야 채운다", "멈춘 만큼 늦게", "비켜서 받는다", ""]
+	"빔이 쉬는 틈", "잠김 사이로", "잠겨도 바람이 민다", "떼는 순간이 튕길 각", "채우자마자 민다", "얼어서 한 박자", "비워야 채운다", "멈춘 만큼 늦게", "비켜서 받는다", "나와서 마저 민다"]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -117,6 +117,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage67", "icon": "blaze", "name": "Stage 67 — 비워야 채운다", "path": "res://scenes/stages/stage67/Stage67.tscn"},
 	{"id": "stage68", "icon": "frost", "name": "Stage 68 — 멈춘 만큼 늦게", "path": "res://scenes/stages/stage68/Stage68.tscn"},
 	{"id": "stage69", "icon": "magnetar", "name": "Stage 69 — 비켜서 받는다", "path": "res://scenes/stages/stage69/Stage69.tscn"},
+	{"id": "stage70", "icon": "blackhole", "name": "Stage 70 — 나와서 마저 민다", "path": "res://scenes/stages/stage70/Stage70.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
@@ -181,6 +182,8 @@ const UNIT_REWARDS := {
 	"stage60": {"gravity_down": 2, "gravity_off": 1, "ability_off": 1},
 	# T115: 66~70 지름길용 시작안(스펙 0절 무효 1·약화 1·강화 1 — 63·65 포대 무효, 64 약화가 60 보상을 씀). docs/stages/stage65.md
 	"stage65": {"ability_off": 1, "gravity_down": 1, "gravity_up": 1},
+	# T116e: 71~75 지름길용 시작안(스펙 0절 무효 1·약화 1·제거 1). docs/stages/stage70.md
+	"stage70": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
