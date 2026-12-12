@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** 없음 — T123(INBOX Stage 9 컨셉 다시) 마감 뒤 다시 `DONE` + STOP. 사람이 `docs/tasks/T121-qa.md` 확인 목록과 새 Stage 9를 보고 INBOX로 다음(81~ 또는 TQ)을 정한다
 
 ## 태스크 체크리스트
