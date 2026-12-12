@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_SatSail.tscn" id="sat_sail"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 26.0
@@ -40,6 +41,12 @@ script = ExtResource("4")
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(100, 479)
 initial_velocity = Vector2(260, 0)
+
+[node name="SatSail" parent="." instance=ExtResource("sat_sail")]
+orbit_target = NodePath("../Planet")
+orbit_radius = 114.0
+orbit_speed = 0.28
+phase_rad = 0.0
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(972, 84)
