@@ -19,7 +19,7 @@ const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바
 	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "받은 만큼만", "제트 튕김", "빔 사이로", "섬광 전에", "튕기고 빔 너머", "번개의 탑",
 	"첫 꺾임", "링 사이로", "S자 꺾임", "두 박자", "자석별 항로", "보이는 것보다 먼저", "식을 때 떠나기", "꺾일 자리 고르기", "나오자마자 밀기", "일찍 조금만",
 	"빔이 쉬는 틈", "잠김 사이로", "잠겨도 바람이 민다", "떼는 순간이 튕길 각", "채우자마자 민다", "얼어서 한 박자", "비워야 채운다", "멈춘 만큼 늦게", "비켜서 받는다", "나와서 마저 민다",
-	"", "", "", "", "", "", "", "", "", ""]
+	"끌면 더 길게", "", "", "", "", "", "", "", "", ""]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -121,6 +121,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage68", "icon": "frost", "name": "Stage 68 — 멈춘 만큼 늦게", "path": "res://scenes/stages/stage68/Stage68.tscn"},
 	{"id": "stage69", "icon": "magnetar", "name": "Stage 69 — 비켜서 받는다", "path": "res://scenes/stages/stage69/Stage69.tscn"},
 	{"id": "stage70", "icon": "blackhole", "name": "Stage 70 — 나와서 마저 민다", "path": "res://scenes/stages/stage70/Stage70.tscn"},
+	{"id": "stage71", "icon": "frost", "name": "Stage 71 — 끌면 더 길게", "path": "res://scenes/stages/stage71/Stage71.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
