@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T119d Stage 74 — 빙결로 늦으면 강화 창을 놓침 (스펙 3절 74 줄: 판단 ① 출발 ② 탄 피함 ③ 길이, 섞을 기믹 블랙홀 → ③, 기믹 중력건(강화)·빙결탄·블랙홀·행성 4, 지름길 = 블랙홀 **약화**(탐색). 73에 캡슐이 있으니 ReplayRunner **`stage74 ALLY` 줄**(구조 보상: 빙결 15f로 절반)이 WIN이어야. sim30, `docs/stages/stage74.md`, 리플레이 1~74 + objects, difficulty 행, checks C8 범위 74)
+**다음 태스크:** T119e Stage 75 — 단원 14 마무리(큰 맵) + 피날레 (스펙 3절 75 줄: 판단 ① 출발 ② 파면 박자 ③ 길이, 섞을 기믹 FRB → ②, 기믹 구조·중력건·봉인탄·FRB 4, 지름길 = 행성 **제거**, 피날레 = 약속된 위치(웜홀 연쇄 + 반사판, 진짜 물리), 보상 = 무효 2·약화 1, 구조 캡슐 있음(76이 ALLY 줄). sim30, `docs/stages/stage75.md`, 리플레이 1~75 + objects, difficulty 행, checks C8 범위 75)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -172,23 +172,23 @@
 - [x] T119a. Stage 71 — 끌면 더 길게 (구조 입문: 행성 M Ringed 곁 출발 → 레이저 2기(출발 직후 길·행성 사이 세로 빔, 주기 240) → 밀기 → 얼음 행성 S 서리 가장자리 → Goal, 연료 0.75, 출발 창 ≈170(거친 210, 레이저 무효 240·WIN ×1.47), A 6~60, 서리 무효 WIN ×2.3, 꾹 WIN 3.6%(A ≥ 55), 기본 L 60 A 56 N 38(84%) · 별 (828,204) 일찍 딱 필요한 만큼(42%, 별/WIN 0.19, 별 창 150), 구조 캡슐 = 선택(표류 끝 = 얼음 행성 표면, 구조 L 10~80 · A 50~59, 같은 L·A에서 N 아래 끝 +0~10), 방치 = 레이저, 엔진 = sim30, 리플레이 1~71 + objects, `t119ag/ac/al/ar/as.py`) — 2026-12-12
 - [x] T119b. Stage 72 — 세진 동안 지난다 (중력건 입문: 블루 제트 S 빔이 행성 M(Rocky) 쪽으로 밀어 넣고, 중력건(강화 ×1.5, 주기 360·효과 180)이 강화한 동안 행성 M이 위로 감아 오른쪽 Goal, 연료 0.7, 출발 창 160(L 50~200), A 0~20(빔 앞), N 위·아래 끝(A 0~4 = 4~37), 건 무효·건 약화·블루 무효 WIN 0, 꾹 0, 기본 L 120 A 2 N 32(76%) · 별 (804,516) 조금 기다렸다 짧게 A 8 N 8(19%, 별/WIN 0.17, 별 창 130), 방치 = 맵 밖, 지름길 없음(입문), ALLY 줄 WIN) — 2026-12-12
 - [x] T119c. Stage 73 — 약해진 틈에 (화염 행성 M 열 영역 안에서 출발 → 중력건이 약화(×0.5, 주기 360)한 3초 안에 빠져나가야(L 150~330 = 190, 건 무효·강화 WIN 0) → 열이 차기 전에 밀기 시작(A 0~46, A ≥ 48 HEAT) → 길이 N 19~45(늦을수록 띠 넓음), 기본 L 260 A 40 N 38(84%) · 별 (444,228) 더 일찍·짧게 A 24 N 26(별/WIN 0.19, 별 창 130), 지름길 = 화염 능력 무효(×2.26, 창 310, 판단 ② 사라짐), 구조 = 일찍 밀기 A ≤ 18(8%), 방치 = 충돌·HEAT, 행성 M은 띠를 막아 뺌(기믹 3), 꾹(A 0) L 145~155만 WIN(한계), `t119cg/cc/cx/cr/cs.py`) — 2026-12-12
-- [ ] T119d–e. Stage 74–75 (75 = 마무리 + 피날레)
+- [x] T119d. Stage 74 — 얼면 창이 닫힌다 (중력건 강화(주기 360)가 행성 M(Gas)을 세게 한 3초 안에 지나야 휘어 왼쪽 Goal, 빙결탄(주기 180, 행성 오른쪽 아래에서 위로)이 창 앞 L 70~80·끝 L 250을 잡음 — 늦게 떠나면 바로 밀어(A ≤ 12) 탄을 앞질러야, 블랙홀이 길이를 가름(N 26~30), 연료 0.5, 출발 창 230(L 40~260), 건 무효·약화 WIN 0, 빙결 무효 ×1.11, 블랙홀 끔 ×5.65, 기본 L 160 A 8 N 27(90%) · 별 (420,396) 늦게 떠나 바로 짧게 L 250 A 4 N 11(별/WIN 0.16, 별 창 140), 지름길 = 블랙홀 약화(×6.78, 꾹 WIN), ALLY 줄 WIN, `t119dg/dc/dr/dz/ds.py`) — 2026-12-12
+- [ ] T119e. Stage 75 (마무리 + 피날레)
 - [ ] T118b. 기믹 설치탄 (76~80용) 🔍
 - [ ] T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
 - [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T119c Stage 73 "약해진 틈에" — 화염 행성 M + 중력건(약화, 주기 360) + 구조 캡슐. 기본 L 260·A 40·N 38(84%), 별 (444,228) A 24·N 26, 지름길 화염 능력 무효. 문서 `docs/stages/stage73.md`. 도구 `tools/stage_sim/t119cg.py`(생성, 출발 = 화염 열 영역 안 궤도, env NWID·FMUL·MDIF·MINR·AMIN·NB·STEPL, 모든 L 방치 실패 요구)·`t119cc.py`(`sum`·`row L`·`sol`, env `KEY=c9e`)·`t119cx.py`(Goal 칸 훑기)·`t119cr.py`(캡슐 자리 훑기 `KEY seed K`)·`t119cs.py`(별 칸), 배치 `t119c_c.json`.
-- **새 요령:** ① 덮음(cover) 단계 WIN은 바늘을 못 걸러낸다 → **폭 조건 NWID**(WIN 칸 / WIN 있는 (L,A) ≥ 2.5)를 덮음·정밀 둘 다에 넣는다. ② 출발 L=0 방치만 보면 약화·강화 창에서 방치 WIN이 샌다 → 생성기에서 모든 L 방치 실패. ③ 캡슐은 배치가 정해진 뒤 `t119cr.py`로 따로 찾는 게 빠르다(구조 비율 5~15% + 기본과 다른 A/L 띠).
-- **다음 T119d(Stage 74):** 스펙 3절 74 줄. 중력건 강화 창 + 빙결탄(늦으면 창을 놓침) + 블랙홀(판단 ③). 73 구조 보상 → ReplayRunner `stage74 ALLY` 줄 WIN 확인(빙결 15f). 지름길 = 블랙홀 약화(아이템 해법 저장).
-- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage73`(전체 1~73 + objects 백그라운드 약 6~7분, 출력은 파일로). 구조 예 하나는 `_tmp/resc.gd`(replay_mode, 씬 instantiate 뒤 `solution_thrust`·`launch_frame` 덮고 `stage_cleared`에서 `rescued`·`tow_frame` 출력). `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`(게임 실행 중이면 먼저 stop, import 중이면 다시 — 실패한 채 `project_run`하지 말 것). `project_run(custom, autosave=false)`. 첫 game 스크린샷은 시간 초과일 수 있음 — 한 번 더 찍는다.
-- **SVG import 함정:** 디스크에 먼저 쓴 SVG를 같은 내용으로 `write_text`하면 md5가 같아 다시 import하지 않는다 → 내용을 조금 바꿔 한 번 더.
+- **이번(2026-12-12):** T119d Stage 74 "얼면 창이 닫힌다" — 행성 M Gas + 중력건(강화, 주기 360) + 빙결 포대(주기 180) + 블랙홀, 연료 0.5. 기본 L 160·A 8·N 27(90%), 별 (420,396) L 250·A 4·N 11, 지름길 블랙홀 약화(꾹). 문서 `docs/stages/stage74.md`. 도구 `tools/stage_sim/t119dg.py`(생성, env STEPL·NST·NWID·MAXF·AMAX·BOFF0/1·FP·FDIF·NB·AMIN·V0/V1·RUNW·RFR·FASTF/FASTR, DEB=2면 후보 json)·`t119dc.py`(`sum`·`row L`·`sol`, env `KEY=k3`·`FUEL`·`MAXF`·`BHI`)·`t119dr.py`·`t119dz.py`(빙결 포대 자리, dz = 창 가운데 "피할 수 있는 잃음")·`t119ds.py`(별 칸), 배치 `t119d_c.json` k3.
+- **새 요령:** ① 덮음/정밀 비교에서 포대를 **빼지 말고 능력 무효**로(몸체가 길을 막는 효과가 섞임). ② 창은 "WIN이 있는 L"이 아니라 **최대의 30% 이상인 L**로 센다(한 L에 WIN이 몰리는 배치를 거름). ③ 정밀은 N 1프레임 + 런 길이 ≥ 5 + "WIN 85%가 8초 안 도착"(늦게 한 바퀴 도는 넓은 띠를 거름). ④ 탄은 짧아 한 발이 L 1~2칸만 잡으니 빙결 "판단"은 창 끝(늦게 떠남)에 두는 게 자연스럽다.
+- **다음 T119e(Stage 75):** 스펙 3절 75 줄 + PLAN T119 보상(무효 2·약화 1, `GameState.UNIT_REWARDS`) + 피날레 기준(PLAN "피날레 기준 = 진짜 물리", 70 `docs/stages/stage70.md` 구현 결과 참고). 구조 캡슐 있음 → 76 ALLY 줄은 T120a에서.
+- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage74`(전체 1~74 + objects 백그라운드 약 8분, 출력은 파일로). `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`(import 중이면 다시 — 실패한 채 `project_run`하지 말 것). `project_run(custom, autosave=false)`. 첫 game 스크린샷은 시간 초과·검은 화면일 수 있음 — 한 번 더 찍는다.
 - **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
 - **에디터 로그 옛 에러 6줄**(`_tmp/h.gd`, `ResultTrail.gd:50` 옛 파스 에러, loop_sync "Failed loading" SVG 4줄)은 무관 — 게임 로그 0.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16(생성기 한 번 ≈ 40~80배치/270초). CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16(생성기 한 번 ≈ 40~90배치/270초). CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
