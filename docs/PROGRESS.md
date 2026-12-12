@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** 없음 — T123(INBOX Stage 9 컨셉 다시) 마감 뒤 다시 `DONE` + STOP. 사람이 `docs/tasks/T121-qa.md` 확인 목록과 새 Stage 9를 보고 INBOX로 다음(81~ 또는 TQ)을 정한다
+**다음 태스크:** T124. Stage 81~90 아이디어 문서 (만들지 않음) — PLAN "9차 목표 태스크"
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -187,18 +187,27 @@
 - [x] T122c. 인공위성 51~80 배치 (10칸 = 53·56·59·62·64·66·68·71·74·76, 통신 1·망원경 4·정거장 2·돛 3, 저장 해법 여유 ≥ 25px·주변 이긴 판 손실 0%·방치 실패 사유 그대로, 렌즈 타원·설치탄 영역·고리 끝을 지나는 54·58·78은 뺌 → 단원 11·16은 1칸, `place.py` `minr:`·`skip:`·`top:`, RULES 인공위성 줄 1~80, INBOX 처리됨, 리플레이 1~80 + objects, `docs/tasks/T122-satellites.md` T122c절) — 2026-12-13
 - [x] T121. 8차 마감 QA 🔍 (리플레이 1~80 + objects 전부 true, FlowRunner ok=true에 75 클리어 → 보상 → 76 흐름·보상 표 75/80 더함, 피날레 하네스 75·80 문 진입 모두 Goal, `curve.py` 단원 14·15 + difficulty 75·80 🎆 칸 고침 + 71~80 튀는 목록, 사람 확인 목록 `docs/tasks/T121-qa.md`, 게임 코드 변경 없음, `DONE` + STOP) — 2026-12-13
 - [x] T123. Stage 9 컨셉 다시 — 달이 떠오르면 (INBOX 2026-12-13 사람 플레이: 두 달 위상 맞추기 → 얼음 행성의 달 하나가 오른쪽 위로 떠오르면 출발 + 꾹, 화산 행성 정지·달 B 없앰, 같은 L 기준 창 516f(8.6초)·달 끔 WIN 0·첫 WIN 3.1초·방치 WIN 0, 연료 90/93%, 별 일찍 출발 362f, 리플레이 1~80 + objects 모두 true, `t123.py`, difficulty 9행, `DONE` + STOP) — 2026-12-13
+- [x] INBOX 9차 열기 (2026-12-13 사람 결정: PLAN "9차 목표 태스크" T124~T129 등록 · 차수 단위 줄 · 구조 캡슐은 81~90에서 선택으로만, 구조 보상에 기대는 설계 금지 → RULES 한 줄 + 사람 결정 대기 [T118a] · 코드 변경 없음) — 2026-12-13
+- [ ] T124. Stage 81~90 아이디어 문서 (만들지 않음)
+- [ ] T125. 90칸 + 선택 화면 🔍
+- [ ] T126. 주황 블랙홀 + 테서랙트 방 (엔진) 🔍 (T124가 나누면 a·b…)
+- [ ] T127a~e. Stage 81~85 (단원 16, 85 = 마무리 + 피날레)
+- [ ] T128a~e. Stage 86~90 (단원 17, 90 = 마무리 + 피날레 → 엔딩)
+- [ ] T129. 9차 마감 QA 🔍 → `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** T123 Stage 9 컨셉 다시(INBOX) → 상태 `DONE` + `loop/STOP`. 새 컨셉 = 달 하나(얼음 행성, 시계 반대 느린 공전)가 오른쪽 위(3시~12시)에 있을 때 출발 + 꾹, 화산 행성은 정지. 결과·대안·리뷰는 `docs/stages/stage9.md`(50줄로 줄이고 옛 T17·T39·T39b는 "이력" + git `847b512`).
-- **다음:** 사람이 INBOX에 적을 때까지 없음(81~ 계획 또는 TQ). 8차 QA 확인 목록 `docs/tasks/T121-qa.md`는 옛 Stage 9 기준이라, 사람이 9를 다시 플레이해 보면 된다. 다시 돌 때 STOP을 지우고 상태를 `ACTIVE`로.
+- **이번(2026-12-13):** INBOX "9차 열기" 처리(문서만) — PLAN "9차 목표 (Definition of Done)" 절 + T124~T129, 차수 단위 줄, RULES 구조 캡슐 줄, 사람 결정 대기 [T118a] 구조 보상. 상태 ACTIVE, STOP 없음.
+- **다음:** T124 아이디어 문서. 원본 = ideas-2026-12-08 9절 · stage31-40-ideas 9절(사람 결정 다수 ✅) · GIMMICKS 53줄·94줄(이중 테서랙트는 91~). 엔진(T126)이 처음 보는 구조(한 씬 두 층·리플레이 두 묶음)라 T124에서 엔진 결정을 꼼꼼히 적는다.
+- **구조 캡슐:** 81~90은 선택으로만, 보상에 기대는 칸 금지(보상은 사람이 다시 정함 — 코드 그대로).
+- **DONE + STOP:** 90 마감 QA(T129) 뒤 한 번. 85 끝엔 없음.
 - **탐색:** `tools/stage_sim/t123.py`(sim9m 달 하나, 배치 하나 약 1.5초) · 정밀 `_t123e.py '<lay json + G>'` · 별 자리 `_t123s.py <lay> L0 L1`.
 - **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage9`(전체 1~80 + objects 약 4분, 백그라운드). 점 검사는 같은 틀에 `GameState.replay_mode = true` 후 `_run(path, false, {"thrust":[A,B], "launch_frame":L, "remove":"MoonA"})`. `_tmp/`는 바퀴 끝에 지움.
 - **화면 찍기:** 스테이지 = `_tmp/shot.gd`(노드 ALWAYS, 스테이지 PAUSABLE 자식, `replay_mode`, 목표 frame에서 pause → 10 process_frame + `frame_post_draw` → `save_png`). 선택 화면 = `StageSelect.tscn`을 자식으로 넣고 `set_page(p)`. `project_run(custom, autosave=false)`.
-- **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `Get-CimInstance Win32_Process`로 확인(에디터 `-e` 프로세스는 건드리지 않음). CRLF 파일은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
+- [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - (2026-12-11부터 새 에셋은 여기 말고 `docs/ASSETS.md` "사람 선택 대기(나중에)"에 후보·추천 이유와 함께 쌓는다. 아래는 그 전 항목)
