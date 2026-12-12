@@ -6,13 +6,15 @@ extends Node2D
 ## 탄 셋(봉인·빙결·캡슐)은 같은 식(shell_dist/shell_hits), 종류마다 속도·맞음 반경만 다르다(sim29).
 ## T118a: 중력건(kind GRAVGUN, 적): 같은 탄이 target 행성 표면(reach)에서 사라진 나이부터 GUN_F 동안 그 행성 중력 ×1.5/×0.5(gun_mult,
 ## StageBase 중력 합산에서 아이템과 곱). 우주선에 무해. 구조 보상(stage.ally_help): 레이저 발사 번호 % 3 == 2 발을 아군이 막음(sim30).
+## T118b: 기믹 설치탄(kind DEPLOY, 적): 같은 탄이 reach(착탄 점)에서 사라진 나이부터 DEPLOY_F 동안 자식 "Payload"(WindBelt·GeoStorm·
+## PlasmaStorm, 기존 기믹 그대로)를 켠다(deploy_on). Payload는 _enter_tree에서 착탄 점으로 옮기고, 스스로 부모 deploy_on을 보고 판정·그림을 켠다(sim31).
 ## 중력 없음. 수치 = BodyClass 포대 표, 시뮬 tools/stage_sim/sim28.py와 같은 식(프레임 정수 나이, 우주선 중심 판정).
 ## 판정은 StageBase가 부른다: 레이저 = _apply_hazards(적분 뒤) laser_hits, 봉인탄 = 프레임 시작 위치 shell_hits(TGF 자리),
 ## 몸체 = body_hits(선체 캡슐, 코로나와 같은 기하). 능력 무효(is_ability_object) = 쏘지 않음(몸체 충돌은 그대로).
 ## 피날레 진입 뒤에는 쏘지 않는다(StageBase가 finale_active면 부르지 않고, 그림도 멈춤).
 ## 그림: 몸체 SVG(자식 Body, aim_deg로 돎) + _draw(옅은 정해진 선 점선, 예고, 빔/탄). sim_tick(t)으로만 바뀐다.
 
-enum Kind { LASER, SHELL, FREEZE, TANKER, GRAVGUN }
+enum Kind { LASER, SHELL, FREEZE, TANKER, GRAVGUN, DEPLOY }
 const GROUP := "turret"
 const ITEM_GROUP := "item_target"
 const C_LASER := Color(1.0, 0.3, 0.43)
@@ -25,6 +27,10 @@ const C_FUEL := Color(0.36, 0.95, 0.52)
 const C_GUN_UP := Color(1.0, 0.42, 0.36)
 const C_GUN_DOWN := Color(0.4, 0.68, 1.0)
 const C_ALLY := Color(0.45, 1.0, 0.62)
+const C_DEPLOY := Color(1.0, 0.82, 0.25)
+const C_DARK := Color(0.1, 0.1, 0.1)
+## 착탄 점 아이콘 원 반경(px).
+const BADGE_R := 20.0
 const DASH := 8.0
 const GAP := 7.0
 
@@ -37,11 +43,13 @@ const GAP := 7.0
 	set(value):
 		aim_deg = value
 		_orient()
+		_place_payload()
 		queue_redraw()
 ## 빔 끝 / 탄 사거리(포대 중심에서 px). 천체 앞에서 끊는다(빔·탄은 천체를 지나지 않게 배치).
 @export var reach := 400.0:
 	set(value):
 		reach = value
+		_place_payload()
 		queue_redraw()
 @export var period_frames := BodyClass.TURRET_PERIOD_F
 @export var phase_seconds := 0.0
@@ -73,6 +81,17 @@ var _gun_hit_age := 0
 var _target: Node2D = null
 
 
+## 설치탄: 자식 Payload를 착탄 점으로(자식 _ready 전 — PlasmaStorm이 _ready에서 자리를 기억한다).
+func _enter_tree() -> void:
+	_place_payload()
+
+
+func _place_payload() -> void:
+	var p := get_node_or_null("Payload") as Node2D
+	if p and kind == Kind.DEPLOY:
+		p.position = aim() * reach
+
+
 func _ready() -> void:
 	_orient()
 	_gun_hit_age = gun_hit_age()
@@ -87,6 +106,8 @@ func _ready() -> void:
 		push_warning("Turret %s: 탄 사거리가 길어 다음 탄 전에 안 사라짐(시뮬 sim29 assert)" % name)
 	if kind == Kind.GRAVGUN and (period_frames < BodyClass.GUN_F or _target == null):
 		push_warning("Turret %s: 중력건은 period ≥ GUN_F이고 target이 있어야 함(시뮬 sim30 assert)" % name)
+	if kind == Kind.DEPLOY and (period_frames < BodyClass.DEPLOY_F or get_node_or_null("Payload") == null):
+		push_warning("Turret %s: 설치탄은 period ≥ DEPLOY_F이고 자식 Payload가 있어야 함(시뮬 sim31 assert)" % name)
 
 
 func _orient() -> void:
@@ -117,6 +138,28 @@ func is_tanker() -> bool:
 
 func is_gun() -> bool:
 	return kind == Kind.GRAVGUN
+
+
+## 설치탄 포대인가(Payload 자식이 _ready에서 부모를 알아볼 때 씀).
+func is_deployer() -> bool:
+	return kind == Kind.DEPLOY
+
+
+## 설치된 기믹이 켜진 프레임인가: 능력 켬, 피날레 아님(지금 값), (나이 − 착탄 나이) % period < DEPLOY_F. 시뮬 sim31 ON[f].
+func deploy_on(f: int) -> bool:
+	if kind != Kind.DEPLOY or not ability_on:
+		return false
+	var st := get_tree().get_first_node_in_group("stage") if is_inside_tree() else null
+	if st != null and st.get("finale_active") == true:
+		return false
+	return posmod(age(f) - _gun_hit_age, period_frames) < BodyClass.DEPLOY_F
+
+
+## 남은 설치 프레임(꺼져 있으면 0, 그림용).
+func deploy_left(f: int) -> int:
+	if not deploy_on(f):
+		return 0
+	return BodyClass.DEPLOY_F - posmod(age(f) - _gun_hit_age, period_frames)
 
 
 ## 중력건 탄이 사라지는 주기 안 나이: SHELL_WARN_F + (shell_dist 식으로 reach를 넘는 첫 a). 시뮬 sim30 같은 식.
@@ -210,7 +253,7 @@ func shell_dist(f: int) -> float:
 
 ## 프레임 시작 위치가 탄에 닿았는가. 닿으면 그 탄은 사라진다(번호 기억).
 func shell_hits(world_pos: Vector2, f: int) -> bool:
-	if kind == Kind.GRAVGUN:  # 중력건 탄은 우주선에 무해
+	if kind == Kind.GRAVGUN or kind == Kind.DEPLOY:  # 중력건·설치탄 탄은 우주선에 무해
 		return false
 	var dd := shell_dist(f)
 	if dd < 0.0:
@@ -245,11 +288,13 @@ func _draw() -> void:
 	var n := Vector2(-d.y, d.x)
 	var p0 := d * (BodyClass.TURRET_BODY + 2.0)
 	var p1 := d * reach
-	var col: Color = [C_LASER, C_RIM, C_ICE, C_FUEL, C_GUN_UP if gun_up else C_GUN_DOWN][kind]
+	var col: Color = [C_LASER, C_RIM, C_ICE, C_FUEL, C_GUN_UP if gun_up else C_GUN_DOWN, C_DEPLOY][kind]
 	var live := ability_on and not _silent
 	# 정해진 선: 늘 보이는 옅은 점선 + 끝 눈금(준비 단계에서 길이 읽힌다).
 	_dashed(p0, p1, Color(col if live else C_OFF, 0.22), 1.5)
 	draw_line(p1 - n * 6.0, p1 + n * 6.0, Color(col if live else C_OFF, 0.35), 1.5, true)
+	if kind == Kind.DEPLOY:
+		_draw_deploy_badge(p1, live)
 	if not live:
 		return
 	var a := age(_frame)
@@ -285,6 +330,8 @@ func _draw() -> void:
 			_draw_crystal(d * dd, d)
 		elif dd >= 0.0 and kind == Kind.TANKER:
 			_draw_capsule(d * dd, d)
+		elif dd >= 0.0 and kind == Kind.DEPLOY:
+			_draw_deploy_shot(d * dd, d)
 		elif dd >= 0.0 and kind == Kind.GRAVGUN:
 			var c := d * dd
 			for i in range(3, 0, -1):
@@ -320,6 +367,77 @@ func _draw_gun_effect(col: Color) -> void:
 		var p := c + Vector2.from_angle(-PI / 2.0 + i * TAU / 3.0 + PI / 3.0) * (r + 11.0)
 		draw_circle(p, 7.0, Color(col, 0.85 * fade))
 		_draw_chevron(p, 4.0, Color(1, 1, 1, fade))
+
+
+## 설치탄 착탄 점: 설치될 자리 점선 윤곽(꺼진 동안) + 아이콘 원(점선 원 + 기믹 아이콘) + 켜진 동안 줄어드는 노랑 테두리(남은 시간).
+func _draw_deploy_badge(c: Vector2, live: bool) -> void:
+	var p := get_node_or_null("Payload") as Node2D
+	var dk: String = p.deploy_kind() if p and p.has_method("deploy_kind") else ""
+	var left := deploy_left(_frame) if live and not _silent else 0
+	var base := C_DEPLOY if live else C_OFF
+	if left <= 0 and p:  # 생길 자리: 기믹 윤곽 점선(옅게)
+		var oc := Color(base, 0.3)
+		if dk == "wind":
+			var sz: Vector2 = p.get("size")
+			var corners := [Vector2(-sz.x, -sz.y), Vector2(sz.x, -sz.y), Vector2(sz.x, sz.y), Vector2(-sz.x, sz.y)]
+			for i in 4:
+				_dashed(c + (corners[i] * 0.5).rotated(p.rotation), c + (corners[(i + 1) % 4] * 0.5).rotated(p.rotation), oc, 1.5)
+		else:
+			var r: float = p.get("radius")
+			_dashed_circle(c, r, oc)
+	# 아이콘 원: 어두운 바탕 + 점선 테 + 아이콘
+	draw_circle(c, BADGE_R, Color(0.05, 0.06, 0.1, 0.7))
+	_dashed_circle(c, BADGE_R, Color(base, 0.85 if live else 0.5))
+	_draw_dep_icon(c, dk, p, live)
+	if left > 0:  # 남은 시간: 줄어드는 테두리 + 끝나기 30f 전 깜빡
+		var blink := 1.0 if left > 30 else 0.45 + 0.55 * absf(sin(left * 0.35))
+		draw_arc(c, BADGE_R + 4.0, -PI / 2.0, -PI / 2.0 + TAU * left / BodyClass.DEPLOY_F, 48, Color(C_DEPLOY, 0.95 * blink), 4.0, true)
+
+
+## 설치될 기믹 아이콘(코드 그림): 자기장 = 도는 화살 호(초록 시계/보라 반시계), 바람 = 바람 방향 화살촉 셋, 폭풍 = 분홍 소용돌이.
+func _draw_dep_icon(c: Vector2, dk: String, p: Node2D, live: bool) -> void:
+	var a := 0.95 if live else 0.5
+	if dk == "mag":
+		var sp: int = p.get("steady_spin") if p.get("steady_spin") != 0 else 1
+		var col := Color(Color(0.3, 1.0, 0.53) if sp > 0 else Color(0.71, 0.48, 1.0), a)
+		var r := 10.0
+		var a0 := -PI * 0.75
+		var a1 := a0 + PI * 1.5 * sp
+		draw_arc(c, r, minf(a0, a1), maxf(a0, a1), 24, col, 2.5, true)
+		var tip := c + Vector2.from_angle(a1) * r
+		var tg := Vector2.from_angle(a1 + PI / 2.0 * sp)
+		var nr := Vector2.from_angle(a1)
+		draw_colored_polygon(PackedVector2Array([tip + tg * 5.0, tip - nr * 4.5, tip + nr * 4.5]), col)
+	elif dk == "wind":
+		var dir := Vector2.from_angle(p.rotation)
+		var n := Vector2(-dir.y, dir.x)
+		for i in 3:
+			var q := c + dir * (i - 1) * 6.0
+			draw_polyline(PackedVector2Array([q - dir * 4.0 + n * 6.0, q + dir * 3.0, q - dir * 4.0 - n * 6.0]), Color(0.5, 1.0, 0.66, a), 2.2, true)
+	elif dk == "storm":
+		var col := Color(1.0, 0.44, 0.85, a)
+		for i in 3:
+			var r := 4.0 + i * 3.5
+			var s := i * 2.1 - _frame * 0.04
+			draw_arc(c, r, s, s + PI * 1.2, 16, col, 2.0, true)
+
+
+## 설치탄 탄: 노랑 탄 + 검정 "!" + 꼬리.
+func _draw_deploy_shot(c: Vector2, d: Vector2) -> void:
+	for i in range(3, 0, -1):
+		draw_circle(c - d * (i * 7.0), 5.0 - i, Color(C_DEPLOY, 0.12 * (4 - i)))
+	draw_circle(c, 12.0, Color(C_DEPLOY, 0.16))
+	draw_circle(c, 8.0, C_DEPLOY)
+	draw_arc(c, 8.0, 0.0, TAU, 24, Color(1, 0.97, 0.85), 1.5, true)
+	draw_line(c + Vector2(0, -4.5), c + Vector2(0, 1.0), C_DARK, 2.2, true)
+	draw_circle(c + Vector2(0, 3.6), 1.2, C_DARK)
+
+
+func _dashed_circle(c: Vector2, r: float, col: Color) -> void:
+	var n := maxi(12, int(TAU * r / (DASH + GAP)))
+	for i in n:
+		var a0 := i * TAU / n
+		draw_arc(c, r, a0, a0 + TAU / n * DASH / (DASH + GAP), 4, col, 1.5, true)
 
 
 ## ▲(강화) 또는 ▼(약화) 작은 삼각형.

@@ -7,6 +7,8 @@ extends Node2D
 ## 능력 무효 아이템 대상(is_ability_object): ability_on=false면 바람이 없고 띠가 회색으로 옅어진다.
 ## 그림(보라 띠 + 바람 방향으로 흐르는 초록 울타리 줄 + 화살촉 점)은 _draw, sim_tick(t)으로만 움직인다.
 
+## T118b: 기믹 설치탄 포대(Turret kind DEPLOY)의 자식 "Payload"면 부모 deploy_on(frame)이 참인 동안만 판정·그림이 켜지고, 아이템 대상이 아니다.
+
 const GROUP := "wind_belt"
 const ITEM_GROUP := "item_target"
 const C_BAND := Color(0.71, 0.48, 1.0)
@@ -33,15 +35,26 @@ var ability_on := true:
 ## ItemMark·HUD 클릭 크기(중력원의 body_radius와 같은 자리).
 var body_radius := 60.0
 var _t := 0.0
+var _f := 0
+## 설치탄 포대(부모, T118b). null이면 늘 켜진 평소 띠.
+var _dep: Node = null
 
 
 func _ready() -> void:
 	body_radius = minf(size.x, size.y) * 0.5
 	if Engine.is_editor_hint():
 		return
+	var par := get_parent()
+	if par != null and par.has_method("is_deployer") and par.is_deployer():
+		_dep = par
 	add_to_group(GROUP)
-	add_to_group(ITEM_GROUP)
+	if _dep == null:
+		add_to_group(ITEM_GROUP)
 	add_to_group("sim_mover")
+
+
+func deploy_kind() -> String:
+	return "wind"
 
 
 func is_ability_object() -> bool:
@@ -51,6 +64,8 @@ func is_ability_object() -> bool:
 ## 우주선 중심이 띠 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
 	if not ability_on:
+		return false
+	if _dep != null and not _dep.deploy_on(_f):
 		return false
 	var l := to_local(world_pos)
 	return absf(l.x) < size.x * 0.5 and absf(l.y) < size.y * 0.5
@@ -63,6 +78,9 @@ func wind_accel(_world_pos: Vector2) -> Vector2:
 
 func sim_tick(t: float) -> void:
 	_t = t
+	_f = roundi(t * 60.0)
+	if _dep != null:
+		visible = _dep.deploy_on(_f)
 	queue_redraw()
 
 

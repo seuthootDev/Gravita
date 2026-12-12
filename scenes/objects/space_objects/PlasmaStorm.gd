@@ -5,6 +5,9 @@ extends "res://scenes/objects/space_objects/DriftObstacle.gd"
 ## 충돌 = 그림 반경 × HITBOX_SCALE(자식 Hazard 원, 코드가 넣음). 소용돌이 회전은 sim_tick(t)으로만(시뮬 sim14 `storm`).
 
 ## plasma_storm.svg 위험 원 반경(viewBox 128, 중심 64).
+## T118b: 기믹 설치탄 포대(Turret kind DEPLOY)의 자식 "Payload"면 부모 deploy_on(frame)이 참인 동안만 판정·그림이 켜지고, 아이템 대상이 아니다.
+## (설치된 폭풍은 sim_tick에서 Hazard 모양을 켜고 끈다 — Area 판정 그대로, 시뮬 sim31은 프레임 시작 값.)
+
 const SVG_RADIUS := 48.0
 const C_RING := Color(1.0, 0.44, 0.85)
 
@@ -12,9 +15,14 @@ const C_RING := Color(1.0, 0.44, 0.85)
 @export var radius := 40.0
 
 var _t := 0.0
+## 설치탄 포대(부모, T118b). null이면 늘 있는 평소 폭풍.
+var _dep: Node = null
 
 
 func _ready() -> void:
+	var par := get_parent()
+	if par != null and par.has_method("is_deployer") and par.is_deployer():
+		_dep = par
 	super._ready()
 	var col := get_node_or_null("Hazard/CollisionShape2D") as CollisionShape2D
 	if col:
@@ -26,9 +34,19 @@ func _ready() -> void:
 		sp.scale = Vector2.ONE * radius / SVG_RADIUS
 
 
+func deploy_kind() -> String:
+	return "storm"
+
+
 func sim_tick(t: float) -> void:
 	super.sim_tick(t)
 	_t = t
+	if _dep != null and _dep.is_inside_tree():
+		var on: bool = _dep.deploy_on(roundi(t * 60.0))
+		visible = on
+		var col := get_node_or_null("Hazard/CollisionShape2D") as CollisionShape2D
+		if col and col.disabled == on:
+			col.disabled = not on
 	var sp := get_node_or_null("Hazard/Sprite") as Sprite2D
 	if sp:
 		sp.rotation = -t * 2.4

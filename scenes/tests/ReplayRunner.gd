@@ -219,6 +219,19 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "ally_laser_first", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "launch_frame": 0, "ally": true, "expect": "FAIL(LASER)", "frames": 86},
 	{"name": "ally_shell_half", "scene": "T110a_Shell.tscn", "launch_frame": 0, "ally": true, "expect": "WIN", "frames": 171, "locked": 30, "seals": 1},
 	{"name": "ally_freeze_half", "scene": "T110b_Freeze.tscn", "remove": "Laser", "launch_frame": 30, "ally": true, "expect": "WIN", "frames": 287, "freezes": 1, "frozen": 15},
+	# T118b 기믹 설치탄(tools/stage_sim/t118b.py obj, sim31): 착탄 점 (576,400)에 나이 73~312 동안 Payload가 켜짐(period 480).
+	# 출발 0 = 켜진 기믹을 지남(자기장 꺾임·바람 밀림 → Goal, 폭풍 STORM) / 300 = 꺼진 뒤 직진 / 210(자기장) = 안에서 꺼져 덜 꺾임.
+	{"name": "dep_mag_on", "scene": "T118b_Mag.tscn", "expect": "WIN", "frames": 141},
+	{"name": "dep_mag_late", "scene": "T118b_Mag.tscn", "launch_frame": 300, "expect": "FAIL(MAP_OUT)", "frames": 590},
+	{"name": "dep_mag_ends_inside", "scene": "T118b_Mag.tscn", "launch_frame": 210, "expect": "FAIL(MAP_OUT)", "frames": 515},
+	{"name": "dep_mag_ability_off", "scene": "T118b_Mag.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 290},
+	{"name": "dep_wind_on", "scene": "T118b_Wind.tscn", "expect": "WIN", "frames": 201},
+	{"name": "dep_wind_late", "scene": "T118b_Wind.tscn", "launch_frame": 300, "expect": "FAIL(MAP_OUT)", "frames": 590},
+	{"name": "dep_wind_ability_off", "scene": "T118b_Wind.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 290},
+	{"name": "dep_storm_on", "scene": "T118b_Storm.tscn", "expect": "FAIL(STORM)", "frames": 96},
+	{"name": "dep_storm_late", "scene": "T118b_Storm.tscn", "launch_frame": 300, "expect": "WIN", "frames": 515},
+	{"name": "dep_storm_ability_off", "scene": "T118b_Storm.tscn", "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 215},
+	{"name": "dep_storm_shield", "scene": "T118b_Storm.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 215},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

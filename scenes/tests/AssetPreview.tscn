@@ -48,6 +48,7 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/ally_tanker.svg" id="t110b_tanker"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/rescue_capsule.svg" id="t118a_rescue"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/moon_titan.svg" id="t118a_titan"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_deploy.svg" id="t118b_deploy"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -284,3 +285,7 @@ texture = ExtResource("t118a_rescue")
 position = Vector2(1130, 630)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("t118a_titan")
+
+[node name="turret_deploy" type="Sprite2D" parent="."]
+position = Vector2(1130, 490)
+texture = ExtResource("t118b_deploy")

@@ -8,6 +8,9 @@ extends Node2D
 ## decor = true면 물리 없는 오로라 띠 장식(decor_size 사각형, 판정·그룹·아이템 대상 없음).
 ## ability_on=false(능력 무효 아이템)면 휘지 않고 커튼이 회색으로 옅어진다. 모든 연출은 sim_tick(t)으로만.
 
+## T118b: 기믹 설치탄 포대(Turret kind DEPLOY)의 자식 "Payload"면 부모 deploy_on(frame)이 참인 동안만 판정·그림이 켜지고, 아이템 대상이 아니다.
+## 설치된 자기장 영역은 steady_spin(±1)으로 방향을 고정한다(남은 초 점 없음, 시뮬 sim31 'mag').
+
 const GROUP := "geo_storm"
 const ITEM_GROUP := "item_target"
 const C_CW := Color(0.30, 1.0, 0.53)    # #4DFF88 초록 = 시계
@@ -30,6 +33,8 @@ const FLICKER_FRAMES := 45
 @export var phase_seconds := 0.0
 ## 물리 없는 오로라 장식.
 @export var decor := false
+## 0 = 주기로 뒤집힘(평소), +1/−1 = 늘 시계/반시계(설치탄 자기장 영역, T118b).
+@export var steady_spin := 0
 @export var decor_size := Vector2(420, 150)
 
 var ability_on := true:
@@ -40,6 +45,8 @@ var ability_on := true:
 var body_radius := 100.0
 var _t := 0.0
 var _f := 0
+## 설치탄 포대(부모, T118b). null이면 늘 켜진 평소 영역.
+var _dep: Node = null
 
 
 func _ready() -> void:
@@ -47,9 +54,17 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	add_to_group("sim_mover")
+	var par := get_parent()
+	if par != null and par.has_method("is_deployer") and par.is_deployer():
+		_dep = par
 	if not decor:
 		add_to_group(GROUP)
-		add_to_group(ITEM_GROUP)
+		if _dep == null:
+			add_to_group(ITEM_GROUP)
+
+
+func deploy_kind() -> String:
+	return "mag"
 
 
 static func frames_of(seconds: float) -> int:
@@ -62,6 +77,8 @@ func is_ability_object() -> bool:
 
 ## frame에서의 회전 방향: +1 = 화면 시계(초록), −1 = 반시계(보라).
 func spin_at(frame: int) -> int:
+	if steady_spin != 0:
+		return 1 if steady_spin > 0 else -1
 	var h := maxi(1, frames_of(flip_seconds))
 	return 1 if posmod(frame + frames_of(phase_seconds), 2 * h) < h else -1
 
@@ -73,12 +90,16 @@ func frames_to_flip(frame: int) -> int:
 
 
 func in_zone(world_pos: Vector2) -> bool:
+	if _dep != null and not _dep.deploy_on(_f):
+		return false
 	return ability_on and not decor and world_pos.distance_to(global_position) < radius
 
 
 func sim_tick(t: float) -> void:
 	_t = t
 	_f = int(round(t * 60.0))
+	if _dep != null:
+		visible = _dep.deploy_on(_f)
 	queue_redraw()
 
 
@@ -114,6 +135,8 @@ func _draw() -> void:
 		var tip := p + tdir * 7.0
 		draw_polyline(PackedVector2Array([tip - tdir * 9.0 + nrm * 6.0, tip, tip - tdir * 9.0 - nrm * 6.0]),
 			Color(c.lightened(0.35), 0.9), 2.5, true)
+	if steady_spin != 0:
+		return
 	# 남은 초 점(위쪽 림 밖, 가운데 정렬).
 	var secs := ceili(rem / 60.0)
 	for i in secs:

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita 후보 B: turret_deploy_dome, 64x64, 둥근 받침 + 노랑 돔 발사기(짧은 포구 둘). 적용 안 함(T118b ASSETS 사람 선택 대기) -->
+<circle cx="32" cy="32" r="17" fill="#2E2C24" stroke="#9A8C5A" stroke-width="2"/>
+<rect x="40" y="22" width="16" height="7" rx="2" fill="#4A4636" stroke="#C9B870" stroke-width="1.2"/>
+<rect x="40" y="35" width="16" height="7" rx="2" fill="#4A4636" stroke="#C9B870" stroke-width="1.2"/>
+<rect x="54" y="21" width="5" height="9" rx="1.5" fill="#FFD23F" stroke="#FFF6D0" stroke-width="1.2"/>
+<rect x="54" y="34" width="5" height="9" rx="1.5" fill="#FFD23F" stroke="#FFF6D0" stroke-width="1.2"/>
+<circle cx="32" cy="32" r="11" fill="#FFD23F" stroke="#FFF6D0" stroke-width="1.8"/>
+<path d="M24 36 L40 28" stroke="#1A1A1A" stroke-width="3"/>
+<path d="M27 40 L40 33.5" stroke="#1A1A1A" stroke-width="2.5" stroke-opacity="0.8"/>
+<circle cx="32" cy="32" r="11" fill="none" stroke="#FFF6D0" stroke-width="1.8"/>
+</svg>

@@ -154,6 +154,9 @@ const CAPSULE_RATIO := 0.25
 const GUN_F := 180
 const GUN_UP := 1.5
 const GUN_DOWN := 0.5
+## T118b 기믹 설치탄(kind DEPLOY): 봉인탄과 같은 탄(우주선에 무해), 사거리 끝(착탄 점)에서 사라진 나이부터 DEPLOY_F 프레임 동안
+## 자식 Payload(바람 띠·자기장 영역·플라즈마 폭풍)가 켜진다. period ≥ DEPLOY_F. 시뮬 sim31.
+const DEPLOY_F := 240
 ## T118a 구조 캡슐: RESCUE_DRIFT px/s로 곧게 표류(중력 아님), drift_len을 다 가면 잃음. 프레임 시작 위치와 중심 거리 < RESCUE_HIT면 끌기 시작,
 ## 끄는 동안 추진 가속 × RESCUE_THRUST, 그림은 우주선 뒤 RESCUE_TOW px. 구조 보상(다음 칸): 레이저 발사 번호 % 3 == 2 막음, 봉인·빙결 ÷ 2.
 const RESCUE_DRIFT := 12.0
