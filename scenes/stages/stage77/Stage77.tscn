@@ -55,9 +55,9 @@ rotation = -2.3422319
 size = Vector2(144, 192)
 
 [node name="TurretLaser" parent="." instance=ExtResource("9")]
-position = Vector2(568, 540)
+position = Vector2(667, 529)
 aim_deg = -186.4
-reach = 378.0
+reach = 478.0
 period_frames = 240
 phase_seconds = 3.6667
 
