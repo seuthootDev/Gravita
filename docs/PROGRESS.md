@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T118b 기믹 설치탄 (76~80용) 🔍 (PLAN T118b + 스펙 1·2절: T110a와 같은 방식 — 설치 종류 = 자기장 영역·바람 띠·플라즈마 폭풍(중력 없는 것만), 240f, 착탄 점선 원 + 설치될 기믹 아이콘 + 남은 시간 테두리, sim31 = 엔진 프레임 일치, 테스트 씬 + OBJ 줄, 새 SVG 추천안 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨", 리플레이 1~75 + objects 그대로)
+**다음 태스크:** T120a Stage 76 — 설치탄 입문 (스펙 3절 76줄: 생긴 자기장 영역으로 꺾여야 Goal, 판단 ① 출발(설치 때) ② 밀기 시작 ③ 길이, 섞을 이전 기믹 = 자기장 행성(반대 돌기 S자), 기믹 = 설치탄·자기장·행성 M, 지름길 없음(입문), sim31, 리플레이 1~76 + objects + ALLY 줄, difficulty 행)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -174,22 +174,23 @@
 - [x] T119c. Stage 73 — 약해진 틈에 (화염 행성 M 열 영역 안에서 출발 → 중력건이 약화(×0.5, 주기 360)한 3초 안에 빠져나가야(L 150~330 = 190, 건 무효·강화 WIN 0) → 열이 차기 전에 밀기 시작(A 0~46, A ≥ 48 HEAT) → 길이 N 19~45(늦을수록 띠 넓음), 기본 L 260 A 40 N 38(84%) · 별 (444,228) 더 일찍·짧게 A 24 N 26(별/WIN 0.19, 별 창 130), 지름길 = 화염 능력 무효(×2.26, 창 310, 판단 ② 사라짐), 구조 = 일찍 밀기 A ≤ 18(8%), 방치 = 충돌·HEAT, 행성 M은 띠를 막아 뺌(기믹 3), 꾹(A 0) L 145~155만 WIN(한계), `t119cg/cc/cx/cr/cs.py`) — 2026-12-12
 - [x] T119d. Stage 74 — 얼면 창이 닫힌다 (중력건 강화(주기 360)가 행성 M(Gas)을 세게 한 3초 안에 지나야 휘어 왼쪽 Goal, 빙결탄(주기 180, 행성 오른쪽 아래에서 위로)이 창 앞 L 70~80·끝 L 250을 잡음 — 늦게 떠나면 바로 밀어(A ≤ 12) 탄을 앞질러야, 블랙홀이 길이를 가름(N 26~30), 연료 0.5, 출발 창 230(L 40~260), 건 무효·약화 WIN 0, 빙결 무효 ×1.11, 블랙홀 끔 ×5.65, 기본 L 160 A 8 N 27(90%) · 별 (420,396) 늦게 떠나 바로 짧게 L 250 A 4 N 11(별/WIN 0.16, 별 창 140), 지름길 = 블랙홀 약화(×6.78, 꾹 WIN), ALLY 줄 WIN, `t119dg/dc/dr/dz/ds.py`) — 2026-12-12
 - [x] T119e. Stage 75 — 파도 타고 문으로 (마무리 + 피날레: 행성 M(Volcanic) + 중력건 강화(주기 360) + FRB 행성 S 파면이 휜 길을 밀어 올려 오른쪽 위 문, 봉인탄(주기 180)이 늦게 미는 길을 잠금, 구조 캡슐 = WIN 13%·N +10, 피날레 = 퍼즐 아래 띠(1152×1250) 은하수 길 → 반사판 → 웜홀 두 쌍 → Goal(중력 없음 → 속력 달라도 한 줄, 입력 없이 Goal 100%·새 WIN 0), 지름길 FRB 행성 제거 ×1.95, `UNIT_REWARDS["stage75"]` 무효 2·약화 1, 리플레이 1~75 + objects) — 2026-12-12
-- [ ] T118b. 기믹 설치탄 (76~80용) 🔍
+- [x] T118b. 기믹 설치탄 (76~80용: `Turret` kind DEPLOY + 자식 Payload(바람 띠·자기장 영역 = 지자기 `steady_spin`·플라즈마 폭풍) 240f, 탄 무해, 착탄 아이콘 원 + 생길 자리 점선 + 줄어드는 노랑 테두리, sim31 = 엔진(OBJ 11줄 첫 시도 8/11, Goal 동률 1px 옮겨 11/11), eq fails 0, 리플레이 1~75 + objects, `turret_deploy.svg` 추천안) 🔍 — 2026-12-12
 - [ ] T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
 - [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T119e Stage 75 "파도 타고 문으로"(단원 14 마무리) — 행성 M Volcanic + 중력건(강화, 주기 360) + FRB 행성 S + 봉인탄 포대(주기 180) + 구조 캡슐, 연료 0.75, 맵 1152×1250(피날레 = 퍼즐 아래 띠). 기본 L 200·A 24·N 33(73%), 별 (756,396) L 80·A 4·N 14, 지름길 FRB 행성 제거(L 200·A 20·N 40). 문서 `docs/stages/stage75.md`.
-- **도구:** `tools/stage_sim/t119eg.py`(생성 — 건·FRB·제거·창·런 길이, 정밀 단계 = 고운 표 L 10·A 2·N 1·A ≤ 140, env STEPL·AST·NST·AMAX·DX0·FDIF·SDIF·MINR·AMIN·DEB=2)·`t119ez.py`(`shell`/`aim`/`resc` — WIN 궤적 한 점을 그 절대 프레임에 지나게 봉인탄·캡슐을 놓음)·`t119ec.py`(`sum`·`row L`·`sol`, KEY e2)·`t119es.py`(별 칸)·`t119ef.py`(`path L A N`·`chk`·`lay`, 피날레 전체 배치), 배치 `t119e_c.json` e2.
-- **새 요령:** ① 생성기에 조건 5종을 다 걸면 안 나옴 → 생성기는 핵심 2~3개, 나머지 무기는 WIN 궤적에 맞춰 따로 놓기(74·75). ② 거친 표 후보는 고운 표에서 톡·한 L 몰림이 드러남 → 정밀 단계는 고운 표로. ③ 피날레를 퍼즐 옆에 두면 실패 궤적이 피날레에 닿아 새 WIN — 먼저 실패가 빠지는 쪽을 재고(`MAP_OUT` 방향) 가장 적은 쪽에 둔다. ④ 피날레 영역 반경 > 문 탑승 반경이면 스치기만 해도 포대·건이 꺼져 길이 바뀜 → 같게(38). ⑤ 중력 없는 피날레(길 + 반사판 + 웜홀)는 속력과 무관하게 한 줄.
-- **다음 T118b(기믹 설치탄):** PLAN T118b + 스펙 1·2절(설치탄 = 노랑 경고 탄 + 착탄 점선 원 + 설치될 기믹 아이콘, 240f, 자기장 영역·바람 띠·플라즈마 폭풍). T110a·T118a 문서(`docs/tasks/T118a-rescue-gravgun.md`)의 방식(시뮬 새 번호 sim31 = 엔진, `eq`, 테스트 씬 OBJ 줄). 75는 구조 캡슐이 있어 76(T120a)이 ALLY 줄을 받음.
-- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage75`(전체 1~75 + objects 백그라운드 약 8~10분, 출력은 파일로). 리플레이 `fuel_left`는 **지급량 대비 비율**. `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → `solution_thrust`·`launch_frame` 바꿔 별·구조 길도 → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`(import 중이면 다시). `project_run(custom, autosave=false)`. 첫 game 스크린샷은 시간 초과·검은 화면일 수 있음 — 한 번 더, 멈춘 프레임은 조금 기다렸다 찍는다.
+- **이번(2026-12-12):** T118b 기믹 설치탄 — `Turret.gd` kind 5 `DEPLOY`(프리팹 `Turret_Deploy`, period ≥ 240) + **자식 `Payload`**(기존 `WindBelt`·`GeoStorm`(`steady_spin` ±1 = 자기장 영역)·`PlasmaStorm` 그대로). 착탄 나이부터 240f 켜짐(`deploy_on`), 탄은 우주선에 무해, 능력 무효 = 침묵, 피날레 중 없음. 문서 `docs/tasks/T118b-deploy.md`, 규약 ARCHITECTURE "단원 15 기믹 설치탄".
+- **시뮬 sim31**(= sim30 + turret kind `'deploy'` + `dep=dict(kind 'mag'(r, spin)|'wind'(size, ang, acc)|'storm'(r))`, 설치 자리 = p + 방향·reach). `t118b.py eq` fails 0, `obj` = 엔진 OBJ 11줄. 76~ 탐색은 sim31.
+- **배치 요령:** 착탄 점 = 포대 + aim × reach(씬에서 Payload 자리는 포대가 덮어씀). 켜짐 = 나이 h..h+239(h = 30 + 탄 비행, reach 200 → 73). 바람 띠 방향 = Payload `rotation`(시뮬 `ang`과 같은 도). 둥근 기믹의 남은 시간 테두리는 반경 + 14에 그려지니 다른 것과 겹치지 않게.
+- **다음 T120a(Stage 76 설치탄 입문):** 스펙 3절 76줄 — "생긴 자기장 영역으로 꺾여야 Goal(잘 쓰면 도움)", 판단 ① 출발(설치 때) ② 밀기 시작 ③ 길이, 섞을 이전 기믹 = 자기장 행성(반대 돌기 S자) → ②, 기믹 = 설치탄·자기장·행성 M, 지름길 없음(입문). 75에 구조 캡슐이 있어 76은 ALLY 줄을 받음(레이저·봉인·빙결이 없으면 효과 없음 — 그래도 WIN 확인).
+- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- objects`(OBJ만 약 1분, 전체 1~75 + objects 백그라운드 약 10분, 출력은 파일로). `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → `launch_frame` 바꿈 → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`. `project_run(custom, autosave=false)`. 첫 game 스크린샷은 시간 초과·검은 화면 — 한 번 더.
+- **Goal 동률 주의:** 테스트 직선 접근에서 Goal 거리가 정수 44 근처면 엔진(Reach Area)이 시뮬보다 1프레임 빠름 → 그 프레임 거리를 44에서 2px 이상 떨어뜨림(T118b_Storm Goal 1053).
 - **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
 - **에디터 로그 옛 에러 6줄**(`_tmp/h.gd`, `ResultTrail.gd:50` 옛 파스 에러, loop_sync "Failed loading" SVG 4줄)은 무관 — 게임 로그 0.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS·PLAN)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS·PLAN·WindBelt·GeoStorm)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 

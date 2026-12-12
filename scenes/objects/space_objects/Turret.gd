@@ -389,9 +389,13 @@ func _draw_deploy_badge(c: Vector2, live: bool) -> void:
 	draw_circle(c, BADGE_R, Color(0.05, 0.06, 0.1, 0.7))
 	_dashed_circle(c, BADGE_R, Color(base, 0.85 if live else 0.5))
 	_draw_dep_icon(c, dk, p, live)
-	if left > 0:  # 남은 시간: 줄어드는 테두리 + 끝나기 30f 전 깜빡
+	if left > 0:  # 남은 시간: 줄어드는 테두리 + 끝나기 30f 전 깜빡. 둥근 기믹(폭풍·자기장)은 몸이 아이콘을 덮으므로 기믹 바깥에 두른다.
 		var blink := 1.0 if left > 30 else 0.45 + 0.55 * absf(sin(left * 0.35))
-		draw_arc(c, BADGE_R + 4.0, -PI / 2.0, -PI / 2.0 + TAU * left / BodyClass.DEPLOY_F, 48, Color(C_DEPLOY, 0.95 * blink), 4.0, true)
+		var rr := BADGE_R + 4.0
+		if p and dk != "wind":
+			rr = float(p.get("radius")) + 14.0
+		draw_arc(c, rr, 0.0, TAU, 64, Color(C_DEPLOY, 0.18 * blink), 4.0, true)
+		draw_arc(c, rr, -PI / 2.0, -PI / 2.0 + TAU * left / BodyClass.DEPLOY_F, 64, Color(C_DEPLOY, 0.95 * blink), 4.0, true)
 
 
 ## 설치될 기믹 아이콘(코드 그림): 자기장 = 도는 화살 호(초록 시계/보라 반시계), 바람 = 바람 방향 화살촉 셋, 폭풍 = 분홍 소용돌이.

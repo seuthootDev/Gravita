@@ -40,6 +40,7 @@
 | 13 | 66~70 | 아군 급유선 | 5초마다 0.5초 초록 포구 반짝임 → 연료 캡슐이 180px/s로 곧게(잡는 반경 24, 옅은 원). 잡으면 연료 + 지급량 25%(상한 지급량), 길 위에서도. 몸체 충돌·아이템 대상 없음 | `Ally_Tanker` | ![ally_tanker](gimmicks/space_ally_tanker.png) [캡슐](screenshots/T110b-tanker.png) |
 | 14 | 71~75 | 중력건 (적) | 정해진 선으로 행성에 탄(봉인탄과 같은 예고·속도, 우주선에 무해), 탄이 행성 표면에 닿은 때부터 3초(180f) 그 행성 중력 ×1.5(빨강) 또는 ×0.5(파랑) — 아이템 배율과 곱. 행성 둘레에 색 고리 + 남은 시간 호 + ▲/▼. 능력 무효 = 침묵, 피날레 중 효과 없음 | `Turret_Gun` | 몸체 = 봉인탄 포대 그림 [화면](screenshots/T118a-gun.png) |
 | 14 | 71~75 | 구조 캡슐 (아군, 선택) | 안의 생명체가 보이는 캡슐이 "!" 말풍선과 함께 정해진 직선으로 12px/s 표류, 끝(×)에 닿으면 잃음. 닿으면(반경 22) 우주선 뒤에 줄로 끌려오고 추진 가속 ×0.75. 끄는 채 Goal = 구조(저장 `rescued`) → 다음 칸에서 아군이 레이저 셋째 발을 포구에서 막고(초록 방패) 봉인·빙결 절반 | `Rescue_Capsule` | ![rescue_capsule](gimmicks/space_rescue_capsule.png) [표류](screenshots/T118a-rescue.png) [끌기](screenshots/T118a-tow.png) [아군 방패](screenshots/T118a-ally.png) |
+| 15 | 76~80 | 기믹 설치탄 (적) | 정해진 선으로 노랑 경고 탄(봉인탄과 같은 예고·속도, 우주선에 무해). 착탄 점(점선 원 + 설치될 기믹 아이콘, 생길 자리 점선 윤곽)에 닿은 때부터 4초(240f) 기존 기믹이 생김 — 자기장 영역(고정 방향 지자기)·바람 띠·플라즈마 폭풍(중력 없는 것만). 줄어드는 노랑 테두리 = 남은 시간(끝 0.5초 깜빡). 능력 무효 = 침묵(설치 없음), 피날레 중 없음 | `Turret_Deploy` + 자식 `Payload` | ![turret_deploy](gimmicks/space_turret_deploy.png) [날아감](screenshots/T118b-deploy-incoming.png) [자기장](screenshots/T118b-mag-on.png) [폭풍](screenshots/T118b-storm-on.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -49,7 +50,6 @@
 
 | 구간 | 기믹 | 한 줄 규칙 | 출처 |
 |---|---|---|---|
-| 76~80 | 기믹 설치탄 (적) | 착탄 자리(점선 원 + 아이콘 예고)에 자기장 영역·바람 띠·플라즈마 폭풍을 4초 설치(기본은 피함, 잘 쓰면 도움) | INBOX 2026-12-10, T108 스펙 |
 | 81~90 | 주황 블랙홀 → 테서랙트 방 | 빛 줄 격자 방, 포인트 3개 중 하나에 스윙바이로 닿기. 틀린 포인트면 본 맵에 정답 없음 | stage31-40-ideas 9절 |
 | 81~90 | 오렌지 변형 요소 | 고른 포인트에 맞는 요소가 본 맵에 생김(물리는 원본 그대로, 겉모습만 주황) | stage31-40-ideas 9절 |
 | 130 이후 | 수집품: 황도 12궁 숨은 별자리 | Goal과 다른 곳에 숨은 별자리에 닿으면 획득. 찾은 뒤에는 선 + 궁 기호가 보임. 별·별자리로 스킨 보상 | ideas 12절 |
