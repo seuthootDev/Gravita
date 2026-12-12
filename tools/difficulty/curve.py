@@ -1,11 +1,16 @@
 """난이도 곡선 그림: docs/stages/difficulty.md 표 → docs/stages/difficulty-curve.svg (+ PNG, cairosvg 있으면).
 사용: python tools/difficulty/curve.py   (저장소 루트에서). 표에 행을 더하면 x축이 늘어난다.
-칸 읽기: 출발 창 L·시작 창 A = 셀의 첫 정수(없으면 없음), 연료 = '기본/별', 판단 = 정수, 기믹 = '수:' 앞 정수,
+칸 읽기: 출발 창 L·시작 창 A = 셀의 첫 정수(첫 값이 a~b면 폭, A1·A2 이름은 건너뜀, 없으면 없음), 연료 = '기본/별', 판단 = 정수, 기믹 = '수:' 앞 정수,
 지름길에 '방치 WIN'이 있으면 ◆, 맵 칸에 🎆 = 피날레, 맵이 1152×648보다 크면 큰 맵, 연료 칸에 ¹·² = 급유 스테이지."""
 import re
 rows=[l for l in open('docs/stages/difficulty.md',encoding='utf-8') if re.match(r'^\| \d+ \|',l)]
 def num(c):
-    m=re.search(r'\d+',c); return int(m.group()) if m and not c.strip().startswith('없음') else None
+    # T117: 'A1 6~10 · A2 = …'처럼 판단 이름(A1·A2·N1)이 앞에 오면 건너뛰고, 첫 값이 'a~b'면 폭 b-a+1로 읽는다.
+    if c.strip().startswith('없음'): return None
+    c=re.sub(r'\b[AN]\d','',c)
+    m=re.search(r'(\d+)(?:\s*~\s*(\d+))?',c)
+    if not m: return None
+    return int(m.group(2))-int(m.group(1))+1 if m.group(2) else int(m.group(1))
 D={};F={};FIN=set();BIG=set();REFUEL=set()
 for l in rows:
     c=[x.strip() for x in l.strip().strip('|').split('|')]
@@ -34,7 +39,7 @@ for (y,h,t,mx) in panels:
         v=mx*k/4; yy=y+h-h*k/4
         a(f'<line x1="{X0}" x2="{X0+NS*DX}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="#ddd"/>')
         a(f'<text x="{X0-6}" y="{yy+4:.1f}" text-anchor="end" fill="#666">{v:g}</text>')
-    for b in (10,15,20,25,30,35,40,45,50,55):
+    for b in range(10,NS,5):
         xx=X0+b*DX; a(f'<line x1="{xx}" x2="{xx}" y1="{y}" y2="{y+h}" stroke="#bbb" stroke-dasharray="3,3"/>')
 # panel 1
 y,h=40,170
@@ -68,7 +73,7 @@ for n in range(1,NS+1):
 # x labels
 for n in range(1,NS+1):
     if n%5==0 or n==1: a(f'<text x="{x(n):.1f}" y="{y+h+16}" text-anchor="middle" fill="#333">{n}</text>')
-units=[(1,10,'단원1'),(11,15,'2'),(16,20,'3'),(21,25,'4'),(26,30,'5 큰맵'),(31,35,'6'),(36,40,'7'),(41,45,'8'),(46,50,'9'),(51,55,'10'),(56,60,'11')]
+units=[(1,10,'단원1'),(11,15,'2'),(16,20,'3'),(21,25,'4'),(26,30,'5 큰맵'),(31,35,'6'),(36,40,'7'),(41,45,'8'),(46,50,'9'),(51,55,'10'),(56,60,'11'),(61,65,'12'),(66,70,'13')]
 for s,e,t in units: a(f'<text x="{(x(s)+x(e))/2:.1f}" y="{y+h+32}" text-anchor="middle" fill="#666">{t}</text>')
 ly=H-12
 a(f'<rect x="{X0}" y="{ly-9}" width="12" height="10" fill="#eef3fb" stroke="#bbb"/><text x="{X0+16}" y="{ly}" fill="#333">큰 맵</text>')

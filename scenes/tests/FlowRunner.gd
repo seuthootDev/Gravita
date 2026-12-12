@@ -62,6 +62,7 @@ func _ready() -> void:
 	_check("after clear: stage1 cleared + star saved", GameState.is_cleared("stage1") and GameState.has_star("stage1") and GameState.total_stars() == 1)
 	_check("after clear: slot2 unlocked", GameState.is_slot_unlocked(1))
 
+	await _check_mid_unit_clear("stage65")  # T117: 단원 마무리(마지막 칸 아님) 클리어 → 보상 → 다음 단원 페이지
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -142,8 +143,46 @@ func _check_unit_rewards() -> void:
 		"gravity_off": 1})
 	_check("rewards: stage55 down2 up1 ability_off1 (T96)", GameState.unit_reward("stage55") == {"gravity_down": 2, "gravity_up": 1,
 		"ability_off": 1})
+	_check("rewards: stage60/65/70 (T102·T115·T116e)", GameState.unit_reward("stage60") == {"gravity_down": 2, "gravity_off": 1, "ability_off": 1}
+		and GameState.unit_reward("stage65") == {"ability_off": 1, "gravity_down": 1, "gravity_up": 1}
+		and GameState.unit_reward("stage70") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
+
+
+## T117: 마지막 칸이 아닌 단원 마무리(예: 65)를 해법으로 클리어 → 보상 표 그대로 받음 → "스테이지 선택" → 다음 단원 페이지.
+## 끝나면 받은 보상을 지워 뒤 검사(빈 인벤토리에서 시작)를 그대로 둔다.
+func _check_mid_unit_clear(id: String) -> void:
+	var path: String = GameState.STAGES[GameState.slot_of(id)].path
+	_inject_target = path.get_file().get_basename()
+	_injected_at = -1
+	get_tree().node_added.connect(_on_node_added)
+	GameState.goto_stage(id)
+	var st := await _wait_scene(_inject_target)
+	var res := [""]
+	st.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
+	st.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
+	while res[0] == "" and st.frame < 7200:
+		await get_tree().physics_frame
+	print("[FLOW] %s %s" % [id, res[0]])
+	_check("%s cleared with star (solution from frame 0)" % id, res[0] == "WIN star=true" and _injected_at == 0)
+	await get_tree().create_timer(0.6).timeout
+	var want_reward: Dictionary = GameState.UNIT_REWARDS[id]
+	var got := GameState.last_reward == want_reward
+	for item in want_reward:
+		got = got and GameState.item_count(item) == want_reward[item]
+	_check("%s clear: unit reward %s in notice + inventory" % [id, want_reward], got)
+	var btn := _first_button(st.get_node("HUD"))
+	_check("%s clear panel button: 스테이지 선택" % id, btn != null and btn.text == "스테이지 선택")
+	btn.pressed.emit()
+	var sel := await _wait_scene("StageSelect")
+	var want_page := GameState.unit_of(GameState.slot_of(id) + 1) - 1
+	print("[FLOW] select after %s clear: page=%d (want %d)" % [id, sel.page, want_page])
+	_check("select after %s clear opens page %d with slot %d" % [id, want_page + 1, GameState.slot_of(id) + 2], sel.page == want_page
+		and sel._cells[GameState.slot_of(id) + 1].visible)
+	if GameState._cfg.has_section(GameState.sec(GameState.INVENTORY_SECTION)):
+		GameState._cfg.erase_section(GameState.sec(GameState.INVENTORY_SECTION))
+	GameState._cfg.save(GameState.SAVE_PATH)
 
 
 ## T95b: 선택 화면 한 페이지 = 한 단원(UNITS). 70칸 = 13페이지, 단원 1 = 10칸(5×2), 그 뒤 5칸. E/Q·가장자리 ←/→·단원 목록 클릭으로 넘긴다.
@@ -617,13 +656,16 @@ func _check_items_unit3() -> void:
 	st = await _wait_scene("Stage20")
 	_check("unit3: R keeps fire ability off", st.items == {"Planet": "ability_off"} and not st.get_node("Planet").ability_on
 		and st.get_node("IcePlanet").ability_on)
+	var heat_at_finale := [-1.0]
+	st.finale_started.connect(func() -> void: heat_at_finale[0] = st.heat)
 	var res := [""]
 	st.stage_cleared.connect(func(s: bool, _f: float) -> void: res[0] = "WIN star=%s" % s)
 	st.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
 	while res[0] == "" and st.frame < 3000:
 		await get_tree().physics_frame
-	print("[FLOW] unit3: stage20 fire off late push [178,224] %s heat=%.2f" % [res[0], st.heat])
-	_check("unit3: late push wins with fire off (no heat), clear consumes 3->2", res[0].begins_with("WIN") and is_zero_approx(st.heat)
+	print("[FLOW] unit3: stage20 fire off late push [178,224] %s heat=%.2f heat_at_finale=%.2f" % [res[0], st.heat, heat_at_finale[0]])
+	# T117([T105]): Stage 20 피날레(T96s3)의 화염·얼음 S 쌍이 열을 준다 → 피날레 들어가는 순간까지 열 0이면 된다.
+	_check("unit3: late push wins with fire off (no heat before finale), clear consumes 3->2", res[0].begins_with("WIN") and is_zero_approx(heat_at_finale[0])
 		and GameState.item_count("ability_off") == 2 and GameState.armed_items("stage20").is_empty())
 	_inject_sol = PackedInt32Array()
 	GameState.goto_stage_select()
