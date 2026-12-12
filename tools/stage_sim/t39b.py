@@ -69,7 +69,8 @@ def perturb(rng, Lc=260):
     lay.pop('G', None)
     if __import__("os").environ.get("MODE") == "near":
         # 후보 근처(T39b 1차 히트 61/15)
-        lay = json.load(open('_t9c2.json')); lay.pop('G', None)
+        lay = {"ship": [80, 299], "v0": [63, -11], "fuel": 1.1, "planets": [{"p": [386, 444], "cls": 1}, {"p": [749, 339], "cls": 0}],
+               "moons": [{"c": 0, "cls": 1, "R": 173, "w": -0.1491, "ph": 0.7446}, {"c": 1, "cls": 2, "R": 155, "w": 0.166, "ph": 1.4008}]}
         lay['fuel'] = float(rng.choice([1.0, 1.05, 1.1, 1.15]))
         for m in lay['moons']:
             m['w'] = round(m['w']*rng.uniform(0.9, 1.1), 4); m['ph'] = round(float((m['ph'] + rng.normal(0, 0.06)) % (2*np.pi)), 4)

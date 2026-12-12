@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T121 8차 마감 QA 🔍 — T117 항목을 1~80으로(리플레이 1~80 + objects, 아이템 지름길, FlowRunner(에디터 실행), 피날레 하네스, 결함 분류) + `python tools/difficulty/curve.py` 곡선 + 사람 확인 목록 `docs/tasks/T121-qa.md` → 마감 `DONE` + `loop/STOP`
+**다음 태스크:** T122 인공위성 종류 늘려 여러 스테이지에 (2026-12-12 INBOX, T121 앞 — PLAN T122) → 그다음 T121 8차 마감 QA 🔍
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -181,19 +181,22 @@
 - [x] T120c. Stage 78 — 렌즈 속에서 비워 둔다 (설치탄이 깐 플라즈마 폭풍(r 36, 주기 480, 4초)이 꺼진 때 지나 → 렌즈 (458,446) 안에서 밀기 시작 → 연료 30f를 비운 뒤 급유선 캡슐(주기 240)로 채워 마저 밂 → 행성 M(Ringed) → Goal, 창 70, 지름길 = 행성 M 약화 ×66, 리플레이 1~78 + objects) — 2026-12-12
 - [x] T120d. Stage 79 — 끌려도 영역 밖으로 (중력건이 마그네타(Medium) 자신을 강화(주기 300)한 3초 안에 출발 → 빙결탄(주기 300, 아래에서 위로)이 창 앞 L 30~40의 A 12~40을 얼림 — 일찍 밀어 앞지르거나 맞고 늦게(A 42~62) → 강화 중력에 끌려도 길게 밀어 영역 바깥을 스쳐 위로 꺾여 Goal(N 24~39, 짧으면 영역에 돌려짐) → 레이저 빔 문(주기 150, 무효 ×1.28), 연료 0.75, 출발 창 120, 건 무효 0, 기본 L 60 A 18 N 32(71%) · 별 (924,180) 더 길게 N 37(82%, 별/WIN 0.19), 지름길 = 마그네타 능력 무효 ×7.9, `t120dg/dz/dc/ds.py`, 리플레이 1~79 + objects) — 2026-12-12
 - [x] T120e. Stage 80 — 길에서 바람으로 갈아탄다 (단원 15 마무리 + 피날레 → 엔딩: 은하수 길에서 밀어 설치탄 바람 띠(176×176, 주기 480, 4초)가 켜진 동안 내려 → 행성 S(Rocky) 곁 → 문 = 피날레 길 → 65 무대 좌우 뒤집어 퍼즐 아래 띠(바람 띠 → 블루 제트 4) → Goal, 연료 0.7, 출발 창 190, 레이저가 길 끝을 얕게 따라 쏨, 구조 캡슐 위로 표류(L 70~160, 16%), 기본 L 200 A 60 N 33(79%) · 별 (756,612) 더 일찍 A 34 N 35(83%), 지름길 = 레이저 능력 무효 ×1.86, 피날레 입력 없이 100%·새 WIN 0, 보상 없음, FlowRunner(에디터) ok, `t120ec/ef/ez/es/esol.py`, 리플레이 1~80 + objects) — 2026-12-12
+- [x] T39b. Stage 9 타이밍 크게 넓히기 (2026-12-12 INBOX 사람 플레이, T121 앞: 두 달 느리게 A −0.255 → −0.15·B 0.284 → 0.1724 + 연료 1.1 → 1.0 + v0 (61,−13), Goal (760,430), 별 (520,390), 같은 L 출발 창 119 → 246f(2.07배)·밀기 늦춤 폭 약 50 → 62~80f·별 창 62 → 168f, 길이는 그대로 꾹(56~60/60), 신호 = 두 달이 가운데 나란히, 리플레이 WIN 644f·별 557f(95%), `t39b.py`·`t39bm.py`) — 2026-12-13
+- [ ] T122. 인공위성 종류 늘려 여러 스테이지에 (2026-12-12 INBOX, T121 앞)
 - [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** INBOX → T96y Stage 45 피날레 다시(수평 바람 띠 + 줄지은 정거장). 문서 `docs/stages/stage45.md` T96y절, 탐색 `tools/stage_sim/t96y45.py fin|harness|climb3|occ`(sim31, 배치 `FIN`). 옛 `t96y.py`는 Stage 55 도구(T96) — 덮어쓰지 말 것.
-- **요령(T96y):** 웜홀 출구 퍼짐은 짧은 은하수 길로 방향만 모으고, 길 끝을 조금 위로 + 아래로 기운 띠 하나가 눌러 모으면 띠가 장식이 아님(정서쪽 길 끝 + 정서쪽 띠는 띠 없이도 Goal). 탐색 목표에 정거장 + 밀기 표를 넣어야 "밀어도 Goal"이 됨.
-- **다음 T121(8차 마감 QA):** PLAN T121 + T117 틀(`docs/tasks/T117-qa.md`). 사람 확인 목록 `docs/tasks/T121-qa.md`에 BACKLOG [T119a]~[T120e]·[T96y]의 "T121 사람 확인 목록" 줄을 모은다. 끝에 상태 `DONE` + `loop/STOP`.
-- **FlowRunner는 에디터 실행(`project_run` custom `res://scenes/tests/FlowRunner.tscn`, autosave=false)으로** — 헤드리스는 창·마우스 검사 16개가 원래 실패(환경 한계). 약 2분 30초 뒤 game 로그 `DONE ok=`. 전에 저장 파일 백업·뒤 되돌림.
-- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage45`(전체 1~80 + objects는 `timeout 590` 백그라운드, 약 5분). 피날레 하네스 = ReplayRunner `_run(path, false, {thrust, launch_frame, items}, items)`를 json 줄마다 부르고 `res.finage` 비교(엔진 = 시뮬 나이 + 1). `_tmp/`는 커밋하지 말고 지운다.
-- **화면 찍기:** `_tmp/shot.gd`(process_mode 3 노드): `GameState.replay_mode = true`로 스테이지 instantiate → `st.frame`이 목표에 닿으면 `get_tree().paused = true` → 10 process_frame + `frame_post_draw` → `save_png`. 준비 화면은 replay_mode false로 40프레임. `filesystem_manage(write_text)`로 씬을 써서 `project_run(custom, autosave=false)`, 약 30초 뒤 PNG Read.
-- **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
+- **이번(2026-12-13):** INBOX → T39b Stage 9 타이밍 넓히기. 문서 `docs/stages/stage9.md` T39b절. 탐색 `tools/stage_sim/t39b.py`(배치 + Goal 래스터, `MODE=near|cap`, `ABAND`·`WMIN` 환경변수) + `t39bm.py '<lay>' step L1`(고정 Goal 정밀: 창·늦춤 폭·길이 폭·달 끔 같은 L, `STAR=1`).
+- **INBOX 실수 바로잡음:** T96y 바퀴가 Stage 9·인공위성 두 항목을 처리 표시 없이 "처리됨"으로 옮겼었다 → 인공위성은 "미처리"로 되돌림. INBOX를 옮길 때는 처리한 항목만 옮길 것.
+- **요령(T39b):** 창은 달을 느리게(길목에 오래 머묾), 연료 늘리기·속도 상한은 실패(꾹이 넘침/중력 가속이 잘림). 이기는 길이 한 길로 모여서 별을 그 길 위에 두면 공짜 — 길이 57·꾹 둘 다 같은 창인 자리를 고름.
+- **다음 T122(인공위성):** PLAN T122 + INBOX 인공위성 항목. 지금 `Obstacle_ArtificialSatellite`는 Stage 2만. 배치 뒤 스테이지마다 저장 해법·피날레 입력 없이 Goal이 그대로인지 ReplayRunner로. 그다음 T121.
+- **T121(8차 마감 QA):** PLAN T121 + T117 틀(`docs/tasks/T117-qa.md`). 사람 확인 목록 `docs/tasks/T121-qa.md`에 BACKLOG [T119a]~[T120e]·[T96y]·[T39b] 줄을 모은다. 끝에 `DONE` + `loop/STOP`.
+- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage9`(전체 1~80 + objects는 `timeout 590` 백그라운드). 임의 입력 = 같은 틀에서 `GameState.replay_mode = true` 뒤 `_run(path, false, {thrust, launch_frame, remove})`(T39b `_tmp/eg.gd`). `_tmp/`는 바퀴 끝에 지움(커밋 안 함).
+- **화면 찍기:** `_tmp/shot.gd`(process_mode 3): `GameState.replay_mode = true`로 스테이지 instantiate → `st.frame`이 목표에 닿으면 pause → 10 process_frame + `frame_post_draw` → `save_png`. **클리어 뒤에는 `st.frame`이 멈춘다** — 이긴 프레임까지 기다린 뒤 physics_frame 90번. `filesystem_manage(write_text)` → `project_run(custom, autosave=false)`.
+- **사람 저장 파일 주의:** `replay_mode = false`로 스테이지를 띄우면 나갈 때 `play_seconds`가 사람 저장 파일에 더해진다(T39b에서 5.08초 더해져 되돌림). 준비 화면 샷도 `replay_mode = true`로 찍고, FlowRunner·클리어 흐름 전에는 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. **에디터도 같은 exe — 죽이기 전에 `wmic process where processid=<PID> get commandline`으로 `--headless` 확인.** CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS·PLAN·GameState)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 에디터도 같은 exe — 죽이기 전에 `--headless` 확인. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS·PLAN·GameState·stage 문서)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
@@ -209,6 +212,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T39b] Stage 9 길이 폭은 그대로 "꾹"(56~60/60 — 연료를 늘리면 꾹이 넘쳐 모두 실패) · 별 창 168f로 별이 쉬움(사람 "조금 어려워도 됨"은 허용일 뿐) · 별 (520,390)이 달 A 궤도선에서 약 29px. T121 사람 확인 목록에 "9 두 달이 가운데 나란히일 때 출발이 읽히는지 · 4초 창이 충분히 넉넉한지 · 꾹을 끝까지 누르는 게 자연스러운지".
 - [T96y] Stage 45 피날레 띠가 20° 내리막으로 기울어 그려짐(`WindBelt`는 바람 방향 = 띠 방향 — 수평 띠 + 기운 바람은 엔진·시뮬·그림 변경이 필요) · 띠 accel 300(그림은 기본 띠와 같음, [T96x]와 같은 질문) · 정거장 없애도 입력 없이 Goal 100%(역할 = 밀면 빨라짐, 사람 허용). T121 사람 확인 목록에 "45 내리막 띠가 수평 띠로 읽히는지 · 피날레 1.3~2.6초가 스피디한지 · 급유 뒤 밀어 빨라지는 맛이 나는지"
 - [T120e] Stage 80 판단 ②가 "길 위에서 시작"(A 0~92) 한 띠라 L마다 같음(77과 같은 약점) · 창 가운데 L은 WIN 같음 · 늦은 꾹 108/4,779 WIN · 구조 길이 밀기 길이를 거의 안 늘림(N 33.8 vs 34.3 — 바람 띠가 메움) · 퍼즐 재료가 77과 같음(새 배치 + 구조 + 피날레) · 피날레 중 미는 표는 안 훑음(65와 같음). T121 사람 확인 목록에 "80 길 위에서 밀어 켜진 바람 띠로 내린다가 읽히는지 · 구조 캡슐이 위로 표류해 행성에 닿기 전에 잡아야 한다가 보이는지 · 아래 피날레 띠가 엔딩 앞 피날레로 느껴지는지"
 - [T120d] Stage 79 이기는 길이 마그네타 영역에 들어가지 않음(`mgr_f` 0) — 영역은 "짧으면 돌려지는 벽"이고 꺾음은 강화 중력이 함(스펙 "③ 꺾임"과 조금 다름) · 빙결탄은 창 앞 L 30~40만 판단(가운데 L 50~110은 탄 무관) · 꾹(A 0 · N 45)이 L 32~33(얼고)에서만 WIN · 이기는 길 한 줄기(별 칸 셋) · 지름길 ×7.9. T121 사람 확인 목록에 "79 강화된 마그네타에 끌려도 길게 밀어 영역 밖을 스친다가 읽히는지 · 빙결탄을 앞지르거나 맞고 늦게 미는 두 길이 보이는지"
