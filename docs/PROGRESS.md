@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍 — PLAN "9차 태스크 표"·스펙 1·2·5절
+**다음 태스크:** T126b. 테서랙트 시뮬 (sim32 + 엔진 일치 + 틀린 포인트 격자 도구) — PLAN T126b 절 · `docs/tasks/T126a-tesseract-engine.md` 구현 결과
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -190,7 +190,7 @@
 - [x] INBOX 9차 열기 (2026-12-13 사람 결정: PLAN "9차 목표 태스크" T124~T129 등록 · 차수 단위 줄 · 구조 캡슐은 81~90에서 선택으로만, 구조 보상에 기대는 설계 금지 → RULES 한 줄 + 사람 결정 대기 [T118a] · 코드 변경 없음) — 2026-12-13
 - [x] T124. Stage 81~90 아이디어 문서 (`docs/superpowers/specs/2026-12-13-stage81-90-ideas.md`: 단원 16 "주황 블랙홀"(무엇을 고르나, 정지 방)·17 "격자 너머"(언제 들어가나, 방 안 달), 한 판 = 본 맵 1 → 방 → 본 맵 2, 엔진 = 한 씬 방은 먼 좌표·주황 블랙홀 링 보라·방 진입 고정·MAIN2 frame 0·아이템 MAIN2만·`tess_solution` + `WRONGk`·sim32, 81~90 표(포인트 셋·판단 구간·기믹 4), 80 보상 무효·약화·제거, T126 → a 엔진·b 시뮬, RULES 틀린 포인트 줄, 코드 변경 없음) — 2026-12-13
 - [x] T125. 90칸 + 선택 화면 🔍 (단원 16 "주황 블랙홀"·17 "격자 너머", 17페이지, 엔딩 = 90 뒤, stage80 보상 무효 1·약화 1·제거 1, 80 클리어 뒤 = 사람 규칙대로 단원 15 페이지(81 준비 중), 리플레이 1~80 + objects 그대로, FlowRunner ok=true) — 2026-12-13
-- [ ] T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍
+- [x] T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍 — 2026-12-13
 - [ ] T126b. 테서랙트 시뮬 (sim32 + 엔진 일치 + 틀린 포인트 격자 도구)
 - [ ] T127a~e. Stage 81~85 (단원 16, 85 = 마무리 + 피날레)
 - [ ] T128a~e. Stage 86~90 (단원 17, 90 = 마무리 + 피날레 → 엔딩)
@@ -198,15 +198,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** T125 90칸 — `GameState` SLOT_COUNT 90·UNITS 16·17·SLOT_NAMES 81~90 빈 이름(스테이지 넣을 때 채움, ③-18)·UNIT_REWARDS stage80, `StageSelect` 이름·별자리, FlowRunner 17페이지. `docs/tasks/T125-units1617.md`.
-- **사람 규칙(2026-12-13 `goto_stage_select`):** 클리어 뒤 선택 화면은 다음 칸이 **만들어져 있을 때만** 다음 칸 단원. FlowRunner도 이 규칙으로 기대값을 계산한다.
-- **다음:** T126a 테서랙트 엔진 — PLAN T126a 절 + 스펙 `docs/superpowers/specs/2026-12-13-stage81-90-ideas.md` 1·2·5절.
-- **T126a 핵심 결정(스펙 2절):** 방 = 본 맵 바깥 먼 좌표(중력 합산 무변경) · 주황 블랙홀 = 블랙홀 등급·링 보라 · 방 진입 고정 자리·속도(프레임 이어짐) · MAIN2 = frame 0 + 연료 다시 가득 + 준비 단계 · 아이템 MAIN2만 · 리플레이 `tess_solution` + 기존 해법, `WRONGk` 줄.
-- **구조 캡슐:** 81~90은 선택으로만(83·88), 보상에 기대는 칸 금지(보상은 사람이 다시 정함 — 코드 그대로).
-- **DONE + STOP:** 90 마감 QA(T129) 뒤 한 번. 85 끝엔 없음.
-- **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage9`(전체 1~80 + objects 약 4분, 백그라운드). `_tmp/`는 바퀴 끝에 지움.
-- **화면 찍기:** 스테이지 = `_tmp/shot.gd`(노드 ALWAYS, 스테이지 PAUSABLE 자식, `replay_mode`, 목표 frame에서 pause → 10 process_frame + `frame_post_draw` → `save_png`). 선택 화면 = `StageSelect.tscn`을 자식으로 넣고 `set_page(p)`. `project_run(custom, autosave=false)`.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `Get-CimInstance Win32_Process`로 확인(에디터 `-e` 프로세스는 건드리지 않음). CRLF 파일은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **이번(2026-12-13):** T126a 테서랙트 엔진 — `StageBase` 층 MAIN1/ROOM/MAIN2(`TesseractRoom` 자식이 있을 때만), `BlackHole_Orange`(OrangeHole), `TesseractPoint`·`TessOutline`, HUD 층 표시, ReplayRunner `WRONGk`·`wrong_fails`·OBJ `point`/`force_point`/`tess`. 규약 = ARCHITECTURE "테서랙트(T126a)" 줄, 결과 = `docs/tasks/T126a-tesseract-engine.md`.
+- **다음:** T126b — `sim32` = sim31 + 여러 Goal(포인트 번호) + 주황 블랙홀 코어 = 방 진입(결과 15 `TESS` 또는 방까지 한 run: 코어에 닿으면 자리·속도를 `entry_pos/vel`(+방 좌표)로 바꾸고 계속, 포인트 = 여러 Goal). 엔진 판정 식: 코어 = 적분·접촉 뒤 우주선 중심 거리 < `hitbox(24)` = 20.4, 포인트 = 중심 거리 < 44, 넘어간 프레임은 능력·위험 없음. 일치 대상 = `T126a_Tess` OBJ 7줄(엔진 프레임: 코어 254, P0 WIN 179 등).
+- **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = 인자[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- objects`(OBJ만 약 1분, 전체 약 4~5분은 백그라운드). `_tmp/`는 바퀴 끝에 지움.
+- **새 SVG는 디스크에 쓴 뒤 `filesystem_manage(write_text)`로 import 시켜야 헤드리스 preload가 된다**(T126a: import 전엔 StageBase 파싱 실패).
+- **스테이지(T127a~) 메모:** 방 포인트는 y ≥ 80(층 표시 줄), 방 밀기 입력은 코어 frame부터, 웜홀 짝 요소는 `element` 하나라 아직 안 됨(85 전에 늘림), 큰 맵 `StageCamera.set_bounds`는 미검증.
+- **구조 캡슐:** 81~90은 선택으로만(83·88), 보상에 기대는 칸 금지. **DONE + STOP:** 90 마감 QA(T129) 뒤 한 번.
+- **화면 찍기:** `_tmp/shot.gd`(노드 ALWAYS, 스테이지 PAUSABLE 자식, `replay_mode`, 조건 프레임에서 `paused` → 10 process_frame + `frame_post_draw` → `save_png`), `project_run(custom, autosave=false)`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `Get-CimInstance Win32_Process`로 확인(에디터 `-e` 프로세스는 건드리지 않음). Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
@@ -223,6 +222,8 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T126a] 테서랙트 층 전환에 페이드 없음(방 진입·본 맵 2 시작이 한 프레임에 바뀜) — T127a 화면에서 필요하면 보이기 전용 페이드.
+- [T126a] 웜홀 짝 오렌지 요소: `TesseractPoint.element`가 노드 하나 → 85 전에 여러 노드(`elements` 배열)로.
 - [T121] 선택 화면 단원 15에서 77→78 연결선이 "내리기 전에 민다" 이름 글자를 가로지름 — T117 66→67에 이어 **두 번째**(같은 지적 두 번). 칸 이름을 피해 선을 긋거나 이름 배경을 까는 고침을 다음 UI 태스크에서(그림만, 사람 결정 없이 추천: 이름 뒤 반투명 배경).
 - [T122c] 단원 11(51~55)·16(76~80)은 인공위성 1칸뿐(54 고리 끝·58 렌즈·78 설치탄 폭풍 자리·79 중력건 포대 옆·51 블루 빔 — 깨끗한 궤도 없음). 66(주변 이긴 판 6)·71(15)·64(25)는 손실 추정이 거침. 68·71 위성 궤도가 포대 조준선(점선)을 가로지름(그림만). T121 사람 확인 목록에 "조준선 위를 지나는 위성이 헷갈리는지".
 - [T122b] 34(주변 이긴 판 15)·28(28)은 손실 추정이 거침. 28 망원경 궤도 일부가 안개 속을 지남(해법 여유 52px) — T121 사람 확인 목록에 "안개 속 위성이 불공정해 보이는지".
