@@ -149,6 +149,17 @@ const TANKER_PERIOD_F := 300
 const CAPSULE_SPEED := 180.0
 const CAPSULE_HIT := 24.0
 const CAPSULE_RATIO := 0.25
+## T118a 중력건(kind GRAVGUN): 봉인탄과 같은 탄(우주선에 무해), 사거리 끝(행성 표면)에서 사라진 나이부터 GUN_F 프레임 동안
+## 목표 행성 중력 × GUN_UP(빨강) 또는 GUN_DOWN(파랑). 아이템 배율과 곱. period ≥ GUN_F. 시뮬 sim30.
+const GUN_F := 180
+const GUN_UP := 1.5
+const GUN_DOWN := 0.5
+## T118a 구조 캡슐: RESCUE_DRIFT px/s로 곧게 표류(중력 아님), drift_len을 다 가면 잃음. 프레임 시작 위치와 중심 거리 < RESCUE_HIT면 끌기 시작,
+## 끄는 동안 추진 가속 × RESCUE_THRUST, 그림은 우주선 뒤 RESCUE_TOW px. 구조 보상(다음 칸): 레이저 발사 번호 % 3 == 2 막음, 봉인·빙결 ÷ 2.
+const RESCUE_DRIFT := 12.0
+const RESCUE_HIT := 22.0
+const RESCUE_THRUST := 0.75
+const RESCUE_TOW := 24.0
 
 ## 피날레 구간(T85, 보이기 전용 자동 비행 — 시뮬에 없음). 진입 = 우주선 중심 거리 < FinaleZone.radius.
 ## 진입 속력에서 FINALE_SPEED까지 FINALE_ACCEL로 올리며 경로를 따라 Goal로, 도착 뒤 FINALE_HOLD 프레임 섬광 → 결과 패널.

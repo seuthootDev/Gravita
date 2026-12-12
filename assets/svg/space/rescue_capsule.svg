@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- gravita: rescue_capsule, 48x48, 원점=중심, 몸체 반경 약 14(잡는 원 22). 둥근 구명 캡슐 + 큰 둥근 창 안의 작은 초록 생명체(눈 둘). 표류 길·"!" 말풍선·끄는 줄은 코드(RescueCapsule._draw) -->
+<defs>
+<radialGradient id="h" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#E2E8F0"/><stop offset="1" stop-color="#9AA6B8"/></radialGradient>
+<radialGradient id="w" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#2A5578"/><stop offset="1" stop-color="#0E1C33"/></radialGradient>
+</defs>
+<circle cx="24" cy="24" r="16" fill="#FFB347" fill-opacity="0.18"/>
+<path d="M24 6 L27 9 L21 9 Z" fill="#FF8A3D"/>
+<circle cx="24" cy="24" r="14" fill="url(#h)" stroke="#FF8A3D" stroke-width="2.2"/>
+<path d="M11 21 L37 21" stroke="#FF8A3D" stroke-width="1.6" stroke-opacity="0.7"/>
+<circle cx="24" cy="25.5" r="8.2" fill="url(#w)" stroke="#F5FBFF" stroke-width="1.6"/>
+<ellipse cx="24" cy="29.5" rx="4.6" ry="3.4" fill="#7CF08E"/>
+<circle cx="24" cy="25.6" r="3.9" fill="#7CF08E"/>
+<circle cx="22.4" cy="25.2" r="1.25" fill="#0B1020"/>
+<circle cx="25.6" cy="25.2" r="1.25" fill="#0B1020"/>
+<circle cx="22.8" cy="24.8" r="0.4" fill="#FFFFFF"/>
+<circle cx="26" cy="24.8" r="0.4" fill="#FFFFFF"/>
+<path d="M21.6 22.2 L20.6 20.4 M26.4 22.2 L27.4 20.4" stroke="#7CF08E" stroke-width="1" stroke-linecap="round"/>
+<path d="M19 21.5 Q21 19.6 23.5 19.4" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</svg>

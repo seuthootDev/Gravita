@@ -121,6 +121,16 @@ var freeze_until := -1
 var freeze_hits := 0
 var frozen_frames := 0
 var capsule_hits := 0
+## T118a 구조 캡슐: 끄는 캡슐(없으면 null), 잡은 프레임, 끄는 채 WIN했는가. 시뮬 sim30 tow_f·resc.
+var towing: Node2D = null
+var tow_frame := -1
+var rescued := false
+## T118a 구조 보상: 앞 스테이지를 구조했으면 아군이 레이저 셋째 발을 막고 봉인·빙결을 절반으로(GameState.prev_rescued, 리플레이는 테스트가 켬).
+var ally_help := false
+## T118a 중력건 효과 중 평소 중력 프레임 수(테스트용, 시뮬 sim30 gun_f). _guns = 중력건 포대.
+var gun_frames := 0
+var _guns: Array = []
+const RESCUE_GROUP := "rescue_capsule"
 ## T91: 마그네타 영역 안 프레임 수(마그네타마다 셈, 시뮬 sim20 mgr_f, 테스트용).
 var mgr_frames := 0
 ## 출발 뒤 서리·열 상쇄(T96j) 프레임 수(테스트용. 시뮬 sim25 `steam_f`).
@@ -158,6 +168,10 @@ func _ready() -> void:
 	ship.hold()
 	if not GameState.replay_mode and stage_id != "":
 		items = GameState.armed_items(stage_id)
+		ally_help = GameState.prev_rescued(stage_id)
+	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
+		if t.is_gun():
+			_guns.append(t)
 	_rebuild_item_mult()
 	_apply_ship_items()
 	_heat_on = has_heat_planet()
@@ -233,6 +247,7 @@ func _physics_process(_delta: float) -> void:
 			_apply_tgf(frame_pos)
 		# T110a 봉인탄: 같은 자리(프레임 시작 위치), 길 위에서도 맞는다. 잠김은 TGF와 같은 변수·그림.
 		_apply_shells(frame_pos)
+		_apply_rescue(frame_pos)
 		if frame < tgf_lock_until:
 			tgf_locked_frames += 1
 			thrust = false
@@ -250,8 +265,13 @@ func _physics_process(_delta: float) -> void:
 			ship.ride_step(DT, thrust, frame)
 		else:
 			var a := Vector2.ZERO
+			var gun_on := false
 			for g in get_tree().get_nodes_in_group(Gravity.GROUP):
-				a += g.get_gravity_accel(ship.global_position) * float(_item_mult.get(g, 1.0))
+				var gm := _gun_mult(g)
+				gun_on = gun_on or gm != 1.0
+				a += g.get_gravity_accel(ship.global_position) * (float(_item_mult.get(g, 1.0)) * gm)
+			if gun_on:
+				gun_frames += 1
 			a += _wind_accel(ship.global_position)
 			a += _frb_accel(_frb_prev, ship.global_position)
 			ship.add_external_accel(a)
@@ -262,6 +282,8 @@ func _physics_process(_delta: float) -> void:
 			_frb_prev = frame_pos
 			if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 				game_over("MAP_OUT")
+			if towing:
+				towing.follow()
 			flight_trail.append(ship.global_position)
 			flight_burn.append(0)
 			_update_lens(launched)
@@ -292,6 +314,8 @@ func _physics_process(_delta: float) -> void:
 		peak_speed = maxf(peak_speed, ship.velocity.length())
 		if not world_bounds.grow(bounds_margin).has_point(ship.global_position):
 			game_over("MAP_OUT")
+		if towing:
+			towing.follow()
 		flight_trail.append(ship.global_position)
 		flight_burn.append(1 if thrust_spans.size() > 0 and thrust_spans[-1].y == frame + 1 else 0)
 	_update_lens(launched)
@@ -467,11 +491,35 @@ func _apply_shells(pos: Vector2) -> void:
 				_shield_last_in = frame
 				ship.show_shield(shield_state, frame, shield_break_frame)
 			elif t.is_freeze():
-				freeze_until = frame + BodyClass.FREEZE_F
+				freeze_until = frame + (BodyClass.FREEZE_F / 2 if ally_help else BodyClass.FREEZE_F)  # T118a 구조 보상 = 절반
 				freeze_hits += 1
 			else:
-				tgf_lock_until = frame + BodyClass.SEAL_LOCK_F
+				tgf_lock_until = frame + (BodyClass.SEAL_LOCK_F / 2 if ally_help else BodyClass.SEAL_LOCK_F)
 				seal_hits += 1
+
+
+## 구조 캡슐(T118a): 프레임 시작 위치(탄 판정 다음, 길 위·멈춘 프레임에도)가 표류 중인 캡슐에 닿으면 끌기 시작 → 추진 × RESCUE_THRUST.
+## 한 번에 하나만 끈다. 시뮬 sim30과 같은 식.
+func _apply_rescue(pos: Vector2) -> void:
+	if towing != null:
+		return
+	for c in get_tree().get_nodes_in_group(RESCUE_GROUP):
+		if c.pick_hits(pos, frame):
+			towing = c
+			tow_frame = frame
+			c.start_tow(ship)
+			ship.tow_mult = BodyClass.RESCUE_THRUST
+			return
+
+
+## 중력건(T118a) 배율: 이 중력원을 노리는 건들의 곱(피날레 중엔 1). 아이템 배율과 곱한다.
+func _gun_mult(g: Node) -> float:
+	if _guns.is_empty() or finale_active:
+		return 1.0
+	var m := 1.0
+	for t in _guns:
+		m *= t.gun_mult(g, frame)
+	return m
 
 
 ## 전파 돌풍(T76a): 이번 프레임에 파면이 지난 FRB 행성마다 바깥쪽 FRB_PUSH를 가속(÷DT)으로 바꿔 더한다 → 적분에서
@@ -701,6 +749,7 @@ func win() -> void:
 		return
 	_mark_finale_end(true)
 	_finish()
+	_record_rescue()
 	var ratio := fuel_ratio()
 	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
 	GameState.record_clear(stage_id, star_collected, ratio)
@@ -708,6 +757,13 @@ func win() -> void:
 
 
 ## 플레이 기록(T38): 떠날 때(R·Esc·다음·선택)와 창을 닫을 때 머문 시간을 넘긴다.
+## 구조(T118a) = 캡슐을 끄는 채 WIN(경로 모드 피날레 진입 포함). 저장은 GameState(리플레이·테스트 씬 제외).
+func _record_rescue() -> void:
+	if towing != null:
+		rescued = true
+		GameState.record_rescue(stage_id)
+
+
 func _exit_tree() -> void:
 	GameState.add_play_seconds(stage_id, _take_stay_seconds())
 
@@ -730,6 +786,7 @@ func _start_finale() -> void:
 	finale_active = true
 	ship.riding = null
 	_finale_result = [star_collected, fuel_ratio()]
+	_record_rescue()
 	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
 	GameState.record_clear(stage_id, star_collected, _finale_result[1])
 	_finale_speed = maxf(ship.velocity.length(), BodyClass.FINALE_MIN_SPEED)

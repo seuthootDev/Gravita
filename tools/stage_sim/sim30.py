@@ -1,0 +1,618 @@
+# T118a sim30 = sim29 + 구조 캡슐·중력건·구조 보상(엔진 RescueCapsule.gd, Turret.gd kind 4 GRAVGUN, StageBase.ally_help).
+#  lay['rescue'] = [dict(p, ang 도(표류 방향), speed(기본 12), len px)]: 자리 = p + 방향*speed*f*(1/60), speed*f*(1/60) >= len이면 잃음.
+#   프레임 시작 위치(탄 판정 다음, 길 위·멈춘 프레임에도)와 거리 < RESCUE_HIT(22)면 끌기 시작(tow_f = f) → 추진 가속 TH*0.75(길 위 속력 추진도).
+#   resc = 끄는 채 WIN. 한 번에 하나.
+#  turret kind 'gun'(up True = ×1.5 / False = ×0.5, target = planets 인덱스): 탄 = 봉인탄 식(우주선에 무해, 몸체 6 HAZARD), 사라지는 나이
+#   h = SHELL_WARN + (TU_BODY + 260*a*DT > reach인 첫 a), 효과 = (나이 − h) % period < GUN_F(180) 동안 목표 중력 × 배율(아이템과 곱).
+#   item 'ability_off' = 효과 없음. 피날레 진입 뒤(infin) 효과 없음. gun_f = 효과 중 평소 중력 프레임(멈춤·길 위 시작 프레임 제외).
+#  run(..., ally=True) = 구조 보상: 레이저 발사 번호((f + phase%period)//period) % 3 == 2 발 없음, 봉인 30·빙결 15.
+#  새 것이 없으면 sim29와 비트까지 같다(t118a.py eq). 출력 tow_f·resc·gun_f.
+#  아래는 sim29 머리말.
+# T110b sim29 = sim28 + 빙결탄(kind 'freeze')·아군 급유선(kind 'tanker', 엔진 Turret.gd kind 2·3). 탄 판정은 봉인탄과 같은 자리·식
+#  (프레임 시작 위치, 포대 목록 순서), 종류마다 속도·맞음 반경: 빙결 SHELL_SPEED·SHELL_HIT, 캡슐 CAP_SPEED(180)·CAP_HIT(24), 급유선 기본 period 300.
+#  빙결: 보호막 READY면 대신 깨짐, 아니면 fzu = f + FREEZE(30), frz_n += 1. 캡슐: 연료 = min(fuel0, fuel + fuel0*CAP_RATIO), cap_n += 1(보호막 무관).
+#  멈춘 프레임(f < fzu, frz_f 셈): 중력·바람·FRB·추진·연료·적분·길·피날레 진입·반사판·길 입구·정거장·능력 영역·열·구름을 건너뛴다.
+#  검사(위험물·Goal·맵 밖)·별·웜홀·TGF 잠김 시간은 그대로. 바람(wind_f)·블루(jet_f) 프레임은 멈춘 프레임에 세지 않는다.
+#  급유선: 몸체 검사 없음, item 무시(아이템 대상 아님). 새 종류가 없으면 sim28과 비트까지 같다(t110b.py eq). 출력 frz_n·frz_f·cap_n.
+#  아래는 sim28 머리말.
+# T110a sim28 = sim27 + 적 포대(레이저·추진 봉인탄, 엔진 Turret.gd). lay['turret'] = [dict(p, kind 'laser'|'shell', aim 도(0 = 오른쪽),
+#  reach px, period 프레임(기본 240), phase 초, item)]. 나이 g = (f + round(phase*60)) % period.
+#  레이저: TU_WARN(60) <= g < 60+TU_ON(30)이면 빔(축 거리 TU_BODY <= along < reach, |옆| < LASER_HALF_W, 우주선 중심) → 결과 15 LASER
+#   (적분 뒤 검사 줄, 엔진 frames = fr − 1, 보호막 막음). 포대 몸체: 선체 캡슐 축 거리 < TU_BODY*HB + HULL_R → 6 HAZARD(엔진 frames = fr − 1).
+#  봉인탄: g = SHELL_WARN(30)에 발사, 자리 = p + 방향*(TU_BODY + SHELL_SPEED*(g−30)*DT), 거리 <= reach 동안 산다. 프레임 시작 위치(TGF 자리)와
+#   중심 거리 < SHELL_HIT면 그 탄(번호 (f+sh)//period) 사라짐 + 잠김 lku = f + SEAL_LOCK(TGF 잠김과 같은 변수). 보호막 READY면 잠김 대신 깨짐.
+#   길 위에서도 맞는다. 출력 seal_n = 맞은 탄 수(보호막이 막은 것 제외).
+#  item 'ability_off' = 쏘지 않음(몸체는 그대로). 피날레 진입 뒤(infin) 쏘지 않음. 포대가 없으면 sim27과 비트까지 같다(t110a.py eq).
+#  아래는 sim27 머리말.
+# T96w sim27 = sim26 + 충전 정거장은 은하수 길 위에서도 닿으면 연료를 준다(엔진 ChargeStation `ride_contact` 그룹, 사람 질문 T96w).
+#  반사판·길 입구는 그대로 길 위에서 건너뜀. 정거장이 길 위 궤적에 닿지 않는 배치는 sim26과 비트까지 같다.
+#  아래는 sim26 머리말.
+# T96k sim26 = sim25 + 웜홀 끝점마다 판정 반경(lay['worm'][i]['r'], 기본 WH_R 22 = 엔진 CollisionShape2D 반경). 엔진: Stage 20 피날레 첫 입구가
+#  옛 Goal과 같은 반경 26(씬에서 CollisionShape2D 덮어씀)이라 옛 WIN 프레임에 바로 들어간다. 'r'이 없는 배치는 sim25와 비트까지 같다.
+#  아래는 sim25 머리말.
+# T96j sim25 = sim24 + 서리·열 상쇄(PLAN T96j): 우주선 중심이 서리 영역과 화염 열 영역 안에 동시에 있으면 둘 다 효과 없음 —
+#  서리 감속 없음(frost_f도 안 셈), 열 rate 0(오르지도 식지도 않음, 요정 부채꼴 안이어도). 출력 steam_f = 상쇄 프레임(출발 뒤, 엔진 steam_frames).
+#  붉은 요정은 상쇄 대상이 아니다(급유 그대로). 얼음·화염 영역이 겹치지 않는 배치는 sim24와 비트까지 같다(t96j.py eq).
+#  아래는 sim24 머리말.
+# T96g sim24 = sim23 + 피날레 규칙 바꿈(사람 결정 2026-12-10): 피날레(lay['fin']) 진입 뒤에도 평소 프레임 그대로 —
+#  추진·TGF 잠김·열·SGR·충돌·맵 밖·별·카운터 모두 평소대로, 승리는 Goal(lay['G'], 판정 GR)에 닿을 때만. 진입이 바꾸는 것은
+#  속도 상한(fin['vmax'], 은하수 길 위 포함)뿐. 출력 fin_f = 진입 프레임 + 1(엔진 _finale_enter_frame + 1), fin_age = 끝(결과) 프레임 − 진입 프레임.
+#  fin['G']·fin['maxf']는 읽지 않는다(Goal은 lay['G']). 피날레가 없는 배치는 sim23과 비트까지 같다(t96g.py eq).
+#  아래는 sim23 머리말(커널 구조는 같음).
+#  T106 sim23 = sim22를 numba로 가속(결과는 sim22와 비트까지 같다 — t106.py가 검사). 인자·출력 dict는 sim22.run과 같다.
+#  sim22는 원소 n개를 numpy 배열로 한 프레임씩 돈다(파이썬 부담). sim23은 원소 하나를 스칼라로 끝까지 도는 커널을 prange로 병렬.
+#  배치 해석(표·폴리라인·각도 cos/sin·round(phase*60))과 프레임에만 의존하는 값(소행성·폭풍 자리, 코로나 반경, 펄서 켜짐)은
+#  파이썬에서 sim22와 같은 코드로 미리 계산한다. 커널은 sim22 프레임 안 순서·식(덧셈 순서 포함)을 그대로 옮긴 것이다.
+#  규칙: 시뮬 규칙을 바꾸려면 sim24를 만들고 sim22 쪽 설명을 따른다(이 파일의 식은 sim22와 1:1).
+#  lag != 0(웜홀 지연)은 sim22로 넘긴다. 스레드 수: 기본 4(2026-12-10 사람 결정: 8스레드에서 과열 전원 꺼짐 두 번), 환경변수 NUMBA_NUM_THREADS 또는 run(..., threads=k).
+#  바꿔 끼울 수 있는 상수(호출마다 모듈 값을 읽음): KF·KN 목록(SGR_STEP·MGR_* 등). 그 밖의 상수(PLANET·DT 등)는 컴파일 때 고정.
+#  첫 import 뒤 첫 호출은 컴파일(캐시 __pycache__, 다음부터 ~1초 안).
+import math
+import numpy as np
+import numba
+from numba import njit, prange
+import sim22
+from sim22 import (PLANET, BH, DT, TH, REACH, HULL_R, AST_R, HB, ast_xy, WH_R, PULSAR, FROST_MARGIN, ICE_DRAG, HEAT_MARGIN,
+                   HEAT_RATE, HEAT_COOL, MAG_MARGIN, MAG_TURN, CH_R, CH_RATIO, pulsar_on, MULT, FUEL_BOOST, SHIELD_GRACE,
+                   SHIELD_CODES, MGR_MARGIN, MGR_TURN, SGR_PERIOD, SGR_STEP, SGR_HALF_W, SUN, GATE_R, WIND_ACCEL, WIND_MARGIN,
+                   WIND_OUTER, FRB_PERIOD, FRB_STEP, FRB_PUSH, JET_HALF_W, JET_PERIOD, BLUE_ACCEL, BLUE_REACH, GIANT_ON,
+                   TGF_MARGIN, TGF_FLASH, TGF_LOCK, FIN_REACH, SPRITE_MARGIN, SPRITE_HALF, SPRITE_FUEL, SPRITE_HEAT,
+                   corona_r, rail_poly, storm_xy)
+SHIELD_CODES = tuple(SHIELD_CODES) + (15,)
+TU_BODY = 18.0; TU_WARN = 60; TU_ON = 30; LASER_HALF_W = 10.0; SHELL_WARN = 30; SHELL_SPEED = 260.0; SHELL_HIT = 14.0; SEAL_LOCK = 60
+FREEZE = 30; CAP_SPEED = 180.0; CAP_HIT = 24.0; CAP_RATIO = 0.25; TANKER_PERIOD = 300
+GUN_F = 180; GUN_UP = 1.5; GUN_DOWN = 0.5; RESCUE_SPEED = 12.0; RESCUE_HIT = 22.0; RESCUE_THRUST = 0.75
+from sim9 import HULL_HALF, HULL_OFF
+from sim12 import REF_HALF, REF_DAMP
+
+# sim22 식과 같은 순서로 미리 계산한 상수
+THDT = TH*DT
+THT = TH*RESCUE_THRUST; THTDT = THT*DT
+import os
+if 'NUMBA_NUM_THREADS' not in os.environ: numba.set_num_threads(min(4, numba.config.NUMBA_NUM_THREADS))
+ICE_K = 1 - ICE_DRAG*DT
+R_FIRE = HEAT_RATE*DT; R_SPR = HEAT_RATE*SPRITE_HEAT*DT; R_COOL = -HEAT_COOL*DT
+SPR_FUEL = SPRITE_FUEL*DT
+STAR_R = 16+REACH
+CONTACT = HULL_R + REF_HALF
+TWO_PI = 2*np.pi
+AB_ICE, AB_FIRE, AB_SKIP, AB_MGR, AB_SPRITE, AB_MAG = 0, 1, 2, 3, 4, 5
+J_BLUE, J_GIANT, J_TGF = 0, 1, 2
+KF = ['MGR_MARGIN', 'MGR_TURN', 'SGR_STEP', 'SGR_HALF_W', 'MAG_MARGIN', 'MAG_TURN', 'FROST_MARGIN', 'HEAT_MARGIN', 'WIND_ACCEL', 'WIND_MARGIN', 'WIND_OUTER', 'FRB_STEP', 'FRB_PUSH', 'JET_HALF_W', 'BLUE_ACCEL', 'BLUE_REACH', 'TGF_MARGIN', 'FIN_REACH', 'SPRITE_MARGIN', 'SPRITE_HALF', 'GATE_R', 'CH_R', 'CH_RATIO', 'ICE_K', 'R_FIRE', 'R_SPR', 'R_COOL', 'SPR_FUEL']  # 호출마다 모듈 값을 읽어 커널에 넘기는 실수 상수
+KN = ['SGR_PERIOD', 'FRB_PERIOD', 'JET_PERIOD', 'GIANT_ON', 'TGF_FLASH', 'TGF_LOCK', 'SHIELD_GRACE']  # 정수 상수
+
+
+@njit(cache=True, inline='always')
+def _seg(x, y, cx, cy, px, py):
+    ox = x + cx*HULL_OFF; oy = y + cy*HULL_OFF
+    t = min(max((px-ox)*cx + (py-oy)*cy, -HULL_HALF), HULL_HALF)
+    return math.hypot(px-(ox+cx*t), py-(oy+cy*t))
+
+
+@njit(cache=True, parallel=True)
+def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
+          ship, v0, rot0, fuel0, vmax, wb, mg,
+          BBf, PUf, pon, WBf, VENf, JETf, FRBf, MGRf, ABf, GEOf, CLf, RFf, CHf, Wf, SUf, crad, astp, ST_r, stp,
+          rpts, roff, rcum, rinfo, star, has_star, goal, goal_r, has_goal, FINf, has_fin, TUf,
+          GM, has_gun, rcp, ralive, ally,
+          has_fire, shield, frb_once, grav, pulsar_flag, chk_code, chk_sh, K, KI,
+          res, fr, fuel_o, got, peak, warped, bounces, charge_f, bounce_f, heat_o, peak_heat, frost_f, mag_f, cloud_f,
+          shield_f, sprite_f, board_f, exit_f, geo_f, wind_f, frb_n, frb_f, jet_f, lock_f, mgr_f, steam_f, fin_f, fin_age, seal_n, frz_n, frz_f, cap_n, tow_f, resc, gun_f, done, tr):
+    n = A.shape[0]
+    k_mgr_margin = K[0]; k_mgr_turn = K[1]; k_sgr_step = K[2]; k_sgr_half_w = K[3]; k_mag_margin = K[4]; k_mag_turn = K[5]; k_frost_margin = K[6]; k_heat_margin = K[7]; k_wind_accel = K[8]; k_wind_margin = K[9]; k_wind_outer = K[10]; k_frb_step = K[11]; k_frb_push = K[12]; k_jet_half_w = K[13]; k_blue_accel = K[14]; k_blue_reach = K[15]; k_tgf_margin = K[16]; k_fin_reach = K[17]; k_sprite_margin = K[18]; k_sprite_half = K[19]; k_gate_r = K[20]; k_ch_r = K[21]; k_ch_ratio = K[22]; k_ice_k = K[23]; k_r_fire = K[24]; k_r_spr = K[25]; k_r_cool = K[26]; k_spr_fuel = K[27]
+    k_sgr_period = KI[0]; k_frb_period = KI[1]; k_jet_period = KI[2]; k_giant_on = KI[3]; k_tgf_flash = KI[4]; k_tgf_lock = KI[5]; k_shield_grace = KI[6]
+    start = max(L, 0)
+    nBB = BBf.shape[0]; nPU = PUf.shape[0]; nWB = WBf.shape[0]; nVEN = VENf.shape[0]; nJ = JETf.shape[0]
+    nF = FRBf.shape[0]; nM = MGRf.shape[0]; nAB = ABf.shape[0]; nG = GEOf.shape[0]; nCL = CLf.shape[0]
+    nRF = RFf.shape[0]; nCH = CHf.shape[0]; nW = Wf.shape[0]; nSU = SUf.shape[0]; nAS = astp.shape[0]; nST = stp.shape[0]
+    nRL = rinfo.shape[0]; nchk = chk_code.shape[0]; nTU = TUf.shape[0]; nR = rcp.shape[0]
+    for e in prange(n):
+        x = ship[0]; y = ship[1]; vx = 0.0; vy = 0.0; rot = rot0; fuel = fuel0
+        r_ = 0; f_r = 0; g_ = False; pk = 0.0; wp = 0; bo = 0; chf = -1; bof = -1
+        ht = 0.0; pht = 0.0; frf = 0; mgf = 0; stf = 0; clf = 0; shf = -1; spf = 0; bdf = -1; exf = -1
+        gef = 0; maf = 0; wif = 0; fbn = 0; fbf = -1; jtf = 0; lkf = 0; lku = -1; mrf = 0
+        finf = -1; fine = -1; fina = -1; infin = False; sln = 0
+        fzu = -1; fzn = 0; fzf = 0; cpn = 0
+        tow = False; twf = -1; gnf = 0
+        tu_last = np.full(nTU, -10**9, np.int64)
+        ride = -1; rs = 0.0; rsp = 0.0
+        rused = np.zeros(nRL, np.bool_); cool = np.zeros(nW, np.int64); charged = np.zeros(nCH, np.bool_)
+        frb_last = np.full(nF, -10**9, np.int64); prev_ov = np.zeros(nchk, np.bool_); cv = np.zeros(nchk, np.bool_)
+        prx = x; pry = y; inS = False
+        sh = 0 if shield else 2
+        last_in = -10**9
+        dn = maxf - 1
+        for f in range(start, maxf):
+            if f == start:
+                vx = v0[0]; vy = v0[1]
+            ax = 0.0; ay = 0.0
+            ride0 = ride; gon = False
+            if grav:
+                for j in range(nBB):
+                    m = BBf[j, 7]
+                    if has_gun and (not infin):
+                        gm = GM[j, f]
+                        if gm != 1.0:
+                            gon = True; m = m*gm
+                    if m != 0.0:
+                        dx = BBf[j, 0] - x; dy = BBf[j, 1] - y; raw = math.hypot(dx, dy)
+                        d = max(raw, BBf[j, 5])
+                        k = 0.0 if ((raw > BBf[j, 3]) or (raw <= 1e-4)) else BBf[j, 4]/(d*d)/max(raw, 1e-9)
+                        ax += dx*k*m; ay += dy*k*m
+                for j in range(nPU):
+                    m = PUf[j, 2]
+                    if pulsar_flag and pon[j, f] and m != 0.0:
+                        dx = PUf[j, 0] - x; dy = PUf[j, 1] - y; raw = math.hypot(dx, dy)
+                        d = max(raw, PULSAR[3])
+                        k = 0.0 if ((raw > PULSAR[1]) or (raw <= 1e-4)) else PULSAR[2]/(d*d)/max(raw, 1e-9)
+                        ax += dx*k*m; ay += dy*k*m
+            whit = False; hitj = False
+            if nWB > 0 or nVEN > 0:
+                hit = False
+                for j in range(nWB):
+                    ca = WBf[j, 2]; sa = WBf[j, 3]; acc = WBf[j, 4]
+                    rx = x - WBf[j, 0]; ry = y - WBf[j, 1]; lx = rx*ca + ry*sa; ly = -rx*sa + ry*ca
+                    if (abs(lx) < WBf[j, 5]) and (abs(ly) < WBf[j, 6]):
+                        ax += ca*acc; ay += sa*acc; hit = True
+                for j in range(nVEN):
+                    rx = x - VENf[j, 0]; ry = y - VENf[j, 1]; d = math.hypot(rx, ry)
+                    if (d >= VENf[j, 2] + k_wind_margin) and (d < VENf[j, 3]*k_wind_outer):
+                        dd = max(d, 1e-9); spin = VENf[j, 4]
+                        ax += -ry/dd*spin*k_wind_accel; ay += rx/dd*spin*k_wind_accel; hit = True
+                whit = ride < 0 and hit
+            if nJ > 0:
+                for j in range(nJ):
+                    tp = int(JETf[j, 0]); px = JETf[j, 1]; py = JETf[j, 2]; b = JETf[j, 3]; gr = JETf[j, 4]
+                    cd = JETf[j, 5]; sd = JETf[j, 6]; sh_ = int(JETf[j, 7])
+                    rx = x - px; ry = y - py
+                    if tp == J_BLUE:
+                        al = rx*cd + ry*sd; sd_ = -rx*sd + ry*cd
+                        if ride < 0 and (al >= b) and (al < gr*k_blue_reach) and (abs(sd_) < k_jet_half_w):
+                            ax += cd*k_blue_accel; ay += sd*k_blue_accel; hitj = True
+                    elif tp == J_TGF and (f + sh_) % k_jet_period < k_tgf_flash:
+                        if ride < 0 and (math.hypot(rx, ry) < b + k_tgf_margin):
+                            lku = f + k_tgf_lock
+            for j in range(nTU):  # T110a 봉인탄 / T110b 빙결탄·캡슐: 프레임 시작 위치, 잠김은 TGF와 같은 lku
+                if TUf[j, 7] != 0.0 and TUf[j, 7] != 4.0 and TUf[j, 8] == 1.0 and (not infin):
+                    g = f + int(TUf[j, 5]); per = int(TUf[j, 6]); age = g % per; a = age - SHELL_WARN
+                    if a >= 0:
+                        dd = TU_BODY + TUf[j, 9]*a*DT
+                        sid = g // per
+                        if dd <= TUf[j, 4] and tu_last[j] != sid:
+                            sx = TUf[j, 0] + TUf[j, 2]*dd; sy = TUf[j, 1] + TUf[j, 3]*dd
+                            if math.hypot(x-sx, y-sy) < TUf[j, 10]:
+                                tu_last[j] = sid
+                                if TUf[j, 7] == 3.0:
+                                    fuel = min(fuel0, fuel + fuel0*CAP_RATIO); cpn += 1
+                                elif sh == 0:
+                                    sh = 1; last_in = f; shf = f
+                                elif TUf[j, 7] == 2.0:
+                                    fzu = f + (FREEZE // 2 if ally else FREEZE); fzn += 1
+                                else:
+                                    lku = f + (SEAL_LOCK // 2 if ally else SEAL_LOCK); sln += 1
+            if not tow:  # T118a 구조 캡슐: 프레임 시작 위치
+                for j in range(nR):
+                    if ralive[j, f] and math.hypot(x-rcp[j, f, 0], y-rcp[j, f, 1]) < RESCUE_HIT:
+                        tow = True; twf = f
+                        break
+            locked = f < lku
+            if locked: lkf += 1
+            frz = f < fzu
+            if frz: fzf += 1
+            if whit and not frz: wif += 1
+            if hitj and not frz: jtf += 1
+            if gon and (not frz) and ride0 < 0: gnf += 1
+            if not frz:
+                for j in range(nF):
+                    px = FRBf[j, 0]; py = FRBf[j, 1]; b = FRBf[j, 2]; gr = FRBf[j, 3]; sh_ = int(FRBf[j, 4])
+                    g = f + sh_; wv = g // k_frb_period; k = g - wv*k_frb_period
+                    r_now = b + k*k_frb_step
+                    if r_now >= gr: continue
+                    r_prev = b + (k - 1)*k_frb_step
+                    rx = x - px; ry = y - py; d = math.hypot(rx, ry)
+                    z = (ride < 0) and (d <= r_now) and (math.hypot(prx - px, pry - py) > r_prev)
+                    if frb_once: z = z and (frb_last[j] != wv)
+                    if z:
+                        dd = max(d, 1e-9)
+                        ax += rx/dd*k_frb_push/DT; ay += ry/dd*k_frb_push/DT
+                        frb_last[j] = wv; fbn += 1
+                        if fbf < 0: fbf = f
+            prx = x; pry = y
+            if not frz:
+                on = (((f >= A[e]) and (f < B[e])) or ((f >= A2[e]) and (f < B2[e])) or (hasA3 and (f >= A3[e]) and (f < B3[e]))) \
+                    and (fuel > 0) and (not locked)
+                if on:
+                    fuel = max(0.0, fuel - DT)
+                    tht = THT if tow else TH
+                    ax = ax + math.cos(rot)*tht; ay = ay + math.sin(rot)*tht
+                nvx = vx + ax*DT; nvy = vy + ay*DT; sp = math.hypot(nvx, nvy)
+                vm = FINf[5] if (has_fin and infin) else vmax
+                if sp > vm:
+                    sc = vm/max(sp, 1e-9); nvx *= sc; nvy *= sc
+                if nvx*nvx+nvy*nvy > 1: rot = math.atan2(nvy, nvx)
+                vx = nvx; vy = nvy
+                x = x+vx*DT; y = y+vy*DT
+                wr = ride >= 0
+                if wr:
+                    j = ride
+                    if on: rsp = min(rsp + (THTDT if tow else THDT), vm)
+                    rs = rs + rsp*DT
+                    o0 = roff[j]; last = roff[j+1] - 1 - o0; Lr = rcum[roff[j+1]-1]
+                    s = min(rs, Lr)
+                    lo = 0; hi = last + 1  # searchsorted(cum, s, 'right')
+                    while lo < hi:
+                        mid = (lo + hi) >> 1
+                        if rcum[o0+mid] <= s: lo = mid + 1
+                        else: hi = mid
+                    i = min(max(lo, 1), last)
+                    sgx = rpts[o0+i, 0] - rpts[o0+i-1, 0]; sgy = rpts[o0+i, 1] - rpts[o0+i-1, 1]; sl = math.hypot(sgx, sgy)
+                    dx_ = sgx/max(sl, 1e-12); dy_ = sgy/max(sl, 1e-12)
+                    u = min(max((s - rcum[o0+i-1]) / max(rcum[o0+i] - rcum[o0+i-1], 1e-9), 0.0), 1.0)
+                    px_ = rpts[o0+i-1, 0] + sgx*u; py_ = rpts[o0+i-1, 1] + sgy*u
+                    ex = rs >= Lr
+                    if ex:
+                        px_ = rinfo[j, 0] + rinfo[j, 2]*(rs - Lr); py_ = rinfo[j, 1] + rinfo[j, 3]*(rs - Lr)
+                        dx_ = rinfo[j, 2]; dy_ = rinfo[j, 3]
+                    x = px_; y = py_; vx = dx_*rsp; vy = dy_*rsp
+                    rot = math.atan2(dy_, dx_)
+                    if ex:
+                        ride = -1; exf = f
+                ent = False
+                if has_fin:
+                    ent = (not infin) and (math.hypot(x-FINf[0], y-FINf[1]) < FINf[2])
+                    if ent:
+                        infin = True; finf = f+1; fine = f
+                nact = not wr
+                for j in range(nRF):
+                    cx = math.cos(rot); cy = math.sin(rot); ox = x + cx*HULL_OFF; oy = y + cy*HULL_OFF
+                    h0x = ox - cx*HULL_HALF; h0y = oy - cy*HULL_HALF; h1x = ox + cx*HULL_HALF; h1y = oy + cy*HULL_HALF
+                    q0x = RFf[j, 0]; q0y = RFf[j, 1]; q1x = RFf[j, 2]; q1y = RFf[j, 3]
+                    abx = q1x-q0x; aby = q1y-q0y; den = max(abx*abx+aby*aby, 1e-9)
+                    bd = np.inf; bhx = 0.0; bhy = 0.0; bpx = 0.0; bpy = 0.0
+                    for c in range(4):
+                        if c < 2:
+                            hx = h0x if c == 0 else h1x; hy = h0y if c == 0 else h1y
+                            t = min(max(((hx-q0x)*abx + (hy-q0y)*aby) / den, 0.0), 1.0)
+                            ppx = q0x+abx*t; ppy = q0y+aby*t
+                        else:
+                            qx = q0x if c == 2 else q1x; qy = q0y if c == 2 else q1y
+                            hbx = h1x-h0x; hby = h1y-h0y
+                            t = min(max(((qx-h0x)*hbx + (qy-h0y)*hby) / max(hbx*hbx+hby*hby, 1e-9), 0.0), 1.0)
+                            hx = h0x+hbx*t; hy = h0y+hby*t; ppx = qx; ppy = qy
+                        dd = math.hypot(hx-ppx, hy-ppy)
+                        if dd < bd:
+                            bd = dd; bhx = hx; bhy = hy; bpx = ppx; bpy = ppy
+                    bhx = 0 + bhx; bhy = 0 + bhy; bpx = 0 + bpx; bpy = 0 + bpy  # sim12 sum(np.where(...)) = 0 + 값
+                    nx = (bhx-bpx)/max(bd, 1e-9); ny = (bhy-bpy)/max(bd, 1e-9)
+                    vn = vx*nx + vy*ny
+                    if nact and (bd < CONTACT) and (bd > 1e-6) and (vn < 0):
+                        vx = (vx - 2*vn*nx)*REF_DAMP; vy = (vy - 2*vn*ny)*REF_DAMP
+                        x = x + nx*(CONTACT-bd); y = y + ny*(CONTACT-bd)
+                        if vx*vx+vy*vy > 1: rot = math.atan2(vy, vx)
+                        bo += 1
+                        if bof < 0: bof = f
+                for j in range(nRL):
+                    if nact and (not rused[j]) and (ride < 0):
+                        o0 = roff[j]
+                        if math.hypot(x-rpts[o0, 0], y-rpts[o0, 1]) < k_gate_r + REACH:
+                            rused[j] = True; ride = j; rs = 0.0
+                            rsp = math.hypot(vx, vy); bdf = f
+                            x = rpts[o0, 0]; y = rpts[o0, 1]
+                            vx = rinfo[j, 4]*rsp; vy = rinfo[j, 5]*rsp; rot = rinfo[j, 6]
+                for j in range(nCH):
+                    if (not charged[j]) and (math.hypot(x-CHf[j, 0], y-CHf[j, 1]) < k_ch_r + REACH):
+                        charged[j] = True; fuel = min(fuel0, fuel + fuel0*k_ch_ratio); chf = f
+                act2 = ride < 0
+                mv = ride < 0
+                stm = False
+                if nAB > 0 or nG > 0:
+                    inF = False; inM = False; turn = 0.0; mturn = 0.0; inH = False
+                    inS = False
+                    for j in range(nAB):
+                        tp = int(ABf[j, 0]); px = ABf[j, 1]; py = ABf[j, 2]; b = ABf[j, 3]; spin = ABf[j, 4]
+                        d = math.hypot(x-px, y-py)
+                        if tp == AB_ICE:
+                            if d < b + k_frost_margin: inF = True
+                        elif tp == AB_FIRE:
+                            if d < b + k_heat_margin: inH = True
+                        elif tp == AB_SKIP:
+                            pass
+                        elif tp == AB_MGR:
+                            if d < b + k_mgr_margin:
+                                inM = True; mturn += spin
+                                if act2: mgf += 1
+                        elif tp == AB_SPRITE:
+                            da = abs((math.atan2(y-py, x-px) - ABf[j, 6] + np.pi) % TWO_PI - np.pi)
+                            if (d >= b + k_sprite_margin) and (d < ABf[j, 5]) and (da <= k_sprite_half): inS = True
+                        else:
+                            if d < b + k_mag_margin:
+                                inM = True; turn += spin
+                    for j in range(nG):
+                        h = int(GEOf[j, 3]); gs = 1 if (f + SH[e] + int(GEOf[j, 4])) % (2*h) < h else -1
+                        if math.hypot(x-GEOf[j, 0], y-GEOf[j, 1]) < GEOf[j, 2]:
+                            inM = True; turn += gs
+                            if act2: gef += 1
+                    stm = inF and inH and mv  # T96j 상쇄(엔진: 출발 뒤 탄 프레임 밖에서만 _apply_abilities)
+                    if stm:
+                        inF = False
+                        if act2: stf += 1
+                    inF = inF and mv
+                    if inF and act2: frf += 1
+                    if inF:
+                        vx = vx*k_ice_k; vy = vy*k_ice_k
+                    inM = inM and act2
+                    if inM: maf += 1
+                    th = (turn*k_mag_turn + mturn*k_mgr_turn)*DT
+                    if mv and ((turn != 0) or (mturn != 0)):
+                        c_ = math.cos(th); s_ = math.sin(th)
+                        nvx = vx*c_ - vy*s_; nvy = vx*s_ + vy*c_
+                        vx = nvx; vy = nvy
+                        if vx*vx+vy*vy > 1: rot = math.atan2(vy, vx)
+                    inSm = inS and mv; inS = inS and act2
+                    if inS: spf += 1
+                    if inSm: fuel = min(fuel0, fuel + k_spr_fuel)
+                if has_fire:
+                    inH2 = False
+                    for j in range(nAB):
+                        if int(ABf[j, 0]) == AB_FIRE:
+                            if math.hypot(x-ABf[j, 1], y-ABf[j, 2]) < ABf[j, 3] + k_heat_margin: inH2 = True
+                    rate = 0.0 if stm else (k_r_fire if inH2 else (k_r_spr if inS else k_r_cool))
+                    if act2: ht = min(max(ht + rate, 0.0), 1.0)
+                    pht = max(pht, ht)
+                if nCL > 0:
+                    hid = False
+                    for j in range(nCL):
+                        if math.hypot(x-CLf[j, 0], y-CLf[j, 1]) < CLf[j, 2]: hid = True
+                    if act2 and hid: clf += 1
+            for j in range(nW):
+                cool[j] = max(0, cool[j] - 1)
+            pk = max(pk, math.hypot(vx, vy))
+            if has_star and (math.hypot(x-star[0], y-star[1]) < STAR_R): g_ = True
+            # 검사 — sim22 checks 순서
+            cx = math.cos(rot); cy = math.sin(rot)
+            ci = 0
+            cv[ci] = ht >= 1.0; ci += 1
+            for j in range(nSU):
+                cv[ci] = _seg(x, y, cx, cy, SUf[j, 0], SUf[j, 1]) < crad[j, f]; ci += 1
+            for j in range(nBB):
+                if BBf[j, 6] != 10:
+                    cv[ci] = _seg(x, y, cx, cy, BBf[j, 0], BBf[j, 1]) < BBf[j, 8]; ci += 1
+            for j in range(nJ):
+                if int(JETf[j, 0]) == J_GIANT:
+                    rx = x - JETf[j, 1]; ry = y - JETf[j, 2]; cd = JETf[j, 5]; sd = JETf[j, 6]
+                    al = rx*cd + ry*sd; sd_ = -rx*sd + ry*cd
+                    on_ = (f + int(JETf[j, 7])) % k_jet_period < k_giant_on
+                    cv[ci] = on_ and (al >= JETf[j, 3]) and (al < JETf[j, 4]) and (abs(sd_) < k_jet_half_w); ci += 1
+            for j in range(nM):
+                px = MGRf[j, 0]; py = MGRf[j, 1]
+                k = (f + int(MGRf[j, 4]) + SH[e]) % k_sgr_period; R1 = MGRf[j, 2] + k*k_sgr_step
+                s1 = math.hypot(x-px, y-py) - R1
+                hit = abs(s1) <= k_sgr_half_w
+                hit = hit or ((k >= 1) and ((math.hypot(prx-px, pry-py) - (R1 - k_sgr_step))*s1 < 0))
+                cv[ci] = hit and (R1 < MGRf[j, 3]); ci += 1
+            for j in range(nTU):  # T110a 포대 몸체(6) + 레이저 빔(15). T110b 급유선은 몸체 검사 없음. T118a 중력건 = 몸체만
+                if TUf[j, 7] != 3.0:
+                    cv[ci] = _seg(x, y, cx, cy, TUf[j, 0], TUf[j, 1]) < TU_BODY*HB + HULL_R; ci += 1
+                if TUf[j, 7] == 0.0:
+                    age = (f + int(TUf[j, 5])) % int(TUf[j, 6])
+                    rx = x - TUf[j, 0]; ry = y - TUf[j, 1]; al = rx*TUf[j, 2] + ry*TUf[j, 3]; sd_ = -rx*TUf[j, 3] + ry*TUf[j, 2]
+                    on_ = (TUf[j, 8] == 1.0) and (not infin) and (age >= TU_WARN) and (age < TU_WARN + TU_ON)
+                    if ally and ((f + int(TUf[j, 5])) // int(TUf[j, 6])) % 3 == 2: on_ = False
+                    cv[ci] = on_ and (al >= TU_BODY) and (al < TUf[j, 4]) and (abs(sd_) < LASER_HALF_W); ci += 1
+            for j in range(nPU):
+                cv[ci] = _seg(x, y, cx, cy, PUf[j, 0], PUf[j, 1]) < PULSAR[0]*HB + HULL_R; ci += 1
+            for j in range(nAS):
+                cv[ci] = _seg(x, y, cx, cy, astp[j, f, 0], astp[j, f, 1]) < AST_R + HULL_R; ci += 1
+            for j in range(nST):
+                cv[ci] = _seg(x, y, cx, cy, stp[j, f, 0], stp[j, f, 1]) < ST_r[j]; ci += 1
+            if has_goal:
+                cv[ci] = math.hypot(x-goal[0], y-goal[1]) < goal_r; ci += 1
+            inb = (x >= wb[0]-mg) and (x <= wb[0]+wb[2]+mg) and (y >= wb[1]-mg) and (y <= wb[1]+wb[3]+mg)
+            cv[ci] = not inb; ci += 1
+            a_ = True  # T96g: 피날레 안에서도 실패·Goal 판정
+            any_ov = False
+            for i in range(nchk):
+                c = cv[i]
+                if chk_sh[i]:
+                    ent2 = a_ and c and (not prev_ov[i]) and (r_ == 0)
+                    if ent2 and sh == 0:
+                        sh = 1; last_in = f; shf = f
+                    inv = (sh == 1) and (f - last_in <= k_shield_grace)
+                    hit = (a_ and c and (r_ == 0)) if sh == 2 else (ent2 and (not inv))
+                    prev_ov[i] = c; any_ov = any_ov or c
+                else:
+                    hit = a_ and c and (r_ == 0)
+                if hit:
+                    r_ = chk_code[i]; f_r = f+1
+            if sh == 1 and any_ov: last_in = f
+            if r_ != 0 and infin and fina < 0:
+                fina = f - fine
+            if r_ == 0:
+                for j in range(nW):
+                    if cool[j] <= 0 and (math.hypot(x-Wf[j, 0], y-Wf[j, 1]) < Wf[j, 7]+REACH):
+                        cool[int(Wf[j, 2])] = 78; wp += 1
+                        x = Wf[j, 5]+Wf[j, 3]; y = Wf[j, 6]+Wf[j, 4]
+            if trace:
+                t_ = f - start
+                tr[t_, 0, e] = x; tr[t_, 1, e] = y; tr[t_, 2, e] = vx; tr[t_, 3, e] = vy; tr[t_, 4, e] = fuel
+            if r_ != 0:
+                dn = f
+                break
+        if trace:
+            for t_ in range(dn + 1 - start, tr.shape[0]):
+                tr[t_, 0, e] = x; tr[t_, 1, e] = y; tr[t_, 2, e] = vx; tr[t_, 3, e] = vy; tr[t_, 4, e] = fuel
+        res[e] = r_; fr[e] = f_r; fuel_o[e] = fuel; got[e] = g_; peak[e] = pk; warped[e] = wp; bounces[e] = bo
+        charge_f[e] = chf; bounce_f[e] = bof; heat_o[e] = ht; peak_heat[e] = pht; frost_f[e] = frf; mag_f[e] = maf; mgr_f[e] = mgf; steam_f[e] = stf
+        cloud_f[e] = clf; shield_f[e] = shf; sprite_f[e] = spf; board_f[e] = bdf; exit_f[e] = exf; geo_f[e] = gef
+        wind_f[e] = wif; frb_n[e] = fbn; frb_f[e] = fbf; jet_f[e] = jtf; lock_f[e] = lkf; fin_f[e] = finf; fin_age[e] = fina; seal_n[e] = sln
+        frz_n[e] = fzn; frz_f[e] = fzf; cap_n[e] = cpn
+        tow_f[e] = twf; resc[e] = tow and r_ == 1; gun_f[e] = gnf
+        done[e] = dn
+
+
+def _arr(rows, k):
+    return np.array(rows, dtype=np.float64).reshape(-1, k) if rows else np.zeros((0, k))
+
+
+def _vec(v, n, default=0):
+    if v is None: v = default
+    return np.ascontiguousarray(np.broadcast_to(np.atleast_1d(np.asarray(v)), (n,)).astype(np.float64))
+
+
+def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag=0, worm_on=True,
+        pulsar_on_flag=True, refl_on=True, charger_on=True, ability_on=True, ship_items=(), A3=None, B3=None, rail_on=True, geo_on=True,
+        wind_on=True, frb_once=True, jet_on=True, shift=None, threads=None, ally=False):
+    if lag:
+        assert not lay.get('fin'), 'sim24: lag + 피날레는 sim22 폴백이 옛 피날레 규칙이라 막음'
+        assert not lay.get('turret'), 'sim29: lag 폴백(sim22)에는 포대가 없음'
+        assert not lay.get('rescue'), 'sim30: lag 폴백(sim22)에는 구조 캡슐이 없음'
+        return sim22.run(lay, A, B, L=L, A2=A2, B2=B2, grav=grav, maxf=maxf, trace=trace, lag=lag, worm_on=worm_on,
+                         pulsar_on_flag=pulsar_on_flag, refl_on=refl_on, charger_on=charger_on, ability_on=ability_on,
+                         ship_items=ship_items, A3=A3, B3=B3, rail_on=rail_on, geo_on=geo_on, wind_on=wind_on,
+                         frb_once=frb_once, jet_on=jet_on, shift=shift)
+    if threads: numba.set_num_threads(int(threads))
+    A = np.atleast_1d(np.asarray(A)); n = len(A)
+    Af = _vec(A, n); Bf = _vec(B, n)
+    A2f = _vec(A2, n) if A2 is not None else np.zeros(n); B2f = _vec(B2, n) if A2 is not None else np.zeros(n)
+    hasA3 = A3 is not None
+    A3f = _vec(A3, n) if hasA3 else np.zeros(n); B3f = _vec(B3, n) if hasA3 else np.zeros(n)
+    SH = np.zeros(n, np.int64) if shift is None else np.ascontiguousarray(np.broadcast_to(np.asarray(shift, int), (n,)).astype(np.int64))
+    maxf = int(maxf); L = int(L); nf = max(maxf, 1)
+    ship_items = set(ship_items) | set(lay.get('ship_items', ()))
+    if lay.get('fin') and lay['fin'].get('boosters'):
+        lay = dict(lay, planets=list(lay.get('planets', [])) + list(lay['fin']['boosters']))
+    planets = lay.get('planets', [])
+    vmax = float(lay.get('vmax', 410.0)); goal = lay.get('G'); star = lay.get('star')
+    BB = []
+    for p in planets:
+        b, r, s, md = PLANET[p['cls']]; BB.append((p['p'][0], p['p'][1], b, r, s, md, 2, MULT[p.get('item')], b*HB + HULL_R))
+    bh_item = lay.get('bh_item', [])
+    for i, h in enumerate(lay.get('bh', [])):
+        b, r, s, md = BH; BB.append((h[0], h[1], b, r, s, md, 5, MULT[bh_item[i] if i < len(bh_item) else None], b*HB + HULL_R))
+    SU = lay.get('sun', [])
+    for s_ in SU:
+        b, r, s, md = SUN; BB.append((s_['p'][0], s_['p'][1], b, r, s, md, 10, MULT[s_.get('item')], b*HB + HULL_R))
+    SUf = _arr([(s_['p'][0], s_['p'][1]) for s_ in SU], 2)
+    crad = np.array([[corona_r(s_, f) for f in range(nf)] for s_ in SU], np.float64).reshape(len(SU), nf)
+    ST = lay.get('storm', [])
+    stp = np.array([[storm_xy(s_, f) for f in range(nf)] for s_ in ST], np.float64).reshape(len(ST), nf, 2)
+    ST_r = np.array([s_['r']*HB + HULL_R for s_ in ST], np.float64)
+    W = lay.get('worm', []) if worm_on else []
+    Wf = _arr([(w['p'][0], w['p'][1], w['partner'], w['off'][0], w['off'][1], W[w['partner']]['p'][0], W[w['partner']]['p'][1], float(w.get('r', WH_R))) for w in W], 8)
+    PU = lay.get('pulsar', [])
+    PUf = _arr([(pu['p'][0], pu['p'][1], MULT[pu.get('item')]) for pu in PU], 3)
+    pon = np.array([[bool(pulsar_on(pu, f)) for f in range(nf)] for pu in PU], np.bool_).reshape(len(PU), nf)
+    RF = lay.get('refl', []) if refl_on else []
+    rows = []
+    for r in RF:
+        ux = np.cos(r['ang'])*r['len']/2; uy = np.sin(r['ang'])*r['len']/2
+        rows.append((r['p'][0]-ux, r['p'][1]-uy, r['p'][0]+ux, r['p'][1]+uy))
+    RFf = _arr(rows, 4)
+    CH = lay.get('charger', []) if charger_on else []
+    CHf = _arr([(c[0], c[1]) for c in CH], 2)
+    RL = [rail_poly(r['pts']) for r in lay.get('rail', [])] if rail_on else []
+    roff = np.zeros(len(RL)+1, np.int64); pts = []; cums = []; info = []
+    for j, (poly, cum) in enumerate(RL):
+        roff[j+1] = roff[j] + len(poly); pts.append(poly); cums.append(cum)
+        ed = poly[-1] - poly[-2]; ed = ed / np.hypot(*ed)
+        d0 = (poly[1] - poly[0]) / np.hypot(*(poly[1] - poly[0]))
+        info.append((poly[-1][0], poly[-1][1], ed[0], ed[1], d0[0], d0[1], np.arctan2(d0[1], d0[0])))
+    rpts = np.concatenate(pts).astype(np.float64) if pts else np.zeros((0, 2))
+    rcum = np.concatenate(cums).astype(np.float64) if cums else np.zeros(0)
+    rinfo = _arr(info, 7)
+    wb = np.asarray(lay.get('wb', (0, 0, 1152, 648)), np.float64); mg = float(lay.get('margin', 160))
+    fuel0 = float(lay['fuel']) * (FUEL_BOOST if 'fuel_boost' in ship_items else 1.0)
+    rot0 = float(np.arctan2(lay['v0'][1], lay['v0'][0]))
+    AB = [(p['p'][0], p['p'][1], PLANET[p['cls']][0], p['ab'], p.get('spin', 1), PLANET[p['cls']][1], np.radians(p.get('fan', 90))) for p in planets
+          if p.get('ab') and p.get('item') != 'ability_off'] if ability_on else []
+    tcode = {'ice': AB_ICE, 'fire': AB_FIRE, 'wind': AB_SKIP, 'frb': AB_SKIP, 'blue': AB_SKIP, 'giant': AB_SKIP, 'tgf': AB_SKIP,
+             'magnetar': AB_MGR, 'sprite': AB_SPRITE}
+    ABf = _arr([(tcode.get(ab, AB_MAG), px, py, b, spin, gr, fan) for (px, py, b, ab, spin, gr, fan) in AB], 7)
+    GEO = [g for g in lay.get('geo', []) if g.get('item') != 'ability_off'] if (ability_on and geo_on) else []
+    GEOf = _arr([(g['p'][0], g['p'][1], g['r'], int(round(g.get('flip', 3.0)*60)), int(round(g.get('phase', 0.0)*60))) for g in GEO], 5)
+    WB = [w for w in lay.get('wind', []) if w.get('item') != 'ability_off'] if (ability_on and wind_on) else []
+    rows = []
+    for w in WB:
+        a_ = np.radians(w.get('ang', 0.0)); rows.append((w['p'][0], w['p'][1], np.cos(a_), np.sin(a_), w.get('acc', WIND_ACCEL),
+                                                         w['size'][0]/2, w['size'][1]/2))
+    WBf = _arr(rows, 7)
+    VENf = _arr([(p['p'][0], p['p'][1], PLANET[p['cls']][0], PLANET[p['cls']][1], p.get('spin', 1)) for p in planets
+                 if p.get('ab') == 'wind' and p.get('item') != 'ability_off'] if (ability_on and wind_on) else [], 5)
+    FRBf = _arr([(p['p'][0], p['p'][1], PLANET[p['cls']][0], PLANET[p['cls']][1], int(round(p.get('phase', 0.0)*60))) for p in planets
+                 if p.get('ab') == 'frb' and p.get('item') != 'ability_off'] if (ability_on and wind_on) else [], 5)
+    jc = {'blue': J_BLUE, 'giant': J_GIANT, 'tgf': J_TGF}
+    JETf = _arr([(jc[p['ab']], p['p'][0], p['p'][1], PLANET[p['cls']][0], PLANET[p['cls']][1], np.cos(np.radians(p.get('dir', 0.0))),
+                  np.sin(np.radians(p.get('dir', 0.0))), int(round(p.get('phase', 0.0)*60))) for p in planets
+                 if p.get('ab') in ('blue', 'giant', 'tgf') and p.get('item') != 'ability_off'] if (ability_on and jet_on) else [], 8)
+    MGRf = _arr([(p['p'][0], p['p'][1], PLANET[p['cls']][0], PLANET[p['cls']][1], int(round(p.get('phase', 0.0)*60))) for p in planets
+                 if p.get('ab') == 'magnetar' and p.get('item') != 'ability_off'] if ability_on else [], 5)
+    CL = [c for c in lay.get('clouds', []) if c.get('item') != 'ability_off'] if ability_on else []
+    CLf = _arr([(c['p'][0], c['p'][1], c['r']) for c in CL], 3)
+    has_fire = bool(any(p.get('ab') in ('fire', 'sprite') and p.get('item') != 'ability_off' for p in planets) and ability_on)
+    AS = lay.get('ast', [])
+    astp = np.array([[ast_xy(a, f) for f in range(nf)] for a in AS], np.float64).reshape(len(AS), nf, 2)
+    FIN = lay.get('fin')
+    FINf = np.array([FIN['p'][0], FIN['p'][1], FIN['r'], 0.0, 0.0, FIN.get('vmax', 900.0), FIN.get('maxf', 600)], np.float64) \
+        if FIN else np.zeros(7)
+    TU = lay.get('turret', [])
+    rows = []
+    for t_ in TU:
+        kd = {'laser': 0.0, 'shell': 1.0, 'freeze': 2.0, 'tanker': 3.0, 'gun': 4.0}[t_['kind']]
+        a_ = np.radians(t_.get('aim', 0.0)); per = int(t_.get('period', TANKER_PERIOD if kd == 3.0 else 240))
+        spd = CAP_SPEED if kd == 3.0 else SHELL_SPEED; hr = CAP_HIT if kd == 3.0 else SHELL_HIT
+        if kd != 0.0: assert t_['reach'] - TU_BODY < spd*(per - SHELL_WARN)/60, 'sim29: 탄은 다음 탄 전에 사라져야 함'
+        act = 1.0 if (kd == 3.0 or (t_.get('item') != 'ability_off' and ability_on)) else 0.0
+        rows.append((t_['p'][0], t_['p'][1], np.cos(a_), np.sin(a_), float(t_['reach']), int(round(t_.get('phase', 0.0)*60)) % per, per, kd, act, spd, hr))
+    TUf = _arr(rows, 11)
+    # T118a 중력건: 몸체별 프레임 배율(목표 = planets 인덱스 = BB 행), 꺼진(ability_off) 건은 효과 없음
+    GM = np.ones((len(BB), nf), np.float64); has_gun = False
+    for t_, r_ in zip(TU, rows):
+        if t_['kind'] != 'gun' or r_[8] != 1.0: continue
+        per = int(r_[6]); assert per >= GUN_F, 'sim30: 중력건 period >= GUN_F'
+        a = 0
+        while TU_BODY + SHELL_SPEED*a*(1.0/60.0) <= float(t_['reach']): a += 1
+        h = SHELL_WARN + a; mul = GUN_UP if t_.get('up', True) else GUN_DOWN
+        for f in range(nf):
+            if ((f + int(r_[5])) % per - h) % per < GUN_F: GM[t_['target'], f] *= mul
+        has_gun = True
+    RS = lay.get('rescue', [])
+    rcp = np.zeros((len(RS), nf, 2)); ralive = np.zeros((len(RS), nf), np.bool_)
+    for i, r in enumerate(RS):
+        a_ = np.radians(r.get('ang', 90.0)); sp = float(r.get('speed', RESCUE_SPEED))
+        for f in range(nf):
+            d = sp*f*(1.0/60.0)
+            ralive[i, f] = d < float(r['len']); rcp[i, f, 0] = r['p'][0] + np.cos(a_)*d; rcp[i, f, 1] = r['p'][1] + np.sin(a_)*d
+    has_goal = goal is not None
+    goal_a = np.asarray(goal if goal is not None else (0, 0), np.float64); goal_r = float(lay.get('GR', 26+REACH))
+    star_a = np.asarray(star if star is not None else (0, 0), np.float64)
+    codes = [8] + [10]*len(SU) + [int(b_[6]) for b_ in BB if b_[6] != 10] + [11]*int((JETf[:, 0] == J_GIANT).sum()) + [14]*len(MGRf) \
+        + sum(([6, 15] if t_[7] == 0.0 else ([] if t_[7] == 3.0 else [6]) for t_ in rows), []) + [7]*len(PU) + [6]*len(AS) + [9]*len(ST) + ([1] if has_goal else []) + [4]
+    chk_code = np.array(codes, np.int64); chk_sh = np.array([c in SHIELD_CODES for c in codes], np.bool_)
+    g = globals()  # T106: 스크립트가 sim23.SGR_STEP 등을 바꾸면(sim22와 같이) 다음 호출에 반영
+    g.update(ICE_K=1 - g['ICE_DRAG']*DT, R_FIRE=g['HEAT_RATE']*DT, R_SPR=g['HEAT_RATE']*g['SPRITE_HEAT']*DT, R_COOL=-g['HEAT_COOL']*DT,
+             SPR_FUEL=g['SPRITE_FUEL']*DT)
+    K = np.array([g[k] for k in KF], np.float64); KI = np.array([g[k] for k in KN], np.int64)
+    I = lambda: np.zeros(n, int)
+    res, fr, warped, bounces, frost_f, mag_f, cloud_f, sprite_f, geo_f, wind_f, frb_n, jet_f, lock_f, mgr_f, steam_f, seal_n, frz_n, frz_f, cap_n, gun_f, done = (I() for _ in range(21))
+    tow_f = I() - 1; resc = np.zeros(n, bool)
+    charge_f, bounce_f, shield_f, board_f, exit_f, frb_f, fin_f, fin_age = (I() - 1 for _ in range(8))
+    fuel = np.zeros(n); peak = np.zeros(n); heat = np.zeros(n); peak_heat = np.zeros(n); got = np.zeros(n, bool)
+    start = max(L, 0); T = max(maxf - start, 0) if trace else 0
+    tr = np.zeros((T, 5, n if trace else 0))
+    if n:
+        _kern(Af, Bf, A2f, B2f, A3f, B3f, hasA3, SH, L, maxf, bool(trace),
+              np.asarray(lay['ship'], np.float64), np.asarray(lay['v0'], np.float64), rot0, fuel0, vmax, wb, mg,
+              _arr([b_[:9] for b_ in BB], 9), PUf, pon, WBf, VENf, JETf, FRBf, MGRf, ABf, GEOf, CLf, RFf, CHf, Wf, SUf, crad, astp, ST_r, stp,
+              rpts, roff, rcum, rinfo, star_a, star is not None, goal_a, goal_r, has_goal, FINf, bool(FIN), TUf,
+              GM, has_gun, rcp, ralive, bool(ally),
+              has_fire, 'shield' in ship_items, bool(frb_once), bool(grav), bool(pulsar_on_flag), chk_code, chk_sh, K, KI,
+              res, fr, fuel, got, peak, warped, bounces, charge_f, bounce_f, heat, peak_heat, frost_f, mag_f, cloud_f,
+              shield_f, sprite_f, board_f, exit_f, geo_f, wind_f, frb_n, frb_f, jet_f, lock_f, mgr_f, steam_f, fin_f, fin_age, seal_n, frz_n, frz_f, cap_n, tow_f, resc, gun_f, done, tr)
+    trl = []
+    if trace and n and start < maxf:
+        fend = maxf - 1 if (res == 0).any() else int(done.max())
+        trl = [tuple(tr[t, k].copy() for k in range(5)) for t in range(fend - start + 1)]
+    return dict(res=res, fr=fr, used=1-fuel/fuel0, fuel=fuel, got=got, peak=peak, tr=trl, warped=warped,
+                bounces=bounces, charge_f=charge_f, bounce_f=bounce_f, heat=heat, peak_heat=peak_heat, frost_f=frost_f,
+                mag_f=mag_f, cloud_f=cloud_f, shield_f=shield_f, sprite_f=sprite_f, board_f=board_f, exit_f=exit_f, geo_f=geo_f,
+                wind_f=wind_f, frb_n=frb_n, frb_f=frb_f, jet_f=jet_f, lock_f=lock_f, mgr_f=mgr_f, steam_f=steam_f, fin_f=fin_f, fin_age=fin_age, seal_n=seal_n, frz_n=frz_n, frz_f=frz_f, cap_n=cap_n, tow_f=tow_f, resc=resc, gun_f=gun_f)

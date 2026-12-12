@@ -329,6 +329,25 @@ func has_star(id: String) -> bool:
 	return bool(_cfg.get_value(sec(id), "star", false))
 
 
+## 구조 캡슐(T118a): 스테이지 id에서 한 번이라도 구조했는가(저장 키 `rescued`).
+func is_rescued(id: String) -> bool:
+	return bool(_cfg.get_value(sec(id), "rescued", false))
+
+
+## 바로 앞 스테이지(STAGES 순서)를 구조했는가 = 이 스테이지에서 아군이 돕는다(StageBase.ally_help).
+func prev_rescued(id: String) -> bool:
+	var i := stage_index(id)
+	return i > 0 and is_rescued(STAGES[i - 1].id)
+
+
+## 구조한 채 클리어(StageBase.win, record_clear 전에 부른다). 리플레이 모드·테스트 씬은 기록하지 않는다.
+func record_rescue(id: String) -> void:
+	if replay_mode or stage_index(id) < 0:
+		return
+	_cfg.set_value(sec(id), "rescued", true)
+	_cfg.save(SAVE_PATH)
+
+
 func get_best_fuel(id: String) -> float:
 	return float(_cfg.get_value(sec(id), "best_fuel", 0.0))
 

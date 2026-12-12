@@ -28,6 +28,8 @@ var _booster_base_scale := Vector2.ONE
 var riding: Node2D = null
 var ride_s := 0.0
 var ride_speed := 0.0
+## 구조 캡슐을 끄는 동안 추진 가속 배율(T118a, StageBase가 RESCUE_THRUST로 바꿈). 중력 가속은 그대로.
+var tow_mult := 1.0
 
 
 func _ready() -> void:
@@ -94,7 +96,7 @@ func sim_step(dt: float, thrust_requested: bool, frame: int) -> void:
 	var a := accel_external
 	accel_external = Vector2.ZERO
 	if thrusting:
-		a += Vector2.RIGHT.rotated(rotation) * thrust_accel
+		a += Vector2.RIGHT.rotated(rotation) * (thrust_accel * tow_mult)
 
 	velocity += a * dt
 	if velocity.length() > max_speed:
@@ -125,7 +127,7 @@ func ride_step(dt: float, thrust_requested: bool, frame: int) -> void:
 	accel_external = Vector2.ZERO
 	if thrusting:
 		fuel_remaining = maxf(0.0, fuel_remaining - dt)
-		ride_speed = minf(ride_speed + thrust_accel * dt, max_speed)
+		ride_speed = minf(ride_speed + (thrust_accel * tow_mult) * dt, max_speed)
 	ride_s += ride_speed * dt
 	var rail := riding
 	var dir: Vector2

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- gravita: moon_titan, 128x128, 원점=중심, 몸체 반경 R=56(moon.svg와 같음 — 물리 = 위성 등급, 그림만 바꿈). 단원 14 배경 "고향 위성": 주황 메탄 안개 띠 + 두꺼운 대기 테(반투명 원 겹침, filter 없음) -->
+<defs>
+<radialGradient id="b" cx="0.38" cy="0.34" r="0.78"><stop offset="0" stop-color="#F2C77A"/><stop offset="0.55" stop-color="#D99A45"/><stop offset="1" stop-color="#8A5424"/></radialGradient>
+<clipPath id="k"><circle cx="64" cy="64" r="56"/></clipPath>
+</defs>
+<circle cx="64" cy="64" r="63" fill="#F0B866" fill-opacity="0.10"/>
+<circle cx="64" cy="64" r="60" fill="#F0B866" fill-opacity="0.16"/>
+<circle cx="64" cy="64" r="56" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<path d="M4 40 Q64 30 124 42 L124 50 Q64 38 4 48 Z" fill="#FBE0A8" fill-opacity="0.35"/>
+<path d="M4 70 Q64 60 124 72 L124 79 Q64 68 4 77 Z" fill="#7A4A1E" fill-opacity="0.28"/>
+<path d="M4 92 Q64 84 124 94 L124 102 Q64 92 4 100 Z" fill="#FBE0A8" fill-opacity="0.22"/>
+<ellipse cx="48" cy="96" rx="12" ry="5" fill="#3A2A2E" fill-opacity="0.45"/>
+<ellipse cx="80" cy="104" rx="8" ry="3.5" fill="#3A2A2E" fill-opacity="0.4"/>
+</g>
+<circle cx="64" cy="64" r="56" fill="none" stroke="#FFD9A0" stroke-opacity="0.55" stroke-width="2.5"/>
+</svg>

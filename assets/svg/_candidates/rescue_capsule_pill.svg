@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- gravita 후보 B: rescue_capsule_pill, 48x48, 가로로 길쭉한 알약 구명정 + 위쪽 유리 돔 안 생명체. A(둥근 캡슐, 적용)와 비교용 -->
+<rect x="8" y="22" width="32" height="14" rx="7" fill="#E2E8F0" stroke="#FF8A3D" stroke-width="2"/>
+<path d="M14 22 Q24 6 34 22 Z" fill="#1A3555" stroke="#F5FBFF" stroke-width="1.5"/>
+<circle cx="24" cy="18" r="3.6" fill="#7CF08E"/>
+<circle cx="22.6" cy="17.6" r="1.1" fill="#0B1020"/>
+<circle cx="25.4" cy="17.6" r="1.1" fill="#0B1020"/>
+<path d="M12 29 L36 29" stroke="#FF8A3D" stroke-width="1.4" stroke-opacity="0.7"/>
+<circle cx="14" cy="32.5" r="1.4" fill="#FF8A3D"/><circle cx="34" cy="32.5" r="1.4" fill="#FF8A3D"/>
+</svg>

@@ -5,6 +5,8 @@ extends Node
 ## 출력: [REPLAY] <id> WIN frames=<n> fuel_left=<0.00> star=<bool> | [REPLAY] <id> FAIL(<reason>) frames=<n>
 ## 별 해법 두 개 형식(T22, Stage 11~): 씬에 star_solution_thrust가 있으면 기본 해법 ×2(별을 먹지 않아야 함)
 ## + 별 해법 ×2(줄 머리 `<id> STAR`, 별을 먹어야 함)를 돈다. 없으면(1~10) 기본 해법이 별을 먹어야 한다.
+## 구조 켬 줄(T118a): 스테이지 씬에 구조 캡슐(RescueCapsule)이 있으면 다음 스테이지를 ally_help 켬(아군 보호)으로 기본 해법 ×2
+## (+ 별 해법)를 더 돈다(줄 머리 `<id> ALLY`, all_win·deterministic에 넣음). 구조는 쉬워지기만 하므로 WIN이어야 한다.
 ## 마지막 줄: [REPLAY] DONE all_win= deterministic= idle_fails= all_star=(별을 증명하는 해법이 모든 스테이지에서 별을 먹었는가)
 ##   base_no_star=(두 해법 스테이지의 기본 해법이 별을 지나지 않았는가)
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn") 후 logs_read(source="game").
@@ -198,6 +200,25 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "freeze_dodge_laser", "scene": "T110b_Freeze.tscn", "expect": "WIN", "frames": 242, "freezes": 0, "frozen": 0},
 	{"name": "cap_catch", "scene": "T110b_Tanker.tscn", "expect": "WIN", "frames": 205, "caps": 1},
 	{"name": "cap_miss", "scene": "T110b_Tanker.tscn", "launch_frame": 0, "thrust": [0, 400], "expect": "WIN", "frames": 198, "caps": 0},
+	# T118a 구조 캡슐·중력건·구조 보상(tools/stage_sim/t118a.py obj, sim30). 구조: 출발 0 = 프레임 91에 잡아 끌며(추진 ×0.75) Goal(rescued),
+	# 120 = 늦게 잡음, 200 = 캡슐이 이미 아래로 지나감, drift_len 10 = 프레임 50에 잃음. towf = 잡은 프레임(StageBase.tow_frame).
+	{"name": "rescue_pick", "scene": "T118a_Rescue.tscn", "expect": "WIN", "frames": 179, "towf": 91, "rescued": true},
+	{"name": "rescue_late_pick", "scene": "T118a_Rescue.tscn", "launch_frame": 120, "thrust": [120, 520], "expect": "WIN", "frames": 299, "towf": 212, "rescued": true},
+	{"name": "rescue_miss", "scene": "T118a_Rescue.tscn", "launch_frame": 200, "thrust": [200, 600], "expect": "WIN", "frames": 376, "towf": -1, "rescued": false},
+	{"name": "rescue_lost", "scene": "T118a_Rescue.tscn", "props": {"Capsule": {"drift_len": 10.0}}, "expect": "WIN", "frames": 176, "towf": -1, "rescued": false},
+	# 중력건: 출발 0 = 강화 창 안에 지나 더 휘어 Goal / 능력 무효·약화(gun_up false)·출발 240(창 밖)·행성 약화 아이템(×0.5 × 건 ×1.5 = ×0.75) = 맵 밖. gunf = 건 효과 중 중력 프레임.
+	{"name": "gun_up_bend", "scene": "T118a_Gun.tscn", "expect": "WIN", "frames": 211, "gunf": 141},
+	{"name": "gun_ability_off", "scene": "T118a_Gun.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 303, "gunf": 0},
+	{"name": "gun_down", "scene": "T118a_Gun.tscn", "props": {"Turret": {"gun_up": false}}, "expect": "FAIL(MAP_OUT)", "frames": 291, "gunf": 180},
+	{"name": "gun_window_missed", "scene": "T118a_Gun.tscn", "launch_frame": 240, "expect": "FAIL(MAP_OUT)", "frames": 543, "gunf": 10},
+	{"name": "gun_item_down", "scene": "T118a_Gun.tscn", "items": {"Planet": "gravity_down"}, "expect": "FAIL(MAP_OUT)", "frames": 295, "gunf": 180},
+	# 구조 보상(ally = StageBase.ally_help): 레이저 출발 480 = 발사 번호 2(셋째 발) — 끔이면 LASER, 켬이면 아군이 막아 통과, 첫 발은 그대로.
+	# 봉인 잠김 30·빙결 15(절반).
+	{"name": "ally_laser_third_off", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "launch_frame": 480, "expect": "FAIL(LASER)", "frames": 566},
+	{"name": "ally_laser_third", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "launch_frame": 480, "ally": true, "expect": "WIN", "frames": 677},
+	{"name": "ally_laser_first", "scene": "T110a_Laser.tscn", "remove": "FinaleZone", "launch_frame": 0, "ally": true, "expect": "FAIL(LASER)", "frames": 86},
+	{"name": "ally_shell_half", "scene": "T110a_Shell.tscn", "launch_frame": 0, "ally": true, "expect": "WIN", "frames": 171, "locked": 30, "seals": 1},
+	{"name": "ally_freeze_half", "scene": "T110b_Freeze.tscn", "remove": "Laser", "launch_frame": 30, "ally": true, "expect": "WIN", "frames": 287, "freezes": 1, "frozen": 15},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -223,6 +244,8 @@ func _ready() -> void:
 		var id: String = entry.id
 		if only_stage != "" and id != only_stage:
 			continue
+		var si := GameState.stage_index(id)
+		var ally := si > 0 and _has_capsule(GameState.STAGES[si - 1].path)
 		var a := await _run(entry.path, false)
 		print(_fmt(id, a))
 		var b := await _run(entry.path, false)
@@ -238,7 +261,21 @@ func _ready() -> void:
 		var item_sol: PackedInt32Array = probe.item_solution_thrust
 		var item_test := {"thrust": item_sol, "launch_frame": probe.item_launch_frame, "items": true}
 		var item_items: Dictionary = probe.item_solution_items
+		var base_test := {"thrust": probe.solution_thrust, "launch_frame": probe.launch_frame, "ally": true}
 		probe.free()
+		# T118a 구조 켬 줄: 앞 스테이지에 구조 캡슐이 있으면 아군 보호를 켜고도 WIN이어야 한다.
+		if ally:
+			var aa := await _run(entry.path, false, base_test)
+			print(_fmt(id, aa).replace("[REPLAY] %s " % id, "[REPLAY] %s ALLY " % id))
+			var ab := await _run(entry.path, false, base_test)
+			_all_win = _all_win and aa.win and ab.win
+			_deterministic = _deterministic and aa.frames == ab.frames and aa.win == ab.win
+			if not star_sol.is_empty():
+				var st_ally := star_test.duplicate()
+				st_ally["ally"] = true
+				var asr := await _run(entry.path, false, st_ally)
+				print(_fmt(id, asr).replace("[REPLAY] %s " % id, "[REPLAY] %s ALLY STAR " % id))
+				_all_win = _all_win and asr.win
 		# T56 아이템 해법(선택): 아이템을 걸고 WIN해야 한다(`<id> ITEM` 줄, all_win·deterministic에 넣는다).
 		if not item_sol.is_empty():
 			var ia := await _run(entry.path, false, item_test, item_items)
@@ -274,7 +311,7 @@ func _ready() -> void:
 			break
 		var probe: Node = load(OBJ_DIR + t.scene).instantiate()
 		var test := {"thrust": t.get("thrust", probe.solution_thrust), "launch_frame": t.get("launch_frame", probe.launch_frame),
-			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", ""), "props": t.get("props", {})}
+			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", ""), "props": t.get("props", {}), "ally": t.get("ally", false)}
 		if t.has("items"):
 			test["items"] = true
 		probe.free()
@@ -294,15 +331,30 @@ func _ready() -> void:
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"], ["seals", "seals"], ["freezes", "freezes"], ["frozen", "frozen"], ["caps", "caps"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"], ["seals", "seals"], ["freezes", "freezes"], ["frozen", "frozen"], ["caps", "caps"], ["towf", "towf"], ["gunf", "gunf"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
+		if t.has("rescued"):  # T118a: 끄는 채 WIN(StageBase.rescued = 시뮬 resc)
+			hid += " rescued=%s expect_rescued=%s" % [r1.rescued, t.rescued]
+			_objects_ok = _objects_ok and r1.rescued == t.rescued and r2.rescued == t.rescued
 		print("[REPLAY] OBJ %s %s frames=%d expect=%s@%d%s" % [t.name, res, r1.frames, t.expect, t.frames, hid])
 		_objects_ok = _objects_ok and res == t.expect and r1.frames == t.frames and r1.frames == r2.frames and r1.win == r2.win
 	print("[REPLAY] DONE all_win=%s deterministic=%s idle_fails=%s all_star=%s base_no_star=%s items_deterministic=%s items_effect=%s objects_ok=%s" % [
 		_all_win, _deterministic, _idle_fails, _all_star, _base_no_star, _items_det, _items_effect, _objects_ok])
 	GameState.replay_mode = false
+
+
+## 씬에 구조 캡슐(T118a RescueCapsule)이 있는가.
+func _has_capsule(path: String) -> bool:
+	var probe: Node = load(path).instantiate()
+	var found := false
+	for n in probe.find_children("*", "Node2D", true, false):
+		if n.has_method("is_rescue_capsule"):
+			found = true
+			break
+	probe.free()
+	return found
 
 
 func _fmt(id: String, r: Dictionary) -> String:
@@ -320,6 +372,8 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		stage.launch_frame = test.launch_frame
 		if test.has("items"):
 			stage.items = items
+		if test.get("ally", false):
+			stage.ally_help = true
 		var rm = test.get("remove", "")
 		if rm is String:
 			rm = [] if rm == "" else [rm]
@@ -331,7 +385,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0, "towf": -1, "gunf": 0, "rescued": false}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -362,6 +416,9 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.freezes = stage.get("freeze_hits")
 	result.frozen = stage.get("frozen_frames")
 	result.caps = stage.get("capsule_hits")
+	result.towf = stage.get("tow_frame")
+	result.gunf = stage.get("gun_frames")
+	result.rescued = stage.get("rescued")
 	for i in hold_frames:
 		await get_tree().physics_frame
 	stage.queue_free()

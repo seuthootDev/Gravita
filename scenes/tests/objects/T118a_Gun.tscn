@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Gun.tscn" id="tu"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="pl"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="viz"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="T118a_Gun" type="Node2D"]
+script = ExtResource("1")
+display_name = "T118a 테스트 — 중력건(강화된 3초 안에 지나면 더 휨)"
+fuel_seconds = 1.0
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array()
+launch_frame = 0
+
+[node name="Planet" parent="." instance=ExtResource("pl")]
+size_class = 1
+position = Vector2(576, 400)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("viz")
+
+[node name="Turret" parent="." instance=ExtResource("tu")]
+position = Vector2(576, 640)
+aim_deg = -90.0
+reach = 190.0
+period_frames = 480
+target = NodePath("../Planet")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(150, 165)
+initial_velocity = Vector2(240, 0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(901, 480)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
