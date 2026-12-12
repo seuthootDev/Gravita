@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T120a Stage 76 — 설치탄 입문 (스펙 3절 76줄: 생긴 자기장 영역으로 꺾여야 Goal, 판단 ① 출발(설치 때) ② 밀기 시작 ③ 길이, 섞을 이전 기믹 = 자기장 행성(반대 돌기 S자), 기믹 = 설치탄·자기장·행성 M, 지름길 없음(입문), sim31, 리플레이 1~76 + objects + ALLY 줄, difficulty 행)
+**다음 태스크:** T120b Stage 77 — 4초 바람 띠 안에 길에서 내려 탐 (스펙 3절 77줄: 판단 ① 길 타는 때 ② 내릴 때 ③ 길이, 섞을 이전 기믹 = 은하수 길(7)·레이저(12), 기믹 = 설치탄(바람 띠)·길·레이저·행성 (4), 지름길 = 포대 능력 무효, sim31, 리플레이 1~77 + objects, difficulty 행)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -175,22 +175,23 @@
 - [x] T119d. Stage 74 — 얼면 창이 닫힌다 (중력건 강화(주기 360)가 행성 M(Gas)을 세게 한 3초 안에 지나야 휘어 왼쪽 Goal, 빙결탄(주기 180, 행성 오른쪽 아래에서 위로)이 창 앞 L 70~80·끝 L 250을 잡음 — 늦게 떠나면 바로 밀어(A ≤ 12) 탄을 앞질러야, 블랙홀이 길이를 가름(N 26~30), 연료 0.5, 출발 창 230(L 40~260), 건 무효·약화 WIN 0, 빙결 무효 ×1.11, 블랙홀 끔 ×5.65, 기본 L 160 A 8 N 27(90%) · 별 (420,396) 늦게 떠나 바로 짧게 L 250 A 4 N 11(별/WIN 0.16, 별 창 140), 지름길 = 블랙홀 약화(×6.78, 꾹 WIN), ALLY 줄 WIN, `t119dg/dc/dr/dz/ds.py`) — 2026-12-12
 - [x] T119e. Stage 75 — 파도 타고 문으로 (마무리 + 피날레: 행성 M(Volcanic) + 중력건 강화(주기 360) + FRB 행성 S 파면이 휜 길을 밀어 올려 오른쪽 위 문, 봉인탄(주기 180)이 늦게 미는 길을 잠금, 구조 캡슐 = WIN 13%·N +10, 피날레 = 퍼즐 아래 띠(1152×1250) 은하수 길 → 반사판 → 웜홀 두 쌍 → Goal(중력 없음 → 속력 달라도 한 줄, 입력 없이 Goal 100%·새 WIN 0), 지름길 FRB 행성 제거 ×1.95, `UNIT_REWARDS["stage75"]` 무효 2·약화 1, 리플레이 1~75 + objects) — 2026-12-12
 - [x] T118b. 기믹 설치탄 (76~80용: `Turret` kind DEPLOY + 자식 Payload(바람 띠·자기장 영역 = 지자기 `steady_spin`·플라즈마 폭풍) 240f, 탄 무해, 착탄 아이콘 원 + 생길 자리 점선 + 줄어드는 노랑 테두리, sim31 = 엔진(OBJ 11줄 첫 시도 8/11, Goal 동률 1px 옮겨 11/11), eq fails 0, 리플레이 1~75 + objects, `turret_deploy.svg` 추천안) 🔍 — 2026-12-12
-- [ ] T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
+- [x] T120a. Stage 76 — 덫이 깔린 길로 (설치탄 입문: 자기장 행성 S(시계) 영역 안에서 밀고 → 설치탄이 깐 자기장 영역(반시계, r 99, 주기 480, 4초)을 켜진 동안 지나 S자로 꺾여 → 행성 M(Toxic) 오른쪽 아래를 돌아 Goal, 연료 0.5667, 출발 창 220(L 430~160), 설치 무효 WIN 0, 자기장 능력 무효 ×4.3, 행성 M 끔 0, 기본 L 60 A 24 N 24(71%) · 별 (924,516) 같은 A에서 더 길게 N 28(82%, 별/WIN 0.21), 꾹 0, 지름길 없음(입문), ALLY 줄 WIN, `t120ag.py`(연료를 탐색 뒤 고름)) — 2026-12-12
+- [ ] T120b–e. Stage 77–80 (80 = 마무리 + 피날레 → 엔딩)
 - [ ] T121. 8차 마감 QA 🔍 — `DONE` + STOP
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T118b 기믹 설치탄 — `Turret.gd` kind 5 `DEPLOY`(프리팹 `Turret_Deploy`, period ≥ 240) + **자식 `Payload`**(기존 `WindBelt`·`GeoStorm`(`steady_spin` ±1 = 자기장 영역)·`PlasmaStorm` 그대로). 착탄 나이부터 240f 켜짐(`deploy_on`), 탄은 우주선에 무해, 능력 무효 = 침묵, 피날레 중 없음. 문서 `docs/tasks/T118b-deploy.md`, 규약 ARCHITECTURE "단원 15 기믹 설치탄".
-- **시뮬 sim31**(= sim30 + turret kind `'deploy'` + `dep=dict(kind 'mag'(r, spin)|'wind'(size, ang, acc)|'storm'(r))`, 설치 자리 = p + 방향·reach). `t118b.py eq` fails 0, `obj` = 엔진 OBJ 11줄. 76~ 탐색은 sim31.
-- **배치 요령:** 착탄 점 = 포대 + aim × reach(씬에서 Payload 자리는 포대가 덮어씀). 켜짐 = 나이 h..h+239(h = 30 + 탄 비행, reach 200 → 73). 바람 띠 방향 = Payload `rotation`(시뮬 `ang`과 같은 도). 둥근 기믹의 남은 시간 테두리는 반경 + 14에 그려지니 다른 것과 겹치지 않게.
-- **다음 T120a(Stage 76 설치탄 입문):** 스펙 3절 76줄 — "생긴 자기장 영역으로 꺾여야 Goal(잘 쓰면 도움)", 판단 ① 출발(설치 때) ② 밀기 시작 ③ 길이, 섞을 이전 기믹 = 자기장 행성(반대 돌기 S자) → ②, 기믹 = 설치탄·자기장·행성 M, 지름길 없음(입문). 75에 구조 캡슐이 있어 76은 ALLY 줄을 받음(레이저·봉인·빙결이 없으면 효과 없음 — 그래도 WIN 확인).
-- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- objects`(OBJ만 약 1분, 전체 1~75 + objects 백그라운드 약 10분, 출력은 파일로). `_tmp/`는 커밋하지 말고 지운다.
-- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → `launch_frame` 바꿈 → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`. `project_run(custom, autosave=false)`. 첫 game 스크린샷은 시간 초과·검은 화면 — 한 번 더.
-- **Goal 동률 주의:** 테스트 직선 접근에서 Goal 거리가 정수 44 근처면 엔진(Reach Area)이 시뮬보다 1프레임 빠름 → 그 프레임 거리를 44에서 2px 이상 떨어뜨림(T118b_Storm Goal 1053).
+- **이번(2026-12-12):** T120a Stage 76 "덫이 깔린 길로" — 설치탄 첫 스테이지. 자기장 행성 S → 설치 자기장(포대 자식 `Payload` = `GeoStorm` `steady_spin` −1) → 행성 M → Goal. 문서 `docs/stages/stage76.md`, 탐색 `tools/stage_sim/t120ag.py`(t119dg 틀)·확인 `t120ac.py`·별 `t120as.py`, 배치 `t120a_c.json` KEY c1.
+- **탐색 요령(T120a):** ① 설치 영역은 "켜졌나"만 보므로 창 가운데 L은 WIN이 똑같다 — 출발 판단은 창 폭(주기 480 중 220)으로만 잰다. ② **연료를 탐색 뒤 고른다**: 넉넉한 연료(0.75/1.0)로 고운 표를 만든 뒤, 이기는 N이 연료의 70~95%에 가장 많이 오고 꾹(A 0 · N = nf)이 지는 nf를 고름(`t120ag.py` exact 단계). ③ 생성기 거친 단계는 STEPL=20, 확인은 10.
+- **배치가 아주 예민함:** 자기장 행성 10px·설치 반경 10px만 바꿔도 WIN이 1/50~2배로 바뀜 → 손으로 고치지 말고 다시 탐색. 두 자기장 영역 틈은 `ZGAP`(기본 30, c1은 그 전 탐색이라 1.5px).
+- **다음 T120b(Stage 77):** 스펙 3절 77줄 — 설치탄이 **바람 띠**(4초)를 깔고, 은하수 길에서 내리는 때로 띠를 탐. 판단 ① 길 타는 때 ② 내릴 때 ③ 길이, 기믹 = 설치탄·길·레이저·행성(4), 지름길 = 포대 능력 무효(75 보상 무효 2). 76은 캡슐 없음 → 77에 ALLY 줄 없음(스펙: 구조 캡슐은 71·73·75·80).
+- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage77`(한 스테이지 약 1분, 전체 1~76 + objects 약 10분, 출력은 파일로). `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`. `project_run(custom, autosave=false)`. 첫 game 스크린샷은 검은 화면·준비 화면 — 한 번 더.
+- **Goal 동률 주의:** 테스트 직선 접근에서 Goal 거리가 정수 44 근처면 엔진(Reach Area)이 시뮬보다 1프레임 빠름 → 2px 이상 떨어뜨림(T118b).
 - **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
 - **에디터 로그 옛 에러 6줄**(`_tmp/h.gd`, `ResultTrail.gd:50` 옛 파스 에러, loop_sync "Failed loading" SVG 4줄)은 무관 — 게임 로그 0.
-- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS·PLAN·WindBelt·GeoStorm)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS·PLAN·GameState)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 
@@ -206,6 +207,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T120a] Stage 76 창 앞 L 430~440에 톡(N 2~8) 길(17/6,074)이 따로 있음 · 자기장 행성 능력 무효가 WIN ×4.3(저장 안 한 지름길 — 무효 ×9 보유) · 두 자기장 영역 틈 1.5px라 켜진 동안 설치 남은 시간 테두리가 자기장 행성 영역 테두리에 닿아 보임 · 창 가운데 L은 WIN 같음. T121 사람 확인 목록에 "76 설치 영역이 켜진 때 출발해야 한다가 읽히는지 · 두 영역이 반대로 돎(S자)이 보이는지"
 - [T119e] Stage 75 판단 ②(A)가 L마다 띠가 넓음(A 0~62, L 100만 A 0~14) — 봉인탄은 늦게 미는 길만 깎고, FRB 파면은 출발 박자(①)에 녹아 있음(스펙 "② 파면 박자"와 다름). L 80~110 · A 28~30 근처는 봉인에 맞으면 꾹(N 45)도 WIN(18칸). 느린 진입은 피날레가 20초(길 위에서 밀면 빨라짐). T121 QA에서 볼지 판단.
 - [T119c] Stage 73 꾹(A 0 · N 45)이 L 145~155(11프레임, 약화가 막 켜진 순간)에서만 WIN — Goal ±24px로는 안 없어짐. 품질 점검(TQ)이나 T121 QA에서 다시 볼지 판단.
 - [T119b] Stage 72 판단 ②가 A 0~20(출발 직후 빔 앞)이라 출발과 붙어 있고, 길이 띠가 넓다(N 4~37). 별이 준비 단계 아이템 바 아래. 선택 화면 아이콘 `jet_blue`(중력건 아이콘 없음, [T111]과 같은 질문). T121 사람 확인 목록에 "72 강화 고리를 보고 떠나는 것이 읽히는지 · 블루 빔이 밀어 넣는 게 보이는지"

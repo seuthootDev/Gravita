@@ -16,7 +16,7 @@ NST = int(os.environ.get('NST', 3)); NB = int(os.environ.get('NB', 2)); WLMAX = 
 DDIF = float(os.environ.get('DDIF', 0.5)); MDIF = float(os.environ.get('MDIF', 0.3)); ODIF = float(os.environ.get('ODIF', 0.3))
 MINW = int(os.environ.get('MINW', 60)); WMAXR = float(os.environ.get('WMAXR', 0.6))
 HOLDR = float(os.environ.get('HOLDR', 0.1)); HOLDA = float(os.environ.get('HOLDA', 0.25)); NWID = float(os.environ.get('NWID', 1.8))
-FUW = int(os.environ.get('FUW', 20)); AFR = float(os.environ.get('AFR', 0.55)); RUNW = float(os.environ.get('RUNW', 5)); RFR = float(os.environ.get('RFR', 0.3))
+ZGAP = float(os.environ.get('ZGAP', 30)); FUW = int(os.environ.get('FUW', 20)); AFR = float(os.environ.get('AFR', 0.55)); RUNW = float(os.environ.get('RUNW', 5)); RFR = float(os.environ.get('RFR', 0.3))
 XMAXF = int(os.environ.get('XMAXF', 1500)); FASTF = int(os.environ.get('FASTF', 480)); FASTR = float(os.environ.get('FASTR', 0.85))
 DBG = dict(n=0, c=0, w=0, wid=0, d=0, m=0, o=0, f=0, out=0, ex=0)
 RS = dict(pos=0, pl=0, tu=0, sh=0, mg=0, band=0, amin=0, wid=0, idle=0)
@@ -196,6 +196,7 @@ def gen(rng):
     tv = P[jd + 1] - P[jd - 1]; tv = tv/(np.hypot(*tv) + 1e-9); nv = np.array([-tv[1], tv[0]])
     q = P[jd] + nv*rng.uniform(-0.6, 0.6)*r
     if not (r + 20 < q[0] < 1152 - r - 20 and r + 20 < q[1] < 648 - r - 20): return None
+    if np.hypot(*(q - pp)) < zp + r + ZGAP: return None  # 두 자기장 영역 사이 틈(설치 테두리 반경 + 14도 안 닿게)
     sd = nv*rng.choice([-1, 1]); ang = np.arctan2(sd[1], sd[0]) + rng.uniform(-0.6, 0.6)
     dvec = np.array([np.cos(ang), np.sin(ang)]); reach = float(rng.uniform(r + 60, r + 220)); tp = q - dvec*reach
     if not (40 < tp[0] < 1110 and 40 < tp[1] < 608) or np.hypot(*(tp - pp)) < bp + 70 or np.hypot(*(tp - [sx, sy])) < 90: return None
