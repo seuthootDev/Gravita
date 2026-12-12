@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T118a 구조 캡슐 + 중력건 (71~75용) 🔍 (PLAN T118a 줄 + 스펙 `docs/superpowers/specs/2026-12-12-stage61-80-ideas.md` 1·2절, T110a 방식: `sim_time`, sim23 반영 + 엔진 프레임 일치, 테스트 씬, 새 SVG 추천안 적용 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨", ReplayRunner 구조 켬 줄)
+**다음 태스크:** T119a Stage 71 — 구조 입문 (스펙 3절 71 줄: 얼음 행성으로 표류하는 구조 캡슐을 스윙바이로 낚음(선택), 판단 ① 출발(레이저 빔) ② 밀기 시작 ③ 길이(구조 땐 더), 기믹 구조·얼음·레이저·행성 4, 지름길 없음(입문). sim30, `docs/stages/stage71.md`, 리플레이 1~71, difficulty 행, checks C8 범위·T 번호 매핑 71 = T119a)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -168,7 +168,7 @@
 - [x] T116e. Stage 70 — 나와서 마저 민다 (단원 13 마무리 큰 맵 2300×648: 행성 M 곁 출발 → A1 6~10에 탱크를 거의 비워(N1 38~45) 행성 위를 넘으며 빙결탄을 피하거나 일부러 맞아 마주 오는 캡슐을 받음 → 웜홀 → 행성 아래 출구 → 나오자마자 N2 4~15 밀어 레이저 선을 지나 문(은하수 길) → 피날레 = 바람 띠(상한 400) + 블랙홀 나선 1¼바퀴 + 웜홀 → Goal, 출발 창 145(빙결 끔 105·레이저 끔 WIN ×1.59), 웜홀 끔 WIN 0, 지름길 = 행성 약화(한 번 톡, 창 300), 별 (912,192) 별/WIN 0.31, 입력 없이 Goal 100%·새 WIN 0·새 끝없음 0, 리플레이 1~70 + objects) — 2026-12-12
 - [x] T117. 70 중간 마감 QA 🔍 (리플레이 1~70 + objects 전부 true, FlowRunner ok=true에 65 클리어 → 보상 → 66 흐름·보상 표 60/65/70 더함, [T105] unit3 열 검사 = 피날레 진입 때 열 0으로 고침, 피날레 하네스 70 모두 Goal · 65 레이저 무효 길 문 가장자리 16/41 맵 밖 → BACKLOG, `curve.py` A1·A2 칸 읽기 고침 + 곡선 1~70, 61~70 튀는 목록, 사람 확인 목록 `docs/tasks/T117-qa.md`(❓ ② 포대 아이콘 새로), 게임 코드 변경 없음, STOP 없음) — 2026-12-12
 - [x] T117b. 80칸 + 선택 화면 (단원 14 "구조 신호"·15 "덫 놓기", 한 단원 한 페이지라 15페이지, 엔딩 = 80 뒤, Stage 70 클리어 → 단원 14 페이지, 리플레이 1~70 + objects 그대로, FlowRunner ok=true) 🔍 — 2026-12-12
-- [ ] T118a. 구조 캡슐 + 중력건 (71~75용, ReplayRunner 구조 켬 줄) 🔍
+- [x] T118a. 구조 캡슐 + 중력건 (71~75용, ReplayRunner 구조 켬 줄) 🔍 — 2026-12-12
 - [ ] T119a–e. Stage 71–75 (75 = 마무리 + 피날레)
 - [ ] T118b. 기믹 설치탄 (76~80용) 🔍
 - [ ] T120a–e. Stage 76–80 (80 = 마무리 + 피날레 → 엔딩)
@@ -176,14 +176,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-12):** T117b 80칸. `GameState` SLOT_COUNT 80·SLOT_NAMES 71~80 빈 이름·`UNITS` 14·15, `StageSelect` 단원 이름·`UNIT_SHAPES` 14(U 안테나)·15(나선 덫), FlowRunner 80칸·15페이지·`E x14`·`final stage is stage80`, ARCHITECTURE·PLAN 줄. 문서 `docs/tasks/T117b-units1415.md`. checks C8은 씬 1~70 그대로 — 71~ 스테이지를 만들 때 C8 범위·T 번호 매핑(71~75 = T119a~e, 76~80 = T120a~e)을 넓힌다.
-- **다음 T118a:** PLAN T118a 줄 + 스펙 1·2절. `docs/tasks/T110a-*.md`·`T110b-*.md` 방식(포대 `Turret.gd` kind 확장 규약은 ARCHITECTURE "단원 13 빙결탄·아군 급유선" 줄). 구조 저장 키 `rescued`, ReplayRunner 구조 켬 줄.
-- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage70`(전체 1~70 백그라운드 약 5분). `_tmp/`는 커밋하지 말고 지운다.
-- **FlowRunner 끝 확인:** 게임 로그가 `%APPDATA%/Godot/app_userdata/Gravita/logs/godot.log`에도 써지므로 `Monitor`로 `[FLOW] DONE` 줄을 기다리면 된다(약 5분). 헤드리스 리플레이와 같이 돌리면 그 파일에 두 출력이 섞인다(검사엔 무해).
-- **화면 멈춰 찍기:** 선택 화면은 `StageSelect.tscn` instantiate → `set_page(p)`(작은 `_tmp/Shot.tscn`, 새 파일은 `filesystem_manage(write_text)`로 써야 에디터가 봄). `project_run(custom, autosave=false)`.
-- **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다(T117b 되돌림 확인).
+- **이번(2026-12-12):** T118a 구조 캡슐(`RescueCapsule.gd`·`Rescue_Capsule`) + 중력건(`Turret` kind 4 `GRAVGUN`·`Turret_Gun`, `gun_up`·`target`) + 구조 보상(`StageBase.ally_help`: 레이저 발사 번호 %3==2 막음, 봉인 30·빙결 15). 저장 키 `rescued`(`GameState.record_rescue/prev_rescued`). 시뮬 `sim30`(= sim29 + `lay['rescue']`·kind `'gun'`·`run(ally=True)`, 출력 `tow_f`·`resc`·`gun_f`), `t118a.py eq|obj|scan`. 문서 `docs/tasks/T118a-rescue-gravgun.md`.
+- **다음 T119a(Stage 71):** 스펙 3절 71 줄. 캡슐 표류 끝(`drift_len`) = 얼음 행성 표면으로 맞춘다(끝 ×가 표면에 닿게). 구조는 선택 — 기본·별 해법은 구조 없이 WIN, 문서에 "구조 가능 입력 폭"만. 구조 땐 추진 ×0.75라 더 길게 밀어야 함(판단 ③). 레이저는 RULES대로 천체를 지나지 않게. 72를 만들 때 ReplayRunner `<id> ALLY` 줄이 자동으로 돈다(앞 칸 씬에 캡슐이 있으면).
+- **checks C8:** 씬 범위가 1~70 — 71을 만들 때 범위·T 번호 매핑(71~75 = T119a~e)을 넓힌다(T117b HANDOFF 그대로).
+- **엔진 확인:** 헤드리스 리플레이 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_init`에서 `only_stage = OS.get_cmdline_user_args()[0]`(없으면 "")·`hold_frames = 0`, `_ready`에서 `await super._ready(); get_tree().quit()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage70`(전체 1~70 + objects 백그라운드 약 6분, 출력은 파일로). `_tmp/`는 커밋하지 말고 지운다.
+- **화면 멈춰 찍기:** `_tmp/shot.gd`(GameState.replay_mode = true, 씬 instantiate → launch_frame·ally_help·노드 지우기 → `stage.frame >= STOP`이면 `process_mode = DISABLED`) + `_tmp/Shot.tscn`, 둘 다 `filesystem_manage(write_text)`로 써야 에디터가 봄. `project_run(custom, autosave=false)`.
+- **SVG import 함정(새로 겪음):** 디스크에 먼저 쓴 SVG를 같은 내용으로 `write_text`하면 md5가 같아 다시 import하지 않아 C11이 계속 실패한다 → 끝 줄바꿈 하나를 빼는 식으로 내용을 바꿔 한 번 더 `write_text`.
+- **사람 저장 파일 주의:** FlowRunner·클리어 흐름 전에 `%APPDATA%/Godot/app_userdata/Gravita/progress.cfg` 백업 후 되돌린다.
 - **작업 트리:** `scenes/startScreen/StartScreen.gd` 줄 끝 공백 변경(사람 것으로 보임)은 커밋하지 않고 남겨 둠(파일 지정 `git add`만).
-- **에디터 로그 옛 에러 4줄**(`_tmp/h.gd` 없는 파일, `ResultTrail.gd:50` 옛 파스 에러, T110b SVG 2줄 "Failed loading")은 무관 — 게임 로그 0.
+- **에디터 로그 옛 에러**(`_tmp/h.gd`, `ResultTrail.gd:50` 옛 파스 에러, loop_sync "Failed loading" SVG 줄 — T110b 2줄 + T118a `rescue_capsule`·`moon_titan` 2줄, import 중 일시적)는 무관 — 게임 로그 0.
 - **주의:** Godot `_console.exe`는 래퍼라 `timeout`이 래퍼만 죽인다 → `tasklist | grep -i godot_v`. 시뮬 스레드는 PROMPT ③-16. CRLF 파일(INBOX·ARCHITECTURE·RULES·GIMMICKS·ASSETS·difficulty·PROGRESS)은 Python `newline=''`로. Godot: `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)

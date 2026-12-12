@@ -258,7 +258,7 @@ func _draw() -> void:
 		draw_circle(d * (BodyClass.TURRET_BODY - 3.0), 4.0, col)  # 포구 색(몸체 SVG는 봉인탄 것)
 	if kind == Kind.LASER and ally_blocked(_frame):
 		if a < BodyClass.LASER_WARN_F + BodyClass.LASER_ON_F:
-			_draw_ally_shield(d * (BodyClass.TURRET_BODY + 10.0), d, a)
+			_draw_ally_shield(d * (BodyClass.TURRET_BODY + 14.0), d, a)
 	elif kind == Kind.LASER:
 		if a < BodyClass.LASER_WARN_F:  # 예고: 가는 조준선 깜빡임(끝으로 갈수록 빨라짐)
 			var u := float(a) / BodyClass.LASER_WARN_F
@@ -334,7 +334,7 @@ func _draw_ally_shield(c: Vector2, d: Vector2, a: int) -> void:
 	var n := Vector2(-d.y, d.x)
 	var pts := PackedVector2Array()
 	for i in 6:
-		pts.append(c + Vector2.from_angle(i * TAU / 6.0 + d.angle()) * 11.0 * u)
+		pts.append(c + Vector2.from_angle(i * TAU / 6.0 + d.angle()) * 15.0 * u)
 	draw_colored_polygon(pts, Color(C_ALLY, 0.25))
 	pts.append(pts[0])
 	draw_polyline(pts, Color(C_ALLY, 0.9), 2.0, true)

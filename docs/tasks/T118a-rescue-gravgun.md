@@ -17,5 +17,18 @@
 - **검증:** checks PASS · `t118a.py eq` fails 0 · `t118a.py obj` = ReplayRunner OBJ · 리플레이 1~70 + objects true · 스크린샷(끌려오는 캡슐·잃는 캡슐·강화된 행성 고리·아군 방패).
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
+- 스크린샷: `docs/screenshots/T118a-rescue.png`(T118a_Rescue 프레임 60: 표류 캡슐 + "!" 말풍선 + 남은 표류 점선 + 잃는 자리 × + 잡는 원), `T118a-tow.png`(프레임 130: 우주선 뒤에 줄로 끌려옴), `T118a-gun.png`(T118a_Gun 프레임 115: 강화된 행성의 빨간 고리 + 남은 시간 호 + ▲ 셋), `T118a-ally.png`(T110a_Laser 출발 480·ally: 셋째 발 창에 포구 초록 육각 방패, 빔 없음).
+- **끄는 거리:** 스펙 24px → 48px. 24·34px에서는 캡슐(R≈14 + 테)이 선체 꼬리(중심 뒤 약 25px)에 붙어 "붙은 장식"처럼 보이고 줄이 안 보였다. 48px + 줄을 꼬리(뒤 22px)에 이으면 "끌려온다"가 읽힌다. 그림만이라 시뮬과 무관.
+- **잃는 규칙:** 행성 충돌 판정 vs 고정 `drift_len` → `drift_len`. 표류는 중력을 안 받는 직선이라 결과가 같고, 끝을 ×로 미리 보여 줘 "언제 잃는지"가 준비 단계에서 읽힌다. 배치에서 끝 = 행성 표면으로 맞춘다.
+- **아군 보호 그림:** 막힌 발 = 포구 초록 방패(빔 없음) vs 우주선 둘레 방패 → 포구. 우주선 쪽이면 보호막 아이템과 헷갈리고, 포구에서 막으면 "이번 발은 안 온다"가 예고 1초 동안 보인다. 11px은 작아 15px로 키움.
+- **중력건 효과 표시:** 행성 둘레 색 고리 + 남은 시간 호 + ▲/▼ vs `ItemMark` 재사용 → 코드 고리. ItemMark는 플레이어가 건 아이템 표시라 같은 그림이면 "내가 건 것"으로 읽힌다. 색(빨강/파랑)은 아이템 색과 같게 둬 배율 뜻은 같다.
+- 에셋 A/B: ASSETS "사람 선택 대기(나중에)" [T118a] 줄.
 
 ## 구현 결과 (마감 시 작성)
+- **만든 것·바꾼 것:** 설계대로. `RescueCapsule.gd` + `Rescue_Capsule.tscn`, `Turret.gd` kind `GRAVGUN` + `Turret_Gun.tscn`(+ `ally_blocked`·`shot_no`, 그림), `StageBase`(`_apply_rescue`·`_gun_mult`·`ally_help`·`_record_rescue`, 카운터 `tow_frame`·`gun_frames`·`rescued`), `Ship.tow_mult`, `GameState.is_rescued/prev_rescued/record_rescue`, `BodyClass` 구조·건 표, `sim30.py`·`t118a.py`, 테스트 씬 2 + OBJ 14줄, ReplayRunner `ALLY` 줄, SVG 2 + 후보 2, `AssetPreview`, GIMMICKS PNG 2.
+- **튜닝 값:** 건 = 봉인탄 탄(예고 30·260 px/s) + `GUN_F` 180, ×1.5/×0.5, period ≥ 180(테스트 480). 구조 = 표류 12 px/s, 잡음 22, 추진 ×0.75, 끄는 그림 48px. 아군 = 레이저 번호 %3==2, 봉인 30·빙결 15.
+- **엔진 = 시뮬(헤드리스 OBJ, 첫 시도 일치):** rescue_pick WIN 179(towf 91, rescued) · rescue_late_pick WIN 299(212) · rescue_miss WIN 376 · rescue_lost WIN 176 · gun_up_bend WIN 211(gunf 141) · gun_ability_off MAP_OUT 303 · gun_down MAP_OUT 291 · gun_window_missed MAP_OUT 543(gunf 10) · gun_item_down MAP_OUT 295 · ally_laser_third_off LASER 566 · ally_laser_third WIN 677 · ally_laser_first LASER 86 · ally_shell_half WIN 171(locked 30) · ally_freeze_half WIN 287(frozen 15).
+- **sim30 = sim29:** `t118a.py eq 0 20` 85배치 27,878입력 · `eq 1 30` 95배치 31,998입력 fails 0(T110a·T110b 표 포함).
+- **리플레이 1~70 + objects:** 헤드리스 전체 DONE 모두 true(all_win·deterministic·idle_fails·all_star·base_no_star·items·objects_ok, OBJ 135줄). 끄는 거리·아군 방패 크기를 바꾼 뒤의 화면은 `T118a-tow.png`(48px)만 새로 찍음 — `T118a-ally.png`는 키우기 전 11px 방패
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 ✓
+- **알려진 한계:** ALLY 줄은 앞 칸에 캡슐이 있는 스테이지(72~)가 생겨야 실제로 돈다(지금은 OBJ ally 줄로만 확인). 구조 보상 아군 그림은 막힌 레이저 발·짧아진 잠김 호뿐(HUD 아군 표시 없음 — 72 만들 때 화면에서 판단). 캡슐은 한 번에 하나만 끈다. 중력건 목표는 행성(planets)만(블랙홀·태양 목표는 시뮬 미지원).

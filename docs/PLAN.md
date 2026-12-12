@@ -835,6 +835,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 
 ### T118a. 구조 캡슐 + 중력건 (71~75용) 🔍
 - T110a와 같은 방식. 구조 = 선택(별처럼), 끄는 동안 추진 가속 ×0.75, 저장 `milkyway/stage<n>` 키 `rescued`, 다음 칸에서 아군 보호(레이저 셋째 발 막음·탄 효과 절반). **ReplayRunner에 구조 켬 줄**(n+1을 구조 켬으로 한 번 더, 둘 다 WIN). 중력건 = 행성 ×1.5/×0.5 180f, 아이템과 곱. `moon_titan.svg`(배경).
+- (T118a 결과: 문서 `docs/tasks/T118a-rescue-gravgun.md`, 시뮬 `sim30`·`t118a.py`. 끄는 그림 거리는 읽히게 48px로, 레이저 셋째 발은 포구 초록 방패로 막힘.)
 
 ### T118b. 기믹 설치탄 (76~80용) 🔍
 - T110a와 같은 방식. 설치 종류 = 자기장 영역·바람 띠·플라즈마 폭풍, 240f, 착탄 점선 원 + 기믹 아이콘 + 남은 시간 테두리. T119e(75) 뒤에 한다.

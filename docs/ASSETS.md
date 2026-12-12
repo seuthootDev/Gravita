@@ -58,6 +58,8 @@
 | `planets/jet_tgf.svg` | 256×256 | TGF 행성(T80). 청회색 `#5A6680`→`#11151F` 뇌운 몸체 + 가운데 흰 네 갈래 섬광 별 + 끊긴 흰 고리 + 갈라지는 번개 3 + 흰 림, R=112. 섬광 영역·예고는 코드(`_draw_tgf`), 잠김 표시는 `TgfLock.gd` |
 | `planets/magnetar.svg` | 256×256 | 마그네타(T91). 짙은 남보라 `#4B3A9E`→`#0C0822` 몸체 + 가운데 흰 중성자별 핵(반투명 원 글로우) + 위아래 극을 잇는 흰 쌍극 자기력선 세 쌍 + 자홍 `#FF6BDB` 극 빛 원뿔 + 연보라 `#B8A6FF` 림, R=112. 영역 호·SGR 링·예고는 코드(`_draw_magnetar`) |
 | `space/turret_laser.svg`, `turret_shell.svg` | 64×64 | 적 포대(T110a). 같은 청회 육각 받침 `#2A3142`(R=18 꼭짓점, scale 1) + 돔 + 포신 +X(`aim_deg`로 돎). 레이저 = 가는 포신 + `danger` 포구·돔 핵, 봉인탄 = 굵은 포신 + 흰 테 포구·돔 고리(TGF 색). 정해진 선 점선·예고·빔·탄은 코드(`Turret._draw`) |
+| `space/rescue_capsule.svg` | 48×48 | 구조 캡슐(T118a). 흰-회 둥근 캡슐 + 주황 테·안테나 + 큰 둥근 창 안의 초록 생명체(눈 둘), 몸체 R≈14(scale 1). 표류 점선·끝 ×·"!" 말풍선·끄는 줄은 코드(`RescueCapsule._draw`) |
+| `space/moon_titan.svg` | 128×128 | 타이탄(T118a, 단원 14 배경 고향 위성). 주황 방사 그라디언트 + 안개 띠 셋·메탄 호수 둘 + 대기 테(반투명 원 겹침), R=56(moon.svg와 같아 Moon 그림만 바꿔 씀) |
 | `space/turret_freeze.svg`, `ally_tanker.svg` | 64×64 | T110b. 빙결 포대 = T110a 육각 받침 + 연청 포신·육각 결정 포구·돔 핵. 아군 급유선 = 길쭉한 흰-초록 배(기수·발사관 +X, 초록 연료 탱크, 지느러미) — 둥근 천체·육각 포대와 다른 실루엣. 탄(결정·캡슐)·예고·점선은 코드(`Turret._draw`), 멈춘 우주선 얼음 껍질은 `IceShell.gd` |
 | `space/milkyway_gate.svg` | 96×96 | 은하수 길 입구(T64). 연보라 `#B8B0FF` 별빛 고리 R=30 + 흰 점선 + 가운데 네 갈래 별 + 둘레 별 점 5(scale = 입구 반경 20 × 1.15 / 30). 띠·흐르는 별 점·출구 화살촉은 코드(`MilkyWay._draw`) |
 | `space/moon.svg` | 128×128 | 회색 위성. 크레이터 3~4개 |
@@ -99,3 +101,4 @@
 
 - [T110a] `space/turret_laser.svg`·`turret_shell.svg` — 적 포대 몸체 · 후보 A 육각 받침(적용) / B 둥근 돔(`_candidates/turret_*_round.svg`) · 추천 이유: 둥근 몸체는 "크기 = 중력"인 천체로 읽힘, 육각은 중력 없는 구조물로 읽히고 24px에서도 포신 방향이 보임(`docs/screenshots/T110a-turrets.png` 오른쪽 위 비교) · 바꾸는 법: `Turret_Laser.tscn`·`Turret_Shell.tscn`의 `Body` 텍스처
 - [T110b] `space/turret_freeze.svg`·`ally_tanker.svg` — 빙결 포대·아군 급유선 몸체 · 빙결: A 육각 받침(적용) / B 둥근 돔(`_candidates/turret_freeze_round.svg`, T110a 후보 B와 짝) · 급유선: A 길쭉한 배(적용) / B 네모 화물선 + 탱크 둘(`_candidates/ally_tanker_hauler.svg`) · 추천 이유: 빙결은 T110a와 같은 받침이라 "적 포대 한 가족"으로 읽힘(T110a를 B로 바꾸면 이것도 B). 급유선 A는 24px에서도 기수 방향이 보이는 "배"이고, B는 네모 몸체가 충전 정거장·구조물로 읽힘(cairosvg 96px·32px 나란히 비교) · 바꾸는 법: `Turret_Freeze.tscn`·`Ally_Tanker.tscn`의 `Body` 텍스처
+- [T118a] `space/rescue_capsule.svg`·`moon_titan.svg` — 구조 캡슐·단원 14 배경 위성 · 캡슐: A 둥근 캡슐 + 큰 창(적용) / B 가로 알약 구명정 + 위쪽 유리 돔(`_candidates/rescue_capsule_pill.svg`) · 타이탄: A 안개 띠 + 호수(적용) / B 띠 없이 북쪽 호수 셋(`_candidates/moon_titan_lakes.svg`) · 추천 이유: 캡슐 A는 생명체 얼굴이 창 한가운데라 24px에서도 "누가 타 있다"가 읽히고 둥근 몸이 표류 방향과 상관없이 같아 보임(B는 기울면 어색, 끌려올 때 우주선 꼬리와 실루엣이 겹침). 타이탄 A의 띠가 "두꺼운 대기 = 타이탄"을 보여 주고 회색 달·주황 행성과 구별됨 · 바꾸는 법: `Rescue_Capsule.tscn`의 `Body` 텍스처, 타이탄은 쓰는 스테이지 Moon 노드의 그림 텍스처

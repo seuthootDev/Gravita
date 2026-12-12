@@ -159,7 +159,7 @@ const GUN_DOWN := 0.5
 const RESCUE_DRIFT := 12.0
 const RESCUE_HIT := 22.0
 const RESCUE_THRUST := 0.75
-const RESCUE_TOW := 24.0
+const RESCUE_TOW := 48.0
 
 ## 피날레 구간(T85, 보이기 전용 자동 비행 — 시뮬에 없음). 진입 = 우주선 중심 거리 < FinaleZone.radius.
 ## 진입 속력에서 FINALE_SPEED까지 FINALE_ACCEL로 올리며 경로를 따라 Goal로, 도착 뒤 FINALE_HOLD 프레임 섬광 → 결과 패널.

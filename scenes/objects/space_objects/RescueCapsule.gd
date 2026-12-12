@@ -100,7 +100,7 @@ func _draw() -> void:
 	var d := dir()
 	if towed:
 		if _ship != null:  # 끄는 줄: 캡슐 → 우주선 꼬리
-			var to := to_local(_ship.global_position - Vector2.from_angle(_ship.rotation) * 10.0)
+			var to := to_local(_ship.global_position - Vector2.from_angle(_ship.rotation) * 22.0)
 			draw_line(Vector2.ZERO, to, Color(C_LINE, 0.7), 1.5, true)
 			draw_circle(Vector2.ZERO, 13.0, Color(C_LINE, 0.12))
 		return
