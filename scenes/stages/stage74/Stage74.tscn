@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Gas.tscn" id="3"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Freeze.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Gun.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="bh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage74" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage74"
+display_name = "Stage 74 — 얼면 창이 닫힌다"
+fuel_seconds = 0.5
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(168, 195)
+launch_frame = 160
+star_solution_thrust = PackedInt32Array(250, 270)
+star_launch_frame = 240
+item_solution_thrust = PackedInt32Array(160, 190)
+item_launch_frame = 160
+item_solution_items = {
+"BlackHole": "gravity_down"
+}
+
+[node name="Planet" parent="." instance=ExtResource("3")]
+size_class = 1
+position = Vector2(577, 398)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("4")
+
+[node name="BlackHole" parent="." instance=ExtResource("bh")]
+position = Vector2(124, 556)
+
+[node name="TurretGun" parent="." instance=ExtResource("8")]
+position = Vector2(489, 243)
+aim_deg = 60.6
+reach = 128.3
+period_frames = 360
+phase_seconds = 4.4167
+gun_up = true
+target = NodePath("../Planet")
+
+[node name="TurretFreeze" parent="." instance=ExtResource("7")]
+position = Vector2(765, 543)
+aim_deg = -89.2
+reach = 146.8
+period_frames = 180
+phase_seconds = 1.6833
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(947, 318)
+initial_velocity = Vector2(-201, 154)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(60, 252)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(420, 396)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
