@@ -1,23 +1,38 @@
 extends Node
 
-## 해답 영상(사람 요청 2026-12-08): 시작 화면 · 스테이지 선택 도입 뒤 Stage 1~30을 저장된 해법으로 차례로 재생한다. 별 해법이 있으면 별 해법.
+## 해답 영상(사람 요청 2026-12-08): 시작 화면 · 스테이지 선택 도입 뒤 모든 스테이지를 저장된 해법으로 차례로 재생한다. 별 해법이 있으면 별 해법, 구조 캡슐 칸(RESCUE_RUNS)은 구조하는 길.
 ## 녹화: Godot --write-movie <out.avi> --fixed-fps 60 res://tools/reel/SolutionReel.tscn (끝나면 스스로 종료).
 
 const CARD_FRAMES := 75
 const HOLD_FRAMES := 70
 const MAX_FRAMES := 7200
+## 사람 2026-12-12: 구조 캡슐이 있는 칸은 별 해법 대신 구조하는 길(엔진에서 rescued=true + WIN 확인, 2026-12-13).
+const RESCUE_RUNS := {
+	"stage71": {"launch": 30, "thrust": [86, 126]},
+	"stage73": {"launch": 300, "thrust": [304, 328]},
+	"stage75": {"launch": 210, "thrust": [210, 245]},
+	"stage80": {"launch": 80, "thrust": [80, 111]},
+}
 
 var _card: CanvasLayer
 
 
+## 나눠 녹화(디스크 절약): 사용자 인자 `-- <첫 번호> <끝 번호>`(1부터). 도입은 첫 번호가 1일 때만, 끝 화면은 끝 번호가 마지막일 때만.
 func _ready() -> void:
-	await _show_intro()
+	var a := OS.get_cmdline_user_args()
+	var first := int(a[0]) if a.size() > 0 else 1
+	var last := int(a[1]) if a.size() > 1 else GameState.STAGES.size()
 	GameState.replay_mode = true
+	if first <= 1:
+		await _show_intro()
 	for entry in GameState.STAGES:
 		var idx := GameState.stage_index(entry.id)
+		if idx + 1 < first or idx + 1 > last:
+			continue
 		await _show_card(idx)
-		await _run(entry.path)
-	await _show_end()
+		await _run(entry.path, entry.id)
+	if last >= GameState.STAGES.size():
+		await _show_end()
 	GameState.replay_mode = false
 	get_tree().quit()
 
@@ -87,19 +102,25 @@ func _show_end() -> void:
 	var c := CenterContainer.new()
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	l.add_child(c)
-	var t := UiKit.title_label("G R A V I T A   ·   1 – 30", 40)
+	var t := UiKit.title_label("G R A V I T A   ·   1 – %d" % GameState.STAGES.size(), 40)
 	c.add_child(t)
 	for i in 90:
 		await get_tree().physics_frame
 
 
-func _run(path: String) -> void:
+func _run(path: String, id := "") -> void:
 	var stage: Node = load(path).instantiate()
-	if not stage.star_solution_thrust.is_empty():
+	if RESCUE_RUNS.has(id):
+		stage.solution_thrust = PackedInt32Array(RESCUE_RUNS[id].thrust)
+		stage.launch_frame = RESCUE_RUNS[id].launch
+	elif not stage.star_solution_thrust.is_empty():
 		stage.solution_thrust = stage.star_solution_thrust
 		stage.launch_frame = stage.star_launch_frame
 	var done := [false]
-	stage.stage_cleared.connect(func(_s: bool, _f: float) -> void: done[0] = true)
+	stage.stage_cleared.connect(func(_s: bool, _f: float) -> void:
+		if RESCUE_RUNS.has(id):
+			print("reel: %s rescued=%s" % [id, stage.get("rescued")])
+		done[0] = true)
 	stage.stage_failed.connect(func(r: String) -> void:
 		push_warning("reel: %s failed %s" % [path, r])
 		done[0] = true)
