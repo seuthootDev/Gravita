@@ -60,7 +60,7 @@ fi
 
 # C8 — every completed stage scene stores a non-empty solution. Stage 11~ (T22) also needs a star
 # solution (base solution must skip the star; ReplayRunner checks that).
-for i in $(seq 1 82); do
+for i in $(seq 1 83); do
   if [ "$i" -le 5 ]; then t=$((i + 3))     # stage1~5 = T4~T8
   elif [ "$i" -le 10 ]; then t=$((i + 8))  # stage6~10 = T14~T18
   elif [ "$i" -le 15 ]; then t=$((i + 13)) # stage11~15 = T24~T28

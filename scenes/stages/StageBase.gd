@@ -309,6 +309,16 @@ func _start_main2(k: int) -> void:
 	freeze_until = -1
 	star_collected = false
 	ship.riding = null
+	# T127c: 본 맵 2는 본 맵 1과 독립 — 한 판 한 번 상태(길 탑승·정거장 급유·캡슐 끌기)를 되돌린다(시뮬 = 새 run).
+	for n in get_tree().get_nodes_in_group(CONTACT_GROUP):
+		if "used" in n:
+			n.used = false
+	if towing != null:
+		towing.towed = false
+		towing._ship = null
+		towing = null
+	tow_frame = -1
+	ship.tow_mult = 1.0
 	ship.global_position = _ship_start_pos
 	ship.rotation = _ship_start_rot
 	ship.max_speed = max_speed
