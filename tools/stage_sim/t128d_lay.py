@@ -51,5 +51,8 @@ def main1(oh=None, room_on=True, d=None, **kw):
                        points=[gl(p) for p in PTS_L])
     return lay
 
-# 해법(엔진 export와 같게): 본 맵 1 출발 L·밀기 [L, L+N1], 방 밀기 = 코어 frame부터 ROOM_N. 본 맵 2 = MAIN2 frame.
-TESS_L = 120; TESS_N1 = 19; ROOM_N = 42
+# 해법(엔진 export와 같게): 본 맵 1 출발 L·밀기 [L+A, L+A+N1], 방 밀기 = 코어 frame(458)부터 ROOM_N. 본 맵 2 = MAIN2 frame.
+TESS_L = 160; TESS_A = 205; TESS_N1 = 14; ROOM_N = 55     # tess_solution [365, 379, 458, 513] → ●
+LAUNCH = 60; SOL = (150, 24); STAR_SOL = (150, 33)       # 기본 [210, 234] · 별 [210, 243]
+ITEM = (60, 150, 6)                                      # 행성 M 약화: L 60 [210, 216]
+STAR = (902.8, 137.3)
