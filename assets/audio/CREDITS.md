@@ -28,3 +28,8 @@ Tallbeard 라이선스 원문: 번들 `_LICENSE.txt`(CC0; NFT·AI 학습 용도�
 | `ui_move.ogg` / `ui_back.ogg` | UI 이동 / 뒤로 | 같은 팩 `sfx_09b` / `sfx_09a` | CC0 |
 | `item.ogg` | 아이템 장착·해제 | 같은 팩 `sfx_22a` | CC0 |
 | `clear.wav`, `ui_confirm.wav`, `refuel.wav`, `freeze.wav`, `seal.wav` | 클리어(다장조 화음 한 번) / 확인·출발 버튼음(높은 도 한 음) / 급유 / 빙결 맞음 / 봉인 맞음 | 직접 합성(`tools/sfx/make_clear.py` clear_f, `make_btn.py` btn_tok, `make_sfx.py`, `make_hits.py`, `make_ice.py`) | 자체 제작 |
+| `reflect.wav`, `jet.wav`, `frb.wav`, `deploy.wav` | 반사판 / 제트에 밀림 / FRB 파면 / 설치탄 설치 | 직접 합성(`tools/sfx/make_gimmick.py` reflect_b, jet_push, frb_hit, deploy_place) | 자체 제작 |
+| `zone_mag.wav`, `zone_wind.wav`, `zone_frost.wav`, `zone_heat.wav`, `zone_cloud.wav`, `zone_gun.wav` | 영역 안 반복: 자기장·바람·서리·화염·가스 구름·중력건 | 직접 합성(`make_gimmick.py` *_loop) | 자체 제작 |
+| `road_in.ogg` / `road_out.ogg` | 은하수 길 타기 / 내리기 | 60 CC0 Sci-Fi SFX `sfx_04c` / `sfx_14b` | CC0 |
+| `capsule.ogg` | 구조 캡슐 잡기 | Kenney `impactMetal_002` | CC0 |
+| (`shield.ogg` 재사용) | TGF 섬광 잠김 | Kenney `forceField_000` | CC0 |

@@ -17,6 +17,9 @@ const TESS_ROOM := 1
 const TESS_MAIN2 := 2
 const SHIELD_BROKEN := 2
 const TURRET_GROUP := "turret"
+const CONTACT_GROUP := "ship_contact"
+const ABILITY_GROUP := "ability_planet"
+const GEO_GROUP := "geo_storm"
 
 var st: Node
 var _launched := false
@@ -33,6 +36,19 @@ var _dist := {}
 var _swing_last := -1000
 var _phase := -1
 var _turret_last := -1000
+# 기믹 효과(2026-12-13)
+var _reflect_hits := 0
+var _riding := false
+var _towing := false
+var _tgf_until := -1
+var _seal_seen := 0
+var _jet := 0
+var _jet_prev_on := false
+var _frb := 0
+var _deploy_on := {}
+var _wind := 0
+var _cloud := 0
+var _gun := 0
 
 
 func _ready() -> void:
@@ -78,6 +94,7 @@ func _physics_process(_delta: float) -> void:
 	if not st.launched or st.finished:
 		if st.finished:
 			Audio.thrust(false)
+			Audio.zones_off()
 		return
 	var f: int = st.frame
 	var ship: Node2D = st.ship
@@ -98,6 +115,7 @@ func _physics_process(_delta: float) -> void:
 	_check_warp(ship)
 	_check_swing(f, ship)
 	_check_turrets(f, ship)
+	_check_gimmicks(f, ship)
 
 
 func _hit(field: String, mine: String, key: String) -> void:
@@ -159,3 +177,78 @@ func _check_turrets(f: int, ship: Node2D) -> void:
 		elif not t.is_tanker() and a == BodyClass.SHELL_WARN_F:
 			Audio.sfx("shell")
 			_turret_last = f
+
+
+## 기믹 효과음(2026-12-13 사람 선택): 반사판·은하수 길·구조 캡슐·TGF·제트·FRB·설치탄(한 번) + 영역 반복(자기장·바람·서리·화염·구름·중력건).
+func _check_gimmicks(f: int, ship: Node2D) -> void:
+	var hits := 0
+	for c in get_tree().get_nodes_in_group(CONTACT_GROUP):
+		if c.has_method("endpoints"):
+			hits += int(c.get("hits"))
+	if hits > _reflect_hits:
+		Audio.sfx("reflect")
+	_reflect_hits = hits
+	var riding: bool = ship.get("riding") != null
+	if riding != _riding:
+		Audio.sfx("road_in" if riding else "road_out")
+	_riding = riding
+	var tow: bool = st.towing != null
+	if tow and not _towing:
+		Audio.sfx("capsule")
+	_towing = tow
+	# TGF: 잠김 끝이 늘었는데 봉인탄에 맞은 게 아니면 섬광.
+	var lock: int = st.tgf_lock_until
+	var seals: int = st.seal_hits
+	if lock > _tgf_until and seals == _seal_seen and lock > f:
+		Audio.sfx("tgf")
+	_tgf_until = lock
+	_seal_seen = seals
+	var jf: int = st.jet_frames
+	var jet_on := jf > _jet
+	if jet_on and not _jet_prev_on:
+		Audio.sfx("jet")
+	_jet_prev_on = jet_on
+	_jet = jf
+	var fp: int = st.frb_pushes
+	if fp > _frb:
+		Audio.sfx("frb")
+	_frb = fp
+	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
+		if t.is_deployer():
+			var on: bool = t.deploy_on(f)
+			if on and not bool(_deploy_on.get(t, false)):
+				Audio.sfx("deploy")
+			_deploy_on[t] = on
+	# 영역(안에 있는 동안). 길 위에서는 능력 영역이 꺼진다(StageBase와 같음).
+	var pos := ship.global_position
+	var frost := false
+	var hot := false
+	var mag := false
+	if not riding:
+		for pl in get_tree().get_nodes_in_group(ABILITY_GROUP):
+			if not pl.in_zone(pos):
+				continue
+			if pl.is_ice():
+				frost = true
+			elif pl.is_fire():
+				hot = true
+			elif pl.is_magnetar():
+				mag = true
+			elif not (pl.is_sprite() or pl.is_wind() or pl.is_frb() or pl.is_blue() or pl.is_giant() or pl.is_tgf()):
+				mag = true
+		for g in get_tree().get_nodes_in_group(GEO_GROUP):
+			if g.in_zone(pos):
+				mag = true
+	Audio.zone("mag", 1.0 if mag else 0.0)
+	Audio.zone("frost", 1.0 if frost else 0.0)
+	var heat: float = st.heat
+	Audio.zone("heat", clampf(0.35 + heat, 0.0, 1.0) if hot else (heat * 0.6 if heat > 0.05 else 0.0))
+	var w: int = st.wind_frames
+	Audio.zone("wind", 1.0 if w > _wind else 0.0)
+	_wind = w
+	var cl: int = st.cloud_frames
+	Audio.zone("cloud", 1.0 if cl > _cloud else 0.0)
+	_cloud = cl
+	var gn: int = st.gun_frames
+	Audio.zone("gun", 1.0 if gn > _gun else 0.0)
+	_gun = gn

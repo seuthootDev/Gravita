@@ -31,7 +31,28 @@ const SFX := {
 	"ui_confirm": "res://assets/audio/sfx/ui_confirm.wav",
 	"ui_back": "res://assets/audio/sfx/ui_back.ogg",
 	"item": "res://assets/audio/sfx/item.ogg",
+	# 기믹 효과(2026-12-13 사람 선택)
+	"reflect": "res://assets/audio/sfx/reflect.wav",
+	"road_in": "res://assets/audio/sfx/road_in.ogg",
+	"road_out": "res://assets/audio/sfx/road_out.ogg",
+	"capsule": "res://assets/audio/sfx/capsule.ogg",
+	"tgf": "res://assets/audio/sfx/shield.ogg",  # TGF 잠김 = forceField_000(보호막과 같은 파일)
+	"jet": "res://assets/audio/sfx/jet.wav",
+	"frb": "res://assets/audio/sfx/frb.wav",
+	"deploy": "res://assets/audio/sfx/deploy.wav",
 }
+## 영역 안에 있는 동안 반복(zone(key, 0~1)로 크기를 정하면 서서히 따라간다).
+const ZONES := {
+	"mag": "res://assets/audio/sfx/zone_mag.wav",
+	"wind": "res://assets/audio/sfx/zone_wind.wav",
+	"frost": "res://assets/audio/sfx/zone_frost.wav",
+	"heat": "res://assets/audio/sfx/zone_heat.wav",
+	"cloud": "res://assets/audio/sfx/zone_cloud.wav",
+	"gun": "res://assets/audio/sfx/zone_gun.wav",
+}
+## 영역 소리 최대 크기(dB, ≈ −34 LUFS — 배경에 깔리는 정도).
+const ZONE_DB := {"mag": -11.0, "wind": -17.0, "frost": -20.0, "heat": -12.0, "cloud": -18.0, "gun": -20.0}
+const ZONE_FADE_PER_SEC := 3.0
 const STAGE_AUDIO := preload("res://scenes/core/StageAudio.gd")
 ## 메뉴 곡이 나오는 화면(게임 밖 화면 전체). 테스트·도구 씬은 곡을 바꾸지 않는다.
 const MENU_SCENES := ["res://scenes/startScreen/", "res://scenes/ui/"]
@@ -43,6 +64,7 @@ const SFX_DB := {
 	"tess_in": -3.0, "tess_out": -3.5, "freeze": 2.0, "seal": -9.5, "shield": -15.0,
 	"laser": -13.0, "shell": -11.0, "swingby": -13.0,
 	"launch": -10.0, "ui_confirm": -10.0, "ui_move": -16.0, "ui_back": -12.0, "item": -12.0,
+	"reflect": -8.0, "road_in": -3.5, "road_out": -3.0, "capsule": -4.0, "tgf": -15.0, "jet": -13.0, "frb": -6.0, "deploy": -6.0,
 }
 ## 곡별 크기(dB, 곡마다 소리 크기가 달라 ≈ −26 LUFS로 맞춤).
 const MUSIC_TRACK_DB := {
@@ -73,6 +95,9 @@ var _cache := {}
 var _last_f := {}
 var _scene: Node
 var _focus_quiet_until := 0
+var _zone_p := {}
+var _zone_amt := {}
+var _zone_target := {}
 
 
 func _ready() -> void:
@@ -96,6 +121,15 @@ func _ready() -> void:
 	_thrust.volume_db = -80.0
 	_thrust.stream = _load(THRUST, true)
 	add_child(_thrust)
+	for z in ZONES:
+		var zp := AudioStreamPlayer.new()
+		zp.bus = "SFX"
+		zp.volume_db = -80.0
+		zp.stream = _load(ZONES[z], true)
+		add_child(zp)
+		_zone_p[z] = zp
+		_zone_amt[z] = 0.0
+		_zone_target[z] = 0.0
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 	get_tree().node_added.connect(_on_node_added)
 
@@ -175,13 +209,15 @@ func _on_music_finished(p: AudioStreamPlayer) -> void:
 
 
 ## 화면에 맞는 곡: 스테이지 씬이면 스테이지(하드 목록이면 하드), 그 밖은 메뉴. 테서랙트 방은 StageAudio가 바꾼다.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_update_zones(delta)
 	var sc := get_tree().current_scene
 	if sc == _scene:
 		return
 	_scene = sc
 	_focus_quiet_until = Engine.get_process_frames() + FOCUS_QUIET_F  # 새 화면의 첫 포커스는 소리 없이
 	thrust(false)
+	zones_off()
 	if sc == null:
 		return
 	if sc.is_in_group("stage"):
@@ -232,6 +268,31 @@ func thrust(on: bool) -> void:
 		_fade(_thrust, THRUST_DB, 0.05, false)
 	else:
 		_fade(_thrust, -80.0, 0.12, true)
+
+
+## 영역 소리 크기 목표(0 = 끔, 1 = 최대). 매 프레임 StageAudio가 부른다.
+func zone(key: String, amount: float) -> void:
+	if _zone_target.has(key):
+		_zone_target[key] = clampf(amount, 0.0, 1.0)
+
+
+func zones_off() -> void:
+	for z in _zone_target:
+		_zone_target[z] = 0.0
+
+
+func _update_zones(delta: float) -> void:
+	for z in _zone_p:
+		var a: float = move_toward(_zone_amt[z], _zone_target[z], ZONE_FADE_PER_SEC * delta)
+		_zone_amt[z] = a
+		var p: AudioStreamPlayer = _zone_p[z]
+		if a <= 0.001:
+			if p.playing:
+				p.stop()
+			continue
+		if not p.playing:
+			p.play()
+		p.volume_db = float(ZONE_DB[z]) + linear_to_db(a)
 
 
 # ---------- UI ----------
