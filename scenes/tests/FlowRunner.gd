@@ -64,6 +64,8 @@ func _ready() -> void:
 
 	await _check_mid_unit_clear("stage65")  # T117: 단원 마무리(마지막 칸 아님) 클리어 → 보상 → 다음 단원 첫 칸
 	await _check_mid_unit_clear("stage75")  # T121: 단원 14 마무리 → 보상(무효 2·약화 1) → 단원 15 첫 칸(76)
+	await _check_mid_unit_clear("stage80")  # T129: 단원 15 마무리 → 보상(무효·약화·제거 1) → 단원 16 첫 칸(81)
+	await _check_mid_unit_clear("stage85")  # T129: 단원 16 마무리(테서랙트 + 피날레) → 보상(무효·약화·강화 1) → 단원 17 첫 칸(86)
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -153,6 +155,8 @@ func _check_unit_rewards() -> void:
 		and GameState.unit_reward("stage70") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
 	_check("rewards: stage75 ability_off2 down1 · stage80 off1 down1 gravoff1 (T119e·T125)", GameState.unit_reward("stage75") == {"ability_off": 2,
 		"gravity_down": 1} and GameState.unit_reward("stage80") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
+	_check("rewards: stage85 off1 down1 up1 · stage90 none (T127e·T129)", GameState.unit_reward("stage85") == {"ability_off": 1,
+		"gravity_down": 1, "gravity_up": 1} and GameState.unit_reward("stage90").is_empty())
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 
@@ -334,7 +338,17 @@ func _on_node_added(n: Node) -> void:
 			n.launch_frame = n.star_launch_frame
 		if not _inject_sol.is_empty():
 			sol = _inject_sol
-		n.input = ThrustInput.replay(sol, n.launch_frame)
+		var tess: Dictionary = n.tess_solution
+		if tess.is_empty():
+			n.input = ThrustInput.replay(sol, n.launch_frame)
+		else:
+			# T129: 테서랙트 스테이지는 리플레이 모드처럼 층마다 입력을 갈아 끼운다 — 본 맵 1·방 = tess_solution,
+			# 본 맵 2(frame 0부터) = 위 해법(StageBase가 replay_mode에서만 하던 일, 키보드 모드라 여기서 한다).
+			n.input = ThrustInput.replay(PackedInt32Array(tess.get("thrust", [])), int(tess.get("launch_frame", 0)))
+			var lf: int = n.launch_frame
+			n.tess_phase_changed.connect(func(phase: int) -> void:
+				if phase == 2:  # StageBase.Tess.MAIN2
+					n.input = ThrustInput.replay(sol, lf))
 		_injected_at = n.frame
 		get_tree().node_added.disconnect(_on_node_added)
 
