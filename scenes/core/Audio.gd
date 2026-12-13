@@ -52,8 +52,8 @@ const MUSIC_TRACK_DB := {
 	"res://assets/audio/music/tess_ludum_dare_32_05.ogg": -11.0,
 	"res://assets/audio/music/hard_pondering_the_cosmos.mp3": -8.0,
 }
-## 하드 스테이지 배경음악을 쓰는 스테이지 id(범위는 사람이 정한다 — 정하기 전까지 비어 있음 = 모두 일반 곡).
-const HARD_STAGES: Array[String] = []
+## 하드 스테이지 배경음악을 쓰는 스테이지 id = 이중 테서랙트 구간 146~150(사람 결정 2026-12-13). 아직 없는 스테이지라 지금은 효과 없음.
+const HARD_STAGES: Array[String] = ["stage146", "stage147", "stage148", "stage149", "stage150"]
 const THRUST_DB := -12.0
 const FADE := 0.8
 ## 같은 효과음은 이 프레임 수 안에 한 번만(시계 대신 프레임 수 — checks.sh 결정성 규칙).
