@@ -1,7 +1,7 @@
 # T128b 별 칸 정밀: 별 WIN이 어떤 L·A·N에서 나오나 + 기본 해법은 별 안 먹나. python t128bstar2.py x y [L A N]
 import sys, numpy as np, sim33, t128b_lay as Y
 st = (float(sys.argv[1]), float(sys.argv[2])); lay = dict(Y.main2(0), star=st)
-Ls = np.arange(0, 300, 5); As = np.arange(0, 121, 3); Ns = np.arange(1, 55)
+Ls = np.arange(0, 300, 5); As = np.arange(0, 121, 3); Ns = np.arange(1, int(Y.FUEL*60)+1)
 S = []; W = []
 for L in Ls:
     AA, NN = [g.ravel() for g in np.meshgrid(As, Ns, indexing='ij')]

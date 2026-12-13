@@ -25,6 +25,7 @@ def wins(lay, Ls=range(0, 300, 25), As=range(0, 151, 6), Nmax=None, Nst=2, maxf=
 def ok_pos(p):
     if not (120 < p[0] < 1030 and 110 < p[1] < 540): return False
     if min(np.hypot(*(p - np.array(q))) for q in (Y.G, Y.SHIP, Y.GUN['p'], Y.OH)) < 140: return False
+    if abs(p[1] - Y.SHIP[1]) < 60 and p[0] < Y.OH[0] + 60: return False   # 본 맵 1 출발 길(블랙홀까지) 위는 피함
     return np.hypot(*(p - np.array(Y.PM))) > 150
 def search(kind, seed, secs):
     rng = np.random.default_rng(seed); t0 = time.time(); k = 0; G = np.array(Y.G)

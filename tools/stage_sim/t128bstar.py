@@ -1,6 +1,6 @@
 # T128b 별 칸: 본 맵 2 WIN run 중 15~40%만 지나는 칸(행성·달 궤도·출발·Goal에서 떨어짐) → 정확 확인(sim33 star). python t128astar.py
 import numpy as np, sim33, t128b_lay as Y
-Ls = np.arange(0, 300, 6); As = np.arange(0, 61, 3); Ns = np.arange(30, 55, 1)
+Ls = np.arange(0, 300, 6); As = np.arange(0, 61, 3); Ns = np.arange(1, 46, 1)
 lay = Y.main2(0); C = 24; NX, NY = 1152//C, 648//C
 vis = np.zeros((NX, NY)); nw = 0; runs = []
 for L in Ls:

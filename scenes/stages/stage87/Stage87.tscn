@@ -24,46 +24,46 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage87"
 display_name = "Stage 87 — 세진 동안의 주황"
-fuel_seconds = 0.9
+fuel_seconds = 0.75
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(36, 77)
-launch_frame = 30
-star_solution_thrust = PackedInt32Array(36, 85)
-star_launch_frame = 30
-tess_solution = {"launch_frame": 10, "thrust": [56, 86]}
-tess_fuel_seconds = 0.9
+solution_thrust = PackedInt32Array(32, 59)
+launch_frame = 20
+star_solution_thrust = PackedInt32Array(32, 62)
+star_launch_frame = 20
+tess_solution = {"launch_frame": 160, "thrust": [215, 245]}
+tess_fuel_seconds = 0.75
 tess_answer = 0
 
 [node name="OrangeHole" parent="." instance=ExtResource("hole")]
-position = Vector2(444.4, 118.6)
+position = Vector2(401, 475)
 
 [node name="OrangePlanetM" parent="." instance=ExtResource("gas")]
 size_class = 1
-position = Vector2(769.6, 159.8)
+position = Vector2(582, 308.8)
 
 [node name="GravityViz" type="Node2D" parent="OrangePlanetM"]
 script = ExtResource("4")
 
 [node name="TurretGun" parent="." instance=ExtResource("gun")]
-position = Vector2(654.7, 79)
-aim_deg = 35.13
-reach = 90.4
+position = Vector2(639.9, 133)
+aim_deg = 108.22
+reach = 135.0
 period_frames = 300
-phase_seconds = 2.3833
+phase_seconds = 4.35
 gun_up = true
 target = NodePath("../OrangePlanetM")
 
 [node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
 size_class = 0
-position = Vector2(432, 336.8)
-spin = -1
+position = Vector2(716.8, 475.3)
+spin = 1
 
 [node name="GravityViz" type="Node2D" parent="OrangeMagnet"]
 script = ExtResource("4")
 
 [node name="OrangeRefl" parent="." instance=ExtResource("refl")]
-position = Vector2(525.7, 243.5)
-rotation = 1.5
+position = Vector2(876.5, 472.5)
+rotation = 1.24
 length = 120.0
 
 [node name="Room" type="Node2D" parent="."]
@@ -93,7 +93,7 @@ size_class = 2
 orbit_target = NodePath("../RoomPlanet")
 orbit_radius = 147.7
 orbit_speed = 1.2566371
-phase_rad = 3.036873
+phase_rad = -0.523599
 
 [node name="P0" type="Node2D" parent="Room"]
 position = Vector2(636, 564)
@@ -117,11 +117,11 @@ element = NodePath("../../OrangeRefl")
 label = "반사판"
 
 [node name="Ship" parent="." instance=ExtResource("2")]
-position = Vector2(215.4, 200.1)
-initial_velocity = Vector2(114.5, -40.7)
+position = Vector2(98.3, 475.3)
+initial_velocity = Vector2(168.1, -0.3)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(660, 180)
+position = Vector2(492, 396)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -132,7 +132,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(900, 228)
+position = Vector2(420, 252)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
