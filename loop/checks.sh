@@ -60,7 +60,7 @@ fi
 
 # C8 — every completed stage scene stores a non-empty solution. Stage 11~ (T22) also needs a star
 # solution (base solution must skip the star; ReplayRunner checks that).
-for i in $(seq 1 86); do
+for i in $(seq 1 90); do
   if [ "$i" -le 5 ]; then t=$((i + 3))     # stage1~5 = T4~T8
   elif [ "$i" -le 10 ]; then t=$((i + 8))  # stage6~10 = T14~T18
   elif [ "$i" -le 15 ]; then t=$((i + 13)) # stage11~15 = T24~T28
@@ -103,10 +103,10 @@ fi
 
 # C10 — (T15b) stage scenes pick body size classes only; physics values and ring colors live in
 # scenes/core/BodyClass.gd. why: players learn "this size pulls this much" only if a class is the same
-# in every stage (human, 2026-12-03). MoonOrbit (orbit path line) may set its own dash_color.
+# in every stage (human, 2026-12-03). MoonOrbit* (orbit path lines, T128e: two moons) may set their own dash_color.
 hits=$(awk 'FNR==1{node=""} /^\[node /{match($0,/name="[^"]*"/); node=substr($0,RSTART+6,RLENGTH-7)}
   /^(gravity_strength|gravity_min_dist|gravity_radius_scale|gravity_radius|body_radius) = /{print FILENAME": "node": "$1}
-  /^dash_color = / && node!="MoonOrbit"{print FILENAME": "node": dash_color"}' scenes/stages/stage*/*.tscn)
+  /^dash_color = / && node !~ /^MoonOrbit/{print FILENAME": "node": dash_color"}' scenes/stages/stage*/*.tscn)
 if [ -n "$hits" ]; then
   bad "stage scene overrides body physics/ring color: $hits" "physics is fixed per size class (BodyClass.gd)"
 else pass "stage scenes use size classes only"; fi
