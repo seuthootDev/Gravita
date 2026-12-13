@@ -295,6 +295,12 @@ func _start_main2(k: int) -> void:
 		for pair in _tess_elements[k]:
 			pair[1].add_child(pair[0])
 			_orangeify(pair[0])
+	# 고르지 않은 요소는 트리 밖이라 따로 지운다(T127e: 나갈 때 Area2D 누수).
+	for j in _tess_elements:
+		if j != k:
+			for pair in _tess_elements[j]:
+				pair[0].free()
+	_tess_elements = {}
 	for o in _tess_outlines:
 		o.queue_free()
 	_tess_outlines = []

@@ -209,6 +209,8 @@ const UNIT_REWARDS := {
 	"stage75": {"ability_off": 2, "gravity_down": 1},
 	# T125: 81~85 지름길용 시작안(81~90 스펙 0절 무효 1·약화 1·제거 1). docs/tasks/T125-units1617.md
 	"stage80": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1},
+	# T127e: 86~90 지름길용 시작안(81~90 스펙 0절 무효 1·약화 1·강화 1 — 85 지름길이 80 보상 약화를 씀). docs/stages/stage85.md
+	"stage85": {"ability_off": 1, "gravity_down": 1, "gravity_up": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
