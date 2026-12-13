@@ -66,9 +66,9 @@ rotation = 0.8657
 length = 120.0
 
 [node name="Capsule" parent="." instance=ExtResource("cap")]
-position = Vector2(949.9, 457.3)
-drift_deg = -37.0
-drift_len = 120.0
+position = Vector2(1070.9, 264.8)
+drift_deg = 148.6
+drift_len = 80.0
 
 [node name="Room" type="Node2D" parent="."]
 position = Vector2(4000, 0)
