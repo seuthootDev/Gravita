@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T129. 9차 마감 QA 🔍 → `DONE` + STOP — PLAN T129 절 · `docs/tasks/T121-qa.md`(형식) · `docs/stages/stage81.md`~`stage90.md` 구현 결과 · BACKLOG [T127a]~[T128e]
+**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** 없음 — 9차(81~90) 끝, 사람이 INBOX로 다음 차수(91~) 또는 TQ를 연다. 사람 확인 목록 = `docs/tasks/T129-qa.md`
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -203,16 +203,16 @@
 - [x] T128d. Stage 89 — 보이는 곳이 아닌 문 (본 맵 1 행성 M 직전 늦은 밀기(A 193~208 · N1 9~18)로 감아 돌며 **아군 급유선 캡슐**(주기 300, 마주 옴, L 100~220)을 잡아야 방 ● 연료가 남음(캡슐 없이 ● 0) → 주황 블랙홀 코어(출발 + 약 298) → 방 행성 S + 달 L(주기 300 = 급유선), ● 반사판 N ≥ 45(꾹, 짧으면 ▲ 웜홀) → 본 맵 2 오렌지 반사판 끝에 튕긴 뒤 **중력 렌즈** 안에서 밀기 A 102~210 · N 17~36(꾹 WIN) → Goal, 연료 67/92%, 별 (902.8,137.3) 더 길게 별/WIN 0.27, 틀린 ▲ 웜홀 짝·◆ 행성 M 천체마다 아이템 × 연료 WIN 0, 지름길 = 행성 M 약화 ×2.5(방치도 WIN), `t128d*.py`) — 2026-12-13
 - [x] T128e. Stage 90 — 고른 중력으로 돌아간다 (단원 17 마무리 + 피날레 → 엔딩, 1600×756: 레이저 박자(창 63/90, 본 맵 1·2 같음)에 출발 → 주황 블랙홀 코어 → 방 행성 S + 달 둘(240·120) — 들어간 때(E%240 80~121)에 맞는 밀기 ● 행성 L ✔ → 본 맵 2 오렌지 행성 L이 보라 블랙홀 반대편에서 당겨 진입 원 → 피날레(진입 직후 블루 빔 + 블랙홀이 Goal로 휘어 모음, 퍼즐 WIN 진입 98.7% Goal, 제트 없음 6% · 블랙홀 없음 26%), 연료 72/89%, 별 (860,88) 더 길게, 틀린 ▲ 바람 띠·◆ 자기장·요소 없음 × 아이템 WIN 0, 지름길 = 레이저 능력 무효 ×1.83(블랙홀 약화는 0), `t128e*.py`) — 2026-12-13
 - [x] INBOX 사운드·91~ 계획 (2026-12-13 사람 결정 넷: PLAN 끝 "사운드 — 130 완성 뒤 마무리" 절(메뉴 BGM Synthwave 4k·하드 BGM Ruskerdax·효과음 CC0 팩 둘) · PLAN "91~ 계획 결정"(91~100 섞기만·101~ 강화판 입문 없이·강화 테서랙트·이중 테서랙트 146~) · GIMMICKS 3·5절 · RULES 세 줄 · 코드 변경 없음) — 2026-12-13
-- [ ] T129. 9차 마감 QA 🔍 → `DONE` + STOP
+- [x] T129. 9차 마감 QA 🔍 (리플레이 1~90 + objects 전부 true(`wrong_fails` 포함), FlowRunner ok=true에 80 → 81 · 85 → 86 단원 넘김 + 테서랙트 층마다 입력 주입(고치기 전 85·90 실패 = 테스트 결함), 피날레 하네스 85·90 문 진입 모두 Goal, `curve.py` 단원 16·17 + 층 이름 파싱 고침 + 90 🎆 칸 고침 + 81~90 튀는 목록, C14(🎆 칸), 사람 확인 목록 `docs/tasks/T129-qa.md`, 게임 코드 변경 없음, `DONE` + STOP) — 2026-12-13
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-13):** INBOX 네 줄 문서만 — 사운드 셋은 PLAN 끝 "사운드" 절, 91~ 계획은 PLAN "91~ 계획 결정"·GIMMICKS 3절·RULES. 81~90 결과는 `docs/stages/stage81.md`~`stage90.md` 구현 결과(90 배치 = `tools/stage_sim/t128e_lay.py`).
-- **다음:** T129 9차 마감 QA(PLAN T129: 리플레이 1~90 + objects, 아이템 지름길, FlowRunner(90 → 피날레 → 엔딩), 피날레 하네스 85·90, `curve.py` 단원 16·17 + 튀는 목록, 사람 확인 목록 `docs/tasks/T129-qa.md`) → 상태 `DONE` + `loop/STOP`.
-- **QA가 꼭 적을 것:** 지름길 86~90 = 88(설치탄 무효)·89(행성 M 약화)·90(레이저 무효) 셋(스펙 "3 이상" 충족), 81~85 = 84·85 둘(스펙 셋과 다름, [T127c]). 피날레 90은 스펙 "블랙홀 나선"이 아니라 블랙홀이 휘어 모으는 짧은 길(stage90 리뷰). 단원 16·17 아이콘이 모두 `blackhole`([T127a]).
-- **엔진 확인:** `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 `only_stage` = `OS.get_cmdline_user_args()[0]` 후 `super._ready()`) + `_tmp/RR.tscn` → 콘솔 exe `--headless --fixed-fps 60 --path . res://_tmp/RR.tscn -- stage90`. 전체 1~N은 `ReplayRunner.tscn`(약 8분, `timeout 590`, DONE 줄로 판정). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **층 화면:** `_tmp/shot.gd`(창 실행 `--fixed-fps 60 --path . res://_tmp/Shot.tscn -- <씬> 층 frame png …`, `GameState.replay_mode = true`, 씬 instantiate, `_physics_process`에서 `tess_phase`·`frame` 맞으면 `paused` → 10 process_frame + `frame_post_draw` → `save_png`, `PROCESS_MODE_ALWAYS`, 다 찍으면 quit). `_tmp/`는 바퀴 끝에 지움.
-- **구조 캡슐:** 81~90은 선택으로만(86~90은 안 넣음). **DONE + STOP:** T129 뒤 한 번.
+- **이번(2026-12-13):** T129 9차 마감 QA 끝 → 상태 `DONE` + `loop/STOP`. 결과·사람 확인 목록 = `docs/tasks/T129-qa.md`(81~90 정답 요약·테서랙트 사용법·지름길·❓ ①②·에셋 대기).
+- **다음:** 사람이 INBOX로 연다 — 91~(PLAN "91~ 계획 결정": 91~100 섞기만, 101~ 강화판 입문 없이, 이중 테서랙트 146~) 또는 TQ. 루프가 먼저 할 것 없음.
+- **테스트 주의:** FlowRunner는 테서랙트 스테이지에 층마다 입력을 갈아 끼운다(`_on_node_added`, `tess_phase_changed` MAIN2). 새 테서랙트 칸을 마지막 칸으로 넣으면 FlowRunner로 꼭 확인(T127~T128 동안 이 결함이 안 보였음).
+- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 약 8분(`timeout 590`, 백그라운드로 돌리고 DONE 줄 판정). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`. 한 스테이지 = `_tmp/rr.gd`(`extends ReplayRunner`, `only_stage` = 사용자 인자) 방식.
+- **스크린샷:** 창 실행 `--fixed-fps 60 --path . res://_tmp/Shot.tscn`(씬 instantiate, `paused` → 10 process_frame + `frame_post_draw` → `save_png`, `PROCESS_MODE_ALWAYS`). 테서랙트 층은 `tess_phase` 0/1/2로 고름. `_tmp/`는 바퀴 끝에 지움.
+- **곡선:** difficulty.md 맵 칸에만 🎆(C14). 층이 셋인 행의 L·A 칸은 첫 값이 곡선에 찍힘(대략값).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표

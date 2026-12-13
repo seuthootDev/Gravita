@@ -152,5 +152,28 @@ if [ -n "$ov" ]; then
   bad "magnetar field overlap: $ov" "move the magnetar so its zone (body+60) clears other magnetic zones"
 else pass "magnetar zones clear of other magnetic zones"; fi
 
+# C14 — (T129) a stage whose scene has a FinaleZone carries 🎆 in the map column of docs/stages/difficulty.md, and 🎆
+# appears in no other column. why: curve.py reads the finale ▼ only from the map column; 75·80 (T121) and 90 (T129)
+# lost their ▼ — the second time a finale mark was in the wrong place or missing.
+fin=$(python - <<'PY'
+import re,glob,os
+rows={}
+for l in open('docs/stages/difficulty.md',encoding='utf-8'):
+    if re.match(r'^\| \d+ \|',l):
+        c=[x.strip() for x in l.strip().strip('|').split('|')]
+        rows[int(c[0])]=c
+bad=[]
+for n,c in rows.items():
+    sc=f'scenes/stages/stage{n}/Stage{n}.tscn'
+    has=os.path.exists(sc) and 'FinaleZone' in open(sc,encoding='utf-8').read()
+    if has and '🎆' not in c[8]: bad.append(f'{n}:no-🎆-in-map')
+    if any('🎆' in x for i,x in enumerate(c) if i!=8): bad.append(f'{n}:🎆-outside-map')
+print(' '.join(bad))
+PY
+)
+if [ -n "$fin" ]; then
+  bad "difficulty.md finale mark: $fin" "put 🎆 in the map column of every stage with a FinaleZone, nowhere else"
+else pass "difficulty.md finale marks in map column"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
