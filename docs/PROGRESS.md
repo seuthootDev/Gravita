@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** DONE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** BLOCKED: godot-ai MCP 미연결(ECONNREFUSED, Godot 프로세스는 떠 있음) — 사람이 에디터/MCP 서버를 다시 켜고 상태 ACTIVE·STOP 삭제  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** 없음 — 9차(81~90) 끝, 사람이 INBOX로 다음 차수(91~) 또는 TQ를 연다. 사람 확인 목록 = `docs/tasks/T129-qa.md`
 
 ## 태스크 체크리스트
@@ -207,6 +207,7 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
+- **2026-12-13 바퀴:** INBOX 미처리(10차 91~95 열기 등)를 시작하려 했으나 `editor_state` 불가(godot-ai ECONNREFUSED 3회) → ③-10대로 아무것도 안 고치고 BLOCKED + STOP. 다시 켜지면 INBOX 첫 줄(10차)부터.
 - **이번(2026-12-13):** T129 9차 마감 QA 끝 → 상태 `DONE` + `loop/STOP`. 결과·사람 확인 목록 = `docs/tasks/T129-qa.md`(81~90 정답 요약·테서랙트 사용법·지름길·❓ ①②·에셋 대기).
 - **다음:** 사람이 INBOX로 연다 — 91~(PLAN "91~ 계획 결정": 91~100 섞기만, 101~ 강화판 입문 없이, 이중 테서랙트 146~) 또는 TQ. 루프가 먼저 할 것 없음.
 - **테스트 주의:** FlowRunner는 테서랙트 스테이지에 층마다 입력을 갈아 끼운다(`_on_node_added`, `tess_phase_changed` MAIN2). 새 테서랙트 칸을 마지막 칸으로 넣으면 FlowRunner로 꼭 확인(T127~T128 동안 이 결함이 안 보였음).
