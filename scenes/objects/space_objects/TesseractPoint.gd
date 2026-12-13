@@ -9,12 +9,25 @@ const C_POINT := Color(1.0, 0.72, 0.38)
 @export var index := 0
 ## 이 포인트가 본 맵 2에 만드는 요소(스테이지 안 노드 경로, 이 노드 기준).
 @export var element: NodePath
+## 요소가 노드 여럿일 때(T127e: 웜홀 짝 = 끝점 둘 + 연결 점선). element와 함께 쓰면 둘 다 넣는다.
+@export var elements: Array[NodePath] = []
 ## 방에 적는 요소 이름(예: "반사판").
 @export var label := ""
 
 
 func is_tesseract_point() -> bool:
 	return true
+
+
+## 이 포인트의 요소 노드 경로 전부(element + elements, 빈 경로 뺌).
+func element_paths() -> Array[NodePath]:
+	var out: Array[NodePath] = []
+	if not element.is_empty():
+		out.append(element)
+	for e in elements:
+		if not e.is_empty():
+			out.append(e)
+	return out
 
 
 func hits(pos: Vector2) -> bool:

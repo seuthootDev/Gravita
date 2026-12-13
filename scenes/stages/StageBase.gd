@@ -172,7 +172,7 @@ var tess_room: Node2D = null
 var tess_phase := Tess.MAIN2
 ## 닿은 포인트 번호(-1 = 아직).
 var tess_point := -1
-var _tess_elements := {}  # 포인트 번호 -> [요소 노드, 원래 부모]
+var _tess_elements := {}  # 포인트 번호 -> [[요소 노드, 원래 부모], …] (T127e: 노드 여럿)
 var _tess_outlines: Array = []
 var _tess_items := {}  # 본 맵 1·방 동안 맡아 둔 건 아이템(본 맵 2 준비 단계에 돌려줌)
 var _ship_start_pos := Vector2.ZERO
@@ -222,13 +222,18 @@ func _ready() -> void:
 func _setup_tesseract() -> void:
 	tess_phase = Tess.MAIN1
 	for p in tess_room.points():
-		var el := p.get_node(p.element) as Node2D
-		var parent := el.get_parent()
-		var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
-		_tess_elements[p.index] = [el, parent]
-		parent.remove_child(el)
-		add_child(o)
-		_tess_outlines.append(o)
+		var pairs := []
+		for path in p.element_paths():
+			var el := p.get_node(path) as Node2D
+			var parent := el.get_parent()
+			pairs.append([el, parent])
+			parent.remove_child(el)
+			# 웜홀 연결 점선(a_path)처럼 몸 없는 장식은 윤곽을 그리지 않는다(T127e).
+			if el.get("a_path") == null:
+				var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
+				add_child(o)
+				_tess_outlines.append(o)
+		_tess_elements[p.index] = pairs
 	_tess_items = items
 	items = {}
 	_rebuild_item_mult()
@@ -287,9 +292,9 @@ func _start_main2(k: int) -> void:
 	tess_point = k
 	tess_phase = Tess.MAIN2
 	if _tess_elements.has(k):
-		var pair: Array = _tess_elements[k]
-		pair[1].add_child(pair[0])
-		_orangeify(pair[0])
+		for pair in _tess_elements[k]:
+			pair[1].add_child(pair[0])
+			_orangeify(pair[0])
 	for o in _tess_outlines:
 		o.queue_free()
 	_tess_outlines = []
@@ -342,6 +347,8 @@ func _start_main2(k: int) -> void:
 ## 오렌지 요소 외형: 원본 그림 + 주황 modulate + 빛 줄 격자 테(orange_veil). 물리는 원본 그대로.
 func _orangeify(el: Node2D) -> void:
 	el.modulate = Color(1.0, 0.72, 0.42)
+	if el.get("a_path") != null:
+		return  # 웜홀 연결 점선(T127e): 색만
 	var veil := Sprite2D.new()
 	veil.name = "OrangeVeil"
 	veil.texture = preload("res://assets/svg/effects/orange_veil.svg")
