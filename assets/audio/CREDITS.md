@@ -10,7 +10,7 @@
 | `tess_ludum_dare_32_05.ogg` | 테서랙트 방 | "Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle | CC0 | 위와 같음 |
 | `hard_pondering_the_cosmos.mp3` | 하드 스테이지(범위 미정 — `Audio.HARD_STAGES`) | "Pondering the Cosmos" — Ruskerdax (OpenGameArt) | 퍼블릭 도메인 | 의무 아님 — "Music: Ruskerdax" 권장 |
 
-Tallbeard 라이선스 원문: 번들 `_LICENSE.txt`(CC0; NFT·AI 학습 용도는 작가가 지지하지 않음 — 게임 사용은 해당 없음).
+Tallbeard 라이선스 원문: `music/Tallbeard_LICENSE.txt`(CC0; NFT·AI 학습 용도는 작가가 지지하지 않음 — 게임 사용은 해당 없음).
 
 ## 효과음 (`sfx/`)
 | 파일 | 장면 | 원본 | 라이선스 |
