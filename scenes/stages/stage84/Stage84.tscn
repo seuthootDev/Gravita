@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnetar.tscn" id="3"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Orange.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnet.tscn" id="magnet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Volcanic.tscn" id="volc"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt.tscn" id="wind"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="ice"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractPoint.gd" id="pt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage84" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage84"
+display_name = "Stage 84 — 돌려 감을 쪽"
+fuel_seconds = 0.8
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(90, 126)
+launch_frame = 60
+star_solution_thrust = PackedInt32Array(150, 170)
+star_launch_frame = 60
+item_solution_thrust = PackedInt32Array(240, 250)
+item_launch_frame = 60
+item_solution_items = {
+"Magnetar": "gravity_up"
+}
+tess_solution = {"launch_frame": 60, "thrust": [249, 256]}
+tess_fuel_seconds = 1.0
+tess_answer = 0
+
+[node name="Magnetar" parent="." instance=ExtResource("3")]
+size_class = 0
+spin = -1
+position = Vector2(518.9, 474.6)
+
+[node name="GravityViz" type="Node2D" parent="Magnetar"]
+script = ExtResource("4")
+
+[node name="OrangeHole" parent="." instance=ExtResource("hole")]
+position = Vector2(725, 235)
+
+[node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
+size_class = 0
+position = Vector2(512.4, 234.2)
+spin = 1
+
+[node name="GravityViz" type="Node2D" parent="OrangeMagnet"]
+script = ExtResource("4")
+
+[node name="OrangePlanetM" parent="." instance=ExtResource("volc")]
+size_class = 1
+position = Vector2(647.9, 362)
+
+[node name="GravityViz" type="Node2D" parent="OrangePlanetM"]
+script = ExtResource("4")
+
+[node name="OrangeWind" parent="." instance=ExtResource("wind")]
+position = Vector2(869, 450.7)
+rotation = 2.419551
+size = Vector2(200, 110)
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(4000, 0)
+script = ExtResource("room")
+entry_pos = Vector2(135.9, 158.7)
+entry_vel = Vector2(122.3, -67.7)
+
+[node name="RoomPlanet1" parent="Room" instance=ExtResource("rocky")]
+size_class = 0
+position = Vector2(396.7, 164.1)
+
+[node name="GravityViz" type="Node2D" parent="Room/RoomPlanet1"]
+script = ExtResource("4")
+
+[node name="RoomPlanet2" parent="Room" instance=ExtResource("ice")]
+size_class = 0
+position = Vector2(665.9, 238.1)
+
+[node name="GravityViz" type="Node2D" parent="Room/RoomPlanet2"]
+script = ExtResource("4")
+
+[node name="P0" type="Node2D" parent="Room"]
+position = Vector2(584, 296)
+script = ExtResource("pt")
+index = 0
+element = NodePath("../../OrangeMagnet")
+label = "자기장"
+
+[node name="P1" type="Node2D" parent="Room"]
+position = Vector2(552, 120)
+script = ExtResource("pt")
+index = 1
+element = NodePath("../../OrangePlanetM")
+label = "행성 M"
+
+[node name="P2" type="Node2D" parent="Room"]
+position = Vector2(728, 104)
+script = ExtResource("pt")
+index = 2
+element = NodePath("../../OrangeWind")
+label = "바람 띠"
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(193.7, 279.2)
+initial_velocity = Vector2(130.5, 32.7)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(732, 516)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(660, 516)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
