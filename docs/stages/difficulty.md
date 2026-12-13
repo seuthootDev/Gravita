@@ -3,9 +3,7 @@
 > T104(2026-12-11)에 만들었다. 130개를 검토할 때 전부 다시 손보지 않고 **튀는 스테이지만** 고르기 위한 표다. 갱신 규칙은 맨 아래.
 > 곡선 그림은 이 표에서 `python tools/difficulty/curve.py`로 다시 그린다(표 칸 형식을 바꾸지 말 것).
 
-![난이도 곡선](difficulty-curve.png)
-
-(SVG 원본: [difficulty-curve.svg](difficulty-curve.svg))
+![난이도 곡선](difficulty-curve.png) (SVG 원본: [difficulty-curve.svg](difficulty-curve.svg))
 
 ## 칸 읽는 법
 - **출발 창 L:** 이기는 출발 프레임 폭(준비 단계 → Enter 때). `없음 — 출발 때 무관` = 정지 배치이거나 박자가 없어 출발 때가 판단이 아님.
