@@ -31,6 +31,11 @@ solution_thrust = PackedInt32Array(150, 183)
 launch_frame = 150
 star_solution_thrust = PackedInt32Array(150, 190)
 star_launch_frame = 150
+item_solution_thrust = PackedInt32Array(20, 53)
+item_launch_frame = 20
+item_solution_items = {
+"TurretDeploy": "ability_off"
+}
 tess_solution = {"launch_frame": 208, "thrust": [274, 304]}
 tess_fuel_seconds = 0.9
 tess_answer = 0
