@@ -1,0 +1,256 @@
+extends Node
+
+## 사운드(2026-12-13 사람 결정 — 곡·효과음 표 = docs/feedback/INBOX "배경음악 역할 확정"·"효과음 장면별 확정", 출처 = assets/audio/CREDITS.md).
+## 배경음악: 메뉴(게임 밖 화면 전체, 화면을 오가도 이어서) / 스테이지(Seaside 두 판 번갈아) / 테서랙트 방 / 하드 스테이지.
+## 효과음: sfx(key) 한 번 재생, 추진은 thrust(on) 반복. 게임 상태는 읽기만 한다(물리·리플레이 결정성과 무관 — StageAudio가 듣는다).
+## 소리 크기 = "Music"·"SFX" 버스(여기서 만든다).
+
+const MUSIC := {
+	"menu": ["res://assets/audio/music/menu_synthwave_4k.mp3"],
+	"stage": ["res://assets/audio/music/stage_seaside_endless_waves.ogg", "res://assets/audio/music/stage_seaside_coral_reef.ogg"],
+	"tess": ["res://assets/audio/music/tess_ludum_dare_32_05.ogg"],
+	"hard": ["res://assets/audio/music/hard_pondering_the_cosmos.mp3"],
+}
+const SFX := {
+	"launch": "res://assets/audio/sfx/ui_confirm.wav",  # 출발 = 버튼음(사람 결정)
+	"swingby": "res://assets/audio/sfx/swingby.ogg",
+	"crash": "res://assets/audio/sfx/crash.ogg",
+	"fail_soft": "res://assets/audio/sfx/fail_soft.ogg",
+	"clear": "res://assets/audio/sfx/clear.wav",
+	"star": "res://assets/audio/sfx/star.ogg",
+	"refuel": "res://assets/audio/sfx/refuel.wav",
+	"wormhole": "res://assets/audio/sfx/wormhole.ogg",
+	"tess_in": "res://assets/audio/sfx/tess_in.ogg",
+	"tess_out": "res://assets/audio/sfx/tess_out.ogg",
+	"laser": "res://assets/audio/sfx/laser.ogg",
+	"shell": "res://assets/audio/sfx/shell.ogg",
+	"shield": "res://assets/audio/sfx/shield.ogg",
+	"freeze": "res://assets/audio/sfx/freeze.wav",
+	"seal": "res://assets/audio/sfx/seal.wav",
+	"ui_move": "res://assets/audio/sfx/ui_move.ogg",
+	"ui_confirm": "res://assets/audio/sfx/ui_confirm.wav",
+	"ui_back": "res://assets/audio/sfx/ui_back.ogg",
+	"item": "res://assets/audio/sfx/item.ogg",
+}
+const STAGE_AUDIO := preload("res://scenes/core/StageAudio.gd")
+## 메뉴 곡이 나오는 화면(게임 밖 화면 전체). 테스트·도구 씬은 곡을 바꾸지 않는다.
+const MENU_SCENES := ["res://scenes/startScreen/", "res://scenes/ui/"]
+const THRUST := "res://assets/audio/sfx/thrust.ogg"
+## 효과음별 크기(dB) — 파일 소리 크기(LUFS·피크)를 재서 맞춘 값(2026-12-13 "너무 정신없다" → 자주 나는 소리는 낮게).
+## 한 번씩 나는 사건(클리어·충돌·빙결·봉인·테서랙트) ≈ −22~−26 LUFS, 자주 나는 소리(추진·스윙바이·포대·UI 이동) ≈ −32 LUFS.
+const SFX_DB := {
+	"clear": -6.0, "crash": -7.0, "fail_soft": -6.0, "star": -4.0, "refuel": -14.0, "wormhole": -7.0,
+	"tess_in": -3.0, "tess_out": -3.5, "freeze": 2.0, "seal": -9.5, "shield": -15.0,
+	"laser": -13.0, "shell": -11.0, "swingby": -13.0,
+	"launch": -10.0, "ui_confirm": -10.0, "ui_move": -16.0, "ui_back": -12.0, "item": -12.0,
+}
+## 곡별 크기(dB, 곡마다 소리 크기가 달라 ≈ −26 LUFS로 맞춤).
+const MUSIC_TRACK_DB := {
+	"res://assets/audio/music/menu_synthwave_4k.mp3": -8.0,
+	"res://assets/audio/music/stage_seaside_endless_waves.ogg": -12.5,
+	"res://assets/audio/music/stage_seaside_coral_reef.ogg": -12.5,
+	"res://assets/audio/music/tess_ludum_dare_32_05.ogg": -11.0,
+	"res://assets/audio/music/hard_pondering_the_cosmos.mp3": -8.0,
+}
+## 하드 스테이지 배경음악을 쓰는 스테이지 id(범위는 사람이 정한다 — 정하기 전까지 비어 있음 = 모두 일반 곡).
+const HARD_STAGES: Array[String] = []
+const THRUST_DB := -12.0
+const FADE := 0.8
+## 같은 효과음은 이 프레임 수 안에 한 번만(시계 대신 프레임 수 — checks.sh 결정성 규칙).
+const SAME_SFX_GAP_F := 4
+const FOCUS_QUIET_F := 15
+const POOL := 10
+
+var _music_key := ""
+var _music_idx := 0
+var _music: Array[AudioStreamPlayer] = []
+var _music_cur := 0
+var _pool: Array[AudioStreamPlayer] = []
+var _pool_i := 0
+var _thrust: AudioStreamPlayer
+var _thrust_on := false
+var _cache := {}
+var _last_f := {}
+var _scene: Node
+var _focus_quiet_until := 0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_ensure_bus("Music")
+	_ensure_bus("SFX")
+	for i in 2:
+		var p := AudioStreamPlayer.new()
+		p.bus = "Music"
+		p.volume_db = -80.0
+		p.finished.connect(_on_music_finished.bind(p))
+		add_child(p)
+		_music.append(p)
+	for i in POOL:
+		var p := AudioStreamPlayer.new()
+		p.bus = "SFX"
+		add_child(p)
+		_pool.append(p)
+	_thrust = AudioStreamPlayer.new()
+	_thrust.bus = "SFX"
+	_thrust.volume_db = -80.0
+	_thrust.stream = _load(THRUST, true)
+	add_child(_thrust)
+	get_viewport().gui_focus_changed.connect(_on_focus_changed)
+	get_tree().node_added.connect(_on_node_added)
+
+
+func _ensure_bus(name: String) -> void:
+	if AudioServer.get_bus_index(name) >= 0:
+		return
+	AudioServer.add_bus()
+	var i := AudioServer.bus_count - 1
+	AudioServer.set_bus_name(i, name)
+	AudioServer.set_bus_send(i, "Master")
+
+
+func _load(path: String, loop := false) -> AudioStream:
+	var key := path + ("#loop" if loop else "")
+	if _cache.has(key):
+		return _cache[key]
+	var s: AudioStream = load(path)
+	if s == null:
+		return null
+	if loop:
+		s = s.duplicate()
+		if "loop" in s:
+			s.loop = true
+	_cache[key] = s
+	return s
+
+
+# ---------- 배경음악 ----------
+
+## 같은 곡 묶음이 이미 나오고 있으면 그대로 둔다(메뉴 화면끼리 오가도 끊기지 않게).
+func play_music(key: String) -> void:
+	if key == _music_key or not MUSIC.has(key):
+		return
+	_music_key = key
+	_music_idx = 0
+	_crossfade(MUSIC[key][0], MUSIC[key].size() == 1)
+
+
+func stop_music() -> void:
+	_music_key = ""
+	for p in _music:
+		_fade(p, -80.0, FADE, true)
+
+
+func _crossfade(path: String, loop: bool) -> void:
+	var old := _music[_music_cur]
+	_music_cur = 1 - _music_cur
+	var p := _music[_music_cur]
+	p.stream = _load(path, loop)
+	p.volume_db = -40.0
+	p.play()
+	_fade(p, float(MUSIC_TRACK_DB.get(path, -12.0)), FADE, false)
+	if old.playing:
+		_fade(old, -80.0, FADE, true)
+
+
+func _fade(p: AudioStreamPlayer, db: float, sec: float, stop_after: bool) -> void:
+	var tw := create_tween()
+	tw.tween_property(p, "volume_db", db, sec)
+	if stop_after:
+		tw.tween_callback(p.stop)
+
+
+## 곡이 여러 판(Seaside)이면 끝날 때 다음 판으로 넘어간다(한 판이면 루프라 끝나지 않는다).
+func _on_music_finished(p: AudioStreamPlayer) -> void:
+	if p != _music[_music_cur] or _music_key == "":
+		return
+	var list: Array = MUSIC[_music_key]
+	if list.size() < 2:
+		p.play()
+		return
+	_music_idx = (_music_idx + 1) % list.size()
+	p.stream = _load(list[_music_idx], false)
+	p.volume_db = float(MUSIC_TRACK_DB.get(list[_music_idx], -12.0))
+	p.play()
+
+
+## 화면에 맞는 곡: 스테이지 씬이면 스테이지(하드 목록이면 하드), 그 밖은 메뉴. 테서랙트 방은 StageAudio가 바꾼다.
+func _process(_delta: float) -> void:
+	var sc := get_tree().current_scene
+	if sc == _scene:
+		return
+	_scene = sc
+	_focus_quiet_until = Engine.get_process_frames() + FOCUS_QUIET_F  # 새 화면의 첫 포커스는 소리 없이
+	thrust(false)
+	if sc == null:
+		return
+	if sc.is_in_group("stage"):
+		return  # 스테이지 곡은 StageAudio가 고른다
+	for pre in MENU_SCENES:
+		if sc.scene_file_path.begins_with(pre):
+			play_music("menu")
+			return
+
+
+## StageBase._ready가 부른다: 스테이지마다 효과음 듣개(StageAudio)를 붙인다(현재 씬이든 리플레이·영상 도구 안이든).
+func attach_stage(stage: Node) -> void:
+	var sa := Node.new()
+	sa.name = "StageAudio"
+	sa.set_script(STAGE_AUDIO)
+	stage.add_child(sa)
+
+
+func stage_music_key(stage_id: String) -> String:
+	return "hard" if HARD_STAGES.has(stage_id) else "stage"
+
+
+# ---------- 효과음 ----------
+
+func sfx(key: String, db := 0.0) -> void:
+	if not SFX.has(key):
+		return
+	var now := Engine.get_process_frames()
+	var path: String = SFX[key]
+	if now - int(_last_f.get(path, -1000)) < SAME_SFX_GAP_F:
+		return
+	_last_f[path] = now
+	var p := _pool[_pool_i]
+	_pool_i = (_pool_i + 1) % POOL
+	p.stream = _load(path)
+	p.volume_db = float(SFX_DB.get(key, 0.0)) + db
+	p.play()
+
+
+## 추진(누르는 동안): 켜면 반복 재생을 올리고, 끄면 짧게 내린다.
+func thrust(on: bool) -> void:
+	if on == _thrust_on:
+		return
+	_thrust_on = on
+	if on:
+		if not _thrust.playing:
+			_thrust.play()
+		_fade(_thrust, THRUST_DB, 0.05, false)
+	else:
+		_fade(_thrust, -80.0, 0.12, true)
+
+
+# ---------- UI ----------
+
+func _on_focus_changed(_c: Control) -> void:
+	if Engine.get_process_frames() < _focus_quiet_until:
+		return
+	sfx("ui_move")
+
+
+## 버튼을 누르면 확인음(스테이지 화면의 출발 버튼은 출발음과 같은 소리라 겹쳐도 한 번).
+func _on_node_added(n: Node) -> void:
+	if n is BaseButton:
+		(n as BaseButton).pressed.connect(sfx.bind("ui_confirm"))
+
+
+func _input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	if k.keycode == KEY_ESCAPE:
+		sfx("ui_back")

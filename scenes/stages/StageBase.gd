@@ -181,6 +181,7 @@ var _ship_start_rot := 0.0
 
 func _ready() -> void:
 	add_to_group("stage")
+	Audio.attach_stage(self)  # 효과음 듣개(읽기만 함, 물리와 무관)
 	if GameState.replay_mode:
 		input = ThrustInput.replay(solution_thrust, launch_frame)
 	if stage_id != "":
