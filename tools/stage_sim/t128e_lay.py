@@ -3,11 +3,11 @@ import math
 SHIP = (149.3, 255.5); V0 = (103.3, 20.7)
 BHP = (659.5, 181.4)                               # 보라 블랙홀(본 맵 1·2, 지름길 = 약화)
 E = (852.0, 420.0); FIN_R = 60.0                   # 피날레 진입 원
-G = (1164.0, 540.0)                                # Goal(피날레 끝)
+G = (1092.0, 492.0)                                # Goal(피날레 끝)
 FUEL = 0.6; TESS_FUEL = 1.0
 WB = (0, 0, 1920, 756)
 OPL = dict(p=(565.2, 527.8), cls=2)                # 답 ●(P0): 오렌지 행성 L
-FIN = dict(bh=[(1307.5, 416.0)], planets=[dict(p=(774.4, 486.0), cls=0, ab='blue', dir=-49.2)])   # 피날레: 블루 제트 → 블랙홀 휘돌기
+FIN = dict(bh=[(1247.0, 456.3)], planets=[dict(p=(774.4, 486.0), cls=0, ab='blue', dir=-49.2)])   # 피날레: 블루 제트 → 블랙홀 휘돌기
 LASER = dict(p=(225.0, 420.0), kind='laser', aim=-90.0, reach=260.0, period=90, phase=0.0)   # 출발 직선을 끊음(창 63/90)
 
 
@@ -47,7 +47,7 @@ def main1(oh=None, room_on=True, **kw):
     lay['tess'] = tess
     return lay
 
-WIND = dict(p=(495.1, 292.8), size=(240.0, 120.0), ang=42.8, acc=300.0)   # 틀린 ▲(P1): 오렌지 바람 띠(진입 원 쪽으로 붊)
+WIND = dict(p=(529.7, 272.6), size=(240.0, 120.0), ang=28.1, acc=300.0)   # 틀린 ▲(P1): 오렌지 바람 띠(진입 원 쪽으로 붊)
 MAG = dict(p=(376.8, 403.7), cls=1, ab='mag', spin=1)   # 틀린 ◆(P2): 오렌지 자기장 행성 M(시계)
 
 

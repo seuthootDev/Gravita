@@ -85,3 +85,34 @@ def check():
 
 
 if __name__ == '__main__' and sys.argv[1] == 'check': check()
+
+
+def fin(step=3):
+    F = 36; As = np.arange(0, 151, 3); Ns = np.arange(1, F+1)
+    AA, NN = [g.ravel() for g in np.meshgrid(As, Ns, indexing='ij')]
+    tot = dict(ent=0, goal=0, goal_noent=0, win_all=0, Lwin=0, nojet=0, nobh=0, off=0)
+    for L in range(0, 90, step):
+        lay = Y.main2(0); o = sim33.run(lay, L+AA, L+AA+NN, L=L, maxf=L+1700)
+        ent = o['fin_f'] > 0; g = o['res'] == 1
+        tot['ent'] += int(ent.sum()); tot['goal'] += int((g & ent).sum()); tot['goal_noent'] += int((g & ~ent).sum()); tot['win_all'] += int(g.sum()); tot['Lwin'] += int(g.any())
+        for k, ly in (('nojet', dict(lay, planets=[p for p in lay['planets'] if p.get('ab') != 'blue'])), ('nobh', dict(lay, bh=lay['bh'][:1]))):
+            o2 = sim33.run(ly, L+AA[ent], L+AA[ent]+NN[ent], L=L, maxf=L+1700); tot[k] += int((o2['res'] == 1).sum())
+        lo = dict(lay, turret=[dict(Y.LASER, item='ability_off')]); tot['off'] += int((sim33.run(lo, L+AA, L+AA+NN, L=L, maxf=L+1700)['res'] == 1).sum())
+    print(tot, 'goal/entered %.3f' % (tot['goal']/tot['ent']), 'nojet %.3f nobh %.3f' % (tot['nojet']/tot['ent'], tot['nobh']/tot['ent']), 'laser off x%.2f' % (tot['off']/tot['win_all']), 'L', tot['Lwin'], '/', 90//step)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'fin': fin()
+
+
+def fin2(step=3):
+    F = 36; As = np.arange(0, 151, 3); Ns = np.arange(1, F+1)
+    AA, NN = [g.ravel() for g in np.meshgrid(As, Ns, indexing='ij')]
+    pw = 0; pg = 0; extra = 0
+    for L in range(0, 90, step):
+        o1 = sim33.run(Y.main2(0, G=Y.E), L+AA, L+AA+NN, L=L, maxf=L+1200); p = o1['res'] == 1
+        o2 = sim33.run(Y.main2(0), L+AA, L+AA+NN, L=L, maxf=L+1700); g = o2['res'] == 1
+        pw += int(p.sum()); pg += int((p & g).sum()); extra += int((g & ~p).sum())
+    print('puzzle WIN (gate r44)', pw, 'of them Goal', pg, '%.3f' % (pg/pw), 'Goal without puzzle WIN', extra)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'fin2': fin2()

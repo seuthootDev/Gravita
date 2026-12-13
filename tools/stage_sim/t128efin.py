@@ -349,3 +349,59 @@ def search7(seed, secs):
 
 
 if __name__ == '__main__' and sys.argv[1] == 'search7': search7(int(sys.argv[2]), float(sys.argv[3]))
+
+
+def wins_L(k=96, seed=0, Ls=(0, 6, 54, 60, 66, 72, 78, 84)):
+    """실제 배치(제트 포함, 레이저 포함)의 퍼즐 WIN(진입 원 r44) 입력 (L, A, N) 표본."""
+    F = int(round(Y.FUEL*60)); out = []
+    AA, NN = [g.ravel() for g in np.meshgrid(np.arange(0, 151, 3), np.arange(1, F+1), indexing='ij')]
+    for L in Ls:
+        o = sim33.run(Y.main2(0, G=Y.E), L+AA, L+AA+NN, L=L, maxf=L+1200); w = np.where(o['res'] == 1)[0]
+        out += [(L, AA[i], NN[i]) for i in w]
+    rng = np.random.default_rng(seed); idx = rng.choice(len(out), min(k, len(out)), replace=False)
+    return np.array([out[i] for i in idx])
+
+
+def visitL(fl, S, maxf=1700):
+    ds = []; js = []; rs = []
+    for L in sorted(set(S[:, 0].tolist())):
+        sel = S[S[:, 0] == L]
+        lay = Y.main2(0, wb=WB); lay['planets'] = [p for p in lay['planets'] if p.get('ab') != 'blue'] + fl['planets']
+        lay['bh'] = lay['bh'][:1] + fl['bh']; lay['G'] = fl.get('G')
+        A = L + sel[:, 1]; B = A + sel[:, 2]
+        o = sim33.run(lay, A, B, L=int(L), maxf=int(L)+maxf, trace=True); tr = o['tr']
+        xs = np.array([t[0] for t in tr]); ys = np.array([t[1] for t in tr]); T = len(tr)
+        fr = np.where(o['fr'] > 0, o['fr'] - L, T)
+        m = np.zeros((len(sel), GX, GY), bool)
+        for e in range(len(sel)):
+            kk = np.arange(min(fr[e], T)); x = xs[kk, e]; y = ys[kk, e]; s_ = (x > Y.E[0] + 150) & (x < 1920) & (y >= 0) & (y < 756)
+            m[e, (x[s_]//CB).astype(int), (y[s_]//CB).astype(int)] = True
+        d = m.copy(); d[:, 1:] |= m[:, :-1]; d[:, :-1] |= m[:, 1:]; m2 = d.copy(); d[:, :, 1:] |= m2[:, :, :-1]; d[:, :, :-1] |= m2[:, :, 1:]
+        ds.append(d); rs.append(o['res'])
+    return np.concatenate(ds), np.concatenate(rs)
+
+
+def search8(seed, secs):
+    S = wins_L(); jet = dict(Y.FIN['planets'][0])
+    X, Yc = np.meshgrid((np.arange(GX)+.5)*CB, (np.arange(GY)+.5)*CB, indexing='ij')
+    dj = None
+    rng = np.random.default_rng(seed); t0 = time.time(); k = 0
+    while time.time() - t0 < secs:
+        bh = (float(rng.uniform(1000, 1750)), float(rng.uniform(80, 700)))
+        if np.hypot(bh[0]-Y.E[0], bh[1]-Y.E[1]) < 310: continue
+        k += 1
+        fl = dict(bh=[bh], planets=[jet]); d, _ = visitL(fl, S); fr = d.mean(0)
+        ok = (fr >= 0.92) & (X > 1050) & (X < 1880) & (Yc > 60) & (Yc < 700) & (np.hypot(X-bh[0], Yc-bh[1]) > 110)
+        if not ok.any(): continue
+        if dj is None: dj = visitL(dict(bh=[], planets=[jet]), S)[0].mean(0)
+        db = visitL(dict(bh=[bh], planets=[]), S)[0].mean(0)
+        ok &= (dj < 0.5) & (db < 0.5)
+        if not ok.any(): continue
+        sc = np.where(ok, fr*1000 + np.hypot(X-bh[0], Yc-bh[1]), 0); i = np.unravel_index(np.argmax(sc), sc.shape)
+        G = (float(X[i]), float(Yc[i]))
+        _, r = visitL(dict(fl, G=G), S)
+        print('%.3f' % (r == 1).mean(), json.dumps(dict(fl, G=G)), np.bincount(r, minlength=8)[:8].tolist(), flush=True)
+    print('tried', k)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'search8': search8(int(sys.argv[2]), float(sys.argv[3]))

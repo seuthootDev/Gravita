@@ -63,8 +63,8 @@ position = Vector2(565.2, 527.8)
 script = ExtResource("4")
 
 [node name="OrangeWind" parent="." instance=ExtResource("wind")]
-position = Vector2(495.1, 292.8)
-rotation = 0.747001
+position = Vector2(529.7, 272.6)
+rotation = 0.490438
 size = Vector2(240, 120)
 accel = 300.0
 
@@ -85,7 +85,7 @@ position = Vector2(774.4, 486)
 script = ExtResource("4")
 
 [node name="FinBlackHole" parent="." instance=ExtResource("bh")]
-position = Vector2(1307.5, 416)
+position = Vector2(1247, 456.3)
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(852, 420)
@@ -164,7 +164,7 @@ position = Vector2(149.3, 255.5)
 initial_velocity = Vector2(103.3, 20.7)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1164, 540)
+position = Vector2(1092, 492)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
