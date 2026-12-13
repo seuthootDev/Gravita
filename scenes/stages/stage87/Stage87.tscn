@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Orange.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Gun.tscn" id="gun"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_NaturalSatellite.tscn" id="moon"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnet.tscn" id="magnet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Gas.tscn" id="gas"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractPoint.gd" id="pt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage87" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage87"
+display_name = "Stage 87 — 세진 동안의 주황"
+fuel_seconds = 0.9
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array(36, 77)
+launch_frame = 30
+star_solution_thrust = PackedInt32Array(36, 85)
+star_launch_frame = 30
+tess_solution = {"launch_frame": 10, "thrust": [56, 86]}
+tess_fuel_seconds = 0.9
+tess_answer = 0
+
+[node name="OrangeHole" parent="." instance=ExtResource("hole")]
+position = Vector2(444.4, 118.6)
+
+[node name="OrangePlanetM" parent="." instance=ExtResource("gas")]
+size_class = 1
+position = Vector2(769.6, 159.8)
+
+[node name="GravityViz" type="Node2D" parent="OrangePlanetM"]
+script = ExtResource("4")
+
+[node name="TurretGun" parent="." instance=ExtResource("gun")]
+position = Vector2(654.7, 79)
+aim_deg = 35.13
+reach = 90.4
+period_frames = 300
+phase_seconds = 2.3833
+gun_up = true
+target = NodePath("../OrangePlanetM")
+
+[node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
+size_class = 0
+position = Vector2(432, 336.8)
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="OrangeMagnet"]
+script = ExtResource("4")
+
+[node name="OrangeRefl" parent="." instance=ExtResource("refl")]
+position = Vector2(525.7, 243.5)
+rotation = 1.5
+length = 120.0
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(4000, 0)
+script = ExtResource("room")
+entry_pos = Vector2(184.5, 384.2)
+entry_vel = Vector2(151.2, 68.6)
+
+[node name="RoomPlanet" parent="Room" instance=ExtResource("rocky")]
+size_class = 0
+position = Vector2(476, 303)
+
+[node name="GravityViz" type="Node2D" parent="Room/RoomPlanet"]
+script = ExtResource("4")
+
+[node name="MoonOrbit" type="Node2D" parent="Room/RoomPlanet"]
+z_index = -1
+script = ExtResource("4")
+radius = 147.7
+dash_color = Color(0.85, 0.87, 0.91, 0.22)
+dash_len = 4.0
+gap_len = 9.0
+width = 1.5
+
+[node name="RoomMoon" parent="Room" instance=ExtResource("moon")]
+size_class = 2
+orbit_target = NodePath("../RoomPlanet")
+orbit_radius = 147.7
+orbit_speed = 1.2566371
+phase_rad = 3.036873
+
+[node name="P0" type="Node2D" parent="Room"]
+position = Vector2(636, 564)
+script = ExtResource("pt")
+index = 0
+element = NodePath("../../OrangePlanetM")
+label = "행성 M"
+
+[node name="P1" type="Node2D" parent="Room"]
+position = Vector2(732, 420)
+script = ExtResource("pt")
+index = 1
+element = NodePath("../../OrangeMagnet")
+label = "자기장"
+
+[node name="P2" type="Node2D" parent="Room"]
+position = Vector2(900, 492)
+script = ExtResource("pt")
+index = 2
+element = NodePath("../../OrangeRefl")
+label = "반사판"
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(215.4, 200.1)
+initial_velocity = Vector2(114.5, -40.7)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(660, 180)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(900, 228)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

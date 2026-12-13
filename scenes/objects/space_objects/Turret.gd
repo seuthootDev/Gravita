@@ -79,6 +79,7 @@ var _ally := false
 ## 중력건: 탄이 사라지는(행성에 닿는) 주기 안 나이, 목표 노드.
 var _gun_hit_age := 0
 var _target: Node2D = null
+var _target_pos := Vector2.ZERO  # T128b: 목표가 트리 밖(테서랙트 본 맵 1 윤곽)일 때 그림 자리
 
 
 ## 설치탄: 자식 Payload를 착탄 점으로(자식 _ready 전 — PlasmaStorm이 _ready에서 자리를 기억한다).
@@ -96,6 +97,8 @@ func _ready() -> void:
 	_orient()
 	_gun_hit_age = gun_hit_age()
 	_target = get_node_or_null(target) as Node2D
+	if _target and _target.is_inside_tree():
+		_target_pos = _target.global_position
 	if Engine.is_editor_hint():
 		return
 	add_to_group(GROUP)
@@ -357,7 +360,7 @@ func _draw_gun_effect(col: Color) -> void:
 	var left := gun_left(_frame) if not _silent else 0
 	if left <= 0:
 		return
-	var c := to_local(_target.global_position)
+	var c := to_local(_target.global_position if _target.is_inside_tree() else _target_pos)
 	var br: float = _target.get("body_radius") if _target.get("body_radius") != null else 40.0
 	var r := br + 12.0
 	var fade := minf(1.0, (BodyClass.GUN_F - left + 1) / 8.0)
