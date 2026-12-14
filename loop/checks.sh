@@ -248,22 +248,29 @@ if [ "${fonts#OK}" = "$fonts" ] || [ -n "$sysfb" ]; then
 else pass "game text glyphs all in bundled fonts"; fi
 
 # C18 — (2026-12-14 INBOX, human decision: Windows export) export_presets.cfg keeps the Windows preset that the
-# pck smoke test proved: dev-only folders out (scenes/tests, tools), translations in, build under ignored build/,
-# and the autoload _mcp_game_helper's runtime + utils (McpLogBacktrace) NOT excluded (else parse error in the build).
+# pck smoke test proved: dev-only folders out (scenes/tests, tools), translations in, build under ignored build/.
+# (2026-12-14 INBOX release strip) dev tools out of the release build: addons/godot_ai, loop_sync, release_strip
+# excluded AND the release_strip export plugin enabled (it hides autoload _mcp_game_helper at export time only —
+# without it the build would boot with a missing autoload script). project.godot keeps the autoload for the editor.
 exp=""
 if [ ! -f export_presets.cfg ]; then exp="missing export_presets.cfg"; else
   grep -q '^name="Windows Desktop"' export_presets.cfg || exp="$exp no-windows-preset"
   ex=$(grep '^exclude_filter=' export_presets.cfg | head -1); inc=$(grep '^include_filter=' export_presets.cfg | head -1)
   case "$ex" in *scenes/tests/*) ;; *) exp="$exp tests-not-excluded";; esac
   case "$ex" in *'tools/*'*) ;; *) exp="$exp tools-not-excluded";; esac
-  case "$ex" in *godot_ai/runtime*|*godot_ai/utils*|*'godot_ai/*'*) exp="$exp godot_ai-runtime-excluded";; esac
+  for d in godot_ai loop_sync release_strip; do
+    case "$ex" in *"addons/$d/*"*) ;; *) exp="$exp $d-not-excluded";; esac
+  done
+  grep -q '^enabled=.*res://addons/release_strip/plugin.cfg' project.godot || exp="$exp release_strip-plugin-off"
+  grep -q 'ProjectSettings.clear(AUTOLOAD_KEY)' addons/release_strip/export_plugin.gd 2>/dev/null || exp="$exp release_strip-no-autoload-strip"
+  grep -q '^_mcp_game_helper=' project.godot || exp="$exp mcp-autoload-gone-from-project(editor needs it)"
   case "$inc" in *'assets/i18n/*.translation'*) ;; *) exp="$exp translations-not-included";; esac
   grep -q '^export_path="build/' export_presets.cfg || exp="$exp export-path-not-build"
   grep -qx 'build/' .gitignore || exp="$exp build-not-ignored"
 fi
 if [ -n "$exp" ]; then
-  bad "export preset:$exp" "see docs/tasks/INBOX-export.md (filters proven by the pck smoke test)"
-else pass "Windows export preset filters intact"; fi
+  bad "export preset:$exp" "see docs/tasks/INBOX-export.md + INBOX-release-strip.md (proven by pck smoke tests)"
+else pass "Windows export preset filters intact + dev tools stripped"; fi
 
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
