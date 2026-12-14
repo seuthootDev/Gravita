@@ -230,7 +230,7 @@
 - **띠 재는 법(93에서 씀, 16:05 도구의 출발점):** `t93fix2_win.py` = 기준 (L n0 a n1 c n2)에서 한 변수만 ±40 흔들어 이 값을 품는 연속 WIN 띠. c = 출구 도착 프레임 기준 둘째 밀기 시작. 처음 조작(n0)은 "그 n0에서 뒤 조작 띠가 모두 ≥ 6f인 n0 연속 범위"(플레이어가 궤도를 보고 a를 맞춤) — robustness 도구도 이 순서 기준을 쓰면 됨. n1 띠는 탱크가 빈 뒤(`t93fix2_fe.py`)를 빼고 셈.
 - **다음:** INBOX 17:40(70·75 Amber 끝점 그림 + checks) → 17:50(45 피날레 바람 띠) → 16:05(여유 폭 도구·목록·6f 미만 고치기) → T132d(94) → T132e(95) → STOP(19:55, `loop/STOP` 내용은 INBOX 그대로, 다음 = T132f).
 - **91~ 기믹 수:** 상한 없음, 하한 91~100 ≥ 5 · 101~120 ≥ 6 · 121~ ≥ 7(PLAN·RULES). 바늘·우회를 풀려고 기믹을 더해도 됨.
-- **에디터:** 이번 바퀴 시작 때 Stage 67이 에디터에서 실행 중이었음(사람이 켰을 수 있어 멈추지 않음). 93 스크린샷은 그 때문에 못 찍었으면 아래 "알려진 한계"에 적힘 — 다음 바퀴가 `docs/screenshots/T132c-stage93-fix.png` 확인.
+- **에디터:** 바퀴 중간에 Stage 67이 에디터에서 실행 중이었음(사람 플레이일 수 있어 멈추지 않고 기다림 — 끝난 뒤 93 스크린샷 `docs/screenshots/T132c-stage93-fix.png`). `project_run` 전에 `editor_state.is_playing`을 볼 것.
 - **pck 확인 방법:** 저장소 밖 복사본 → `--headless --export-pack` → `_tmp/pcklist.py`(커밋 안 함) · `--main-pack GravitaTest.pck res://scenes/tests/FlowRunner.tscn`(약 5분, `user://progress.cfg` 백업 → 복원).
 - **탐색 교훈:** sim `run(L=)`은 호출마다 하나 · `python - <<EOF` 빈 본문은 REPL로 멈춤 · Bash 기본 제한 120초 → 긴 sim은 `timeout` 인자(290000) 같이 · 새 배치는 "떠나기만으로 Goal" 우회를 같이 잴 것 · 별/WIN 0.15~0.35(RULES 91~)와 기본 연료 ≤ 90%를 함께 볼 것(넓은 별 띠는 비율이 커짐 → 출구 뒤 별이 맞추기 쉬움).
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).

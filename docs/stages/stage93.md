@@ -65,5 +65,6 @@
 | 캡슐 | 기본 해법은 급유선 끄면 실패 · 격자 WIN 805 → 급유선 끔 778(−3%) |
 | 끔(같은 격자 WIN 805) | 급유선 778 · 봉인 포대 896 · 플레어 1188 · 요정 능력 0 · 행성 M 0 · 반사판 532(우회 944가 생김) |
 
-- **엔진 리플레이:** 기본 WIN 795 남은 0.10 · 별 WIN 763 남은 0.25 star=true · IDLE FAIL(PLANET_COLLISION) 347 · 회귀 1~93 + objects(아래 PROGRESS HANDOFF).
+- **스크린샷:** [준비 화면 — 반사판(Goal 서북쪽 긴 판)·별·커진 입구·급유선/봉인 포대](../screenshots/T132c-stage93-fix.png) — 테두리·헤일로·글자 잘림 없음, 아이템 바가 출구·행성 M을 가리는 것은 결함 아님(PROMPT ⑥).
+- **엔진 리플레이:** 기본 WIN 795 남은 0.10 · 별 WIN 763 남은 0.25 star=true · IDLE FAIL(PLANET_COLLISION) 347 · 회귀 1~93 + objects 헤드리스 DONE all_win·deterministic·idle_fails·all_star·base_no_star·items·objects_ok·wrong_fails 모두 true. 엔진 = sim 프레임(795·763).
 - **알려진 한계:** 캡슐은 여전히 이긴 입력의 일부만 필요(옛 배치 −12% → −3%) — 기본 해법은 필요. 기본 해법이 띠 가장자리(a 243·c 0)에 있음(띠 폭은 기준 충족). 별 해법은 출구 밀기를 탱크 끝까지(꾹 하한 20). 떠나기부터 꾹 WIN이 조금 남음(옛 배치보다 적음).
