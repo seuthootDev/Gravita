@@ -54,7 +54,8 @@
 GRAVITA
 Made by seuthootDev
 
-Music — Abstraction / Tallbeard Studios · The Cynic Project · Ruskerdax
+Music — Abstraction / Tallbeard Studios · Ruskerdax
+        The Cynic Project / cynicmusic.com / pixelsphere.org
 Sound — Kenney · rubberduck
 Engine — Godot Engine
 (나머지 저작권·라이선스 표시는 `assets/audio/CREDITS.md`·`docs/RELEASE.md` 기준으로 빠짐없이)
