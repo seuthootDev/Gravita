@@ -112,7 +112,7 @@
 | 58 | base | main | L ≥17 · A0 15 · N0 8 | 74 |
 | 58 | star | main | L ≥17 · A0 9 · N0 7 | 41 |
 | 59 | base | main | L ≥17 · A0 ≥17 · N0 빈 탱크(고정 9) | 137 |
-| 59 | star | main | L ≥17 · A0 5 ⚠ · N0 3 ⚠ | 28 |
+| 59 | star | main | L ≥17 · A0 9 · N0 6 | 48 |
 | 60 | base | main | L ≥17 · A0 14 · N0 15 | ? |
 | 60 | star | main | L ≥17 · A0 8 · N0 8 | 80 |
 | 61 | base | main | L ≥17 · A0 16 · N0 4 ⚠ | 100 |
