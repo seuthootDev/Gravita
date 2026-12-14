@@ -5,6 +5,7 @@
 **처리 후:** 루프가 "처리됨"으로 옮기고 `→ 처리 방법 (커밋 해시)`를 붙인다.
 
 ## 미처리
+- [2026-12-14] **Stage 93 바늘 구간을 지금 고친다 — T132d(94)보다 먼저 (사람 결정).** BACKLOG [T132c]: 요정 궤도에서 떠나는 추진 길이 n1이 a마다 1~2프레임뿐(91~ "바늘 금지 ≥ 6f" 위반, 사람 손으로는 운). **91~ 규칙대로 n1 창 ≥ 6f**가 되게 93을 다시 맞춘다(BACKLOG에 적은 방법 — 웜홀 출구 뒤 배치·태양 U자 렌즈·출구 행성 휨 조정 등 — 중 루프 추천안, 스테이지 중심 아이디어 "덜 받고 캡슐로"·판단 수·기믹 수는 유지). 같이 보면 좋은 것: 캡슐이 이긴 입력의 40%만 필요한 점(캡슐이 판단이 되게 더 필요하게 할 수 있으면), 출발·별 창도 ≥ 기준. 끝나면 스테이지 문서·difficulty 행·스크린샷 갱신, 리플레이 1~93 + objects, BACKLOG [T132c] 바늘 항목 닫기(못 고친 것만 남김). 그다음 T132d. **같은 바늘(< 6f)이 생기면 앞으로도 BACKLOG로 미루지 말고 그 스테이지 태스크 안에서 고친다**(못 고치면 배치를 바꿈) — PROMPT/RULES에 한 줄.
 - [2026-12-14] **출시 빌드에서 개발 도구(godot_ai MCP 런타임) 빼기 (사람 결정 — 출시 전 필수).** 지금 autoload `_mcp_game_helper`(`addons/godot_ai/runtime/game_helper.gd`)와 `addons/godot_ai/runtime`·`utils`가 내보낸 게임에 들어간다(출시판에선 디버거 채널이 없어 가만히 있지만, 개발 도구가 판매용 게임에 들어가는 건 빼기로). ① 개발 중(에디터·루프)에는 그대로 동작해야 한다 — autoload를 `project.godot`에서 지우면 MCP 스크린샷이 깨지니 지우지 않는다. 추천 방법: **EditorExportPlugin**(예 `addons/release_strip/`)으로 내보낼 때만 그 autoload를 빼고 `addons/godot_ai/*` 전부·`addons/loop_sync/*`를 내보내기에서 제외(또는 같은 효과의 다른 방법 — 루프 추천안). ② 확인: 내보낸 pck 안에 `addons/godot_ai`·`addons/loop_sync` 파일이 0개, 내보낸 게임 실행 시 autoload 누락 오류 없음(스모크 그대로 ok). checks.sh에 "내보내기 설정이 godot_ai/loop_sync를 넣지 않는지" 검사를 더하면 좋음. ③ `docs/RELEASE.md` 4절 체크리스트에 "출시 빌드에 개발 도구(godot_ai·loop_sync) 없음 확인" 한 줄. 넣는 시점 = 150 마감 QA 앞(내보내기 스모크와 함께).
 
 ## 처리됨
