@@ -80,7 +80,7 @@ scale = Vector2(0.4645, 0.4645)
 shape = SubResource("CircleShape2D_finin")
 
 [node name="FinOut" parent="." instance=ExtResource("4w")]
-position = Vector2(430, 780)
+position = Vector2(1080, 800)
 partner_path = NodePath("../FinIn")
 arrival_offset = Vector2(0, 0)
 
@@ -90,28 +90,28 @@ a_path = NodePath("../FinIn")
 b_path = NodePath("../FinOut")
 
 [node name="FinRail" parent="." instance=ExtResource("mw")]
-points = PackedVector2Array(430, 780, 438, 835, 420, 870, 395, 866)
+points = PackedVector2Array(1080, 800, 1090, 805, 1130, 815, 1300, 815, 1335, 827, 1348, 852.5, 1335, 880, 1305, 890, 1275, 890)
 
 [node name="FinWind" parent="." instance=ExtResource("wind")]
-position = Vector2(212.5, 875)
-rotation = 2.7925268
-size = Vector2(385, 110)
+position = Vector2(700, 885)
+rotation = 3.1415927
+size = Vector2(1260, 110)
 accel = 300.0
 
 [node name="FinCharge1" parent="." instance=ExtResource("charge")]
-position = Vector2(355, 860)
+position = Vector2(1195, 889)
 
 [node name="FinCharge2" parent="." instance=ExtResource("charge")]
-position = Vector2(295, 859)
+position = Vector2(946, 887)
 
 [node name="FinCharge3" parent="." instance=ExtResource("charge")]
-position = Vector2(235, 863)
+position = Vector2(698, 886)
 
 [node name="FinCharge4" parent="." instance=ExtResource("charge")]
-position = Vector2(175, 869)
+position = Vector2(449, 885)
 
 [node name="FinCharge5" parent="." instance=ExtResource("charge")]
-position = Vector2(125, 874)
+position = Vector2(200, 884)
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
 position = Vector2(1164, 300)
