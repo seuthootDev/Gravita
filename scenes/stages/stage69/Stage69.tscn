@@ -21,9 +21,9 @@ stage_id = "stage69"
 display_name = "Stage 69 — 비켜서 받는다"
 fuel_seconds = 0.75
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(253, 293, 424, 436)
+solution_thrust = PackedInt32Array(250, 293, 423, 445)
 launch_frame = 215
-star_solution_thrust = PackedInt32Array(253, 292, 421, 435)
+star_solution_thrust = PackedInt32Array(254, 295, 455, 477)
 star_launch_frame = 215
 item_solution_thrust = PackedInt32Array(238, 280)
 item_launch_frame = 215
@@ -77,7 +77,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(84, 372)
+position = Vector2(370, 330)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
