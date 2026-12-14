@@ -11,22 +11,22 @@
 | 5 | base | main | L 9 · A0 ≥17 · N0 ≥17 | 169 |
 | 6 | base | main | L 9 · A0 ≥17 · N0 ≥17 | 169 |
 | 7 | base | main | L ≥17 · N0 ≥17 | 13 |
-| 8 | base | main | L 9 · N0 5(고정 4) ⚠ · A1 ≥17 · N1 ≥17 | 169 |
+| 8 | base | main | L 9 · N0 6(고정 3) · A1 15 · N1 ≥17 | 160 |
 | 9 | base | main | L ≥17 · N0 빈 탱크(고정 15) | 13 |
 | 9 | star | main | L ≥17 · N0 빈 탱크(고정 8) | 10 |
 | 10 | base | main | L 9 · N0 ≥17 | 13 |
 | 11 | base | main | L ≥17 · N0 빈 탱크(고정 8) | 10 |
 | 11 | star | main | L ≥17 · N0 빈 탱크(고정 7) | 10 |
 | 12 | base | main | L ≥17 · N0 15 | 13 |
-| 12 | star | main | L ≥17 · N0 1 ⚠ | 1 |
+| 12 | star | main | L ≥17 · N0 빈 탱크(고정 6) | 9 |
 | 13 | base | main | L ≥17 · N0 ≥17 | 13 |
-| 13 | star | main | L ≥17 · N0 5 ⚠ | 5 |
+| 13 | star | main | L ≥17 · N0 8 | 8 |
 | 14 | base | main | L ≥17 · N0 ≥17 | 13 |
 | 14 | star | main | L 10 · N0 10 | 10 |
 | 15 | base | main | L ≥17 · N0 8 | 7 |
-| 15 | star | main | L ≥17 · N0 5 ⚠ | 5 |
+| 15 | star | main | L ≥17 · N0 7 | 7 |
 | 16 | base | main | L ≥17 · N0 ≥17 | 13 |
-| 16 | star | main | L ≥17 · N0 5 ⚠ · A1 11 · N1 빈 탱크(고정 8) | 100 |
+| 16 | star | main | L ≥17 · N0 6(고정 3) · A1 ≥17 · N1 빈 탱크(고정 13) | 163 |
 | 17 | base | main | L ≥17 · A0 ≥17 · N0 빈 탱크(고정 9) | 156 |
 | 17 | star | main | L ≥17 · A0 8 · N0 빈 탱크(고정 8) | 99 |
 | 18 | base | main | L ≥17 · A0 ≥17 · N0 빈 탱크(고정 9) | 137 |

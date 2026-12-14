@@ -20,7 +20,7 @@ stage_id = "stage8"
 display_name = "Stage 8 — 나눠 쓰기"
 fuel_seconds = 1.75
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(0, 63, 294, 318)
+solution_thrust = PackedInt32Array(0, 65, 304, 328)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(78, 187)

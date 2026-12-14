@@ -22,7 +22,7 @@ fuel_seconds = 1.35
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(30, 94)
 launch_frame = 30
-star_solution_thrust = PackedInt32Array(30, 104)
+star_solution_thrust = PackedInt32Array(30, 108)
 star_launch_frame = 30
 
 [node name="Ship" parent="." instance=ExtResource("2")]
