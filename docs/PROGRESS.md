@@ -1,7 +1,7 @@
 # 진행 상황
 
-**상태:** BLOCKED: godot-ai MCP 미연결(ECONNREFUSED, Godot 프로세스는 떠 있음) — 사람이 에디터/MCP 서버를 다시 켜고 상태 ACTIVE·STOP 삭제  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** 없음 — 9차(81~90) 끝, 사람이 INBOX로 다음 차수(91~) 또는 TQ를 연다. 사람 확인 목록 = `docs/tasks/T129-qa.md`
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**다음 태스크:** INBOX "10차를 연다 — 91~150" 처리(10차 계획 등록) — 9차(81~90) 끝. 사람 확인 목록 = `docs/tasks/T129-qa.md`
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
