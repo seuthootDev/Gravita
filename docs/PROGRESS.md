@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T132a Stage 91 — 김 속에서만 민다 (PLAN "91~100 구간 태스크 표" · 스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` 2절 — 10차 = 91~150 한 차수, `DONE` + STOP은 150 뒤 한 번)
+**다음 태스크:** T132b Stage 92 — 방향이 바뀌기 전에 (PLAN "91~100 구간 태스크 표" · 스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` 2절 — 10차 = 91~150 한 차수, `DONE` + STOP은 150 뒤 한 번)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -208,7 +208,8 @@
 - [x] T130. Stage 91~100 아이디어 문서 (`docs/superpowers/specs/2026-12-14-stage91-100-ideas.md`: 단원 18 "엉킨 궤도"(91~95, 자연 천체 사슬)·19 "포화 속 항로"(96~100, 적 무기 박자 겹치기), 기믹 5~7·판단 3~4·맵 1440~1920×756, 테서랙트 칸 = 94·98(한 맵 여덟 칸이 101~ 비교 기준), 1~90 기믹 모두 한 번 이상(4절), 95 피날레 블루 제트 + 반사판·100 블랙홀 + 웜홀 + 바람 띠 → 엔딩, stage90 보상 무효·약화·제거 1, stage95 무효 2·약화 1, 91~ 판단 세는 법(T129 교훈) → RULES 한 줄, PLAN 91~100 표 고침, 코드 변경 없음) — 2026-12-14
 - [x] INBOX 언어·최종 구간 (2026-12-14 사람 결정 둘: 번역 틀 `assets/i18n/strings.csv` 10언어 + `project.godot` translations·fallback en · ARCHITECTURE "번역" · checks.sh C15·C16 · 최종 구간 141~150(`Audio.HARD_STAGES`·PLAN 8번·4번 구간 다시 나눔·RULES·GIMMICKS·difficulty) · 145·150 긴 피날레 · PLAN **TC 엔딩 크레딧**·**TL 언어 전환** · RELEASE 원어민 검수 대기, 스크린샷 `docs/screenshots/INBOX-i18n-start.png`) — 2026-12-14
 - [x] T131. 100칸 + 선택 화면 🔍 (단원 18 "엉킨 궤도"·19 "포화 속 항로" = 첫 번역 키 `UNIT18/19_NAME`·칸 `S091~S100_NAME` 10언어(영어 단원 19 = "Under Fire" — 긴 안은 목록 숫자와 겹침), 선택 화면·이어하기 이름 `tr()`, 별자리 18 나비(X 교차)·19 곧은 사선, stage90 보상 무효·약화·제거 1, FlowRunner 19페이지 ok=true) — 2026-12-14
-- [ ] T132a~e. Stage 91~95 (단원 18, 94 테서랙트, 95 마무리 + 피날레)
+- [x] T132a. Stage 91 — 짧게 밀어 김 속으로 (스펙 "김 속에서만 민다" → 제목 바꿈, 1440×756: 펄서 박자 출발 58/144 → 첫 밀기 N1 3~13이 화염·얼음 사이 김 길에 머묾(짧으면 화염 행성, 길면 서리에 붙잡힘) → 반사판 아래에 튕겨 은하수 길 → 길 위 둘째 밀기 N2 9~10f 띠 → 큰 행성 L이 휘어 Goal, 연료 61/68%, 별 (1374,584) 0.33, 지름길 = 펄서 중력 제거 ×2.84(스펙 화염 무효는 0), 방치 WIN 0, 우회 = 한 번 꾹 바늘(A1 144~146), `t132a*.py`) — 2026-12-14
+- [ ] T132b~e. Stage 92~95 (단원 18, 94 테서랙트, 95 마무리 + 피날레)
 - [ ] T132f~j. Stage 96~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩)
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
@@ -216,15 +217,16 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-14):** T131 100칸. `SLOT_COUNT` 100, `UNITS` 18·19, `SLOT_NAMES` 91~100 = 키 `S091_NAME`…`S100_NAME`, `UNIT_NAMES` 18·19 = `UNIT18_NAME`·`UNIT19_NAME`(CSV 10언어, `ko` = 스펙 제목, `en` = 새 영어 제목), StageSelect 이름 다섯 곳·StartScreen 이어하기에 `tr()`. stage90 보상 무효 1·약화 1·제거 1. FlowRunner 100칸·19페이지·stage100 final·단원 19 제목 번역 검사 → `DONE ok=true`.
-- **다음:** T132a Stage 91 "김 속에서만 민다"(스펙 2절: 화염 열 + 서리 = 김 띠에서만 밀기, 1440×756). `GameState.STAGES`에 넣으면 칸 이름은 이미 `S091_NAME`(제목을 바꾸면 CSV 그 줄 10언어만 고침 → `filesystem_manage(write_text)`로 다시 import). 스테이지 화면 새 글자(힌트·교훈 등)도 `S091_<말>` 키(C15가 stage91~ 폴더 한글 문자열을 막음).
-- **번역 글자 길이:** 왼쪽 단원 목록 이름 칸 ≈ 라틴 18자·키릴 13자(넘으면 "0/5"와 겹침). 창 `--fixed-fps 60 --path . res://_tmp/Shot.tscn -- <page> <locale> <png>`처럼 `TranslationServer.set_locale`로 언어를 바꿔 찍어 본다.
+- **이번(2026-12-14):** T132a Stage 91 완료. `scenes/stages/stage91/Stage91.tscn` + `GameState.STAGES` stage91(name = 키 `S091_NAME`, HUD 제목도 `display_name = "S091_NAME"`이 Label 자동 번역으로 바뀜) + CSV 제목 10언어 "짧게 밀어 김 속으로 / A Short Push into the Steam". 결과·수치 = `docs/stages/stage91.md` 구현 결과.
+- **다음:** T132b Stage 92 "방향이 바뀌기 전에"(스펙 2절: 레이저 박자 → 지자기 폭풍 색 → 블랙홀 스침 → 소행성, 1440×756). 새 화면 글자는 `S092_<말>` 키(C15).
+- **탐색 교훈(T132a):** ① 무작위 Goal 칸 지도는 "한 번 길게 밀기"가 다른 길(반사판 아래 튕김 등)로 닿는 우회를 놓친다 — 한 번 밀기 격자(L 전부 × A × N)를 래스터로 따로 재서 거를 것(`t132a_g5.py`). ② 박자 기믹은 켜진 박자에 출발한 길이 혼돈으로 우연히 이기지 않는지(방치 WIN 포함) L 전부로 확인(`t132a_ps2.py`). ③ 스펙의 "밀기 시작" 판단은 정적 배치에선 잘 안 생김 — 길이·박자로 판단을 세는 쪽이 빠름.
+- **번역 글자 길이:** 왼쪽 단원 목록 이름 칸 ≈ 라틴 18자·키릴 13자. 창 `--fixed-fps 60 --path . res://_tmp/Shot.tscn -- <page> <locale> <png>` 방식으로 언어 바꿔 찍기.
 - **스테이지 바퀴(T132~):** 스펙 1절 판단 세는 법을 시뮬로 확인(상한 있는 길이·출발 창 ≤ 60%·바늘 금지·지름길 방치 WIN 피함). 테서랙트 칸(94·98)은 `WRONGk` + 틀린 포인트 격자 WIN 0.
-- **멈추지 않음:** 10개마다 QA는 문서만(STOP 없음). `DONE` + STOP은 150 마감 QA 뒤 한 번(그 앞에 TL). 사람 결정은 추천안으로 가고 "사람 결정 대기"에 남김.
-- **테스트 주의:** FlowRunner는 테서랙트 스테이지에 층마다 입력을 갈아 끼운다(`_on_node_added`, `tess_phase_changed` MAIN2). 새 테서랙트 칸을 마지막 칸으로 넣으면 FlowRunner로 꼭 확인. FlowRunner(창)와 헤드리스 ReplayRunner를 **동시에 돌리지 말 것**(둘 다 몇 배 느려져 리플레이가 590초에 잘림, T131).
-- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 **`--fixed-fps 60`**(빠뜨리면 실시간이라 590초에 stage20까지만, T131) 약 8분(`timeout 590`, 백그라운드로 돌리고 DONE 줄 판정). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`. 한 스테이지 = `_tmp/rr.gd`(`extends ReplayRunner`, `only_stage` = 사용자 인자) 방식.
-- **스크린샷:** 창 실행 `--fixed-fps 60 --path . res://_tmp/Shot.tscn`(씬 instantiate, `paused` → 10 process_frame + `frame_post_draw` → `save_png`, `PROCESS_MODE_ALWAYS`). 테서랙트 층은 `tess_phase` 0/1/2로 고름. `_tmp/`는 바퀴 끝에 지움.
-- **곡선:** difficulty.md 맵 칸에만 🎆(C14). 층이 셋인 행의 L·A 칸은 첫 값이 곡선에 찍힘(대략값).
+- **멈추지 않음:** 10개마다 QA는 문서만(STOP 없음). `DONE` + STOP은 150 마감 QA 뒤 한 번(그 앞에 TL).
+- **테스트 주의:** FlowRunner(창)와 헤드리스 ReplayRunner를 동시에 돌리지 말 것. 새 테서랙트 칸을 마지막 칸으로 넣으면 FlowRunner로 확인.
+- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 **`--fixed-fps 60`** 약 8분(`timeout 590`, 백그라운드, DONE 줄 판정). 한 스테이지 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"` — class_name 없음, `only_stage` = 사용자 인자, `_ready`에서 super 뒤 quit). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **스크린샷:** 에디터 `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 검은 화면일 수 있음(한 번 더). `_tmp/`는 바퀴 끝에 지움.
+- **곡선:** difficulty.md 맵 칸에만 🎆(C14). 91 행 더함(곡선 그림은 T133 QA에서 다시 그림).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
