@@ -4,7 +4,6 @@
 > 곡선 그림은 이 표에서 `python tools/difficulty/curve.py`로 다시 그린다(표 칸 형식을 바꾸지 말 것).
 
 ![난이도 곡선](difficulty-curve.png) (SVG 원본: [difficulty-curve.svg](difficulty-curve.svg))
-
 ## 칸 읽는 법
 - **출발 창 L:** 이기는 출발 프레임 폭(준비 단계 → Enter 때). `없음 — 출발 때 무관` = 정지 배치이거나 박자가 없어 출발 때가 판단이 아님.
 - **시작 창 A:** 출발 뒤 추진을 **시작**해도 이기는 프레임 폭(두 번 밀기면 둘째 시작 창 A2). 출발 창이 있으면 대개 문서에 없어 `없음`.
