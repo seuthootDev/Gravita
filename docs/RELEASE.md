@@ -38,6 +38,7 @@
 - 저작권자는 본인이므로 GPL이어도 스팀에서 유료로 파는 데 문제없다.
 - 외부 기여(PR)를 받으면 그 코드는 GPL로 들어온다. 스팀 판매에는 문제없지만, 나중에 라이선스를 바꿀 가능성이 있으면 기여 동의(CLA)를 고려.
 - Godot 엔진(MIT)·폰트 등 제3자 라이선스 고지를 함께 넣는다(Godot 라이선스 문구는 필수).
+- **글꼴(제3자, SIL OFL 1.1):** Noto Sans·Noto Sans Mono(Copyright 2022 The Noto Project Authors, `assets/fonts/OFL.txt`) · Noto Sans KR·JP·SC·TC(Copyright 2014-2021 Adobe, Reserved Font Name 'Source', `assets/fonts/OFL-CJK.txt`). 서브셋 = 수정판이지만 이름에 'Source'를 안 써서 OFL 그대로 배포 가능. 표 = `assets/fonts/README.md`.
 
 ## 4. 출시 전 체크리스트
 - [ ] `GameState.dev_unlock_all = false` (개발 중 전 칸 해금 끄기, PROGRESS 사람 메모 2026-12-05)
@@ -49,6 +50,7 @@
 - [ ] 상점 페이지: 캡슐 이미지·스크린샷·트레일러 (저가 게임일수록 첫인상이 중요)
 - [ ] GitHub 푸시: 개발 중에는 푸시하지 않는다. 공개는 2a 순서 3번(스팀 출시 예정 페이지 공개 뒤, 라이선스 파일 넣은 뒤)
 - [ ] 언어(2026-12-14 사람 결정): 기본 = 영어 + 13개 언어 설정(en·ko·ja·zh_CN·zh_TW·es·fr·de·pt_BR·ru·pl·tr·it, PLAN TL). 번역은 루프가 만들고 그대로 낸다 — **원어민 검수는 출시를 막지 않는 권장 항목**: 확인을 권하는 곳은 엔딩 크레딧의 시적인 글(과 말장난 스테이지 이름이 있으면 그것)만, 사람이 나중에 아는 사람·커뮤니티에 부탁하고 출시 뒤 피드백으로 고침 (`assets/i18n/strings.csv`)
+- [ ] 13개 언어 글꼴 포함·시스템 대체 없이 확인: `bash loop/checks.sh` C17 통과(번역 최종본 뒤 `python tools/fonts/subset.py` 다시) + 내보낸 빌드를 한중일 글꼴 없는 PC(또는 VM)에서 13개 언어 화면 네모 0 · 메뉴 "크레딧/라이선스" 화면에 글꼴 OFL 두 문서(`assets/fonts/OFL*.txt`)
 - [ ] 엔딩 크레딧(PLAN TC): 만든 사람 = `seuthootDev` 하나 · 카드 Music 줄에 "The Cynic Project / cynicmusic.com / pixelsphere.org" · 나머지 라이선스 원문은 메뉴 "크레딧/라이선스" 화면에 이 문서 3절과 `assets/audio/CREDITS.md` 전부 · 크레딧 곡(사람이 고름) · 카드 두 판(카드만 / 카드 뒤 라이선스 스크롤) 중 사람이 고름
 - [ ] 은하 준비(5절): 저장 키 은하 구분 + 은하 테마 데이터 → PLAN T105
 - [ ] 저장소 정리: `logs/`·임시 시뮬 파일(`tools/stage_sim/_tmp/`) 등 공개하지 않을 것 확인

@@ -39,6 +39,7 @@ const _CJK := {
 	"sc": preload("res://assets/fonts/noto_sans_sc.ttf"),
 	"tc": preload("res://assets/fonts/noto_sans_tc.ttf"),
 }
+const _MONO_FILE := preload("res://assets/fonts/noto_sans_mono.ttf")
 static var _sans: FontVariation
 static var _sans_light: FontVariation
 static var _mono: FontVariation
@@ -64,7 +65,7 @@ static func sans_light() -> Font:
 static func mono() -> Font:
 	if _mono == null:
 		_mono = FontVariation.new()
-		_mono.base_font = preload("res://assets/fonts/noto_sans_mono.ttf")
+		_mono.base_font = _MONO_FILE
 		apply_locale_fonts()
 	return _mono
 
@@ -86,13 +87,15 @@ static func apply_locale_fonts() -> void:
 	var chain: Array[Font] = []
 	for k in order:
 		chain.append(_CJK[k])
+	# 맨 끝 = Noto Sans Mono: Noto Sans·한중일에 없는 기호(▸ 등)를 그린다(C17은 이 사슬 전체의 합으로 검사).
+	chain.append(_MONO_FILE)
 	if _sans.fallbacks != chain:
 		_sans.fallbacks = chain
 	if _sans_light != null and _sans_light.fallbacks != chain:
 		_sans_light.fallbacks = chain
 	if _mono != null:
 		var mono_chain: Array[Font] = [_sans.base_font]
-		mono_chain.append_array(chain)
+		mono_chain.append_array(chain.slice(0, chain.size() - 1))
 		if _mono.fallbacks != mono_chain:
 			_mono.fallbacks = mono_chain
 
