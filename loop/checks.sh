@@ -181,12 +181,12 @@ else pass "difficulty.md finale marks in map column"; fi
 # SLOT_NAMES 91+, UNIT_NAMES 18+, scenes/ui/Credits*). Comments may stay Korean. Slots/units 1~90 and old UI are
 # converted by the language task (PLAN "TL", after stage 150) — then this scope widens to everything.
 # C16 = every key used (tr("KEY"), SLOT_NAMES/UNIT_NAMES values shaped like KEY) exists in the CSV with a non-empty
-# `en`, and the CSV keeps the 10-locale header with full rows. why: a missing key shows its raw id on screen.
+# `en`, and the CSV keeps the 13-locale header (2026-12-14: +pl,tr,it) with full rows. why: a missing key shows its raw id on screen.
 i18n=$(python - <<'PY'
 import re,glob,os,csv
 HANGUL=re.compile('[가-힣]')
 KEY=re.compile(r'^[A-Z][A-Z0-9_]+$')
-LOCS=['keys','en','ko','ja','zh_CN','zh_TW','es','fr','de','pt_BR','ru']
+LOCS=['keys','en','ko','ja','zh_CN','zh_TW','es','fr','de','pt_BR','ru','pl','tr','it']
 out=[]
 def strings(line):
     # string literals outside a trailing # comment
