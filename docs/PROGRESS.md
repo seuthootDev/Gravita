@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 미처리 2026-12-14 16:05 "조작 여유 폭 ≥ 6f — 1~93 측정 도구·목록(`docs/stages/robustness.md`) → 6f 미만 고치기(3 제외, 93은 이번에 고침 — 측정으로 확인만)" → T132d Stage 94 → T132e Stage 95 → **STOP**(INBOX 19:55: T132e 바퀴 끝에 `loop/STOP`, 다음 = T132f)
+**다음 태스크:** T132s INBOX 16:05 ② "6f 미만 고치기" — `docs/stages/robustness.md` 목록 순(8부터, 3 제외) → 다 고치면 16:05 처리됨 → T132d Stage 94 → T132e Stage 95 → **STOP**(INBOX 19:55: T132e 바퀴 끝에 `loop/STOP`, 다음 = T132f)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -213,6 +213,8 @@
 - [x] T132b. Stage 92 — 방향이 바뀌기 전에 (1440×756: 출발 바로 뒤 레이저가 출발 길을 따라 쏨 → 출발 창 77/240 → 첫 밀기 N1(L이 늦을수록 하한 0 → 24)로 지자기 폭풍이 보라일 때 지나 위로 꺾임(초록이면 블랙홀) → 고리 행성 L을 크게 돌아 둘째 밀기 N2 8~10f 띠(짧으면 블랙홀로 감김, 길면 고리 밖·소행성 셋이 꾹을 지움) → Goal. 해법 WIN 481 연료 56%·별 511 50%·방치 BLACK_HOLE, 지름길 없음(스펙), `docs/stages/stage92.md`, 2026-12-14)
 - [x] T132c. Stage 93 — 덜 받고 캡슐로 (1440×756: 요정 M 둘레 긴 타원 궤도에서 시작(시작 밀기 없으면 요정에 떨어짐, 바퀴마다 급유·열 → 오래 돌면 HEAT) → 떠나기 밀기로 태양을 U자로 돌며 플레어 사이 → 웜홀 (700,90)→(1410,650) → 출구 길을 마주 쏘는 급유선 캡슐·봉인탄 → 둘째 밀기 n2 ≥ 19로 행성 M을 돌아 Goal. 연료 0.4, 기본 WIN 1134 연료 87%·별 694(태양에 더 붙어 스침, 별/WIN 0.29)·방치 PLANET_COLLISION, 지름길 없음(태양 약화가 길을 지움), ⚠ 떠나기 길이 n1 바늘 1~2f(BACKLOG), `docs/stages/stage93.md`) — 2026-12-14 · 바늘 고치기 ⏸ 사람 결정 대기
 - [x] INBOX Stage 93 바늘 (다)+(라) (2026-12-14 사람 결정: 시도 1 배치 + 입구 r 30 + 반사판 하나(우회 944 → 0) + 봉인 위상 2.2초 · 모든 조작 띠 ≥ 6f · 캡슐 필요 · 기믹 7 · 새 해법 WIN 795/별 763 · 91~ 기믹 상한 없앰 — `docs/stages/stage93.md` "바늘 고침")
+- [x] T132r. 조작 여유 폭 측정 도구 + 1~93 목록 (INBOX 16:05 ①, 2026-12-14): 엔진 헤드리스 `tools/robust/`(조작 L·Ai·Ni, 다음 밀기 ±8f 다시 맞춤 = 판정, 탱크 빈 길이 = 통과, 테서랙트 층별) → `docs/stages/robustness.md` 6f 미만 **72개 조작 · 43개 스테이지**(별 55·기본 17, 해법만 15) + 전체 표 `docs/robustness-table.md`. 3 = ≥ 6f(사람 체감과 맞음). ③ 마감 검사 = PROMPT ③-20 `robust.py redo/check`. `docs/tasks/T132r-robustness.md`
+- [ ] T132s. INBOX 16:05 ② — 6f 미만 고치기(목록 순, 3 제외, 멈추지 않음): 바퀴마다 스테이지 몇 개씩 — "해법만"은 저장 해법 교체, 나머지는 다른 조작과 함께 옮겨 찾고 없으면 배치 조금 옮김 → `robust.py redo/check` 통과 + 리플레이 + 스테이지 문서·difficulty 행·robustness.md 전후 폭 · 고친 스테이지는 사람 확인 목록에
 - [ ] T132d~e. Stage 94~95 (단원 18, 94 테서랙트, 95 마무리 + 피날레)
 - [ ] T132f~j. Stage 96~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩)
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
@@ -226,20 +228,18 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-14):** INBOX 17:50 처리 — Stage 45 피날레 띠 `FinWind` 180°·1260×110(x 70~1330), 길 끝 정서쪽, 정거장 5·Goal 띠 줄 위. 출구는 오른쪽 끝이면 약화 퍼즐 실패 줄이 길 입구(r 38)에 실려 새 WIN → (1080,800) + 길이 동쪽 끝까지 가 U턴. 퍼즐 새 WIN 0, 리플레이 1~93 true. `docs/stages/stage45.md` 끝 절, 도구 `t45w.py`.
-- **다음:** INBOX 16:05(여유 폭 도구·목록·6f 미만 고치기) → T132d(94) → T132e(95) → STOP(19:55, `loop/STOP` 내용은 INBOX 그대로, 다음 = T132f).
-- **피날레 요소를 옮길 때:** 길 입구·웜홀 출구는 퍼즐 실패 줄이 지나가면 실려 새 WIN이 된다 → 후보 자리마다 `Y.puzzle(c)` 새 WIN 0 확인(`_g45g` 식 훑기, 한 자리 약 1초). 씬은 파일로 고침(에디터 `scene_save`가 `size_class`·FinIn 모양 등을 지워 되돌림). 엔진 하네스 = `_tmp/h45.gd`(커밋 안 함, json 줄 → `_run`).
-- **큰 맵 스크린샷 팁:** 보고 싶은 곳이 준비 화면 밖이면 임시 씬(`_tmp/shot75.tscn`, 커밋 안 함)으로 스테이지를 인스턴스하고 20프레임 뒤 `StageCamera.set_view(1.0, 중심)` + `set_physics_process(false)` + HUD 숨김. `project_run` 전에 `editor_state.is_playing`을 볼 것(사람 플레이 중일 수 있음).
-- **띠 재는 법(93에서 씀, 16:05 도구의 출발점):** `t93fix2_win.py` = 기준 (L n0 a n1 c n2)에서 한 변수만 ±40 흔들어 이 값을 품는 연속 WIN 띠. c = 출구 도착 프레임 기준 둘째 밀기 시작. 처음 조작(n0)은 "그 n0에서 뒤 조작 띠가 모두 ≥ 6f인 n0 연속 범위"(플레이어가 궤도를 보고 a를 맞춤) — robustness 도구도 이 순서 기준을 쓰면 됨. n1 띠는 탱크가 빈 뒤(`t93fix2_fe.py`)를 빼고 셈.
-- **91~ 기믹 수:** 상한 없음, 하한 91~100 ≥ 5 · 101~120 ≥ 6 · 121~ ≥ 7(PLAN·RULES). 바늘·우회를 풀려고 기믹을 더해도 됨.
-- **pck 확인 방법:** 저장소 밖 복사본 → `--headless --export-pack` → `_tmp/pcklist.py`(커밋 안 함) · `--main-pack GravitaTest.pck res://scenes/tests/FlowRunner.tscn`(약 5분, `user://progress.cfg` 백업 → 복원).
-- **탐색 교훈:** sim `run(L=)`은 호출마다 하나 · `python - <<EOF` 빈 본문은 REPL로 멈춤 · Bash 기본 제한 120초 → 긴 sim은 `timeout` 인자(290000) 같이 · 새 배치는 "떠나기만으로 Goal" 우회를 같이 잴 것 · 별/WIN 0.15~0.35(RULES 91~)와 기본 연료 ≤ 90%를 함께 볼 것(넓은 별 띠는 비율이 커짐 → 출구 뒤 별이 맞추기 쉬움).
-- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
-- **번역 글자 길이:** 왼쪽 단원 목록 이름 칸 ≈ 라틴 18자·키릴 13자. 새 글자는 `S09x_<말>` 키(C15·C16) + `python tools/fonts/subset.py`(C17).
-- **멈추지 않음:** 10개마다 QA는 문서만. FlowRunner(창)와 헤드리스 ReplayRunner 동시 실행 금지.
+- **이번(2026-12-14):** T132r = INBOX 16:05 ① — 엔진 측정 도구 `tools/robust/`(Robust.gd·robust.py, 원자료 results.jsonl) + `docs/stages/robustness.md` 6f 미만 72개 조작 · 43개 스테이지(별 55·기본 17). 전체 표 `docs/robustness-table.md`. INBOX 16:05는 ② 남아 미처리 그대로(항목 끝에 ① 완료 표시).
+- **다음(T132s):** 목록 순으로 고침. "해법만"(근처 최대 ≥ 6f, `d` = 띠 가운데) 15개는 저장 해법만 그 자리로 → `robust.py redo stage<N>` → `check stage<N>` 종료 코드 0. 나머지는 다른 조작(L·앞 밀기)과 함께 옮겨 찾고, 없으면 배치를 조금(아이디어·판단·기믹·별/WIN·곡선 유지, 방치/꾹 WIN 막음). 바퀴마다 몇 스테이지씩, 고칠 때마다 리플레이·스테이지 문서·difficulty 행·robustness.md(`table`) 전후 폭.
+- **측정 기준(바꾸지 말 것):** 판정 = adapt(다음 타이밍 밀기를 ±8f 다시 맞춰 이기면 통과), 탱크 빈 길이 위쪽 = 통과, 별 해법은 별까지. 한계: 93 별 N0 = 5f(93 바퀴는 더 넓게 다시 맞춘 기준) — 고칠 목록에 남김.
+- **도구 시간:** 전체 1~93 = 4병렬 약 60분(`robust.py run`을 `timeout 298` + Bash 305000으로 14번). 한 스테이지 redo ≈ 20초~5분. 40·60 기본 격자는 단위 시간 초과(`?`). Godot 헤드리스 4개 동시 = 문서화된 `-P 4`와 같음(numba 시뮬과 같이 돌리지 말 것).
+- **스테이지 고칠 때 씬은 파일로**(에디터 `scene_save`가 `size_class` 등을 지움) → `scene_open`으로 다시 열어 확인.
+- **91~ 기믹 수:** 하한 91~100 ≥ 5 · 101~120 ≥ 6 · 121~ ≥ 7.
 - **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 `--fixed-fps 60` 약 8분(`timeout 590`, 백그라운드). 한 스테이지 = `_tmp/rr.tscn`(`_tmp/rr.gd`, 사용자 인자 → `only_stage`). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **스크린샷:** `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 검은 화면일 수 있음(다시 부르면 됨).
-- **곡선:** difficulty.md 맵 칸에만 🎆(C14), 150줄 한도(지금 150 — 다음 행은 머리말을 줄이거나 표를 나눌 것).
+- **스크린샷:** `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 검은 화면일 수 있음. 큰 맵은 임시 씬(`_tmp/shot75.tscn`)으로 `StageCamera.set_view`.
+- **탐색 교훈:** sim `run(L=)` 호출마다 하나 · `python - <<EOF` 빈 본문은 REPL로 멈춤 · 새 배치는 "떠나기만으로 Goal" 우회를 같이 잴 것 · 별/WIN 0.15~0.35와 기본 연료 ≤ 90%.
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
+- **곡선:** difficulty.md 맵 칸에만 🎆(C14), 150줄 한도(지금 150 — 행을 고칠 때 줄 수 유지).
+- **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표

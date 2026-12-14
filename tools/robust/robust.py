@@ -271,8 +271,8 @@ if __name__ == "__main__":
         sys.exit(0 if run(a, b) == 0 else 2)
     elif cmd in ("redo", "check"):
         sid = sys.argv[2]
-        rows = {k: v for k, v in load().items() if k[0] != sid}
-        save(rows)
+        if cmd == "redo":  # 해법·배치를 바꿨으면 먼저 redo(지움 + 잼). 5분 안에 못 끝나면 check로 이어 감.
+            save({k: v for k, v in load().items() if k[0] != sid})
         left = run(only=sid)
         if cmd == "check":
             st = summarize({k: v for k, v in load().items() if k[0] == sid})
@@ -280,6 +280,8 @@ if __name__ == "__main__":
                    for v, (w, *_r) in judged(layer).items() if w is None or w < NEED]
             for b in bad:
                 print("BELOW", sid, *b)
+            if left:
+                print("UNFINISHED", left, "units - call check again")
             sys.exit(1 if bad or left else 0)
     elif cmd == "table":
         write_doc()
