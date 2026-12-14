@@ -74,7 +74,7 @@
 | 39 | base | main | L 9 · A0 ≥17 · N0 15 | 155 |
 | 39 | star | main | L 9 · A0 ≥17 · N0 7 | 86 |
 | 40 | base | main | L ≥17 · A0 ≥17 · N0 14 | ? |
-| 40 | star | main | L ≥17 · A0 ≥17 · N0 5 ⚠ | 65 |
+| 40 | star | main | L ≥17 · A0 ≥17 · N0 7 | ? |
 | 41 | base | main | L 9 · A0 ≥17 · N0 ≥17 | 169 |
 | 41 | star | main | L 9 · A0 15 · N0 10 | 125 |
 | 42 | base | main | L ≥17 · N0 ≥17 | 13 |
