@@ -25,6 +25,10 @@ Audio="*res://scenes/core/Audio.gd"
 
 enabled=["res://addons/curved_lines_2d/plugin.cfg", "res://addons/easystatemachine/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/loop_sync/plugin.cfg"]
 
+[gui]
+
+theme/custom_font="res://assets/fonts/gravita_sans.tres"
+
 [internationalization]
 
 locale/translations=["res://assets/i18n/strings.en.translation", "res://assets/i18n/strings.ko.translation", "res://assets/i18n/strings.ja.translation", "res://assets/i18n/strings.zh_CN.translation", "res://assets/i18n/strings.zh_TW.translation", "res://assets/i18n/strings.es.translation", "res://assets/i18n/strings.fr.translation", "res://assets/i18n/strings.de.translation", "res://assets/i18n/strings.pt_BR.translation", "res://assets/i18n/strings.ru.translation", "res://assets/i18n/strings.pl.translation", "res://assets/i18n/strings.tr.translation", "res://assets/i18n/strings.it.translation"]

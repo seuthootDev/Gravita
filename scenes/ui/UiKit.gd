@@ -29,34 +29,72 @@ const TEX_STAR_ON := preload("res://assets/svg/ui/star_on.svg")
 const TEX_STAR_OFF := preload("res://assets/svg/ui/star_off.svg")
 const TEX_LOCK := preload("res://assets/svg/ui/lock.svg")
 
-## 글꼴: 본문 = 가는 고딕, 숫자·라벨 = 고정폭. 지금은 시스템 글꼴(출시 전 OFL 글꼴 파일을 assets/fonts/에 넣는다).
-static var _sans: SystemFont
-static var _sans_light: SystemFont
-static var _mono: SystemFont
+## 글꼴: 본문 = Noto Sans, 숫자·라벨 = Noto Sans Mono, 한중일 = Noto Sans KR·JP·SC·TC fallbacks.
+## 파일 = assets/fonts/(OFL 서브셋, 시스템 글꼴 대체 끔 — README). 게임 글자가 바뀌면 tools/fonts/subset.py.
+## gravita_sans.tres는 프로젝트 기본 글꼴(gui/theme/custom_font)과 같은 인스턴스다.
+const FONT_SANS_PATH := "res://assets/fonts/gravita_sans.tres"
+const _CJK := {
+	"ko": preload("res://assets/fonts/noto_sans_kr.ttf"),
+	"ja": preload("res://assets/fonts/noto_sans_jp.ttf"),
+	"sc": preload("res://assets/fonts/noto_sans_sc.ttf"),
+	"tc": preload("res://assets/fonts/noto_sans_tc.ttf"),
+}
+static var _sans: FontVariation
+static var _sans_light: FontVariation
+static var _mono: FontVariation
 static var _caps: FontVariation
 
 
 static func sans() -> Font:
 	if _sans == null:
-		_sans = SystemFont.new()
-		_sans.font_names = PackedStringArray(["Pretendard", "Malgun Gothic", "Noto Sans KR", "Apple SD Gothic Neo"])
+		apply_locale_fonts()
 	return _sans
 
 
-## 큰 제목용 가는 글꼴(로고·스테이지 이름).
+## 큰 제목용 가는 글꼴(로고·스테이지 이름) = Noto Sans wght 300.
 static func sans_light() -> Font:
 	if _sans_light == null:
-		_sans_light = SystemFont.new()
-		_sans_light.font_names = PackedStringArray(["Pretendard Light", "Malgun Gothic Semilight", "Pretendard", "Malgun Gothic"])
-		_sans_light.font_weight = 300
+		_sans_light = FontVariation.new()
+		_sans_light.base_font = sans().base_font
+		_sans_light.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 300}
+		apply_locale_fonts()
 	return _sans_light
 
 
 static func mono() -> Font:
 	if _mono == null:
-		_mono = SystemFont.new()
-		_mono.font_names = PackedStringArray(["JetBrains Mono", "D2Coding", "Consolas", "Menlo"])
+		_mono = FontVariation.new()
+		_mono.base_font = preload("res://assets/fonts/noto_sans_mono.ttf")
+		apply_locale_fonts()
 	return _mono
+
+
+## 한중일 fallback 순서 = 지금 언어의 글꼴 먼저(같은 한자 코드포인트를 그 언어 모양으로). 나머지 언어는 한국어 먼저
+## (1~90 화면 글자가 아직 한국어 — PLAN TL). GameState가 시작·언어 바뀔 때 부른다.
+static func apply_locale_fonts() -> void:
+	if _sans == null:
+		_sans = load(FONT_SANS_PATH)
+	var loc := TranslationServer.get_locale()
+	var first := "ko"
+	if loc.begins_with("ja"):
+		first = "ja"
+	elif loc.begins_with("zh"):
+		first = "tc" if (loc.contains("TW") or loc.contains("HK") or loc.contains("MO") or loc.contains("Hant")) else "sc"
+	var order: Array = {
+		"ko": ["ko", "ja", "sc", "tc"], "ja": ["ja", "ko", "sc", "tc"],
+		"sc": ["sc", "tc", "ja", "ko"], "tc": ["tc", "sc", "ja", "ko"]}[first]
+	var chain: Array[Font] = []
+	for k in order:
+		chain.append(_CJK[k])
+	if _sans.fallbacks != chain:
+		_sans.fallbacks = chain
+	if _sans_light != null and _sans_light.fallbacks != chain:
+		_sans_light.fallbacks = chain
+	if _mono != null:
+		var mono_chain: Array[Font] = [_sans.base_font]
+		mono_chain.append_array(chain)
+		if _mono.fallbacks != mono_chain:
+			_mono.fallbacks = mono_chain
 
 
 ## 대문자 라벨(UNIT 04, FUEL): 고정폭 + 넓은 자간.

@@ -251,6 +251,13 @@ var _armed := {}  # 스테이지 루트 기준 노드 경로(String) -> 아이�
 func _ready() -> void:
 	apply_theme()
 	load_progress()
+	UiKit.apply_locale_fonts()
+
+
+## 언어가 바뀌면 한중일 글꼴 순서를 그 언어 먼저로(UiKit, INBOX 2026-12-14 글꼴).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		UiKit.apply_locale_fonts()
 
 
 ## 디스크에서 진행도를 읽는다(없으면 빈 상태).

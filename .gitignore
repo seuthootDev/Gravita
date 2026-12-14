@@ -12,3 +12,6 @@ __pycache__/
 exports/
 tools/stage_sim/_cand.npy
 tools/stage_sim/_plot.png*
+
+# 원본 글꼴(서브셋 재료, 커밋 안 함 — tools/fonts/README)
+tools/fonts/src/*.ttf

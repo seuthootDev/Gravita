@@ -238,5 +238,14 @@ if [ -n "$i18n" ]; then
   bad "translation: $i18n" "new screen text = key in assets/i18n/strings.csv (en filled) + tr(); see ARCHITECTURE 번역"
 else pass "new screen text goes through translation keys"; fi
 
+# C17 — (2026-12-14 INBOX, human decision: bundle 13-language fonts) every character the game draws (strings.csv all
+# languages + string literals in scenes/**/*.gd + *.tscn strings) has a glyph in the bundled OFL subsets
+# assets/fonts/*.ttf, and every font import has system fallback off (so a PC without CJK fonts shows no tofu).
+fonts=$(python tools/fonts/subset.py --check 2>&1 | tail -1)
+sysfb=$(grep -L "^allow_system_fallback=false" assets/fonts/*.ttf.import 2>/dev/null | tr '\n' ' ')
+if [ "${fonts#OK}" = "$fonts" ] || [ -n "$sysfb" ]; then
+  bad "fonts: $fonts ${sysfb:+system-fallback-on: $sysfb}" "run python tools/fonts/subset.py (sources in tools/fonts/src, see assets/fonts/README.md); imports allow_system_fallback=false"
+else pass "game text glyphs all in bundled fonts"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
