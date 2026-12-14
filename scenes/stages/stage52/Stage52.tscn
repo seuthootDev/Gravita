@@ -21,7 +21,7 @@ fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(130, 178)
 launch_frame = 120
-star_solution_thrust = PackedInt32Array(168, 224)
+star_solution_thrust = PackedInt32Array(168, 223)
 star_launch_frame = 120
 
 [node name="Magnetar" parent="." instance=ExtResource("3")]
