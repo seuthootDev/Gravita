@@ -24,7 +24,7 @@
 
 ## 해법
 - **solution_thrust:** `[213, 243, 331, 336]`, `launch_frame` 102 — 예고 호가 차오르는 중에 떠나 길 위에서 연료를 다 쓰고(0.5초), 정거장 바로 뒤 5프레임. 87%.
-- **별:** `star_solution_thrust` `[192, 196, 333, 355]`, `star_launch_frame` 81 — 길 위 4프레임, 정거장 뒤 22프레임. 73%.
+- **별:** `star_solution_thrust` `[192, 196, 341, 367]`, `star_launch_frame` 81 — 길 위 4프레임, 정거장 뒤 8프레임 늦게 26프레임. 87%(T132s — 옛 `[192,196,333,355]` 73%는 N1 4f 바늘).
 - **아이템(지름길):** `item_solution_items` {Planet: gravity_down}, `item_launch_frame` 108, `item_solution_thrust` `[219, 219]`(길이 0 = 안 밂).
 - **방치 시 결과:** FAIL(PLANET_COLLISION).
 
@@ -132,3 +132,10 @@
 - **엔진:** 리플레이 45 기본 WIN 644 · 별 WIN 763 star · 아이템 WIN 780 · 방치 PLANET 415, 남은 연료 1.00. 하네스 38줄: 피날레에 들어간 **32줄 모두 WIN**, 나머지 6줄은 피날레 전 실패(PLANET 4·MAP_OUT 2 — T96y와 같은 퍼즐 궤적 차이). 리플레이 stage1~93 + objects DONE 모두 true. `checks.sh` PASS. 로그 에러 0.
 - **스크린샷:** [띠 위를 서쪽으로 달리는 우주선, U턴 길·정거장](../screenshots/INBOX-stage45-wide-belt.png) · [준비 단계 전체](../screenshots/INBOX-stage45-wide-belt-prep.png).
 - **리뷰:** 사람 지시(출구 맵 오른쪽 끝)와 다른 점 = 출구 x 1080 + 길이 동쪽 끝까지 감(이유 위 설계 줄). 띠 오른쪽 끝(1275~1330)은 길 U턴 아래에 겹쳐 그려짐(그림만). 사람 확인 거리: 피날레 4~7초가 길게 느껴지는지 · 동쪽 길 우회가 어색한지.
+
+## T132s 조작 여유 폭 ≥ 6f (2026-12-15, 설계 + 구현 결과)
+- **문제:** 별 해법 N1 4f(정거장 뒤 밀기 22f, −1·+2 모두 TIMEOUT). 측정 GRID가 A1 +5 근처 7f → **해법만** 옮긴다(배치·별·기본 해법 그대로).
+- **찾기(엔진, `trylib.run` A1 × N1 지도, 한 명령 ≤ 약 180판):** A1 335~345 쪽으로 갈수록 N1 띠가 넓어짐(A1 341~344 = N1 22~35), A1 346부터 절벽. 고름 = A1 341 · N1 26(A1 337~345 · N1 22~31 한가운데).
+- **엔진 측정(`robust.py redo/check stage45` 종료 0):** 별 N1 4 → **10f** · A1 8f · N0 12f · L·A0 ≥17. 기본 그대로.
+- **리플레이:** 기본 `WIN 644` · 별 `STAR WIN 790 star=true` · 아이템 `WIN 780` · 방치 `PLANET_COLLISION 415`, `all_win … base_no_star=true wrong_fails=true`(남은 연료 1.00 = 피날레 정거장). `checks.sh` PASS, 로그 에러 0.
+- 스크린샷: [별 해법 — 길에서 내려 별로 가는 길](../screenshots/T132s-stage45.png). 검토한 대안: A1 343(N 띠 13f지만 A1 절벽 346에 3f 붙음) → 추천 A1 341 · N1 26 → 이유: 두 조작 모두 가운데, 연료 87%(70~95% 안), "정거장 뒤 길게" 뜻 그대로.
