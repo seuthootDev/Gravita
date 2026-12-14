@@ -1,7 +1,7 @@
 # 엔딩 크레딧 글 초안 (사람 승인, 2026-12-14)
 
 > 톤 기준 초안. 루프는 새로 지어내지 말고 이 글을 바탕으로 다듬고(실제 기믹 순서·이름에 맞게 몇 단어 고치는 정도) 13개 언어로 번역한다.
-> 영어가 원문 키(`CREDITS_*`)지만, 이 초안은 한국어로 먼저 썼다 — 영어판은 아래 1장 예시의 톤으로 루프가 옮긴다.
+> 영어가 원문 키(`CREDITS_*`)다 — 아래 "영어판"을 그대로 쓴다(한국어판은 ko). 장 제목(I~V)은 화면에 띄울지 루프가 연출에 맞게 정한다.
 > 지구로 돌아간다는 사실은 글로 미리 말하지 않는다 — 마지막에 지구가 화면에 보이는 순간 알게 한다.
 
 ## 1장 — 지나온 길
@@ -65,7 +65,10 @@ Engine — Godot Engine
 그리고 이제,
 집으로.
 
-## 영어판 톤 예시 (1장)
+## 영어판 (원문 — 사람 승인 2026-12-14)
+> 게임 원문(`CREDITS_*` 키의 en)은 이 영어를 그대로 쓴다. 나머지 11개 언어는 한국어판과 이 영어판을 함께 참고해 옮긴다.
+
+### I — The Road Behind
 You have crossed every orbit.
 
 Not the heat of the burning worlds,
@@ -74,6 +77,46 @@ could hold you back.
 
 You stole speed from the edge of black holes
 and leapt through wormholes into unknown skies.
+
+### II — Light and Wind
+You matched your breath to the rhythm of blinking stars,
+and slipped through the gaps as the sun's flames faded.
+
+You crossed the galaxy on roads made of light,
+and gave yourself to the winds at your back.
+
+Even when storms erased the way,
+when the sky split open with light,
+when where you seemed to be and where you were drifted apart,
+you never lost your way.
+
+### III — Those You Met
+And in skies farther still,
+you met strangers.
+
+Their turrets barred the sky,
+but you did not stop,
+and on that road, you saved someone.
+There were those who shared their fuel with you, too.
+
+### IV — The Room
+You stepped into a room beyond the world,
+rewrote the world, and came back.
+
+When the familiar skies returned with greater fury,
+through faster pulses, wider storms, and deeper darkness,
+you had grown stronger.
+
+### V — Thanks
+Countless failures and new beginnings
+drew this final orbit.
+
+To you, who flew every road to the very end,
+thank you.
+
+### Earth
+And now,
+home.
 
 ## 메모 (왜 이렇게 썼나)
 - 장 순서 = 게임 흐름: 1장 화염·얼음·블랙홀·웜홀(1~20) → 2장 펄서·태양 플레어·은하수 길·바람·폭풍(플라즈마·지자기)·제트/TGF/FRB·중력 렌즈("보이는 곳과 있는 곳이 어긋나던", 11~60) → 3장 외계 문명(포대)·구조 캡슐·아군 급유선(61~80) → 4장 테서랙트(81~) → 강화판("익숙했던 하늘이 더 거세게" + "더 빠른 맥박(밀리초 펄서·캐링턴 폭풍·반복 FRB 등)와 더 넓은 폭풍(플라즈마 허리케인·태양풍 폭풍·청색 거성 등), 더 깊은 어둠(초대질량 블랙홀·암흑 성운 등)", 101~ — 이중 테서랙트도 테서랙트의 강화판이라 이 연에 포함, 따로 짚지 않음) → 5장 감사.
