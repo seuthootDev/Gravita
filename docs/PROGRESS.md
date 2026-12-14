@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T132s 이어서 — INBOX 16:05 ② "6f 미만 고치기" `docs/stages/robustness.md` 목록 순(**20부터**, 8·12·13·15·16 끝남) → 다 고치면 16:05 처리됨 → T132d Stage 94 → T132e Stage 95 → **STOP**(INBOX 19:55: T132e 바퀴 끝에 `loop/STOP`, 다음 = T132f)
+**다음 태스크:** T132s 이어서 — INBOX 16:05 ② "6f 미만 고치기" `docs/stages/robustness.md` 목록 순(**22부터**, 8·12·13·15·16·20 끝남) → 다 고치면 16:05 처리됨 → T132d Stage 94 → T132e Stage 95 → **STOP**(INBOX 19:55: T132e 바퀴 끝에 `loop/STOP`, 다음 = T132f)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -214,7 +214,7 @@
 - [x] T132c. Stage 93 — 덜 받고 캡슐로 (1440×756: 요정 M 둘레 긴 타원 궤도에서 시작(시작 밀기 없으면 요정에 떨어짐, 바퀴마다 급유·열 → 오래 돌면 HEAT) → 떠나기 밀기로 태양을 U자로 돌며 플레어 사이 → 웜홀 (700,90)→(1410,650) → 출구 길을 마주 쏘는 급유선 캡슐·봉인탄 → 둘째 밀기 n2 ≥ 19로 행성 M을 돌아 Goal. 연료 0.4, 기본 WIN 1134 연료 87%·별 694(태양에 더 붙어 스침, 별/WIN 0.29)·방치 PLANET_COLLISION, 지름길 없음(태양 약화가 길을 지움), ⚠ 떠나기 길이 n1 바늘 1~2f(BACKLOG), `docs/stages/stage93.md`) — 2026-12-14 · 바늘 고치기 ⏸ 사람 결정 대기
 - [x] INBOX Stage 93 바늘 (다)+(라) (2026-12-14 사람 결정: 시도 1 배치 + 입구 r 30 + 반사판 하나(우회 944 → 0) + 봉인 위상 2.2초 · 모든 조작 띠 ≥ 6f · 캡슐 필요 · 기믹 7 · 새 해법 WIN 795/별 763 · 91~ 기믹 상한 없앰 — `docs/stages/stage93.md` "바늘 고침")
 - [x] T132r. 조작 여유 폭 측정 도구 + 1~93 목록 (INBOX 16:05 ①, 2026-12-14): 엔진 헤드리스 `tools/robust/`(조작 L·Ai·Ni, 다음 밀기 ±8f 다시 맞춤 = 판정, 탱크 빈 길이 = 통과, 테서랙트 층별) → `docs/stages/robustness.md` 6f 미만 **72개 조작 · 43개 스테이지**(별 55·기본 17, 해법만 15) + 전체 표 `docs/robustness-table.md`. 3 = ≥ 6f(사람 체감과 맞음). ③ 마감 검사 = PROMPT ③-20 `robust.py redo/check`. `docs/tasks/T132r-robustness.md`
-- [ ] T132s. INBOX 16:05 ② — 6f 미만 고치기(목록 순, 3 제외, 멈추지 않음): 바퀴마다 스테이지 몇 개씩 — "해법만"은 저장 해법 교체, 나머지는 다른 조작과 함께 옮겨 찾고 없으면 배치 조금 옮김 → `robust.py redo/check` 통과 + 리플레이 + 스테이지 문서·difficulty 행·robustness.md 전후 폭 · 고친 스테이지는 사람 확인 목록에 — 진행: 8·12·13·15·16 (2026-12-14), 다음 20
+- [ ] T132s. INBOX 16:05 ② — 6f 미만 고치기(목록 순, 3 제외, 멈추지 않음): 바퀴마다 스테이지 몇 개씩 — "해법만"은 저장 해법 교체, 나머지는 다른 조작과 함께 옮겨 찾고 없으면 배치 조금 옮김 → `robust.py redo/check` 통과 + 리플레이 + 스테이지 문서·difficulty 행·robustness.md 전후 폭 · 고친 스테이지는 사람 확인 목록에 — 진행: 8·12·13·15·16·20 (2026-12-14), 다음 22
 - [ ] T132d~e. Stage 94~95 (단원 18, 94 테서랙트, 95 마무리 + 피날레)
 - [ ] T132f~j. Stage 96~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩)
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
@@ -228,14 +228,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-14):** T132s 1바퀴 — 8 기본 N0·12/13/15/16 별 N0를 ≥ 6f로(robustness.md "고친 기록"). 8·12·16 = 해법만, 13 별 +10px·15 별 +5px. 전체 리플레이 DONE all_win·base_no_star·idle_fails true. 목록 72 → 67개(38 스테이지).
-- **다음:** 20(기본 A0 5f·별 A0 1f, 피날레 큰 맵 — 한 번 밀기 시작 창이 대각선 띠라 시작 ±f가 본래 좁음: 해법만으론 6f 근처, 별은 배치 필요 — 함선 속도·화염 위치를 props로 흔들어 볼 것) → 22 → 24 …
-- **찾는 법(빠름, 한 판 ≈ 0.25초):** `tools/robust/trylib.py` + 지도 스크립트(`tools/robust/` 안에서 실행). `plane.py <st> <L> '<segs>' <i> <n_lo> <n_hi> <da_lo> <da_hi> <step>` = 밀기 i 길이 × 다음 밀기 시작(길이와 함께 밀림) 지도 → 한 열(da0) ±8 안에 S가 있는 행이 6줄 연속인 da0를 고름. `an.py` = 한 번 밀기 (시작 × 길이). `sstar.py` = 별 위치 ±px별 길이 띠(별을 옮기면 **기본 해법이 별을 먹지 않는지** 꼭 확인). 명령 하나 ≤ 약 1000판(4~5분).
-- **고친 뒤:** 씬 파일 sed → `robust.py redo stage<N>` → `check stage<N>` 종료 0 → `table` → 스테이지 문서 "T132s" 절·difficulty 행(연료 = 리플레이 `fuel_left`)·robustness.md "고친 기록" 한 줄 → 배치를 옮겼으면 스크린샷.
+- **이번(2026-12-14~15):** T132s 2바퀴 — Stage 20 기본 A0 5 → 9f · 별 A0 1 → 7f. 한 번 밀기 스테이지라 해법만으론 안 됨 → 배치(얼음 (185,348)·피날레 입구 (94,315)·별 (362,206) 높은 길) + 새 해법 + 아이템 화염 무효 밀기 `[179,219]`(ReplayRunner·FlowRunner). 목록 67 → 65개(37 스테이지).
+- **다음:** 22(별 A0 1f · N0 5f) → 24 → 25 … robustness.md 목록 순.
+- **한 번 밀기 스테이지는 시뮬로 찾는다:** 스테이지 문서가 "sim과 프레임까지 같다"면 `tools/stage_sim/t132s20.py`처럼 시뮬로 (시작 × 길이) 지도 + 배치 무작위 + 별 자리 궤적 거리 훑기(엔진 한 판 0.25초 → 시뮬 900판 1초). **피날레가 있으면 피날레까지 넣은 판(`FULL=1`)으로** — 퍼즐 Goal만 보면 엔진 측정이 4f로 나옴(이번에 한 번 겪음).
+- **찾는 법(엔진):** `tools/robust/trylib.py` + `plane.py`(밀기 길이 × 다음 밀기 시작)·`an.py`(한 번 밀기)·`band.py`(한 번 밀기 지도를 배치 후보 props마다)·`sstar.py`(별 위치). 명령 하나 ≤ 약 1000판.
+- **고친 뒤:** 씬 파일 sed → `robust.py redo stage<N>` → **그다음** `check stage<N>`(check만 부르면 옛 결과를 읽음) 종료 0 → `table` → 스테이지 문서 "T132s" 절·difficulty 행(연료 = 리플레이 `fuel_left`)·robustness.md "고친 기록" → 배치를 옮겼으면 스크린샷 + ReplayRunner `ITEM` 줄의 그 스테이지 아이템 해법도 확인.
 - **측정 기준(바꾸지 말 것):** adapt(다음 타이밍 밀기 ±8f 다시 맞춤), 빈 탱크 위쪽 = 통과, 별 해법은 별까지.
-- **스테이지 고칠 때 씬은 파일로**(에디터 `scene_save`가 `size_class` 등을 지움) → `scene_open`으로 다시 열어 확인.
-- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 `--fixed-fps 60` 약 9분(`timeout 590`, 백그라운드 — DONE 뒤 종료가 늦어 124로 끝나도 DONE 줄이 판정). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **스크린샷:** `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 시간 초과·검은 화면일 수 있음(한 번 더).
+- **엔진 확인:** 한 스테이지 = `_tmp/rr20.tscn`처럼 ReplayRunner `only_stage` 씬(약 5분). 전체 `ReplayRunner.tscn` 헤드리스 `--fixed-fps 60` 약 9분(`timeout 590`, 백그라운드). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **스크린샷:** `_tmp/shot20.gd`(replay_mode + 별 해법, n프레임에 스테이지 `PROCESS_MODE_DISABLED`) → `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 시간 초과(한 번 더).
 - **91~ 기믹 수:** 하한 91~100 ≥ 5 · 101~120 ≥ 6 · 121~ ≥ 7. 새 배치는 "떠나기만으로 Goal" 우회·별/WIN 0.15~0.35·기본 연료 ≤ 90%.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
 - **곡선:** difficulty.md 150줄 한도(지금 150 — 행을 고칠 때 줄 수 유지).

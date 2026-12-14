@@ -33,8 +33,8 @@
 | 18 | star | main | L ≥17 · A0 11 · N0 빈 탱크(고정 6) | 93 |
 | 19 | base | main | L ≥17 · A0 12 · N0 빈 탱크(고정 8) | 91 |
 | 19 | star | main | L ≥17 · A0 11 · N0 6 | 50 |
-| 20 | base | main | L ≥17 · A0 5 ⚠ · N0 10 | 56 |
-| 20 | star | main | L ≥17 · A0 1 ⚠ · N0 8 | 18 |
+| 20 | base | main | L ≥17 · A0 9 · N0 9 | 47 |
+| 20 | star | main | L ≥17 · A0 7 · N0 7 | 32 |
 | 21 | base | main | L ≥17 · N0 빈 탱크(고정 15) | 13 |
 | 21 | star | main | L ≥17 · N0 10 | 10 |
 | 22 | base | main | L ≥17 · A0 ≥17 · N0 ≥17 | 169 |
