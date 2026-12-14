@@ -28,9 +28,9 @@ stage_id = "stage70"
 display_name = "Stage 70 — 나와서 마저 민다"
 fuel_seconds = 0.75
 world_bounds = Rect2(0, 0, 2300, 648)
-solution_thrust = PackedInt32Array(238, 280, 382, 391)
+solution_thrust = PackedInt32Array(240, 280, 406, 419)
 launch_frame = 230
-star_solution_thrust = PackedInt32Array(238, 283, 378, 388)
+star_solution_thrust = PackedInt32Array(241, 282, 412, 428)
 star_launch_frame = 230
 item_solution_thrust = PackedInt32Array(261, 264)
 item_launch_frame = 230
@@ -67,7 +67,7 @@ period_frames = 300
 phase_seconds = 0.0
 
 [node name="WormIn" parent="." instance=ExtResource("4w")]
-position = Vector2(888, 249)
+position = Vector2(865, 300)
 partner_path = NodePath("../WormOut")
 arrival_offset = Vector2(0, 0)
 
@@ -138,7 +138,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(912, 192)
+position = Vector2(900, 200)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
