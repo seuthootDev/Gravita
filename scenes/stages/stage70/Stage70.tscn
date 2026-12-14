@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Freeze.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_amber.svg" id="4a"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt.tscn" id="wind"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="bh"]
@@ -97,10 +98,16 @@ position = Vector2(1851, 446)
 partner_path = NodePath("../FinOut")
 arrival_offset = Vector2(0, 0)
 
+[node name="Sprite2D" parent="FinIn" index="0"]
+texture = ExtResource("4a")
+
 [node name="FinOut" parent="." instance=ExtResource("4w")]
 position = Vector2(2120, 150)
 partner_path = NodePath("../FinIn")
 arrival_offset = Vector2(0, 0)
+
+[node name="Sprite2D" parent="FinOut" index="0"]
+texture = ExtResource("4a")
 
 [node name="FinLink" type="Node2D" parent="."]
 script = ExtResource("4l")

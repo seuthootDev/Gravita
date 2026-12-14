@@ -272,5 +272,13 @@ if [ -n "$exp" ]; then
   bad "export preset:$exp" "see docs/tasks/INBOX-export.md + INBOX-release-strip.md (proven by pck smoke tests)"
 else pass "Windows export preset filters intact + dev tools stripped"; fi
 
+# C19 — (2026-12-14 INBOX 17:40, human found) wormhole endpoint art matches its link colour: a WormholeLink with
+# pair_style = 1 (Amber dotted line) has both endpoints on wormhole_amber.svg, a Blue link (0/unset) on the default
+# wormhole.svg. why: Stage 70·75 finale pairs drew an amber line between default (blue/green) holes.
+wh=$(python tools/wormhole_style.py 2>&1)
+if [ -n "$wh" ]; then
+  bad "wormhole endpoint art vs link colour: $wh" "override the endpoint Sprite2D texture (see Stage10 AmberIn)"
+else pass "wormhole endpoint art matches link pair_style"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
