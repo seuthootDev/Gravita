@@ -115,7 +115,7 @@
 | 59 | star | main | L ≥17 · A0 9 · N0 6 | 48 |
 | 60 | base | main | L ≥17 · A0 14 · N0 15 | ? |
 | 60 | star | main | L ≥17 · A0 8 · N0 8 | 80 |
-| 61 | base | main | L ≥17 · A0 16 · N0 4 ⚠ | 100 |
+| 61 | base | main | L ≥17 · A0 15 · N0 11 | 111 |
 | 61 | star | main | L ≥17 · A0 11 · N0 12 | 117 |
 | 62 | base | main | L ≥17 · A0 15 · N0 ≥17 | 161 |
 | 62 | star | main | L ≥17 · A0 ≥17 · N0 ≥17 | 169 |
