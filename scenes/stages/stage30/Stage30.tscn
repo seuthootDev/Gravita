@@ -32,7 +32,7 @@ world_bounds = Rect2(0, 0, 2280, 756)
 solution_thrust = PackedInt32Array(90, 160, 485, 505)
 launch_frame = 30
 max_speed = 250.0
-star_solution_thrust = PackedInt32Array(60, 130, 523, 671)
+star_solution_thrust = PackedInt32Array(42, 112, 499, 647)
 star_launch_frame = 30
 
 [node name="Ship" parent="." instance=ExtResource("2")]
