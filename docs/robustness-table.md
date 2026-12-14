@@ -121,8 +121,8 @@
 | 62 | star | main | L ≥17 · A0 ≥17 · N0 ≥17 | 169 |
 | 63 | base | main | L ≥17 · A0 10 · N0 ≥17 | 113 |
 | 63 | star | main | L ≥17 · A0 7 · N0 10 | 75 |
-| 64 | base | main | L ≥17 · A0 4 ⚠ · N0 6 | 49 |
-| 64 | star | main | L ≥17 · A0 10 · N0 3 ⚠ | 12 |
+| 64 | base | main | L ≥17 · A0 9 · N0 8 | 98 |
+| 64 | star | main | L ≥17 · A0 7 · N0 11 | 69 |
 | 65 | base | main | L ≥17 · N0 13 · A1 ≥17 · N1 13 | 140 |
 | 65 | star | main | L ≥17 · N0 ≥17(고정 12) · A1 12 · N1 빈 탱크(고정 9) | 143 |
 | 66 | base | main | L 15(고정 13) · A0 13 · N0 7 | 90 |
