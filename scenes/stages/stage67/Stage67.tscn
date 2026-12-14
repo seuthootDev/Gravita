@@ -22,8 +22,8 @@ fuel_seconds = 0.5
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(128, 158, 171, 176)
 launch_frame = 110
-star_solution_thrust = PackedInt32Array(158, 188, 464, 472)
-star_launch_frame = 150
+star_solution_thrust = PackedInt32Array(142, 173, 450, 510)
+star_launch_frame = 135
 
 [node name="Planet" parent="." instance=ExtResource("3")]
 size_class = 1
