@@ -57,7 +57,7 @@ func _ready() -> void:
 	left.add_child(gap)
 
 	var cont := _continue_index()
-	start_button = _menu_item("이어하기", "%d · %s" % [cont + 1, GameState.SLOT_NAMES[cont]], _on_continue.bind(cont))
+	start_button = _menu_item("이어하기", "%d · %s" % [cont + 1, tr(GameState.SLOT_NAMES[cont])], _on_continue.bind(cont))
 	left.add_child(start_button)
 	left.add_child(_menu_item("스테이지 선택", "", GameState.goto_stage_select))
 	quit_button = _menu_item("종료", "", _on_quit_pressed)

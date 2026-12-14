@@ -1,2 +1,14 @@
 keys,en,ko,ja,zh_CN,zh_TW,es,fr,de,pt_BR,ru
 LANG_NAME,English,한국어,日本語,简体中文,繁體中文,Español,Français,Deutsch,Português (Brasil),Русский
+S091_NAME,Push Only in the Steam,김 속에서만 민다,湯気の中でだけ押す,只在蒸汽中推进,只在蒸汽中推進,Empuja solo en el vapor,Pousse seulement dans la vapeur,Schub nur im Dampf,Empurre só no vapor,Толкай только в пару
+S092_NAME,Before the Field Turns,방향이 바뀌기 전에,向きが変わる前に,在方向改变之前,在方向改變之前,Antes de que gire el campo,Avant que le champ tourne,Bevor das Feld dreht,Antes que o campo vire,Пока поле не развернулось
+S093_NAME,"Take Less, Catch the Capsule",덜 받고 캡슐로,少し受けてカプセルへ,少接能量，奔向胶囊,少接能量，奔向膠囊,"Toma menos, atrapa la cápsula","Prends moins, attrape la capsule","Weniger tanken, Kapsel fangen","Pegue menos, alcance a cápsula",Возьми меньше — лови капсулу
+S094_NAME,Carry It Past the Storm,폭풍 너머로 실어 갈 것,嵐の向こうへ運べ,载过风暴,載過風暴,Llévalo tras la tormenta,Porte-le au-delà de la tempête,Trag es hinter den Sturm,Leve além da tempestade,Перенеси за бурю
+S095_NAME,"Late, Inside the Lens",렌즈 속에서 늦게,レンズの中で遅れて,在透镜里晚一点,在透鏡裡晚一點,"Tarde, dentro de la lente","En retard, dans la lentille","Spät, in der Linse","Tarde, dentro da lente","Позже, внутри линзы"
+S096_NAME,Freeze to Let the Beam Pass,얼어서 빔을 흘린다,凍ってビームをやり過ごす,冻住让光束过去,凍住讓光束過去,Congélate y deja pasar el rayo,Gèle et laisse passer le rayon,"Einfrieren, Strahl vorbeilassen",Congele e deixe o raio passar,Замри и пропусти луч
+S097_NAME,Be There Before the Road,설치될 길을 먼저,敷かれる道へ先回り,抢在航道铺好前,搶在航道鋪好前,Llega antes que el camino,Arrive avant la route,Vor dem Weg da sein,Chegue antes da trilha,Будь там раньше пути
+S098_NAME,Turn After the Ring,링이 지난 뒤 돌린다,リングが過ぎてから回す,光环过后再转,光環過後再轉,Gira tras el anillo,Tourne après l'anneau,Nach dem Ring drehen,Gire após o anel,Поверни после кольца
+S099_NAME,Which Fuel to Take,어느 연료로 갈지,どの燃料で行くか,选哪种燃料,選哪種燃料,¿Qué combustible tomar?,Quel carburant prendre,Welcher Treibstoff?,Qual combustível levar,Какое топливо взять
+S100_NAME,Between Trap and Beam,설치와 빔 사이로,罠とビームの間を,穿过陷阱与光束,穿過陷阱與光束,Entre trampa y rayo,Entre piège et rayon,Zwischen Falle und Strahl,Entre armadilha e raio,Между ловушкой и лучом
+UNIT18_NAME,Tangled Orbits,엉킨 궤도,もつれた軌道,纠缠的轨道,糾纏的軌道,Órbitas enredadas,Orbites emmêlées,Verschlungene Bahnen,Órbitas emaranhadas,Спутанные орбиты
+UNIT19_NAME,Route Through the Barrage,포화 속 항로,砲火の中の航路,炮火中的航线,砲火中的航線,Ruta bajo el fuego,Route sous le feu,Kurs durchs Sperrfeuer,Rota sob fogo,Курс сквозь огонь

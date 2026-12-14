@@ -10,7 +10,8 @@ const COLUMNS := 5
 const ICON_PX := 34.0
 const ICON_PX_BIG := 46.0  ## 5칸 이하 단원 페이지(T95b: 칸이 적으니 키운다)
 const UNIT_ROW_H := 34  ## 단원 목록 한 줄(버튼 32 + 간격 2)
-const UNIT_NAMES := {1: "첫 궤도들", 2: "박자와 반사", 3: "얼음과 불", 4: "자기장의 들판", 5: "큰 하늘", 6: "별의 곁", 7: "하늘의 길", 8: "바람의 길", 9: "번개의 탑", 10: "자석별", 11: "비틀린 빛", 12: "포대의 선", 13: "얼음 탄", 14: "구조 신호", 15: "덫 놓기", 16: "주황 블랙홀", 17: "격자 너머"}
+const UNIT_NAMES := {1: "첫 궤도들", 2: "박자와 반사", 3: "얼음과 불", 4: "자기장의 들판", 5: "큰 하늘", 6: "별의 곁", 7: "하늘의 길", 8: "바람의 길", 9: "번개의 탑", 10: "자석별", 11: "비틀린 빛", 12: "포대의 선", 13: "얼음 탄", 14: "구조 신호", 15: "덫 놓기", 16: "주황 블랙홀", 17: "격자 너머",
+	18: "UNIT18_NAME", 19: "UNIT19_NAME"}  ## 18~ = 번역 키(tr로 보임, ARCHITECTURE "번역")
 ## 단원별 별자리 모양(사람: "다 M 자라 별로" → 단원마다 다른 모양). 띠 안 비율 좌표, 스테이지 순서.
 ## 한 페이지 = 한 단원이라 모양은 늘 지도 전체 띠에 그린다(T95b).
 const UNIT_SHAPES := {
@@ -38,6 +39,10 @@ const UNIT_SHAPES := {
 	# 17 = 테서랙트 격자(직각으로만 꺾이는 Π — 1~16에 직각 없음).
 	16: [Vector2(0.06, 0.20), Vector2(0.32, 0.16), Vector2(0.60, 0.20), Vector2(0.88, 0.46), Vector2(0.64, 0.86)],
 	17: [Vector2(0.08, 0.84), Vector2(0.08, 0.22), Vector2(0.50, 0.22), Vector2(0.92, 0.22), Vector2(0.92, 0.84)],
+	# T131: 18 = 엉킨 궤도(스스로 교차하는 나비 — 네 모서리를 X로 잇고 위 가운데에서 끝, 1~17에 교차 없음),
+	# 19 = 포화를 뚫는 항로(왼쪽 아래에서 오른쪽 위로 곧은 한 줄 — 1~18에 꺾임 없는 직선 없음).
+	18: [Vector2(0.08, 0.18), Vector2(0.92, 0.84), Vector2(0.92, 0.18), Vector2(0.08, 0.84), Vector2(0.50, 0.14)],
+	19: [Vector2(0.08, 0.84), Vector2(0.29, 0.67), Vector2(0.50, 0.50), Vector2(0.71, 0.33), Vector2(0.92, 0.16)],
 }
 
 var page := 0
@@ -256,7 +261,7 @@ func set_page(p: int, focus_idx := -1) -> void:
 func _unit_text(p: int) -> String:
 	var u: Dictionary = GameState.UNITS[p]
 	var r := _page_range(p)
-	return "단원 %d  ·  %s  ·  %d–%d" % [u.unit, UNIT_NAMES.get(u.unit, ""), r.x + 1, r.y]
+	return "단원 %d  ·  %s  ·  %d–%d" % [u.unit, tr(UNIT_NAMES.get(u.unit, "")), r.x + 1, r.y]
 
 
 ## 왼쪽 단원 목록: 번호 · 이름 · 클리어 수. 한 번만 만들고 페이지가 바뀌면 _style_units가 강조만 바꾼다. 누르면 그 단원 페이지로.
@@ -273,7 +278,7 @@ func _build_units() -> void:
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.custom_minimum_size = Vector2(180, 32)
-		btn.text = "%02d   %s" % [u.unit, UNIT_NAMES.get(u.unit, "")]
+		btn.text = "%02d   %s" % [u.unit, tr(UNIT_NAMES.get(u.unit, ""))]
 		btn.add_theme_font_override("font", UiKit.sans())
 		btn.add_theme_font_size_override("font_size", 13)
 		btn.add_theme_color_override("font_hover_color", UiKit.C_PERI)
@@ -410,7 +415,7 @@ func _make_cell(i: int) -> Button:
 	num.size.x = CELL_SIZE.x
 	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(num)
-	var nm := UiKit.label(GameState.SLOT_NAMES[i] if built else "준비 중", 12, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
+	var nm := UiKit.label(tr(GameState.SLOT_NAMES[i]) if built else "준비 중", 12, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
 	nm.position = Vector2(0, icon + 34)
 	nm.size.x = CELL_SIZE.x
 	nm.clip_text = true
@@ -468,8 +473,8 @@ func _update_panel(i: int) -> void:
 	var built := GameState.stage_index(id) >= 0
 	var unit := GameState.unit_of(i)
 	_p_caps.text = "STAGE %d" % (i + 1)
-	_p_title.text = GameState.SLOT_NAMES[i] if built else "준비 중"
-	_p_unit.text = "단원 %d · %s" % [unit, UNIT_NAMES.get(unit, "")]
+	_p_title.text = tr(GameState.SLOT_NAMES[i]) if built else "준비 중"
+	_p_unit.text = "단원 %d · %s" % [unit, tr(UNIT_NAMES.get(unit, ""))]
 	if not built:
 		_p_stats.text = "아직 만들지 않은 칸"
 	elif not GameState.is_slot_unlocked(i):
