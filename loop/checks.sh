@@ -175,5 +175,68 @@ if [ -n "$fin" ]; then
   bad "difficulty.md finale mark: $fin" "put 🎆 in the map column of every stage with a FinaleZone, nowhere else"
 else pass "difficulty.md finale marks in map column"; fi
 
+# C15/C16 — (2026-12-14 INBOX, human decision: default language = English + ~10-language setting) new screen text goes
+# through Godot translation from the start so it never has to be rewritten: key in `assets/i18n/strings.csv` (English =
+# `en` column), code shows it with tr(). C15 = no Hangul string literal in new screen text (stage91+ scene folders,
+# SLOT_NAMES 91+, UNIT_NAMES 18+, scenes/ui/Credits*). Comments may stay Korean. Slots/units 1~90 and old UI are
+# converted by the language task (PLAN "TL", after stage 150) — then this scope widens to everything.
+# C16 = every key used (tr("KEY"), SLOT_NAMES/UNIT_NAMES values shaped like KEY) exists in the CSV with a non-empty
+# `en`, and the CSV keeps the 10-locale header with full rows. why: a missing key shows its raw id on screen.
+i18n=$(python - <<'PY'
+import re,glob,os,csv
+HANGUL=re.compile('[가-힣]')
+KEY=re.compile(r'^[A-Z][A-Z0-9_]+$')
+LOCS=['keys','en','ko','ja','zh_CN','zh_TW','es','fr','de','pt_BR','ru']
+out=[]
+def strings(line):
+    # string literals outside a trailing # comment
+    res=[];i=0;q=None;buf=''
+    while i<len(line):
+        c=line[i]
+        if q:
+            if c=='\\': buf+=line[i:i+2]; i+=2; continue
+            if c==q: res.append(buf); buf=''; q=None
+            else: buf+=c
+        elif c in '"\'': q=c
+        elif c=='#': break
+        i+=1
+    return res
+files=[]
+for d in glob.glob('scenes/stages/stage*'):
+    m=re.search(r'stage(\d+)$',d)
+    if m and int(m.group(1))>=91: files+=glob.glob(d+'/*.gd')+glob.glob(d+'/*.tscn')
+files+=glob.glob('scenes/ui/Credits*.gd')+glob.glob('scenes/ui/Credits*.tscn')
+for f in files:
+    for n,l in enumerate(open(f,encoding='utf-8'),1):
+        if any(HANGUL.search(x) for x in strings(l)): out.append(f'C15:{f}:{n}')
+gs=open('scenes/core/GameState.gd',encoding='utf-8').read()
+m=re.search(r'const SLOT_NAMES[^\[]*\[(.*?)\]\n',gs,re.S)
+slots=re.findall(r'"([^"]*)"',m.group(1)) if m else []
+for i,nm in enumerate(slots,1):
+    if i>=91 and HANGUL.search(nm): out.append(f'C15:SLOT_NAMES[{i}]')
+ss=open('scenes/ui/StageSelect.gd',encoding='utf-8').read()
+m=re.search(r'const UNIT_NAMES := \{(.*?)\}',ss)
+units=dict((int(a),b) for a,b in re.findall(r'(\d+): "([^"]*)"',m.group(1))) if m else {}
+for u,nm in units.items():
+    if u>=18 and HANGUL.search(nm): out.append(f'C15:UNIT_NAMES[{u}]')
+rows=list(csv.reader(open('assets/i18n/strings.csv',encoding='utf-8')))
+if not rows or rows[0]!=LOCS: out.append('C16:csv-header')
+keys={}
+for r in rows[1:]:
+    if not r: continue
+    if len(r)!=len(LOCS): out.append(f'C16:row-{r[0]}-cols{len(r)}')
+    keys[r[0]]=r[1] if len(r)>1 else ''
+used=set(x for x in slots+list(units.values()) if KEY.match(x))
+for f in glob.glob('scenes/**/*.gd',recursive=True):
+    used|=set(re.findall(r'\btr\(\s*&?"([A-Z][A-Z0-9_]+)"',open(f,encoding='utf-8').read()))
+for k in sorted(used):
+    if not keys.get(k,'').strip(): out.append(f'C16:missing-{k}')
+print(' '.join(out))
+PY
+)
+if [ -n "$i18n" ]; then
+  bad "translation: $i18n" "new screen text = key in assets/i18n/strings.csv (en filled) + tr(); see ARCHITECTURE 번역"
+else pass "new screen text goes through translation keys"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
