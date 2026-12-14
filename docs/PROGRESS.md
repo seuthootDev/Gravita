@@ -206,17 +206,20 @@
 - [x] T129. 9차 마감 QA 🔍 (리플레이 1~90 + objects 전부 true(`wrong_fails` 포함), FlowRunner ok=true에 80 → 81 · 85 → 86 단원 넘김 + 테서랙트 층마다 입력 주입(고치기 전 85·90 실패 = 테스트 결함), 피날레 하네스 85·90 문 진입 모두 Goal, `curve.py` 단원 16·17 + 층 이름 파싱 고침 + 90 🎆 칸 고침 + 81~90 튀는 목록, C14(🎆 칸), 사람 확인 목록 `docs/tasks/T129-qa.md`, 게임 코드 변경 없음, `DONE` + STOP) — 2026-12-13
 - [x] INBOX 10차 열기 (2026-12-14 사람 결정: PLAN "10차 목표 태스크"(91~150 한 차수, 10개씩 롤링, 중간 QA STOP 없음, 91~100 표 T130~T133) · 146~150 최종 구간(이중 테서랙트 전부·곡선 한 단계 위·하드 BGM) → PLAN 8번·RULES·difficulty 갱신 규칙 · PLAN 사운드 절 "구현됨" + `assets/audio/` 경로 · INBOX 6줄 처리됨 · 코드 변경 없음) — 2026-12-14
 - [x] T130. Stage 91~100 아이디어 문서 (`docs/superpowers/specs/2026-12-14-stage91-100-ideas.md`: 단원 18 "엉킨 궤도"(91~95, 자연 천체 사슬)·19 "포화 속 항로"(96~100, 적 무기 박자 겹치기), 기믹 5~7·판단 3~4·맵 1440~1920×756, 테서랙트 칸 = 94·98(한 맵 여덟 칸이 101~ 비교 기준), 1~90 기믹 모두 한 번 이상(4절), 95 피날레 블루 제트 + 반사판·100 블랙홀 + 웜홀 + 바람 띠 → 엔딩, stage90 보상 무효·약화·제거 1, stage95 무효 2·약화 1, 91~ 판단 세는 법(T129 교훈) → RULES 한 줄, PLAN 91~100 표 고침, 코드 변경 없음) — 2026-12-14
+- [x] INBOX 언어·최종 구간 (2026-12-14 사람 결정 둘: 번역 틀 `assets/i18n/strings.csv` 10언어 + `project.godot` translations·fallback en · ARCHITECTURE "번역" · checks.sh C15·C16 · 최종 구간 141~150(`Audio.HARD_STAGES`·PLAN 8번·4번 구간 다시 나눔·RULES·GIMMICKS·difficulty) · 145·150 긴 피날레 · PLAN **TC 엔딩 크레딧**·**TL 언어 전환** · RELEASE 원어민 검수 대기, 스크린샷 `docs/screenshots/INBOX-i18n-start.png`) — 2026-12-14
 - [ ] T131. 100칸 + 선택 화면 🔍
 - [ ] T132a~e. Stage 91~95 (단원 18, 94 테서랙트, 95 마무리 + 피날레)
 - [ ] T132f~j. Stage 96~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩)
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
+- [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
+- [ ] TL. 언어 전환 🔍 (1~140 글자 영어 키 + 10개 언어 + 옵션 언어 선택 + 글꼴, stage150 뒤·10차 마감 QA 앞 — PLAN 10차 TL)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-14):** T130 문서만. 91~100 스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` — 단원 18 "엉킨 궤도"·19 "포화 속 항로", 스테이지 10칸 제목·판단·기믹·지름길 표, 테서랙트 = 94·98, 피날레 95·100. PLAN "91~100 구간 태스크 표"를 T131·T132a~j·T133으로 고침. RULES에 "91~ 판단 세는 법"(스펙 1절) 한 줄.
-- **다음:** T131 100칸 + 선택 화면 — T125 방식(`SLOT_COUNT` 100, 단원 18·19 이름·`UNIT_SHAPES`·`SLOT_NAMES` = 스펙 2·3절 제목, `UNIT_REWARDS` stage90 = `ability_off`·`gravity_down`·`gravity_off` 각 1, 엔딩 = 100 뒤). 리플레이 1~90 그대로 + FlowRunner ok=true(90 → 보상 → 91 단원 넘김 확인).
-- **스테이지 바퀴(T132~):** 스펙 1절 판단 세는 법을 시뮬로 확인(상한 있는 길이·출발 창 ≤ 60%·바늘 금지·지름길 방치 WIN 피함). 테서랙트 칸(94·98)은 `WRONGk` + 틀린 포인트 격자 WIN 0. difficulty 행에 테서랙트 표시.
-- **멈추지 않음:** 10개마다 QA는 문서만(STOP 없음). `DONE` + STOP은 150 마감 QA 뒤 한 번. 사람 결정은 추천안으로 가고 "사람 결정 대기"에 남김.
+- **이번(2026-12-14):** INBOX 둘 처리. ① 기본 언어 = 영어 + 10언어: 번역 틀 `assets/i18n/strings.csv`(머리줄 `keys,en,ko,ja,zh_CN,zh_TW,es,fr,de,pt_BR,ru`, 지금 키 = `LANG_NAME` 하나), `project.godot` translations 10개·fallback en, 헤드리스로 tr 확인(없는 언어 → 영어). ARCHITECTURE "번역" 절 = 키 규약·tr·글꼴·언어 선택. checks.sh C15(새 글자 한글 금지)·C16(키가 CSV에 `en`과 함께). ② 최종 구간 141~150(`Audio.HARD_STAGES`), 145·150 긴 피날레, PLAN TC(엔딩 크레딧, stage150 앞)·TL(언어 전환, 150 뒤·마감 QA 앞).
+- **다음:** T131 100칸 + 선택 화면 — T125 방식 + **새 칸 91~100·단원 18·19 이름 = 번역 키**(`S091_NAME`·`UNIT18_NAME`, `en` = 새로 지은 영어 제목, `ko` = 스펙 제목, 나머지 8개 언어도) + StageSelect가 칸·단원 이름에 `tr()`(옛 한국어 값은 tr해도 그대로). CSV를 고치면 `filesystem_manage(write_text)`로 다시 써서 import. 리플레이 1~90 그대로 + FlowRunner ok=true.
+- **스테이지 바퀴(T132~):** 스펙 1절 판단 세는 법을 시뮬로 확인(상한 있는 길이·출발 창 ≤ 60%·바늘 금지·지름길 방치 WIN 피함). 테서랙트 칸(94·98)은 `WRONGk` + 틀린 포인트 격자 WIN 0. 스테이지 화면 글자도 번역 키(C15가 stage91~ 폴더 한글 문자열을 막음).
+- **멈추지 않음:** 10개마다 QA는 문서만(STOP 없음). `DONE` + STOP은 150 마감 QA 뒤 한 번(그 앞에 TL). 사람 결정은 추천안으로 가고 "사람 결정 대기"에 남김.
 - **테스트 주의:** FlowRunner는 테서랙트 스테이지에 층마다 입력을 갈아 끼운다(`_on_node_added`, `tess_phase_changed` MAIN2). 새 테서랙트 칸을 마지막 칸으로 넣으면 FlowRunner로 꼭 확인.
 - **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 약 8분(`timeout 590`, 백그라운드로 돌리고 DONE 줄 판정). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`. 한 스테이지 = `_tmp/rr.gd`(`extends ReplayRunner`, `only_stage` = 사용자 인자) 방식.
 - **스크린샷:** 창 실행 `--fixed-fps 60 --path . res://_tmp/Shot.tscn`(씬 instantiate, `paused` → 10 process_frame + `frame_post_draw` → `save_png`, `PROCESS_MODE_ALWAYS`). 테서랙트 층은 `tess_phase` 0/1/2로 고름. `_tmp/`는 바퀴 끝에 지움.
