@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 미처리(실행 파일 내보내기 설정) → T132c Stage 93 — 덜 받고 캡슐로 (PLAN "91~100 구간 태스크 표" · 스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` 2절 — 10차 = 91~150 한 차수, `DONE` + STOP은 150 뒤 한 번)
+**다음 태스크:** T132c Stage 93 — 덜 받고 캡슐로 (PLAN "91~100 구간 태스크 표" · 스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` 2절 — 10차 = 91~150 한 차수, `DONE` + STOP은 150 뒤 한 번)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -216,23 +216,26 @@
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
+- [x] INBOX 내보내기 (2026-12-14 사람 결정: `export_presets.cfg` Windows Desktop(exe + pck → `build/windows/`, 테스트·도구·에디터 애드온 빼고 번역·OFL·음악 크레딧 넣음) · pck만 내보내 엔진 `--main-pack`으로 스모크(FlowRunner ok·13언어·음악·저장 경로 같음) · checks C18 · RELEASE 4절 빌드 단계 · **템플릿 미설치 = 사람 할 일** · `docs/tasks/INBOX-export.md`, 스크린샷 `docs/screenshots/INBOX-export-pck.png`) — 2026-12-14
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
 - [ ] TL. 언어 전환 🔍 (1~140 글자 영어 키 + 13개 언어 + 옵션 언어 선택 + 글꼴, TR 뒤·10차 마감 QA 앞 — PLAN 10차 TL)
 - [ ] TS. 수집품 시스템 + 우주선 스킨 🔍 (10차 마감 QA 뒤 — PLAN TS)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-14):** INBOX 글꼴 처리(`docs/tasks/INBOX-fonts.md`). 게임 글꼴 = `assets/fonts/` Noto 서브셋, 시스템 대체 끔. **화면 글자(문자열 리터럴)나 `strings.csv`를 바꾸면 `python tools/fonts/subset.py`**(원본 `tools/fonts/src/`가 없으면 `assets/fonts/README.md` 주소에서 받기) — 안 하면 C17 실패. 새 기호(▲◆ 등)도 같음.
-- **다음:** INBOX 미처리 "실행 파일 내보내기 설정 + 출시 체크리스트 빌드 단계"(사람이 이번 바퀴 중 넣음) 먼저 → 그 뒤 T132c Stage 93 "덜 받고 캡슐로"(스펙 2절: 태양 플레어 사이 출발 → 붉은 요정 부채꼴 머무는 길이(열) → 봉인탄 피해 급유선 캡슐 → 웜홀, 기믹 6, 지름길 = 태양 약화). 새 화면 글자는 `S093_<말>` 키(C15·C16 13언어) + subset.py(C17).
-- **탐색 교훈(T132b):** ① Goal 칸 지도는 묶음(L, N1, 둘째 시작)마다 "연료 바닥 WIN"이 있으면 상한 없음으로 거른다(`t132b_gc5.py`) — 안 거르면 꾹이 이기는 칸만 나옴. ② 소행성·장애물 자리는 이긴 궤적을 한 번 모아(`t132b_full.py`) 후보를 거리로만 재면 빠름(`t132b_as2.py`). ③ 탐색은 `margin=0`(화면 밖 고리 제외), 마감 확인은 엔진과 같은 160. ④ 블랙홀 곁 길은 속력 상한 410에서 원 궤도로 감겨 바늘.
-- **T132a 교훈 그대로:** 한 번 밀기 격자 따로 재기(`t132a_g5.py`) · 박자 기믹은 켜진 박자 출발이 우연히 이기지 않는지 L 전부로.
-- **번역 글자 길이:** 왼쪽 단원 목록 이름 칸 ≈ 라틴 18자·키릴 13자. 창 `--fixed-fps 60 --path . res://_tmp/Shot.tscn -- <page> <locale> <png>` 방식으로 언어 바꿔 찍기.
-- **스테이지 바퀴(T132~):** 스펙 1절 판단 세는 법을 시뮬로 확인(상한 있는 길이·출발 창 ≤ 60%·바늘 금지·지름길 방치 WIN 피함). 테서랙트 칸(94·98)은 `WRONGk` + 틀린 포인트 격자 WIN 0.
-- **멈추지 않음:** 10개마다 QA는 문서만(STOP 없음). `DONE` + STOP은 150 마감 QA 뒤 한 번(그 앞에 TL).
-- **테스트 주의:** FlowRunner(창)와 헤드리스 ReplayRunner를 동시에 돌리지 말 것.
-- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 **`--fixed-fps 60`** 약 8분(`timeout 590`, 백그라운드, DONE 줄 판정). 한 스테이지 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, `_ready`에서 사용자 인자 → `only_stage`, `await super._ready()` 뒤 quit) + `_tmp/rr.tscn`(Node + 그 스크립트). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **스크린샷:** 에디터 `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 시간 초과일 수 있음(한 번 더). `_tmp/`는 바퀴 끝에 지움.
-- **곡선:** difficulty.md 맵 칸에만 🎆(C14), 파일 150줄 한도(92 행 넣으며 61~70 글머리 둘을 합침). 91·92 행 더함(곡선 그림은 T133 QA에서).
+- **이번(2026-12-14):** INBOX 내보내기 처리(`docs/tasks/INBOX-export.md`). `export_presets.cfg` "Windows Desktop" → `build/windows/Gravita.exe`+`.pck`(`.gitignore`). 필터를 바꾸면 C18. **`addons/godot_ai/runtime`·`utils`는 빼면 안 됨**(자동 로드 `_mcp_game_helper` → 빌드에서 파스 에러).
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(Editor → Manage Export Templates) — 없으면 exe는 못 만들고 pck만 됨. RELEASE 4절 🧑 줄들.
+- **pck 스모크 방법(템플릿 없이):** 저장소를 `%TEMP%/gravita_export`로 복사(.git·exports·logs 빼고, 4초) → 그 `project.godot` `editor_plugins`에서 godot_ai·loop_sync 뺌(③-15: 에디터 켜진 채 헤드리스 에디터가 MCP를 건드리지 않게) → `<console exe> --headless --path . --export-pack "Windows Desktop" out.pck`(12초) → `<console exe> --main-pack out.pck res://<scene> -- args`. 테스트 씬을 돌리려면 복사본 프리셋에서 `scenes/tests/*`·`_tmp/*` 빼기를 지움. FlowRunner는 `user://progress.cfg`를 지우니 먼저 백업·복원(안 끝나고 선택 화면에 머물러 `timeout`으로 끝남).
+- **150 마감 QA:** exe로 처음부터 엔딩까지 — 템플릿이 그때도 없으면 위 pck 방법으로.
+- **다음:** T132c Stage 93 "덜 받고 캡슐로"(스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` 2절: 태양 플레어 사이 출발 → 붉은 요정 부채꼴 머무는 길이(열) → 봉인탄 피해 급유선 캡슐 → 웜홀, 기믹 6, 지름길 = 태양 약화). 새 화면 글자는 `S093_<말>` 키(C15·C16 13언어) + `python tools/fonts/subset.py`(C17).
+- **탐색 교훈(T132b):** ① Goal 칸 지도는 묶음마다 "연료 바닥 WIN"이 있으면 상한 없음으로 거른다(`t132b_gc5.py`). ② 소행성 자리는 이긴 궤적을 모아(`t132b_full.py`) 거리로만 재기(`t132b_as2.py`). ③ 탐색 `margin=0`, 마감 확인 160. ④ 블랙홀 곁 길은 상한 410에서 원 궤도로 감겨 바늘.
+- **T132a 교훈:** 한 번 밀기 격자 따로 재기(`t132a_g5.py`) · 박자 기믹은 켜진 박자 출발이 우연히 이기지 않는지 L 전부로.
+- **번역 글자 길이:** 왼쪽 단원 목록 이름 칸 ≈ 라틴 18자·키릴 13자.
+- **스테이지 바퀴(T132~):** 스펙 1절 판단 세는 법을 시뮬로(상한 있는 길이·출발 창 ≤ 60%·바늘 금지·지름길 방치 WIN 피함). 테서랙트 칸(94·98)은 `WRONGk` + 틀린 포인트 격자 WIN 0.
+- **멈추지 않음:** 10개마다 QA는 문서만. `DONE` + STOP은 150 마감 QA 뒤 한 번(그 앞에 TL). FlowRunner(창)와 헤드리스 ReplayRunner 동시 실행 금지.
+- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 `--fixed-fps 60` 약 8분(`timeout 590`, 백그라운드). 한 스테이지 = `_tmp/rr.gd`(`extends "res://scenes/tests/ReplayRunner.gd"`, 인자 → `only_stage`). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **스크린샷:** `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 시간 초과일 수 있음. 에디터에서 누가 게임을 돌리고 있으면(`is_playing`) 멈추지 말고 settings_set 같은 쓰기를 피함(이번 바퀴: 그래서 버전을 project.godot 대신 프리셋에 둠).
+- **곡선:** difficulty.md 맵 칸에만 🎆(C14), 150줄 한도. 91·92 행 있음(곡선 그림은 T133 QA에서).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표

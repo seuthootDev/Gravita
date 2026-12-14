@@ -54,6 +54,17 @@
 - [ ] 엔딩 크레딧(PLAN TC): 만든 사람 = `seuthootDev` 하나 · 카드 Music 줄에 "The Cynic Project / cynicmusic.com / pixelsphere.org" · 나머지 라이선스 원문은 메뉴 "크레딧/라이선스" 화면에 이 문서 3절과 `assets/audio/CREDITS.md` 전부 · 크레딧 곡(사람이 고름) · 카드 두 판(카드만 / 카드 뒤 라이선스 스크롤) 중 사람이 고름
 - [ ] 은하 준비(5절): 저장 키 은하 구분 + 은하 테마 데이터 → PLAN T105
 - [ ] 저장소 정리: `logs/`·임시 시뮬 파일(`tools/stage_sim/_tmp/`) 등 공개하지 않을 것 확인
+- **빌드·업로드 (2026-12-14 INBOX, 프리셋 = `export_presets.cfg` "Windows Desktop", 설명 = `docs/tasks/INBOX-export.md`)** — 🧑 = 사람 할 일
+  - [ ] 🧑 내보내기 템플릿 설치: 에디터 메뉴 Editor → Manage Export Templates → **4.7.2.stable**(에디터 버전과 정확히 같게, 지금 미설치)
+  - [ ] 버전 올리기: 프리셋 `application/file_version`·`product_version` 0.9.0.0 → 1.0.0.0
+  - [ ] `GameState.dev_unlock_all = false`인 커밋에서 빌드(위 첫 줄과 같은 커밋)
+  - [ ] Windows 빌드: Project → Export → Windows Desktop → `build/windows/Gravita.exe` + `Gravita.pck`(Export With Debug 끔). macOS = 선택 안 함(공증 비용). **Linux = 추천(스팀덱 네이티브)**: 같은 필터로 "Linux" 프리셋 하나 더 — 안 하면 스팀덱은 Proton으로 Windows 빌드 실행
+  - [ ] 내보낸 exe 스모크: 메뉴 → 스테이지 하나 클리어 → 다시 켜서 저장 남음 → 언어 바꿔 한중일 글자 → 소리. 150 마감 QA는 exe로 처음부터 엔딩 크레딧까지
+  - [ ] 🧑 Steamworks: 앱 ID·depot(Windows, Linux면 하나 더) 만들기, 실행 옵션 = `Gravita.exe`(Linux = `Gravita.x86_64`)
+  - [ ] 🧑 steamcmd(SteamPipe)로 `build/windows/` 업로드 → 빌드를 기본 브랜치에 설정(업로드 계정·Steam Guard는 사람)
+  - [ ] 🧑 스팀 클라이언트로 설치해 처음부터 확인 · 스팀덱 호환 확인(선택, 기기 있으면)
+  - [ ] 🧑 빌드 심사 + 상점 페이지 심사 제출(보통 각 며칠)
+  - [ ] 업데이트 순서: 버전 올림 → 빌드 → exe 스모크 → steamcmd 업로드 → 베타 브랜치에서 확인 → 기본 브랜치로
 
 ## 5. 출시 이후: 은하 업데이트 (방향, 2026-12-10)
 - 출시판(130~150스테이지) = **우리은하**(기본 남색·청색 테마, "은하수 길"과 이어짐). 이후 업데이트는 **은하 하나 = 한 업데이트**.
