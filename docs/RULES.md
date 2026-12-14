@@ -70,7 +70,7 @@
 | 씬 전환은 `GameState`를 거침 | 2026-12-01 T2 | 전부 | 품질 | C7 | 차수 설계 | PROMPT ③-8 |
 | 새 화면 글자는 번역 키(`assets/i18n/strings.csv`, 영어 원문) + `tr()` — 한글 문자열 하드코딩 금지 · 키는 CSV에 `en` 채움 | 2026-12-14 INBOX | 91~ 새 글자·크레딧(TL 뒤 전부) | 품질 | C15·C16 | 사람 결정(기본 언어 = 영어 + 13개 언어 — 2026-12-14 pl·tr·it 더함, 원어민 검수는 권장) | ARCHITECTURE "번역" · PLAN TL |
 | 게임이 그리는 글자는 전부 포함된 OFL 글꼴(`assets/fonts/` 서브셋)에 있어야 함 — 시스템 글꼴 대체 끔. 화면 글자·`strings.csv`를 바꾸면 `python tools/fonts/subset.py` | 2026-12-14 INBOX 글꼴 | 전부 | 품질 | C17 | 사람 결정 | INBOX 2026-12-14 · `docs/tasks/INBOX-fonts.md` |
-| 내보내기 프리셋 필터 유지: 테스트·도구 빼기, 번역 넣기, `build/` 무시, godot_ai `runtime`·`utils`는 빼지 않음(자동 로드) | 2026-12-14 INBOX 내보내기 | 전부 | 품질 | C18 | 사람 결정 | INBOX 2026-12-14 · `docs/tasks/INBOX-export.md` |
+| 내보내기 프리셋 필터 유지: 테스트·도구 빼기, 번역 넣기, `build/` 무시 · **개발 도구 빼기**(2026-12-14 INBOX 고침): `addons/godot_ai`·`loop_sync`·`release_strip` 전부 제외 + `release_strip` 내보내기 플러그인 켜짐(autoload `_mcp_game_helper`를 내보낼 때만 숨김, `project.godot`엔 남김) | 2026-12-14 INBOX 내보내기 · 같은 날 INBOX 개발 도구 빼기 | 전부 | 품질 | C18 | 사람 결정 | INBOX 2026-12-14 · `docs/tasks/INBOX-export.md` · `docs/tasks/INBOX-release-strip.md` |
 | 화면 확인: 테두리·헤일로·크기 비율·겹침·글자 잘림 | 2026-12-01 T1 | 전부 | 품질 | 눈 | 차수 설계 | PROMPT ⑥ |
 | 결과·실패 패널에 실제 궤적(반투명 점선, 결과 뒤에만) · 큰 맵은 결과 뒤 전체 보기로 물러나 둘러보기 · V로 패널 접기 · 추진(연료가 탄) 구간은 굵은 주황 점선(T107b) · 렌즈 "보였던 길"·준비 예시 점선은 렌즈 튜토리얼(56·57)만 | 2026-12-11 T107 | 전부(1~60) | 품질 | 눈 + 리플레이(그림만, 결과 그대로) | 사람 결정 | PLAN T107(2026-12-11 INBOX), `docs/tasks/T107-result-trail.md` |
 

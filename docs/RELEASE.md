@@ -59,6 +59,7 @@
   - [ ] 버전 올리기: 프리셋 `application/file_version`·`product_version` 0.9.0.0 → 1.0.0.0
   - [ ] `GameState.dev_unlock_all = false`인 커밋에서 빌드(위 첫 줄과 같은 커밋)
   - [ ] Windows 빌드: Project → Export → Windows Desktop → `build/windows/Gravita.exe` + `Gravita.pck`(Export With Debug 끔). macOS = 선택 안 함(공증 비용). **Linux = 추천(스팀덱 네이티브)**: 같은 필터로 "Linux" 프리셋 하나 더 — 안 하면 스팀덱은 Proton으로 Windows 빌드 실행
+  - [ ] 출시 빌드에 개발 도구 없음(2026-12-14 INBOX): 에디터 Project Settings → Plugins에 **Release Strip 켜짐** 확인 후 내보내기 → pck에 `addons/godot_ai`·`addons/loop_sync`·`addons/release_strip` 파일 0개 · 실행 시 autoload 누락 오류 0 (확인 방법 = `docs/tasks/INBOX-release-strip.md`, `bash loop/checks.sh` C18)
   - [ ] 내보낸 exe 스모크: 메뉴 → 스테이지 하나 클리어 → 다시 켜서 저장 남음 → 언어 바꿔 한중일 글자 → 소리. 150 마감 QA는 exe로 처음부터 엔딩 크레딧까지
   - [ ] 🧑 Steamworks: 앱 ID·depot(Windows, Linux면 하나 더) 만들기, 실행 옵션 = `Gravita.exe`(Linux = `Gravita.x86_64`)
   - [ ] 🧑 steamcmd(SteamPipe)로 `build/windows/` 업로드 → 빌드를 기본 브랜치에 설정(업로드 계정·Steam Guard는 사람)

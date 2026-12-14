@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T132d Stage 94 — 폭풍 너머로 실어 갈 것(테서랙트) (PLAN "91~100 구간 태스크 표" · 스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` 2절 — 10차 = 91~150 한 차수, `DONE` + STOP은 150 뒤 한 번)
+**다음 태스크:** INBOX 2026-12-14 "Stage 93 바늘 구간을 지금 고친다 — T132d(94)보다 먼저" (미처리, 사람 결정) → 그 뒤 T132d Stage 94 — 폭풍 너머로 실어 갈 것(테서랙트) (PLAN "91~100 구간 태스크 표" · 스펙 `docs/superpowers/specs/2026-12-14-stage91-100-ideas.md` 2절 — 10차 = 91~150 한 차수, `DONE` + STOP은 150 뒤 한 번)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -218,24 +218,25 @@
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
 - [x] INBOX 내보내기 (2026-12-14 사람 결정: `export_presets.cfg` Windows Desktop(exe + pck → `build/windows/`, 테스트·도구·에디터 애드온 빼고 번역·OFL·음악 크레딧 넣음) · pck만 내보내 엔진 `--main-pack`으로 스모크(FlowRunner ok·13언어·음악·저장 경로 같음) · checks C18 · RELEASE 4절 빌드 단계 · **템플릿 미설치 = 사람 할 일** · `docs/tasks/INBOX-export.md`, 스크린샷 `docs/screenshots/INBOX-export-pck.png`) — 2026-12-14
+- [x] INBOX 개발 도구 빼기 (2026-12-14 사람 결정: `addons/release_strip` EditorExportPlugin — 내보낼 때만 autoload `_mcp_game_helper` 숨김·godot_ai·loop_sync·release_strip 파일 skip, 프리셋 exclude 세 애드온 전부, `project.godot` autoload 그대로 · 복사본 pck 개발 애드온 0개·부팅 오류 0·FlowRunner ok · C18 뒤집음 · RELEASE 4절 · `docs/tasks/INBOX-release-strip.md`) — 2026-12-14
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
 - [ ] TL. 언어 전환 🔍 (1~140 글자 영어 키 + 13개 언어 + 옵션 언어 선택 + 글꼴, TR 뒤·10차 마감 QA 앞 — PLAN 10차 TL)
 - [ ] TS. 수집품 시스템 + 우주선 스킨 🔍 (10차 마감 QA 뒤 — PLAN TS)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-14):** T132c Stage 93 완료(`docs/stages/stage93.md`). 스펙 순서(태양 → 요정)를 바꿈: 요정 한 번 지나기로는 열 최고 0.86이라 HEAT가 안 남 → 원점이 부채꼴 안인 긴 타원 궤도에서 시작. 도구 `t132c_lay.py`(배치)·`t132c_ch.py`(사슬)·`t132c_tl.py`(L 훑기)·`t132c_loc.py`(해법 주변)·`t132c_off.py`(끔·우회).
-- **⚠ 93 한계:** 떠나기 길이 n1이 a마다 1~2f 바늘(태양 U자 렌즈 + 출구 휨, 입구 40곳 바꿔도 최대 3f) · 캡슐은 이긴 입력의 40%만 필요 · n2 상한 없음(봉인탄이 끊음). T133 QA 사람 확인 목록에 올릴 것(BACKLOG [T132c]).
-- **다음:** T132d Stage 94 "폭풍 너머로 실어 갈 것"(테서랙트, 스펙 2절: 본 맵 1 FRB 파면 사이 은하수 길 → 주황 블랙홀 → 방(달 하나) → 본 맵 2 오렌지 바람 띠 ✔가 공전 플라즈마 폭풍 위로, ● 반사판·▲ 행성 S 틀림, `WRONGk` + 틀린 포인트 격자 WIN 0). 81~90 테서랙트 칸 문서 "구현 결과"(stage86~90)와 `sim32`/`sim33` tess 배치(`t128d_lay.py`) 참고.
-- **탐색 교훈(T132c):** ① sim `run(L=)`은 호출마다 하나 — L 훑기는 L별 호출(`t132c_loc.run`). ② 웜홀 출구 뒤 Goal 탐색은 두 번 워프 WIN(`warped ≥ 2`)과 출구 뒤 무추진 WIN을 뺀다(`t132c_pg2.py`). ③ 앞 구간 결과를 재사용할 때 뒤 구간 행성 중력이 앞 구간에 닿는지 확인(행성 M 하나로 웜홀 닿는 조작 634 → 310). ④ 요정 열 = 바퀴마다 쌓이는 긴 타원(원점 속도 110~140이면 300~620f에 HEAT).
-- **탐색 교훈(T132b):** Goal 칸 지도는 묶음마다 "연료 바닥 WIN"이 있으면 상한 없음으로 거름(`t132b_gc5.py`) · 소행성은 이긴 궤적과 거리로(`t132b_as2.py`) · 탐색 `margin=0`, 마감 확인 160.
-- **🧑 사람 할 일(이전 바퀴):** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 exe는 못 만들고 pck만(`docs/tasks/INBOX-export.md`, RELEASE 4절). 150 마감 QA는 exe로 처음부터 엔딩까지(없으면 pck `--main-pack`).
+- **이번(2026-12-14):** INBOX "출시 빌드에서 개발 도구 빼기" 완료(`docs/tasks/INBOX-release-strip.md`). 새 에디터 플러그인 `addons/release_strip`(EditorExportPlugin): 내보낼 때만 autoload `_mcp_game_helper`를 메모리에서 숨기고 되돌림, godot_ai·loop_sync·release_strip 파일 skip. `project.godot` autoload는 그대로(에디터 MCP 캡처 정상). C18이 지킴 — **release_strip 플러그인을 끄거나 autoload를 `project.godot`에서 지우지 말 것.**
+- **다음:** INBOX 미처리 "Stage 93 바늘 구간을 지금 고친다 — T132d보다 먼저"(사람 결정, 이번 바퀴 중 들어옴 — INBOX 본문·BACKLOG [T132c]·`docs/stages/stage93.md` "구현 결과"). 그 뒤 T132d Stage 94 "폭풍 너머로 실어 갈 것"(테서랙트, 스펙 2절, 81~90 테서랙트 칸 stage86~90 "구현 결과"·`sim32`/`sim33` tess 배치 `t128d_lay.py` 참고).
+- **에디터:** 지금 켜진 에디터는 release_strip을 다음 시작 때 불러옴(설정 저장됨). 그 전 에디터 내보내기는 쓰지 말 것(RELEASE 체크리스트에 "Release Strip 켜짐 확인").
+- **pck 확인 방법:** 저장소 밖 복사본(`%TEMP%/gravita_strip`, 복사본 `project.godot`에서 godot_ai·loop_sync 플러그인만 뺌) → `--headless --export-pack` → `_tmp/pcklist.py`(GDPC v3 목록, 커밋 안 함) · 테스트 pck = 복사본 exclude에서 `scenes/tests/*`만 뺌 → `--main-pack GravitaTest.pck res://scenes/tests/FlowRunner.tscn`(약 5분, `user://progress.cfg` 백업 → 복원).
+- **탐색 교훈(T132c):** ① sim `run(L=)`은 호출마다 하나 — L 훑기는 L별 호출(`t132c_loc.run`). ② 웜홀 출구 뒤 Goal 탐색은 두 번 워프 WIN과 출구 뒤 무추진 WIN을 뺀다(`t132c_pg2.py`). ③ 뒤 구간 행성 중력이 앞 구간에 닿는지 확인. ④ 요정 열 = 바퀴마다 쌓이는 긴 타원.
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 exe는 못 만들고 pck만(RELEASE 4절). 150 마감 QA는 exe로 처음부터 엔딩까지(없으면 pck `--main-pack`).
 - **번역 글자 길이:** 왼쪽 단원 목록 이름 칸 ≈ 라틴 18자·키릴 13자. 새 화면 글자는 `S09x_<말>` 키(C15·C16 13언어) + `python tools/fonts/subset.py`(C17).
 - **스테이지 바퀴(T132~):** 스펙 1절 판단 세는 법을 시뮬로(상한 있는 길이·출발 창 ≤ 60%·바늘 금지·지름길 방치 WIN 피함). 테서랙트 칸(94·98)은 `WRONGk` + 틀린 포인트 격자 WIN 0.
 - **멈추지 않음:** 10개마다 QA는 문서만. `DONE` + STOP은 150 마감 QA 뒤 한 번. FlowRunner(창)와 헤드리스 ReplayRunner 동시 실행 금지.
-- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 `--fixed-fps 60` 약 8분(`timeout 590`, 백그라운드). 한 스테이지 = `_tmp/rr.tscn`(`_tmp/rr.gd` extends ReplayRunner, 사용자 인자 → `only_stage`, `_tmp/`는 커밋 안 함). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **스크린샷:** `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 시간 초과일 수 있음(다시 부르면 됨).
-- **곡선:** difficulty.md 맵 칸에만 🎆(C14), 150줄 한도(93 행 넣으며 빈 줄 하나 뺌 — 다음 행부터는 줄이기 필요). 91~93 행 있음(곡선 그림은 T133 QA에서).
+- **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 `--fixed-fps 60` 약 8분(`timeout 590`, 백그라운드). 한 스테이지 = `_tmp/rr.tscn`(`_tmp/rr.gd`, 사용자 인자 → `only_stage`). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **스크린샷:** `project_run(custom, autosave=false)` → 첫 `editor_screenshot(game)`은 검은 화면·시간 초과일 수 있음(다시 부르면 됨).
+- **곡선:** difficulty.md 맵 칸에만 🎆(C14), 150줄 한도(다음 행부터는 줄이기 필요). 91~93 행 있음(곡선 그림은 T133 QA에서).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
