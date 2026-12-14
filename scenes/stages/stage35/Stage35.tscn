@@ -32,7 +32,7 @@ world_bounds = Rect2(0, 0, 2160, 648)
 solution_thrust = PackedInt32Array(0, 24, 154, 176)
 launch_frame = 0
 max_speed = 600.0
-star_solution_thrust = PackedInt32Array(0, 28, 171, 189)
+star_solution_thrust = PackedInt32Array(0, 28, 166, 189)
 star_launch_frame = 0
 
 [node name="Ship" parent="." instance=ExtResource("2")]
@@ -146,7 +146,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(800, 250)
+position = Vector2(810, 270)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
