@@ -138,5 +138,5 @@ if __name__ == '__main__' and sys.argv[1] == 'sscan':  # 별 자리 훑기: pyth
             if best is None: continue
             out.append(best + (int(hit.sum()), round(hit.sum() / len(idx), 2), (x, y)))
     out.sort(key=lambda r: (-r[0], -sum(r[1:5])))
-    for r in out[:30]: print(r)
+    for r in out[:int(os.environ.get('TOP', 30))]: print(r)
     print('time', round(time.time() - t0, 1))
