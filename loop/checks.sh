@@ -247,5 +247,23 @@ if [ "${fonts#OK}" = "$fonts" ] || [ -n "$sysfb" ]; then
   bad "fonts: $fonts ${sysfb:+system-fallback-on: $sysfb}" "run python tools/fonts/subset.py (sources in tools/fonts/src, see assets/fonts/README.md); imports allow_system_fallback=false"
 else pass "game text glyphs all in bundled fonts"; fi
 
+# C18 — (2026-12-14 INBOX, human decision: Windows export) export_presets.cfg keeps the Windows preset that the
+# pck smoke test proved: dev-only folders out (scenes/tests, tools), translations in, build under ignored build/,
+# and the autoload _mcp_game_helper's runtime + utils (McpLogBacktrace) NOT excluded (else parse error in the build).
+exp=""
+if [ ! -f export_presets.cfg ]; then exp="missing export_presets.cfg"; else
+  grep -q '^name="Windows Desktop"' export_presets.cfg || exp="$exp no-windows-preset"
+  ex=$(grep '^exclude_filter=' export_presets.cfg | head -1); inc=$(grep '^include_filter=' export_presets.cfg | head -1)
+  case "$ex" in *scenes/tests/*) ;; *) exp="$exp tests-not-excluded";; esac
+  case "$ex" in *'tools/*'*) ;; *) exp="$exp tools-not-excluded";; esac
+  case "$ex" in *godot_ai/runtime*|*godot_ai/utils*|*'godot_ai/*'*) exp="$exp godot_ai-runtime-excluded";; esac
+  case "$inc" in *'assets/i18n/*.translation'*) ;; *) exp="$exp translations-not-included";; esac
+  grep -q '^export_path="build/' export_presets.cfg || exp="$exp export-path-not-build"
+  grep -qx 'build/' .gitignore || exp="$exp build-not-ignored"
+fi
+if [ -n "$exp" ]; then
+  bad "export preset:$exp" "see docs/tasks/INBOX-export.md (filters proven by the pck smoke test)"
+else pass "Windows export preset filters intact"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
