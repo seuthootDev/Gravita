@@ -62,7 +62,7 @@
 | 33 | base | main | L ≥17 · N0 16 | 13 |
 | 33 | star | main | L ≥17 · N0 11 | 11 |
 | 34 | base | main | L 9 · N0 14 · A1 ≥17 · N1 11 | 137 |
-| 34 | star | main | L 9 · N0 10 · A1 ≥17 · N1 4 ⚠ | 48 |
+| 34 | star | main | L 9 · N0 8(고정 3) · A1 9 · N1 7 | 42 |
 | 35 | base | main | L 9 · N0 14(고정 13) · A1 ≥17 · N1 8 | 99 |
 | 35 | star | main | L 9 · N0 14(고정 7) · A1 2 ⚠ · N1 1 ⚠ | 2 |
 | 36 | base | main | L ≥17 · N0 ≥17 | 13 |
