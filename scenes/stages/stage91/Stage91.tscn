@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Blaze.tscn" id="fire"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Frost.tscn" id="frost"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Gas.tscn" id="gas"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar.tscn" id="pulsar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage91" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage91"
+display_name = "S091_NAME"
+fuel_seconds = 1.2
+world_bounds = Rect2(0, 0, 1440, 756)
+solution_thrust = PackedInt32Array(145, 152, 461, 498)
+launch_frame = 115
+star_solution_thrust = PackedInt32Array(145, 152, 461, 503)
+star_launch_frame = 115
+item_solution_thrust = PackedInt32Array(60, 67, 376, 413)
+item_launch_frame = 30
+item_solution_items = {
+"Pulsar": "gravity_off"
+}
+
+[node name="Pulsar" parent="." instance=ExtResource("pulsar")]
+position = Vector2(452.3, 679.3)
+on_seconds = 1.26
+off_seconds = 1.13
+
+[node name="FirePlanet" parent="." instance=ExtResource("fire")]
+size_class = 1
+position = Vector2(686, 281.7)
+
+[node name="GravityViz" type="Node2D" parent="FirePlanet"]
+script = ExtResource("4")
+
+[node name="IcePlanet" parent="." instance=ExtResource("frost")]
+size_class = 0
+position = Vector2(716.7, 468.7)
+
+[node name="GravityViz" type="Node2D" parent="IcePlanet"]
+script = ExtResource("4")
+
+[node name="BigPlanet" parent="." instance=ExtResource("gas")]
+size_class = 2
+position = Vector2(1231.9, 475.9)
+
+[node name="GravityViz" type="Node2D" parent="BigPlanet"]
+script = ExtResource("4")
+
+[node name="Mirror" parent="." instance=ExtResource("refl")]
+position = Vector2(929.4, 291.6)
+rotation = 2.965
+length = 102.0
+
+[node name="Rail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1040, 410, 1120, 500, 976.3, 509.5, 1034.3, 564.6)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(110, 388)
+initial_velocity = Vector2(148.9, 13.8)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1350, 234)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1374, 584)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
