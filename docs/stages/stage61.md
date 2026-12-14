@@ -38,4 +38,4 @@
 
 ## T132s 조작 여유 폭 (2026-12-15)
 - 기본 N0 4 → 11f · A0 15f · L 17f · 2차원 111 · **해법만**(배치·별 그대로). 엔진 `an.py 61 100 150 166 14 30` 지도: 옛 칸 (A 160, N 23)은 N 24 구멍 바로 옆, A 153 줄은 N 20~30 전부 WIN·N 25 열은 A 150~160 전부 WIN → `[153,178]`.
-- `robust.py redo/check stage61` 통과, ReplayRunner stage61 all_win(기본 WIN 313 연료 남음 0.17 · 별 298 0.27 · 방치 MAP_OUT).
+- `robust.py redo/check stage61` 통과, ReplayRunner stage61 all_win(기본 WIN 313 연료 남음 0.17 · 별 298 0.27 · 방치 MAP_OUT). 스크린샷 [기본 해법 2.3초, 연료 17%](../screenshots/T132s-stage61.png) — 겹침·잘림 없음.
