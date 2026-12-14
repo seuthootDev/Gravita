@@ -15,6 +15,7 @@
 - **수용 기준:** 7차 공통(판단 3, 출발 창 ≥ 60, 별 창 ≥ 20, 방치 실패, 기본 연료 70~95%, 아이템으로만 먹는 별 없음) + 지름길 아이템 해법 리플레이 WIN + 리플레이 1~64 + objects, `GameState.STAGES`·`SLOT_NAMES` 64, `checks.sh`, difficulty 64행.
 
 ## 해법
+- (T132s: 기본 `[89,110]`·별 `[85,111]` — 아래 T132s 절)
 - **solution_thrust:** `[86, 110]`, `launch_frame` 40 — 출발 뒤 A 46에 24프레임(엔진 연료 80%).
 - **별(650,545):** `star_solution_thrust` `[102, 117]`, `star_launch_frame` 40 = 더 늦게 A 62에 짧게 15프레임(50%) → 판에서 더 가파르게 튕겨 행성 M 아래로 크게 돎.
 - **아이템(지름길):** 자기장 행성 `gravity_down`(약화), `item_launch_frame` 40, `[55, 80]` = A 15 25프레임(아이템 없으면 행성 충돌). 약화면 **방치도 WIN**(A 판단이 사라짐).
@@ -29,10 +30,16 @@
   - **제목:** "떼는 순간이 튕길 각" — 언제 손을 떼느냐(속력)가 판에 닿는 자리·튕긴 방향을 정한다는 핵심 판단 힌트(③-19).
 
 ## 구현 결과 (마감 시 작성)
-- **만든 것:** `scenes/stages/stage64/Stage64.tscn`(행성 M Rocky (533,413) · 자기장 행성 S `Planet_Magnet` (578,175) spin 1 · `Reflector` (677,304) rotation 1.015 길이 180 · `TurretLaser` (759,405) `aim_deg` −163.8 `reach` 399 `phase_seconds` 1.45 주기 240 · 우주선 (361,384) v (78,−184) · Goal (108,324) · 별 (650,545), 연료 0.5초, 1152×648), `GameState` STAGES(아이콘 `magnet`)·`SLOT_NAMES` 64, 탐색 `tools/stage_sim/t114g.py`(생성 env `LASER=two` + 변형 `m<seed>` + 방치 실패 필수)·`t114c.py`(L×A×N 표, `CANDS` b·b5)·`t114s.py`(row·hold·star·sol, env `ITEM`·`PITEM="1:gravity_down"`).
+- **만든 것:** `scenes/stages/stage64/Stage64.tscn`(행성 M Rocky (533,413) · 자기장 행성 S `Planet_Magnet` (578,175) spin 1 · `Reflector` (677,304) rotation 1.015 길이 180 · `TurretLaser` (759,405) `aim_deg` −163.8 `reach` 399 `phase_seconds` 1.45 주기 240 · 우주선 (361,384) v (78,−184) · Goal (108,324) · 별 (650,545)(T132s → Goal (260,432)·별 (610,430)), 연료 0.5초, 1152×648), `GameState` STAGES(아이콘 `magnet`)·`SLOT_NAMES` 64, 탐색 `tools/stage_sim/t114g.py`(생성 env `LASER=two` + 변형 `m<seed>` + 방치 실패 필수)·`t114c.py`(L×A×N 표, `CANDS` b·b5)·`t114s.py`(row·hold·star·sol, env `ITEM`·`PITEM="1:gravity_down"`).
 - **수치(sim28, L 5 · A 2 · N 1 표):** 출발 창 140(L 220~115). 나쁜 L 두 덩이 = 120~135(튕긴 뒤 빔)·185~215(튕기기 전 빔). 레이저 무효 창 240(WIN 1.4배) · 자기장 무효 WIN 41(2%) · 자기장 행성 약화 WIN 1.85배 + 방치 WIN · 판 끔 0 · 행성 M 약화 0 · 중력 끔 0. A 띠 42~76(+38 하나).
 - **판단 3:** ① 출발 L(빔 두 박자) ② 밀기 시작 A·손 뗄 때(A + N ≈ 70~90 — 판에 닿는 각) ③ 길이 N(A마다 좁은 띠: A 46 → 22~27, A 56 → 17~19, A ≥ 64 → 15 한 프레임 안팎). 꾹은 A 40~43에서만 WIN.
 - **별:** (650,545), 별/WIN 0.21, 별 출발 창 130. 별 = A ≥ 60에서 짧게(15f).
 - **스크린샷:** `docs/screenshots/T114-stage64.png`
 - **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(1~64 + objects, all_win·deterministic·idle_fails·all_star·base_no_star·items·objects_ok true) · 회귀 ✓
 - **알려진 한계:** 길이 띠가 좁다(늦은 A일수록 1~3프레임 — 별 길 A 62는 14~16). 방치가 바로 실패하지 않고 몇 바퀴 돈 뒤 빔(약 19초). 판 위 끝이 자기장 고리 안에 그려진다(그림만).
+
+## T132s 조작 여유 폭 (2026-12-15)
+- 전: 기본 A0 4f · 별 N0 3f. 엔진 `an.py 64 40 72 104 14 32` 지도 = 손 뗄 때(A+N) 대각 띠, 어느 N에서도 A ≤ 5f → **배치**: sim `t132s64.py gscan`으로 띠가 모이는 Goal 자리 → **Goal (108,324) → (260,432)**, `sscan`으로 별 **(650,545) → (610,430)**(별/WIN 0.27, 레이저 선·행성 몸체와 떨어짐).
+- 해법: 기본 `[89,110]`(연료 70%) · 별 `[85,111]`(87%, 조금 일찍 더 길게 → 반사판에 더 가파르게 닿아 행성 M 오른쪽 별을 지남) · 아이템 `[55,80]` 그대로 WIN(약화면 방치도 WIN 그대로). sim WIN 수 95 → 223(쉬워짐, 판단 셋 그대로).
+- 후: 기본 A0 9 · N0 8 · L ≥17 · 별 A0 7 · N0 11 · L ≥17. `robust.py redo/check stage64` 통과, ReplayRunner stage64 all_win(기본 WIN 251 남음 0.30 · 별 227 0.13 · 아이템 241 · 방치 LASER 1177). 스크린샷 [별 해법 출발 직후, 새 Goal·별](../screenshots/T132s-stage64.png) — 겹침·잘림 없음.
+
