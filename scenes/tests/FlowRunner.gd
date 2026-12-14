@@ -678,7 +678,7 @@ func _check_items_unit3() -> void:
 	await _click_world(st, ice.global_position + Vector2(4, 0))
 	_check("unit3: click ice again disarms -> ability back on", st.items == {"Planet": "ability_off"} and ice.ability_on and not fire.ability_on)
 	_inject_target = "Stage20"
-	_inject_sol = PackedInt32Array([178, 224])
+	_inject_sol = PackedInt32Array([179, 219])
 	get_tree().node_added.connect(_on_node_added)
 	GameState.restart_stage()
 	await _wait_reload(st.get_instance_id())
@@ -692,7 +692,7 @@ func _check_items_unit3() -> void:
 	st.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
 	while res[0] == "" and st.frame < 3000:
 		await get_tree().physics_frame
-	print("[FLOW] unit3: stage20 fire off late push [178,224] %s heat=%.2f heat_at_finale=%.2f" % [res[0], st.heat, heat_at_finale[0]])
+	print("[FLOW] unit3: stage20 fire off late push [179,219] %s heat=%.2f heat_at_finale=%.2f" % [res[0], st.heat, heat_at_finale[0]])
 	# T117([T105]): Stage 20 피날레(T96s3)의 화염·얼음 S 쌍이 열을 준다 → 피날레 들어가는 순간까지 열 0이면 된다.
 	_check("unit3: late push wins with fire off (no heat before finale), clear consumes 3->2", res[0].begins_with("WIN") and is_zero_approx(heat_at_finale[0])
 		and GameState.item_count("ability_off") == 2 and GameState.armed_items("stage20").is_empty())

@@ -25,11 +25,11 @@ const ITEM_TESTS: Array[Dictionary] = [
 		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
 	{"stage": "stage14", "items": {"Pulsar": "gravity_invert"}, "thrust": [140, 218], "launch_frame": 140,
 		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
-	# T36 능력 무효(sim12, tools/stage_sim): 얼음 무효 = 서리 제동이 사라져 기본 해법이 맵 밖(258) /
-	# 화염 무효 = 늦게 밀기 [178,224]가 과열(206) 대신 Goal(시뮬 332) — 무효가 길을 여는 예.
-	{"stage": "stage20", "items": {"IcePlanet": "ability_off"}, "thrust": [39, 87], "launch_frame": 30,
+	# T36 능력 무효(sim12, tools/stage_sim): 얼음 무효 = 서리 제동이 사라져 기본 해법이 맵 밖(T132s 배치 298) /
+	# 화염 무효 = 늦게 밀기 [179,219](T132s, 옛 [178,224])가 과열(206) 대신 Goal(엔진 434) — 무효가 길을 여는 예.
+	{"stage": "stage20", "items": {"IcePlanet": "ability_off"}, "thrust": [37, 76], "launch_frame": 30,
 		"expect_base": "WIN", "expect_item": "FAIL(MAP_OUT)"},
-	{"stage": "stage20", "items": {"Planet": "ability_off"}, "thrust": [178, 224], "launch_frame": 30,
+	{"stage": "stage20", "items": {"Planet": "ability_off"}, "thrust": [179, 219], "launch_frame": 30,
 		"expect_base": "FAIL(HEAT)", "expect_item": "WIN"},
 ]
 

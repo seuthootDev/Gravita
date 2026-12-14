@@ -27,9 +27,9 @@ stage_id = "stage20"
 display_name = "Stage 20 — 불 넘어 얼음"
 fuel_seconds = 0.9
 world_bounds = Rect2(0, 0, 1832, 648)
-solution_thrust = PackedInt32Array(39, 87)
+solution_thrust = PackedInt32Array(37, 76)
 launch_frame = 30
-star_solution_thrust = PackedInt32Array(41, 88)
+star_solution_thrust = PackedInt32Array(36, 75)
 star_launch_frame = 30
 
 [node name="Ship" parent="." instance=ExtResource("2")]
@@ -45,13 +45,13 @@ script = ExtResource("4")
 
 [node name="IcePlanet" parent="." instance=ExtResource("frost")]
 size_class = 0
-position = Vector2(189, 334)
+position = Vector2(185, 348)
 
 [node name="GravityViz" type="Node2D" parent="IcePlanet"]
 script = ExtResource("4")
 
 [node name="FinIn" parent="." instance=ExtResource("4w")]
-position = Vector2(84, 300)
+position = Vector2(94, 315)
 partner_path = NodePath("../FinOut")
 arrival_offset = Vector2(0, 0)
 
@@ -101,7 +101,7 @@ position = Vector2(1480, 170)
 script = ExtResource("4")
 
 [node name="FinaleZone" parent="." instance=ExtResource("fz")]
-position = Vector2(84, 300)
+position = Vector2(94, 315)
 radius = 44.0
 ride = true
 ride_max_speed = 410.0
@@ -125,7 +125,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(344, 328)
+position = Vector2(362, 206)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
