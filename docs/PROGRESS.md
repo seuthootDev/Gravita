@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX "10차를 연다 — 91~150" 처리(10차 계획 등록) — 9차(81~90) 끝. 사람 확인 목록 = `docs/tasks/T129-qa.md`
+**다음 태스크:** T130 Stage 91~100 아이디어 문서 (10차 = 91~150 한 차수, PLAN "10차 목표 태스크" — 롤링 계획, `DONE` + STOP은 150 뒤 한 번)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -204,13 +204,18 @@
 - [x] T128e. Stage 90 — 고른 중력으로 돌아간다 (단원 17 마무리 + 피날레 → 엔딩, 1600×756: 레이저 박자(창 63/90, 본 맵 1·2 같음)에 출발 → 주황 블랙홀 코어 → 방 행성 S + 달 둘(240·120) — 들어간 때(E%240 80~121)에 맞는 밀기 ● 행성 L ✔ → 본 맵 2 오렌지 행성 L이 보라 블랙홀 반대편에서 당겨 진입 원 → 피날레(진입 직후 블루 빔 + 블랙홀이 Goal로 휘어 모음, 퍼즐 WIN 진입 98.7% Goal, 제트 없음 6% · 블랙홀 없음 26%), 연료 72/89%, 별 (860,88) 더 길게, 틀린 ▲ 바람 띠·◆ 자기장·요소 없음 × 아이템 WIN 0, 지름길 = 레이저 능력 무효 ×1.83(블랙홀 약화는 0), `t128e*.py`) — 2026-12-13
 - [x] INBOX 사운드·91~ 계획 (2026-12-13 사람 결정 넷: PLAN 끝 "사운드 — 130 완성 뒤 마무리" 절(메뉴 BGM Synthwave 4k·하드 BGM Ruskerdax·효과음 CC0 팩 둘) · PLAN "91~ 계획 결정"(91~100 섞기만·101~ 강화판 입문 없이·강화 테서랙트·이중 테서랙트 146~) · GIMMICKS 3·5절 · RULES 세 줄 · 코드 변경 없음) — 2026-12-13
 - [x] T129. 9차 마감 QA 🔍 (리플레이 1~90 + objects 전부 true(`wrong_fails` 포함), FlowRunner ok=true에 80 → 81 · 85 → 86 단원 넘김 + 테서랙트 층마다 입력 주입(고치기 전 85·90 실패 = 테스트 결함), 피날레 하네스 85·90 문 진입 모두 Goal, `curve.py` 단원 16·17 + 층 이름 파싱 고침 + 90 🎆 칸 고침 + 81~90 튀는 목록, C14(🎆 칸), 사람 확인 목록 `docs/tasks/T129-qa.md`, 게임 코드 변경 없음, `DONE` + STOP) — 2026-12-13
+- [x] INBOX 10차 열기 (2026-12-14 사람 결정: PLAN "10차 목표 태스크"(91~150 한 차수, 10개씩 롤링, 중간 QA STOP 없음, 91~100 표 T130~T133) · 146~150 최종 구간(이중 테서랙트 전부·곡선 한 단계 위·하드 BGM) → PLAN 8번·RULES·difficulty 갱신 규칙 · PLAN 사운드 절 "구현됨" + `assets/audio/` 경로 · INBOX 6줄 처리됨 · 코드 변경 없음) — 2026-12-14
+- [ ] T130. Stage 91~100 아이디어 문서 (만들지 않음)
+- [ ] T131. 100칸 + 선택 화면 🔍
+- [ ] T132a~j. Stage 91~100 (95·100 마무리 + 피날레)
+- [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **2026-12-13 바퀴:** INBOX 미처리(10차 91~95 열기 등)를 시작하려 했으나 `editor_state` 불가(godot-ai ECONNREFUSED 3회) → ③-10대로 아무것도 안 고치고 BLOCKED + STOP. 다시 켜지면 INBOX 첫 줄(10차)부터.
-- **이번(2026-12-13):** T129 9차 마감 QA 끝 → 상태 `DONE` + `loop/STOP`. 결과·사람 확인 목록 = `docs/tasks/T129-qa.md`(81~90 정답 요약·테서랙트 사용법·지름길·❓ ①②·에셋 대기).
-- **다음:** 사람이 INBOX로 연다 — 91~(PLAN "91~ 계획 결정": 91~100 섞기만, 101~ 강화판 입문 없이, 이중 테서랙트 146~) 또는 TQ. 루프가 먼저 할 것 없음.
-- **테스트 주의:** FlowRunner는 테서랙트 스테이지에 층마다 입력을 갈아 끼운다(`_on_node_added`, `tess_phase_changed` MAIN2). 새 테서랙트 칸을 마지막 칸으로 넣으면 FlowRunner로 꼭 확인(T127~T128 동안 이 결함이 안 보였음).
+- **이번(2026-12-14):** INBOX 6줄 처리(문서만). 10차 = 91~150 한 차수로 엶 — PLAN "10차 목표 태스크"(DoD·롤링 계획·91~100 표 T130~T133). 146~150 최종 구간은 PLAN "91~ 계획 결정" 8번·RULES·difficulty 갱신 규칙에. PLAN 사운드 절은 "구현됨"으로 다시 씀(옛 Downloads 경로 없음).
+- **다음:** T130 Stage 91~100 아이디어 문서(`docs/superpowers/specs/<날짜>-stage91-100-ideas.md`) — 1~90 기믹만, 기믹 5~7·판단 3~4·큰 맵·구간표, 95·100 피날레, 90 보상, 그리고 PLAN 91~100 표를 그 문서대로 고침. 입력 = PLAN "91~ 계획 결정"·GIMMICKS·difficulty 곡선·`docs/tasks/T129-qa.md`.
+- **멈추지 않음:** 10개마다 QA는 문서만(STOP 없음). `DONE` + STOP은 150 마감 QA 뒤 한 번. 사람 결정은 추천안으로 가고 "사람 결정 대기"에 남김.
+- **테스트 주의:** FlowRunner는 테서랙트 스테이지에 층마다 입력을 갈아 끼운다(`_on_node_added`, `tess_phase_changed` MAIN2). 새 테서랙트 칸을 마지막 칸으로 넣으면 FlowRunner로 꼭 확인.
 - **엔진 확인:** 전체 `ReplayRunner.tscn` 헤드리스 약 8분(`timeout 590`, 백그라운드로 돌리고 DONE 줄 판정). Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`. 한 스테이지 = `_tmp/rr.gd`(`extends ReplayRunner`, `only_stage` = 사용자 인자) 방식.
 - **스크린샷:** 창 실행 `--fixed-fps 60 --path . res://_tmp/Shot.tscn`(씬 instantiate, `paused` → 10 process_frame + `frame_post_draw` → `save_png`, `PROCESS_MODE_ALWAYS`). 테서랙트 층은 `tess_phase` 0/1/2로 고름. `_tmp/`는 바퀴 끝에 지움.
 - **곡선:** difficulty.md 맵 칸에만 🎆(C14). 층이 셋인 행의 L·A 칸은 첫 값이 곡선에 찍힘(대략값).
