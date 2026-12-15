@@ -22,10 +22,10 @@ stage_id = "stage74"
 display_name = "Stage 74 — 얼면 창이 닫힌다"
 fuel_seconds = 0.5
 world_bounds = Rect2(0, 0, 1152, 648)
-solution_thrust = PackedInt32Array(168, 195)
-launch_frame = 160
-star_solution_thrust = PackedInt32Array(254, 265)
-star_launch_frame = 250
+solution_thrust = PackedInt32Array(240, 268)
+launch_frame = 220
+star_solution_thrust = PackedInt32Array(266, 294)
+star_launch_frame = 235
 item_solution_thrust = PackedInt32Array(160, 190)
 item_launch_frame = 160
 item_solution_items = {
@@ -80,7 +80,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(420, 396)
+position = Vector2(440, 416)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
