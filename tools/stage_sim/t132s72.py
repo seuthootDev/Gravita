@@ -1,8 +1,8 @@
 # T132s Stage 72 여유 폭(별 N0 3f) 넓히기 — sim33, 배치 = t119b_c.json s11 + 별 (804,516). L = 출발 프레임(절대), A = 절대 밀기 시작.
-#  python t132s71.py map [gx,gy] [sx,sy]          A L..L+80 × N 10~42 지도(S = 별 + WIN) + best(기본/별)
-#  python t132s71.py gscan x0,x1,y0,y1,step         Goal 자리마다 (A 폭, N 폭) 최대 칸
-#  python t132s71.py sscan x0,x1,y0,y1,step [gx,gy] 별 자리마다(BASE=a,n 기본 해법 칸이 별을 먹으면 뺌)
-#  env L(60), A0/A1 지도 행 범위
+#  python t132s72.py map [gx,gy] [sx,sy]          A L..L+80 × N 10~42 지도(S = 별 + WIN) + best(기본/별)
+#  python t132s72.py gscan x0,x1,y0,y1,step         Goal 자리마다 (A 폭, N 폭) 최대 칸
+#  python t132s72.py sscan x0,x1,y0,y1,step [gx,gy] 별 자리마다(BASE=a,n 기본 해법 칸이 별을 먹으면 뺌)
+#  env L(120), A0/A1 지도 행 범위
 import sys, os, json, numpy as np
 import sim33 as S
 LAY = json.load(open(os.path.join(os.path.dirname(__file__), 't119b_c.json'), encoding='utf-8'))['s11']
