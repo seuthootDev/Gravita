@@ -24,7 +24,7 @@ fuel_seconds = 1.2
 world_bounds = Rect2(0, 0, 1440, 756)
 solution_thrust = PackedInt32Array(114, 128, 284, 310)
 launch_frame = 104
-star_solution_thrust = PackedInt32Array(114, 124, 284, 310)
+star_solution_thrust = PackedInt32Array(131, 141, 281, 310)
 star_launch_frame = 104
 
 [node name="TurretLaser" parent="." instance=ExtResource("laser")]
