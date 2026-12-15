@@ -38,6 +38,7 @@
 
 ## T132s (조작 여유 폭, INBOX 2026-12-14 16:05)
 - **설계:** 별 N0 5f(-2 nostar / +2 MAP_OUT) → ≥ 6f. 본 맵 2 한 번 밀기(L 150 · A = L) — WIN 띠 N 19~42(sim, 엔진 위끝 41). sim33 궤적 + 별 반경으로 "N 35~42 먹고 기본 N 33 안 먹는" 자리를 3px 격자로 훑음(`tools/stage_sim/_t88tr.py` → `_t88q.py`, 검산 `_t88chk.py`). 별 (544,364) → (537,361)(sim 별 띠 N 35~42 = 8f, 기본 33과 2f 떨어짐, L 100~260 같음) + 별 해법 `[150,190]` → `[150,188]`(N 38, 띠 가운데).
+- **결과:** 엔진 `robust.py check stage88` 통과 — 별 N0 8f(-3 nostar / +4 MAP_OUT, N 35~42) · L ≥17, 기본 L·N0 ≥17 그대로. 리플레이 stage88 all_win·base_no_star(별 WIN 308 남은 0.30). [스크린샷: 본 맵 2 별 해법, 별로 향함](../screenshots/T132s-stage88-star.png) — 별이 자기장 윤곽 위 가장자리, Goal·포인트와 안 겹침.
 
 ## 구현 결과 (마감 시 작성)
 - **만든 것:** `scenes/stages/stage88/Stage88.tscn`(1152×648, 연료 0.9 · 탱크 1 0.9 · 우주선 (99.3,255.4) v (109.7,25.2) · `OrangeHole` (400,324) · `TurretDeploy` (297.5,440.7) 245.9° reach 170.6 주기 480 위상 3.5 + `Payload` 폭풍 r 42(자리 (227.8,285.0)) · 오렌지 `OrangeMagnet` M (494.5,464.4) spin −1 · `OrangeRefl` (915,442.2) rot −1.3 · `OrangePlanetS` Ice S (720.8,398) · `Room` (+4000,0) 진입 (107.8,449.3) v (168.5,−6.4), `RoomPlanet` Rocky S (443.3,314.3) + `RoomMoon` M R 154 w 0.7854 ph 3.2070, P0 ● 자기장 (852,300) · P1 ▲ 반사판 (636,276) · P2 ◆ 행성 S (540,132), `tess_answer` 0 · Goal (636,564) · 별 (544,364)), 아이템 해법 `{"TurretDeploy": "ability_off"}` L 20 `[20, 53]`, `GameState` STAGES(아이콘 `blackhole`)·`SLOT_NAMES` 88. 엔진 코드 변경 없음.
