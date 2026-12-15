@@ -20,7 +20,10 @@ def grid(L, star=False):
     if REL: A2 = A + N + A2
     o = run_L(L, A, A + N, A2, A2 + N2, star=star)
     sh = (len(AR), len(NR), len(A2R), len(N2R))
-    W = (o['res'] == 1).reshape(sh); G = (o['got'] & (o['res'] == 1)).reshape(sh); U = o['used'].reshape(sh)
+    grid.cap = (o['cap_n'] > 0).reshape(sh)
+    W = (o['res'] == 1).reshape(sh)
+    if os.environ.get('NEEDCAP'): W &= grid.cap
+    G = (o['got'] & (o['res'] == 1)).reshape(sh); U = o['used'].reshape(sh)
     return W, G, U
 def widths(W, i, j, k, m, cap=8):
     na, nn, n2a, n2n = W.shape
