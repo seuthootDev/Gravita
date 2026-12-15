@@ -51,6 +51,7 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, r, 0, TAU, 48, Color(C_POINT, 0.9), 2.5, true)
 	draw_symbol(self, Vector2.ZERO, index, 10.0, Color(1, 0.93, 0.82))
 	if label != "":
+		var txt := tr(label)  # T132d: 91~ 칸은 번역 키(TESS_LBL_*), 옛 칸은 글자 그대로(키가 없으면 tr이 그대로 돌려줌)
 		var f := ThemeDB.fallback_font
-		var w := f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		draw_string(f, Vector2(-w * 0.5, r + 22), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(C_POINT, 0.85))
+		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		draw_string(f, Vector2(-w * 0.5, r + 22), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(C_POINT, 0.85))

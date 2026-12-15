@@ -12,3 +12,6 @@ S099_NAME,Which Fuel to Take,어느 연료로 갈지,どの燃料で行くか,�
 S100_NAME,Between Trap and Beam,설치와 빔 사이로,罠とビームの間を,穿过陷阱与光束,穿過陷阱與光束,Entre trampa y rayo,Entre piège et rayon,Zwischen Falle und Strahl,Entre armadilha e raio,Между ловушкой и лучом,Między pułapką a wiązką,Tuzak ile ışın arasında,Tra trappola e raggio
 UNIT18_NAME,Tangled Orbits,엉킨 궤도,もつれた軌道,纠缠的轨道,糾纏的軌道,Órbitas enredadas,Orbites emmêlées,Wirre Bahnen,Órbitas cruzadas,Клубок орбит,Splątane orbity,Dolanmış yörüngeler,Orbite intrecciate
 UNIT19_NAME,Under Fire,포화 속 항로,砲火の中の航路,炮火中的航线,砲火中的航線,Bajo el fuego,Sous le feu,Unter Beschuss,Sob fogo,Под огнём,Pod ostrzałem,Ateş altında,Sotto il fuoco
+TESS_LBL_REFLECTOR,Reflector,반사판,反射板,反射板,反射板,Reflector,Réflecteur,Reflektor,Refletor,Отражатель,Reflektor,Yansıtıcı,Riflettore
+TESS_LBL_WIND,Wind belt,바람 띠,風の帯,风带,風帶,Franja de viento,Bande de vent,Windband,Faixa de vento,Полоса ветра,Pas wiatru,Rüzgâr kuşağı,Fascia di vento
+TESS_LBL_PLANET_S,Planet S,행성 S,惑星 S,行星 S,行星 S,Planeta S,Planète S,Planet S,Planeta S,Планета S,Planeta S,Gezegen S,Pianeta S
