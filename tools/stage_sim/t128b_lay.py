@@ -50,5 +50,5 @@ def main2(k, **kw):
 
 # 해법(엔진 export와 같게): 본 맵 1 출발 L, 방 밀기 = 코어 frame + ROOM_A 부터 ROOM_N. 본 맵 2 = MAIN2 frame.
 TESS_L = 160; ROOM_A = 0; ROOM_N = 30          # 코어 frame 215 → 방 밀기 [215, 245] → ●
-LAUNCH = 20; SOL = (12, 27); STAR_SOL = (12, 30)   # (A, N): 기본 [32, 59] · 별 [32, 62]
-STAR = (420.0, 252.0)
+LAUNCH = 20; SOL = (12, 27); STAR_SOL = (12, 31)   # (A, N): 기본 [32, 59] · 별 [32, 63] (T132s)
+STAR = (421.0, 300.0)   # T132s: (420,252) → 별 N 28~34
