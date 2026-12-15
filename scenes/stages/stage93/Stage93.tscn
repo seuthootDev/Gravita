@@ -31,7 +31,7 @@ world_bounds = Rect2(0, 0, 1440, 756)
 max_speed = 600.0
 solution_thrust = PackedInt32Array(258, 279, 501, 528, 700, 715)
 launch_frame = 258
-star_solution_thrust = PackedInt32Array(258, 276, 486, 514, 666, 696)
+star_solution_thrust = PackedInt32Array(258, 277, 489, 517, 669, 699)
 star_launch_frame = 258
 
 [node name="Sprite" parent="." instance=ExtResource("sprite")]
