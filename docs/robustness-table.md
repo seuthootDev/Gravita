@@ -169,7 +169,7 @@
 | 84 | star | main | L ≥17 · A0 ≥17 · N0 8 | 99 |
 | 85 | base | main | L ≥17 · N0 8 · A1 ≥17 · N1 8 | 104 |
 | 85 | base | tess | L 16 · A0 ≥17 · N0 ≥17 | 169 |
-| 85 | star | main | L ≥17 · N0 5 ⚠ · A1 ≥17 · N1 5 ⚠ | 65 |
+| 85 | star | main | L ≥17 · N0 6 · A1 ≥17 · N1 6 | 78 |
 | 86 | base | main | L ≥17 · N0 ≥17 | 13 |
 | 86 | base | tess | L ≥17 · A0 ≥17 · N0 ≥17 | 163 |
 | 86 | star | main | L ≥17 · N0 빈 탱크(고정 13) | 13 |
