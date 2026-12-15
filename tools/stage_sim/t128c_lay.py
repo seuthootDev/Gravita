@@ -50,6 +50,6 @@ def main2(k, **kw):
 
 # 해법(엔진 export와 같게): 본 맵 1 출발 L, 방 밀기 = 코어 frame + ROOM_A 부터 ROOM_N. 본 맵 2 = MAIN2 frame.
 TESS_L = 208; ROOM_A = 0; ROOM_N = 30         # 코어 frame 274 → 방 밀기 [274, 304] → ●
-LAUNCH = 150; SOL = (0, 33); STAR_SOL = (0, 40)  # 기본 [150, 183] · 별 [150, 190]
+LAUNCH = 150; SOL = (0, 33); STAR_SOL = (0, 38)  # 기본 [150, 183] · 별 [150, 188]
 ITEM = (20, 0, 33)                             # 설치탄 능력 무효: L 20 [20, 53]
-STAR = (544.0, 364.0)
+STAR = (537.0, 361.0)
