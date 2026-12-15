@@ -25,9 +25,9 @@ stage_id = "stage80"
 display_name = "Stage 80 — 길에서 바람으로 갈아탄다"
 fuel_seconds = 0.7
 world_bounds = Rect2(0, 0, 1152, 1100)
-solution_thrust = PackedInt32Array(260, 293)
+solution_thrust = PackedInt32Array(281, 318)
 launch_frame = 200
-star_solution_thrust = PackedInt32Array(234, 269)
+star_solution_thrust = PackedInt32Array(288, 328)
 star_launch_frame = 200
 item_solution_thrust = PackedInt32Array(290, 323)
 item_launch_frame = 270
@@ -131,7 +131,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(756, 612)
+position = Vector2(840, 532)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
