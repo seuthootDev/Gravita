@@ -216,7 +216,7 @@
 - [x] T132r. 조작 여유 폭 측정 도구 + 1~93 목록 (INBOX 16:05 ①, 2026-12-14): 엔진 헤드리스 `tools/robust/`(조작 L·Ai·Ni, 다음 밀기 ±8f 다시 맞춤 = 판정, 탱크 빈 길이 = 통과, 테서랙트 층별) → `docs/stages/robustness.md` 6f 미만 **72개 조작 · 43개 스테이지**(별 55·기본 17, 해법만 15) + 전체 표 `docs/robustness-table.md`. 3 = ≥ 6f(사람 체감과 맞음). ③ 마감 검사 = PROMPT ③-20 `robust.py redo/check`. `docs/tasks/T132r-robustness.md`
 - [x] T132s. INBOX 16:05 ② — 6f 미만 고치기(목록 순, 3 제외, 멈추지 않음): 바퀴마다 스테이지 몇 개씩 — "해법만"은 저장 해법 교체, 나머지는 다른 조작과 함께 옮겨 찾고 없으면 배치 조금 옮김 → `robust.py redo/check` 통과 + 리플레이 + 스테이지 문서·difficulty 행·robustness.md 전후 폭 · 고친 스테이지는 사람 확인 목록에 — 진행: 8·12·13·15·16·20 (2026-12-14) · 22·24·25·26·27·30·34·35·40·45·52·53·58·59·61·64·66·67·68·69·70·71·72·73·74·75·76·77·79·80·82·85·87·88 (2026-12-15) · 91·92·93 (2026-12-16) — 1~93 목록 0개, 끝 2026-12-16
 - [x] T132d. Stage 94 — 폭풍 너머로 실어 갈 것 (테서랙트, 83 틀 위아래 뒤집음: 본 맵 1 FRB 파면 사이 출발 L 1~104/180 → 은하수 길 → 주황 블랙홀 → 방(행성 M + 달, 늦게 들어갈수록 ▲ 하한 28 → 38) → 본 맵 2 제트 빔 사이 출발 L2 39~84 → 오렌지 바람 띠 안 기다렸다 밀기(A 298 N 23~33, 짧으면 공전 폭풍·길면 맵 밖) → Goal. 연료 74/86%, 별 (688,332) 0.34, 틀린 포인트 ●반사판·◆행성 S 아이템 전부 WIN 0(FRB 강화 낮은 길은 고정 폭풍으로 막음), robust 0 below(별 A0 6f), `docs/stages/stage94.md`) — 2026-12-16
-- [ ] T132e. Stage 95 (단원 18 마무리 + 피날레)
+- [ ] T132e. Stage 95 (단원 18 마무리 + 피날레) — 2026-12-16 1바퀴 PARTIAL: 탐색만(씬 없음), 열린 맵에서 둘째 밀기가 판단이 안 됨 → `docs/stages/stage95.md` "1차 탐색 기록"·"다음 바퀴 추천"
 - [ ] T132f~j. Stage 96~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩)
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
@@ -229,16 +229,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-16):** T132d Stage 94 끝(테서랙트). 83 배치를 위아래로 뒤집어(y → 648 − y) 띠 구간을 그대로 쓰고 FRB 출발 구간·방 달·공전 폭풍·자이언트 제트·고정 폭풍을 얹음. 엔진 WIN 481/별 482, robust 0 below. 탐색 `tools/stage_sim/t132d*.py`(배치 `t132d_lay.py`, `t132d_sum.py sum|wrong`, 방 `t132d_room.py s3`, 본 맵 1+방 `t132d_m1.py`).
-- **다음:** T132e Stage 95(마무리 + 피날레 1728×756, 스펙 95행: 마그네타 SGR 박자 → 렌즈 안 밀기 → 정거장 → 화염 → 피날레, 지름길 = 마그네타 능력 무효, `UNIT_REWARDS` stage95 = 무효 2·약화 1). 마감 `robust.py` MAX_STAGE 95로 올리고 redo/check/table. 그다음 해답 영상 바퀴(INBOX 23:15) → STOP.
-- **교훈(94):** 행성 아이템 **강화**가 출발 길을 틀면 틀린 포인트가 길 없이 Goal에 닿을 수 있다 — 틀린 포인트 격자는 L 전체·A 0부터·아이템 전부로(`t132d_sum.py wrong`). 출발 앞 박자 기믹은 길 입구에서 영향권 밖(≥ 215)에 두면 길 속력이 안 바뀐다.
+- **이번(2026-12-16):** T132e Stage 95 1바퀴 = **PARTIAL(탐색만, 씬·STAGES·리플레이 없음)**. 열린 맵 배치(`tools/stage_sim/t132e_lay.py`)에서 SGR 출발 창·정거장 필수(연료 0.5)는 됐지만, **둘째 밀기(급유 뒤)가 판단이 안 됨** — 같은 (A1,N1) 코스트가 거의 모든 진입 원 자리에서 이기고, 화염 열로 코스트를 죽이는 자리도 0. 기록·도구·추천 = `docs/stages/stage95.md` "1차 탐색 기록".
+- **다음:** T132e 다시 — 추천 1순위 = **검증된 틀 다시 쓰기**(Stage 60 마그네타·렌즈·블루 제트 피날레 또는 55 퍼즐 띠에 정거장·화염을 얹음, 94가 83을 뒤집은 방식). 둘째 밀기는 "코스트가 죽는 구조"(화염 둘레 느린 궤도 = 93 요정 방식)일 때만 판단이 됨. 그다음 해답 영상 바퀴(INBOX 23:15) → STOP(INBOX 19:55) 순서 그대로.
+- **95 마감 때 할 일(그대로):** `robust.py` MAX_STAGE 95 → redo/check/table, difficulty 95행(150줄 한도 — 줄 하나 줄일 곳 필요), `UNIT_REWARDS` stage95 = 무효 2·약화 1 확인, 지름길 = 마그네타 능력 무효.
 - **91~ 포인트 이름:** C15 때문에 `TesseractPoint.label` = 번역 키(`TESS_LBL_*`, `tr`) — 새 글자를 넣으면 `python tools/fonts/subset.py`.
-- **주의:** 피날레 있는 큰 맵은 엔진 한 판 약 0.7초 → 한 명령 ≤ 약 180판. 기본·별 연료 70~95%로 거른다. sim 배치에 링이 있으면 `with_phase(lay, L)`.
+- **주의:** 피날레 있는 큰 맵은 엔진 한 판 약 0.7초 → 한 명령 ≤ 약 180판. 기본·별 연료 70~95%로 거른다. 탐색 스크립트는 `PYTHONUTF8=1`(cp949 기본 인코딩 때문에 한글 주석 파일 읽기 실패).
 - **찾는 법(엔진):** `tools/robust/trylib.py` + `plane.py`·`an.py`·`band.py`·`sstar.py`. 한 스테이지 리플레이 = `_tmp/rr94.tscn`처럼 ReplayRunner `only_stage`. Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **스크린샷:** `_tmp/shot94.gd`(replay_mode, `stop` 프레임에 스테이지 `PROCESS_MODE_DISABLED`, 테서랙트는 본 맵 2가 실시간 약 16초 뒤) → `project_run(custom, autosave=false)` → `editor_screenshot(game)` 몇 번.
+- **스크린샷:** `_tmp/shot94.gd`(replay_mode, `stop` 프레임에 스테이지 `PROCESS_MODE_DISABLED`) → `project_run(custom, autosave=false)` → `editor_screenshot(game)`.
 - **측정 기준(바꾸지 말 것):** adapt(다음 타이밍 밀기 ±8f), 빈 탱크 위쪽 = 통과, 별 해법은 별까지.
 - **91~ 기믹 수:** 하한 91~100 ≥ 5. 새 배치는 "떠나기만으로 Goal" 우회·별/WIN 0.15~0.35·기본 연료 ≤ 90%.
-- **곡선:** difficulty.md 150줄 한도(94 행을 더하며 2번째 빈 줄을 지움 — 95 행 때도 줄 하나 줄일 곳 필요).
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
 - **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지.
 
