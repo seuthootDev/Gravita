@@ -194,3 +194,5 @@
 | 94 | base | main | L ≥17 · A0 ≥17 · N0 11 | 122 |
 | 94 | base | tess | L ≥17 · A0 ≥17 · N0 ≥17 | 159 |
 | 94 | star | main | L ≥17 · A0 6 · N0 8 | 65 |
+| 95 | base | main | L ≥17 · A0 ≥17 · N0 14 | ? |
+| 95 | star | main | L ≥17 · A0 8 · N0 8 | 74 |
