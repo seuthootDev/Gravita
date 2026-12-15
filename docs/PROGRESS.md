@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **해답 영상 1~95 바퀴**(INBOX 2026-12-15 23:15 — `RESCUE_RUNS` 확인 → 구간 녹화·인코딩 → `exports/gravita_solutions_1-95.mp4` → 확인) → **STOP**(INBOX 19:55·23:15 둘 다 처리됨으로, `loop/STOP` 내용은 23:15 항목대로, PROGRESS 다음 = T132f Stage 96)
+**다음 태스크:** **T132f Stage 96** (단원 19 시작 — PLAN T132f~j). 루프는 `loop/STOP`으로 멈춤(INBOX 2026-12-15 23:15, 사람 일정) — 사람이 STOP을 지우면 이어서.
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -217,6 +217,7 @@
 - [x] T132s. INBOX 16:05 ② — 6f 미만 고치기(목록 순, 3 제외, 멈추지 않음): 바퀴마다 스테이지 몇 개씩 — "해법만"은 저장 해법 교체, 나머지는 다른 조작과 함께 옮겨 찾고 없으면 배치 조금 옮김 → `robust.py redo/check` 통과 + 리플레이 + 스테이지 문서·difficulty 행·robustness.md 전후 폭 · 고친 스테이지는 사람 확인 목록에 — 진행: 8·12·13·15·16·20 (2026-12-14) · 22·24·25·26·27·30·34·35·40·45·52·53·58·59·61·64·66·67·68·69·70·71·72·73·74·75·76·77·79·80·82·85·87·88 (2026-12-15) · 91·92·93 (2026-12-16) — 1~93 목록 0개, 끝 2026-12-16
 - [x] T132d. Stage 94 — 폭풍 너머로 실어 갈 것 (테서랙트, 83 틀 위아래 뒤집음: 본 맵 1 FRB 파면 사이 출발 L 1~104/180 → 은하수 길 → 주황 블랙홀 → 방(행성 M + 달, 늦게 들어갈수록 ▲ 하한 28 → 38) → 본 맵 2 제트 빔 사이 출발 L2 39~84 → 오렌지 바람 띠 안 기다렸다 밀기(A 298 N 23~33, 짧으면 공전 폭풍·길면 맵 밖) → Goal. 연료 74/86%, 별 (688,332) 0.34, 틀린 포인트 ●반사판·◆행성 S 아이템 전부 WIN 0(FRB 강화 낮은 길은 고정 폭풍으로 막음), robust 0 below(별 A0 6f), `docs/stages/stage94.md`) — 2026-12-16
 - [x] T132e. Stage 95 — 렌즈 속에서 늦게 (단원 18 마무리 + 피날레, **Stage 60 틀 위아래 뒤집음** + FRB 둘레 공전 폭풍(R 150, 3초)이 출발 창을 900 중 420(47%)으로 자르고 일찍 민 길을 폭풍에 넣음 → 렌즈 안 늦게 A ≈ 22~46 · N 6~22 → 은하수 길 피날레(꺾쇠 벽·웜홀 2쌍·블루 제트) → Goal. 연료 73/93%, 별 (1085,460) 0.17, 지름길 = 마그네타 약화 방치 WIN, robust 0 below(별 A0·N0 8f), 스펙 정거장·화염 뺌(1바퀴 탐색: 둘째 밀기 판단 0), 2850×900, `docs/stages/stage95.md`) — 2026-12-16
+- [x] INBOX 해답 영상 1~95 (`exports/gravita_solutions_1-95.mp4` 16분 42초 · h264 1152×648 60fps 1.435Mbps · failed 0 · 구조 칸 71·73·75·80·83 rescued, 83 새로 추가 · [이음매·91~95 프레임](screenshots/reel-1-95.png)) — 2026-12-16
 - [ ] T132f~j. Stage 96~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩)
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
@@ -229,12 +230,11 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-16):** T132e Stage 95 **DONE** — Stage 60 틀을 뒤집고(`t132e_lay60.py`) FRB 둘레 공전 폭풍만 더함. 엔진 = sim 프레임(기본 968 · 별 977 · 아이템 1099 · 방치 855). 회귀 1~95 + objects 헤드리스 DONE 전부 true, checks PASS, robust 6f 미만 0.
-- **다음:** INBOX 23:15 해답 영상 1~95 바퀴 → 그 바퀴 끝에 `loop/STOP`(23:15 항목의 내용 그대로) + INBOX 19:55·23:15 처리됨으로 + PROGRESS 다음 = T132f Stage 96. 96으로 넘어가지 않는다.
-- **영상 바퀴 메모:** ① `RESCUE_RUNS`(71·73·75·80)는 T132s 6f 수정으로 배치·별이 바뀌었으니 엔진에서 rescued + WIN 먼저 확인. ② 녹화는 창 있는 실행(headless 아님), C: 여유 ~17GB라 20칸씩 avi → 바로 mp4 → avi 삭제. ③ 95는 2850×900 피날레 — 칸 길이 약 16초(WIN 968f).
+- **이번(2026-12-16):** 해답 영상 1~95 **DONE** — `exports/gravita_solutions_1-95.mp4`(16분 42초, 95칸, failed 0). `SolutionReel.gd` `RESCUE_RUNS`에 83(본 맵 2 추진 240~271) 추가, 71·73·75·80은 6f 수정 뒤에도 rescued + WIN. 옛 1-80 삭제. `loop/STOP` 만듦(사람 일정).
+- **다음:** T132f Stage 96 (사람이 STOP을 지우면). 95 마감 메모·사람 확인 목록은 `docs/stages/stage95.md`와 BACKLOG.
+- **영상 다시 찍는 법:** `bash _tmp/seg.sh <첫> <끝>`(창 있는 `--write-movie` → libx264 1400k → avi 삭제, 10칸 ≈ 2분) → `exports/seg/` concat. 81~ 테서랙트 칸은 8칸 이하로 끊는다(5분 제한). 새 구조 캡슐 칸은 `RESCUE_RUNS`에 엔진 확인 뒤 넣는다.
 - **헤드리스 리플레이 팁:** ReplayRunner `only_stage`는 DONE 뒤 프로세스가 안 끝남 → `_tmp/rrloop.sh first last`(DONE 보이면 콘솔 exe를 죽임, 한 칸 약 2초, 1~95 ≈ 3분). `taskkill`은 `_console.exe`만 죽인다(에디터는 다른 이름).
 - **95에서 배운 것:** 출발 창이 넓은 검증된 틀은 출발 길 곁 박자 기믹 둘레 **공전 폭풍**으로 지도를 안 깨고 창만 자를 수 있다(FRB 옮기기·화염 얹기는 지도를 바늘로 쪼갬 — `stage95.md` 리뷰).
-- **95 마감 때 남긴 것:** 스펙 정거장·화염·1728×756·지름길 "마그네타 능력 무효"와 다름 — 이유는 `stage95.md` "스펙과 다른 점". T133 사람 확인 목록 후보: "95 폭풍을 보고 렌즈 안에서 늦게 미는 게 읽히는지 · 60과 너무 닮지 않았는지".
 - **91~ 포인트 이름:** C15 때문에 `TesseractPoint.label` = 번역 키(`TESS_LBL_*`, `tr`) — 새 글자를 넣으면 `python tools/fonts/subset.py`.
 - **찾는 법(엔진):** `tools/robust/trylib.py` + `plane.py`·`an.py`·`band.py`·`sstar.py`. 한 스테이지 리플레이 = `_tmp/rr94.tscn`처럼 ReplayRunner `only_stage`. Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
 - **스크린샷:** `_tmp/shot95_<f>.tscn`(replay_mode, `stop` 프레임에 멈춤) → `project_run(custom, autosave=false)` → 몇 초 뒤 `editor_screenshot(game)`(처음 몇 장은 검거나 준비 화면).
