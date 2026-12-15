@@ -23,9 +23,9 @@ stage_id = "stage91"
 display_name = "S091_NAME"
 fuel_seconds = 1.2
 world_bounds = Rect2(0, 0, 1440, 756)
-solution_thrust = PackedInt32Array(145, 152, 461, 498)
+solution_thrust = PackedInt32Array(129, 136, 461, 505)
 launch_frame = 115
-star_solution_thrust = PackedInt32Array(145, 152, 461, 503)
+star_solution_thrust = PackedInt32Array(165, 174, 470, 516)
 star_launch_frame = 115
 item_solution_thrust = PackedInt32Array(60, 67, 376, 413)
 item_launch_frame = 30
@@ -83,7 +83,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1374, 584)
+position = Vector2(860, 390)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

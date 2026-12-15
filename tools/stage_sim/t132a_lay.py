@@ -5,7 +5,7 @@ REFL = dict(p=(929.4, 291.6), ang=2.965, len=102.0)
 RAIL = [(1040, 410), (1120, 500), (976.3, 509.5), (1034.3, 564.6)]
 BIG = dict(p=(1231.9, 475.9), cls=2)
 G = (1350.0, 234.0)
-STAR = (1374.0, 584.0)
+STAR = (860.0, 390.0)
 FUEL = 1.2
 PULSAR = dict(p=(452.3, 679.3), on=1.26, off=1.13, phase=0.0)
 def lay(big_item=None, refl=True, rail=True, G=None, extra=(), pulsar=PULSAR, pul_item=None, fire_item=None, ice_item=None, **kw):
