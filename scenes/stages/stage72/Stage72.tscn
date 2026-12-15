@@ -22,7 +22,7 @@ fuel_seconds = 0.7
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(122, 154)
 launch_frame = 120
-star_solution_thrust = PackedInt32Array(128, 136)
+star_solution_thrust = PackedInt32Array(131, 139)
 star_launch_frame = 120
 
 [node name="Planet" parent="." instance=ExtResource("3")]
@@ -64,7 +64,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(804, 516)
+position = Vector2(784, 514)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

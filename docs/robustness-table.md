@@ -138,7 +138,7 @@
 | 71 | base | main | L ≥17 · A0 7 · N0 10 | 73 |
 | 71 | star | main | L ≥17 · A0 8 · N0 7 | 39 |
 | 72 | base | main | L ≥17 · A0 6 · N0 13 | 79 |
-| 72 | star | main | L ≥17 · A0 10 · N0 3 ⚠ | 34 |
+| 72 | star | main | L ≥17 · A0 15 · N0 10 | 73 |
 | 73 | base | main | L ≥17 · A0 12 · N0 빈 탱크(고정 12) | 121 |
 | 73 | star | main | L 16(고정 12) · A0 10 · N0 3 ⚠ | 36 |
 | 74 | base | main | L ≥17 · A0 ≥17 · N0 4 ⚠ | 45 |
