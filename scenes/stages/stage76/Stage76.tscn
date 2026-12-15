@@ -24,7 +24,7 @@ fuel_seconds = 0.5667
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(84, 108)
 launch_frame = 60
-star_solution_thrust = PackedInt32Array(124, 152)
+star_solution_thrust = PackedInt32Array(136, 166)
 star_launch_frame = 100
 
 [node name="PlanetMagnet" parent="." instance=ExtResource("3")]
@@ -76,7 +76,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(924, 516)
+position = Vector2(900, 524)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
