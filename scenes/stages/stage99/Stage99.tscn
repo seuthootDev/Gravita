@@ -25,7 +25,7 @@ fuel_seconds = 0.5
 world_bounds = Rect2(0, 0, 1600, 756)
 solution_thrust = PackedInt32Array(208, 242)
 launch_frame = 10
-star_solution_thrust = PackedInt32Array(260, 306)
+star_solution_thrust = PackedInt32Array(256, 294)
 star_launch_frame = 10
 
 [node name="GeoStorm" parent="." instance=ExtResource("geo")]
@@ -87,7 +87,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1386.0, 538.0)
+position = Vector2(1220.0, 670.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
