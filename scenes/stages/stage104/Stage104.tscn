@@ -1,0 +1,218 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Orange.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Lava.tscn" id="lava"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ln2.tscn" id="ln2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetGiant.tscn" id="giant"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Freeze.tscn" id="freeze"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_amber.svg" id="4a"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_NaturalSatellite.tscn" id="moon"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="ice"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractPoint.gd" id="pt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage104" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage104"
+display_name = "S104_NAME"
+fuel_seconds = 0.8
+world_bounds = Rect2(0, 0, 1440, 756)
+max_speed = 600.0
+solution_thrust = PackedInt32Array(54, 85)
+launch_frame = 0
+star_solution_thrust = PackedInt32Array(132, 149)
+star_launch_frame = 0
+tess_solution = {"launch_frame": 60, "thrust": [60, 66, 293, 325]}
+tess_fuel_seconds = 1.0
+tess_answer = 2
+
+[node name="LavaPlanet" parent="." instance=ExtResource("lava")]
+size_class = 1
+position = Vector2(914.8, 369.5)
+
+[node name="GravityViz" type="Node2D" parent="LavaPlanet"]
+script = ExtResource("4")
+
+[node name="Ln2Planet" parent="." instance=ExtResource("ln2")]
+size_class = 0
+position = Vector2(358.6, 98.5)
+
+[node name="GravityViz" type="Node2D" parent="Ln2Planet"]
+script = ExtResource("4")
+
+[node name="GiantJet1" parent="." instance=ExtResource("giant")]
+size_class = 1
+jet_dir_deg = 170.57
+jet_phase = 2.305
+position = Vector2(1290.6, 238.9)
+
+[node name="GravityViz" type="Node2D" parent="GiantJet1"]
+script = ExtResource("4")
+
+[node name="GiantJet2" parent="." instance=ExtResource("giant")]
+size_class = 1
+jet_dir_deg = -129.04
+jet_phase = 1.183
+position = Vector2(1111.8, 575.8)
+
+[node name="GravityViz" type="Node2D" parent="GiantJet2"]
+script = ExtResource("4")
+
+[node name="GiantJet3" parent="." instance=ExtResource("giant")]
+size_class = 0
+jet_dir_deg = -158.86
+jet_phase = 0.0
+position = Vector2(558.4, 223.5)
+
+[node name="GravityViz" type="Node2D" parent="GiantJet3"]
+script = ExtResource("4")
+
+[node name="GiantJet4" parent="." instance=ExtResource("giant")]
+size_class = 0
+jet_dir_deg = -158.86
+jet_phase = 0.8
+position = Vector2(638.6, 82.3)
+
+[node name="GravityViz" type="Node2D" parent="GiantJet4"]
+script = ExtResource("4")
+
+[node name="TurretFreeze" parent="." instance=ExtResource("freeze")]
+position = Vector2(896.2, 545.4)
+aim_deg = -168.63
+reach = 198.0
+period_frames = 240
+phase_seconds = 2.3
+
+[node name="OrangeHole" parent="." instance=ExtResource("hole")]
+position = Vector2(1037.5, 282.6)
+
+[node name="OrangePlanetS" parent="." instance=ExtResource("rocky")]
+size_class = 0
+position = Vector2(388.6, 637.3)
+
+[node name="GravityViz" type="Node2D" parent="OrangePlanetS"]
+script = ExtResource("4")
+
+[node name="OrangeWormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(528, 481.4)
+partner_path = NodePath("../OrangeWormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="Sprite2D" parent="OrangeWormIn" index="0"]
+texture = ExtResource("4a")
+
+[node name="OrangeWormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(1309.4, 465.8)
+partner_path = NodePath("../OrangeWormIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="Sprite2D" parent="OrangeWormOut" index="0"]
+texture = ExtResource("4a")
+
+[node name="OrangeLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../OrangeWormIn")
+b_path = NodePath("../OrangeWormOut")
+pair_style = 1
+
+[node name="OrangeRefl" parent="." instance=ExtResource("refl")]
+position = Vector2(362.2, 456.5)
+rotation = -0.5266
+length = 120.0
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(4000, 0)
+script = ExtResource("room")
+entry_pos = Vector2(111.8, 297.8)
+entry_vel = Vector2(150.8, -11.4)
+
+[node name="RoomPlanet" parent="Room" instance=ExtResource("ice")]
+size_class = 0
+position = Vector2(584.8, 395.5)
+
+[node name="GravityViz" type="Node2D" parent="Room/RoomPlanet"]
+script = ExtResource("4")
+
+[node name="MoonOrbit" type="Node2D" parent="Room/RoomPlanet"]
+z_index = -1
+script = ExtResource("4")
+radius = 145.9
+dash_color = Color(0.85, 0.87, 0.91, 0.22)
+dash_len = 4.0
+gap_len = 9.0
+width = 1.5
+
+[node name="RoomMoon" parent="Room" instance=ExtResource("moon")]
+size_class = 2
+orbit_target = NodePath("../RoomPlanet")
+orbit_radius = 145.9
+orbit_speed = -1.5707964
+phase_rad = 4.0317
+
+[node name="P0" type="Node2D" parent="Room"]
+position = Vector2(780, 372)
+script = ExtResource("pt")
+index = 0
+element = NodePath("../../OrangePlanetS")
+label = "TESS_LBL_PLANET_S"
+
+[node name="P1" type="Node2D" parent="Room"]
+position = Vector2(1044, 468)
+script = ExtResource("pt")
+index = 1
+element = NodePath("../../OrangeWormIn")
+elements = Array[NodePath]([NodePath("../../OrangeWormOut"), NodePath("../../OrangeLink")])
+label = "TESS_LBL_WORMHOLE"
+
+[node name="P2" type="Node2D" parent="Room"]
+position = Vector2(972, 324)
+script = ExtResource("pt")
+index = 2
+element = NodePath("../../OrangeRefl")
+label = "TESS_LBL_REFLECTOR"
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(138.5, 423)
+initial_velocity = Vector2(214.9, 32.2)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(732.4, 174.4)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(760, 88)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
