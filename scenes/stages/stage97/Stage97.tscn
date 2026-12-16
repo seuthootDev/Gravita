@@ -26,8 +26,8 @@ fuel_seconds = 1.28
 world_bounds = Rect2(0, 0, 1440, 756)
 solution_thrust = PackedInt32Array(244, 280)
 launch_frame = 170
-star_solution_thrust = PackedInt32Array(316, 346)
-star_launch_frame = 120
+star_solution_thrust = PackedInt32Array(372, 392)
+star_launch_frame = 196
 
 [node name="Cloud" parent="." instance=ExtResource("cl")]
 position = Vector2(774.6, 380.5)
