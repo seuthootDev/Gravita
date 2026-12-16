@@ -77,6 +77,34 @@ function Get-CpuTempC {
     return $null
 }
 
+# Console-event log (2026-12-16, human request: the loop vanished mid-round at 19:22 with no
+# end line). Closing the window, Ctrl+C, logoff or shutdown sends a console control event to
+# every process in this console; log which one arrived, straight from C# (no PowerShell
+# runspace needed), then let Windows end the process as usual. No such line + no "loop exit"
+# = the process was killed from outside (task manager, taskkill, out of memory).
+Add-Type -TypeDefinition @'
+using System; using System.IO; using System.Runtime.InteropServices;
+namespace Gravita {
+public static class CtrlLog {
+    delegate bool Handler(uint ctrlType);
+    [DllImport("kernel32.dll")] static extern bool SetConsoleCtrlHandler(Handler h, bool add);
+    static Handler keep; static string path;
+    public static void Install(string logPath) {
+        path = logPath; keep = new Handler(On); SetConsoleCtrlHandler(keep, true);
+    }
+    static bool On(uint t) {
+        string[] names = { "CTRL_C", "CTRL_BREAK", "CLOSE (window closed)", "", "", "LOGOFF", "SHUTDOWN" };
+        string n = t < names.Length && names[t] != "" ? names[t] : ("type " + t);
+        try {
+            File.AppendAllText(path, string.Format("[{0:yyyy-MM-dd HH:mm:ss}] console event {1} -> loop process {2} is being ended\r\n",
+                DateTime.Now, n, System.Diagnostics.Process.GetCurrentProcess().Id), new System.Text.UTF8Encoding(false));
+        } catch { }
+        return false;   // keep the default behaviour (the process ends)
+    }
+}}
+'@
+[Gravita.CtrlLog]::Install($Summary)
+
 $round = 0
 $fails = 0
 Write-LoopLog "loop start (maxRounds=$LoopMaxRounds, maxTurns=$LoopMaxTurns, model=$LoopModel, keep-awake on, cpu boost mode $LoopBoostMode, temp log ${LoopHotC}C/${LoopCoolC}C every ${LoopTempPollSeconds}s, numba threads $LoopNumbaThreads)"
@@ -142,6 +170,24 @@ while ($true) {
             Write-LoopLog ("round $round cost=`${0:N2} turns={1} subtype={2}" -f $obj.total_cost_usd, $obj.num_turns, $obj.subtype)
         }
     } catch { }
+    if (-not $result) {
+        # No result line: the round's claude ended mid-work (2026-12-16 19:22). Log what we know.
+        $ran = (Get-Date) - $now
+        $lastLine = ""; $errTail = ""
+        try {
+            $l = Get-Content $log -Encoding UTF8 -Tail 1
+            if ($l) {
+                $o = $l | ConvertFrom-Json
+                $when = $o.timestamp; if (-not $when) { $when = $o.written_at }
+                $lastLine = "type=$($o.type)$(if ($o.subtype) { '/' + $o.subtype }) at=$when"
+            }
+        } catch { $lastLine = "(unreadable)" }
+        try { $errTail = ((Get-Content $errLog -Raw -ErrorAction Stop) -replace "`r?`n", " | ").Trim() } catch { }
+        if ($errTail.Length -gt 300) { $errTail = $errTail.Substring($errTail.Length - 300) }
+        if (-not $errTail) { $errTail = "(empty)" }
+        $ranStr = $ran.ToString("hh\:mm\:ss")
+        Write-LoopLog "round $round ended WITHOUT a result (exit=$code, ran $ranStr) last transcript entry: $lastLine; stderr: $errTail"
+    }
     $newHead = (git rev-parse --short HEAD) 2>$null
     Write-LoopLog "round $round end (exit=$code, HEAD=$newHead) $result"
 
@@ -155,6 +201,7 @@ while ($true) {
     if (-not (Test-Path $StopFile)) { Start-Sleep -Seconds $LoopSleepSeconds }
 }
 } finally {
+    Write-LoopLog "loop cleanup (finally) after round $round"
     $null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS)   # allow sleep again
     Set-Boost $LoopBoostNormal
 }
