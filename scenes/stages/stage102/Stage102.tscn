@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar.tscn" id="pulsar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Blaze.tscn" id="fire"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ln2.tscn" id="ln2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GeoStorm.tscn" id="geo"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ringed.tscn" id="big"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage102" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage102"
+display_name = "S102_NAME"
+fuel_seconds = 0.95
+world_bounds = Rect2(0, 0, 1440, 756)
+max_speed = 600.0
+solution_thrust = PackedInt32Array(62, 103)
+launch_frame = 58
+star_solution_thrust = PackedInt32Array(52, 79)
+star_launch_frame = 46
+item_solution_thrust = PackedInt32Array(92, 114)
+item_launch_frame = 0
+item_solution_items = {
+"Pulsar": "gravity_off"
+}
+
+[node name="Pulsar" parent="." instance=ExtResource("pulsar")]
+position = Vector2(309.6, 141.0)
+on_seconds = 1.2
+off_seconds = 0.8
+phase_seconds = 0.1
+
+[node name="FirePlanet" parent="." instance=ExtResource("fire")]
+size_class = 0
+position = Vector2(405.7, 271.2)
+
+[node name="GravityViz" type="Node2D" parent="FirePlanet"]
+script = ExtResource("4")
+
+[node name="Ln2Planet" parent="." instance=ExtResource("ln2")]
+size_class = 0
+position = Vector2(447.9, 475.0)
+
+[node name="GravityViz" type="Node2D" parent="Ln2Planet"]
+script = ExtResource("4")
+
+[node name="GeoStorm" parent="." instance=ExtResource("geo")]
+position = Vector2(622.4, 387.7)
+radius = 140.9
+flip_seconds = 1.51
+phase_seconds = 3.04
+
+[node name="WormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(706.6, 98.6)
+partner_path = NodePath("../WormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(804.8, 600.1)
+partner_path = NodePath("../WormIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../WormIn")
+b_path = NodePath("../WormOut")
+
+[node name="BigPlanet" parent="." instance=ExtResource("big")]
+size_class = 2
+position = Vector2(1158.7, 294.6)
+
+[node name="GravityViz" type="Node2D" parent="BigPlanet"]
+script = ExtResource("4")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 377.5)
+initial_velocity = Vector2(203.6, 0.0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1391.2, 527.7)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(891.0, 357.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
