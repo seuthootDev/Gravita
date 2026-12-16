@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T132j Stage 100** (단원 19 마무리 + 피날레 → 엔딩 — PLAN T132f~j, 스펙 3절 100, 피날레는 PROMPT ③-21). **이번 일정(INBOX 2026-12-16 08:45, 사람):** PLAN 순서대로 Stage 105까지 — T132f~j(96~100) → T133 중간 QA → 101~110 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 101~105. **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다** — 중간 QA 등에서 나와도 건너뛰고 BACKLOG "해답 영상 1~105 미녹화"만. 96~ 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
+**다음 태스크:** **T133 100 중간 QA 🔍** (STOP 없음, 해답 영상 건너뜀 → 101~110 구간 계획 — PLAN T133). **이번 일정(INBOX 2026-12-16 08:45, 사람):** PLAN 순서대로 Stage 105까지 — T132f~j(96~100) → T133 중간 QA → 101~110 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 101~105. **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다** — 중간 QA 등에서 나와도 건너뛰고 BACKLOG "해답 영상 1~105 미녹화"만. 96~ 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -222,7 +222,7 @@
 - [x] T132g. Stage 97 — 설치될 길을 먼저 (1440×756: 설치탄이 놓는 바람 띠(480f 중 240f)가 켜졌을 때 지나야 은하수 길 입구로 실려 감 → 띠 없는 출발 직선 끝 봉인탄 포대가 마주 쏴 맞는 때 = L → 띠 안·길 출구 둘레 한 번 밀기 N 28~41 → 짧은 길 출구 = 블랙홀 중력권, 구름 속 스침 → 웜홀 입구(과녁) → 출구 → Goal. 연료 47/26%, 별 (870,450) 0.30, 방치 0·꾹 1.0%, 엔진 robust 6f 미만 0. 스펙과 다름: 설치 페이로드 = 바람 띠(길 설치 기능 없음), 순서 블랙홀 → 웜홀, 봉인탄 자리, 판단 4 → 3, 지름길 없음(블랙홀 약화 = 방치 WIN), 맵 1600 → 1440, `docs/stages/stage97.md`) — 2026-12-16
 - [x] T132h. Stage 98 — 링이 지난 뒤 돌린다 (테서랙트 1440×756: 레이저(150)·SGR 박자에 떠나 펄서가 켜진 동안 지나야 주황 블랙홀, 중력건이 행성 M을 세게 해 창을 옮김(본 맵 1 창 21%) → 방 얼음 행성 S + 달 둘, 가운데 띠 ◆ 자기장 N 19~38(짧으면 ▲ 반사판, 길게·꾹 ● 행성 L) → 본 맵 2 오렌지 자기장이 감아 마그네타 곁으로 Goal(84 틀 뒤집음, 창 53%), 기본 79% · 별 (646,160) 0.28, 틀린 포인트 아이템 전부 WIN 0, 0 below 6f, 회귀 1~98 true) — 2026-12-16
 - [x] T132i. Stage 99 — 어느 연료로 갈지 (1600×756, 밀기 하나: 지자기 폭풍 색(1.48초 박자)에 맞춰 출발해야 아래 갈래 — 틀린 색이면 위 갈래 서리에 붙잡혀 얼음 행성 → 화염 행성 곁·붉은 요정 부채꼴 아래로 돌며 급유 → FRB 옆 → 고리 행성 L이 휘어 Goal. 밀기 A 186~232 · N 30~40, 연료 65/91%², 별 (1220,670) 더 늦게 조금 길게 0.24, 방치 0, robust 0 below 6f, 리플레이 1~99 true. 스펙과 다름: 급유선 뺌(효과 0 → 기믹 6), 밀기 둘 → 하나, 위 갈래 = 함정. 1차 PARTIAL(탐색) → 2차 끝(별 옮김 — 첫 별은 기본 해법이 먹음), `docs/stages/stage99.md`) — 2026-12-16
-- [ ] T132j. Stage 100 (단원 19 마무리 + 피날레 → 엔딩 — 피날레는 앞 피날레와 다르게, PROMPT ③-21)
+- [x] T132j. Stage 100 — 설치와 빔 사이로 (단원 19 마무리 + 피날레 → 엔딩, 1920×756: 설치탄 바람 띠가 켜졌을 때 + 레이저 빔 사이로 출발(L 33%) → 은하수 길 → 블랙홀 → 길 출구 뒤 밀기 하나 A 110~196 · N 34~43 → TGF·자이언트 제트·빙결탄 → 피날레 블랙홀 U자 → 웜홀 → 바람 띠 → Goal → "엔딩 보기". 연료 64/51%, 별 (790,215) 0.26, 지름길 = 레이저 무효(창 2배, 방치 아님), 방치 0, 기믹 7 끔 비교 전부 효과, robust 0 below 6f, 리플레이 1~100 true. 가장 비슷한 피날레 = 85(블랙홀 없음). 스펙과 다름: 웜홀은 피날레에만, 구름 뺌, `docs/stages/stage100.md`) — 2026-12-16
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획 (해답 영상 녹화는 건너뜀 — INBOX 2026-12-16 08:45)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
@@ -234,14 +234,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-16):** T132i Stage 99 **DONE**(2차) — 잘린 직전 바퀴가 남긴 씬(밀기 하나, 급유선 없음)을 이어받아 마감. 리플레이에서 `base_no_star=false`(첫 별 (1386,538)이 기본 띠 위) → 별을 (1220,670)으로, 별 해법 [256,294]. robust 0 below, 리플레이 1~99 true.
-- **다음:** T132j Stage 100(단원 19 마무리 + 피날레 → 엔딩, 스펙 3절 100: 블랙홀 + 웜홀 + 바람 띠). 피날레는 앞 피날레 전부와 비교(③-21, 문서에 "가장 비슷한 앞 피날레" 한 줄). 그 뒤 T133 중간 QA(영상 건너뜀) → 101~105. 105 마감 바퀴 끝에 `loop/STOP`.
-- **99에서 배운 것:** 시뮬(sim33)과 엔진이 늦은 "꾹" 띠에서 어긋남(시뮬 WIN, 엔진 MAP_OUT) — 별 자리는 시뮬로 후보만 고르고 **엔진 A×N 지도**(`tools/robust/trylib.py`, 한 판 약 0.33초, 한 명령 ≤ 800판)로 확정. 별 자리 고를 때 `base_no_star`(기본 해법이 별을 안 먹음)도 꼭 확인.
-- **탐색 명령:** `NUMBA_NUM_THREADS=12 timeout 290 python <script>` · Bash timeout 305000 꼭(넘기면 ③-16). 별 자리: `tools/stage_sim/_t132i_star11.py`(본 띠만, 기본·별 깊이 둘 다).
-- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(한 칸 2~3초) — 1~48·49~99 두 번. 출력은 파일로(`> _tmp/rr.txt`) — 앞 실행이 살아 있으면 로그가 섞임.
-- **91~ 포인트 이름:** `TesseractPoint.label` = 번역 키(`TESS_LBL_*`) — 새 글자를 넣으면 `python tools/fonts/subset.py` + 에디터 reimport.
-- **찾는 법(엔진):** `tools/robust/trylib.py` + `plane.py`·`an.py`·`band.py`·`sstar.py`. Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **스크린샷:** `_tmp/shot99.gd` + `shot99_<f>.tscn`(MCP `write_text`로 만들어야 임포트됨) → `project_run(custom, autosave=false)` → 이미 실행 중이면 먼저 stop → 7~16초 뒤 `editor_screenshot(game)`.
+- **이번(2026-12-16):** T132j Stage 100 **DONE** — 잘린 직전 바퀴 두 커밋(씬 · 별 옮김)을 이어받아 마감: 시뮬 마감 표(`tools/stage_sim/t132j_ev.py t132j_final.json`, 기믹 끔 비교 포함 약 2분), 엔진 리플레이 DONE 전부 true(연료 64/51%), 스크린샷 2장, stage100 구현 결과, difficulty 행 100.
+- **다음:** T133 100 중간 QA(🔍, STOP 없음) — 91~100 곡선(`python tools/difficulty/curve.py`) + 튀는 스테이지 91~100 절 + 101~110 구간 계획. **해답 영상은 건너뜀**(BACKLOG "해답 영상 1~105 미녹화"). 그 뒤 101~110 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 101~105, 105 마감 바퀴 끝 `loop/STOP`.
+- **difficulty.md는 150줄 한도에 딱 닿음** — T133에서 행을 더하기 전에 튀는 스테이지 절을 줄이거나 표 머리 "(Stage 1~90)"를 고치며 정리할 것.
+- **시뮬·엔진:** 별 자리는 시뮬로 후보 → 엔진 A×N 지도(`tools/robust/trylib.py`)로 확정, `base_no_star` 꼭 확인(99·100 모두 첫 별이 막힘).
+- **탐색 명령:** `NUMBA_NUM_THREADS=12 timeout 290 python <script>` · Bash timeout 305000.
+- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(한 칸 2~3초) — 1~48·49~100 두 번, 출력은 파일로.
+- **스크린샷:** `_tmp/shot100.gd` + `shot100_<f>.tscn`(MCP `write_text`로 만들어야 임포트됨) → `project_run(custom, autosave=false)` → 8~16초 뒤 `editor_screenshot(game)`. 100은 약 프레임 700에 클리어.
+- **91~ 포인트 이름:** `TesseractPoint.label` = 번역 키 — 새 글자를 넣으면 `python tools/fonts/subset.py` + reimport.
 - **측정 기준(바꾸지 말 것):** adapt(다음 타이밍 밀기 ±8f), 빈 탱크 위쪽 = 통과, 별 해법은 별까지.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
 - **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지.
