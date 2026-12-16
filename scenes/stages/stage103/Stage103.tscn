@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Shell.tscn" id="shell"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector_Boost.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Frb.tscn" id="frb"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Sprite.tscn" id="sprite"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage103" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage103"
+display_name = "S103_NAME"
+fuel_seconds = 0.62
+world_bounds = Rect2(0, 0, 1440, 756)
+max_speed = 600.0
+solution_thrust = PackedInt32Array(102, 127)
+launch_frame = 0
+star_solution_thrust = PackedInt32Array(134, 157)
+star_launch_frame = 0
+item_solution_thrust = PackedInt32Array(44, 64)
+item_launch_frame = 16
+item_solution_items = {
+"TurretShell": "ability_off"
+}
+
+[node name="TurretShell" parent="." instance=ExtResource("shell")]
+position = Vector2(199.4, 104.1)
+aim_deg = 90.9
+reach = 247.0
+period_frames = 180
+phase_seconds = 0.33
+
+[node name="BoostA" parent="." instance=ExtResource("refl")]
+position = Vector2(439.0, 297.3)
+rotation = 0.8799
+length = 143.0
+
+[node name="BoostB" parent="." instance=ExtResource("refl")]
+position = Vector2(379.1, 459.4)
+rotation = 0.8715
+length = 124.3
+
+[node name="Planet" parent="." instance=ExtResource("rocky")]
+size_class = 1
+position = Vector2(490.7, 582.9)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("4")
+
+[node name="Rail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(734.8, 633.2, 808.9, 686.3, 951.6, 695.5, 1026.6, 670.6, 1092.9, 606.7)
+
+[node name="Frb" parent="." instance=ExtResource("frb")]
+size_class = 0
+burst_phase = 2.1
+position = Vector2(1277.7, 593.9)
+
+[node name="GravityViz" type="Node2D" parent="Frb"]
+script = ExtResource("4")
+
+[node name="Sprite" parent="." instance=ExtResource("sprite")]
+size_class = 0
+fan_dir_deg = 41.9
+position = Vector2(1193.1, 254.1)
+
+[node name="GravityViz" type="Node2D" parent="Sprite"]
+script = ExtResource("4")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 293.1)
+initial_velocity = Vector2(191.3, 0.0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1339.8, 179.7)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(627.0, 597.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
