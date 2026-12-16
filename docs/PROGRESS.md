@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T137a Stage 101 — 용암 곁은 반만 (2차: `docs/stages/stage101.md` "다음 바퀴 추천" A)** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 3절). **이번 일정(INBOX 2026-12-16 08:45, 사람):** T136a(완료) → Stage 101~105(T137a~e). **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다**(BACKLOG). 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
+**다음 태스크:** **T137b Stage 102 — 질소 서리는 김으로만** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 3절 102행, 문서 없음 → `_TEMPLATE.md`로). **이번 일정(INBOX 2026-12-16 08:45, 사람):** Stage 101~105(T137a~e). **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다**(BACKLOG). 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -227,7 +227,7 @@
 - [x] T134. Stage 101~110 아이디어 문서 (`docs/superpowers/specs/2026-12-16-stage101-110-ideas.md`: 단원 20 "더 뜨겁게, 더 차갑게"(101~105, 용암·액체질소·가속 반사판)·21 "빨라진 박자"(106~110, 밀리초 펄서·태양풍 폭풍·청색 거성) — 수치 그룹 아홉 중 여섯, 남은 셋 = 111~115 · 강화판 수치 시작안·무효 → 원본 · 테서랙트 104·108(일반) · 기믹 6~7·판단 3~4 · 지름길 시작안 여덟(방치 WIN 먼저 확인) · 피날레 105 속도 사다리(≈20과 다름)·110 거성 둘레 띠 한 바퀴(≈45와 다름) · RULES 101~ 창 ≤ 40%·지름길 ≥ 5 · PLAN 101~110 표 T135~T138, 코드 변경 없음) — 2026-12-16
 - [x] T135. 110칸 + 선택 화면 🔍 (`SLOT_COUNT` 110·21페이지, 단원 20 "더 뜨겁게, 더 차갑게"(화면 ko "뜨겁게, 차갑게" — 목록 "0/5" 겹침)·21 "빨라진 박자", `S101~S110_NAME`·`UNIT20/21_NAME` 13언어 + 글꼴 서브셋, 별자리 20 벌어지는 지그재그·21 좁아지는 지그재그, stage100 보상 무효 2·제거 1, FlowRunner ok=true, 리플레이 1~100 + objects 전부 true, [`docs/tasks/T135-units2021.md`](tasks/T135-units2021.md)) — 2026-12-17
 - [x] T136a. 강화판 A — 용암·액체질소·가속 반사판 🔍 (`AbilityPlanet` `strong` + `Planet_Lava`·`Planet_Ln2`, `ReflectorBoost` + `Reflector_Boost`, `BodyClass` 강화판 표 영역 × 1.3·열 오름/감속 × 2·튕김 × 1.2 상한 자름, 능력 무효 = 원본 수준, `sim34` eq fails 0, OBJ 8줄 엔진 = 시뮬 첫 시도, C13 같은 종류 강화 영역 겹침, SVG 3 추천안 → ASSETS 대기, 리플레이 1~100 + objects 전부 true, [`docs/tasks/T136a-strong-a.md`](tasks/T136a-strong-a.md)) — 2026-12-17
-- [ ] T137a~e. Stage 101~105 (태스크 하나 = 스테이지 하나, **T137e 마감 바퀴 끝 `loop/STOP`**) — 101 1차 PARTIAL 2026-12-17(엔진 통과 배치가 C13 실패, `docs/stages/stage101.md` 추천 A로 2차)
+- [ ] T137a~e. Stage 101~105 (태스크 하나 = 스테이지 하나, **T137e 마감 바퀴 끝 `loop/STOP`**) — 101 ✔ 2026-12-17(2차: 화염·용암 문, 레이저 aim 2° 창 38%, 지름길 = 레이저 무효)
 - [ ] T136b. 강화판 B — 밀리초 펄서·태양풍 폭풍·청색 거성 🔍 (106~110용)
 - [ ] T137f~j. Stage 106~110
 - [ ] T138. 110 중간 QA 🔍 (STOP 없음)
@@ -241,18 +241,17 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-17):** T137a Stage 101 **PARTIAL(1차)** — `docs/stages/stage101.md` "탐색 기록"·"다음 바퀴 추천". 배치 l9(`tools/stage_sim/t137a_l9.json`, 씬 초안 `t137a_Stage101_wip.tscn.txt`)는 엔진 리플레이 전부 true · robust 11f 이상이었으나 **C13 실패(화염·용암 열 영역 겹침, 중심 128 < 276)** → 씬·등록은 빼고 도구·배치만 커밋.
-- **다음:** T137a 2차. 추천 A = **화염·용암 "문"**(중심 280~300, 영역 맞닿게, 길이 그 사이) — `t137a_s.py`의 `gen` 첫 단계만 바꾸고 나머지(레이저 = 출발점 뒤 길 따라 쏨, 길 따라 반사판·블랙홀·M·Goal 놓기, `evals`의 `lav`) 그대로 → `t137a_loc.py`(고운 격자 `4,4,2`) → `t137a_ev.py` → `t137a_star.py`/`_t137a_star2.py` → `t137a_sol.py`.
-- **씬 만들 때 꼭:** `max_speed = 600.0`(엔진 기본 410 ≠ 시뮬 `vmax` 600 — 1차 엔진 실패 원인), 아이콘 `volcanic`, `GameState.STAGES` stage101 + FlowRunner `_check_mid_unit_clear("stage100")`(되돌려 둠). 엔진 A×N 지도 = `_tmp/t137a_eng.py <L>`(trylib).
-- **용암이 판단에 걸리는 조건(1차에서 배움):** 용암 곁 전에 열 ≈ 0.45(화염 스침), 식힘 0.3/s. 화염 없으면 `lav` 0. 승리 길 열 0.94~0.98 = 늦은 밀기 시작을 열이 자름.
-- **robust:** `tools/robust/robust.py` `MAX_STAGE` 100 → 110(이번에 고침, 101~ 측정 가능).
-- **그 뒤:** T137b~e Stage 102~105 → 105 마감 바퀴 끝 `loop/STOP`(내용 `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`).
-- **C13:** 용암 × 화염·용암, 액체질소 × 얼음·액체질소 영역 겹침 = 실패(영역 = (몸체 + 80/60) × 1.3, S 화염 120 · S 용암 156 · M 용암 169). **탐색 점수에 처음부터 넣을 것**(`t137a_s.heat_overlap`).
+- **이번(2026-12-17):** T137a Stage 101 **DONE(2차)** — 화염·용암 "문"(C13 맞닿음) 생성기 `tools/stage_sim/t137a_g.py`, 배치 `t137a_g7r.json`. 엔진 리플레이 = 시뮬 프레임까지 같음, 1~100 회귀 true, robust 0 below. 결과는 `docs/stages/stage101.md` "구현 결과".
+- **다음:** T137b Stage 102 "질소 서리는 김으로만"(액체질소 강화판). 문서 `docs/stages/stage102.md`를 `_TEMPLATE.md`로. 101 도구를 복사해 쓰기: `t137a_g.py`(생성 — 첫 단계 "문"을 얼음·액체질소로) → `t137a_loc.py`(`GEN=`·`DMIN=3.9`·`LWK`·`MUTV`) → `t137a_ev.py` → `_t137a_star3.py`(별, 고운 격자) → `t137a_sol.py`(`ITEM=` 변형 이름).
+- **배운 것(101 2차):** ① 출발 창은 지역 탐색으로 잘 안 줄어듦 — 레이저 aim 1°씩 훑기가 빠름(`_t137a_lw.py`). ② 별/WIN은 (4,4,2)에서 N 띠를 덜 뽑아 틀림 → 고운 격자(2,2,1)로 잴 것. ③ 강화판 능력 무효가 방치 WIN을 만들 수 있음(101) → 다른 대상(레이저 무효)으로. ④ 고운 격자 깊이 게이트 `DMIN`(기본 6은 거친 격자용).
+- **씬 만들 때 꼭:** `max_speed = 600.0`(엔진 기본 410), 아이콘 고르기(SpinPlanet), `GameState.STAGES` + 칸 이름(T135에 있음).
+- **C13:** 용암 × 화염·용암, 액체질소 × 얼음·액체질소 영역 겹침 = 실패(영역 = (몸체 + 80/60) × 1.3). 탐색 점수에 처음부터(`heat_overlap`/`overlap_px`, 102는 얼음 쪽 반지름 확인).
+- **그 뒤:** T137c~e Stage 103~105 → 105 마감 바퀴 끝 `loop/STOP`(내용 `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`).
 - **SVG 다시 import:** 디스크 내용이 import 때와 같으면 `write_text`해도 `.ctex`가 안 바뀜 — 한 바이트 바꿔 `write_text`.
-- **difficulty.md 147줄** — 101~110 행 10줄을 더하면 157줄. T138 전에 옛 튀는 목록(1~60)을 한 줄 요약으로 줄일 것.
-- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(1~50·51~100 각 약 4분), objects는 `_tmp/rr_obj.tscn`(`timeout`).
+- **difficulty.md 148줄** — T138 전에 옛 튀는 목록(1~60)을 한 줄 요약으로 줄일 것.
+- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(1~50·51~100 각 약 4분, 101도 됨), objects는 `_tmp/rr_obj.tscn`(`timeout`).
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
-- **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지. FlowRunner 약 6~7분, 사람 저장 파일 백업·복원.
+- **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지. FlowRunner 약 6~7분, 사람 저장 파일 백업·복원. (T137a: FlowRunner ok=true — stage100 → 101 단원 넘김 포함.)
 - **주의(T133):** 게임 실행·정지 뒤 에디터가 열린 씬·`.translation`을 디스크에 다시 쓸 수 있음 — 바퀴 시작·마감 때 `git status`에 안 고친 파일이 있으면 되돌린다.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)

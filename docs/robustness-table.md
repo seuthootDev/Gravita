@@ -207,3 +207,5 @@
 | 99 | star | main | L ≥17 · A0 9 · N0 8 | 90 |
 | 100 | base | main | L ≥17 · A0 ≥17 · N0 11 | 124 |
 | 100 | star | main | L 14 · A0 11 · N0 9 | 101 |
+| 101 | base | main | L 12 · A0 ≥17 · N0 8 | 94 |
+| 101 | star | main | L 12 · A0 6 · N0 9 | 58 |
