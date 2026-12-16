@@ -5,12 +5,19 @@
 피날레 길 기믹(FinaleZone `boosters` 또는 T96c 뒤 `finale_path` 목록)은 겹침도 개수도 세지 않는다 — 퍼즐 기믹끼리만 본다
 (2026-12-10 INBOX 사람 결정: 피날레는 입력·실패 무시라 바늘 창 걱정이 없다). 퍼즐 길에 닿는 자기장은 그 목록에 넣지 않는다(퍼즐 기믹).
 '둘까지'는 Stage 51~60에만 건다(CAP_STAGES). 61~는 개수 제한 없음 — 루프 안전장치였고 51~55에서 문제 없어서 풂(2026-12-10 INBOX, 사람 결정). 겹침 검사는 모든 스테이지.
+T136a 강화판: 용암(Planet_Lava, 열 영역 (몸체 + 80) × 1.3)이 다른 열 영역(화염 Planet_Blaze·용암)과, 액체질소(Planet_Ln2, 서리 영역
+(몸체 + 60) × 1.3)가 다른 서리 영역(얼음 Planet_Frost·액체질소)과 겹치면 실패. 왜: 같은 종류가 겹치면 어느 수치가 걸리는지 안 보인다
+(강화판은 원본과의 차이를 읽는 기믹). 용암 × 액체질소(김)는 허용. 피날레 길 기믹은 같은 예외.
 출력: 문제 줄들(없으면 빈 출력). 종료 코드 0/1."""
 import glob, math, re, sys
 
 BODY = {0: 40.0, 1: 50.0, 2: 62.0}
 CAP_STAGES = range(51, 61)  # 마그네타 '둘까지'를 거는 스테이지 번호
 KIND = {'Planet_Magnet.tscn': ('mag', 90.0), 'Planet_Magnetar.tscn': ('magnetar', 60.0)}
+# T136a: (종류, 여유, 배율). 같은 무리(heat/frost) 안에서 강화판이 낀 쌍만 검사.
+TEMP = {'Planet_Blaze.tscn': ('fire', 80.0, 1.0), 'Planet_Lava.tscn': ('lava', 80.0, 1.3),
+        'Planet_Frost.tscn': ('ice', 60.0, 1.0), 'Planet_Ln2.tscn': ('ln2', 60.0, 1.3)}
+GROUP = {'fire': 'heat', 'lava': 'heat', 'ice': 'frost', 'ln2': 'frost'}
 
 
 def prefab_class(name):
@@ -18,11 +25,13 @@ def prefab_class(name):
     return int(m.group(1)) if m else 1
 
 
-def scan(path):
+def scan(path, table=None):
+    table = table or {k: (v[0], v[1], 1.0) for k, v in KIND.items()}
     txt = open(path, encoding='utf-8').read()
     ids = {}
-    for m in re.finditer(r'\[ext_resource [^\]]*path="res://scenes/objects/planets/(Planet_Magnet(?:ar)?\.tscn)" id="([^"]+)"', txt):
-        ids[m.group(2)] = m.group(1)
+    for m in re.finditer(r'\[ext_resource [^\]]*path="res://scenes/objects/planets/(Planet_\w+\.tscn)" id="([^"]+)"', txt):
+        if m.group(1) in table:
+            ids[m.group(2)] = m.group(1)
     zones = []
     finale = set()
     for fb in re.finditer(r'^(?:boosters|finale_path) = .*$', txt, re.M):
@@ -31,11 +40,11 @@ def scan(path):
         m = re.match(r'\[node name="([^"]+)" parent="\." instance=ExtResource\("([^"]+)"\)\]', blk)
         if not m or m.group(2) not in ids:
             continue
-        prefab = ids[m.group(2)]; kind, margin = KIND[prefab]
+        prefab = ids[m.group(2)]; kind, margin, mul = table[prefab]
         p = re.search(r'^position = Vector2\(([-\d.]+), ([-\d.]+)\)', blk, re.M)
         c = re.search(r'^size_class = (\d)', blk, re.M)
         cls = int(c.group(1)) if c else prefab_class(prefab)
-        zones.append((m.group(1), 'finale' if m.group(1) in finale else kind, float(p.group(1)) if p else 0.0, float(p.group(2)) if p else 0.0, BODY[cls] + margin))
+        zones.append((m.group(1), 'finale' if m.group(1) in finale else kind, float(p.group(1)) if p else 0.0, float(p.group(2)) if p else 0.0, (BODY[cls] + margin) * mul))
     return zones
 
 
@@ -55,6 +64,14 @@ def main():
                     continue  # 자기장 행성끼리는 예전 스테이지(22)가 일부러 겹친다 — 규칙은 마그네타에만
                 if math.hypot(a[2] - b[2], a[3] - b[3]) < a[4] + b[4]:
                     bad.append('%s: %s/%s zones overlap' % (path, a[0], b[0]))
+        t = scan(path, TEMP)  # T136a 강화판 겹침
+        for i in range(len(t)):
+            for j in range(i + 1, len(t)):
+                a, b = t[i], t[j]
+                if 'finale' in (a[1], b[1]) or GROUP[a[1]] != GROUP[b[1]] or not ({'lava', 'ln2'} & {a[1], b[1]}):
+                    continue
+                if math.hypot(a[2] - b[2], a[3] - b[3]) < a[4] + b[4]:
+                    bad.append('%s: %s/%s strong %s zones overlap' % (path, a[0], b[0], GROUP[a[1]]))
     print('\n'.join(bad))
     return 1 if bad else 0
 

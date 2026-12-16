@@ -177,6 +177,17 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "steam_cancel", "scene": "T96j_Steam.tscn", "expect": "WIN", "frames": 283, "steamf": 13},
 	{"name": "steam_ice_off", "scene": "T96j_Steam.tscn", "ability_off": "IcePlanet", "expect": "WIN", "frames": 283, "steamf": 0},
 	{"name": "steam_fire_off", "scene": "T96j_Steam.tscn", "ability_off": "Planet", "expect": "FAIL(TIMEOUT)", "frames": 7200, "steamf": 0},
+	# T136a 강화판 A(tools/stage_sim/t136a.py obj, sim34). T30_Fire·T30_Ice·T23_Reflector 배치에서 원본 → 강화판만 바꿈.
+	# 능력 무효 = 원본 수준(T30·T23 줄과 같은 값: 187·235·270). 용암은 화염이 살려 보내던 빠른 통과(T30 121 WIN)도 HEAT.
+	# 가속 반사판 상한: 스테이지 max_speed 250, 출발 밀기 60f면 튕긴 뒤 × 1.2가 250에서 잘림(peak 250).
+	{"name": "lava_orbit_heat", "scene": "T136a_Lava.tscn", "expect": "FAIL(HEAT)", "frames": 127},
+	{"name": "lava_ability_off", "scene": "T136a_Lava.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(HEAT)", "frames": 187},
+	{"name": "lava_fast_pass", "scene": "T136a_Lava.tscn", "thrust": [0, 90], "expect": "FAIL(HEAT)", "frames": 111},
+	{"name": "ln2_drag", "scene": "T136a_Ln2.tscn", "expect": "FAIL(PLANET_COLLISION)", "frames": 161},
+	{"name": "ln2_ability_off", "scene": "T136a_Ln2.tscn", "ability_off": "Planet", "expect": "FAIL(PLANET_COLLISION)", "frames": 235},
+	{"name": "boost_bounce", "scene": "T136a_Boost.tscn", "expect": "WIN", "frames": 245},
+	{"name": "boost_ability_off", "scene": "T136a_Boost.tscn", "items": {"Reflector": "ability_off"}, "expect": "WIN", "frames": 270},
+	{"name": "boost_cap", "scene": "T136a_Boost.tscn", "thrust": [0, 60], "expect": "WIN", "frames": 197},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
 	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.

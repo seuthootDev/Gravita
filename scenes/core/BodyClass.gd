@@ -49,6 +49,9 @@ const PULSAR := {"body": 18.0, "radius": 260.0, "strength": 9_000_000.0, "min_di
 ## 반사판: 판 반두께(접촉 = 선체 반지름 + 이 값), 반사 뒤 속도 배율.
 const REFLECTOR_HALF_THICK := 4.0
 const REFLECTOR_DAMP := 0.9
+## 가속 반사판(T136a, 강화판): 튕긴 뒤 속도 × REFLECTOR_BOOST(원본 REFLECTOR_DAMP 대신), 그 뒤 우주선 max_speed로 자름.
+## 능력 무효면 원본(× REFLECTOR_DAMP). 시뮬 sim34 상단과 같아야 한다.
+const REFLECTOR_BOOST := 1.2
 ## 충전 정거장: 판정 반경(우주선 Reach와 더함), 채우는 양 = 지급량 × 비율(상한 지급량), 한 판 한 번.
 const CHARGER_RADIUS := 20.0
 const CHARGER_RATIO := 0.3
@@ -67,6 +70,12 @@ const ICE_DRAG := 0.6
 const HEAT_MARGIN := 80.0
 const HEAT_RATE := 0.6
 const HEAT_COOL := 0.3
+## 강화판 A(T136a): 용암 = 화염 + strong, 액체질소 = 얼음 + strong. 영역 반경 = 원본 반경 × STRONG_ZONE,
+## 열 오름 = HEAT_RATE × LAVA_HEAT(식힘 같음), 감속 = ICE_DRAG × LN2_DRAG. 겹치면 센 값 하나(프레임당 한 번).
+## 능력 무효면 원본 수치(강화만 빠짐). 시뮬 sim34 상단과 같아야 한다.
+const STRONG_ZONE := 1.3
+const LAVA_HEAT := 2.0
+const LN2_DRAG := 2.0
 ## 자기장(T42, 단원 4): 영역(몸체 + MAG_MARGIN) 안이면 매 프레임 속도를 spin × MAG_TURN × DT 라디안 돌린다
 ## (속력 그대로, spin 1 = 화면에서 시계, −1 = 반시계). 여러 영역이 겹치면 각을 더한다.
 const MAG_MARGIN := 90.0

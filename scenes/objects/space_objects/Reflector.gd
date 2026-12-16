@@ -64,13 +64,18 @@ func ship_contact(ship: Node2D, frame: int) -> void:
 	var vn := v.dot(n)
 	if vn >= 0.0:
 		return
-	ship.velocity = (v - 2.0 * vn * n) * BodyClass.REFLECTOR_DAMP
+	ship.velocity = _bounce_out(v - 2.0 * vn * n, ship)
 	ship.global_position += n * (contact - best_d)
 	if ship.velocity.length_squared() > 1.0:
 		ship.rotation = ship.velocity.angle()
 	hits += 1
 	_hit_frame = frame
 	_hit_local = to_local(best[1])
+
+
+## 반사된 속도 → 튕긴 뒤 속도. 원본 = × REFLECTOR_DAMP. 가속 반사판(T136a ReflectorBoost)이 덮어쓴다.
+func _bounce_out(v: Vector2, _ship: Node2D) -> Vector2:
+	return v * BodyClass.REFLECTOR_DAMP
 
 
 func sim_tick(t: float) -> void:

@@ -147,10 +147,13 @@ else pass "every built stage has a slot name"; fi
 # A magnetic zone the puzzle path touches is a puzzle gimmick and must not be listed as finale path.
 # The cap applies to Stage 51~60 only (CAP_STAGES in tools/mag_overlap.py): from 61 there is no magnetar count limit
 # (2026-12-10 INBOX, human decision — the cap was a loop safety guard). Overlap is checked on every stage.
+# (T136a) the same script also fails a lava zone overlapping another heat zone (blaze/lava) and a liquid-nitrogen zone
+# overlapping another frost zone (frost/ln2). why: with same-kind overlap you cannot see which numbers apply, and an
+# enhanced version is read as 'the original, but stronger'. Lava x LN2 (steam) is allowed.
 ov=$(python tools/mag_overlap.py 2>&1)
 if [ -n "$ov" ]; then
-  bad "magnetar field overlap: $ov" "move the magnetar so its zone (body+60) clears other magnetic zones"
-else pass "magnetar zones clear of other magnetic zones"; fi
+  bad "magnetar/strong zone overlap: $ov" "move the magnetar (zone body+60) or lava/LN2 (zone x1.3) clear of same-kind zones"
+else pass "magnetar and lava/LN2 zones clear of same-kind zones"; fi
 
 # C14 — (T129) a stage whose scene has a FinaleZone carries 🎆 in the map column of docs/stages/difficulty.md, and 🎆
 # appears in no other column. why: curve.py reads the finale ▼ only from the map column; 75·80 (T121) and 90 (T129)

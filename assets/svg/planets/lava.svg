@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: lava (용암 행성, 화염의 강화판, T136a), 256x256, 원점=중심, 몸체 반경 R=112. 검은 지각 판 사이로 흐르는 밝은 용암 강 + 짙은 붉은 헤일로 두 겹(blaze.svg보다 어둡고 붉게, volcanic.svg보다 용암이 넓고 밝게) -->
+<defs>
+<radialGradient id="b" cx="0.42" cy="0.38" r="0.78"><stop offset="0" stop-color="#FF7A2E"/><stop offset="0.55" stop-color="#E8301A"/><stop offset="1" stop-color="#7A0E08"/></radialGradient>
+<radialGradient id="c" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#3A2622"/><stop offset="1" stop-color="#120808"/></radialGradient>
+<clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="127" fill="#FF3A1E" fill-opacity="0.12"/>
+<circle cx="128" cy="128" r="120" fill="#FF3A1E" fill-opacity="0.22"/>
+<circle cx="128" cy="128" r="112" fill="url(#b)"/>
+<g clip-path="url(#k)">
+<g fill="url(#c)">
+<polygon points="8,40 70,22 98,62 60,96 6,86"/>
+<polygon points="112,14 196,18 182,70 120,74"/>
+<polygon points="206,52 252,80 246,140 196,128 190,84"/>
+<polygon points="20,112 66,112 92,150 70,196 14,182"/>
+<polygon points="106,94 168,92 180,140 140,168 98,146"/>
+<polygon points="190,152 246,160 232,226 176,214"/>
+<polygon points="86,192 150,186 166,248 80,250"/>
+</g>
+<g fill="none" stroke="#FFE08A" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85">
+<path d="M64 104 C80 98 96 88 106 80"/>
+<path d="M180 80 C186 104 188 120 186 146"/>
+<path d="M94 172 C116 178 140 176 160 178"/>
+</g>
+<path d="M203.2 45 A112 112 0 1 1 32.8 187 A112 112 0 0 0 203.2 45 Z" fill="#200404" fill-opacity="0.4"/>
+</g>
+<path d="M41.5 96.5 A92 92 0 0 1 96.5 41.5" fill="none" stroke="#FFD2A0" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#FF6A3D" stroke-width="3" stroke-opacity="0.95"/>
+</svg>
+

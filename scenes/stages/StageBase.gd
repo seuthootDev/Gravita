@@ -585,12 +585,16 @@ func _apply_abilities() -> void:
 	var spark := false
 	var turn := 0
 	var mturn := 0  # T91 마그네타 spin 합
+	var drag := 0.0  # T136a: 서리 감속(센 값 하나 — 액체질소 × LN2_DRAG)
+	var hot_rate := 0.0  # T136a: 열 오름(센 값 하나 — 용암 × LAVA_HEAT)
 	for p in planets:
 		if p.in_zone(pos):
 			if p.is_ice():
 				frost = true
+				drag = maxf(drag, p.ice_drag())
 			elif p.is_fire():
 				hot = true
+				hot_rate = maxf(hot_rate, p.heat_rate())
 			elif p.is_sprite():
 				spark = true
 			elif p.is_wind():
@@ -612,7 +616,7 @@ func _apply_abilities() -> void:
 		steam_frames += 1
 		frost = false
 	if frost:
-		ship.velocity *= 1.0 - BodyClass.ICE_DRAG * DT
+		ship.velocity *= 1.0 - drag * DT
 	_rotate_ship(turn, mturn)
 	# T58 붉은 요정: 연료가 차고(상한 = 탱크) 열이 화염의 SPRITE_HEAT배로 오른다(화염 영역도 안이면 화염 값).
 	if spark:
@@ -623,7 +627,7 @@ func _apply_abilities() -> void:
 		if steam:
 			rate = 0.0
 		elif hot:
-			rate = BodyClass.HEAT_RATE
+			rate = hot_rate
 		elif spark:
 			rate = BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT
 		heat = clampf(heat + rate * DT, 0.0, 1.0)

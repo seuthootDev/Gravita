@@ -24,6 +24,9 @@ extends "res://scenes/objects/planets/PlanetGravity.gd"
 ##   (StageBase._apply_abilities, spin × MGR_TURN) + SGR_PERIOD_F 프레임마다 몸체에서 폭발 링이 퍼져 닿으면 실패 SGR
 ##   (StageBase._apply_hazards, sgr_hits). 능력 무효면 둘 다 꺼진다. 위상 = sgr_phase(초).
 
+## T136a 강화판 A: strong(ICE·FIRE에만 뜻) = 액체질소·용암. 영역 × STRONG_ZONE, 감속 × LN2_DRAG / 열 오름 × LAVA_HEAT.
+##   능력 무효(ability_on=false)면 능력은 남고 강화만 빠진다(원본 수준, 스펙 "무효 → 원본"). 그림도 원본으로.
+
 const GROUP := "ability_planet"
 enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 
@@ -70,6 +73,12 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 		sgr_phase = value
 		queue_redraw()
 
+## 강화판(T136a): ICE + strong = 액체질소, FIRE + strong = 용암. 프리팹 Planet_Ln2·Planet_Lava.
+@export var strong := false:
+	set(value):
+		strong = value
+		queue_redraw()
+
 var ability_on := true:
 	set(value):
 		ability_on = value
@@ -94,6 +103,8 @@ const C_TGF := Color(0.96, 0.97, 1.0)
 const C_MGR := Color(0.93, 0.9, 1.0)
 const C_SGR := Color(1.0, 0.42, 0.86)
 const C_SGR_HOT := Color(1.0, 0.86, 0.97)
+const C_LN2 := Color(0.9, 0.98, 1.0)  # T136a 액체질소: 더 흰 서리
+const C_LAVA := Color(1.0, 0.3, 0.12)  # T136a 용암: 더 짙은 붉은 열
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -109,6 +120,21 @@ func _ready() -> void:
 
 func is_ice() -> bool:
 	return ability == Ability.ICE
+
+
+## 강화가 지금 걸려 있는가(강화판 + 능력 무효 아님). 능력 무효면 원본 수치로 돈다.
+func strong_active() -> bool:
+	return strong and ability_on and (ability == Ability.ICE or ability == Ability.FIRE)
+
+
+## 서리 감속(1/s): 얼음 ICE_DRAG, 액체질소 × LN2_DRAG.
+func ice_drag() -> float:
+	return BodyClass.ICE_DRAG * (BodyClass.LN2_DRAG if strong_active() else 1.0)
+
+
+## 열 오름(1/s): 화염 HEAT_RATE, 용암 × LAVA_HEAT.
+func heat_rate() -> float:
+	return BodyClass.HEAT_RATE * (BodyClass.LAVA_HEAT if strong_active() else 1.0)
 
 
 func is_fire() -> bool:
@@ -271,9 +297,9 @@ func is_ability_object() -> bool:
 func zone_radius() -> float:
 	match ability:
 		Ability.ICE:
-			return body_radius + BodyClass.FROST_MARGIN
+			return (body_radius + BodyClass.FROST_MARGIN) * (BodyClass.STRONG_ZONE if strong_active() else 1.0)
 		Ability.FIRE:
-			return body_radius + BodyClass.HEAT_MARGIN
+			return (body_radius + BodyClass.HEAT_MARGIN) * (BodyClass.STRONG_ZONE if strong_active() else 1.0)
 		Ability.SPRITE:
 			return gravity_radius
 		Ability.WIND:
@@ -298,7 +324,7 @@ func fan_inner() -> float:
 
 ## 우주선 중심이 능력 영역 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	if not ability_on or (ability >= Ability.FRB and ability != Ability.MAGNETAR):  # FRB·제트 셋은 영역 능력이 아니다(_apply_abilities 밖)
+	if not (ability_on or _keeps_ability()) or (ability >= Ability.FRB and ability != Ability.MAGNETAR):  # FRB·제트 셋은 영역 능력이 아니다(_apply_abilities 밖)
 		return false
 	var d := world_pos.distance_to(global_position)
 	if ability == Ability.WIND:
@@ -311,6 +337,11 @@ func in_zone(world_pos: Vector2) -> bool:
 	return absf(angle_difference(deg_to_rad(fan_dir_deg), rel.angle())) <= deg_to_rad(BodyClass.SPRITE_HALF_ANGLE)
 
 
+## 능력 무효여도 능력이 남는가(강화판 얼음·화염 = 원본으로 내려갈 뿐).
+func _keeps_ability() -> bool:
+	return strong and (ability == Ability.ICE or ability == Ability.FIRE)
+
+
 func sim_tick(t: float) -> void:
 	super.sim_tick(t)
 	_t = t
@@ -318,7 +349,7 @@ func sim_tick(t: float) -> void:
 
 
 func _draw() -> void:
-	if not ability_on:
+	if not (ability_on or _keeps_ability()):
 		return
 	var zr := zone_radius()
 	match ability:
@@ -544,9 +575,18 @@ func _draw_wind(zr: float) -> void:
 
 ## 서리 영역: 옅은 원판 + 실선 링 + 영역 안을 천천히 도는 얼음 결정(4각 별).
 func _draw_frost(zr: float) -> void:
-	draw_circle(Vector2.ZERO, zr, Color(C_FROST, 0.07))
-	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_FROST, 0.55), 2.0, true)
-	draw_arc(Vector2.ZERO, zr - 5.0, 0.0, TAU, 96, Color(C_FROST, 0.18), 1.0, true)
+	var st := strong_active()
+	var cf := C_LN2 if st else C_FROST
+	draw_circle(Vector2.ZERO, zr, Color(cf, 0.11 if st else 0.07))
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(cf, 0.7 if st else 0.55), 2.5 if st else 2.0, true)
+	draw_arc(Vector2.ZERO, zr - 5.0, 0.0, TAU, 96, Color(cf, 0.18), 1.0, true)
+	if st:
+		_draw_strong_mark(zr, cf)
+		# 흘러내리는 냉기: 표면에서 아래로 내려가며 옅어지는 반투명 원(필터 없이 원 겹).
+		for i in 6:
+			var u := fposmod(_t * 0.3 + i / 6.0, 1.0)
+			var x := (i - 2.5) * body_radius * 0.3
+			draw_circle(Vector2(x, body_radius * 0.6 + (zr - body_radius) * u), 7.0 + 6.0 * u, Color(cf, 0.22 * (1.0 - u)))
 	var span := zr - body_radius
 	for i in CRYSTALS:
 		var a := i * TAU / CRYSTALS + _t * 0.18
@@ -563,21 +603,34 @@ func _draw_frost(zr: float) -> void:
 
 ## 열 영역: 옅은 주황 원판 + 맥동하는 링 + 도는 열기 호 + 표면에서 밖으로 올라가며 식는 불씨.
 func _draw_heat(zr: float) -> void:
-	draw_circle(Vector2.ZERO, zr, Color(C_HEAT, 0.07))
+	var st := strong_active()
+	var ch := C_LAVA if st else C_HEAT
+	draw_circle(Vector2.ZERO, zr, Color(ch, 0.1 if st else 0.07))
 	# 일렁임: 둥근 링(밝기 맥동) + 안쪽에서 도는 짧은 호들. 링 자체는 둥글게 둬서 판정 경계가 흔들려 보이지 않게 한다.
-	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_HEAT, 0.5 + 0.15 * sin(_t * 4.0)), 2.0, true)
+	# 용암(T136a)은 링이 굵고 맥동·불씨가 두 배 빠르다(열 오름 × 2가 보이게).
+	var sp := 2.0 if st else 1.0
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(ch, 0.5 + 0.15 * sin(_t * 4.0 * sp)), 2.5 if st else 2.0, true)
+	if st:
+		_draw_strong_mark(zr, ch)
 	for i in 12:
-		var a0 := i * TAU / 12.0 + _t * 0.5
+		var a0 := i * TAU / 12.0 + _t * 0.5 * sp
 		var rr := zr - 6.0 - 3.0 * sin(_t * 3.0 + i * 1.3)
 		draw_arc(Vector2.ZERO, rr, a0, a0 + 0.28, 8, Color(C_EMBER_HOT, 0.4), 1.5, true)
 	var span := zr - body_radius
 	for i in EMBERS:
-		var u := fposmod(_t * 0.45 + i * 0.37, 1.0)
+		var u := fposmod(_t * 0.45 * sp + i * 0.37, 1.0)
 		var a := i * TAU / EMBERS + 0.35 * sin(_t * 0.7 + i)
 		var c := Vector2.RIGHT.rotated(a) * (body_radius + span * u * 0.95)
 		var col := C_EMBER_HOT.lerp(C_EMBER_COOL, u)
 		col.a = 0.9 * (1.0 - u)
 		draw_circle(c, 1.5 + 3.0 * (1.0 - u), col)
+
+
+## 강화판 표시(T136a): 판정 링 바깥 6px에 끊긴 바깥 링(점선 호 16개) — "같은 기믹, 더 셈"을 원본 옆에서 알아보게.
+func _draw_strong_mark(zr: float, c: Color) -> void:
+	for i in 16:
+		var a0 := i * TAU / 16.0
+		draw_arc(Vector2.ZERO, zr + 6.0, a0, a0 + TAU / 32.0, 6, Color(c, 0.6), 2.0, true)
 
 
 ## 자기장 영역: 옅은 원판 + 링 + spin 방향으로 도는 자기력선 호(화살촉) 두 겹. 도는 방향 = 우주선이 꺾이는 방향.

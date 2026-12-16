@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24">
+<!-- gravita: reflector_boost (가속 반사판, 반사판의 강화판, T136a), 128x24, 원점=중심, 판 길이 120·두께 8 (reflector.svg와 같은 치수, 가로 scale = length/120). 금색 테두리 + 금 글로우 + 바깥으로 향한 금 화살 무늬 -->
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F2F5FA"/>
+<stop offset="0.5" stop-color="#B9C2D3"/>
+<stop offset="1" stop-color="#6E788C"/>
+</linearGradient>
+</defs>
+<rect x="2" y="4" width="124" height="16" rx="8" fill="#FFC94A" fill-opacity="0.14"/>
+<rect x="4" y="6" width="120" height="12" rx="6" fill="#FFC94A" fill-opacity="0.22"/>
+<rect x="4" y="8" width="120" height="8" rx="4" fill="url(#metal)"/>
+<rect x="4.8" y="8.8" width="118.4" height="6.4" rx="3.2" fill="none" stroke="#FFC94A" stroke-width="1.6"/>
+<g fill="none" stroke="#E0A020" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.95">
+<path d="M28 10 L32 12 L28 14 M34 10 L38 12 L34 14"/>
+<path d="M100 10 L96 12 L100 14 M94 10 L90 12 L94 14"/>
+<path d="M61 10 L64 12 L61 14 M67 10 L64 12"/>
+</g>
+<circle cx="10" cy="12" r="2" fill="#7A5210" fill-opacity="0.7"/>
+<circle cx="118" cy="12" r="2" fill="#7A5210" fill-opacity="0.7"/>
+</svg>

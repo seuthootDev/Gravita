@@ -51,6 +51,9 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/turret_deploy.svg" id="t118b_deploy"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/blackhole_orange.svg" id="t126a_hole"]
 [ext_resource type="Texture2D" path="res://assets/svg/effects/orange_veil.svg" id="t126a_veil"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/lava.svg" id="t136a_lava"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/ln2.svg" id="t136a_ln2"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/reflector_boost.svg" id="t136a_boost"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -301,3 +304,18 @@ texture = ExtResource("t126a_hole")
 position = Vector2(1080, 490)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("t126a_veil")
+
+[node name="lava" type="Sprite2D" parent="."]
+position = Vector2(960, 430)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("t136a_lava")
+
+[node name="ln2" type="Sprite2D" parent="."]
+position = Vector2(1030, 430)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("t136a_ln2")
+
+[node name="reflector_boost" type="Sprite2D" parent="."]
+position = Vector2(1100, 430)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("t136a_boost")
