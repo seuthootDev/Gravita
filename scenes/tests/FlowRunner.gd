@@ -66,6 +66,8 @@ func _ready() -> void:
 	await _check_mid_unit_clear("stage75")  # T121: 단원 14 마무리 → 보상(무효 2·약화 1) → 단원 15 첫 칸(76)
 	await _check_mid_unit_clear("stage80")  # T129: 단원 15 마무리 → 보상(무효·약화·제거 1) → 단원 16 첫 칸(81)
 	await _check_mid_unit_clear("stage85")  # T129: 단원 16 마무리(테서랙트 + 피날레) → 보상(무효·약화·강화 1) → 단원 17 첫 칸(86)
+	await _check_mid_unit_clear("stage90")  # T133: 단원 17 마무리(테서랙트 + 피날레) → 보상(무효·약화·제거 1) → 단원 18 첫 칸(91)
+	await _check_mid_unit_clear("stage95")  # T133: 단원 18 마무리(피날레) → 보상(무효 2·약화 1) → 단원 19 첫 칸(96)
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -157,6 +159,7 @@ func _check_unit_rewards() -> void:
 		"gravity_down": 1} and GameState.unit_reward("stage80") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
 	_check("rewards: stage85 off1 down1 up1 · stage90 off1 down1 gravoff1 (T127e·T131)", GameState.unit_reward("stage85") == {"ability_off": 1,
 		"gravity_down": 1, "gravity_up": 1} and GameState.unit_reward("stage90") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
+	_check("rewards: stage95 ability_off2 down1 (T132e)", GameState.unit_reward("stage95") == {"ability_off": 2, "gravity_down": 1})
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 

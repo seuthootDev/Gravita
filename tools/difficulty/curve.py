@@ -16,7 +16,7 @@ D={};F={};FIN=set();BIG=set();REFUEL=set()
 for l in rows:
     c=[x.strip() for x in l.strip().strip('|').split('|')]
     n=int(c[0]); fb,_,fs=c[4].partition('/')
-    D[n]=(num(c[1]),num(c[2]),None,int(c[5]),int(c[9].split(':')[0]),None,None,None,'방치 WIN' in c[7])
+    D[n]=(num(c[1]),num(c[2]),None,int(c[5]),int(c[9].split(':')[0]),None,None,None,'방치 WIN' in re.sub(r'방치 WIN(\([^)]*\))?(이라 뺌| 아님)','',c[7]))  # T133: 96·97·100 '방치 WIN…이라 뺌/아님'은 ◆ 아님
     F[n]={'B':int(re.match(r'\d+',fb).group())}
     if re.match(r'\d+',fs): F[n]['S']=int(re.match(r'\d+',fs).group())
     if '¹' in c[4] or '²' in c[4]: REFUEL.add(n)
@@ -31,7 +31,8 @@ H=650
 a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{Wd}" height="{H}" viewBox="0 0 {Wd} {H}" font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" font-size="11">')
 a(f'<rect width="{Wd}" height="{H}" fill="#ffffff"/>')
 a(f'<text x="{X0}" y="20" font-size="15" font-weight="bold" fill="#222">Gravita 난이도 곡선 — Stage 1~{NS} (T104, docs/stages/difficulty.md)</text>')
-panels=[(40,170,'기믹 수(막대) · 판단 수(선)',5),(230,170,'출발 창 L(●) / 추진 시작 창 A(○) 폭, 프레임 (300 넘으면 위 끝)',300),(420,150,'연료 사용률 % — 기본(선) · 별(점) · 급유 스테이지(□)',100)]
+GMAX=8 if max(D[n][4] for n in D)>5 else 5  # T133: 91~ 기믹 6~7이 0~5 축을 넘었다
+panels=[(40,170,'기믹 수(막대) · 판단 수(선)',GMAX),(230,170,'출발 창 L(●) / 추진 시작 창 A(○) 폭, 프레임 (300 넘으면 위 끝)',300),(420,150,'연료 사용률 % — 기본(선) · 별(점) · 급유 스테이지(□)',100)]
 for (y,h,t,mx) in panels:
     for n in BIG: a(f'<rect x="{x(n)-DX/2:.1f}" y="{y}" width="{DX}" height="{h}" fill="#eef3fb"/>')
     a(f'<rect x="{X0}" y="{y}" width="{NS*DX}" height="{h}" fill="none" stroke="#888"/>')
@@ -45,9 +46,9 @@ for (y,h,t,mx) in panels:
 # panel 1
 y,h=40,170
 for n in D:
-    g=D[n][4]; bh=h*g/5
+    g=D[n][4]; bh=h*g/GMAX
     a(f'<rect x="{x(n)-5:.1f}" y="{y+h-bh:.1f}" width="10" height="{bh:.1f}" fill="#8fb3e6"/>')
-pts=' '.join(f'{x(n):.1f},{y+h-h*D[n][3]/5:.1f}' for n in range(1,NS+1))
+pts=' '.join(f'{x(n):.1f},{y+h-h*D[n][3]/GMAX:.1f}' for n in range(1,NS+1))
 a(f'<polyline points="{pts}" fill="none" stroke="#d2691e" stroke-width="2"/>')
 for n in D:
     if D[n][8]: a(f'<polygon points="{x(n):.1f},{y+6} {x(n)+5:.1f},{y+12} {x(n):.1f},{y+18} {x(n)-5:.1f},{y+12}" fill="#d62728"/>')
@@ -74,7 +75,7 @@ for n in range(1,NS+1):
 # x labels
 for n in range(1,NS+1):
     if n%5==0 or n==1: a(f'<text x="{x(n):.1f}" y="{y+h+16}" text-anchor="middle" fill="#333">{n}</text>')
-units=[(1,10,'단원1'),(11,15,'2'),(16,20,'3'),(21,25,'4'),(26,30,'5 큰맵'),(31,35,'6'),(36,40,'7'),(41,45,'8'),(46,50,'9'),(51,55,'10'),(56,60,'11'),(61,65,'12'),(66,70,'13'),(71,75,'14'),(76,80,'15'),(81,85,'16'),(86,90,'17')]
+units=[(1,10,'단원1'),(11,15,'2'),(16,20,'3'),(21,25,'4'),(26,30,'5 큰맵'),(31,35,'6'),(36,40,'7'),(41,45,'8'),(46,50,'9'),(51,55,'10'),(56,60,'11'),(61,65,'12'),(66,70,'13'),(71,75,'14'),(76,80,'15'),(81,85,'16'),(86,90,'17'),(91,95,'18'),(96,100,'19')]
 for s,e,t in units: a(f'<text x="{(x(s)+x(e))/2:.1f}" y="{y+h+32}" text-anchor="middle" fill="#666">{t}</text>')
 ly=H-12
 a(f'<rect x="{X0}" y="{ly-9}" width="12" height="10" fill="#eef3fb" stroke="#bbb"/><text x="{X0+16}" y="{ly}" fill="#333">큰 맵</text>')
