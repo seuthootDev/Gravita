@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="bh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GasCloud.tscn" id="cl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Deploy.tscn" id="tu"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt.tscn" id="pay"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Shell.tscn" id="shell"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage97" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage97"
+display_name = "S097_NAME"
+fuel_seconds = 1.28
+world_bounds = Rect2(0, 0, 1440, 756)
+solution_thrust = PackedInt32Array(244, 280)
+launch_frame = 170
+star_solution_thrust = PackedInt32Array(316, 346)
+star_launch_frame = 120
+
+[node name="Cloud" parent="." instance=ExtResource("cl")]
+position = Vector2(774.6, 380.5)
+radius = 181.0
+
+[node name="BlackHole" parent="." instance=ExtResource("bh")]
+position = Vector2(774.6, 380.5)
+
+[node name="Rail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(401.4, 153.9, 505.1, 247.2, 586.1, 214.4)
+
+[node name="WormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(889.8, 513.8)
+partner_path = NodePath("../WormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(1222.1, 55.4)
+partner_path = NodePath("../WormIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../WormIn")
+b_path = NodePath("../WormOut")
+
+[node name="TurretDeploy" parent="." instance=ExtResource("tu")]
+position = Vector2(257.2, 371.7)
+aim_deg = -76.32
+reach = 165.9
+period_frames = 480
+phase_seconds = 5.609
+
+[node name="Payload" parent="TurretDeploy" instance=ExtResource("pay")]
+position = Vector2(39.23, -161.19)
+rotation = -0.967966
+size = Vector2(195, 111)
+
+[node name="TurretShell" parent="." instance=ExtResource("shell")]
+position = Vector2(650, 220)
+aim_deg = 180.0
+reach = 412.1
+period_frames = 240
+phase_seconds = 2.038
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90, 220.1)
+initial_velocity = Vector2(114.74, 0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1144, 146.7)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(870, 450)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
