@@ -2,8 +2,8 @@
 import sys, json, copy, numpy as np, sim34, t137a_s as S
 from scipy.ndimage import distance_transform_edt
 l = json.load(open(sys.argv[1])); l['star'] = tuple(map(float, sys.argv[2].split(','))); ST = (2, 2, 1)
-ax, o = S.lattice(l, ST, A=(100, 240)); W = o['res'] == 1; got = W & o['got']
-lo = S.variant(l, 'lava_off'); ox = S.lattice(lo, ST, A=(100, 240))[1]; WI = (ox['res'] == 1) & ~W
+ax, o = S.lattice(l, ST, A=(20, 160)); W = o['res'] == 1; got = W & o['got']
+lo = S.variant(l, __import__('os').environ.get('ITEM', 'lava_off')); ox = S.lattice(lo, ST, A=(20, 160))[1]; WI = (ox['res'] == 1) & ~W
 def deep(M):
     D = distance_transform_edt(np.pad(M, ((0, 0), (0, 0), (0, 1))), sampling=ST)[..., :-1]; j = np.unravel_index(np.argmax(D), D.shape)
     return round(float(D[j]), 1), tuple(int(ax[k][j[k]]) for k in range(3)), j

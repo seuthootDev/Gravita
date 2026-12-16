@@ -1,11 +1,12 @@
 # T137a 지역 탐색: python t137a_loc.py <in.json> <out.json> <secs> <seed> [st=6,8,3]
-import sys, os, json, copy, time, numpy as np, t137a_s as S
+import sys, os, json, copy, time, numpy as np
+import importlib; S = importlib.import_module(os.environ.get("GEN", "t137a_s"))
 S.SOFT = bool(os.environ.get('SOFT'))
 l0 = json.load(open(sys.argv[1])); l0 = l0[0][1] if isinstance(l0, list) else l0
 secs = float(sys.argv[3]); r = np.random.default_rng(int(sys.argv[4])); ST = tuple(int(x) for x in (sys.argv[5] if len(sys.argv) > 5 else '6,8,3').split(','))
 def jit(p, s): return (float(p[0] + r.normal(0, s)), float(p[1] + r.normal(0, s)))
 def mut(l):
-    q = copy.deepcopy(l); k = r.integers(8)
+    q = copy.deepcopy(l); k = r.integers(10 if os.environ.get('MUTV') else 8)
     if k == 0: q['planets'][0]['p'] = jit(q['planets'][0]['p'], 25 if r.random() < .5 else 10)
     elif k == 1: q['planets'][1]['p'] = jit(q['planets'][1]['p'], 30 if r.random() < .5 else 10)
     elif k == 2: q['planets'][2]['p'] = jit(q['planets'][2]['p'], 15)
@@ -14,6 +15,9 @@ def mut(l):
         rf = q['refl'][0]; rf['p'] = jit(rf['p'], 10); rf['ang'] = round(float(rf['ang'] + r.normal(0, .08)), 3); rf['len'] = round(float(np.clip(rf['len'] + r.normal(0, 8), 80, 150)), 1)
     elif k == 5: q['G'] = jit(q['G'], 15)
     elif k == 6: q['fuel'] = round(float(np.clip(q['fuel'] + r.normal(0, .05), .25, .9)), 2)
+    elif k == 8: q['v0'] = (float(q['v0'][0] + r.normal(0, 3)), 0.0)
+    elif k == 9:
+        y = float(q['ship'][1] + r.normal(0, 6)); q['ship'] = (90.0, y); q['turret'][0]['p'] = (40.0, y)
     else:
         t = q['turret'][0]; t['reach'] = round(float(np.clip(t['reach'] + r.normal(0, 25), 150, 900)), 1)
     return q

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Laser.tscn" id="laser"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Blaze.tscn" id="fire"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Lava.tscn" id="lava"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector_Boost.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="bh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage101" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage101"
+display_name = "S101_NAME"
+fuel_seconds = 0.49
+world_bounds = Rect2(0, 0, 1440, 756)
+max_speed = 600.0
+solution_thrust = PackedInt32Array(140, 148)
+launch_frame = 70
+star_solution_thrust = PackedInt32Array(134, 149)
+star_launch_frame = 70
+item_solution_thrust = PackedInt32Array(66, 76)
+item_launch_frame = 0
+item_solution_items = {
+"TurretLaser": "ability_off"
+}
+
+[node name="TurretLaser" parent="." instance=ExtResource("laser")]
+position = Vector2(40, 459.3)
+aim_deg = 2.0
+reach = 789.5
+period_frames = 240
+phase_seconds = 0.39
+
+[node name="FirePlanet" parent="." instance=ExtResource("fire")]
+size_class = 0
+position = Vector2(512.7, 309.3)
+
+[node name="GravityViz" type="Node2D" parent="FirePlanet"]
+script = ExtResource("4")
+
+[node name="LavaPlanet" parent="." instance=ExtResource("lava")]
+size_class = 0
+position = Vector2(443.6, 586.4)
+
+[node name="GravityViz" type="Node2D" parent="LavaPlanet"]
+script = ExtResource("4")
+
+[node name="Mirror" parent="." instance=ExtResource("refl")]
+position = Vector2(821.1, 583.2)
+rotation = 2.59
+length = 122.2
+
+[node name="BlackHole" parent="." instance=ExtResource("bh")]
+position = Vector2(999.0, 356.6)
+
+[node name="BigPlanet" parent="." instance=ExtResource("rocky")]
+size_class = 1
+position = Vector2(1246.9, 475.0)
+
+[node name="GravityViz" type="Node2D" parent="BigPlanet"]
+script = ExtResource("4")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 459.3)
+initial_velocity = Vector2(241.0, 0.0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1384.2, 529.3)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1113.0, 285.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
