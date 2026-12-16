@@ -15,3 +15,5 @@ UNIT19_NAME,Under Fire,포화 속 항로,砲火の中の航路,炮火中的航�
 TESS_LBL_REFLECTOR,Reflector,반사판,反射板,反射板,反射板,Reflector,Réflecteur,Reflektor,Refletor,Отражатель,Reflektor,Yansıtıcı,Riflettore
 TESS_LBL_WIND,Wind belt,바람 띠,風の帯,风带,風帶,Franja de viento,Bande de vent,Windband,Faixa de vento,Полоса ветра,Pas wiatru,Rüzgâr kuşağı,Fascia di vento
 TESS_LBL_PLANET_S,Planet S,행성 S,惑星 S,行星 S,行星 S,Planeta S,Planète S,Planet S,Planeta S,Планета S,Planeta S,Gezegen S,Pianeta S
+TESS_LBL_PLANET_L,Planet L,행성 L,惑星 L,行星 L,行星 L,Planeta L,Planète L,Planet L,Planeta L,Планета L,Planeta L,Gezegen L,Pianeta L
+TESS_LBL_MAGNET,Magnetic field,자기장,磁場,磁场,磁場,Campo magnético,Champ magnétique,Magnetfeld,Campo magnético,Магнитное поле,Pole magnetyczne,Manyetik alan,Campo magnetico

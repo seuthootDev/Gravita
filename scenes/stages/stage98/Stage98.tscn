@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnetar.tscn" id="3"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Orange.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Laser.tscn" id="laser"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Gun.tscn" id="gun"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar.tscn" id="pulsar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_NaturalSatellite.tscn" id="moon"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnet.tscn" id="magnet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ringed.tscn" id="ringed"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="ice"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractPoint.gd" id="pt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage98" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage98"
+display_name = "S098_NAME"
+fuel_seconds = 0.8
+world_bounds = Rect2(0, 0, 1440, 756)
+solution_thrust = PackedInt32Array(70, 108)
+launch_frame = 40
+star_solution_thrust = PackedInt32Array(130, 152)
+star_launch_frame = 40
+tess_solution = {"launch_frame": 18, "thrust": [355, 383]}
+tess_fuel_seconds = 1.0
+tess_answer = 2
+
+[node name="Magnetar" parent="." instance=ExtResource("3")]
+size_class = 0
+spin = 1
+position = Vector2(518.9, 173.4)
+
+[node name="GravityViz" type="Node2D" parent="Magnetar"]
+script = ExtResource("4")
+
+[node name="PlanetM" parent="." instance=ExtResource("rocky")]
+size_class = 1
+position = Vector2(1037.1, 117.6)
+
+[node name="GravityViz" type="Node2D" parent="PlanetM"]
+script = ExtResource("4")
+
+[node name="Pulsar" parent="." instance=ExtResource("pulsar")]
+position = Vector2(1047, 247)
+on_seconds = 2.0
+off_seconds = 3.0
+phase_seconds = 1.4306
+
+[node name="TurretLaser" parent="." instance=ExtResource("laser")]
+position = Vector2(337.5, 287.2)
+aim_deg = 149.33
+reach = 160.0
+period_frames = 150
+phase_seconds = 4.1993
+
+[node name="TurretGun" parent="." instance=ExtResource("gun")]
+position = Vector2(1206.6, 111.4)
+aim_deg = 177.91
+reach = 119.7
+period_frames = 300
+phase_seconds = 3.4184
+gun_up = true
+target = NodePath("../PlanetM")
+
+[node name="OrangeHole" parent="." instance=ExtResource("hole")]
+position = Vector2(1219.1, 179.5)
+
+[node name="OrangePlanetL" parent="." instance=ExtResource("ringed")]
+size_class = 2
+position = Vector2(673.1, 293.3)
+
+[node name="GravityViz" type="Node2D" parent="OrangePlanetL"]
+script = ExtResource("4")
+
+[node name="OrangeRefl" parent="." instance=ExtResource("refl")]
+position = Vector2(458, 277.3)
+rotation = -2.554
+length = 120.0
+
+[node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
+size_class = 0
+position = Vector2(512.4, 413.8)
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="OrangeMagnet"]
+script = ExtResource("4")
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(4000, 0)
+script = ExtResource("room")
+entry_pos = Vector2(134.8, 247.3)
+entry_vel = Vector2(145.5, 87.1)
+
+[node name="RoomPlanet" parent="Room" instance=ExtResource("ice")]
+size_class = 0
+position = Vector2(517.2, 386.4)
+
+[node name="GravityViz" type="Node2D" parent="Room/RoomPlanet"]
+script = ExtResource("4")
+
+[node name="MoonOrbit1" type="Node2D" parent="Room/RoomPlanet"]
+z_index = -1
+script = ExtResource("4")
+radius = 103.6
+dash_color = Color(0.85, 0.87, 0.91, 0.22)
+dash_len = 4.0
+gap_len = 9.0
+width = 1.5
+
+[node name="MoonOrbit2" type="Node2D" parent="Room/RoomPlanet"]
+z_index = -1
+script = ExtResource("4")
+radius = 167.3
+dash_color = Color(0.85, 0.87, 0.91, 0.22)
+dash_len = 4.0
+gap_len = 9.0
+width = 1.5
+
+[node name="RoomMoon1" parent="Room" instance=ExtResource("moon")]
+size_class = 1
+orbit_target = NodePath("../RoomPlanet")
+orbit_radius = 103.6
+orbit_speed = 1.2566371
+phase_rad = 5.215
+
+[node name="RoomMoon2" parent="Room" instance=ExtResource("moon")]
+size_class = 0
+orbit_target = NodePath("../RoomPlanet")
+orbit_radius = 167.3
+orbit_speed = -2.5132741
+phase_rad = 5.8401
+
+[node name="P0" type="Node2D" parent="Room"]
+position = Vector2(780, 468)
+script = ExtResource("pt")
+index = 0
+element = NodePath("../../OrangePlanetL")
+label = "TESS_LBL_PLANET_L"
+
+[node name="P1" type="Node2D" parent="Room"]
+position = Vector2(972, 132)
+script = ExtResource("pt")
+index = 1
+element = NodePath("../../OrangeRefl")
+label = "TESS_LBL_REFLECTOR"
+
+[node name="P2" type="Node2D" parent="Room"]
+position = Vector2(876, 324)
+script = ExtResource("pt")
+index = 2
+element = NodePath("../../OrangeMagnet")
+label = "TESS_LBL_MAGNET"
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(193.7, 368.8)
+initial_velocity = Vector2(130.5, -32.7)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(732, 132)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(646, 160)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
