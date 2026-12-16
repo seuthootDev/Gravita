@@ -582,11 +582,6 @@ func _draw_frost(zr: float) -> void:
 	draw_arc(Vector2.ZERO, zr - 5.0, 0.0, TAU, 96, Color(cf, 0.18), 1.0, true)
 	if st:
 		_draw_strong_mark(zr, cf)
-		# 흘러내리는 냉기: 표면에서 아래로 내려가며 옅어지는 반투명 원(필터 없이 원 겹).
-		for i in 6:
-			var u := fposmod(_t * 0.3 + i / 6.0, 1.0)
-			var x := (i - 2.5) * body_radius * 0.3
-			draw_circle(Vector2(x, body_radius * 0.6 + (zr - body_radius) * u), 7.0 + 6.0 * u, Color(cf, 0.22 * (1.0 - u)))
 	var span := zr - body_radius
 	for i in CRYSTALS:
 		var a := i * TAU / CRYSTALS + _t * 0.18

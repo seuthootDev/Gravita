@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T136a 강화판 A — 용암·액체질소·가속 반사판 🔍** (PLAN "101~110 구간 태스크 표", 스펙 1절). **이번 일정(INBOX 2026-12-16 08:45, 사람):** T135(완료) → T136a 강화판 A → Stage 101~105(T137a~e). **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다**(BACKLOG). 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
+**다음 태스크:** **T137a Stage 101 — 용암 곁은 반만** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 3절). **이번 일정(INBOX 2026-12-16 08:45, 사람):** T136a(완료) → Stage 101~105(T137a~e). **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다**(BACKLOG). 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -226,7 +226,7 @@
 - [x] T133. 100 중간 QA 🔍 (STOP 없음, 해답 영상 건너뜀: 리플레이 1~100 + objects 전부 true, FlowRunner ok=true에 90 → 91 · 95 → 96 단원 넘김 + stage95 보상 검사 더함, `curve.py` 단원 18·19 + 기믹 축 0~8 + 96·97·100 ◆ 오표시 고침, difficulty 1~100 + 91~100 튀는 목록, 사람 확인 목록 [`docs/tasks/T133-qa.md`](tasks/T133-qa.md), 게임 코드 변경 없음) — 2026-12-16
 - [x] T134. Stage 101~110 아이디어 문서 (`docs/superpowers/specs/2026-12-16-stage101-110-ideas.md`: 단원 20 "더 뜨겁게, 더 차갑게"(101~105, 용암·액체질소·가속 반사판)·21 "빨라진 박자"(106~110, 밀리초 펄서·태양풍 폭풍·청색 거성) — 수치 그룹 아홉 중 여섯, 남은 셋 = 111~115 · 강화판 수치 시작안·무효 → 원본 · 테서랙트 104·108(일반) · 기믹 6~7·판단 3~4 · 지름길 시작안 여덟(방치 WIN 먼저 확인) · 피날레 105 속도 사다리(≈20과 다름)·110 거성 둘레 띠 한 바퀴(≈45와 다름) · RULES 101~ 창 ≤ 40%·지름길 ≥ 5 · PLAN 101~110 표 T135~T138, 코드 변경 없음) — 2026-12-16
 - [x] T135. 110칸 + 선택 화면 🔍 (`SLOT_COUNT` 110·21페이지, 단원 20 "더 뜨겁게, 더 차갑게"(화면 ko "뜨겁게, 차갑게" — 목록 "0/5" 겹침)·21 "빨라진 박자", `S101~S110_NAME`·`UNIT20/21_NAME` 13언어 + 글꼴 서브셋, 별자리 20 벌어지는 지그재그·21 좁아지는 지그재그, stage100 보상 무효 2·제거 1, FlowRunner ok=true, 리플레이 1~100 + objects 전부 true, [`docs/tasks/T135-units2021.md`](tasks/T135-units2021.md)) — 2026-12-17
-- [ ] T136a. 강화판 A — 용암·액체질소·가속 반사판 🔍 (101~105용)
+- [x] T136a. 강화판 A — 용암·액체질소·가속 반사판 🔍 (`AbilityPlanet` `strong` + `Planet_Lava`·`Planet_Ln2`, `ReflectorBoost` + `Reflector_Boost`, `BodyClass` 강화판 표 영역 × 1.3·열 오름/감속 × 2·튕김 × 1.2 상한 자름, 능력 무효 = 원본 수준, `sim34` eq fails 0, OBJ 8줄 엔진 = 시뮬 첫 시도, C13 같은 종류 강화 영역 겹침, SVG 3 추천안 → ASSETS 대기, 리플레이 1~100 + objects 전부 true, [`docs/tasks/T136a-strong-a.md`](tasks/T136a-strong-a.md)) — 2026-12-17
 - [ ] T137a~e. Stage 101~105 (태스크 하나 = 스테이지 하나, **T137e 마감 바퀴 끝 `loop/STOP`**)
 - [ ] T136b. 강화판 B — 밀리초 펄서·태양풍 폭풍·청색 거성 🔍 (106~110용)
 - [ ] T137f~j. Stage 106~110
@@ -241,15 +241,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-17):** T135 110칸 + 선택 화면 **DONE** — `docs/tasks/T135-units2021.md`. 칸 101~110 이름 = 번역 키(ko = 스펙 제목), 단원 20·21, stage100 보상(무효 2·제거 1), FlowRunner 110칸·21페이지·final stage110.
-- **다음:** T136a 강화판 A(용암 행성·액체질소 행성·가속 반사판, 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 1절 수치 시작안 — 원본 수치·씬은 안 건드림, 새 클래스 + `sim34` = sim33 + 강화판 eq fails 0, 능력 무효 = 원본 수준까지만, C13 대상, 새 SVG 셋 추천안 적용 → ASSETS "사람 선택 대기(나중에)", GIMMICKS 1절로 옮김).
-- **그 뒤:** T137a~e Stage 101~105 → 105 마감 바퀴 끝 `loop/STOP`(내용 `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **T137a(101 생성) 때 FlowRunner에 `_check_mid_unit_clear("stage100")` 한 줄 더하기**(지금은 "마지막 스테이지" 경로가 100 → 선택 화면을 봄).
-- **스펙 핵심:** 101~ 출발 창 ≤ 40%·지름길 칸 ≥ 5(스펙 지름길은 방치 WIN 먼저 확인)·강화판은 원본으로 바꾼 비교에서 WIN이 달라져야. 101·106은 원본을 강화판 옆에 같이 둬 차이가 보이게.
-- **번역 글자:** 칸·포인트 이름에 새 글자를 넣으면 `python tools/fonts/subset.py`(콘솔 cp949라 `--check`가 FAIL 출력에서 UnicodeEncodeError — 그냥 서브셋 다시 돌리면 OK). CSV는 디스크에서 고치면 에디터가 보통 자동 import하지만, `.translation`이 안 바뀌면 `filesystem_manage(write_text)`로 다시 쓴다.
-- **선택 화면 스크린샷(다른 언어):** 임시 씬에서 `TranslationServer.set_locale(x)` → StageSelect 인스턴스 → `set_page(p)`(찍고 지움, T135 문서).
+- **이번(2026-12-17):** T136a 강화판 A **DONE** — `docs/tasks/T136a-strong-a.md`. 용암 = `Planet_Lava`(화염 + `strong`), 액체질소 = `Planet_Ln2`(얼음 + `strong`), 가속 반사판 = `Reflector_Boost`. 능력 무효 = 원본 수준(아이템 대상 그대로). 시뮬 = `sim34`(planets `strong=True`, refl `boost=True`).
+- **다음:** T137a Stage 101(스펙 3절 "용암 곁은 반만"). **101은 원본 화염을 용암 옆에 같이 둔다**(스펙 1절 — 크기·열 속도 차이가 한 화면에). **FlowRunner에 `_check_mid_unit_clear("stage100")` 한 줄 더하기**(T135 HANDOFF). 101~ 출발 창 ≤ 40%·지름길 ≥ 5(RULES), 지름길 후보 대부분 = 강화판에 능력 무효(원본으로 내림) — 시뮬은 `item='ability_off'`로(전역 `ability_on=False`는 강화판도 다 끔).
+- **그 뒤:** T137b~e Stage 102~105 → 105 마감 바퀴 끝 `loop/STOP`(내용 `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`).
+- **C13:** 용암 × 화염·용암, 액체질소 × 얼음·액체질소 영역 겹침 = 실패(배치 때 영역 = (몸체 + 80/60) × 1.3). 용암 × 액체질소(김)는 괜찮음.
+- **SVG 다시 import:** 디스크 내용이 import 때와 같으면 `write_text`해도 `.ctex`가 안 바뀌어 C11이 실패 — 한 바이트(끝 줄바꿈) 바꿔 `write_text`.
+- **번역 글자:** 테스트 씬 `display_name`의 새 한글도 C17 대상(T136a "액") — `python tools/fonts/subset.py`.
 - **difficulty.md 147줄** — 101~110 행 10줄을 더하면 157줄. T138 전에 옛 튀는 목록(1~60)을 한 줄 요약으로 줄일 것.
 - **시뮬·엔진:** 별 자리는 시뮬로 후보 → 엔진 A×N 지도(`tools/robust/trylib.py`)로 확정, `base_no_star` 꼭 확인. 탐색 `NUMBA_NUM_THREADS=12 timeout 290 python <script>` · Bash timeout 305000.
-- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(1~50·51~100 각 약 4분), objects는 `_tmp/rr94.tscn`의 `only_stage`를 `"objects"`로.
+- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(1~50·51~100 각 약 4분), objects는 `_tmp/rr_obj.tscn`(`only_stage = "objects"`, DONE 뒤 안 끝나므로 `timeout`).
 - **측정 기준(바꾸지 말 것):** adapt(다음 타이밍 밀기 ±8f), 빈 탱크 위쪽 = 통과, 별 해법은 별까지.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
 - **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지. FlowRunner는 약 6~7분(창), 사람 저장 파일 백업·복원.

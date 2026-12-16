@@ -42,6 +42,7 @@
 | 14 | 71~75 | 구조 캡슐 (아군, 선택) | 안의 생명체가 보이는 캡슐이 "!" 말풍선과 함께 정해진 직선으로 12px/s 표류, 끝(×)에 닿으면 잃음. 닿으면(반경 22) 우주선 뒤에 줄로 끌려오고 추진 가속 ×0.75. 끄는 채 Goal = 구조(저장 `rescued`) → 다음 칸에서 아군이 레이저 셋째 발을 포구에서 막고(초록 방패) 봉인·빙결 절반 | `Rescue_Capsule` | ![rescue_capsule](gimmicks/space_rescue_capsule.png) [표류](screenshots/T118a-rescue.png) [끌기](screenshots/T118a-tow.png) [아군 방패](screenshots/T118a-ally.png) |
 | 15 | 76~80 | 기믹 설치탄 (적) | 정해진 선으로 노랑 경고 탄(봉인탄과 같은 예고·속도, 우주선에 무해). 착탄 점(점선 원 + 설치될 기믹 아이콘, 생길 자리 점선 윤곽)에 닿은 때부터 4초(240f) 기존 기믹이 생김 — 자기장 영역(고정 방향 지자기)·바람 띠·플라즈마 폭풍(중력 없는 것만). 줄어드는 노랑 테두리 = 남은 시간(끝 0.5초 깜빡). 능력 무효 = 침묵(설치 없음), 피날레 중 없음 | `Turret_Deploy` + 자식 `Payload` | ![turret_deploy](gimmicks/space_turret_deploy.png) [날아감](screenshots/T118b-deploy-incoming.png) [자기장](screenshots/T118b-mag-on.png) [폭풍](screenshots/T118b-storm-on.png) |
 | 16 | 81~90 | 주황 블랙홀 → 테서랙트 방 → 오렌지 요소 (T126a 엔진) | 주황 블랙홀(블랙홀 등급 중력·보라 링, 몸체만 주황) 코어에 닿으면 빛 줄 격자 방(본 맵 밖 먼 좌표, 고정 진입 자리·속도, frame·연료 탱크 1 이어짐)으로. 방 천체로 스윙바이해 포인트 셋(●▲◆) 중 하나에 닿으면 그 오렌지 요소(원본 물리 그대로 + 주황 + 빛 줄 격자 테)가 본 맵에 생기고 본 맵 준비 단계로(frame 0, 연료 다시 가득, 주황 블랙홀 닫힘). 본 맵 1 준비에서 후보 셋 자리 = 주황 점선 윤곽 + 기호. 틀린 포인트면 본 맵 해법 없음(`WRONGk`). 아이템은 본 맵 2에서만 | `BlackHole_Orange` · `TesseractRoom` + `TesseractPoint` · `TessOutline` | ![blackhole_orange](gimmicks/space_blackhole_orange.png) ![orange_veil](gimmicks/effects_orange_veil.png) [본 맵 1](screenshots/T126a-main1.png) [방](screenshots/T126a-room.png) [본 맵 2](screenshots/T126a-main2.png) · 85 웜홀 짝 요소(노드 여럿 `elements`, [본 맵 2](screenshots/T127e-stage85-main2.png)) · 86~ 단원 17: 방 안 달(들어가는 frame = 달 자리, [방](screenshots/T128a-stage86-room.png)) + 달 붙은 오렌지 행성 요소([본 맵 2](screenshots/T128a-stage86-main2.png)) |
+| 20 | 101~ | 강화판 A: 용암 행성 · 액체질소 행성 · 가속 반사판 (T136a) | 원본 규칙 그대로 수치만 셈. 용암 = 열 영역 × 1.3·열 오름 × 2, 액체질소 = 서리 영역 × 1.3·감속 × 2(겹치면 센 값 하나, 김 규칙 그대로), 가속 반사판 = 튕긴 뒤 × 1.2(원본 × 0.9) 뒤 스테이지 상한으로 자름. 판정 링 바깥 끊긴 링 = 강화 표시. **능력 무효 = 원본 수준**(용암 → 화염, 액체질소 → 얼음, 가속 → 보통 반사판) | `Planet_Lava` · `Planet_Ln2` · `Reflector_Boost` | ![lava](gimmicks/planets_lava.png) ![ln2](gimmicks/planets_ln2.png) ![reflector_boost](gimmicks/space_reflector_boost.png) [원본과 나란히](screenshots/T136a-strong-a.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -62,8 +63,8 @@
 ### 기존 기믹
 | 원본 | 강화판 | 강화 내용(안) | 디자인 단서 |
 |---|---|---|---|
-| 화염 행성 | 용암 행성 | 열 영역이 넓고 열이 2배 빨리 오름 | 검은 지각 사이로 흐르는 용암, 더 짙은 붉은빛 |
-| 얼음(서리) 행성 | 액체질소 행성 | 감속이 2배, 영역도 넓음 | 흰-연청색, 흘러내리는 하얀 냉기 안개 |
+| 화염 행성 | 용암 행성 ✅ T136a 구현(1절) | 열 영역이 넓고 열이 2배 빨리 오름 | 검은 지각 사이로 흐르는 용암, 더 짙은 붉은빛 |
+| 얼음(서리) 행성 | 액체질소 행성 ✅ T136a 구현(1절) | 감속이 2배, 영역도 넓음 | 흰-연청색, 흘러내리는 하얀 냉기 안개 |
 | 태양 | 청색 거성 | **크기·범위·열을 강화**: 몸체·영향권·코로나가 커지고 플레어가 길어짐. 세기는 시작안 1,750만(태양 1,600만) — 몸체가 커서 최대 당김은 블랙홀보다 훨씬 약하게 유지 | 흰색에서 파란색, 더 큰 코로나 |
 | 블랙홀 | 초대질량 블랙홀 | **세기를 강화**: 시작안 2,700만(블랙홀 1,800만의 1.5배 = 중력 강화 아이템 배율), 영향권 확대, 도는 강착원반 링은 위험(틈으로 통과). 최대 당김은 게임에서 가장 셈 | 더 크고 주황빛 강착원반 |
 | 펄서 | 밀리초 펄서 | 켜짐·꺼짐 박자가 훨씬 빠름 | 더 날카롭고 밝은 빛줄기 |
@@ -78,7 +79,7 @@
 | 자이언트 제트 | 초거대 제트 | 빔이 굵고 길며 예고가 짧음 | 기둥 두 겹 |
 | TGF | 강화 TGF | 섬광 영역이 넓고 잠김이 2초 | 섬광 별이 더 큼 |
 | 웜홀 | 불안정 웜홀 | 정해진 주기로 출구가 두 곳을 번갈아 바뀜 | 흔들리는 테두리, 출구에 박자 표시 |
-| 반사판 | 가속 반사판 | 튕길 때 속도가 붙음(×1.2) | 금색 테두리 |
+| 반사판 | 가속 반사판 ✅ T136a 구현(1절) | 튕길 때 속도가 붙음(×1.2) | 금색 테두리 |
 | 자기장 행성 | (마그네타가 이미 강화판) | — | — |
 | 마그네타 | 거대 플레어 마그네타 | 평소 5초 위험 링은 그대로, 몇 번에 한 번 **훨씬 크고 빠른 거대 링**(1~2초 전 표면이 부풀고 번쩍이는 예고). "작은 링은 버티고 큰 링 전에 빠져나가기". 2번 그룹(박자·범위). 겹침 확인: 반복 FRB = 미는 파면(안 죽음)·강화 TGF = 영역 섬광 잠김·캐링턴 = 회전 방향 뒤집힘 → 거대 링만 "닿으면 실패하는 퍼지는 링"이라 감각이 다름(2026-12-16 INBOX, 사람 결정) | 몸체가 부풀고 링이 더 굵고 흼, 모티프 = SGR 1806-20 거대 플레어(2004) |
 
