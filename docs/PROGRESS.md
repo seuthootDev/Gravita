@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T132f Stage 96** (단원 19 시작 — PLAN T132f~j). **이번 일정(INBOX 2026-12-16 08:45, 사람):** PLAN 순서대로 Stage 105까지 — T132f~j(96~100) → T133 중간 QA → 101~110 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 101~105. **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다** — 중간 QA 등에서 나와도 건너뛰고 BACKLOG "해답 영상 1~105 미녹화"만. 96~ 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
+**다음 태스크:** **T132g Stage 97** (단원 19 둘째 칸 — PLAN T132f~j, 스펙 3절 97 "설치될 길을 먼저"). **이번 일정(INBOX 2026-12-16 08:45, 사람):** PLAN 순서대로 Stage 105까지 — T132f~j(96~100) → T133 중간 QA → 101~110 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 101~105. **Stage 105 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-16 08:45: stop after Stage 105 (user schedule)`). **해답 영상은 녹화하지 않는다** — 중간 QA 등에서 나와도 건너뛰고 BACKLOG "해답 영상 1~105 미녹화"만. 96~ 피날레는 PROMPT ③-21(앞 피날레 다시 쓰기 금지).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -218,7 +218,8 @@
 - [x] T132d. Stage 94 — 폭풍 너머로 실어 갈 것 (테서랙트, 83 틀 위아래 뒤집음: 본 맵 1 FRB 파면 사이 출발 L 1~104/180 → 은하수 길 → 주황 블랙홀 → 방(행성 M + 달, 늦게 들어갈수록 ▲ 하한 28 → 38) → 본 맵 2 제트 빔 사이 출발 L2 39~84 → 오렌지 바람 띠 안 기다렸다 밀기(A 298 N 23~33, 짧으면 공전 폭풍·길면 맵 밖) → Goal. 연료 74/86%, 별 (688,332) 0.34, 틀린 포인트 ●반사판·◆행성 S 아이템 전부 WIN 0(FRB 강화 낮은 길은 고정 폭풍으로 막음), robust 0 below(별 A0 6f), `docs/stages/stage94.md`) — 2026-12-16
 - [x] T132e. Stage 95 — 렌즈 속에서 늦게 (단원 18 마무리 + 피날레, **Stage 60 틀 위아래 뒤집음** + FRB 둘레 공전 폭풍(R 150, 3초)이 출발 창을 900 중 420(47%)으로 자르고 일찍 민 길을 폭풍에 넣음 → 렌즈 안 늦게 A ≈ 22~46 · N 6~22 → 은하수 길 피날레(꺾쇠 벽·웜홀 2쌍·블루 제트) → Goal. 연료 73/93%, 별 (1085,460) 0.17, 지름길 = 마그네타 약화 방치 WIN, robust 0 below(별 A0·N0 8f), 스펙 정거장·화염 뺌(1바퀴 탐색: 둘째 밀기 판단 0), 2850×900, `docs/stages/stage95.md`) — 2026-12-16
 - [x] INBOX 해답 영상 1~95 (`exports/gravita_solutions_1-95.mp4` 16분 42초 · h264 1152×648 60fps 1.435Mbps · failed 0 · 구조 칸 71·73·75·80·83 rescued, 83 새로 추가 · [이음매·91~95 프레임](screenshots/reel-1-95.png)) — 2026-12-16
-- [ ] T132f~j. Stage 96~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩 — 피날레는 앞 피날레와 다르게, PROMPT ③-21)
+- [x] T132f. Stage 96 — 얼어서 빔을 흘린다 (1440×756: 출발 길 앞 빙결 포대가 마주 쏴 늘 잡음(30f) → 멈춘 자리가 레이저 빔 앞/뒤인지로 L 결정 → 행성 M 곁 중력건 강화 창 안에서 한 번 밀기 A 19f · N 18f(짧으면 맵 밖, 길면 자기장 행성 L) → TGF·자기장 L 사이 S자 → Goal. 연료 29/16%, 별 (900,630) 별/WIN 0.29, 방치 0·꾹 0.7%, 엔진 robust 6f 미만 0. 스펙과 다름: 판단 4 → 3(둘째 밀기 바늘), TGF 섬광은 판단에 안 걸림, 지름길 없음(빙결 무효 = 방치 WIN), 맵 1600 → 1440) — 2026-12-16
+- [ ] T132g~j. Stage 97~100 (단원 19, 98 테서랙트, 100 마무리 + 피날레 → 엔딩 — 피날레는 앞 피날레와 다르게, PROMPT ③-21)
 - [ ] T133. 100 중간 QA 🔍 (STOP 없음) → 101~110 구간 계획 (해답 영상 녹화는 건너뜀 — INBOX 2026-12-16 08:45)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
@@ -230,14 +231,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-16):** INBOX 08:45 두 항목 처리(문서만) — ① 피날레는 앞 피날레를 다시 쓰지 않는다: PROMPT ③-21 + RULES 품질 줄 + BACKLOG "95 피날레 = 60과 같음" ② 일정: 105까지 하고 STOP, 해답 영상 안 찍음 → PROGRESS 맨 위 "다음 태스크"·체크리스트 T132f~j·T133 줄에 적음. 사람이 `loop/STOP`을 지움.
-- **다음:** T132f Stage 96. 피날레가 있는 100은 앞 피날레 전부(`docs/stages/` 피날레 절)와 비교하고 피날레 절에 "가장 비슷한 앞 피날레 = Stage N, 다른 점 = …"을 적는다. 105 마감 바퀴 끝에 `loop/STOP`.
-- **영상 다시 찍는 법:** `bash _tmp/seg.sh <첫> <끝>`(창 있는 `--write-movie` → libx264 1400k → avi 삭제, 10칸 ≈ 2분) → `exports/seg/` concat. 81~ 테서랙트 칸은 8칸 이하로 끊는다(5분 제한). 새 구조 캡슐 칸은 `RESCUE_RUNS`에 엔진 확인 뒤 넣는다.
-- **헤드리스 리플레이 팁:** ReplayRunner `only_stage`는 DONE 뒤 프로세스가 안 끝남 → `_tmp/rrloop.sh first last`(DONE 보이면 콘솔 exe를 죽임, 한 칸 약 2초, 1~95 ≈ 3분). `taskkill`은 `_console.exe`만 죽인다(에디터는 다른 이름).
-- **95에서 배운 것:** 출발 창이 넓은 검증된 틀은 출발 길 곁 박자 기믹 둘레 **공전 폭풍**으로 지도를 안 깨고 창만 자를 수 있다(FRB 옮기기·화염 얹기는 지도를 바늘로 쪼갬 — `stage95.md` 리뷰).
-- **91~ 포인트 이름:** C15 때문에 `TesseractPoint.label` = 번역 키(`TESS_LBL_*`, `tr`) — 새 글자를 넣으면 `python tools/fonts/subset.py`.
-- **찾는 법(엔진):** `tools/robust/trylib.py` + `plane.py`·`an.py`·`band.py`·`sstar.py`. 한 스테이지 리플레이 = `_tmp/rr94.tscn`처럼 ReplayRunner `only_stage`. Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
-- **스크린샷:** `_tmp/shot95_<f>.tscn`(replay_mode, `stop` 프레임에 멈춤) → `project_run(custom, autosave=false)` → 몇 초 뒤 `editor_screenshot(game)`(처음 몇 장은 검거나 준비 화면).
+- **이번(2026-12-16):** T132f Stage 96 완료 — 빙결 포대를 출발 길 **앞에서 마주** 쏘게(늘 맞음), 레이저·중력건·행성 M·TGF·자기장 L, 한 번 밀기. `docs/stages/stage96.md` 구현 결과·리뷰(스펙과 다른 점 4개), difficulty 96행, robustness 표.
+- **다음:** T132g Stage 97(설치탄·은하수 길·봉인탄·웜홀·가스 구름·블랙홀). 105 마감 바퀴 끝에 `loop/STOP`. 100 피날레는 PROMPT ③-21.
+- **96에서 배운 탐색 순서(빠름):** 앞 구간 손 배치 → 뒤 구간 무작위(`t132f_s1.py`: 레이저·TGF 위상은 끈 배치의 WIN 줄로 훑어 고름) → **두께 점수**(침식 core, 바늘 거름) → 지역 탐색(`t132f_loc2.py`: 방치는 L 0~239 전부, 꾹은 N을 연료 끝까지) → `t132f_ev.py` 표 → 엔진.
+- **함정:** 같은 주기 박자에서 빙결·멈춤은 "늦게 떠나기"와 같다. 박자 기믹을 바꿔 넣을 때마다 방치 WIN을 L 전부로 다시 잴 것(TGF 옮기자 60 L가 방치 WIN).
+- **영상 다시 찍는 법:** `bash _tmp/seg.sh <첫> <끝>`(창 있는 `--write-movie` → libx264 1400k → avi 삭제, 10칸 ≈ 2분) → `exports/seg/` concat. 이번 일정은 영상 녹화 안 함(INBOX 08:45).
+- **헤드리스 리플레이 팁:** `_tmp/rrloop.sh first last`(DONE 보이면 콘솔 exe를 죽임, 한 칸 약 2~3초) — 1~48·49~96 두 번으로 나눠 5분 안. `taskkill`은 `_console.exe`만.
+- **91~ 포인트 이름:** C15 때문에 `TesseractPoint.label` = 번역 키(`TESS_LBL_*`) — 새 글자를 넣으면 `python tools/fonts/subset.py`.
+- **찾는 법(엔진):** `tools/robust/trylib.py` + `plane.py`·`an.py`·`band.py`·`sstar.py`. Godot = `C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe`.
+- **스크린샷:** `_tmp/shot96.gd` + `shot96_<f>.tscn`(MCP `write_text`로 만들어야 임포트됨) → `project_run(custom, autosave=false)` → 5~9초 뒤 `editor_screenshot(game)`.
 - **측정 기준(바꾸지 말 것):** adapt(다음 타이밍 밀기 ±8f), 빈 탱크 위쪽 = 통과, 별 해법은 별까지.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절).
 - **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지.
@@ -257,6 +259,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T132f] 사람 확인 목록(T133): 96 마주 오는 빙결탄에 "일부러 맞아 빔을 흘린다"가 읽히는지(맞음은 피할 수 없고, 맞는 자리가 L로 정해짐) · TGF 섬광이 판단에 안 걸림(작은 행성 역할만 — 바꿀지) · 지름길 없음(스펙 빙결 무효 = 방치 WIN 34 L) · 이긴 L 85%(띠 ≥ 6f 49%) · 판단 4 → 3(`docs/stages/stage96.md` 리뷰).
 - [INBOX 2026-12-16] 95 피날레 = 60과 같음(60 피날레를 뒤집어 다시 씀) — 이번엔 고치지 않음, 사람이 나중에 따로 정함(PROMPT ③-21은 96~부터).
 - [T132e] 사람 확인 목록(T133): 95 FRB 둘레 공전 폭풍을 보고 "렌즈 안에서 늦게 밀기"가 읽히는지 · 60을 뒤집은 틀이라 너무 닮지 않았는지 · 지름길(마그네타 약화) = 방치 WIN(T88 ❓ ①과 같은 질문) · 스펙 정거장·화염을 뺀 것(`docs/stages/stage95.md` "스펙과 다른 점").
 - [T132d] 사람 확인 목록(T133): 94 본 맵 1에서 FRB 파면이 "길 입구 전에 지나면 밀린다"가 읽히는지 · 방 달이 들어간 때에 따라 ▲ 길이를 바꾸는 게 보이는지 · FRB 무효·보호막이 답 길 WIN을 ×5.7 넓힘(지름길로 안 셈) · 본 맵 2 꾹 WIN 몇 칸(L2 75~ 끝) · 별 A0 폭 6f(기준 딱). 편집기 로그의 `Turret.gd _draw_deploy_badge` placeholder 오류는 94와 무관(설치탄 포대 씬, 기존).
