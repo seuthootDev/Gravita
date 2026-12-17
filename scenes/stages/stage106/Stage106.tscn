@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetGiant.tscn" id="giant"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar_Ms.tscn" id="ms"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar.tscn" id="pulsar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Toxic.tscn" id="planet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Gun.tscn" id="gun"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt_Solar.tscn" id="solar"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage106" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage106"
+display_name = "S106_NAME"
+fuel_seconds = 0.53
+world_bounds = Rect2(0, 0, 1600, 756)
+max_speed = 500.0
+solution_thrust = PackedInt32Array(88, 98)
+launch_frame = 48
+star_solution_thrust = PackedInt32Array(82, 102)
+star_launch_frame = 49
+item_solution_thrust = PackedInt32Array(88, 93)
+item_launch_frame = 48
+item_solution_items = {
+"Pulsar": "gravity_down"
+}
+
+[node name="GiantJet" parent="." instance=ExtResource("giant")]
+size_class = 1
+jet_dir_deg = 76.27
+jet_phase = 3.9
+position = Vector2(331.09, 181.73)
+
+[node name="GravityViz" type="Node2D" parent="GiantJet"]
+script = ExtResource("4")
+
+[node name="PulsarMs" parent="." instance=ExtResource("ms")]
+position = Vector2(674.89, 342.27)
+on_seconds = 1.0
+off_seconds = 1.0
+phase_seconds = 0.61
+
+[node name="Pulsar" parent="." instance=ExtResource("pulsar")]
+position = Vector2(899.0, 99.75)
+on_seconds = 2.0
+off_seconds = 2.0
+phase_seconds = 0.05
+
+[node name="Planet" parent="." instance=ExtResource("planet")]
+size_class = 1
+position = Vector2(1040.68, 299.59)
+
+[node name="GravityViz" type="Node2D" parent="Planet"]
+script = ExtResource("4")
+
+[node name="TurretGun" parent="." instance=ExtResource("gun")]
+position = Vector2(905.65, 238.03)
+aim_deg = 24.51
+reach = 148.4
+period_frames = 240
+phase_seconds = 2.44
+target = NodePath("../Planet")
+
+[node name="SolarWind" parent="." instance=ExtResource("solar")]
+position = Vector2(1230.77, 363.97)
+rotation = 1.759117
+size = Vector2(251.8, 87.0)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 370.78)
+initial_velocity = Vector2(286.87, 0.0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1324.65, 625.22)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1136.0, 264.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
