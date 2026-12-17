@@ -189,7 +189,7 @@ const FAIL_TEXT := {
 const ITEMS := {
 ## short = 압축 버튼(3종 이상) 안내 줄 이름, desc = 고를 때 안내 줄에 보이는 효과.
 	"gravity_up": {"name": "중력 강화", "short": "강화", "desc": "당김 ×1.5", "mult": 1.5,
-		"icon": "res://assets/svg/ui/item_gravity_up.svg", "color": Color("#FFB547")},
+		"icon": "res://assets/svg/ui/item_gravity_up.svg", "color": Color("#FF4D5E")},
 	"gravity_down": {"name": "중력 약화", "short": "약화", "desc": "당김 ×0.5", "mult": 0.5,
 		"icon": "res://assets/svg/ui/item_gravity_down.svg", "color": Color("#4FD1FF")},
 	# T29 단원 2 아이템. 펄서에도 걸린다(꺼진 동안은 0 × 배율 = 0).

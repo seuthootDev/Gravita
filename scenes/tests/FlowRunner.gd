@@ -600,8 +600,8 @@ func _check_ship_items() -> void:
 	await get_tree().physics_frame
 	var hud := st.get_node("HUD")
 	var base_fuel: float = st.fuel_seconds
-	_check("ship: bar has fuel_boost/shield buttons (full names, keys after body items)", hud._item_buttons.has("fuel_boost")
-		and hud._item_buttons.has("shield") and str(hud._item_buttons["shield"].text).contains("보호막")
+	_check("ship: bar has fuel_boost/shield buttons (icon + count, keys after body items)", hud._item_buttons.has("fuel_boost")
+		and hud._item_buttons.has("shield") and str(hud._item_buttons["shield"].text).begins_with("×")
 		and hud._item_keys.find("shield") == hud._item_keys.size() - 1)
 	hud._item_buttons["fuel_boost"].pressed.emit()
 	await get_tree().process_frame
@@ -634,14 +634,14 @@ func _check_items_unit2() -> void:
 	var hud := st.get_node("HUD")
 	var pulsar := st.get_node("Pulsar") as Node2D
 	_check("unit2: 4+ compact buttons, hint lists names", hud._item_buttons.size() >= 4 and hud._item_compact
-		and str(hud._item_buttons["gravity_off"].text) == "3  ×2" and str(hud._item_hint.text).contains("4 역중력"))
+		and str(hud._item_buttons["gravity_off"].text) == "×2" and str(hud._item_hint.text).contains("역중력"))
 	await _tap(KEY_3)
 	await _tap(KEY_TAB)
 	_check("unit2: key 3 selects off, cursor on Pulsar", hud._selected == "gravity_off" and hud._targets[hud._cursor] == pulsar)
 	await _tap(KEY_3)
 	_check("unit2: pulsar off armed (x0), ring uses pulsar body radius", st.items == {"Pulsar": "gravity_off"}
 		and is_equal_approx(st._item_mult.get(pulsar, 1.0), 0.0) and is_equal_approx(hud._marks[pulsar].body_radius, BodyClass.PULSAR["body"])
-		and str(hud._item_buttons["gravity_off"].text) == "3  ×1")
+		and str(hud._item_buttons["gravity_off"].text) == "×1")
 	hud._item_buttons["gravity_invert"].pressed.emit()
 	await get_tree().process_frame
 	await _click_world(st, pulsar.global_position + Vector2(8, 0))
@@ -670,7 +670,7 @@ func _check_items_unit3() -> void:
 	var k: int = hud._item_keys.find("ability_off")
 	var key := (KEY_1 + k) as Key
 	_check("unit3: %d compact buttons, ability_off key %d x3, hint names it" % [hud._item_buttons.size(), k + 1], hud._item_compact
-		and str(hud._item_buttons["ability_off"].text) == "%d  ×3" % (k + 1) and str(hud._item_hint.text).contains("%d 무효" % (k + 1)))
+		and str(hud._item_buttons["ability_off"].text) == "×3" and str(hud._item_hint.text).contains("무효"))
 	await _tap(key)
 	# 고르면 커서가 첫 대상(x 순 = IcePlanet)에 온다.
 	_check("unit3: key selects ability_off, cursor on IcePlanet", hud._selected == "ability_off" and hud._targets[hud._cursor] == ice)

@@ -58,7 +58,7 @@ const C_TESS := Color(1.0, 0.70, 0.36)
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
 const PICK_PAD := 18.0
 const PICK_MIN := 30.0
-const ITEM_BAR_MIN_W := 440.0
+const ITEM_BAR_MIN_W := 0.0  # 사람 2026-12-17: 창을 컴팩트하게 — 폭 = 버튼 줄, 안내 줄은 그 폭에서 줄바꿈
 ## 아이템 창 접기·반투명(사람 2026-12-13: 아이템 창이 맵을 가린다). 패널 = 아이템 바·SHIP 패널.
 ## 평소 = 반투명(ITEMS_IDLE_ALPHA), 마우스를 올리거나 아이템을 고르는 중 = 진하게. H 또는 접기 버튼 = 접고 펼침(저장됨).
 const ITEMS_IDLE_ALPHA := 0.6
@@ -357,12 +357,12 @@ func _build_items() -> void:
 	pc.size_flags_horizontal = Control.SIZE_SHRINK_END
 	# 안내 문구 길이가 바뀌어도 바 폭이 흔들리지 않게(가장 긴 문구 ≈ 440).
 	pc.custom_minimum_size = Vector2(ITEM_BAR_MIN_W, 0)
-	pc.add_theme_stylebox_override("panel", UiKit.panel_box(10))
+	pc.add_theme_stylebox_override("panel", UiKit.panel_box(7))
 	_prep.add_child(pc)
 	_prep.move_child(pc, 0)
 	_item_panels.append(pc)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 4)
 	pc.add_child(v)
 	_item_keys = GameState.shown_items()
 	# T56: 우주선 아이템(연료·보호막)은 위 줄 "SHIP", 천체 아이템은 아래 줄. 숫자 키는 표 순서 그대로(우주선 아이템이 뒤).
@@ -380,13 +380,13 @@ func _build_items() -> void:
 		_prep_bottom.move_child(sp, 0)
 		_item_panels.append(sp)
 		ship_row = HBoxContainer.new()
-		ship_row.add_theme_constant_override("separation", 10)
+		ship_row.add_theme_constant_override("separation", 6)
 		sp.add_child(ship_row)
 		var st := UiKit.caps_label("SHIP", 10)
 		st.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		ship_row.add_child(st)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 6)
 	v.add_child(row)
 	row.visible = body_n > 0
 	var title := UiKit.caps_label("ITEMS", 10)
@@ -394,23 +394,26 @@ func _build_items() -> void:
 	row.add_child(title)
 	_item_compact = body_n > 2
 	# T36: 5종이면 제목을 빼서 바 왼쪽 끝을 4종 때 자리(x≈688)에 둔다(제목까지 두면 x≈630 → Stage 9 별에 닿음). 이름은 안내 줄에 있다.
-	title.visible = body_n < 5
+	title.visible = false  # 사람 2026-12-17 컴팩트: 제목 없음
 	for i in _item_keys.size():
 		var item: String = _item_keys[i]
 		var b := Button.new()
 		b.icon = load(GameState.ITEMS[item].icon)
 		b.expand_icon = false
-		b.add_theme_constant_override("icon_max_width", 26)
-		b.add_theme_constant_override("h_separation", 8)
-		b.custom_minimum_size = Vector2(0, 40)
+		b.add_theme_constant_override("icon_max_width", 22)
+		b.add_theme_constant_override("h_separation", 5)
+		b.custom_minimum_size = Vector2(0, 32)
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", 13)
 		b.add_theme_font_override("font", UiKit.mono())
-		b.tooltip_text = "%s (%s)" % [GameState.ITEMS[item].name, GameState.ITEMS[item].desc]
+		b.tooltip_text = "%s (%s)  ·  키 %d" % [GameState.ITEMS[item].name, GameState.ITEMS[item].desc, i + 1]
 		b.pressed.connect(_on_item_key.bind(item))
 		(ship_row if GameState.is_ship_item(item) else row).add_child(b)
 		_item_buttons[item] = b
-	_item_hint = UiKit.label("", 12, UiKit.C_MUTED)
+	_item_hint = UiKit.label("", 11, UiKit.C_MUTED)
+	# 안내 줄이 바 폭을 늘리지 않게(폭 = 버튼 줄), 길면 줄바꿈.
+	_item_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_item_hint.custom_minimum_size = Vector2(1, 0)
 	v.add_child(_item_hint)
 	_refresh_items()
 	_build_items_toggle()
@@ -626,7 +629,8 @@ func _refresh_items() -> void:
 		var b: Button = _item_buttons[item]
 		var left := GameState.available_count(sid, item)
 		var ship_item := GameState.is_ship_item(item)
-		var t := ("%d  ×%d" % [i + 1, left]) if _item_compact and not ship_item else ("%d  %s  ×%d" % [i + 1, GameState.ITEMS[item].name, left])
+		# 사람 2026-12-17: 번호 표시 없음(숫자 키는 그대로 동작, 툴팁에 키). 우주선 아이템도 아이콘 + 개수만.
+		var t := ("×%d" % left) if (_item_compact or ship_item) else ("%s ×%d" % [GameState.ITEMS[item].short, left])
 		if b.text != t:
 			b.text = t
 		var sel: bool = _stage.has_ship_item(item) if ship_item else item == _selected
@@ -638,8 +642,8 @@ func _refresh_items() -> void:
 		var border := C_ACCENT if sel else Color(1, 1, 1, 0.11)
 		for st in ["normal", "hover", "pressed", "focus"]:
 			var bx := _box(fill if st != "hover" else Color(C_ACCENT, 0.10), border if st != "hover" else Color(C_ACCENT, 0.6), 1, 3)
-			bx.content_margin_left = 8
-			bx.content_margin_right = 10
+			bx.content_margin_left = 6
+			bx.content_margin_right = 8
 			b.add_theme_stylebox_override(st, bx)
 		var fc := C_HULL if left > 0 or sel else Color(C_HULL, 0.4)
 		for fk in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -649,18 +653,17 @@ func _refresh_items() -> void:
 	if hint == "":
 		var body_keys := keys.filter(func(it: String) -> bool: return not GameState.is_ship_item(it))
 		if _selected == "" and body_keys.is_empty():
-			hint = "숫자 키·버튼을 누르면 우주선에 걸림  ·  다시 누르면 해제"
+			hint = "누르면 우주선에 걸림 · 다시 누르면 해제"
 		elif _selected == "" and _item_compact:
 			var names := []
 			for i in keys.size():
 				if not GameState.is_ship_item(keys[i]):
-					names.append("%d %s" % [i + 1, GameState.ITEMS[keys[i]].short])
-			hint = "  ·  ".join(names) + "  —  고르고 천체 클릭"
+					names.append(GameState.ITEMS[keys[i]].short)
+			hint = " · ".join(names) + " — 고르고 천체 클릭"
 		elif _selected == "":
-			hint = "숫자 키·버튼으로 고르고 천체를 클릭  ·  걸린 천체를 클릭하면 해제"
+			hint = "고르고 천체 클릭 · 걸린 천체 클릭 = 해제"
 		else:
-			hint = "%s (%s) — 천체 클릭  ·  Tab 대상, %d 걸기  ·  Esc 취소" % [
-				GameState.ITEMS[_selected].name, GameState.ITEMS[_selected].desc, keys.find(_selected) + 1]
+			hint = "%s (%s) — 천체 클릭 · Esc 취소" % [GameState.ITEMS[_selected].name, GameState.ITEMS[_selected].desc]
 	if _item_hint.text != hint:
 		_item_hint.text = hint
 
