@@ -66,6 +66,9 @@ const ITEMS_FADE_SPEED := 6.0
 const PREF_ITEMS_COLLAPSED := "items_collapsed"
 var _item_panels: Array[Control] = []
 var _items_toggle: Button
+var _items_body: VBoxContainer  # 카드 위: 천체 줄 + 안내 줄(접으면 숨김)
+var _items_foot: HBoxContainer  # 카드 아래: 우주선 줄 + 접기 버튼
+var _items_ship_row: HBoxContainer  # 우주선 아이템(없으면 null)
 var _items_collapsed := false
 
 
@@ -328,6 +331,9 @@ func _on_launched() -> void:
 		_prep = null
 	_item_panels.clear()
 	_items_toggle = null
+	_items_body = null
+	_items_foot = null
+	_items_ship_row = null
 	# 걸린 링은 비행 중에도 남기고 커서·오버만 지운다.
 	_items_on = false
 	_selected = ""
@@ -370,24 +376,31 @@ func _build_items() -> void:
 	for item in _item_keys:
 		if not GameState.is_ship_item(item):
 			body_n += 1
+	# 사람 2026-12-17: 천체 아이템·우주선 아이템·접기를 한 카드에(출발 버튼만 따로).
+	# 카드 = [천체 줄, 안내 줄](접으면 숨김) + [우주선 줄(접으면 숨김) ··· 접기 버튼].
+	_items_body = VBoxContainer.new()
+	_items_body.add_theme_constant_override("separation", 4)
+	v.add_child(_items_body)
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 6)
+	v.add_child(foot)
+	_items_foot = foot
 	var ship_row: HBoxContainer = null
 	if body_n < _item_keys.size():
-		# 출발 버튼 왼쪽 작은 패널(바 높이 그대로 — Stage 9 Goal (720,438)을 가리지 않게).
-		var sp := PanelContainer.new()
-		sp.add_theme_stylebox_override("panel", UiKit.panel_box(8))
-		sp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		_prep_bottom.add_child(sp)
-		_prep_bottom.move_child(sp, 0)
-		_item_panels.append(sp)
 		ship_row = HBoxContainer.new()
 		ship_row.add_theme_constant_override("separation", 6)
-		sp.add_child(ship_row)
+		foot.add_child(ship_row)
+		_items_ship_row = ship_row
 		var st := UiKit.caps_label("SHIP", 10)
 		st.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		ship_row.add_child(st)
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foot.add_child(gap)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
-	v.add_child(row)
+	_items_body.add_child(row)
 	row.visible = body_n > 0
 	var title := UiKit.caps_label("ITEMS", 10)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -414,7 +427,7 @@ func _build_items() -> void:
 	# 안내 줄이 바 폭을 늘리지 않게(폭 = 버튼 줄), 길면 줄바꿈.
 	_item_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_item_hint.custom_minimum_size = Vector2(1, 0)
-	v.add_child(_item_hint)
+	_items_body.add_child(_item_hint)
 	_refresh_items()
 	_build_items_toggle()
 
@@ -439,19 +452,18 @@ func _build_items_toggle() -> void:
 	_items_toggle.add_theme_color_override("font_color", Color(C_HULL, 0.8))
 	_items_toggle.add_theme_color_override("font_hover_color", C_HULL)
 	_items_toggle.pressed.connect(func() -> void: _set_items_collapsed(not _items_collapsed))
-	_prep_bottom.add_child(_items_toggle)
-	_prep_bottom.move_child(_items_toggle, 0)
+	_items_foot.add_child(_items_toggle)
 	_set_items_collapsed(bool(GameState.get_pref(PREF_ITEMS_COLLAPSED, false)), false)
 	for p in _item_panels:
 		p.modulate.a = ITEMS_IDLE_ALPHA
-	_items_toggle.modulate.a = ITEMS_IDLE_ALPHA
 
 
 func _set_items_collapsed(v: bool, save := true) -> void:
 	_items_collapsed = v
-	for p in _item_panels:
-		if is_instance_valid(p):
-			p.visible = not v
+	# 접으면 카드 안 내용만 숨기고 접기 버튼은 카드에 남는다.
+	for n in [_items_body, _items_ship_row]:
+		if n != null and is_instance_valid(n):
+			n.visible = not v
 	if _items_toggle:
 		_items_toggle.text = ("▴ 아이템  H" if v else "▾ 접기  H")
 		_items_toggle.tooltip_text = "아이템 창 펼치기 (H)" if v else "아이템 창 접기 — 맵을 가리지 않게 (H)"
@@ -472,8 +484,6 @@ func _fade_item_panels(delta: float) -> void:
 	for p in _item_panels:
 		if is_instance_valid(p):
 			p.modulate.a = move_toward(p.modulate.a, target, ITEMS_FADE_SPEED * delta)
-	if _items_toggle and is_instance_valid(_items_toggle):
-		_items_toggle.modulate.a = move_toward(_items_toggle.modulate.a, target, ITEMS_FADE_SPEED * delta)
 
 
 ## 숫자 키·버튼: 고르지 않은 아이템이면 고른다. 이미 고른 아이템이면 커서 천체에 걸거나 해제한다(커서가 없으면 선택 취소).
