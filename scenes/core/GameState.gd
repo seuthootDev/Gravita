@@ -243,6 +243,8 @@ const UNIT_REWARDS := {
 	"stage95": {"ability_off": 2, "gravity_down": 1},
 	# T135: 101~105 지름길용 시작안(101~110 스펙 0절 무효 2·제거 1). docs/tasks/T135-units2021.md
 	"stage100": {"ability_off": 2, "gravity_off": 1},
+	# T137e: 106~110 지름길용 시작안(101~110 스펙 0절 무효 1·약화 1·보호막 1). docs/stages/stage105.md
+	"stage105": {"ability_off": 1, "gravity_down": 1, "shield": 1},
 }
 const INVENTORY_SECTION := "inventory"
 

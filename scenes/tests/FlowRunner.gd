@@ -160,8 +160,9 @@ func _check_unit_rewards() -> void:
 		"gravity_down": 1} and GameState.unit_reward("stage80") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
 	_check("rewards: stage85 off1 down1 up1 · stage90 off1 down1 gravoff1 (T127e·T131)", GameState.unit_reward("stage85") == {"ability_off": 1,
 		"gravity_down": 1, "gravity_up": 1} and GameState.unit_reward("stage90") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
-	_check("rewards: stage95 ability_off2 down1 (T132e) · stage100 ability_off2 gravoff1 (T135)", GameState.unit_reward("stage95") == {"ability_off": 2, "gravity_down": 1}
-		and GameState.unit_reward("stage100") == {"ability_off": 2, "gravity_off": 1})
+	_check("rewards: stage95 ability_off2 down1 (T132e) · stage100 ability_off2 gravoff1 (T135) · stage105 off1 down1 shield1 (T137e)", GameState.unit_reward("stage95") == {"ability_off": 2, "gravity_down": 1}
+		and GameState.unit_reward("stage100") == {"ability_off": 2, "gravity_off": 1}
+		and GameState.unit_reward("stage105") == {"ability_off": 1, "gravity_down": 1, "shield": 1})
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 
