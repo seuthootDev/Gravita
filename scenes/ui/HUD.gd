@@ -460,11 +460,22 @@ func _build_items_toggle() -> void:
 
 func _set_items_collapsed(v: bool, save := true) -> void:
 	_items_collapsed = v
-	# 접으면 카드 안 내용만 숨기고 접기 버튼은 카드에 남는다.
-	for n in [_items_body, _items_ship_row]:
-		if n != null and is_instance_valid(n):
-			n.visible = not v
-	if _items_toggle:
+	# 사람 2026-12-17: 접으면 카드 전체를 숨기고, 펼치기 버튼은 카드 없이 출발 버튼 왼쪽에 혼자 둔다.
+	# 펼치면 버튼을 다시 카드 아래 줄(우주선 줄 오른쪽 끝)로 옮긴다.
+	for p in _item_panels:
+		if is_instance_valid(p):
+			p.visible = not v
+	if _items_toggle and is_instance_valid(_items_toggle):
+		var home: Node = _prep_bottom if v else _items_foot
+		if home != null and is_instance_valid(home) and _items_toggle.get_parent() != home:
+			_items_toggle.reparent(home, false)
+			if v:
+				home.move_child(_items_toggle, 0)
+		# 혼자 있을 때도 다른 카드처럼 평소 반투명(마우스·선택 때 진하게).
+		if v:
+			_items_toggle.modulate.a = ITEMS_IDLE_ALPHA
+		else:
+			_items_toggle.modulate.a = 1.0
 		_items_toggle.text = ("▴ 아이템  H" if v else "▾ 접기  H")
 		_items_toggle.tooltip_text = "아이템 창 펼치기 (H)" if v else "아이템 창 접기 — 맵을 가리지 않게 (H)"
 	if save:
@@ -484,6 +495,8 @@ func _fade_item_panels(delta: float) -> void:
 	for p in _item_panels:
 		if is_instance_valid(p):
 			p.modulate.a = move_toward(p.modulate.a, target, ITEMS_FADE_SPEED * delta)
+	if _items_collapsed and _items_toggle and is_instance_valid(_items_toggle):
+		_items_toggle.modulate.a = move_toward(_items_toggle.modulate.a, target, ITEMS_FADE_SPEED * delta)
 
 
 ## 숫자 키·버튼: 고르지 않은 아이템이면 고른다. 이미 고른 아이템이면 커서 천체에 걸거나 해제한다(커서가 없으면 선택 취소).
