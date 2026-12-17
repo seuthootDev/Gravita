@@ -90,6 +90,17 @@ const SUN := {"body": 80.0, "radius": 340.0, "strength": 16_000_000.0, "min_dist
 const CORONA_CALM := 20.0
 const CORONA_FLARE := 70.0
 const FLARE_RAMP := 12
+## 강화판 B(T136b, 단원 21~). 능력 무효면 원본 수치(강화만 빠짐). 시뮬 sim35 상단과 같아야 한다.
+## 밀리초 펄서: 켜짐·꺼짐 프레임 = 원본 프레임 ÷ MS_PULSAR_DIV(반올림), 위상 프레임 그대로. 세기·영향권 같음.
+const MS_PULSAR_DIV := 3.0
+## 태양풍 폭풍: 띠 가속 × SOLAR_WIND.
+const SOLAR_WIND := 2.0
+## 청색 거성: 몸체·영향권·코로나 여유 × GIANT_SCALE, 세기 1,750만, 플레어 켜짐 프레임 × GIANT_FLARE(주기 그대로).
+## 능력 무효 = 태양 수치(SUN 세기·영향권, CORONA_CALM·FLARE, 플레어 원본 길이) — 몸체 크기는 그대로.
+const GIANT_SCALE := 1.4
+const GIANT_FLARE := 1.5
+const BLUE_GIANT := {"body": 112.0, "radius": 476.0, "strength": 17_500_000.0, "min_dist": 60.0,
+	"color": Color(0.58, 0.5, 1.0, 0.95), "width": 3.0}
 ## 붉은 요정: 영역 = 행성 중심에서 (몸체 + SPRITE_MARGIN) 이상 영향권 미만, fan_dir_deg ± SPRITE_HALF_ANGLE 부채꼴.
 ## 안이면 연료 += SPRITE_FUEL·DT(초/초, 상한 = 탱크), 열 += HEAT_RATE × SPRITE_HEAT·DT(화염과 같은 게이지, 화염 영역이면 화염 값).
 const SPRITE_MARGIN := 30.0

@@ -14,6 +14,9 @@ const ITEM_GROUP := "item_target"
 const C_BAND := Color(0.71, 0.48, 1.0)
 const C_FENCE := Color(0.5, 1.0, 0.66)
 const C_OFF := Color(0.6, 0.62, 0.7)
+## 태양풍(T136b) 강화 표시·화살 색.
+const C_SOLAR := Color(1.0, 0.84, 0.45)
+const C_SOLAR_ARROW := Color(1.0, 0.95, 0.78)
 ## 그림 흐름 속도(px/s, 판정과 무관).
 const FLOW := 70.0
 const FENCE_GAP := 22.0
@@ -26,6 +29,12 @@ const ARROW_GAP := 56.0
 		body_radius = minf(size.x, size.y) * 0.5
 		queue_redraw()
 @export var accel := BodyClass.WIND_ACCEL
+## 태양풍 폭풍(T136b, 강화판): 가속 × BodyClass.SOLAR_WIND, 화살이 빽빽·빠름 + 긴 변 바깥 끊긴 줄.
+## 능력 무효면 끄지 않고 일반 바람 띠(accel 그대로)로 내려간다. 시뮬 sim35 `wind` 항목 strong=True.
+@export var strong := false:
+	set(value):
+		strong = value
+		queue_redraw()
 
 var ability_on := true:
 	set(value):
@@ -63,7 +72,7 @@ func is_ability_object() -> bool:
 
 ## 우주선 중심이 띠 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	if not ability_on:
+	if not ability_on and not strong:
 		return false
 	if _dep != null and not _dep.deploy_on(_f):
 		return false
@@ -73,7 +82,12 @@ func in_zone(world_pos: Vector2) -> bool:
 
 ## 바람 가속(전역 벡터). in_zone 검사는 부르는 쪽(StageBase)이 한다.
 func wind_accel(_world_pos: Vector2) -> Vector2:
-	return global_transform.x.normalized() * accel
+	return global_transform.x.normalized() * (accel * BodyClass.SOLAR_WIND if strong_active() else accel)
+
+
+## 강화가 걸렸나(태양풍 + 능력 무효 아님).
+func strong_active() -> bool:
+	return strong and ability_on
 
 
 func sim_tick(t: float) -> void:
@@ -88,7 +102,7 @@ func _draw() -> void:
 	var hx := size.x * 0.5
 	var hy := size.y * 0.5
 	var rect := Rect2(-hx, -hy, size.x, size.y)
-	if not ability_on:
+	if not ability_on and not strong:
 		draw_rect(rect, Color(C_OFF, 0.05))
 		draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_OFF, 0.3), 1.5, true)
 		draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_OFF, 0.3), 1.5, true)
@@ -117,14 +131,23 @@ func _draw() -> void:
 	var rows: Array[float] = [0.0]
 	if size.y >= 100.0:
 		rows = [-hy * 0.5, 0.0, hy * 0.5]
-	var aoff := fposmod(_t * FLOW * 1.6, ARROW_GAP)
+	var st := strong_active()
+	var agap := ARROW_GAP * (0.5 if st else 1.0)
+	if st:
+		# 강화 표시: 긴 두 변 바깥 6px 끊긴 줄(용암·액체질소 끊긴 링과 같은 말투).
+		var dx := -hx
+		while dx < hx:
+			for sy in [-1.0, 1.0]:
+				draw_line(Vector2(dx, sy * (hy + 6.0)), Vector2(minf(dx + 10.0, hx), sy * (hy + 6.0)), Color(C_SOLAR, 0.65), 2.0, true)
+			dx += 20.0
+	var aoff := fposmod(_t * FLOW * 1.6 * (2.0 if st else 1.0), agap)
 	for r in rows.size():
 		var y: float = rows[r]
-		var ax := -hx + fposmod(aoff + r * ARROW_GAP * 0.5, ARROW_GAP)
+		var ax := -hx + fposmod(aoff + r * agap * 0.5, agap)
 		while ax < hx - 4.0:
 			var u := (ax + hx) / size.x
 			var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
 			var tip := Vector2(ax + 7.0, y)
 			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-12, -8), tip + Vector2(-7, 0), tip + Vector2(-12, 8)]),
-				Color(0.88, 1.0, 0.92, 0.9 * fade))
-			ax += ARROW_GAP
+				Color(C_SOLAR_ARROW if st else Color(0.88, 1.0, 0.92), 0.9 * fade))
+			ax += agap

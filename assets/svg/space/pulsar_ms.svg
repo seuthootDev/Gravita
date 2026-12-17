@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- gravita: millisecond pulsar (T136b, 펄서 강화판), 128x128, 원점=중심, 코어 반경 R=24 (scale 0.75 → 게임 18 = BodyClass.PULSAR body). 원본 실루엣 그대로, 빛줄기가 더 가늘고 날카롭고 밝음 + 바깥 빛줄기 겹 하나 더. 회전은 코드로 -->
+<defs>
+<linearGradient id="beamA" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#E8FFFF" stop-opacity="0"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0.95"/>
+</linearGradient>
+<linearGradient id="beamB" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#E8FFFF" stop-opacity="0"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0.95"/>
+</linearGradient>
+<linearGradient id="haloA" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#7FF6FF" stop-opacity="0"/>
+<stop offset="1" stop-color="#7FF6FF" stop-opacity="0.45"/>
+</linearGradient>
+<linearGradient id="haloB" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#7FF6FF" stop-opacity="0"/>
+<stop offset="1" stop-color="#7FF6FF" stop-opacity="0.45"/>
+</linearGradient>
+<radialGradient id="core" cx="0.42" cy="0.4" r="0.6">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.5" stop-color="#E6FFFF"/>
+<stop offset="1" stop-color="#3FD2FF"/>
+</radialGradient>
+</defs>
+<path d="M56 2 L72 2 L67 40 L61 40 Z" fill="url(#haloA)"/>
+<path d="M56 126 L72 126 L67 88 L61 88 Z" fill="url(#haloB)"/>
+<path d="M61.5 0 L66.5 0 L65.5 40 L62.5 40 Z" fill="url(#beamA)"/>
+<path d="M61.5 128 L66.5 128 L65.5 88 L62.5 88 Z" fill="url(#beamB)"/>
+<circle cx="64" cy="64" r="40" fill="#3FD2FF" fill-opacity="0.1"/>
+<circle cx="64" cy="64" r="34" fill="#3FD2FF" fill-opacity="0.15"/>
+<circle cx="64" cy="64" r="29" fill="#9FF0FF" fill-opacity="0.25"/>
+<circle cx="64" cy="64" r="24" fill="url(#core)" stroke="#FFFFFF" stroke-width="2.5"/>
+<path d="M52 56 A14 14 0 0 1 66 48" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/>
+<ellipse cx="64" cy="64" rx="30" ry="7" fill="none" stroke="#BFFAFF" stroke-opacity="0.75" stroke-width="2"/>
+<ellipse cx="64" cy="64" rx="36" ry="5" fill="none" stroke="#7FF6FF" stroke-opacity="0.45" stroke-width="1.5"/>
+</svg>

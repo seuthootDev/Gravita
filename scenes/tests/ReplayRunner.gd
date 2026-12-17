@@ -188,6 +188,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "boost_bounce", "scene": "T136a_Boost.tscn", "expect": "WIN", "frames": 245},
 	{"name": "boost_ability_off", "scene": "T136a_Boost.tscn", "items": {"Reflector": "ability_off"}, "expect": "WIN", "frames": 270},
 	{"name": "boost_cap", "scene": "T136a_Boost.tscn", "thrust": [0, 60], "expect": "WIN", "frames": 197},
+	# T136b 강화판 B(tools/stage_sim/t136b.py obj, sim35). T23_Pulsar·T74_Belt·T58_Sun 배치에서 원본 → 강화판만 바꿈(노드 이름 그대로).
+	{"name": "ms_pulsar_window", "scene": "T136b_MsPulsar.tscn", "expect": "FAIL(MAP_OUT)", "frames": 394},
+	{"name": "ms_pulsar_launch0", "scene": "T136b_MsPulsar.tscn", "launch_frame": 0, "expect": "FAIL(MAP_OUT)", "frames": 253},
+	{"name": "ms_pulsar_ability_off", "scene": "T136b_MsPulsar.tscn", "items": {"Pulsar": "ability_off"}, "expect": "WIN", "frames": 445},
+	{"name": "solar_tail", "scene": "T136b_Solar.tscn", "expect": "WIN", "frames": 159},
+	{"name": "solar_ability_off", "scene": "T136b_Solar.tscn", "items": {"WindBelt": "ability_off"}, "expect": "WIN", "frames": 183},
+	{"name": "solar_cap", "scene": "T136b_Solar.tscn", "props": {".": {"max_speed": 200.0}}, "expect": "WIN", "frames": 218},
+	{"name": "blue_giant_calm", "scene": "T136b_Giant.tscn", "expect": "FAIL(CORONA)", "frames": 64},
+	{"name": "blue_giant_ability_off", "scene": "T136b_Giant.tscn", "items": {"Sun": "ability_off"}, "expect": "WIN", "frames": 174},
+	{"name": "blue_giant_flare", "scene": "T136b_Giant.tscn", "launch_frame": 160, "expect": "FAIL(CORONA)", "frames": 241},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
 	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.

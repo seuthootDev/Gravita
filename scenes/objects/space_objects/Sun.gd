@@ -28,7 +28,14 @@ var gravity_min_dist: float = BodyClass.SUN["min_dist"]
 var body_radius: float = BodyClass.SUN["body"]
 ## 지금 코로나 반경(px)과 플레어 세기(0~1).
 var corona_radius: float = body_radius + BodyClass.CORONA_CALM
+## 코로나 여유(몸체 바깥, px). 청색 거성(BlueGiant, T136b)이 바꾼다.
+var corona_calm: float = BodyClass.CORONA_CALM
+var corona_flare: float = BodyClass.CORONA_FLARE
 var flare := 0.0
+## 코로나 색(청색 거성이 흰-파랑으로 바꿈).
+var col_corona := C_CORONA
+var col_edge := C_EDGE
+var col_hot := C_HOT
 var _frame := 0
 
 
@@ -39,8 +46,13 @@ func _ready() -> void:
 	var sp := get_node_or_null("Sprite") as Sprite2D
 	if sp:
 		sp.scale = Vector2.ONE * body_radius / SVG_BODY_RADIUS
-	BodyClass.apply_viz(get_node_or_null("GravityViz"), BodyClass.SUN)
+	BodyClass.apply_viz(get_node_or_null("GravityViz"), viz_spec())
 	_update(0)
+
+
+## 영향권 링 표(청색 거성이 덮어씀).
+func viz_spec() -> Dictionary:
+	return BodyClass.SUN
 
 
 static func frames_of(seconds: float) -> int:
@@ -52,15 +64,20 @@ func flare_at(frame: int) -> float:
 	var period := frames_of(flare_period_seconds)
 	if period <= 0:
 		return 0.0
-	var on_f := frames_of(flare_on_seconds)
+	var on_f := flare_on_frames()
 	var k := posmod(frame + frames_of(phase_seconds), period)
 	if k >= on_f:
 		return 0.0
 	return clampf(float(mini(k, on_f - k)) / BodyClass.FLARE_RAMP, 0.0, 1.0)
 
 
+## 플레어 켜짐 길이(프레임). 청색 거성이 덮어쓴다.
+func flare_on_frames() -> int:
+	return frames_of(flare_on_seconds)
+
+
 func corona_radius_at(frame: int) -> float:
-	return body_radius + lerpf(BodyClass.CORONA_CALM, BodyClass.CORONA_FLARE, flare_at(frame))
+	return body_radius + lerpf(corona_calm, corona_flare, flare_at(frame))
 
 
 func sim_tick(t: float) -> void:
@@ -102,12 +119,13 @@ func _draw() -> void:
 	# 얇은 반투명 원을 촘촘히 겹쳐 가장자리로 옅어지는 빛(띠가 보이지 않게 단계를 잘게).
 	for i in 16:
 		var rr := lerpf(r, b, i / 16.0)
-		draw_circle(Vector2.ZERO, rr, Color(C_CORONA, 0.035 + 0.02 * flare))
+		draw_circle(Vector2.ZERO, rr, Color(col_corona, 0.035 + 0.02 * flare))
 	# 바깥 옅은 빛(장식, 판정 밖).
-	draw_arc(Vector2.ZERO, r + 5.0, 0.0, TAU, 96, Color(C_CORONA, 0.1), 6.0, true)
+	draw_arc(Vector2.ZERO, r + 5.0, 0.0, TAU, 96, Color(col_corona, 0.1), 6.0, true)
 	# 경계 링 = 닿으면 실패하는 곳. 플레어 때 주황으로 굵어진다.
-	var edge := C_CORONA.lerp(C_EDGE, flare)
+	var edge := col_corona.lerp(col_edge, flare)
 	draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(edge, 0.7 + 0.25 * flare), 2.0 + 1.5 * flare, true)
+	_draw_extra(r)
 	if flare <= 0.0:
 		return
 	# 플레어 고리: 몸체 표면에서 솟는 큰 반원 호들(발 사이 0.5 rad). 높이는 플레어 세기에 비례, 코로나 안에 머문다.
@@ -120,5 +138,10 @@ func _draw() -> void:
 			var u := k / 16.0
 			var ang := a - foot + 2.0 * foot * u
 			pts.append(Vector2.from_angle(ang) * (b - 2.0 + h * sin(u * PI)))
-		draw_polyline(pts, Color(C_EDGE, 0.25 * flare), 7.0, true)
-		draw_polyline(pts, Color(C_HOT, 0.85 * flare), 2.5, true)
+		draw_polyline(pts, Color(col_edge, 0.25 * flare), 7.0, true)
+		draw_polyline(pts, Color(col_hot, 0.85 * flare), 2.5, true)
+
+
+## 강화판 표시 자리(BlueGiant가 덮어씀). 원본은 없음.
+func _draw_extra(_r: float) -> void:
+	pass

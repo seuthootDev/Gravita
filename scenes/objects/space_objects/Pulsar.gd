@@ -40,10 +40,19 @@ static func frames_of(seconds: float) -> int:
 	return int(round(seconds * 60.0))
 
 
+## 켜짐·꺼짐 길이(프레임). 밀리초 펄서(PulsarMs, T136b)가 덮어쓴다.
+func on_frames() -> int:
+	return frames_of(on_seconds)
+
+
+func off_frames() -> int:
+	return frames_of(off_seconds)
+
+
 ## frame에서 켜져 있는가(시뮬 tools/stage_sim/sim11.py와 같은 식).
 func on_at(frame: int) -> bool:
-	var on_f := frames_of(on_seconds)
-	var period := on_f + frames_of(off_seconds)
+	var on_f := on_frames()
+	var period := on_f + off_frames()
 	if period <= 0:
 		return true
 	return posmod(frame + frames_of(phase_seconds), period) < on_f
@@ -55,7 +64,7 @@ func sim_tick(t: float) -> void:
 
 func _update(frame: int) -> void:
 	is_on = on_at(frame)
-	var k := posmod(frame + frames_of(phase_seconds), maxi(1, frames_of(on_seconds) + frames_of(off_seconds)))
+	var k := posmod(frame + frames_of(phase_seconds), maxi(1, on_frames() + off_frames()))
 	_pulse = 0.5 + 0.5 * sin(k * 0.21) if is_on else 0.0
 	if _sprite:
 		_sprite.rotation = frame * 0.05
@@ -73,6 +82,7 @@ func _draw() -> void:
 	var c: Color = BodyClass.PULSAR["color"]
 	var w: float = BodyClass.PULSAR["width"]
 	var r := gravity_radius
+	_draw_extra(r, c)
 	if is_on and not item_off:
 		# 밝은 실선 + 바깥 반투명 띠(글로우). 맥동은 밝기와 굵기로.
 		# 닫힌 원은 draw_polyline으로 그린다(draw_arc 0~TAU는 시작·끝 반투명 캡이 겹쳐 이음매가 보인다).
@@ -88,3 +98,8 @@ func _draw() -> void:
 		while a < TAU:
 			draw_arc(Vector2.ZERO, r, a, minf(a + dash / r, TAU), 4, Color(c, 0.28), 1.5, true)
 			a += step
+
+
+## 강화판 표시 자리(PulsarMs가 덮어씀). 원본은 없음.
+func _draw_extra(_r: float, _c: Color) -> void:
+	pass

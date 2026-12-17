@@ -54,6 +54,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/lava.svg" id="t136a_lava"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/ln2.svg" id="t136a_ln2"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/reflector_boost.svg" id="t136a_boost"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/pulsar_ms.svg" id="t136b_ms"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/blue_giant.svg" id="t136b_giant"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -319,3 +321,13 @@ texture = ExtResource("t136a_ln2")
 position = Vector2(1100, 430)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("t136a_boost")
+
+[node name="pulsar_ms" type="Sprite2D" parent="."]
+position = Vector2(960, 370)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("t136b_ms")
+
+[node name="blue_giant" type="Sprite2D" parent="."]
+position = Vector2(1030, 370)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t136b_giant")
