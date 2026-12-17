@@ -980,7 +980,7 @@ func game_over(reason: String) -> void:
 
 
 func win() -> void:
-	if finished or not launched or tess_phase != Tess.MAIN2:  # T126a: Goal은 본 맵 2에서만
+	if finished or not launched or tess_phase == Tess.ROOM:  # INBOX 2026-12-17 14:40: Goal은 본 맵 1·2(방 제외)
 		return
 	_mark_finale_end(true)
 	_finish()

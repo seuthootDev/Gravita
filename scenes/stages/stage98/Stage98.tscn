@@ -34,7 +34,7 @@ solution_thrust = PackedInt32Array(70, 108)
 launch_frame = 40
 star_solution_thrust = PackedInt32Array(130, 152)
 star_launch_frame = 40
-tess_solution = {"launch_frame": 18, "thrust": [355, 383]}
+tess_solution = {"launch_frame": 18, "thrust": [359, 387]}
 tess_fuel_seconds = 1.0
 tess_answer = 2
 
@@ -76,7 +76,7 @@ gun_up = true
 target = NodePath("../PlanetM")
 
 [node name="OrangeHole" parent="." instance=ExtResource("hole")]
-position = Vector2(1219.1, 179.5)
+position = Vector2(1229.1, 184.5)
 
 [node name="OrangePlanetL" parent="." instance=ExtResource("ringed")]
 size_class = 2

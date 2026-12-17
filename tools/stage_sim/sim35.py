@@ -1,4 +1,4 @@
-# (INBOX 2026-12-17 13:45) lay['tess'] 선택 키: hole_item = 주황 블랙홀 아이템 배율, goal_on = 본 맵 1에서도 Goal 판정. 없으면 그대로.
+# (INBOX 2026-12-17 13:45) lay['tess'] 선택 키: hole_item = 주황 블랙홀 아이템 배율, goal_on = 본 맵 1 Goal 판정(14:40부터 기본 켬 — 엔진과 같음, lay['G'] 있을 때).
 # T136b sim35 = sim34 + 강화판 B(엔진 PulsarMs · WindBelt strong · BlueGiant). 항목 strong=True:
 #  pulsar = 켜짐·꺼짐 프레임 ÷ MS_DIV(반올림, 위상 그대로) · wind = acc × SOLAR_WIND · sun = 청색 거성(몸체 112, 영향권 476,
 #  세기 1,750만, 코로나 여유 × GIANT_SCALE, 플레어 켜짐 프레임 × GIANT_FLARE). item='ability_off'(또는 전역 ability_on=False)면
@@ -615,7 +615,8 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     if TS:
         for h in TS.get('hole', []):
             b, r, s, md = BH; BB.append((h[0], h[1], b, r, s, md, 12, MULT[TS.get('hole_item')], b*HB + HULL_R))
-        if not TS.get('goal_on'): goal = None; star = None  # INBOX 13:45 조사: goal_on = 본 맵 1 Goal 판정(엔진엔 없음, 건너뛰기 셈)
+        star = None  # 별은 본 맵 2만(엔진 collect_star)
+        if not TS.get('goal_on', True): goal = None  # INBOX 2026-12-17 14:40: 엔진도 본 맵 1 Goal 판정(기본 켬, goal_on=False = 옛 셈)
     for m_ in lay.get('moons', []):  # T128a 공전 달
         b, r, s_, md = MOON[m_['cls']]; BB.append((m_['c'][0], m_['c'][1], b, r, s_, md, 3, 1.0, b*HB + HULL_R))
     SU = lay.get('sun', [])

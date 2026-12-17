@@ -35,7 +35,7 @@ item_launch_frame = 60
 item_solution_items = {
 "Magnetar": "gravity_up"
 }
-tess_solution = {"launch_frame": 60, "thrust": [249, 256]}
+tess_solution = {"launch_frame": 60, "thrust": [236, 243]}
 tess_fuel_seconds = 1.0
 tess_answer = 0
 
@@ -48,7 +48,7 @@ position = Vector2(518.9, 474.6)
 script = ExtResource("4")
 
 [node name="OrangeHole" parent="." instance=ExtResource("hole")]
-position = Vector2(725, 235)
+position = Vector2(725, 285)
 
 [node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
 size_class = 0
