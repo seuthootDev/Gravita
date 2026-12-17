@@ -53,3 +53,6 @@ func close() -> void:
 	var sp := get_node_or_null("Sprite2D") as CanvasItem
 	if sp:
 		sp.modulate = Color(1, 1, 1, 0.25)
+	var echo := get_node_or_null("MoonEcho") as CanvasItem  # 달의 그림자: 본 맵 2에서는 숨김
+	if echo:
+		echo.visible = false

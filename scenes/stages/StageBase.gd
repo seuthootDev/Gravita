@@ -238,6 +238,9 @@ func _setup_tesseract() -> void:
 				add_child(o)
 				_tess_outlines.append(o)
 		_tess_elements[p.index] = pairs
+	# 달의 그림자(사람 2026-12-17): 방 안 달을 주황 블랙홀 둘레에 같은 각도로 비춘다(그림만).
+	for h in get_tree().get_nodes_in_group("orange_hole"):
+		preload("res://scenes/objects/space_objects/MoonEcho.gd").attach(h, tess_room.rect(), self)
 	if GameState.replay_mode:
 		_tess_items = items
 		items = {}
