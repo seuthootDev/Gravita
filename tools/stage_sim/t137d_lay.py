@@ -14,6 +14,7 @@ J3 = dict(p=(558.4, 223.5), cls=0, ab='giant', dir=-158.86, phase=0.0)
 J4 = dict(p=(638.6, 82.3), cls=0, ab='giant', dir=-158.86, phase=0.8)
 FREEZE = dict(kind='freeze', p=(896.2, 545.4), aim=-168.63, reach=198.0, period=240, phase=2.3)
 OH = (1037.5, 282.6)
+AST = [dict(p=(1098.0, 198.0), v=(0.0, 0.0), phase=0.0)]   # 정지 소행성 BlockAsteroid: 본 맵 1 Goal 우회 호 막기(INBOX 14:40 후속, _t104g_ast.py)
 G = (732.4, 174.4)
 REFL = dict(p=(362.2, 456.5), ang=-0.5266, len=120.0)        # 답 ◆: 오렌지 반사판
 PLS = dict(p=(388.6, 637.3), cls=0)                              # 틀린 ●: 오렌지 행성 S (t137d_wr.py)
@@ -32,7 +33,7 @@ def gl(p): return (ROOM_P[0] + p[0], ROOM_P[1] + p[1])
 
 def base(**kw):
     d = dict(ship=SHIP, v0=V0, wb=WB, vmax=VMAX, fuel=FUEL, planets=[dict(LAVA), dict(LN2), dict(J1), dict(J2), dict(J3), dict(J4)],
-             turret=[dict(FREEZE)], moons=[])
+             turret=[dict(FREEZE)], moons=[], ast=[dict(a) for a in AST])
     d.update(kw); return d
 
 

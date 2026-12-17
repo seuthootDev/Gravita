@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_amber.svg" id="4a"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_NaturalSatellite.tscn" id="moon"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Asteroid.tscn" id="ast"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ice.tscn" id="ice"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
@@ -89,6 +90,10 @@ position = Vector2(638.6, 82.3)
 
 [node name="GravityViz" type="Node2D" parent="GiantJet4"]
 script = ExtResource("4")
+
+[node name="BlockAsteroid" parent="." instance=ExtResource("ast")]
+position = Vector2(1098, 198)
+drift_velocity = Vector2(0, 0)
 
 [node name="TurretFreeze" parent="." instance=ExtResource("freeze")]
 position = Vector2(896.2, 545.4)
