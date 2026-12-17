@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T137f Stage 106 — 켜짐을 세 번 받아** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 106 줄, 탐색 = `sim35`). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137f~j(106~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **T137g Stage 107 — 센 바람엔 손을 뗀다** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 107 줄, 탐색 = `sim35`, 106 도구 `t137f_*` 틀). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137g~j(107~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -231,7 +231,7 @@
 - [x] INBOX 2026-12-17 (11:10 강화판 그림 규칙 → PROMPT ④-8 한 줄 + RULES 운영 줄 · 12:55 일정 Stage 120 뒤 STOP → PROGRESS 맨 위 · 해답 영상 BACKLOG 1~120 · 13:00 앞 구간 강화판 계속 섞음(판단에 걸릴 때만) → PLAN "91~ 계획 결정" 9, 코드 변경 없음) — 2026-12-17
 - [x] T136b. 강화판 B — 밀리초 펄서·태양풍 폭풍·청색 거성 🔍 (`PulsarMs` 켜짐·꺼짐 프레임 ÷3·`WindBelt` `strong` 가속 ×2·`BlueGiant` 몸체·영향권·코로나 ×1.4·세기 1,750만·플레어 ×1.5, 능력 무효 = 원본 수준(거성 몸체 크기 그대로), `sim35` eq fails 0, OBJ 9줄 엔진 = 시뮬 첫 시도, SVG 2 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷, 리플레이 1~105 + objects 전부 true, [`docs/tasks/T136b-strong-b.md`](tasks/T136b-strong-b.md)) — 2026-12-17
 - [x] INBOX 2026-12-17 13:15+13:30 테서랙트 본 맵 1부터 아이템 · 아이템 길은 막지 않음 🔍 (HUD 본 맵 1 아이템 바, 본 맵 1 출발 때 건 것은 본 맵 2에서 잠김 `UI_ITEM_LOCKED`, 방 천체 대상 아님, 리플레이 아이템 해법 = 본 맵 2부터 그대로, `WRONGk ITEM` 찍기만, RULES 43·56·61·101 + 새 줄, 리플레이 1~105 + objects true, `docs/tasks/INBOX-tess-items-main1.md`) — 2026-12-17
-- [ ] T137f~j. Stage 106~110
+- [ ] T137f~j. Stage 106~110 — 106 ✔ 2026-12-17(자이언트 제트 빔 사이 출발 창 40% → 밀리초 펄서 곁 밀기 시작(켜짐 수) → 원본 펄서 → 중력건이 센 행성 M → 태양풍 띠 → Goal, 지름길 = 원본 펄서 약화(스펙 밀리초 무효는 바늘뿐), robust 0 below, 회귀 1~105 true)
 - [ ] T138. 110 중간 QA 🔍 (STOP 없음)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
@@ -243,8 +243,9 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-17):** INBOX 13:45 조사 **DONE**(보고만, 배치·기믹·엔진 그대로) — 표 `docs/stages/tesseract-items.md`, 도구 `tools/stage_sim/tess_items.py`(sim35 선택 키 `tess.hole_item`·`tess.goal_on`, 없으면 예전과 같음). ② 틀린 포인트 WIN = 13칸 모두 0. ① 건너뛰기(본 맵 1 Goal을 켤 때만) = 8칸, **84는 아이템 없이도**(L 0·24f) → 본 맵 1 Goal 안 켬, 사람 결정 대기.
-- **다음:** T137f Stage 106 — 켜짐을 세 번 받아(PLAN 101~110 표, 스펙 4절 106 줄, `sim35`). 테서랙트가 아니면 13:45 표와 무관.
+- **이번(2026-12-17):** T137f Stage 106 **DONE** — `docs/stages/stage106.md`. 기본 L 48 `[88,98]` · 별 L 49 `[82,102]` · 아이템(원본 펄서 약화) L 48 `[88,93]`, 엔진 = 시뮬 프레임 같음, robust 전부 ≥ 7f, 1~105 회귀 true.
+- **다음:** T137g Stage 107 — 센 바람엔 손을 뗀다(스펙 4절 107, 지름길 = 블랙홀 약화 — 방치 WIN 먼저 확인). 106 도구 틀: `t137f_g.py`(방치 = 격자 N=0 열, 빠름) → `t137f_loc.py`(위상·자리 국소 탐색, `ST=2,2,1`로 창 재기) → `t137f_sol.py`(`FULLL=1` = L 0~239 전부로 창) → `t137e_se.py` → `t137f_star.py` → `t137f_ev.py` → `t137f_scene.py`.
+- **106 교훈:** 밀리초 펄서·행성 스침을 가깝게 두면 L·A 띠 1~3f 바늘 → 펄서 ≥ 80px·행성 ≥ 120px. 스펙 지름길이 바늘만 만들면 다른 대상·아이템으로(방치 WIN 금지).
 - **일정:** 2026-12-17 12:55 INBOX — Stage 120 마감 바퀴 끝에 `loop/STOP`. 106~110 → T138 110 QA → 111~120.
 - **씬 만들 때 꼭:** `max_speed = 600.0`, 아이콘, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS` 줄 확인(110 → 엔딩), 피날레 시뮬은 `GR`을 지우고 Goal 반경 기본값으로. 새 한글·화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py` → CSV·글꼴은 MCP `reimport` 뒤 아무 `write_text`(스캔)로 `.translation` 다시 생김.
 - **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`.
@@ -270,6 +271,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T137f] Stage 106 태양풍 강화가 판단에 약하게 걸림(원본 바람 120이어도 좋은 승리 80% 남음, 띠 없음이면 48%)·지름길이 스펙(밀리초 펄서 무효 = 바늘뿐)과 달리 원본 펄서 약화·출발 창 40%(기준 딱) — 130 뒤 품질 점검 때 볼 것
 - [T137e] Stage 105 피날레 진입의 약 2%는 깔때기 안 서리 속에서 멈춰 끝나지 않음(시뮬 3000f에도 비행 중, 사람은 R 재시작) · 급유선 뺌(스펙 기믹 6 → 5) · 별 A0 6f(기준 딱) — 130 뒤 품질 점검 때 볼 것
 - [T137d] Stage 104 액체질소는 스펙 자리(본 맵 1 길, "반사판이 서리 밖으로 꺾음")가 아니라 본 맵 2 꺾인 길 위(서리 감속이 Goal로 휘는 데 필요) · 방 "들어가는 때"는 ◆ 띠만 옮김(판단으로 안 셈) · 별 L 6f(기준에 딱) — 130 뒤 품질 점검 때 볼 것
 - [T137c] Stage 103 붉은 요정이 급유가 아니라 중력으로만 판단에 걸림(요정 무효 = 이긴 칸 그대로)·지름길(봉인탄 무효)은 창을 안 넓히고 이른 밀기 칸만 +15% — 130 뒤 품질 점검 때 볼 것
