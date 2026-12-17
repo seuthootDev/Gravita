@@ -870,6 +870,8 @@ func disarm_item(path: String) -> void:
 ## 아이템을 걸 수 있는 노드인가: 중력원 또는 item_target(가스 구름, T42). 종류별 규칙은 GameState.item_fits.
 func _is_item_target(path: String) -> bool:
 	var n := get_node_or_null(path)
+	if n != null and tess_room != null and tess_room.is_ancestor_of(n):
+		return false  # 테서랙트 방 안 천체: 방에는 준비 단계가 없다(INBOX 2026-12-17)
 	return n != null and (n.is_in_group(Gravity.GROUP) or n.is_in_group(ITEM_TARGET_GROUP))
 
 

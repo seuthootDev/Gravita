@@ -342,7 +342,7 @@ func _build_items() -> void:
 	_items_on = true
 	# T42: 가스 구름(item_target 그룹)도 능력 무효 대상이다.
 	for n in get_tree().get_nodes_in_group(Gravity.GROUP) + get_tree().get_nodes_in_group(_stage.ITEM_TARGET_GROUP):
-		if n is Node2D and _stage.is_ancestor_of(n):
+		if n is Node2D and _stage.is_ancestor_of(n) and _stage._is_item_target(str(_stage.get_path_to(n))):
 			_targets.append(n)
 	_targets.sort_custom(func(a: Node2D, b: Node2D) -> bool:
 		return a.global_position.x < b.global_position.x or (a.global_position.x == b.global_position.x and a.global_position.y < b.global_position.y))
