@@ -754,7 +754,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | T96p | 45 | 바람 띠 3개 정도 일직선 + 급유로 빠르게 들어가기 |
 
 ### T96q–T96x. 10~45 피날레 사람 리뷰 고치기 (2026-12-11 INBOX, 사람 리뷰 — T105보다 먼저, 순서대로)
-- **공통(지금 피날레 기준 그대로):** 퍼즐 그대로 · 새 WIN 0 · 새 끝없음 0 · 입력 없이 Goal ≥ 90% · 엔진 = 시뮬(진입 하네스) · 리플레이 1~60 + objects · 스크린샷 자체 리뷰. 결과는 `docs/stages/stage<n>.md`에 "T96? 피날레 다시" 절로. 피날레 무대만 바꾸므로 difficulty.md는 맵 크기·기믹 수가 바뀔 때만 그 칸을 고친다. 2번 실패하면 ③-9(그 스테이지만 건너뛰고 다음으로).
+- **공통(지금 피날레 기준 그대로):** 퍼즐 그대로 · 새 WIN 0(아이템 없는 표만 — 2026-12-17 INBOX: 아이템 표 새 WIN은 막지 않음) · 새 끝없음 0 · 입력 없이 Goal ≥ 90% · 엔진 = 시뮬(진입 하네스) · 리플레이 1~60 + objects · 스크린샷 자체 리뷰. 결과는 `docs/stages/stage<n>.md`에 "T96? 피날레 다시" 절로. 피날레 무대만 바꾸므로 difficulty.md는 맵 크기·기믹 수가 바뀔 때만 그 칸을 고친다. 2번 실패하면 ③-9(그 스테이지만 건너뛰고 다음으로).
 
 | 태스크 | 스테이지 | 사람 리뷰 → 할 일 |
 |---|---|---|
@@ -893,7 +893,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 - T117b와 같은 방식: `SLOT_COUNT` 90, 단원 16 "주황 블랙홀"·17 "격자 너머"(스펙 0절 시작안)·`UNIT_SHAPES`, 엔딩 = Stage 90 뒤, Stage 80 클리어 → 선택 화면(81이 "준비 중"인 동안은 단원 15 페이지 — 사람 2026-12-13 `goto_stage_select` 규칙, T125에서 확인). `UNIT_REWARDS` stage80 = 무효 1·약화 1·제거 1(81~85 지름길용, 스펙 0절). **수용:** 리플레이 1~80 그대로, FlowRunner ok=true, 새 페이지 스크린샷.
 
 ### T126a. 테서랙트 엔진 (주황 블랙홀 + 방 + 오렌지 요소) 🔍
-- 스펙 1·2·5절대로: 한 씬 두 층(방 = 본 맵 바깥 먼 좌표 `TesseractRoom`, `StageBase.tess_phase` MAIN1/ROOM/MAIN2), `BlackHole_Orange`(블랙홀 등급, 링 보라, 코어 = 방 진입, MAIN2에서 닫힘), 방 진입 = 고정 자리·속도(프레임 이어짐), 포인트 셋 → 오렌지 요소(원본 기믹 + `orange_veil` 외형) + MAIN2 준비 단계·`frame` 0·연료 다시 가득, 아이템은 MAIN2에서만, 본 맵 1 준비에서 후보 셋 윤곽 + 기호, HUD 층 표시. 리플레이 `tess_solution` + 기존 해법, ReplayRunner `tess_point` 확인 + `<id> WRONGk` 줄. 새 SVG = 추천안 적용 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨"으로. 실패 문구 코드 하나 늘면 ARCHITECTURE 표에. **수용:** 테스트 씬(맞는 포인트 WIN · 틀린 포인트 둘 본 맵 해법 실패) 리플레이, 리플레이 1~80 + objects 그대로, 세 층 스크린샷.
+- 스펙 1·2·5절대로: 한 씬 두 층(방 = 본 맵 바깥 먼 좌표 `TesseractRoom`, `StageBase.tess_phase` MAIN1/ROOM/MAIN2), `BlackHole_Orange`(블랙홀 등급, 링 보라, 코어 = 방 진입, MAIN2에서 닫힘), 방 진입 = 고정 자리·속도(프레임 이어짐), 포인트 셋 → 오렌지 요소(원본 기믹 + `orange_veil` 외형) + MAIN2 준비 단계·`frame` 0·연료 다시 가득, 아이템은 MAIN2에서만(→ 2026-12-17 INBOX: 본 맵 1·2 준비 단계, ARCHITECTURE 테서랙트 줄), 본 맵 1 준비에서 후보 셋 윤곽 + 기호, HUD 층 표시. 리플레이 `tess_solution` + 기존 해법, ReplayRunner `tess_point` 확인 + `<id> WRONGk` 줄. 새 SVG = 추천안 적용 + ASSETS "사람 선택 대기(나중에)", GIMMICKS "구현됨"으로. 실패 문구 코드 하나 늘면 ARCHITECTURE 표에. **수용:** 테스트 씬(맞는 포인트 WIN · 틀린 포인트 둘 본 맵 해법 실패) 리플레이, 리플레이 1~80 + objects 그대로, 세 층 스크린샷.
 
 ### T126b. 테서랙트 시뮬
 - `sim32` = sim31 + 여러 Goal(포인트 번호 출력) + 주황 블랙홀 코어 = 방 진입(한 run = 본 맵 1 + 방, 결과 16 `POINT` / 방 없으면 17 `CORE` — 15는 이미 `LASER`, T126b). 방 없는 배치는 sim31과 비트까지 같음(`t126.py eq`), 테스트 씬 엔진과 결과·프레임·포인트 일치. 틀린 포인트 격자 도구(본 맵 2 L 한 주기 × A × N + 저장 아이템 설정 → WIN 0 확인). ARCHITECTURE 시뮬 줄. **수용:** eq·일치 표 통과, 테스트 씬 틀린 포인트 격자 WIN 0.

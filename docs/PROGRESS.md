@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T137f Stage 106 — 켜짐을 세 번 받아** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 106 줄, 탐색 = `sim35`). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137f~j(106~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **INBOX 2026-12-17 13:45 — 기존 테서랙트 칸(81~90·94·98·104) 본 맵 1부터 아이템 새 해답 조사(보고만, `docs/stages/tesseract-items.md`)**, 그 뒤 **T137f Stage 106 — 켜짐을 세 번 받아** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 106 줄, 탐색 = `sim35`). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137f~j(106~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -230,6 +230,7 @@
 - [x] T137a~e. Stage 101~105 (태스크 하나 = 스테이지 하나, **T137e 마감 바퀴 끝 `loop/STOP`**) — 101 ✔ 2026-12-17(2차: 화염·용암 문, 레이저 aim 2° 창 38%, 지름길 = 레이저 무효) · 102 ✔ 2026-12-17(펄서 꺼짐 출발 창 35% → 화염·액체질소 김 문 → 폭풍 색 → 웜홀 → 고리 행성 L, 우회 0, 지름길 = 펄서 중력 제거, robust 0 below) · 103 ✔ 2026-12-17(가속 반사판 두 장 → M → 은하수 길 → FRB → 요정, 봉인탄이 밀기 자리 가로지름, 창 40%, 우회 0, 지름길 = 봉인탄 무효, robust 0 below) · 104 ✔ 2026-12-17(테서랙트: 정면 빙결탄 맞는/안 맞는 출발 두 덩이 → 용암 곁 짧게 밀기(안 밀면 녹음) → 제트 → 주황 블랙홀 창 38%, 방 달 하나 ◆ 가운데 띠, 본 맵 2 반사판 → 제트 둘 사이 창 35% → 액체질소 → Goal, 틀린 ●·▲ 아이템 전부 0, robust 0 below) · 105 ✔ 2026-12-17(단원 20 마무리 + 피날레, 1728×756: 태양 플레어 창 26% → 용암·액체질소 김 문 밀기 → 가속 반사판 → 마그네타 바깥 → 피날레 깔때기(가속 반사판 벽 사이를 튕기며 위로, 진입 92~94% Goal, 판 하나 원본 71~79%), 급유선 뺌(캡슐 +25%라 판단 안 됨), 지름길 = 마그네타 무효, 단원 보상 stage105 넣음, robust 0 below, 회귀 1~105 true)
 - [x] INBOX 2026-12-17 (11:10 강화판 그림 규칙 → PROMPT ④-8 한 줄 + RULES 운영 줄 · 12:55 일정 Stage 120 뒤 STOP → PROGRESS 맨 위 · 해답 영상 BACKLOG 1~120 · 13:00 앞 구간 강화판 계속 섞음(판단에 걸릴 때만) → PLAN "91~ 계획 결정" 9, 코드 변경 없음) — 2026-12-17
 - [x] T136b. 강화판 B — 밀리초 펄서·태양풍 폭풍·청색 거성 🔍 (`PulsarMs` 켜짐·꺼짐 프레임 ÷3·`WindBelt` `strong` 가속 ×2·`BlueGiant` 몸체·영향권·코로나 ×1.4·세기 1,750만·플레어 ×1.5, 능력 무효 = 원본 수준(거성 몸체 크기 그대로), `sim35` eq fails 0, OBJ 9줄 엔진 = 시뮬 첫 시도, SVG 2 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷, 리플레이 1~105 + objects 전부 true, [`docs/tasks/T136b-strong-b.md`](tasks/T136b-strong-b.md)) — 2026-12-17
+- [x] INBOX 2026-12-17 13:15+13:30 테서랙트 본 맵 1부터 아이템 · 아이템 길은 막지 않음 🔍 (HUD 본 맵 1 아이템 바, 본 맵 1 출발 때 건 것은 본 맵 2에서 잠김 `UI_ITEM_LOCKED`, 방 천체 대상 아님, 리플레이 아이템 해법 = 본 맵 2부터 그대로, `WRONGk ITEM` 찍기만, RULES 43·56·61·101 + 새 줄, 리플레이 1~105 + objects true, `docs/tasks/INBOX-tess-items-main1.md`) — 2026-12-17
 - [ ] T137f~j. Stage 106~110
 - [ ] T138. 110 중간 QA 🔍 (STOP 없음)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
@@ -242,16 +243,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-17):** T136b 강화판 B **DONE** — 밀리초 펄서(`Pulsar_Ms`)·태양풍 폭풍(`WindBelt_Solar` = `WindBelt` `strong`)·청색 거성(`BlueGiant`). 수치·무효 규칙은 ARCHITECTURE "강화판 B" 줄, 결과는 `docs/tasks/T136b-strong-b.md`.
-- **다음:** T137f Stage 106(스펙 4절: 자이언트 제트 박자 출발 → 밀리초 펄서 곁 밀기 시작 = 켜짐 수 → 중력건 → 행성 M → 태양풍 띠, **원본 펄서를 같은 화면에**(스펙 1절), 지름길 = 밀리초 펄서 능력 무효). 탐색은 **`sim35`**(`pulsar`·`wind`·`sun` 항목 `strong=True`).
+- **이번(2026-12-17):** INBOX 13:15+13:30 **DONE** — 테서랙트 칸도 본 맵 1 준비 단계에 아이템(규칙은 ARCHITECTURE 테서랙트 줄 "아이템(INBOX 2026-12-17)"). 본 맵 1 출발 때 건 것 = `StageBase._tess_locked`(본 맵 2에서 못 풂). 리플레이(`replay_mode`)만 아이템을 본 맵 2부터 — 저장 아이템 해법 그대로.
+- **다음:** INBOX 13:45 조사(보고만, 배치·기믹 변경 금지). 81~90·94·98·104마다 본 맵 1에 7종 × 본 맵 1 대상 하나씩(방 천체 제외, 주황 블랙홀 포함) 시뮬 격자 → ① 건너뛰기(코어 없이 Goal — 지금 sim32는 tess가 있으면 Goal을 끔, 본 맵 1 Goal 판정 켜는 옵션 필요할 수 있음) ② 틀린 포인트 WIN(본 맵 1 아이템이 본 맵 2에도 남음 — 그 아이템을 켠 채 본 맵 2 격자) ③ 그 밖. 표 `docs/stages/tesseract-items.md` + 스테이지 문서 한 줄(있을 때만). 그다음 T137f Stage 106.
+- **주의(엔진) — 건너뛰기:** 지금 Goal 판정은 MAIN2만(`StageBase` `_on_goal_area_entered`) → 본 맵 1 길이 Goal에 닿아도 WIN 아님, 즉 엔진에선 건너뛰기가 불가능. 13:45 조사에서 **아이템 없는 본 맵 1 격자 Goal = 0**(13칸 모두)이면 본 맵 1 Goal을 켜는 게 추천(사람 의도 "건너뛰기도 재미", 아이템 없는 정석 그대로). 0이 아닌 칸이 있으면 켜지 말고 사람 결정 대기에. 본 맵 1 연료 1.5배 = `tess_fuel_seconds` × 1.5.
 - **일정:** 2026-12-17 12:55 INBOX — Stage 120 마감 바퀴 끝에 `loop/STOP`. 106~110 → T138 110 QA → 111~120.
-- **배운 것(T136b):** ① 밀리초 펄서 위상은 프레임 그대로(÷3 안 함) — 스테이지 `phase_seconds`는 빨라진 박자 기준으로 고름. ② 바람 띠 강화판은 무효에도 **안 꺼짐**(원본 120) — 지름길이 "바람 끄기"가 아님. ③ 거성 무효는 코로나·영향권만 태양 크기, 몸체 112 그대로. ④ OBJ 이름 `giant_*`는 T80 자이언트 제트가 이미 씀 → 거성은 `blue_giant_*`.
-- **씬 만들 때 꼭:** `max_speed = 600.0`, 아이콘, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS` 줄 확인(110 → 엔딩), 피날레 시뮬은 `GR`을 지우고 Goal 반경 기본값으로. 테스트·스테이지 글자에 새 한글이 들어가면 `tools/fonts/subset.py`(C 글꼴 검사).
-- **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`(안 주면 글꼴 검사가 cp949 인코딩 에러로 실패).
-- **C13:** 용암 × 화염·용암, 액체질소 × 얼음·액체질소 영역 겹침 = 실패. 화염 × 액체질소(김)는 허용. 강화판 B는 대상 없음.
+- **씬 만들 때 꼭:** `max_speed = 600.0`, 아이콘, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS` 줄 확인(110 → 엔딩), 피날레 시뮬은 `GR`을 지우고 Goal 반경 기본값으로. 새 한글·화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py` → CSV·글꼴은 MCP `reimport` 뒤 아무 `write_text`(스캔)로 `.translation` 다시 생김.
+- **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`.
 - **SVG 다시 import:** 디스크 내용이 import 때와 같으면 `write_text`해도 `.ctex`가 안 바뀜 — 한 바이트 바꿔 `write_text`.
-- **difficulty.md:** 139줄(C2 150) — T138 때 101~110 튀는 목록을 더하면 1~60 줄처럼 줄일 것.
-- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(약 30칸 4분 — 1~30·31~62·63~92·93~끝), 오브젝트만 = `_tmp/rr_obj.tscn`(only_stage objects), 진열 = `_tmp/showcase_b*.tscn`(커밋 안 함).
+- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(약 25칸 4분 — 넘기면 `timeout`이 끊고 남은 godot가 다음 줄을 NO DONE으로 만듦, 다시 돌리면 됨), 오브젝트만 = `_tmp/rr_obj.tscn`, 아이템 잠금 확인 = `_tmp/tess_lock.tscn`(커밋 안 함).
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절). 해답 영상 96~120.
 - **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지. FlowRunner 약 6~7분.
 - **주의(T133):** 게임 실행·정지 뒤 에디터가 열린 씬·`.translation`을 디스크에 다시 쓸 수 있음 — 바퀴 시작·마감 때 `git status`에 안 고친 파일이 있으면 되돌린다.

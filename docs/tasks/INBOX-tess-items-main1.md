@@ -18,11 +18,12 @@
 - **검증 방법:** `checks.sh` · 헤드리스 리플레이 81~90·94·98·104(기본·별·아이템·`WRONGk`) + 1~105 전부 · FlowRunner · 게임 실행해 테서랙트 칸 본 맵 1 아이템 바 스크린샷 + 잠긴 아이템 안내.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- 스크린샷: (마감 때)
+- 스크린샷: ![](../screenshots/INBOX-tess-items-main1.png)
 - 검토한 대안 → 추천안 → 이유: 위 "접근 방법" (가)(나)(다) → (다) 잠금 → 본 맵 1 효과를 쓴 아이템이 클리어 때 반드시 소모되고, 플레이어는 본 맵 2에서 덧붙이기만 하면 되어 규칙이 한 줄로 읽힘.
 
 ## 구현 결과 (마감 시 작성)
-- **만든 것·바꾼 것:**
-- **스크린샷:**
-- **DoD:**
-- **알려진 한계·BACKLOG로 보낸 것:**
+- **만든 것·바꾼 것:** `StageBase` — `arm_item`·`arm_ship_item` 본 맵 1 허용(방 거절), `_tess_locked`·`is_item_locked`(본 맵 2 풀기·바꾸기 거절), `_is_item_target`가 방 안 천체 거절, `_apply_ship_items` 본 맵 1 탱크 = `tess_fuel_seconds`, 리플레이만 맡아 두기. `HUD` — 본 맵 1 바(스테이지 `ready` 뒤 `_build_items_main1`), 본 맵 2에서 대상·ItemMark 새로, 잠김 안내 `tr("UI_ITEM_LOCKED")`(CSV 13언어 + 글꼴 서브셋). `ReplayRunner` — `WRONGk ITEM` 찍기만.
+- **확인:** `_tmp/tess_lock.tscn`(헤드리스, Stage 81): 본 맵 1 대상 = Planet·OrangeHole·레이저 둘(방 행성 빠짐), 연료 1.50초, 행성에 약화 걸고 출발 → 본 맵 2에서 `locked=true`, 풀기·바꾸기 거절, 대상 = OrangePlanet·Planet·레이저 둘(주황 블랙홀 빠짐). 리플레이 1~105 + objects 전부 true(`wrong_fails` 포함). FlowRunner 85(테서랙트) 클리어 PASS.
+- **스크린샷:** `docs/screenshots/INBOX-tess-items-main1.png` — Stage 81 본 맵 1 준비 단계: 층 표시 "본 맵 › 테서랙트 › 본 맵" 첫 칸 켜짐, 아이템 바(5종 + SHIP 2종), FUEL 1.50초. 바가 레이저 포대 하나를 가리지만 준비 단계 HUD는 결함 아님(⑥).
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓ · 회귀 ✓
+- **알려진 한계·BACKLOG로 보낸 것:** Goal 판정은 본 맵 2만이라 아이템 "건너뛰기"(코어 없이 Goal)는 엔진에서 WIN이 안 됨 → 13:45 조사가 아이템 없는 본 맵 1 Goal 0을 확인하면 켜기 추천(HANDOFF). 잠김 아이템은 본 맵 2 바에서 겉모습이 다른 아이템과 같음(누르면 안내만).
