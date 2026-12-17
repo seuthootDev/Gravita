@@ -358,6 +358,7 @@ func _start_main2(k: int) -> void:
 ## 오렌지 요소 외형: 원본 그림 + 주황 modulate + 빛 줄 격자 테(orange_veil). 물리는 원본 그대로.
 func _orangeify(el: Node2D) -> void:
 	el.modulate = Color(1.0, 0.72, 0.42)
+	_orange_fields(el)
 	if el.get("a_path") != null:
 		return  # 웜홀 연결 점선(T127e): 색만
 	var veil := Sprite2D.new()
@@ -372,6 +373,20 @@ func _orangeify(el: Node2D) -> void:
 	veil.scale = Vector2.ONE * (rad + 10.0) / 56.0
 	veil.z_index = 1
 	el.add_child(veil)
+
+
+## 오렌지 요소의 중력장 링(dash_color가 있는 자식)을 주황 점선으로(사람 2026-12-17). 요소 modulate(1, 0.72, 0.42)를 곱한 뒤
+## TessOutline 주황(1, 0.66, 0.30)이 되도록 나눠 둔다. 알파·반경·굵기는 등급 그대로.
+func _orange_fields(n: Node) -> void:
+	for c in n.get_children():
+		if c.get("dash_color") is Color:
+			var a: float = (c.get("dash_color") as Color).a
+			var tc := Color(1.0, 0.66 / 0.72, 0.30 / 0.42)
+			c.set_meta("tess_field", tc)
+			c.set("dash_color", Color(tc, a))
+			if c is CanvasItem:
+				(c as CanvasItem).queue_redraw()
+		_orange_fields(c)
 
 
 ## 층 카메라: 작은 맵 = 우주선 카메라 limit, 큰 맵 = StageCamera 범위. 방에서는 Goal 화살표를 숨긴다(보이기만).

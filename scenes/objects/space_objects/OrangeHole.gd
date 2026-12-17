@@ -1,10 +1,12 @@
 extends Node2D
 
-## 주황 블랙홀(T126a, 테서랙트 입구). 중력·영향권 링 = 블랙홀 등급 그대로(등급 = 고정 물리, 링 색 = 중력 세기 → 보라).
+## 주황 블랙홀(T126a, 테서랙트 입구). 중력·영향권 링 = 블랙홀 등급 반경·굵기, 색은 주황(테서랙트, 사람 2026-12-17).
 ## 몸체만 주황. KillZone이 없다: 코어 판정은 StageBase가 기하로 한다(core_hits → 방 진입, 실패 아님).
 ## 본 맵 2(MAIN2)에서 close(): 중력 그룹에서 빠지고 흐린 고리로 남는다.
 
 const GROUP := "orange_hole"
+## 테서랙트 중력장 링 색(TessOutline.C와 같은 주황).
+const TESS_FIELD := Color(1.0, 0.66, 0.30)
 
 var gravity_strength: float = BodyClass.BLACK_HOLE["strength"]
 var gravity_radius: float = BodyClass.BLACK_HOLE["radius"]
@@ -18,6 +20,12 @@ func _ready() -> void:
 	add_to_group(Gravity.GROUP)
 	add_to_group(GROUP)
 	BodyClass.apply_viz(get_node_or_null("GravityViz"), BodyClass.BLACK_HOLE)
+	# 테서랙트 중력장 링 = 주황 점선(사람 2026-12-17). 반경·굵기는 블랙홀 등급 그대로, 색만.
+	var viz := get_node_or_null("GravityViz")
+	if viz:
+		var c: Color = BodyClass.BLACK_HOLE["color"]
+		viz.set("dash_color", Color(TESS_FIELD, c.a))
+		viz.queue_redraw()
 
 
 func is_orange_hole() -> bool:

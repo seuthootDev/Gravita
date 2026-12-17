@@ -213,6 +213,9 @@ static func apply_viz(viz: Node, spec: Dictionary) -> void:
 		return
 	viz.set("radius", spec["radius"])
 	viz.set("dash_color", spec["color"])
+	# 테서랙트 오렌지 요소(StageBase._orange_fields)가 표시한 링은 다시 그려도 주황 유지(알파만 등급).
+	if viz.has_meta("tess_field"):
+		viz.set("dash_color", Color(viz.get_meta("tess_field"), (spec["color"] as Color).a))
 	viz.set("width", spec["width"])
 	if viz is CanvasItem:
 		(viz as CanvasItem).queue_redraw()
