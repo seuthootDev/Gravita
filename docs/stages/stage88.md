@@ -25,6 +25,7 @@
 - **solution_thrust:** `[150, 183]`, `launch_frame` 150 — 폭풍이 걷힌 동안 떠나 바로 33프레임 → 자기장이 아래로 꺾어 Goal. WIN 309.
 - **별(544,364):** `star_solution_thrust` `[150, 190]` — 같은 출발에서 더 길게(40) → 자기장 위쪽을 넓게 돌아 별. WIN 309.
 - **방치:** 본 맵 1 방치 = 코어 → 방 방치 = 맵 밖(엔진 IDLE FAIL MAP_OUT).
+- **아이템 다른 해법(본 맵 1 아이템, INBOX 2026-12-17 13:45 조사, 고치지 않음):** 방치 코어 늘림: 설치탄 포대 무효·보호막 (건너뛰기 없음). 틀린 포인트 WIN 0. 표 = `docs/stages/tesseract-items.md`.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
 - 스크린샷: **[대표: 본 맵 1 준비 — 폭풍 켜짐(노란 호) · 주황 블랙홀 · ● 자기장 윤곽 · ◆ 행성 S · ▲ 반사판 · 별 · Goal](../screenshots/T128c-stage88.png)** · [본 맵 1 비행: 폭풍 걷힘(점선 자리)](../screenshots/T128c-stage88-main1.png) · [방: 행성 S + 달 M · 포인트 셋](../screenshots/T128c-stage88-room.png) · [본 맵 2 준비: 폭풍 켜짐 · 오렌지 자기장 M](../screenshots/T128c-stage88-main2-prep.png) · [본 맵 2 비행 1.0초: 폭풍 걷힌 자리를 지남](../screenshots/T128c-stage88-main2.png) · [2.1초: 자기장이 아래로 꺾음](../screenshots/T128c-stage88-main2b.png). 테두리·헤일로·겹침·글자 잘림 없음(본 맵 2 준비의 아이템 바가 Goal을 가리는 것은 사람 결정상 결함 아님).
