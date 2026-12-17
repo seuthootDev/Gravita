@@ -68,7 +68,7 @@
 | 얼음(서리) 행성 | 액체질소 행성 ✅ T136a 구현(1절) | 감속이 2배, 영역도 넓음 | 흰-연청색, 흘러내리는 하얀 냉기 안개 | ![planets_frost](gimmicks/planets_frost.png) → ![planets_ln2](gimmicks/planets_ln2.png) |
 | 태양 | 청색 거성 ✅ T136b 구현(1절) | **크기·범위·열을 강화**: 몸체·영향권·코로나가 커지고 플레어가 길어짐. 세기는 시작안 1,750만(태양 1,600만) — 몸체가 커서 최대 당김은 블랙홀보다 훨씬 약하게 유지 | 흰색에서 파란색, 더 큰 코로나 | ![space_sun](gimmicks/space_sun.png) → ![space_blue_giant](gimmicks/space_blue_giant.png) |
 | 블랙홀 | 초대질량 블랙홀 | **세기를 강화**: 시작안 2,700만(블랙홀 1,800만의 1.5배 = 중력 강화 아이템 배율), 영향권 확대, 도는 강착원반 링은 위험(틈으로 통과). 최대 당김은 게임에서 가장 셈 | 더 크고 주황빛 강착원반 | ![space_blackhole](gimmicks/space_blackhole.png) → (아직) |
-| 펄서 | 밀리초 펄서 ✅ T136b 구현(1절) | 켜짐·꺼짐 박자가 훨씬 빠름(÷3) | 더 날카롭고 밝은 빛줄기 | ![space_pulsar](gimmicks/space_pulsar.png) → ![space_pulsar_ms](gimmicks/space_pulsar_ms.png) |
+| 펄서 | 밀리초 펄서 ✅ T136b 구현(1절) | 켜짐·꺼짐 박자가 훨씬 빠름(÷3) | 빛줄기 4줄기(X자) + 회전 잔상 호 + 흰→자홍 색(2026-12-17 다시 그림) | ![space_pulsar](gimmicks/space_pulsar.png) → ![space_pulsar_ms](gimmicks/space_pulsar_ms.png) |
 | 소행성 | 혜성 | 몸통 외에 꼬리도 위험 | 푸른 꼬리 | ![space_asteroid_a](gimmicks/space_asteroid_a.png) → (아직) |
 | 가스 구름 | 암흑 성운 | 더 크고, 천천히 떠다님 | 거의 검은 보라색, 가장자리만 희미하게 빛남 | ![space_gas_cloud](gimmicks/space_gas_cloud.png) → (아직) |
 | 플라즈마 폭풍 | 플라즈마 허리케인 | 더 크고, 주변에 회전 영역 | 나선 팔이 더 많고 진한 분홍 | ![space_plasma_storm](gimmicks/space_plasma_storm.png) → (아직) |

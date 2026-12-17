@@ -4,7 +4,9 @@ extends "res://scenes/objects/space_objects/Pulsar.gd"
 ## 세기·영향권·코어는 펄서와 같다. 능력 무효 아이템(is_ability_object)이 걸리면 원본 박자(÷3 없음)와 원본 그림.
 ## 시뮬 sim35 `pulsar` 항목 strong=True와 같은 식.
 
-const C_MS := Color(0.75, 0.95, 1.0)
+const C_MS := Color(1.0, 0.45, 0.88)  # 자홍(2026-12-17 INBOX 15:35 그림과 같은 색)
+const TEX_MS := preload("res://assets/svg/space/pulsar_ms.svg")
+const TEX_BASE := preload("res://assets/svg/space/pulsar.svg")
 
 var ability_on := true:
 	set(value):
@@ -51,8 +53,8 @@ func _draw_extra(r: float, _c: Color) -> void:
 		draw_arc(Vector2.ZERO, r + 6.0, a0, a0 + TAU / 32.0, 6, Color(C_MS, 0.65 if is_on else 0.3), 2.0, true)
 
 
-## 능력 무효면 흰-청록 빛줄기 그림을 원본 펄서 색 쪽으로 내린다(그림만).
+## 능력 무효면 원본 펄서 그림으로 바꾼다(그림만).
 func _tint() -> void:
 	var sp := get_node_or_null("Sprite2D") as Sprite2D
 	if sp:
-		sp.self_modulate = Color(1, 1, 1) if ability_on else Color(0.62, 0.72, 1.0)
+		sp.texture = TEX_MS if ability_on else TEX_BASE

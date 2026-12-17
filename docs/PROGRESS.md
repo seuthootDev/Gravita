@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **INBOX 14:40 후속 — Stage 104 아이템 없는 본 맵 1 Goal 길 0** (8,375칸 = 밀기 N 정확히 20 띠 등, 주황 블랙홀을 돌아 Goal로 돌아오는 궤도 — 후보·실패한 시도 `docs/stages/tesseract-items.md` 14:40 절, 검사 `STEP=1 python tools/stage_sim/tess_goal.py 104`, 마감 = 리플레이·robust). 그 전에 INBOX 미처리(15:35 밀리초 펄서 그림 · 15:50 자기꼬리 행성)가 먼저다. 그 뒤 **T137g Stage 107 — 센 바람엔 손을 뗀다** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 107 줄, 탐색 = `sim35`, 106 도구 `t137f_*` 틀). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137g~j(107~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **INBOX 14:40 후속 — Stage 104 아이템 없는 본 맵 1 Goal 길 0** (8,375칸 = 밀기 N 정확히 20 띠 등, 주황 블랙홀을 돌아 Goal로 돌아오는 궤도 — 후보·실패한 시도 `docs/stages/tesseract-items.md` 14:40 절, 검사 `STEP=1 python tools/stage_sim/tess_goal.py 104`, 마감 = 리플레이·robust). 그 전에 INBOX 미처리 15:50 자기꼬리 행성(문서만: GIMMICKS 1·3절·PLAN 문구)이 먼저다. 그 뒤 **T137g Stage 107 — 센 바람엔 손을 뗀다** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 107 줄, 탐색 = `sim35`, 106 도구 `t137f_*` 틀). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137g~j(107~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -245,8 +245,8 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-17):** INBOX 14:40 처리 — 테서랙트 Goal은 본 맵 1에서도 WIN(`StageBase.win()` 방만 거절, 별은 본 맵 2만), sim35 `tess.goal_on` 기본 켬. 84·98 주황 블랙홀을 옮겨 아이템 없는 본 맵 1 Goal 길 0, 리플레이 1~106 true, robust 84·98 0 below.
-- **다음:** Stage 104 같은 고침(INBOX 미처리 15:35·15:50이 먼저). 13:45 조사(걸음 3)가 1f 띠를 놓쳤다 — 테서랙트 검사는 반드시 `tess_goal.py` 걸음 1(칸당 10~30초).
+- **이번(2026-12-17):** INBOX 15:35 처리 — 밀리초 펄서 그림 다시 그림(4줄기 X·잔상 호·흰→자홍), 능력 무효 = 원본 `pulsar.svg` 텍스처. objects_ok=true. (그 전 바퀴: INBOX 14:40 — 84·98 본 맵 1 Goal 길 0, 리플레이 1~106 true.)
+- **다음:** INBOX 미처리 15:50(자기꼬리 행성, 문서만) → Stage 104 같은 고침. 13:45 조사(걸음 3)가 1f 띠를 놓쳤다 — 테서랙트 검사는 반드시 `tess_goal.py` 걸음 1(칸당 10~30초).
 - **104 단서:** Goal ±20 옮김은 띠만 옮겨 감. 주황 블랙홀 (1087.5,252.6)·(1090,250) = 0·방치 실패 유지·창 그대로지만 본 맵 1 N 띠 8 → 5~6f(robust 경계), y + 5면 방치 코어 100 절벽 · (1112.5,252.6) = 띠 8~10f·창 44 → 60%. 옮기면 `tess_solution` 방 밀기를 새 코어 frame(sim `fr` − 1)으로, `t137d_lay.OH`도. 도구 `_tgoh.py 104 <걸음> "[(x,y)…]"`(끝에 `only` = 0·방치 실패만 찍음).
 - **이어서:** T137g Stage 107 — 106 도구 틀: `t137f_g.py` → `t137f_loc.py` → `t137f_sol.py` → `t137e_se.py` → `t137f_star.py` → `t137f_ev.py` → `t137f_scene.py`. 테서랙트 칸(108)은 `tess_goal.py` 0도 수용 기준.
 - **일정:** 2026-12-17 12:55 INBOX — Stage 120 마감 바퀴 끝에 `loop/STOP`. 106~110 → T138 110 QA → 111~120.
