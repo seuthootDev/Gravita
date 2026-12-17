@@ -80,10 +80,14 @@ func _ready() -> void:
 		_build_prep()
 		_stage.stage_launched.connect(_on_launched)
 		var sid := str(_stage.get("stage_id"))
-		# T126a: 테서랙트 스테이지는 본 맵 2 준비 단계에서만 아이템 바(HUD _ready는 스테이지 _ready보다 먼저라 자식으로 본다).
+		# INBOX 2026-12-17: 테서랙트 스테이지도 본 맵 1 준비 단계부터 아이템 바(본 맵 2 준비 단계에 다시 만든다).
+		# HUD _ready는 스테이지 _ready보다 먼저라, 테서랙트는 오렌지 요소가 트리에서 빠진 뒤(스테이지 ready)에 모은다.
 		var tess: bool = _stage.has_method("has_tesseract") and _stage.has_tesseract()
-		if _stage.has_method("arm_item") and not tess and (GameState.has_any_item() or not GameState.armed_items(sid).is_empty()):
-			_build_items()
+		if _stage.has_method("arm_item") and (GameState.has_any_item() or not GameState.armed_items(sid).is_empty()):
+			if tess:
+				_stage.ready.connect(_build_items_main1, CONNECT_ONE_SHOT)
+			else:
+				_build_items()
 	if _stage and _stage.has_method("has_tesseract") and _stage.has_tesseract():
 		_build_layer_row()
 		_stage.tess_phase_changed.connect(_on_tess_phase)
@@ -251,6 +255,12 @@ func _show_layer(ph: int) -> void:
 		_layer_labels[i].add_theme_font_size_override("font_size", 15 if on else 13)
 
 
+## 테서랙트 본 맵 1 아이템 바(force_point로 바로 본 맵 2가 됐으면 _on_tess_phase가 이미 만들었다).
+func _build_items_main1() -> void:
+	if int(_stage.tess_phase) == 0 and _prep != null and not _items_on:
+		_build_items()
+
+
 ## 층이 바뀜: 방이면 표시만, 본 맵 2면 준비 단계를 다시 만든다(출발 버튼 + 아이템 바 + 큰 맵 둘러보기 안내).
 func _on_tess_phase(ph: int) -> void:
 	_show_layer(ph)
@@ -260,6 +270,14 @@ func _on_tess_phase(ph: int) -> void:
 		_prep.free()
 		_prep = null
 	_build_prep()
+	# 본 맵 1 대상·표시를 버리고 새로 모은다(닫힌 주황 블랙홀은 빠지고 오렌지 요소가 들어온다).
+	for n in _marks:
+		if is_instance_valid(n) and is_instance_valid(_marks[n]):
+			_marks[n].queue_free()
+	_marks = {}
+	_targets.clear()
+	_item_buttons = {}
+	_item_panels.clear()
 	var sid := str(_stage.get("stage_id"))
 	if GameState.has_any_item() or not GameState.armed_items(sid).is_empty():
 		_build_items()
@@ -463,7 +481,9 @@ func _on_item_key(item: String) -> void:
 	if GameState.is_ship_item(item):
 		# T56: 우주선 아이템은 고르기 없이 바로 걸고 푼다.
 		_selected = ""
-		if _stage.has_ship_item(item):
+		if _is_locked(GameState.ship_key(item)):
+			_hint_override = tr("UI_ITEM_LOCKED")
+		elif _stage.has_ship_item(item):
 			_stage.disarm_ship_item(item)
 		elif not _stage.arm_ship_item(item):
 			_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[item].name
@@ -489,7 +509,9 @@ func _apply(n: Node2D) -> void:
 	var path := str(_stage.get_path_to(n))
 	var cur: String = _stage.items.get(path, "")
 	_hint_override = ""
-	if _selected == "" or cur == _selected:
+	if _is_locked(path):
+		_hint_override = tr("UI_ITEM_LOCKED")
+	elif _selected == "" or cur == _selected:
 		if cur != "":
 			_stage.disarm_item(path)
 		else:
@@ -561,7 +583,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_hint_override = ""
 		_refresh_items()
 	elif (k.keycode == KEY_BACKSPACE or k.keycode == KEY_DELETE) and _cursor >= 0:
-		_stage.disarm_item(str(_stage.get_path_to(_targets[_cursor])))
+		var dp := str(_stage.get_path_to(_targets[_cursor]))
+		_hint_override = tr("UI_ITEM_LOCKED") if _is_locked(dp) else ""
+		_stage.disarm_item(dp)
 		_refresh_items()
 	elif k.keycode == KEY_ESCAPE and _selected != "":
 		_selected = ""
@@ -570,6 +594,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+## 본 맵 1에서 출발할 때 걸려 있던 아이템(본 맵 2에서 풀기·바꾸기 불가).
+func _is_locked(path: String) -> bool:
+	return _stage.has_method("is_item_locked") and _stage.is_item_locked(path)
 
 
 ## 버튼 글자·모양, 안내 문구, 천체 표시를 현재 상태로 맞춘다(_process에서도 부른다: R 직후 StageBase가 건 아이템을 늦게 읽는다).

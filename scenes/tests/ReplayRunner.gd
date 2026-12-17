@@ -328,7 +328,7 @@ func _ready() -> void:
 			var ib := await _run(entry.path, false, item_test, item_items)
 			_all_win = _all_win and ia.win and ib.win
 			_deterministic = _deterministic and ia.frames == ib.frames and ia.win == ib.win
-		# T126a 테서랙트: 답이 아닌 포인트(force_point = k)로 본 맵 2 해법(기본·별·아이템)이 모두 실패해야 한다(`<id> WRONGk`).
+		# T126a 테서랙트: 답이 아닌 포인트(force_point = k)로 본 맵 2 해법(기본·별)이 모두 실패해야 한다(`<id> WRONGk`, ITEM 줄은 찍기만).
 		if a.tess_n > 0:
 			for k in a.tess_n:
 				if k == a.tess_answer:
@@ -344,7 +344,9 @@ func _ready() -> void:
 					tt["force_point"] = k
 					var w := await _run(entry.path, false, tt, item_items if tt.has("items") else {})
 					print(_fmt(id, w).replace("[REPLAY] %s " % id, "[REPLAY] %s WRONG%d%s " % [id, k, pair[0]]))
-					_wrong_fails = _wrong_fails and not w.win
+					# INBOX 2026-12-17: 아이템을 쓰면 틀린 포인트로 이겨도 된다 — 실패를 요구하는 건 아이템 없는 기본·별뿐.
+					if pair[0] != " ITEM":
+						_wrong_fails = _wrong_fails and not w.win
 		if star_sol.is_empty():
 			_all_star = _all_star and a.star and b.star
 			continue

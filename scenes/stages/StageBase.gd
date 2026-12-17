@@ -174,7 +174,9 @@ var tess_phase := Tess.MAIN2
 var tess_point := -1
 var _tess_elements := {}  # 포인트 번호 -> [[요소 노드, 원래 부모], …] (T127e: 노드 여럿)
 var _tess_outlines: Array = []
-var _tess_items := {}  # 본 맵 1·방 동안 맡아 둔 건 아이템(본 맵 2 준비 단계에 돌려줌)
+var _tess_items := {}  # 리플레이만: 본 맵 1·방 동안 맡아 둔 건 아이템(본 맵 2 준비 단계에 돌려줌)
+## INBOX 2026-12-17: 본 맵 1 출발 때 걸려 있던 아이템(경로 -> id). 본 맵 2에서 풀거나 바꿀 수 없다(본 맵 1에서 쓴 것은 클리어 때 소모).
+var _tess_locked := {}
 var _ship_start_pos := Vector2.ZERO
 var _ship_start_rot := 0.0
 
@@ -219,7 +221,8 @@ func _ready() -> void:
 
 # --- 테서랙트(T126a) ---------------------------------------------------------
 
-## 본 맵 1 준비: 오렌지 요소를 트리에서 빼고(그룹·물리 없음) 자리에 윤곽만, 탱크 1 연료, 본 맵 1 입력, 건 아이템은 맡아 둔다.
+## 본 맵 1 준비: 오렌지 요소를 트리에서 빼고(그룹·물리 없음) 자리에 윤곽만, 탱크 1 연료, 본 맵 1 입력.
+## 아이템(INBOX 2026-12-17): 사람 플레이는 본 맵 1부터 건다. 리플레이는 저장 해법대로 본 맵 2부터(맡아 둠).
 func _setup_tesseract() -> void:
 	tess_phase = Tess.MAIN1
 	for p in tess_room.points():
@@ -235,11 +238,11 @@ func _setup_tesseract() -> void:
 				add_child(o)
 				_tess_outlines.append(o)
 		_tess_elements[p.index] = pairs
-	_tess_items = items
-	items = {}
-	_rebuild_item_mult()
-	_apply_ship_items()
-	ship.set_fuel(tess_fuel_seconds)
+	if GameState.replay_mode:
+		_tess_items = items
+		items = {}
+		_rebuild_item_mult()
+	_apply_ship_items()  # 본 맵 1 탱크 = tess_fuel_seconds(연료 1.5배도 그 기준)
 	if GameState.replay_mode:
 		input = ThrustInput.replay(PackedInt32Array(tess_solution.get("thrust", [])), int(tess_solution.get("launch_frame", 0)))
 
@@ -337,8 +340,9 @@ func _start_main2(k: int) -> void:
 	ship.hold()
 	ship.show_lock(0, 0)
 	ship.show_freeze(0, 0)
-	items = _tess_items
-	_tess_items = {}
+	if GameState.replay_mode:
+		items = _tess_items
+		_tess_items = {}
 	_rebuild_item_mult()
 	_apply_ship_items()
 	_heat_on = has_heat_planet()
@@ -790,6 +794,8 @@ func launch() -> void:
 	_frb_prev = ship.global_position
 	if tess_room == null or tess_phase == Tess.MAIN1:  # T126a: 본 맵 2 출발은 같은 시도
 		GameState.record_launch(stage_id)
+	if tess_room != null and tess_phase == Tess.MAIN1:
+		_tess_locked = items.duplicate()
 	ship.release()
 	peak_speed = ship.velocity.length()
 	_shield_areas = []
@@ -812,7 +818,7 @@ func launch() -> void:
 
 ## 준비 단계에서 중력원(path = 루트 기준 노드 경로)에 아이템을 건다. 출발 뒤·개수 부족·중력원 아님이면 false.
 func arm_item(path: String, item: String) -> bool:
-	if tess_phase != Tess.MAIN2:  # T126a: 아이템은 본 맵 2 준비 단계에서만
+	if tess_phase == Tess.ROOM or is_item_locked(path):  # 방에는 준비 단계가 없다(INBOX 2026-12-17: 본 맵 1·2 준비 단계)
 		return false
 	if launched or finished or not _is_item_target(path) or not GameState.item_fits(item, get_node(path)):
 		return false
@@ -825,11 +831,13 @@ func arm_item(path: String, item: String) -> bool:
 
 ## 준비 단계에서 우주선 아이템(T56: 연료 1.5배·보호막)을 걸거나 푼다. 종류마다 하나, 천체 아이템과 함께 쓸 수 있다.
 func arm_ship_item(item: String) -> bool:
-	if tess_phase != Tess.MAIN2:
+	if tess_phase == Tess.ROOM:
 		return false
 	if launched or finished or not GameState.is_ship_item(item):
 		return false
 	var key := GameState.ship_key(item)
+	if is_item_locked(key):
+		return false
 	if not GameState.arm_item(stage_id, key, item):
 		return false
 	items[key] = item
@@ -845,8 +853,13 @@ func has_ship_item(item: String) -> bool:
 	return items.has(GameState.ship_key(item))
 
 
+## 본 맵 1에서 출발할 때 걸려 있던 아이템인가(본 맵 2에서 풀기·바꾸기 불가, INBOX 2026-12-17).
+func is_item_locked(path: String) -> bool:
+	return tess_phase == Tess.MAIN2 and _tess_locked.has(path)
+
+
 func disarm_item(path: String) -> void:
-	if launched or finished:
+	if launched or finished or is_item_locked(path):
 		return
 	GameState.disarm_item(stage_id, path)
 	items.erase(path)
@@ -881,7 +894,8 @@ func _rebuild_item_mult() -> void:
 
 ## 우주선 아이템을 반영한다(준비 단계에서만 바뀐다): 연료 탱크와 보호막 상태.
 func _apply_ship_items() -> void:
-	ship.set_fuel(fuel_seconds * (FUEL_BOOST if has_ship_item("fuel_boost") else 1.0))
+	var base := tess_fuel_seconds if tess_room != null and tess_phase == Tess.MAIN1 else fuel_seconds
+	ship.set_fuel(base * (FUEL_BOOST if has_ship_item("fuel_boost") else 1.0))
 	shield_state = Shield.READY if has_ship_item("shield") else Shield.NONE
 	ship.show_shield(shield_state, frame, shield_break_frame)
 
