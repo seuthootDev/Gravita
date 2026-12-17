@@ -275,6 +275,28 @@ func _ready() -> void:
 	apply_theme()
 	load_progress()
 	UiKit.apply_locale_fonts()
+	_quiet_window()
+
+
+## 조용한 창(사람 2026-12-17, 영화 보는 동안): `loop/QUIET_WINDOW` 파일이 있고 에디터에서 실행한 게임이면
+## 게임 창을 화면 밖에 두고 포커스를 뺏지 않으며 소리를 끈다. 그림은 계속 그려져 MCP 게임 스크린샷은 그대로 된다.
+## 배포판(에디터 아님)에는 영향 없음. 끄려면 파일을 지운다.
+func _quiet_window() -> void:
+	if not OS.is_debug_build() or not FileAccess.file_exists("res://loop/QUIET_WINDOW"):
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	AudioServer.set_bus_mute(0, true)
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)
+	# 에디터가 창 자리를 정한 뒤에 옮긴다(몇 프레임 동안 다시 맞춤).
+	# 모든 화면의 오른쪽 끝 너머(음수 큰 값은 Windows가 막음).
+	var right := 0
+	for sc in DisplayServer.get_screen_count():
+		var r := DisplayServer.screen_get_usable_rect(sc)
+		right = maxi(right, r.end.x)
+	for i in 10:
+		DisplayServer.window_set_position(Vector2i(right + 200, 0))
+		await get_tree().process_frame
 
 
 ## 언어가 바뀌면 한중일 글꼴 순서를 그 언어 먼저로(UiKit, INBOX 2026-12-14 글꼴).
