@@ -48,7 +48,7 @@ position = Vector2(518.9, 474.6)
 script = ExtResource("4")
 
 [node name="OrangeHole" parent="." instance=ExtResource("hole")]
-position = Vector2(725, 285)
+position = Vector2(745, 290)
 
 [node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
 size_class = 0

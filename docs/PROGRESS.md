@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T137g Stage 107 — 센 바람엔 손을 뗀다** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 107 줄, 탐색 = `sim35`, 106 도구 `t137f_*` 틀). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137g~j(107~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **INBOX 14:40 후속 — Stage 104 아이템 없는 본 맵 1 Goal 길 0** (8,375칸 = 밀기 N 정확히 20 띠 등, 주황 블랙홀을 돌아 Goal로 돌아오는 궤도 — 후보·실패한 시도 `docs/stages/tesseract-items.md` 14:40 절, 검사 `STEP=1 python tools/stage_sim/tess_goal.py 104`, 마감 = 리플레이·robust). 그 전에 INBOX 미처리(15:35 밀리초 펄서 그림 · 15:50 자기꼬리 행성)가 먼저다. 그 뒤 **T137g Stage 107 — 센 바람엔 손을 뗀다** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 107 줄, 탐색 = `sim35`, 106 도구 `t137f_*` 틀). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137g~j(107~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -231,6 +231,8 @@
 - [x] INBOX 2026-12-17 (11:10 강화판 그림 규칙 → PROMPT ④-8 한 줄 + RULES 운영 줄 · 12:55 일정 Stage 120 뒤 STOP → PROGRESS 맨 위 · 해답 영상 BACKLOG 1~120 · 13:00 앞 구간 강화판 계속 섞음(판단에 걸릴 때만) → PLAN "91~ 계획 결정" 9, 코드 변경 없음) — 2026-12-17
 - [x] T136b. 강화판 B — 밀리초 펄서·태양풍 폭풍·청색 거성 🔍 (`PulsarMs` 켜짐·꺼짐 프레임 ÷3·`WindBelt` `strong` 가속 ×2·`BlueGiant` 몸체·영향권·코로나 ×1.4·세기 1,750만·플레어 ×1.5, 능력 무효 = 원본 수준(거성 몸체 크기 그대로), `sim35` eq fails 0, OBJ 9줄 엔진 = 시뮬 첫 시도, SVG 2 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷, 리플레이 1~105 + objects 전부 true, [`docs/tasks/T136b-strong-b.md`](tasks/T136b-strong-b.md)) — 2026-12-17
 - [x] INBOX 2026-12-17 13:15+13:30 테서랙트 본 맵 1부터 아이템 · 아이템 길은 막지 않음 🔍 (HUD 본 맵 1 아이템 바, 본 맵 1 출발 때 건 것은 본 맵 2에서 잠김 `UI_ITEM_LOCKED`, 방 천체 대상 아님, 리플레이 아이템 해법 = 본 맵 2부터 그대로, `WRONGk ITEM` 찍기만, RULES 43·56·61·101 + 새 줄, 리플레이 1~105 + objects true, `docs/tasks/INBOX-tess-items-main1.md`) — 2026-12-17
+- [x] INBOX 2026-12-17 14:40 테서랙트 본 맵 1 Goal 켬 (엔진 `win()` 방만 거절 · sim35 `goal_on` 기본 · `tess_goal.py` 걸음 1 수용 기준 · 84 주황 블랙홀 (745,290) · 98 (1229.1,184.5) · 104 남음 → 다음 태스크 · 리플레이 1~106 true) — 2026-12-17
+- [ ] INBOX 14:40 후속 — Stage 104 본 맵 1 Goal 길 0
 - [ ] T137f~j. Stage 106~110 — 106 ✔ 2026-12-17(자이언트 제트 빔 사이 출발 창 40% → 밀리초 펄서 곁 밀기 시작(켜짐 수) → 원본 펄서 → 중력건이 센 행성 M → 태양풍 띠 → Goal, 지름길 = 원본 펄서 약화(스펙 밀리초 무효는 바늘뿐), robust 0 below, 회귀 1~105 true)
 - [ ] T138. 110 중간 QA 🔍 (STOP 없음)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
@@ -243,20 +245,19 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-17):** T137f Stage 106 **DONE** — `docs/stages/stage106.md`. 기본 L 48 `[88,98]` · 별 L 49 `[82,102]` · 아이템(원본 펄서 약화) L 48 `[88,93]`, 엔진 = 시뮬 프레임 같음, robust 전부 ≥ 7f, 1~105 회귀 true.
-- **다음:** T137g Stage 107 — 센 바람엔 손을 뗀다(스펙 4절 107, 지름길 = 블랙홀 약화 — 방치 WIN 먼저 확인). 106 도구 틀: `t137f_g.py`(방치 = 격자 N=0 열, 빠름) → `t137f_loc.py`(위상·자리 국소 탐색, `ST=2,2,1`로 창 재기) → `t137f_sol.py`(`FULLL=1` = L 0~239 전부로 창) → `t137e_se.py` → `t137f_star.py` → `t137f_ev.py` → `t137f_scene.py`.
-- **106 교훈:** 밀리초 펄서·행성 스침을 가깝게 두면 L·A 띠 1~3f 바늘 → 펄서 ≥ 80px·행성 ≥ 120px. 스펙 지름길이 바늘만 만들면 다른 대상·아이템으로(방치 WIN 금지).
+- **이번(2026-12-17):** INBOX 14:40 처리 — 테서랙트 Goal은 본 맵 1에서도 WIN(`StageBase.win()` 방만 거절, 별은 본 맵 2만), sim35 `tess.goal_on` 기본 켬. 84·98 주황 블랙홀을 옮겨 아이템 없는 본 맵 1 Goal 길 0, 리플레이 1~106 true, robust 84·98 0 below.
+- **다음:** Stage 104 같은 고침(INBOX 미처리 15:35·15:50이 먼저). 13:45 조사(걸음 3)가 1f 띠를 놓쳤다 — 테서랙트 검사는 반드시 `tess_goal.py` 걸음 1(칸당 10~30초).
+- **104 단서:** Goal ±20 옮김은 띠만 옮겨 감. 주황 블랙홀 (1087.5,252.6)·(1090,250) = 0·방치 실패 유지·창 그대로지만 본 맵 1 N 띠 8 → 5~6f(robust 경계), y + 5면 방치 코어 100 절벽 · (1112.5,252.6) = 띠 8~10f·창 44 → 60%. 옮기면 `tess_solution` 방 밀기를 새 코어 frame(sim `fr` − 1)으로, `t137d_lay.OH`도. 도구 `_tgoh.py 104 <걸음> "[(x,y)…]"`(끝에 `only` = 0·방치 실패만 찍음).
+- **이어서:** T137g Stage 107 — 106 도구 틀: `t137f_g.py` → `t137f_loc.py` → `t137f_sol.py` → `t137e_se.py` → `t137f_star.py` → `t137f_ev.py` → `t137f_scene.py`. 테서랙트 칸(108)은 `tess_goal.py` 0도 수용 기준.
 - **일정:** 2026-12-17 12:55 INBOX — Stage 120 마감 바퀴 끝에 `loop/STOP`. 106~110 → T138 110 QA → 111~120.
-- **씬 만들 때 꼭:** `max_speed = 600.0`, 아이콘, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS` 줄 확인(110 → 엔딩), 피날레 시뮬은 `GR`을 지우고 Goal 반경 기본값으로. 새 한글·화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py` → CSV·글꼴은 MCP `reimport` 뒤 아무 `write_text`(스캔)로 `.translation` 다시 생김.
-- **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`.
-- **SVG 다시 import:** 디스크 내용이 import 때와 같으면 `write_text`해도 `.ctex`가 안 바뀜 — 한 바이트 바꿔 `write_text`.
-- **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(약 25칸 4분 — 넘기면 `timeout`이 끊고 남은 godot가 다음 줄을 NO DONE으로 만듦, 다시 돌리면 됨), 오브젝트만 = `_tmp/rr_obj.tscn`, 아이템 잠금 확인 = `_tmp/tess_lock.tscn`(커밋 안 함).
-- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치 — 없으면 pck만(RELEASE 4절). 해답 영상 96~120.
-- **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지. FlowRunner 약 6~7분.
-- **주의(T133):** 게임 실행·정지 뒤 에디터가 열린 씬·`.translation`을 디스크에 다시 쓸 수 있음 — 바퀴 시작·마감 때 `git status`에 안 고친 파일이 있으면 되돌린다.
+- **씬 만들 때 꼭:** `max_speed = 600.0`, 아이콘, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS` 줄 확인(110 → 엔딩), 피날레 시뮬은 `GR`을 지우고 Goal 반경 기본값으로. 새 화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py`.
+- **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. SVG 다시 import: 한 바이트 바꿔 `write_text`.
+- **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(25칸 약 4분, 커밋 안 함). 오브젝트만 = `_tmp/rr_obj.tscn`.
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120.
+- **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지.
+- **주의(T133):** 게임 실행·정지 뒤 에디터가 열린 씬·`.translation`을 디스크에 다시 쓸 수 있음 — 바퀴 시작·마감 때 `git status`에 안 고친 파일이 있으면 되돌린다. 에디터 로그의 `pulsar_ms.svg`·`blue_giant.svg`·`corona_calm` 에러는 옛 줄(이번 변경과 무관).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
-- [INBOX 13:45] 본 맵 1에서도 Goal 판정을 켤까(아이템 "건너뛰기"가 재미) — (가) 그대로 본 맵 2만(지금, 추천: Stage 84는 아이템 없이도 본 맵 1 길이 Goal을 지나 테서랙트 없이 깨짐) (나) 켜고 84 본 맵 1 Goal·길 손보기 (다) 칸마다 켜기(84 제외). 막힌 태스크 없음 — `docs/stages/tesseract-items.md`
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
