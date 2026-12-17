@@ -21,7 +21,17 @@
 - **검증 방법:** checks PASS, `t136b.py eq` fails 0, `t136b.py obj` = ReplayRunner OBJ(결과·프레임), objects 전부 true, 리플레이 1~105 true(원본 코드 경로를 리팩터했으므로). 스크린샷: 원본과 강화판을 나란히 둔 진열 씬.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (마감 때)
+- 스크린샷(임시 진열 씬 `_tmp/showcase_b0/b1.tscn` + `showcase_b.gd`, 커밋 안 함): `docs/screenshots/T136b-strong-b.png`(왼쪽 원본 → 가운데 강화판 → 오른쪽 능력 무효 강화판, 위 펄서 · 아래 바람 띠) · `T136b-strong-b-giant.png`(태양 → 청색 거성 → 무효, 플레어 중).
+- 밀리초 펄서: 원본 실루엣 + 흰 가는 빛줄기·청록 겹 → 원본 옆에서 "더 날카롭고 밝음"이 읽힘. 빛줄기 회전 3배(박자 3배와 같은 말투). 영향권 링 바깥 끊긴 링 = 강화 표시(용암과 같음). 대안(빛줄기 색만 바꿈)은 작은 크기에서 원본과 안 갈림. 두 번째 프레임에서 원본은 켜짐·밀리초는 꺼짐 — 박자 차이가 한 화면에 보임.
+- 태양풍 폭풍: 대안 A 띠 색을 주황으로 바꿈 → 바람 띠라는 정체(보라 띠 + 초록 울타리)가 흐려짐 / **B 띠는 그대로, 화살만 금빛·간격 ½·흐름 ×2 + 긴 변 바깥 끊긴 금 줄(적용)** → "같은 바람, 더 셈"이 읽힘. 무효면 원본 띠 그림 그대로(바람 120).
+- 청색 거성: 흰-파랑 몸체가 태양보다 1.4배, 코로나·영향권 링도 큼. 코로나 바깥 끊긴 링 = 강화 표시. 무효(오른쪽)는 영향권 링·코로나만 태양 크기로 줄고 몸체는 그대로(스펙 표 "크기는 그대로 — 코로나만 줄어듦"). 코로나 빛이 검은 배경에서 약간 회청으로 보임 — 테두리·헤일로 결함은 없고 흰-파랑 별로 읽혀 그대로 둠.
+- 결함 확인: 테두리·헤일로 없음, 글자 없음, 겹침 없음.
 
 ## 구현 결과 (마감 시 작성)
-- (마감 때)
+- **만든 것·바꾼 것:** 설계대로. `BodyClass` 강화판 B 표(`MS_PULSAR_DIV`·`SOLAR_WIND`·`GIANT_SCALE`·`GIANT_FLARE`·`BLUE_GIANT`), `PulsarMs.gd`·`BlueGiant.gd`, `WindBelt` `strong`, 원본 리팩터(`Pulsar`·`Sun`, 동작 같음), 프리팹 3, SVG 2, `sim35.py`·`t136b.py`, 테스트 씬 3 + OBJ 9줄, `AssetPreview` 2, 글꼴 서브셋(테스트 씬 제목 "청색" 글자), GIMMICKS PNG 3.
+- **엔진 = 시뮬(헤드리스 OBJ, 첫 시도 일치):** ms_pulsar_window MAP_OUT 394(원본 펄서 WIN 445) · ms_pulsar_launch0 MAP_OUT 253(원본 336) · ms_pulsar_ability_off WIN 445(= 원본) · solar_tail WIN 159(원본 183) · solar_ability_off WIN 183(= 원본 띠, 원본 띠 무효는 267) · solar_cap(상한 200) WIN 218 · blue_giant_calm CORONA 64(태양 WIN 174) · blue_giant_ability_off WIN 174(= 태양) · blue_giant_flare CORONA 241(태양 257).
+- **sim35 = sim34:** `t136b.py eq 0 20` 79배치 32,808 run fails 0.
+- **리플레이 1~105 + objects:** 헤드리스 전부 DONE, false 0개(1~30·31~62·63~92·93~105).
+- **스크린샷:** [`T136b-strong-b.png`](../screenshots/T136b-strong-b.png) · [`T136b-strong-b-giant.png`](../screenshots/T136b-strong-b-giant.png)
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 ✓
+- **알려진 한계:** 원형 바람(금성) 강화판은 안 만듦(원형 바람은 스테이지에서 뺐음, PLAN T74 절). 설치탄 `Payload` 바람 띠에 `strong`을 켜도 동작은 하지만 시뮬 `dep` 항목에는 strong 없음(쓰려면 sim에 더할 것). 밀리초 펄서 위상은 프레임 그대로라 스테이지는 `phase_seconds`를 ÷3 박자 기준으로 고른다. 편집기 로그의 `BlueGiant.gd corona_calm` 컴파일 에러·SVG 로드 실패는 파일을 디스크에 먼저 쓴 순서 탓(import·재로드 뒤 실행 정상).
