@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **INBOX 14:40 후속 — Stage 104 아이템 없는 본 맵 1 Goal 길 0** (8,375칸 = 밀기 N 정확히 20 띠 등, 주황 블랙홀을 돌아 Goal로 돌아오는 궤도 — 후보·실패한 시도 `docs/stages/tesseract-items.md` 14:40 절, 검사 `STEP=1 python tools/stage_sim/tess_goal.py 104`, 마감 = 리플레이·robust). 그 뒤 **T137g Stage 107 — 센 바람엔 손을 뗀다** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 107 줄, 탐색 = `sim35`, 106 도구 `t137f_*` 틀). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137g~j(107~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **T137g Stage 107 — 센 바람엔 손을 뗀다** (PLAN "101~110 구간 태스크 표", 스펙 `docs/superpowers/specs/2026-12-16-stage101-110-ideas.md` 4절 107 줄, 탐색 = `sim35`, 106 도구 `t137f_*` 틀). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — 순서는 PLAN 그대로(T137g~j(107~110) → T138 110 중간 QA → 111~120 아이디어 문서·칸 늘리기·강화판 오브젝트 → Stage 111~120). **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -232,7 +232,7 @@
 - [x] T136b. 강화판 B — 밀리초 펄서·태양풍 폭풍·청색 거성 🔍 (`PulsarMs` 켜짐·꺼짐 프레임 ÷3·`WindBelt` `strong` 가속 ×2·`BlueGiant` 몸체·영향권·코로나 ×1.4·세기 1,750만·플레어 ×1.5, 능력 무효 = 원본 수준(거성 몸체 크기 그대로), `sim35` eq fails 0, OBJ 9줄 엔진 = 시뮬 첫 시도, SVG 2 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷, 리플레이 1~105 + objects 전부 true, [`docs/tasks/T136b-strong-b.md`](tasks/T136b-strong-b.md)) — 2026-12-17
 - [x] INBOX 2026-12-17 13:15+13:30 테서랙트 본 맵 1부터 아이템 · 아이템 길은 막지 않음 🔍 (HUD 본 맵 1 아이템 바, 본 맵 1 출발 때 건 것은 본 맵 2에서 잠김 `UI_ITEM_LOCKED`, 방 천체 대상 아님, 리플레이 아이템 해법 = 본 맵 2부터 그대로, `WRONGk ITEM` 찍기만, RULES 43·56·61·101 + 새 줄, 리플레이 1~105 + objects true, `docs/tasks/INBOX-tess-items-main1.md`) — 2026-12-17
 - [x] INBOX 2026-12-17 14:40 테서랙트 본 맵 1 Goal 켬 (엔진 `win()` 방만 거절 · sim35 `goal_on` 기본 · `tess_goal.py` 걸음 1 수용 기준 · 84 주황 블랙홀 (745,290) · 98 (1229.1,184.5) · 104 남음 → 다음 태스크 · 리플레이 1~106 true) — 2026-12-17
-- [ ] INBOX 14:40 후속 — Stage 104 본 맵 1 Goal 길 0
+- [x] INBOX 14:40 후속 — Stage 104 본 맵 1 Goal 길 0 (8,375 → 0: 정지 소행성 `BlockAsteroid` (1098,198)이 주황 블랙홀 오른쪽 위 호를 막음, 본 맵 1·2 창·틀린 ●▲·해법 frame 그대로, 리플레이 WIN 238/242, robust 0 below) — 2026-12-17
 - [ ] T137f~j. Stage 106~110 — 106 ✔ 2026-12-17(자이언트 제트 빔 사이 출발 창 40% → 밀리초 펄서 곁 밀기 시작(켜짐 수) → 원본 펄서 → 중력건이 센 행성 M → 태양풍 띠 → Goal, 지름길 = 원본 펄서 약화(스펙 밀리초 무효는 바늘뿐), robust 0 below, 회귀 1~105 true)
 - [ ] T138. 110 중간 QA 🔍 (STOP 없음)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
@@ -245,11 +245,10 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-17):** INBOX 15:50 처리(문서만) — GIMMICKS 3절 자기장 행성 강화판 = 자기꼬리 행성(물방울 꼬리 영역, 각도 ×1.2~1.3, 2번 그룹), 1절·PLAN에 "마그네타 = 자기장 강화판 아닌 독립 기믹". 엔진·일정 그대로. (그 전: 15:35 밀리초 펄서 그림, 14:40 84·98 본 맵 1 Goal 길 0.)
-- **다음:** Stage 104 같은 고침(본 맵 1 Goal 길 0). 13:45 조사(걸음 3)가 1f 띠를 놓쳤다 — 테서랙트 검사는 반드시 `tess_goal.py` 걸음 1(칸당 10~30초). 자기꼬리 행성 구현 때 C13(`tools/mag_overlap.py`)이 물방울 영역도 다루게.
-- **104 단서:** Goal ±20 옮김은 띠만 옮겨 감. 주황 블랙홀 (1087.5,252.6)·(1090,250) = 0·방치 실패 유지·창 그대로지만 본 맵 1 N 띠 8 → 5~6f(robust 경계), y + 5면 방치 코어 100 절벽 · (1112.5,252.6) = 띠 8~10f·창 44 → 60%. 옮기면 `tess_solution` 방 밀기를 새 코어 frame(sim `fr` − 1)으로, `t137d_lay.OH`도. 도구 `_tgoh.py 104 <걸음> "[(x,y)…]"`(끝에 `only` = 0·방치 실패만 찍음).
-- **이어서:** T137g Stage 107 — 106 도구 틀: `t137f_g.py` → `t137f_loc.py` → `t137f_sol.py` → `t137e_se.py` → `t137f_star.py` → `t137f_ev.py` → `t137f_scene.py`. 테서랙트 칸(108)은 `tess_goal.py` 0도 수용 기준.
-- **일정:** 2026-12-17 12:55 INBOX — Stage 120 마감 바퀴 끝에 `loop/STOP`. 106~110 → T138 110 QA → 111~120.
+- **이번(2026-12-17):** INBOX 14:40 후속 — Stage 104 아이템 없는 본 맵 1 Goal 길 8,375 → 0. 정지 소행성 `BlockAsteroid` (1098,198)(drift 0, 중력 없음)이 주황 블랙홀 오른쪽 위로 돌아 Goal로 오는 호를 막음. 보조 행성 S도 0이 되지만 틀린 ●에서 자이언트2 강화 WIN이 생겨 버림. 이로써 테서랙트 칸 전부 `tess_goal.py` 걸음 1 = 0.
+- **배운 것:** 우회 길 막이는 **중력 없는 정지 소행성**이 가장 싸다 — 새 WIN을 못 만들어 틀린 포인트·창이 비트까지 그대로고 확인은 `tess_goal`·robust만. 중력 천체는 다른 격자(틀린 포인트×아이템)를 흔든다.
+- **다음:** T137g Stage 107 — 106 도구 틀: `t137f_g.py` → `t137f_loc.py` → `t137f_sol.py` → `t137e_se.py` → `t137f_star.py` → `t137f_ev.py` → `t137f_scene.py`. 테서랙트 칸(108)은 `tess_goal.py` 0도 수용 기준. 자기꼬리 행성 구현 때 C13(`tools/mag_overlap.py`)이 물방울 영역도 다루게.
+- **일정:** 2026-12-17 12:55 INBOX — Stage 120 마감 바퀴 끝에 `loop/STOP`. 107~110 → T138 110 QA → 111~120.
 - **씬 만들 때 꼭:** `max_speed = 600.0`, 아이콘, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS` 줄 확인(110 → 엔딩), 피날레 시뮬은 `GR`을 지우고 Goal 반경 기본값으로. 새 화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py`.
 - **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. SVG 다시 import: 한 바이트 바꿔 `write_text`.
 - **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(25칸 약 4분, 커밋 안 함). 오브젝트만 = `_tmp/rr_obj.tscn`.
