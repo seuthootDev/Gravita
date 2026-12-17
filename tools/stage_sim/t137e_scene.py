@@ -1,6 +1,6 @@
 # T137e: t137e_final.json → scenes/stages/stage105/Stage105.tscn
 import json, os
-l = json.load(open('t137e_final.json')); SOL = (136, 111, 22); STAR = (108, 104, 12); ITEM = (180, 110, 21)
+l = json.load(open('t137e_final.json')); SOL = (133, 111, 22); STAR = (120, 115, 13); ITEM = (180, 110, 21)
 def v(p): return f"Vector2({p[0]}, {p[1]})"
 pl = l['planets']; lava, ln2, mag, fln2 = pl[0], pl[1], pl[2], pl[3]; rf = l['refl']; sun = l['sun'][0]
 def gv(n): return f'\n[node name="GravityViz" type="Node2D" parent="{n}"]\nscript = ExtResource("4")\n'

@@ -24,10 +24,10 @@ display_name = "S105_NAME"
 fuel_seconds = 0.6
 world_bounds = Rect2(0, 0, 1728, 756)
 max_speed = 600.0
-solution_thrust = PackedInt32Array(247, 269)
-launch_frame = 136
-star_solution_thrust = PackedInt32Array(212, 224)
-star_launch_frame = 108
+solution_thrust = PackedInt32Array(244, 266)
+launch_frame = 133
+star_solution_thrust = PackedInt32Array(235, 248)
+star_launch_frame = 120
 item_solution_thrust = PackedInt32Array(290, 311)
 item_launch_frame = 180
 item_solution_items = {
@@ -112,7 +112,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(867.0, 603.0)
+position = Vector2(920.0, 462.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
