@@ -1,7 +1,7 @@
 extends Node
 
-## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(110칸 21페이지 = 단원마다 한 페이지, 페이지 넘김 T22·T41·T57·T73·T90·T95b·T109·T117b·T125·T131·T135) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
-## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(stage110 전에는 "스테이지 선택" → 선택 화면이 새 칸의 페이지) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
+## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(120칸 23페이지 = 단원마다 한 페이지, 페이지 넘김 T22·T41·T57·T73·T90·T95b·T109·T117b·T125·T131·T135·T140) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
+## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(stage120 전에는 "스테이지 선택" → 선택 화면이 새 칸의 페이지) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
 ## 진행도 유지 확인: 시작할 때 직전 실행이 남긴 디스크 기록을 `[FLOW] persisted ...`로 출력한다(초기화 전). 두 번 실행하면 둘째 줄에 true가 나와야 한다.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/FlowRunner.tscn", autosave=false) 후 logs_read(source="game").
@@ -109,7 +109,7 @@ func _ready() -> void:
 	if last_id == "stage15":
 		_check("stage15 first clear reward off=2 invert=1 (T29)", GameState.item_count("gravity_off") == 2
 			and GameState.item_count("gravity_invert") == 1 and GameState.shown_items() == ["gravity_off", "gravity_invert"])
-	_check("final stage is stage110", GameState.is_final_stage("stage110") and not GameState.is_final_stage("stage100"))
+	_check("final stage is stage120", GameState.is_final_stage("stage120") and not GameState.is_final_stage("stage110"))
 	# T22·T95b: 마지막 칸 전이면 "스테이지 선택" → 선택 화면은 새로 열린 칸의 단원 페이지(Stage 10 클리어 → 2페이지 = 단원 2)로 연다.
 	if not GameState.is_final_stage(last_id):
 		btn.pressed.emit()
@@ -161,9 +161,10 @@ func _check_unit_rewards() -> void:
 		"gravity_down": 1} and GameState.unit_reward("stage80") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
 	_check("rewards: stage85 off1 down1 up1 · stage90 off1 down1 gravoff1 (T127e·T131)", GameState.unit_reward("stage85") == {"ability_off": 1,
 		"gravity_down": 1, "gravity_up": 1} and GameState.unit_reward("stage90") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
-	_check("rewards: stage95 ability_off2 down1 (T132e) · stage100 ability_off2 gravoff1 (T135) · stage105 off1 down1 shield1 (T137e)", GameState.unit_reward("stage95") == {"ability_off": 2, "gravity_down": 1}
+	_check("rewards: stage95 ability_off2 down1 (T132e) · stage100 ability_off2 gravoff1 (T135) · stage105 off1 down1 shield1 (T137e) · stage110 off2 down1 (T140)", GameState.unit_reward("stage95") == {"ability_off": 2, "gravity_down": 1}
 		and GameState.unit_reward("stage100") == {"ability_off": 2, "gravity_off": 1}
-		and GameState.unit_reward("stage105") == {"ability_off": 1, "gravity_down": 1, "shield": 1})
+		and GameState.unit_reward("stage105") == {"ability_off": 1, "gravity_down": 1, "shield": 1}
+		and GameState.unit_reward("stage110") == {"ability_off": 2, "gravity_down": 1})
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 
@@ -208,15 +209,15 @@ func _check_mid_unit_clear(id: String) -> void:
 	GameState._cfg.save(GameState.SAVE_PATH)
 
 
-## T95b: 선택 화면 한 페이지 = 한 단원(UNITS). 110칸 = 21페이지, 단원 1 = 10칸(5×2), 그 뒤 5칸. E/Q·가장자리 ←/→·단원 목록 클릭으로 넘긴다.
+## T95b: 선택 화면 한 페이지 = 한 단원(UNITS). 120칸 = 23페이지, 단원 1 = 10칸(5×2), 그 뒤 5칸. E/Q·가장자리 ←/→·단원 목록 클릭으로 넘긴다.
 func _check_select_pages() -> void:
 	var sel := get_tree().current_scene
 	var cells := sel.find_children("*", "Button", true, false).filter(
 		func(b: Button) -> bool: return b.custom_minimum_size.y >= 100)
 	var shown := cells.filter(func(b: Button) -> bool: return b.visible)
 	_check("select: %d slot cells, %d on page 1 (2 rows), %d pages" % [cells.size(), shown.size(), sel.page_count()],
-		cells.size() == GameState.SLOT_COUNT and GameState.SLOT_COUNT == 110 and sel.page_count() == GameState.UNITS.size()
-		and sel.page_count() == 21 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
+		cells.size() == GameState.SLOT_COUNT and GameState.SLOT_COUNT == 120 and sel.page_count() == GameState.UNITS.size()
+		and sel.page_count() == 23 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
 		and cells[5].global_position.y > cells[0].global_position.y)
 	_key(KEY_E, true)
 	_key(KEY_E, false)
@@ -227,9 +228,9 @@ func _check_select_pages() -> void:
 	_key(KEY_Q, false)
 	await _frames(2)
 	_check("select: E -> page 2 (unit 2 only, 5 cells), Q -> page 1", p2 and sel.page == 0 and sel._unit_label.text.contains("단원 1"))
-	# 단원마다 한 페이지: E를 누를 때마다 다음 단원, 마지막(단원 21 · 106–110)에서 E는 그대로.
+	# 단원마다 한 페이지: E를 누를 때마다 다음 단원, 마지막(단원 23 · 116–120)에서 E는 그대로.
 	var each := true
-	for p in range(1, 21):
+	for p in range(1, 23):
 		_key(KEY_E, true)
 		_key(KEY_E, false)
 		await _frames(2)
@@ -240,12 +241,12 @@ func _check_select_pages() -> void:
 	_key(KEY_E, false)
 	await _frames(2)
 	print("[FLOW] select last page title: %s" % sel._unit_label.text)
-	_check("select: E x20 -> one unit per page up to unit 21 · 106-110 (stays), cells 101~110 not playable", each and sel.page == 20
-		and sel._unit_label.text.contains("106–110") and cells[105].visible and not cells[104].visible
-		and cells.slice(100, 110).all(func(b: Button) -> bool: return b.disabled))
-	# T131·T135: 91~ 단원 이름은 번역 키 → 화면에는 tr() 값(키 글자가 그대로 보이면 안 됨).
-	_check("select: unit 21 title is translated (no raw key)", not sel._unit_label.text.contains("UNIT21_NAME")
-		and sel._unit_label.text.contains(tr("UNIT21_NAME")) and tr("UNIT21_NAME") != "UNIT21_NAME")
+	_check("select: E x22 -> one unit per page up to unit 23 · 116-120 (stays), cells 111~120 not playable", each and sel.page == 22
+		and sel._unit_label.text.contains("116–120") and cells[115].visible and not cells[114].visible
+		and cells.slice(110, 120).all(func(b: Button) -> bool: return b.disabled))
+	# T131·T135·T140: 91~ 단원 이름은 번역 키 → 화면에는 tr() 값(키 글자가 그대로 보이면 안 됨).
+	_check("select: unit 23 title is translated (no raw key)", not sel._unit_label.text.contains("UNIT23_NAME")
+		and sel._unit_label.text.contains(tr("UNIT23_NAME")) and tr("UNIT23_NAME") != "UNIT23_NAME")
 	# 가장자리: 단원 1 윗줄 끝(5) → = 단원 2 첫 칸(11), ← = 다시 5. 단원 2 끝(15) → = 단원 3 첫 칸(16), ← = 15.
 	sel.set_page(0)
 	cells[4].grab_focus()
