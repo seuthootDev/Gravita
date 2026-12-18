@@ -24,7 +24,7 @@ def band(l, c):  # c = (L, A, N) 둘레 고운 격자 → robust 식 띠(시작�
         return w
     best = (0, c)
     for x in St:
-        m = min(bw(x, (0, 1, 0)), bw(x, (0, 0, 1)), min(bw(x, (1, 1, 1)), 20))
+        m = min(bw(x, (0, 1, 1)), bw(x, (0, 0, 1)), min(bw(x, (1, 1, 1)), 20))
         if m > best[0]: best = (m, (x[0], x[1] - x[0], x[2] - x[1]))
     return best
 def tot(l):

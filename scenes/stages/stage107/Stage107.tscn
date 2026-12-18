@@ -27,7 +27,7 @@ world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 500.0
 solution_thrust = PackedInt32Array(374, 376)
 launch_frame = 229
-star_solution_thrust = PackedInt32Array(330, 346)
+star_solution_thrust = PackedInt32Array(330, 345)
 star_launch_frame = 228
 
 [node name="Cloud" parent="." instance=ExtResource("cl")]

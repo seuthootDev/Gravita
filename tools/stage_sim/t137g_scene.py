@@ -1,7 +1,7 @@
 # T137g: t137g_final.json → scenes/stages/stage107/Stage107.tscn
 import json, os, math
 l = json.load(open('t137g_final.json'))
-SOL = (229, 145, 2); STAR = (228, 102, 16)  # (L, A, N) → 밀기 [L+A, L+A+N). 지름길 없음(문서)
+SOL = (229, 145, 2); STAR = (228, 102, 15)  # (L, A, N) → 밀기 [L+A, L+A+N). 지름길 없음(문서)
 def v(p): return f"Vector2({round(p[0], 2)}, {round(p[1], 2)})"
 tgf, lava = l['planets']; dep = l['turret'][0]; wd = l['wind'][0]; bh = l['bh'][0]; cl = l['clouds'][0]
 def gv(n): return f'\n[node name="GravityViz" type="Node2D" parent="{n}"]\nscript = ExtResource("4")\n'
