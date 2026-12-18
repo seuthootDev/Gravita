@@ -1,6 +1,6 @@
 # T137f Stage 106 퍼즐 생성기(t137e_g.py 틀): 자이언트 제트 박자 출발 → 원본 펄서 + 밀리초 펄서 곁에서 밀기 하나 [L+A, L+A+N)
 #  (밀기 시작 = 지나는 속도 = 켜짐 수) → 중력건이 세게 한 행성 M → 태양풍 폭풍 띠 → Goal.
-#  박자 하나 240f: 제트 240 = 건 period 240 = 원본 펄서 2/2초 = 밀리초 펄서 1/1초(÷3 = 20/20f).
+#  박자 하나 240f: 제트 240 = 건 period 240 = 원본 펄서 2/2초 = 밀리초 펄서 1/1초(÷2 = 30/30f).
 # python t137f_g.py <seed> <secs> → t137f_g_<seed>.json  (sim35, NUMBA_NUM_THREADS=12)
 import sys, os, json, time, copy, numpy as np, sim35
 from scipy.ndimage import distance_transform_edt

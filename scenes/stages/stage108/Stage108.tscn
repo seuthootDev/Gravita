@@ -30,45 +30,45 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage108"
 display_name = "S108_NAME"
-fuel_seconds = 0.45
+fuel_seconds = 0.41
 world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 500.0
-solution_thrust = PackedInt32Array(170, 191)
-launch_frame = 166
-star_solution_thrust = PackedInt32Array(198, 221)
-star_launch_frame = 166
-tess_solution = {"launch_frame": 42, "thrust": [96, 124, 384, 388]}
+solution_thrust = PackedInt32Array(251, 262)
+launch_frame = 129
+star_solution_thrust = PackedInt32Array(129, 134)
+star_launch_frame = 123
+tess_solution = {"launch_frame": 13, "thrust": [81, 103, 372, 378]}
 tess_fuel_seconds = 0.53
 tess_answer = 2
 
 [node name="PulsarMs" parent="." instance=ExtResource("ms")]
-position = Vector2(519.66, 459.28)
+position = Vector2(513.78, 417.27)
 on_seconds = 1.0
 off_seconds = 1.0
-phase_seconds = 1.226
+phase_seconds = 0.414
 
 [node name="SolarWind" parent="." instance=ExtResource("solar")]
-position = Vector2(938.27, 262.54)
-rotation = 0.982969
+position = Vector2(878.92, 242.25)
+rotation = 0.555189
 size = Vector2(183.4, 98.0)
 
 [node name="Laser1" parent="." instance=ExtResource("laser")]
 position = Vector2(533.47, 670.07)
-aim_deg = -127.95
+aim_deg = -143.83
 reach = 279.7
 period_frames = 240
-phase_seconds = 1.505
+phase_seconds = 0.418
 
 [node name="Laser2" parent="." instance=ExtResource("laser")]
 position = Vector2(352.02, 482.2)
-aim_deg = 118.34
+aim_deg = 108.3
 reach = 221.2
 period_frames = 240
 phase_seconds = 2.731
 
 [node name="Laser3" parent="." instance=ExtResource("laser")]
 position = Vector2(1120.17, 511.49)
-aim_deg = -11.52
+aim_deg = -9.98
 reach = 232.0
 period_frames = 240
 phase_seconds = 2.59
@@ -78,11 +78,11 @@ position = Vector2(1202.58, 598.46)
 aim_deg = -40.68
 reach = 271.1
 period_frames = 240
-phase_seconds = 1.598
+phase_seconds = 1.247
 
 [node name="BoostRefl" parent="." instance=ExtResource("refl")]
-position = Vector2(1430.93, 540.21)
-rotation = 1.3844
+position = Vector2(1434.14, 532.03)
+rotation = 1.387
 length = 140.0
 
 [node name="BlockAsteroid1" parent="." instance=ExtResource("ast")]
@@ -118,7 +118,7 @@ arrival_offset = Vector2(0, 0)
 texture = ExtResource("4a")
 
 [node name="OrangeWormOut" parent="." instance=ExtResource("4w")]
-position = Vector2(1361.3, 642.47)
+position = Vector2(1355.71, 684.79)
 partner_path = NodePath("../OrangeWormIn")
 arrival_offset = Vector2(0, 0)
 
@@ -200,10 +200,10 @@ label = "TESS_LBL_WORMHOLE"
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(90.0, 572.29)
-initial_velocity = Vector2(200.57, 0.0)
+initial_velocity = Vector2(191.84, 0.0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1147.19, 472.95)
+position = Vector2(1165.04, 451.47)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

@@ -6,8 +6,9 @@ d = json.load(open(sys.argv[1])); c0 = d[int(sys.argv[2])][1] if isinstance(d, l
 r = np.random.default_rng(int(sys.argv[3])); secs = float(sys.argv[4]); out = sys.argv[5]
 def jit(p, s): return (float(p[0] + r.normal(0, s)), float(p[1] + r.normal(0, s)))
 def ok(c):
-    if S.cd(c['G']) < 245 or S.cd(c['rf']['p']) < 200 or S.cd(c['W2']) < 200: return False
-    if not all(S.beam_ok(t) for t in c['las']): return False
+    g, f, w, bm = [float(x) for x in os.environ.get('CDMIN', '245,200,200,70').split(',')]  # INBOX 2026-12-18 ÷2: 길이 넓어져 문턱을 바꿀 수 있게
+    if S.cd(c['G']) < g or S.cd(c['rf']['p']) < f or S.cd(c['W2']) < w: return False
+    if not all(S.beam_ok(t, bm) for t in c['las']): return False
     l = S.lay2(c)
     return not any(sim35.run(l, [L], [L], L=L, maxf=L + 1500)['res'][0] == 1 for L in range(0, S.PER, 2))
 def ev(c):

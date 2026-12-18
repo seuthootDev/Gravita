@@ -2,7 +2,7 @@
 import math, os, t137h_lay as Y
 def v(p): return f"Vector2({round(p[0], 2)}, {round(p[1], 2)})"
 def gv(n): return f'\n[node name="GravityViz" type="Node2D" parent="{n}"]\nscript = ExtResource("4")\n'
-c = int(364); TL = Y.TESS_L; a1 = TL + Y.TESS_A; b1 = a1 + Y.TESS_N; rs = c + Y.ROOM_A
+c = int(Y.TESS_CORE); TL = Y.TESS_L; a1 = TL + Y.TESS_A; b1 = a1 + Y.TESS_N; rs = c + Y.ROOM_A
 las = ''.join(f'''
 [node name="Laser{i + 1}" parent="." instance=ExtResource("laser")]
 position = {v(t['p'])}
@@ -73,7 +73,7 @@ max_speed = {Y.VMAX}
 solution_thrust = PackedInt32Array({Y.SOL[0]}, {Y.SOL[1]})
 launch_frame = {Y.LAUNCH}
 star_solution_thrust = PackedInt32Array({Y.STAR_SOL[0]}, {Y.STAR_SOL[1]})
-star_launch_frame = {Y.LAUNCH}
+star_launch_frame = {Y.STAR_LAUNCH}
 tess_solution = {{"launch_frame": {TL}, "thrust": [{a1}, {b1}, {rs}, {rs + Y.ROOM_N}]}}
 tess_fuel_seconds = {Y.TESS_FUEL}
 tess_answer = {Y.ANSWER}

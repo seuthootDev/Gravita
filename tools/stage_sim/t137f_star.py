@@ -6,7 +6,8 @@ xs = np.arange(200, 1500, 12); ys = np.arange(60, 700, 12); P = np.array([(x, y)
 objs = [np.array(p['p']) for p in l['planets']] + [np.array(p['p']) for p in l['pulsar']] + [np.array(t['p']) for t in l['turret']] + [G0, np.array(l['ship'])]
 P = np.array([p for p in P if min(np.hypot(*(p - o)) for o in objs) >= 70])
 rows = []
-for L in range(44, 150, 6):
+import os
+for L in range(*map(int, os.environ.get('LR', '44,150,6').split(','))):
     q = sim35.run(l, L + a, L + a + n, L=L, maxf=L + 1200, trace=True)
     X = np.array([t[0] for t in q['tr']]); Y = np.array([t[1] for t in q['tr']]); res = np.asarray(q['res']); gf = np.asarray(q['gun_f']); wf = np.asarray(q['wind_f'])
     for e in np.where((res == 1) & (gf > 0) & (wf > 0) & (n > 0))[0]:

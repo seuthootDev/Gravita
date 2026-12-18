@@ -92,7 +92,7 @@ const CORONA_FLARE := 70.0
 const FLARE_RAMP := 12
 ## 강화판 B(T136b, 단원 21~). 능력 무효면 원본 수치(강화만 빠짐). 시뮬 sim35 상단과 같아야 한다.
 ## 밀리초 펄서: 켜짐·꺼짐 프레임 = 원본 프레임 ÷ MS_PULSAR_DIV(반올림), 위상 프레임 그대로. 세기·영향권 같음.
-const MS_PULSAR_DIV := 3.0
+const MS_PULSAR_DIV := 2.0
 ## 태양풍 폭풍: 띠 가속 × SOLAR_WIND.
 const SOLAR_WIND := 2.0
 ## 청색 거성: 몸체·영향권·코로나 여유 × GIANT_SCALE, 세기 1,750만, 플레어 켜짐 프레임 × GIANT_FLARE(주기 그대로).

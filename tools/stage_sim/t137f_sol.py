@@ -1,6 +1,7 @@
 # T137f 해법 고르기(t137e_sol 틀, 좋은 승리 = 건 효과 + 태양풍): 고운 격자(1,1,1)에서 좋은 승리 칸마다 L·A·N 축 띠 폭(연속 WIN 길이) → 최솟값이 가장 큰 칸.
 # python t137e_sol.py [layout json] [variant]
 import sys, os, json, numpy as np, sim35, t137f_g as S
+sim35.MS_DIV = float(os.environ.get("MSDIV", sim35.MS_DIV))
 J = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 't137f_final.json')); l = J[int(os.environ.get('IDX', 0))][1] if isinstance(J, list) else J
 if len(sys.argv) > 2 and sys.argv[2] != '-': l = S.variant(l, sys.argv[2])
 import os

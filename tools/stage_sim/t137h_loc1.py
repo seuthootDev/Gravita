@@ -18,7 +18,7 @@ def ev(l):
     return sc, s
 best_sc, best_s = ev(l0); best = l0; print('start', round(best_sc, 4), best_s, flush=True); t0 = time.time()
 while time.time() - t0 < secs:
-    l = copy.deepcopy(best); k = r.integers(0, 9); h = l['tess']['hole']
+    l = copy.deepcopy(best); k = r.integers(2 if os.environ.get('NOHOLE') else 0, 9); h = l['tess']['hole']
     if k == 0: h[0] = jit(h[0], 12)
     elif k == 1: h[0] = jit(h[0], 35)
     elif k == 2: l['wind'][0]['p'] = jit(l['wind'][0]['p'], 15)

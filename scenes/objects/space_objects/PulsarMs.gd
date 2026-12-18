@@ -1,7 +1,7 @@
 extends "res://scenes/objects/space_objects/Pulsar.gd"
 
 ## 밀리초 펄서(T136b, 펄서의 강화판): 켜짐·꺼짐 프레임 = 원본 ÷ BodyClass.MS_PULSAR_DIV(반올림), 위상 프레임 그대로.
-## 세기·영향권·코어는 펄서와 같다. 능력 무효 아이템(is_ability_object)이 걸리면 원본 박자(÷3 없음)와 원본 그림.
+## 세기·영향권·코어는 펄서와 같다. 능력 무효 아이템(is_ability_object)이 걸리면 원본 박자(÷2 없음)와 원본 그림.
 ## 시뮬 sim35 `pulsar` 항목 strong=True와 같은 식.
 
 const C_MS := Color(1.0, 0.45, 0.88)  # 자홍(2026-12-17 INBOX 15:35 그림과 같은 색)
@@ -39,7 +39,7 @@ func off_frames() -> int:
 func _update(frame: int) -> void:
 	_last_frame = frame
 	super._update(frame)
-	# 빛줄기가 원본보다 세 배 빨리 돈다(박자가 빨라진 게 보이게).
+	# 빛줄기가 원본보다 빨리 돈다(박자가 빨라진 게 보이게).
 	if _sprite and ability_on:
 		_sprite.rotation = frame * 0.15
 

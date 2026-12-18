@@ -24,21 +24,21 @@ display_name = "S106_NAME"
 fuel_seconds = 0.53
 world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 500.0
-solution_thrust = PackedInt32Array(88, 98)
-launch_frame = 48
-star_solution_thrust = PackedInt32Array(82, 102)
-star_launch_frame = 49
-item_solution_thrust = PackedInt32Array(88, 93)
-item_launch_frame = 48
+solution_thrust = PackedInt32Array(206, 212)
+launch_frame = 170
+star_solution_thrust = PackedInt32Array(214, 219)
+star_launch_frame = 173
+item_solution_thrust = PackedInt32Array(181, 196)
+item_launch_frame = 6
 item_solution_items = {
-"Pulsar": "gravity_down"
+"GiantJet": "ability_off"
 }
 
 [node name="GiantJet" parent="." instance=ExtResource("giant")]
 size_class = 1
-jet_dir_deg = 76.27
+jet_dir_deg = 100.8
 jet_phase = 3.9
-position = Vector2(331.09, 181.73)
+position = Vector2(329.82, 180.23)
 
 [node name="GravityViz" type="Node2D" parent="GiantJet"]
 script = ExtResource("4")
@@ -47,13 +47,13 @@ script = ExtResource("4")
 position = Vector2(674.89, 342.27)
 on_seconds = 1.0
 off_seconds = 1.0
-phase_seconds = 0.61
+phase_seconds = 1.64
 
 [node name="Pulsar" parent="." instance=ExtResource("pulsar")]
-position = Vector2(899.0, 99.75)
+position = Vector2(874.78, 96.68)
 on_seconds = 2.0
 off_seconds = 2.0
-phase_seconds = 0.05
+phase_seconds = 1.04
 
 [node name="Planet" parent="." instance=ExtResource("planet")]
 size_class = 1
@@ -67,7 +67,7 @@ position = Vector2(905.65, 238.03)
 aim_deg = 24.51
 reach = 148.4
 period_frames = 240
-phase_seconds = 2.44
+phase_seconds = 3.36
 target = NodePath("../Planet")
 
 [node name="SolarWind" parent="." instance=ExtResource("solar")]
@@ -80,7 +80,7 @@ position = Vector2(90.0, 370.78)
 initial_velocity = Vector2(286.87, 0.0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1324.65, 625.22)
+position = Vector2(1335.47, 649.81)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -91,7 +91,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1136.0, 264.0)
+position = Vector2(1208.0, 264.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

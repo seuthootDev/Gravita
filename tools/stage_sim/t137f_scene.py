@@ -1,7 +1,7 @@
 # T137f: t137f_final.json → scenes/stages/stage106/Stage106.tscn
 import json, os, math
 l = json.load(open('t137f_final.json'))
-SOL = (48, 40, 10); STAR = (49, 33, 20); ITEM = (48, 40, 5)  # (L, A, N) → 밀기 [L+A, L+A+N)
+SOL = (170, 36, 6); STAR = (173, 41, 5); ITEM = (6, 175, 15)  # (L, A, N) → 밀기 [L+A, L+A+N)
 def v(p): return f"Vector2({round(p[0], 2)}, {round(p[1], 2)})"
 jet, pm = l['planets']; ms, po = l['pulsar']; gun = l['turret'][0]; wd = l['wind'][0]
 def gv(n): return f'\n[node name="GravityViz" type="Node2D" parent="{n}"]\nscript = ExtResource("4")\n'
@@ -39,7 +39,7 @@ star_launch_frame = {STAR[0]}
 item_solution_thrust = {thr(ITEM)}
 item_launch_frame = {ITEM[0]}
 item_solution_items = {{
-"Pulsar": "gravity_down"
+"GiantJet": "ability_off"
 }}
 
 [node name="GiantJet" parent="." instance=ExtResource("giant")]
