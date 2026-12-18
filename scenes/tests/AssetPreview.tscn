@@ -56,6 +56,9 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/reflector_boost.svg" id="t136a_boost"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/pulsar_ms.svg" id="t136b_ms"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/blue_giant.svg" id="t136b_giant"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/comet.svg" id="t141a_comet"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/blackhole_sm.svg" id="t141a_smbh"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/dark_nebula.svg" id="t141a_neb"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -331,3 +334,18 @@ texture = ExtResource("t136b_ms")
 position = Vector2(1030, 370)
 scale = Vector2(0.22, 0.22)
 texture = ExtResource("t136b_giant")
+
+[node name="comet" type="Sprite2D" parent="."]
+position = Vector2(960, 500)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("t141a_comet")
+
+[node name="blackhole_sm" type="Sprite2D" parent="."]
+position = Vector2(1030, 500)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t141a_smbh")
+
+[node name="dark_nebula" type="Sprite2D" parent="."]
+position = Vector2(1100, 500)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("t141a_neb")

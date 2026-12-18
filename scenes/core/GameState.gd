@@ -189,6 +189,8 @@ const FAIL_TEXT := {
 	"JET": "자이언트 제트 빔에 맞았습니다",
 	"SGR": "마그네타 폭발 링에 휩쓸렸습니다",
 	"LASER": "레이저 포대에 맞았습니다",
+	"COMET": "FAIL_COMET",  # T141a: 새 사유는 번역 키(fail_text가 tr)
+	"DISK": "FAIL_DISK",
 }
 
 ## 아이템(T19). 준비 단계에 중력원(gravity_source) 하나에 하나씩 걸면 그 판 동안 그 천체 중력에 mult를 곱한다.
@@ -464,7 +466,7 @@ func unit_reward(id: String) -> Dictionary:
 
 
 func fail_text(reason: String) -> String:
-	return FAIL_TEXT.get(reason, reason)
+	return tr(FAIL_TEXT.get(reason, reason))
 
 
 # --- 아이템 ---------------------------------------------------------

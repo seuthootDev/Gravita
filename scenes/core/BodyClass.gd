@@ -101,6 +101,21 @@ const GIANT_SCALE := 1.4
 const GIANT_FLARE := 1.5
 const BLUE_GIANT := {"body": 112.0, "radius": 476.0, "strength": 17_500_000.0, "min_dist": 60.0,
 	"color": Color(0.58, 0.5, 1.0, 0.95), "width": 3.0}
+## 강화판 C(T141a, 단원 22~). 능력 무효면 원본 수준. 시뮬 sim36 상단과 같아야 한다.
+## 혜성: 소행성 + 꼬리(중심에서 진행 반대 방향 선분, 우주선 중심 거리 < 반폭이면 COMET).
+const COMET_TAIL_LEN := 140.0
+const COMET_TAIL_HALF := 10.0
+## 초대질량 블랙홀: 코어 그대로, 영향권 × 1.3, 세기 × 1.5 + 강착원반 고리(반경·띠 반폭·마주 본 틈 2개 각도·한 바퀴 프레임).
+## 고리 반경 180: 2,700만에서 원궤도 속력 410이 되는 r ≈ 160 밖(안쪽 고리는 틈을 지나도 상한 때문에 코어로 빨려 들어 판단이 안 됨).
+const SMBH := {"body": 24.0, "radius": 390.0, "strength": 27_000_000.0, "min_dist": 40.0,
+	"color": Color(1.0, 0.62, 0.3, 0.92), "width": 3.0}
+const DISK_RADIUS := 180.0
+const DISK_HALF_W := 6.0
+const DISK_GAP_DEG := 60.0
+const DISK_PERIOD := 360
+## 암흑 성운: 숨김 반경 × NEBULA_SCALE, 시작점 ↔ 끝점 왕복 NEBULA_SPEED px/s.
+const NEBULA_SCALE := 1.6
+const NEBULA_SPEED := 12.0
 ## 붉은 요정: 영역 = 행성 중심에서 (몸체 + SPRITE_MARGIN) 이상 영향권 미만, fan_dir_deg ± SPRITE_HALF_ANGLE 부채꼴.
 ## 안이면 연료 += SPRITE_FUEL·DT(초/초, 상한 = 탱크), 열 += HEAT_RATE × SPRITE_HEAT·DT(화염과 같은 게이지, 화염 영역이면 화염 값).
 const SPRITE_MARGIN := 30.0

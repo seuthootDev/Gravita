@@ -33,7 +33,11 @@ const FUEL_BOOST := 1.5
 ## T58: 태양 코로나(CORONA)·플라즈마 폭풍(STORM)도 막는다.
 ## T80: 자이언트 제트 빔(JET)도 막는다(TGF 잠김은 실패가 아니라 막을 것이 없다).
 ## T110a: 레이저 포대 빔(LASER)도 막는다. 포대 몸체는 HAZARD.
-const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET", "SGR", "LASER"]
+## T141a: 혜성 꼬리(COMET)·강착원반 고리(DISK)도 막는다(SGR·JET과 같은 띠 위험). 코어(BLACK_HOLE)는 그대로 못 막음.
+const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET", "SGR", "LASER", "COMET", "DISK"]
+## 강화판 C 그룹(T141a): 혜성 꼬리·초대질량 강착원반 고리 = _apply_hazards(적분 뒤, 포대 다음).
+const COMET_GROUP := "comet"
+const SMBH_GROUP := "smbh"
 ## 적 포대 그룹(T110a, Turret.gd): 봉인탄 = _apply_shells(프레임 시작 위치), 레이저·몸체 = _apply_hazards.
 const TURRET_GROUP := "turret"
 ## 태양 그룹(T58, Sun.GROUP). _apply_hazards()가 코로나 겹침을 본다.
@@ -793,6 +797,14 @@ func _apply_hazards() -> void:
 		if not finale_active and t.is_laser() and t.laser_hits(ship.global_position, frame):
 			game_over("LASER")
 			return
+	for c in get_tree().get_nodes_in_group(COMET_GROUP):  # T141a 혜성 꼬리(우주선 중심)
+		if c.tail_hits(ship.global_position):
+			game_over("COMET")
+			return
+	for h in get_tree().get_nodes_in_group(SMBH_GROUP):  # T141a 강착원반 고리(우주선 중심, 건넘 포함)
+		if h.disk_hits(_frame_pos, ship.global_position, frame):
+			game_over("DISK")
+			return
 
 
 ## 열을 올리는 능력 행성(화염·붉은 요정)이 있는가(열 게이지를 보일지). HUD가 스테이지 _ready 전에 부르므로 그룹이 아니라 자식을 훑는다.
@@ -945,6 +957,12 @@ func _update_shield() -> void:
 				_shield_last_in = frame
 		for t in get_tree().get_nodes_in_group(TURRET_GROUP):
 			if t.body_hits(ship) or (not finale_active and t.is_laser() and t.laser_hits(ship.global_position, frame)):
+				_shield_last_in = frame
+		for c in get_tree().get_nodes_in_group(COMET_GROUP):  # T141a
+			if c.tail_hits(ship.global_position):
+				_shield_last_in = frame
+		for h in get_tree().get_nodes_in_group(SMBH_GROUP):
+			if h.disk_hits(_frame_pos, ship.global_position, frame):
 				_shield_last_in = frame
 		if frame - _shield_last_in > SHIELD_GRACE:
 			shield_state = Shield.SPENT

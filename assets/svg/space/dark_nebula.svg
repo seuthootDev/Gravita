@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: dark_nebula (암흑 성운, T141a, 가스 구름 강화판), 256x256, 원점=중심, 숨김 원 반경 R=100(gas_cloud와 같은 배치). 거의 검은 보라 덩어리, 가장자리 옅은 빛 테는 코드 -->
+<defs>
+<radialGradient id="p"><stop offset="0" stop-color="#1A1028" stop-opacity="0.92"/><stop offset="0.6" stop-color="#22143A" stop-opacity="0.75"/><stop offset="1" stop-color="#3A2466" stop-opacity="0"/></radialGradient>
+<radialGradient id="q"><stop offset="0" stop-color="#0C0714" stop-opacity="0.7"/><stop offset="1" stop-color="#140B22" stop-opacity="0"/></radialGradient>
+<radialGradient id="h"><stop offset="0" stop-color="#6A4AA8" stop-opacity="0.3"/><stop offset="1" stop-color="#6A4AA8" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="128" cy="128" r="92" fill="url(#p)"/>
+<circle cx="80" cy="104" r="52" fill="url(#p)"/>
+<circle cx="112" cy="66" r="50" fill="url(#p)"/>
+<circle cx="166" cy="72" r="48" fill="url(#p)"/>
+<circle cx="198" cy="120" r="46" fill="url(#p)"/>
+<circle cx="184" cy="176" r="50" fill="url(#p)"/>
+<circle cx="128" cy="196" r="50" fill="url(#p)"/>
+<circle cx="72" cy="170" r="48" fill="url(#p)"/>
+<circle cx="58" cy="132" r="40" fill="url(#p)"/>
+<circle cx="150" cy="40" r="30" fill="url(#p)"/>
+<circle cx="214" cy="160" r="32" fill="url(#p)"/>
+<circle cx="96" cy="214" r="30" fill="url(#p)"/>
+<circle cx="108" cy="110" r="46" fill="url(#q)"/>
+<circle cx="150" cy="130" r="44" fill="url(#q)"/>
+<circle cx="50" cy="96" r="22" fill="url(#h)"/>
+<circle cx="206" cy="150" r="20" fill="url(#h)"/>
+</svg>

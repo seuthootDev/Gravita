@@ -198,6 +198,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "blue_giant_calm", "scene": "T136b_Giant.tscn", "expect": "FAIL(CORONA)", "frames": 64},
 	{"name": "blue_giant_ability_off", "scene": "T136b_Giant.tscn", "items": {"Sun": "ability_off"}, "expect": "WIN", "frames": 174},
 	{"name": "blue_giant_flare", "scene": "T136b_Giant.tscn", "launch_frame": 160, "expect": "FAIL(CORONA)", "frames": 241},
+	# T141a 강화판 C(tools/stage_sim/t141a.py obj, sim36). 혜성 = 몸통 위를 지나는 꼬리, 초대질량 = 상한 600·틈 통과, 암흑 성운 = T42_Cloud 배치.
+	{"name": "comet_tail", "scene": "T141a_Comet.tscn", "expect": "FAIL(COMET)", "frames": 130},
+	{"name": "comet_late", "scene": "T141a_Comet.tscn", "launch_frame": 180, "expect": "WIN", "frames": 422},
+	{"name": "comet_ability_off", "scene": "T141a_Comet.tscn", "items": {"Comet": "ability_off"}, "expect": "WIN", "frames": 242},
+	{"name": "smbh_disk", "scene": "T141a_Smbh.tscn", "launch_frame": 0, "expect": "FAIL(DISK)", "frames": 82},
+	{"name": "smbh_gap", "scene": "T141a_Smbh.tscn", "expect": "WIN", "frames": 181},
+	{"name": "smbh_ability_off", "scene": "T141a_Smbh.tscn", "items": {"BlackHole": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 294},
+	{"name": "nebula_hides", "scene": "T141a_Nebula.tscn", "expect": "WIN", "frames": 217, "hidden": 80},
+	{"name": "nebula_late", "scene": "T141a_Nebula.tscn", "launch_frame": 120, "expect": "WIN", "frames": 309, "hidden": 67},
+	{"name": "nebula_ability_off", "scene": "T141a_Nebula.tscn", "items": {"Cloud": "ability_off"}, "expect": "WIN", "frames": 217, "hidden": 51},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
 	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.
