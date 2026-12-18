@@ -6,8 +6,6 @@ extends "res://scenes/objects/space_objects/DriftObstacle.gd"
 ## 시뮬 sim36 `comet` 항목과 같은 식.
 
 const GROUP := "comet"
-const C_TAIL := Color(0.55, 0.82, 1.0)
-const C_CORE := Color(0.88, 0.96, 1.0)
 
 var ability_on := true:
 	set(value):
@@ -58,17 +56,81 @@ func tail_hits(pos: Vector2) -> bool:
 	return rel.distance_to(d * along) < BodyClass.COMET_TAIL_HALF
 
 
-## 꼬리: 판정 띠(반폭 그대로) 옅은 원 겹 + 가늘어지는 밝은 심. `<filter>` 없이 반투명 원만.
+## 연출 시계(그리기 전용, 프레임 시간). 위치·판정은 sim_tick의 _t만 쓰므로 리플레이·시뮬 결정론과 무관.
+var _fx_t := 0.0
+
+const C_HOT := Color(0.94, 0.99, 1.0)
+const C_TEAL := Color(0.45, 0.95, 1.0)
+const C_COOL := Color(0.22, 0.30, 0.85)
+const C_VIOLET := Color(0.45, 0.25, 0.80)
+const SPARKS := 28
+
+
+func _process(delta: float) -> void:
+	if not ability_on:
+		return
+	_fx_t += delta
+	queue_redraw()
+
+
+## 0~1 해시(상태 없는 입자용).
+static func _h(x: float) -> float:
+	return fposmod(sin(x * 12.9898 + 78.233) * 43758.5453, 1.0)
+
+
+## 머리(0) → 끝(1) 식어 가는 색.
+static func _cool(k: float) -> Color:
+	if k < 0.35:
+		return C_HOT.lerp(C_TEAL, k / 0.35)
+	if k < 0.75:
+		return C_TEAL.lerp(C_COOL, (k - 0.35) / 0.4)
+	return C_COOL.lerp(C_VIOLET, (k - 0.75) / 0.25)
+
+
+## 꼬리(INBOX 2026-12-19): 먼지 꼬리(살짝 휜 옅은 겹) + 판정 띠(반폭 그대로, 폭 깜빡임) + 이온 심(가장 밝은 줄, 길이 140 끝까지)
+## + 떨어져 나가는 불티 + 일렁이는 코마. `<filter>` 없이 반투명 원만. 무효면 아무것도 안 그림(= 소행성).
 func _draw() -> void:
 	if not ability_on:
 		return
 	var d := tail_dir()
-	var n := 40
+	var nrm := Vector2(-d.y, d.x)
+	var L := BodyClass.COMET_TAIL_LEN
+	var H := BodyClass.COMET_TAIL_HALF
+	var t := _fx_t
+	var n := 44
+	# 겹 1: 먼지 꼬리 — 끝으로 갈수록 한쪽으로 휨(끝 가로 이탈 ≤ 5px), 보라로 식음, 길이 깜빡임
+	var dust_len := L * (0.9 + 0.05 * sin(t * 2.3))
 	for i in n + 1:
 		var k := float(i) / n
-		var c := d * (BodyClass.COMET_TAIL_LEN * k)
-		draw_circle(c, BodyClass.COMET_TAIL_HALF, Color(C_TAIL, 0.16 * (1.0 - 0.6 * k)))
+		var c := d * (dust_len * k) + nrm * (5.0 * k * k + 1.2 * sin(t * 3.1 + k * 7.0) * k)
+		var r := H * lerpf(0.9, 1.15, k) * (1.0 + 0.12 * sin(t * 5.0 + k * 11.0))
+		draw_circle(c, r, Color(_cool(0.3 + 0.7 * k), 0.07 * (1.0 - 0.7 * k)))
+	# 겹 2: 판정 띠 — 반폭 H, 폭이 깜빡이되 끝까지 남음
 	for i in n + 1:
 		var k := float(i) / n
-		var c := d * (BodyClass.COMET_TAIL_LEN * k)
-		draw_circle(c, lerpf(6.0, 1.5, k), Color(C_CORE, 0.55 * (1.0 - k)))
+		var c := d * (L * k)
+		var wob := 0.85 + 0.15 * sin(t * 9.0 - k * 14.0) * sin(t * 4.3 + k * 5.0)
+		draw_circle(c, H * wob, Color(_cool(k), 0.13 * (1.0 - 0.55 * k)))
+	# 겹 3: 이온 심 — 가장 밝은 중심 줄, 가로 흔들림 ≤ 1.5px, 끝까지 보임
+	for i in n + 1:
+		var k := float(i) / n
+		var c := d * (L * k) + nrm * (1.5 * k * sin(t * 7.0 - k * 9.0))
+		var fl := 0.8 + 0.2 * sin(t * 13.0 - k * 20.0)
+		draw_circle(c, lerpf(5.5, 1.4, k) * fl, Color(_cool(k * 0.8), (0.7 - 0.5 * k) * fl))
+	# 불티: 머리에서 뒤로 흩어지며 식고 사라짐
+	for i in SPARKS:
+		var life := 0.9 + 0.5 * _h(float(i) * 3.7)
+		var ph := t + float(i) * life / SPARKS * 2.3
+		var cyc := floorf(ph / life)
+		var a := fposmod(ph, life) / life
+		var sd := float(i) * 17.3 + cyc * 5.1
+		var reach := L * (0.55 + 0.4 * _h(sd))
+		var side := (_h(sd + 1.0) * 2.0 - 1.0) * H * 0.9
+		var p := d * (6.0 + reach * a) + nrm * (side * sqrt(a) + 1.5 * sin(t * 6.0 + float(i)))
+		var col := _cool(a * 0.95)
+		draw_circle(p, lerpf(2.4, 0.7, a) * (0.7 + 0.6 * _h(sd + 2.0)), Color(col, 0.85 * (1.0 - a) * (0.6 + 0.4 * sin(t * 20.0 + float(i) * 2.0))))
+	# 코마: 머리 빛무리 일렁임
+	var br := 1.0 + 0.08 * sin(t * 4.1) + 0.05 * sin(t * 9.7)
+	draw_circle(d * 3.0, 26.0 * br, Color(C_TEAL, 0.07))
+	draw_circle(d * 2.0, 19.0 * br, Color(C_TEAL, 0.12))
+	draw_circle(Vector2.ZERO, 14.0 * (2.0 - br), Color(C_HOT, 0.16))
