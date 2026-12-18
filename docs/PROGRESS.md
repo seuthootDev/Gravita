@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **INBOX 2026-12-19 01:03 표류 반복 장애물 맵 밖 출입(Stage 111·92 + checks 검사)** → **T142c Stage 113 "보이지 않을 때 미리"** — 암흑 성운 입문(원본 가스 구름 없이, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 3절 113 줄 · 2절, 시뮬 `sim36` clouds 항목 `strong=True`). 그 뒤 114~115 → T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **T142c Stage 113 "보이지 않을 때 미리"** — 암흑 성운 입문(원본 가스 구름 없이, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 3절 113 줄 · 2절, 시뮬 `sim36` clouds 항목 `strong=True`). 그 뒤 114~115 → T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -253,11 +253,11 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-19):** INBOX 01:04 혜성 꼬리 다시 그림(연출만) — `Comet._draw` = 폴리곤 띠 4겹 + 불티 28 + 코마, 연출 시계 `_fx_t`는 그리기 전용. 판정·물리·해법 그대로(리플레이 111·112 true). 문서 `docs/tasks/INBOX-comet-tail.md`.
-- **다음 = INBOX 01:03 미처리(최우선):** 반복 표류 소행성·혜성은 맵 밖에서 들어와 맵 밖으로 나가게 — Stage 111 혜성·소행성, Stage 92 소행성 셋 다시 맞춤 + `checks.sh` 검사(drift_period > 0이면 시작·끝점이 world_bounds 밖, 여유 = 반경, 혜성은 + 꼬리 140) + RULES·ARCHITECTURE. 그 뒤 T142c Stage 113.
-- **T142c:** 암흑 성운 입문(원본 가스 구름 없이). 시뮬 `sim36` clouds `strong=True`(반경 ×1.6, `travel` 왕복 12px/s).
+- **이번(2026-12-19):** INBOX 01:03 표류 맵 밖 출입 — Stage 111 혜성·소행성 = 같은 줄 흐름 5개씩(주기 20초, 간격 4초), 해법 L 176 · Stage 92 소행성 흐름 14개(간격 2.0867초, 위상 +39f), 해법 그대로. 검사 C20(`tools/drift_bounds.py`). 문서 `docs/tasks/INBOX-drift-offmap.md`.
+- **다음 = T142c Stage 113:** 암흑 성운 입문(원본 가스 구름 없이). 시뮬 `sim36` clouds `strong=True`(반경 ×1.6, `travel` 왕복 12px/s).
+- **표류 반복(새 규칙 C20):** 시작·끝점 모두 맵 밖(몸통 24, 혜성 + 140). 짧은 박자 = 같은 줄 n개 위상 차(주기 = 간격 × n) — **시뮬 배치에도 n개 전부 넣고** 탐색(구간 밖 몸통·꼬리가 길을 막음). 혜성 흐름은 꼬리가 안 사라져 창이 좁아짐. 만드는 틀 `tools/stage_sim/_inb_s111.py stream()`.
 - **초대질량 배운 것:** 곁을 지나 빠져나오는 길은 밀기 길이 2~4f 바늘. "고리 안 입구·Goal = 들어가면 끝"이 띠 15~17f.
-- **방치 검사:** 펄서 켜짐 끝 2~3f 짧은 당김이 공짜 밀기가 됨 — 마감 전 `idle_any(l, 1)`(L 1f씩) 꼭.
+- **방치 검사:** 펄서 켜짐 끝 2~3f 짧은 당김이 공짜 밀기가 됨 — 마감 전 `idle_any(l, 1)`(L 1f씩) 꼭. 흐름이 있으면 L을 흐름 주기 전체(111 = 1200f)로.
 - **robust:** `robust.py redo` 뒤 `check`(redo 없이 check만 부르면 옛 결과). 도구가 시뮬 띠보다 너그러움.
 - **생성기 틀:** `t142b_g2.py` · `t142b_sol.py`(`NEEDBO=1 LMIN/LMAX`) · `t142b_starrob.py` · `t142b_pul.py`.
 - **111~ 기준:** 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸 ≥ 2(117·119).

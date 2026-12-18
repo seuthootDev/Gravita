@@ -32,7 +32,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - 프레임 순서: (리플레이면 `frame >= launch_frame`에서 `launch()`) → 입력(출발 전 false) → `sim_mover.sim_tick(sim_time)` → [출발 후에만] `gravity_source` 합산 → `ship.sim_step(DT, thrust, frame)` → 맵 밖 → `frame++`, `sim_time = frame * DT`.
   - **물리 값은 직접 튜닝한다(T13c):** 시간 배율 없이 `DT`=1/60, 모든 값은 실제 초 단위다. 기준 값: `thrust_accel` 130, `max_speed` 410. 천체 중력은 T15b부터 등급 표(`BodyClass.gd`). 1차 값에서의 환산 표는 `docs/tasks/T13c-physics.md`. 튜닝은 앞으로도 값 단위로 한다(SIM_SPEED 같은 전역 배율 금지).
   - **이동체 규칙(T13d, 고정):** 모든 이동체(달·소행성·잔해·위성·웜홀 연출)는 frame 0부터 `launched`와 상관없이 절대 `sim_time`으로 움직인다. 우주선만 출발 전에 멈춰 있고, 플레이어가 출발 타이밍(위상)을 고른다.
-  - 직선 표류(`DriftObstacle`)는 `drift_period`(초)마다 씬 위치로 돌아와 되풀이한다(`drift_phase` = 시작 위상). 경로 양 끝을 화면 밖에 둔다(순간이동이 안 보이게). 출발을 미뤄도 위험물이 사라지지 않는다.
+  - 직선 표류(`DriftObstacle`)는 `drift_period`(초)마다 씬 위치로 돌아와 되풀이한다(`drift_phase` = 시작 위상). 경로 양 끝을 `world_bounds` 밖에 둔다(여유 = 몸통 24, 혜성 + 꼬리 140 — `checks.sh` C20, `tools/drift_bounds.py`). 짧은 박자가 필요하면 같은 줄에 노드 n개를 위상 차(옛 주기 간격)로 띄우고 주기 = 간격 × n(Stage 92·111). 출발을 미뤄도 위험물이 사라지지 않는다.
   - 출발 전 `game_over()`/`win()`은 무시되고 웜홀도 순간이동하지 않는다. 출발 순간 이미 겹친 Area2D에는 `launch()`가 `body_entered`를 다시 쏜다.
   - 이동체 위치는 `phase + speed * t`처럼 `t`에서 직접 계산한다(누적 금지).
   - 우주선은 `move_and_slide` 없이 `position += v*DT`. 막는 충돌체가 없기 때문이다.
