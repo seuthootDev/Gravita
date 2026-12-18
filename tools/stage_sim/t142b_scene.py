@@ -1,7 +1,7 @@
 # T142b: t142b_final.json → scenes/stages/stage112/Stage112.tscn
 import json, os
 l = json.load(open('t142b_final.json'))
-SOL = (36, [84, 99, 111, 123]); STAR = (51, [99, 111, 207, 222]); ITEM = (12, [60, 75, 87, 99])  # 아이템 = 펄서 제거
+SOL = (36, [84, 99, 111, 123]); STAR = (48, [112, 130, 166, 196]); ITEM = (12, [60, 75, 87, 99])  # 아이템 = 펄서 제거
 def v(p): return f"Vector2({round(p[0], 2)}, {round(p[1], 2)})"
 def thr(t): return "PackedInt32Array(" + ", ".join(str(x) for x in t) + ")"
 pu = l['pulsar'][0]; sm = l['smbh'][0]; rf = l['refl'][0]; w1, w2 = l['worm']; pl = l['planets'][0]
