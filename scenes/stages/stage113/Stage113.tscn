@@ -109,10 +109,10 @@ shape = SubResource("CircleShape2D_1")
 position = Vector2(675.0, 600)
 
 [node name="DarkNebula" parent="." instance=ExtResource("neb")]
-position = Vector2(641.6, 213.6)
-radius = 90.3
-travel = Vector2(43.6, -119.6)
-drift_phase = 5.88
+position = Vector2(671.8, 317.8)
+radius = 91.4
+travel = Vector2(-41.6, -128.8)
+drift_phase = 20.01
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
