@@ -69,6 +69,7 @@ func _ready() -> void:
 	await _check_mid_unit_clear("stage90")  # T133: 단원 17 마무리(테서랙트 + 피날레) → 보상(무효·약화·제거 1) → 단원 18 첫 칸(91)
 	await _check_mid_unit_clear("stage95")  # T133: 단원 18 마무리(피날레) → 보상(무효 2·약화 1) → 단원 19 첫 칸(96)
 	await _check_mid_unit_clear("stage100")  # T137a: 단원 19 마무리(피날레) → 보상(무효 2·제거 1) → 단원 20 첫 칸(101)
+	await _check_mid_unit_clear("stage105")  # T137j: 단원 20 마무리(피날레) → 보상(무효·약화·보호막 1) → 단원 21 첫 칸(106)
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
