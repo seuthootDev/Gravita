@@ -44,6 +44,11 @@ func _update(frame: int) -> void:
 		_sprite.rotation = frame * 0.15
 
 
+## 영향권 링도 자홍(2026-12-18 사람). 능력 무효면 원본 파랑.
+func _ring_color() -> Color:
+	return C_MS if ability_on else super._ring_color()
+
+
 ## 강화 표시: 영향권 링 바깥 끊긴 링(용암·액체질소와 같은 말투). 켜짐이면 밝게.
 func _draw_extra(r: float, _c: Color) -> void:
 	if not ability_on:

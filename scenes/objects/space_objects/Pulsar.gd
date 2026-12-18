@@ -79,7 +79,7 @@ func get_gravity_accel(world_pos: Vector2) -> Vector2:
 
 
 func _draw() -> void:
-	var c: Color = BodyClass.PULSAR["color"]
+	var c: Color = _ring_color()
 	var w: float = BodyClass.PULSAR["width"]
 	var r := gravity_radius
 	_draw_extra(r, c)
@@ -98,6 +98,11 @@ func _draw() -> void:
 		while a < TAU:
 			draw_arc(Vector2.ZERO, r, a, minf(a + dash / r, TAU), 4, Color(c, 0.28), 1.5, true)
 			a += step
+
+
+## 영향권 링 색(PulsarMs가 덮어씀).
+func _ring_color() -> Color:
+	return BodyClass.PULSAR["color"]
 
 
 ## 강화판 표시 자리(PulsarMs가 덮어씀). 원본은 없음.
