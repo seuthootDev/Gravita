@@ -105,9 +105,9 @@ spin = 1
 script = ExtResource("4")
 
 [node name="OrangeWind" parent="." instance=ExtResource("wind")]
-position = Vector2(657.4, 411.5)
-rotation = -0.637045
-size = Vector2(186.4, 74.3)
+position = Vector2(623.7, 340.3)
+rotation = -1.537635
+size = Vector2(171.8, 92.0)
 
 [node name="OrangeWormIn" parent="." instance=ExtResource("4w")]
 position = Vector2(734.45, 422.11)
