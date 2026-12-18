@@ -21,47 +21,47 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage109"
 display_name = "S109_NAME"
-fuel_seconds = 0.73
+fuel_seconds = 0.72
 world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 500.0
-solution_thrust = PackedInt32Array(308, 328)
-launch_frame = 212
-star_solution_thrust = PackedInt32Array(294, 309)
-star_launch_frame = 215
+solution_thrust = PackedInt32Array(301, 326)
+launch_frame = 209
+star_solution_thrust = PackedInt32Array(279, 292)
+star_launch_frame = 210
 
 [node name="BlueGiant" parent="." instance=ExtResource("giant")]
-position = Vector2(592.0, 315.5)
+position = Vector2(591.5, 316.2)
 flare_period_seconds = 5.0
 flare_on_seconds = 2.0
-phase_seconds = 4.01
+phase_seconds = 4.14
 
 [node name="SpritePlanet" parent="." instance=ExtResource("sprite")]
 size_class = 1
-fan_dir_deg = 152.5
-position = Vector2(1011.9, 307.8)
+fan_dir_deg = 146.8
+position = Vector2(1024.0, 327.1)
 
 [node name="GravityViz" type="Node2D" parent="SpritePlanet"]
 script = ExtResource("4")
 
 [node name="Ln2Planet" parent="." instance=ExtResource("ln2")]
 size_class = 0
-position = Vector2(827.9, 559.2)
+position = Vector2(845.7, 569.9)
 
 [node name="GravityViz" type="Node2D" parent="Ln2Planet"]
 script = ExtResource("4")
 
 [node name="PlanetL" parent="." instance=ExtResource("gas")]
 size_class = 2
-position = Vector2(1179.2, 533.7)
+position = Vector2(1173.1, 538.8)
 
 [node name="GravityViz" type="Node2D" parent="PlanetL"]
 script = ExtResource("4")
 
 [node name="Magnetar" parent="." instance=ExtResource("mgr")]
 size_class = 0
-position = Vector2(1037.9, 602.8)
+position = Vector2(1043.9, 543.7)
 spin = 1
-sgr_phase = 0.23
+sgr_phase = 0.33
 
 [node name="GravityViz" type="Node2D" parent="Magnetar"]
 script = ExtResource("4")
@@ -74,10 +74,10 @@ shift = Vector2(-26, 14)
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(90.0, 107.1)
-initial_velocity = Vector2(207.99, -58.21)
+initial_velocity = Vector2(212.47, -57.33)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(994.2, 635.7)
+position = Vector2(952.1, 595.1)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -88,7 +88,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(632.0, 72.0)
+position = Vector2(656.0, 84.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

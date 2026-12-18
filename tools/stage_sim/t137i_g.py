@@ -37,7 +37,7 @@ def variant(l, what):
     return q
 def idle_any(l, step=1):
     return any(sim35.run(l, [L], [L], L=int(L), maxf=int(L) + 1800)['res'][0] == 1 for L in range(0, PER, step))
-def goodmask(o, G): return G & (o['spr'] > 0) & (o['frost'] > 0) & (o['mgr'] > 0)
+def goodmask(o, G): return G & (o['spr'] > 0) & (o['frost'] > 0) & ((o['mgr'] > 0) | (os.environ.get('NOMGR') == '1'))
 def evals(l, st=None):
     st = st or tuple(int(x) for x in os.environ.get('ST', '6,4,2').split(','))
     ax, o = lattice(l, st); W = o['res'] == 1

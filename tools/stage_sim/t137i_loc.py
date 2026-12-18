@@ -5,7 +5,14 @@ import t137i_g as S
 J = json.load(open(sys.argv[1])); l0 = J[int(sys.argv[2])][1] if isinstance(J, list) else J
 r = np.random.default_rng(int(sys.argv[3])); secs = float(sys.argv[4]); out = sys.argv[5]
 def jit(p, s): return (round(float(p[0] + r.normal(0, s)), 1), round(float(p[1] + r.normal(0, s)), 1))
+BODY = {0: 40, 1: 50, 2: 62}
+def clear(l):  # Goal(26)·별이 몸체·코로나에 붙지 않게(그림 겹침 금지)
+    G = np.array(l['G'])
+    for p in l['planets']:
+        if np.hypot(*(G - p['p'])) < BODY[p['cls']] + 26 + float(os.environ.get('GCLR', 34)): return False
+    return all(np.hypot(*(G - s['p'])) >= 112 + 98 + 40 for s in l['sun'])
 def tot(l):
+    if not clear(l): return 0.0, None
     s = S.evals(l)
     return (s['score'] if s else 0.0), s
 sc, s0 = tot(l0); best = (sc if not S.idle_any(l0) else 0.0, l0, s0); print('start', round(best[0], 3), s0, flush=True); t0 = time.time()

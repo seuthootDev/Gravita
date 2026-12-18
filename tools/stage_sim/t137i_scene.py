@@ -1,7 +1,7 @@
 # T137i: t137i_final.json → scenes/stages/stage109/Stage109.tscn
 import json, os, math
 l = json.load(open('t137i_final.json'))
-SOL = (212, 96, 20); STAR = (215, 79, 15)  # (L, A, N) → 밀기 [L+A, L+A+N). 지름길 없음(문서)
+SOL = (209, 92, 25); STAR = (210, 69, 13)  # (L, A, N) → 밀기 [L+A, L+A+N). 지름길 없음(문서)
 LENS = dict(p=(762, 232), rot=1.05, radii=(78, 52), shift=(-26, 14))  # 보기만(물리 없음): 거성 → 액체질소 사이 길 위
 def v(p): return f"Vector2({round(p[0], 2)}, {round(p[1], 2)})"
 spr, ln2, pl, mgr = l['planets']; sun = l['sun'][0]
