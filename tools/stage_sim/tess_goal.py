@@ -1,8 +1,8 @@
-# INBOX 2026-12-17 14:40 테서랙트 수용 기준: 아이템 없이 본 맵 1에서 Goal에 닿는 길 = 0 (sim35, tess.goal_on 기본 켬).
+# INBOX 2026-12-17 14:40 테서랙트 수용 기준: 아이템 없이 본 맵 1에서 Goal에 닿는 길 = 0 (sim36, tess.goal_on 기본 켬).
 # 격자 = 출발 L 0~299 × 밀기 시작 L+A(A 0~150) × 길이 N(0~본 맵 1 탱크), 걸음 STEP(기본 1). 아이템 길은 세지 않는다(사람 결정).
 # 사용: STEP=1 python tess_goal.py 81 82 ...   → "<N> main1_goal <수> idle_core <L 수>/<전체> [대표 L A N]"
 import sys, os, time, numpy as np
-import sim35 as S
+import sim36 as S   # T142d: sim36 = sim35 + 강화판 C(없으면 비트까지 같음)
 from tess_items import ST, mod, m1
 
 

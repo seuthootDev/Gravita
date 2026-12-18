@@ -8,7 +8,7 @@ import sys, json, time, os, importlib, numpy as np
 import sim35 as S
 
 ST = {81: 't127a_lay', 82: 't127b_lay', 83: 't127c_lay', 84: 't127d_lay', 85: 't127e_lay', 86: 't128a_lay', 87: 't128b_lay',
-      88: 't128c_lay', 89: 't128d_lay', 90: 't128e_lay', 94: 't132d_lay', 98: 't132h_lay', 104: 't137d_lay', 108: 't137h_lay'}
+      88: 't128c_lay', 89: 't128d_lay', 90: 't128e_lay', 94: 't132d_lay', 98: 't132h_lay', 104: 't137d_lay', 108: 't137h_lay', 114: 't142d_lay'}
 ANS = {89: 0, 90: 0}
 GRAV = ['gravity_up', 'gravity_down', 'gravity_off', 'gravity_invert']
 

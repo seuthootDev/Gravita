@@ -176,6 +176,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage111", "icon": "jet_blue", "name": "S111_NAME", "path": "res://scenes/stages/stage111/Stage111.tscn"},
 	{"id": "stage112", "icon": "blackhole", "name": "S112_NAME", "path": "res://scenes/stages/stage112/Stage112.tscn"},
 	{"id": "stage113", "icon": "cloud", "name": "S113_NAME", "path": "res://scenes/stages/stage113/Stage113.tscn"},
+	{"id": "stage114", "icon": "blackhole", "name": "S114_NAME", "path": "res://scenes/stages/stage114/Stage114.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
