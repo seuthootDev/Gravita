@@ -70,7 +70,7 @@
 | 태양 | 청색 거성 ✅ T136b 구현(1절) | **크기·범위·열을 강화**: 몸체·영향권·코로나가 커지고 플레어가 길어짐. 세기는 시작안 1,750만(태양 1,600만) — 몸체가 커서 최대 당김은 블랙홀보다 훨씬 약하게 유지 | 흰색에서 파란색, 더 큰 코로나 | ![space_sun](gimmicks/space_sun.png) → ![space_blue_giant](gimmicks/space_blue_giant.png) |
 | 블랙홀 | 초대질량 블랙홀 ✅ T141a 구현(1절) | **세기를 강화**: 시작안 2,700만(블랙홀 1,800만의 1.5배 = 중력 강화 아이템 배율), 영향권 확대, 도는 강착원반 링은 위험(틈으로 통과). 최대 당김은 게임에서 가장 셈 | 더 크고 주황빛 강착원반 | ![space_blackhole](gimmicks/space_blackhole.png) → ![space_blackhole_sm](gimmicks/space_blackhole_sm.png) |
 | 펄서 | 밀리초 펄서 ✅ T136b 구현(1절) | 켜짐·꺼짐 박자가 빠름(÷2, 2026-12-18 ÷3에서 늦춤) | 빛줄기 4줄기(X자) + 회전 잔상 호 + 흰→자홍 색(2026-12-17 다시 그림) | ![space_pulsar](gimmicks/space_pulsar.png) → ![space_pulsar_ms](gimmicks/space_pulsar_ms.png) |
-| 소행성 | 혜성 ✅ T141a 구현(1절) | 몸통 외에 꼬리도 위험 | 푸른 꼬리 | ![space_asteroid_a](gimmicks/space_asteroid_a.png) → ![space_comet](gimmicks/space_comet.png) |
+| 소행성 | 혜성 ✅ T141a 구현(1절) | 몸통 외에 꼬리도 위험 | 타들어 가는 푸른 꼬리(깜빡이는 띠·불티·일렁이는 코마, 2026-12-19 INBOX) | ![space_asteroid_a](gimmicks/space_asteroid_a.png) → ![space_comet](gimmicks/space_comet.png) |
 | 가스 구름 | 암흑 성운 ✅ T141a 구현(1절) | 더 크고, 천천히 떠다님 | 거의 검은 보라색, 가장자리만 희미하게 빛남 | ![space_gas_cloud](gimmicks/space_gas_cloud.png) → ![space_dark_nebula](gimmicks/space_dark_nebula.png) |
 | 플라즈마 폭풍 | 플라즈마 허리케인 | 더 크고, 주변에 회전 영역 | 나선 팔이 더 많고 진한 분홍 | ![space_plasma_storm](gimmicks/space_plasma_storm.png) → (아직) |
 | 지자기 폭풍 | 캐링턴 폭풍 | 방향이 더 자주 뒤집히고 회전도 셈 | 오로라가 붉은색까지 번짐 | — |
@@ -98,6 +98,10 @@
 **강화판 C 원본과 나란히(T141a):** 왼쪽 = 원본 → 가운데 = 강화판 → 오른쪽 = 능력 무효를 쓴 강화판(원본 수준). 위 = 소행성 → 혜성(꼬리) · 아래 = 가스 구름 → 암흑 성운(× 1.6, 테 = 숨김 경계) / 블랙홀 그림 = 블랙홀 → 초대질량(주황 고리·틈 2개, 영향권 390) → 무효(블랙홀 수치, 고리 없음)
 
 ![T141a 원본과 강화판](screenshots/T141a-strong-c.png)
+
+**혜성 꼬리 확대(2026-12-19 INBOX 다시 그림):** 소행성 → 혜성(먼지 띠·판정 띠 반폭 10·길이 140 끝 반원·이온 심·불티·코마, 프레임마다 흔들림) → 무효(꼬리 없음)
+
+![혜성 꼬리 확대](screenshots/INBOX-comet-tail.png)
 
 ![T141a 블랙홀과 초대질량 블랙홀](screenshots/T141a-strong-c-smbh.png)
 

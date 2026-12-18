@@ -87,8 +87,30 @@ static func _cool(k: float) -> Color:
 	return C_COOL.lerp(C_VIOLET, (k - 0.75) / 0.25)
 
 
-## 꼬리(INBOX 2026-12-19): 먼지 꼬리(살짝 휜 옅은 겹) + 판정 띠(반폭 그대로, 폭 깜빡임) + 이온 심(가장 밝은 줄, 길이 140 끝까지)
-## + 떨어져 나가는 불티 + 일렁이는 코마. `<filter>` 없이 반투명 원만. 무효면 아무것도 안 그림(= 소행성).
+## 띠 하나(머리 → 끝): 점마다 반폭 w(k)·중심 가로 이탈·색. 꼭짓점 색 폴리곤이라 원 겹 자국이 없다.
+func _ribbon(d: Vector2, nrm: Vector2, length: float, n: int, w: Callable, off: Callable, col: Callable) -> void:
+	var top := PackedVector2Array()
+	var bot := PackedVector2Array()
+	var ct := PackedColorArray()
+	var cb := PackedColorArray()
+	for i in n + 1:
+		var k := float(i) / n
+		var c: Vector2 = d * (length * k) + nrm * float(off.call(k))
+		var hw: float = w.call(k)
+		top.append(c + nrm * hw)
+		bot.append(c - nrm * hw)
+		var cc: Color = col.call(k)
+		ct.append(cc)
+		cb.append(cc)
+	bot.reverse()
+	cb.reverse()
+	top.append_array(bot)
+	ct.append_array(cb)
+	draw_polygon(top, ct)
+
+
+## 꼬리(INBOX 2026-12-19): 먼지 꼬리(살짝 휜 옅은 띠) + 판정 띠(반폭 그대로, 가장자리 깜빡임) + 안쪽 불꽃 + 이온 심(가장 밝은 줄, 길이 140 끝까지)
+## + 떨어져 나가는 불티 + 일렁이는 코마. `<filter>` 없이 반투명 폴리곤·원만. 무효면 아무것도 안 그림(= 소행성).
 func _draw() -> void:
 	if not ability_on:
 		return
@@ -97,26 +119,34 @@ func _draw() -> void:
 	var L := BodyClass.COMET_TAIL_LEN
 	var H := BodyClass.COMET_TAIL_HALF
 	var t := _fx_t
-	var n := 44
-	# 겹 1: 먼지 꼬리 — 끝으로 갈수록 한쪽으로 휨(끝 가로 이탈 ≤ 5px), 보라로 식음, 길이 깜빡임
-	var dust_len := L * (0.9 + 0.05 * sin(t * 2.3))
-	for i in n + 1:
-		var k := float(i) / n
-		var c := d * (dust_len * k) + nrm * (5.0 * k * k + 1.2 * sin(t * 3.1 + k * 7.0) * k)
-		var r := H * lerpf(0.9, 1.15, k) * (1.0 + 0.12 * sin(t * 5.0 + k * 11.0))
-		draw_circle(c, r, Color(_cool(0.3 + 0.7 * k), 0.07 * (1.0 - 0.7 * k)))
-	# 겹 2: 판정 띠 — 반폭 H, 폭이 깜빡이되 끝까지 남음
-	for i in n + 1:
-		var k := float(i) / n
-		var c := d * (L * k)
-		var wob := 0.85 + 0.15 * sin(t * 9.0 - k * 14.0) * sin(t * 4.3 + k * 5.0)
-		draw_circle(c, H * wob, Color(_cool(k), 0.13 * (1.0 - 0.55 * k)))
-	# 겹 3: 이온 심 — 가장 밝은 중심 줄, 가로 흔들림 ≤ 1.5px, 끝까지 보임
-	for i in n + 1:
-		var k := float(i) / n
-		var c := d * (L * k) + nrm * (1.5 * k * sin(t * 7.0 - k * 9.0))
-		var fl := 0.8 + 0.2 * sin(t * 13.0 - k * 20.0)
-		draw_circle(c, lerpf(5.5, 1.4, k) * fl, Color(_cool(k * 0.8), (0.7 - 0.5 * k) * fl))
+	var n := 36
+	# 먼지 꼬리 — 끝으로 갈수록 한쪽으로 휨(끝 가로 이탈 ≤ 5px), 보라로 식음, 길이 깜빡임
+	_ribbon(d, nrm, L * (0.9 + 0.05 * sin(t * 2.3)), n,
+		func(k): return H * lerpf(0.7, 1.2, k) * (1.0 + 0.15 * sin(t * 5.0 + k * 11.0)),
+		func(k): return 5.0 * k * k + 1.2 * k * sin(t * 3.1 + k * 7.0),
+		func(k): return Color(_cool(0.3 + 0.7 * k), 0.10 * (1.0 - k) * minf(1.0, k * 8.0)))
+	# 판정 띠 — 반폭 H, 가장자리만 깜빡이고 끝(140)까지 남음
+	_ribbon(d, nrm, L, n,
+		func(k): return H * (0.88 + 0.12 * sin(t * 9.0 - k * 14.0) * sin(t * 4.3 + k * 5.0)),
+		func(_k): return 0.0,
+		func(k): return Color(_cool(0.35 + 0.65 * k), 0.20 - 0.11 * k))
+	# 판정 띠 끝 반원 캡(판정 = 캡슐) — 띠와 겹치지 않게 바깥 반원만
+	var cap := PackedVector2Array()
+	var rc := H * 0.88
+	for j in 13:
+		var ang := -PI / 2 + PI * float(j) / 12.0
+		cap.append(d * L + (d * cos(ang) + nrm * sin(ang)) * rc)
+	draw_colored_polygon(cap, Color(_cool(1.0), 0.09))
+	# 안쪽 불꽃 — 혀처럼 날름거림
+	_ribbon(d, nrm, L * (0.93 + 0.07 * sin(t * 6.3)), n,
+		func(k): return H * lerpf(0.65, 0.25, k) * (0.75 + 0.25 * sin(t * 11.0 - k * 17.0)),
+		func(k): return 1.5 * k * sin(t * 7.0 - k * 9.0),
+		func(k): return Color(_cool(k * 0.9), 0.38 * (1.0 - 0.75 * k)))
+	# 이온 심 — 가장 밝은 줄, 끝까지 보임
+	_ribbon(d, nrm, L, n,
+		func(k): return lerpf(3.2, 0.8, k) * (0.8 + 0.2 * sin(t * 13.0 - k * 20.0)),
+		func(k): return 1.5 * k * sin(t * 7.0 - k * 9.0),
+		func(k): return Color(_cool(k * 0.75), 0.95 - 0.6 * k))
 	# 불티: 머리에서 뒤로 흩어지며 식고 사라짐
 	for i in SPARKS:
 		var life := 0.9 + 0.5 * _h(float(i) * 3.7)
@@ -125,10 +155,10 @@ func _draw() -> void:
 		var a := fposmod(ph, life) / life
 		var sd := float(i) * 17.3 + cyc * 5.1
 		var reach := L * (0.55 + 0.4 * _h(sd))
-		var side := (_h(sd + 1.0) * 2.0 - 1.0) * H * 0.9
+		var side := (_h(sd + 1.0) * 2.0 - 1.0) * H * 0.8
 		var p := d * (6.0 + reach * a) + nrm * (side * sqrt(a) + 1.5 * sin(t * 6.0 + float(i)))
 		var col := _cool(a * 0.95)
-		draw_circle(p, lerpf(2.4, 0.7, a) * (0.7 + 0.6 * _h(sd + 2.0)), Color(col, 0.85 * (1.0 - a) * (0.6 + 0.4 * sin(t * 20.0 + float(i) * 2.0))))
+		draw_circle(p, lerpf(3.0, 0.9, a) * (0.7 + 0.6 * _h(sd + 2.0)), Color(col, 1.0 * (1.0 - a) * (0.6 + 0.4 * sin(t * 20.0 + float(i) * 2.0))))
 	# 코마: 머리 빛무리 일렁임
 	var br := 1.0 + 0.08 * sin(t * 4.1) + 0.05 * sin(t * 9.7)
 	draw_circle(d * 3.0, 26.0 * br, Color(C_TEAL, 0.07))

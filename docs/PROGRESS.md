@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T142c Stage 113 "보이지 않을 때 미리"** — 암흑 성운 입문(원본 가스 구름 없이, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 3절 113 줄 · 2절, 시뮬 `sim36` clouds 항목 `strong=True`). 그 뒤 114~115 → T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **INBOX 2026-12-19 01:03 표류 반복 장애물 맵 밖 출입(Stage 111·92 + checks 검사)** → **T142c Stage 113 "보이지 않을 때 미리"** — 암흑 성운 입문(원본 가스 구름 없이, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 3절 113 줄 · 2절, 시뮬 `sim36` clouds 항목 `strong=True`). 그 뒤 114~115 → T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -239,6 +239,7 @@
 - [x] T140. 120칸 + 선택 화면 🔍 (2026-12-18, [`docs/tasks/T140-units2223.md`](tasks/T140-units2223.md): `SLOT_COUNT` 120·단원 22 "꼬리와 그림자"·23 "겹쳐 오는 폭풍" 번역 키·`S111~S120_NAME` 13언어·별자리 22 혜성·23 겹·stage110 보상 무효 2·약화 1·엔딩 = 120 뒤, 리플레이 1~110 + objects true, FlowRunner ok=true)
 - [x] T141a. 강화판 C — 혜성·초대질량 블랙홀·암흑 성운 🔍 (혜성 꼬리 140 `COMET` · 초대질량 2,700만·영향권 390 + 도는 고리 r180 틈 2개 `DISK` · 암흑 성운 × 1.6 왕복 12 px/s, 무효 = 원본 수준, sim36 eq fails 0, OBJ 9줄 엔진 = 시뮬) — 2026-12-18
 - [ ] T142a~e. Stage 111~115 — 111 ✓ 2026-12-19 ([`docs/stages/stage111.md`](stages/stage111.md): 혜성 꼬리·소행성 4초 박자 출발 창 37% · 블루 제트 · 용암 · 정거장 급유 뒤 밀기 2 · 행성 M, 지름길 혜성 능력 무효, robust 0 below, 리플레이 1~111 true) · 112 ✓ 2026-12-19 ([`docs/stages/stage112.md`](stages/stage112.md): 펄서 꺼짐 + 초대질량 고리 틈 출발 창 21% → 고리 안 웜홀 입구 → 출구 · 반사판 · 밀기 2 · 행성 L · 원본 블랙홀 곁 Goal, 지름길 펄서 제거(창 33%), robust 0 below, 리플레이 1~112 true)
+- [x] INBOX 2026-12-19 01:04 혜성 꼬리 "타들어 가는" 연출 (`Comet._draw` 폴리곤 띠 4겹 + 불티 + 코마, 프레임 시간 그리기 전용, 판정 그대로, 리플레이 111·112 true, [`docs/tasks/INBOX-comet-tail.md`](tasks/INBOX-comet-tail.md)) — 2026-12-19
 - [ ] T141b. 강화판 D — 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 🔍
 - [ ] T142f~j. Stage 116~120 (**T142j 마감 바퀴 끝 `loop/STOP`**)
 - [ ] T143. 120 중간 QA 🔍 (재개 뒤)
@@ -252,17 +253,18 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-19):** T142b Stage 112 — 펄서 꺼짐 + 초대질량 고리 틈에 출발 → 18f 뒤 틈으로 고리 안 웜홀 입구 → 출구 → 반사판 → 밀기 2번 → 행성 L → 원본 블랙홀 곁 Goal. 문서 `docs/stages/stage112.md`.
-- **다음:** T142c Stage 113(암흑 성운 입문, 원본 가스 구름 없이). 시뮬 `sim36` clouds `strong=True`(반경 ×1.6, `travel` 왕복 12px/s).
-- **초대질량 배운 것:** 곁을 지나 빠져나오는 길은 밀기 길이 2~4f 바늘(어느 배치·상한이든). "고리 안 입구·Goal = 들어가면 끝"이 띠 15~17f. 113~115·119·120에서 초대질량은 이 틀로.
-- **방치 검사:** 펄서 켜짐 끝 2~3f의 짧은 당김이 공짜 밀기가 돼 방치 WIN이 생김 — 생성기 `idle_any(l, 3)`가 놓침, 마감 전 `idle_any(l, 1)`(L 1f씩) 꼭.
-- **robust 도구는 내 띠보다 너그러움**(다음 밀기 다시 맞춤 + GRID) — 시뮬 띠 4~5f여도 엔진은 통과할 수 있음. 그래도 `robust.py redo` 뒤 `check`(redo 없이 check만 부르면 옛 결과).
-- **생성기 틀:** `t142b_g2.py`(앞: 펄서·블랙홀·밀기 1 표본 → 초대질량 자리·위상 훑기 → 뒤) · `t142b_sol.py`(`NEEDBO=1 LMIN/LMAX`) · `t142b_starrob.py`(별 자리마다 띠) · `t142b_pul.py`(펄서 훑기).
-- **111~ 새 기준:** 한 맵 판단 4 칸 ≥ 3(111 = 4, 112 = 4 — 다만 112 두 밀기 다 필요한 승리 9%) · 연료 판단 칸 ≥ 2(111 약하게, 117·119).
+- **이번(2026-12-19):** INBOX 01:04 혜성 꼬리 다시 그림(연출만) — `Comet._draw` = 폴리곤 띠 4겹 + 불티 28 + 코마, 연출 시계 `_fx_t`는 그리기 전용. 판정·물리·해법 그대로(리플레이 111·112 true). 문서 `docs/tasks/INBOX-comet-tail.md`.
+- **다음 = INBOX 01:03 미처리(최우선):** 반복 표류 소행성·혜성은 맵 밖에서 들어와 맵 밖으로 나가게 — Stage 111 혜성·소행성, Stage 92 소행성 셋 다시 맞춤 + `checks.sh` 검사(drift_period > 0이면 시작·끝점이 world_bounds 밖, 여유 = 반경, 혜성은 + 꼬리 140) + RULES·ARCHITECTURE. 그 뒤 T142c Stage 113.
+- **T142c:** 암흑 성운 입문(원본 가스 구름 없이). 시뮬 `sim36` clouds `strong=True`(반경 ×1.6, `travel` 왕복 12px/s).
+- **초대질량 배운 것:** 곁을 지나 빠져나오는 길은 밀기 길이 2~4f 바늘. "고리 안 입구·Goal = 들어가면 끝"이 띠 15~17f.
+- **방치 검사:** 펄서 켜짐 끝 2~3f 짧은 당김이 공짜 밀기가 됨 — 마감 전 `idle_any(l, 1)`(L 1f씩) 꼭.
+- **robust:** `robust.py redo` 뒤 `check`(redo 없이 check만 부르면 옛 결과). 도구가 시뮬 띠보다 너그러움.
+- **생성기 틀:** `t142b_g2.py` · `t142b_sol.py`(`NEEDBO=1 LMIN/LMAX`) · `t142b_starrob.py` · `t142b_pul.py`.
+- **111~ 기준:** 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸 ≥ 2(117·119).
 - **일정:** 2026-12-17 12:55 INBOX — T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`.
 - **씬 만들 때 꼭:** `max_speed` = 시뮬 `vmax`, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, `robust.py` MAX_STAGE 올림, 새 글자 = `tr()` + CSV 13언어.
-- **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(약 25칸 5분).
-- **FlowRunner 고장(T142a 발견, BACKLOG) 그대로** — 112는 단원 중간이라 영향 없음, 115 마감 전엔 고쳐야 단원 넘김 검사가 돎.
+- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(약 25칸 5분).
+- **FlowRunner 고장(T142a 발견, BACKLOG) 그대로** — 115 마감 전엔 고쳐야 단원 넘김 검사가 돎.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
 - **주의(T133):** 게임 실행·정지 뒤 에디터가 열린 씬·`.translation`을 디스크에 다시 쓸 수 있음 — 바퀴 시작·마감 때 `git status`에 안 고친 파일이 있으면 되돌린다.
 
