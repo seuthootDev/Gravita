@@ -949,7 +949,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | 태스크 | 내용 |
 |---|---|
 | T139 | **완료(2026-12-18)** Stage 111~120 아이디어 문서 (만들지 않음) |
-| T140 | 120칸 + 선택 화면 🔍 (T135 방식: `SLOT_COUNT` 120, 단원 22·23 이름·`S111~S120_NAME` 번역 키 13언어 + 글꼴 서브셋, `UNIT_SHAPES`, `UNIT_REWARDS` stage110 = 무효 2·약화 1, 엔딩 = 120 뒤, 리플레이 1~110 그대로, FlowRunner ok=true(110 → 111 단원 넘김)) |
+| T140 | **완료(2026-12-18)** 120칸 + 선택 화면 🔍 ([`docs/tasks/T140-units2223.md`](tasks/T140-units2223.md), T135 방식: `SLOT_COUNT` 120, 단원 22·23 이름·`S111~S120_NAME` 번역 키 13언어 + 글꼴 서브셋, `UNIT_SHAPES`, `UNIT_REWARDS` stage110 = 무효 2·약화 1, 엔딩 = 120 뒤, 리플레이 1~110 그대로, FlowRunner ok=true(110 → 111 단원 넘김)) |
 | T141a | 강화판 C 🔍 — 혜성·초대질량 블랙홀·암흑 성운(스펙 1절 시작안, 실패 사유 `COMET`·`DISK` 번역 키, `sim36` eq fails 0, 능력 무효 = 원본 수준, SVG 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷) |
 | T142a~e | Stage 111 꼬리까지 지나간 뒤 · 112 고리 틈이 올 때 · 113 보이지 않을 때 미리 · 114 꼬리 사이로 방에(테서랙트) · 115 센 쪽 곁은 멀리(마무리 + 피날레, stage115 보상 = 무효 2·약화 1) |
 | T141b | 강화판 D 🔍 — 반복 FRB·캐링턴 폭풍(코드 그림)·플라즈마 허리케인(같은 방식, `sim37`) |

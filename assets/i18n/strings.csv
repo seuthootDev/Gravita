@@ -34,8 +34,8 @@ S117_NAME,While It Flips Twice,두 번 뒤집히는 동안,二度反転する間
 S118_NAME,Around the Vortex Edge,소용돌이 바깥을 돌아,渦の外側を回って,绕着漩涡外圈,繞著漩渦外圈,Por fuera del remolino,Autour du bord du tourbillon,Außen um den Wirbel,Pela borda do redemoinho,Вокруг края вихря,Wokół skraju wiru,Girdabın dışından dolan,Attorno al bordo del vortice
 S119_NAME,Ride the Ring Back Out,고리를 타고 돌아 나간다,輪に乗って戻り出る,乘着光环绕回,乘著光環繞回,Rodea el anillo y sal,Suis l'anneau pour ressortir,Mit dem Ring hinaus,Contorne o anel e saia,По кольцу — и наружу,Po pierścieniu na zewnątrz,Halkayla dönüp çık,Segui l'anello e riesci
 S120_NAME,Through the Layers at Once,겹 사이로 한 번에,層の間を一気に,一口气穿过层间,一口氣穿過層間,"Entre capas, de una vez",Entre les couches d'un trait,In einem Zug durch die Schichten,"Entre camadas, de uma vez",Сквозь слои за раз,Przez warstwy za jednym razem,Katmanlar arasından tek seferde,Tra gli strati in un colpo
-UNIT22_NAME,Tails and Shadows,꼬리와 그림자,尾と影,彗尾与暗影,彗尾與暗影,Colas y sombras,Queues et ombres,"Schweif, Schatten",Caudas e sombras,Хвосты и тени,Ogony i cienie,Kuyruk ve gölge,Code e ombre
-UNIT23_NAME,Layered Storms,겹쳐 오는 폭풍,重なる嵐,层层风暴,層層風暴,Tormentas dobles,Orages superposés,Schichtstürme,Tempestades duplas,Слои бурь,Burze warstwami,Üst üste fırtına,Tempeste a strati
+UNIT22_NAME,Tails and Shadows,꼬리와 그림자,尾と影,彗尾与暗影,彗尾與暗影,Colas y sombras,"Queues, ombres","Schweif, Schatten",Cauda e sombra,Хвосты и тени,Ogony i cienie,Kuyruk ve gölge,Code e ombre
+UNIT23_NAME,Layered Storms,겹쳐 오는 폭풍,重なる嵐,层层风暴,層層風暴,Doble tormenta,Orages empilés,Schichtstürme,Tormenta dupla,Слои бурь,Burze warstwami,Katlı fırtına,Tempeste doppie
 TESS_LBL_REFLECTOR,Reflector,반사판,反射板,反射板,反射板,Reflector,Réflecteur,Reflektor,Refletor,Отражатель,Reflektor,Yansıtıcı,Riflettore
 TESS_LBL_WIND,Wind belt,바람 띠,風の帯,风带,風帶,Franja de viento,Bande de vent,Windband,Faixa de vento,Полоса ветра,Pas wiatru,Rüzgâr kuşağı,Fascia di vento
 TESS_LBL_PLANET_S,Planet S,행성 S,惑星 S,行星 S,行星 S,Planeta S,Planète S,Planet S,Planeta S,Планета S,Planeta S,Gezegen S,Pianeta S
