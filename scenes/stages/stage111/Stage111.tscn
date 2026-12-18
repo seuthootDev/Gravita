@@ -24,10 +24,10 @@ display_name = "S111_NAME"
 fuel_seconds = 0.61
 world_bounds = Rect2(0, 0, 1440, 756)
 max_speed = 500.0
-solution_thrust = PackedInt32Array(160, 188, 364, 385)
-launch_frame = 152
-star_solution_thrust = PackedInt32Array(152, 182, 320, 326)
-star_launch_frame = 152
+solution_thrust = PackedInt32Array(184, 212, 388, 409)
+launch_frame = 176
+star_solution_thrust = PackedInt32Array(176, 206, 344, 350)
+star_launch_frame = 176
 item_solution_thrust = PackedInt32Array(98, 126, 302, 323)
 item_launch_frame = 90
 item_solution_items = {
@@ -35,16 +35,64 @@ item_solution_items = {
 }
 
 [node name="Comet" parent="." instance=ExtResource("cm")]
-position = Vector2(315.6, 364.3)
+position = Vector2(243.75, 950.0)
 drift_velocity = Vector2(7.9, -64.4)
-drift_period = 4.0
-drift_phase = 0.6
+drift_period = 20.0
+drift_phase = 9.6947
+
+[node name="Comet2" parent="." instance=ExtResource("cm")]
+position = Vector2(243.75, 950.0)
+drift_velocity = Vector2(7.9, -64.4)
+drift_period = 20.0
+drift_phase = 13.6947
+
+[node name="Comet3" parent="." instance=ExtResource("cm")]
+position = Vector2(243.75, 950.0)
+drift_velocity = Vector2(7.9, -64.4)
+drift_period = 20.0
+drift_phase = 17.6947
+
+[node name="Comet4" parent="." instance=ExtResource("cm")]
+position = Vector2(243.75, 950.0)
+drift_velocity = Vector2(7.9, -64.4)
+drift_period = 20.0
+drift_phase = 1.6947
+
+[node name="Comet5" parent="." instance=ExtResource("cm")]
+position = Vector2(243.75, 950.0)
+drift_velocity = Vector2(7.9, -64.4)
+drift_period = 20.0
+drift_phase = 5.6947
 
 [node name="Asteroid" parent="." instance=ExtResource("ast")]
-position = Vector2(400.4, 144.0)
+position = Vector2(421.58, -30.0)
 drift_velocity = Vector2(-6.0, 49.3)
-drift_period = 4.0
-drift_phase = 0.98
+drift_period = 20.0
+drift_phase = 4.5094
+
+[node name="Asteroid2" parent="." instance=ExtResource("ast")]
+position = Vector2(421.58, -30.0)
+drift_velocity = Vector2(-6.0, 49.3)
+drift_period = 20.0
+drift_phase = 8.5094
+
+[node name="Asteroid3" parent="." instance=ExtResource("ast")]
+position = Vector2(421.58, -30.0)
+drift_velocity = Vector2(-6.0, 49.3)
+drift_period = 20.0
+drift_phase = 12.5094
+
+[node name="Asteroid4" parent="." instance=ExtResource("ast")]
+position = Vector2(421.58, -30.0)
+drift_velocity = Vector2(-6.0, 49.3)
+drift_period = 20.0
+drift_phase = 16.5094
+
+[node name="Asteroid5" parent="." instance=ExtResource("ast")]
+position = Vector2(421.58, -30.0)
+drift_velocity = Vector2(-6.0, 49.3)
+drift_period = 20.0
+drift_phase = 0.5094
 
 [node name="BlueJet" parent="." instance=ExtResource("jet")]
 size_class = 0

@@ -283,5 +283,13 @@ if [ -n "$wh" ]; then
   bad "wormhole endpoint art vs link colour: $wh" "override the endpoint Sprite2D texture (see Stage10 AmberIn)"
 else pass "wormhole endpoint art matches link pair_style"; fi
 
+# C20 — (2026-12-19 INBOX 01:03, human decision) a repeating drift obstacle (drift_period > 0) jumps from its end
+# point back to its start point, so both must be outside world_bounds by its visual radius (24), comets also by the
+# tail (140). why: Stage 111 comet/asteroid and Stage 92 asteroids vanished and reappeared mid-screen.
+db=$(python tools/drift_bounds.py 2>&1)
+if [ -n "$db" ]; then
+  bad "drift obstacle teleports on screen: $db" "extend the path off-map both ends (same speed, several nodes phase-shifted by the old period — see Stage 111)"
+else pass "repeating drift obstacles enter and leave off-map"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
