@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar.tscn" id="pulsar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole.tscn" id="bh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Sm.tscn" id="smbh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ringed.tscn" id="big"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage112" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage112"
+display_name = "S112_NAME"
+fuel_seconds = 0.57
+world_bounds = Rect2(0, 0, 1440, 756)
+max_speed = 580.0
+solution_thrust = PackedInt32Array(84, 99, 111, 123)
+launch_frame = 36
+star_solution_thrust = PackedInt32Array(99, 111, 207, 222)
+star_launch_frame = 51
+item_solution_thrust = PackedInt32Array(60, 75, 87, 99)
+item_launch_frame = 12
+item_solution_items = {
+"Pulsar": "gravity_off"
+}
+
+[node name="Pulsar" parent="." instance=ExtResource("pulsar")]
+position = Vector2(230.0, 200.0)
+on_seconds = 0.8
+off_seconds = 2.2
+phase_seconds = 0.375
+
+[node name="BlackHoleSm" parent="." instance=ExtResource("smbh")]
+position = Vector2(282.6, 455.1)
+disk_phase_deg = 176.0
+
+[node name="WormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(207.8, 366.2)
+partner_path = NodePath("../WormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(757.9, 572.3)
+partner_path = NodePath("../WormIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../WormIn")
+b_path = NodePath("../WormOut")
+
+[node name="Reflector" parent="." instance=ExtResource("refl")]
+position = Vector2(900.9, 631.3)
+rotation = 2.983
+length = 164.6
+
+[node name="BigPlanet" parent="." instance=ExtResource("big")]
+size_class = 2
+position = Vector2(1140.3, 240.5)
+
+[node name="GravityViz" type="Node2D" parent="BigPlanet"]
+script = ExtResource("4")
+
+[node name="BlackHole" parent="." instance=ExtResource("bh")]
+position = Vector2(750.6, 214.1)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 327.9)
+initial_velocity = Vector2(181.87, 7.74)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(843.3, 156.1)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1000.0, 160.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
