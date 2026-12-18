@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T139 Stage 111~120 아이디어 문서** (만들지 않음, PLAN 롤링 계획: `docs/superpowers/specs/<날짜>-stage111-120-ideas.md` + PLAN에 111~120 구간 태스크 표 — 남은 수치 그룹 셋(혜성·초대질량 블랙홀·암흑 성운), **stage110 단원 보상(`UNIT_REWARDS`)도 여기서 정함**, T138 추천 ①~③ 반영) → 칸 늘리기·강화판 오브젝트 → Stage 111~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **Stage 120 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **T140 120칸 + 선택 화면 🔍** (T135 방식, PLAN "111~120 구간 태스크 표": `SLOT_COUNT` 120·단원 22 "꼬리와 그림자"·23 "겹쳐 오는 폭풍"·`S111~S120_NAME` 13언어, stage110 보상 = 무효 2·약화 1, 엔딩 = 120 뒤) → T141a 강화판 C → Stage 111~115 → T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -235,7 +235,13 @@
 - [x] INBOX 14:40 후속 — Stage 104 본 맵 1 Goal 길 0 (8,375 → 0: 정지 소행성 `BlockAsteroid` (1098,198)이 주황 블랙홀 오른쪽 위 호를 막음, 본 맵 1·2 창·틀린 ●▲·해법 frame 그대로, 리플레이 WIN 238/242, robust 0 below) — 2026-12-17
 - [x] T137f~j. Stage 106~110 — **(2026-12-18 INBOX 밀리초 펄서 ÷2로 106·108 다시 맞춤 — 값은 각 스테이지 문서)** 106 ✔ 2026-12-17(자이언트 제트 빔 사이 출발 창 40% → 밀리초 펄서 곁 밀기 시작(켜짐 수) → 원본 펄서 → 중력건이 센 행성 M → 태양풍 띠 → Goal, 지름길 = 원본 펄서 약화(스펙 밀리초 무효는 바늘뿐), robust 0 below, 회귀 1~105 true) · 107 ✔ 2026-12-18(설치탄 바람 띠 켜짐 240/720f 사이 출발 창 31% → TGF 곁 짧은 밀기 → 태양풍 띠는 손 떼고 → 구름 속 블랙홀 → 용암 열 가장자리 → Goal, 지름길 없음(블랙홀 약화·용암 무효 = 방치 WIN), TGF는 중력만, robust 0 below, 회귀 1~106 true) · 108 ✔ 2026-12-18(테서랙트: 레이저 둘이 지우고 남은 밀리초 펄서 박자 덩이에 출발 → 28f 밀어 태양풍 띠가 주황 블랙홀로 → 방(달 둘) 코어 +20f 짧게 → ◆ 오렌지 웜홀 짝(입구 = 펄서 뒤 같은 박자) → 가속 반사판 → 레이저 3·4 곁 Goal, 창 40%/38%, 본 맵 1 Goal 0(정지 소행성 둘), 틀린 ●·▲ 0, robust 0 below, 회귀 1~107 true) · 109 ✔ 2026-12-18(청색 거성 플레어 걷힌 틈에 코로나 바로 밖을 크게 돌아 출발 창 32% → 꼭대기 너머 밀기(N 18~32) → 붉은 요정 부채꼴 → 액체질소 서리 가장자리 → 마그네타 SGR 링이 쓰는 Goal, 별 = 일찍 짧게 밀어 더 큰 원, 지름길 없음(거성 무효 = 다른 길 바늘), 요정은 중력만, 꾹 WIN 1.7%, robust 0 below, 회귀 1~108 true) · 110 ✔ 2026-12-18(단원 21 마무리 + 피날레, 2160×756: 레이저 박자 × 밀리초 펄서 출발 창 23% → 밀기 → 가속 반사판 → 용암 열 가장자리 → 청색 거성 → 태양풍 띠 → 웜홀(입구 r 26) → 피날레(진입 상한 440, 띠 둘이 거성 F를 약 310° 돌려 Goal, 입력 없이 97.3%), 지름길 = 레이저 능력 무효, 용암 열은 판단 밖, robust 0 below, 회귀 1~109 true)
 - [x] T138. 110 중간 QA 🔍 (리플레이 1~110 + objects true(밀리초 펄서 OBJ 두 줄 ÷2 기대값 고침), FlowRunner ok=true, 곡선 단원 20·21 + ◆ 부정 문구 고침, difficulty 101~110 튀는 목록, 사람 확인 목록 [`docs/tasks/T138-qa.md`](tasks/T138-qa.md)) — 2026-12-18
-- [ ] T139. Stage 111~120 아이디어 문서 (만들지 않음)
+- [x] T139. Stage 111~120 아이디어 문서 (만들지 않음, `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md`: 단원 22 "꼬리와 그림자"(111~115, 혜성·초대질량 블랙홀·암흑 성운 = 수치 그룹 끝)·23 "겹쳐 오는 폭풍"(116~120, 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 = 박자·범위 그룹 시작) · 강화판 수치 시작안·무효 → 원본 · 새 실패 사유 `COMET`·`DISK` · 테서랙트 114·118 · 판단 4 칸 ≥ 3·연료 판단 칸 ≥ 2(T138 ②③, RULES) · 지름길 시작안 여덟 · 보상 stage110 무효 2·약화 1, stage115 무효 2·약화 1 · 피날레 115 꼬리 통로 → 고리 틈 새총(≈100과 다름)·120 캐링턴 S자 + 반복 파면(≈25와 다름) · PLAN 111~120 표 T140~T143, 코드 변경 없음) — 2026-12-18
+- [ ] T140. 120칸 + 선택 화면 🔍
+- [ ] T141a. 강화판 C — 혜성·초대질량 블랙홀·암흑 성운 🔍
+- [ ] T142a~e. Stage 111~115
+- [ ] T141b. 강화판 D — 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 🔍
+- [ ] T142f~j. Stage 116~120 (**T142j 마감 바퀴 끝 `loop/STOP`**)
+- [ ] T143. 120 중간 QA 🔍 (재개 뒤)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
 - [x] INBOX 내보내기 (2026-12-14 사람 결정: `export_presets.cfg` Windows Desktop(exe + pck → `build/windows/`, 테스트·도구·에디터 애드온 빼고 번역·OFL·음악 크레딧 넣음) · pck만 내보내 엔진 `--main-pack`으로 스모크(FlowRunner ok·13언어·음악·저장 경로 같음) · checks C18 · RELEASE 4절 빌드 단계 · **템플릿 미설치 = 사람 할 일** · `docs/tasks/INBOX-export.md`, 스크린샷 `docs/screenshots/INBOX-export-pck.png`) — 2026-12-14
@@ -246,13 +252,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-18):** T138 110 중간 QA(문서만, STOP 없음). 리플레이 1~110 + objects 전부 true, FlowRunner ok=true, 곡선·difficulty 101~110 줄, 사람 확인 목록 `docs/tasks/T138-qa.md`. 게임 코드 변경 없음.
-- **고친 것:** INBOX 밀리초 펄서 ÷2 바퀴가 objects 리플레이를 안 돌려 `ms_pulsar_window`·`ms_pulsar_launch0` 기대 프레임이 옛 값이었음 → sim35 `t136b.py obj` = 엔진 값(353·493)으로. **배운 것:** 기믹 수치를 바꾸는 바퀴는 `_tmp/rrobj.sh`(objects)도 돌린다(한 번째 — 다시 나오면 규칙으로).
-- **다음:** T139 Stage 111~120 아이디어 문서(T134 방식, 코드 변경 없음) + PLAN 111~120 구간 표. T138 추천: ① 출발 창 ≤ 40%·지름길 ≥ 5 유지 ② 91~110 판단 내내 3 → 111~에서 4번 판단 칸 ③ 106~110 기본 연료 8~45%로 크게 남음 → 연료 판단 자리. stage110 단원 보상도 정함(지금 없음 — FlowRunner는 마지막 칸 보상이 없으면 건너뜀).
-- **일정:** 2026-12-17 12:55 INBOX — Stage 120 마감 바퀴 끝에 `loop/STOP`.
-- **씬 만들 때 꼭:** `max_speed`는 시뮬 `vmax`와 같게, 아이콘(109·110이 `sun`인 건 BACKLOG — 거성 칸이면 아이콘 질문 ❓ ② 참고), `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, 새 화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py`.
+- **이번(2026-12-18):** T139 Stage 111~120 아이디어 문서(문서만, 코드 변경 없음) — 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md`, PLAN "111~120 구간 태스크 표"(T140~T143), RULES 111~ 판단 줄, GIMMICKS 3절 배치 줄.
+- **다음:** T140 120칸 + 선택 화면(T135 문서 `docs/tasks/T135-units2021.md` 방식). 단원 22·23 이름·칸 이름 = 스펙 3·4절 제목(ko) + 영어 제목 새로 짓기 + 나머지 언어, `tools/fonts/subset.py`. `UNIT_REWARDS` stage110 = `{"ability_off": 2, "gravity_down": 1}`. 엔딩 = 120 뒤.
+- **강화판 C·D 새 것:** 혜성 꼬리·초대질량 고리는 실패 사유 `COMET`·`DISK`(번역 키) — 영역이 아니라 위험물. 암흑 성운은 규칙 = 가스 구름(안 보임)이라 판단에 걸리게 하는 게 어려움 → 113은 "보이지 않는 동안 밀기"가 판단, 효과 0이면 문서에 이유 쓰고 다른 칸으로.
+- **111~ 새 기준:** 한 맵 판단 4 칸 ≥ 3(111·112·113·115·117·119·120 시작안) · 연료 판단 칸 ≥ 2(111·117·119). 앞 구간 강화판은 끔 비교에서 효과 있을 때만(PLAN 9번).
+- **일정:** 2026-12-17 12:55 INBOX — T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`.
+- **씬 만들 때 꼭:** `max_speed`는 시뮬 `vmax`와 같게, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, 새 화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py`.
 - **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. SVG 다시 import: 한 바이트 바꿔 `write_text`.
-- **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(약 24칸 4분). objects = `_tmp/rrobj.sh`. 선택 화면 특정 단원 스크린샷 = `_tmp/t138_sel101.tscn` 방식(`current_stage_id` 넣고 `goto_stage_select`).
+- **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(약 24칸 4분). objects = `_tmp/rrobj.sh`(기믹 수치 바꾸는 바퀴는 꼭 — T138 교훈).
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
 - **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지.
 - **주의(T133):** 게임 실행·정지 뒤 에디터가 열린 씬·`.translation`을 디스크에 다시 쓸 수 있음 — 바퀴 시작·마감 때 `git status`에 안 고친 파일이 있으면 되돌린다.
