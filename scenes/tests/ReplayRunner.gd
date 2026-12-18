@@ -189,8 +189,8 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "boost_ability_off", "scene": "T136a_Boost.tscn", "items": {"Reflector": "ability_off"}, "expect": "WIN", "frames": 270},
 	{"name": "boost_cap", "scene": "T136a_Boost.tscn", "thrust": [0, 60], "expect": "WIN", "frames": 197},
 	# T136b 강화판 B(tools/stage_sim/t136b.py obj, sim35). T23_Pulsar·T74_Belt·T58_Sun 배치에서 원본 → 강화판만 바꿈(노드 이름 그대로).
-	{"name": "ms_pulsar_window", "scene": "T136b_MsPulsar.tscn", "expect": "FAIL(MAP_OUT)", "frames": 394},
-	{"name": "ms_pulsar_launch0", "scene": "T136b_MsPulsar.tscn", "launch_frame": 0, "expect": "FAIL(MAP_OUT)", "frames": 253},
+	{"name": "ms_pulsar_window", "scene": "T136b_MsPulsar.tscn", "expect": "FAIL(MAP_OUT)", "frames": 353},
+	{"name": "ms_pulsar_launch0", "scene": "T136b_MsPulsar.tscn", "launch_frame": 0, "expect": "FAIL(MAP_OUT)", "frames": 493},
 	{"name": "ms_pulsar_ability_off", "scene": "T136b_MsPulsar.tscn", "items": {"Pulsar": "ability_off"}, "expect": "WIN", "frames": 445},
 	{"name": "solar_tail", "scene": "T136b_Solar.tscn", "expect": "WIN", "frames": 159},
 	{"name": "solar_ability_off", "scene": "T136b_Solar.tscn", "items": {"WindBelt": "ability_off"}, "expect": "WIN", "frames": 183},

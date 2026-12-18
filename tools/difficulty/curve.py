@@ -16,7 +16,7 @@ D={};F={};FIN=set();BIG=set();REFUEL=set()
 for l in rows:
     c=[x.strip() for x in l.strip().strip('|').split('|')]
     n=int(c[0]); fb,_,fs=c[4].partition('/')
-    D[n]=(num(c[1]),num(c[2]),None,int(c[5]),int(c[9].split(':')[0]),None,None,None,'방치 WIN' in re.sub(r'방치 WIN(\([^)]*\))?(이라 뺌| 아님)','',c[7]))  # T133: 96·97·100 '방치 WIN…이라 뺌/아님'은 ◆ 아님
+    D[n]=(num(c[1]),num(c[2]),None,int(c[5]),int(c[9].split(':')[0]),None,None,None,not c[7].startswith('없음') and '방치 WIN' in re.sub(r'방치 WIN(\([^)]*\))?(이라 \S+| 아\S*)','',c[7]))  # T133: 96·97·100 '방치 WIN…이라 뺌/아님'은 ◆ 아님 · T138: '없음 —'으로 시작하는 칸·'이라 버림'·'아니나'도 ◆ 아님(101·107·109)
     F[n]={'B':int(re.match(r'\d+',fb).group())}
     if re.match(r'\d+',fs): F[n]['S']=int(re.match(r'\d+',fs).group())
     if '¹' in c[4] or '²' in c[4]: REFUEL.add(n)
@@ -75,7 +75,7 @@ for n in range(1,NS+1):
 # x labels
 for n in range(1,NS+1):
     if n%5==0 or n==1: a(f'<text x="{x(n):.1f}" y="{y+h+16}" text-anchor="middle" fill="#333">{n}</text>')
-units=[(1,10,'단원1'),(11,15,'2'),(16,20,'3'),(21,25,'4'),(26,30,'5 큰맵'),(31,35,'6'),(36,40,'7'),(41,45,'8'),(46,50,'9'),(51,55,'10'),(56,60,'11'),(61,65,'12'),(66,70,'13'),(71,75,'14'),(76,80,'15'),(81,85,'16'),(86,90,'17'),(91,95,'18'),(96,100,'19')]
+units=[(1,10,'단원1'),(11,15,'2'),(16,20,'3'),(21,25,'4'),(26,30,'5 큰맵'),(31,35,'6'),(36,40,'7'),(41,45,'8'),(46,50,'9'),(51,55,'10'),(56,60,'11'),(61,65,'12'),(66,70,'13'),(71,75,'14'),(76,80,'15'),(81,85,'16'),(86,90,'17'),(91,95,'18'),(96,100,'19'),(101,105,'20'),(106,110,'21')]
 for s,e,t in units: a(f'<text x="{(x(s)+x(e))/2:.1f}" y="{y+h+32}" text-anchor="middle" fill="#666">{t}</text>')
 ly=H-12
 a(f'<rect x="{X0}" y="{ly-9}" width="12" height="10" fill="#eef3fb" stroke="#bbb"/><text x="{X0+16}" y="{ly}" fill="#333">큰 맵</text>')

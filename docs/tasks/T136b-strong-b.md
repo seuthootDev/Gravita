@@ -29,7 +29,7 @@
 
 ## 구현 결과 (마감 시 작성)
 - **만든 것·바꾼 것:** 설계대로. `BodyClass` 강화판 B 표(`MS_PULSAR_DIV`·`SOLAR_WIND`·`GIANT_SCALE`·`GIANT_FLARE`·`BLUE_GIANT`), `PulsarMs.gd`·`BlueGiant.gd`, `WindBelt` `strong`, 원본 리팩터(`Pulsar`·`Sun`, 동작 같음), 프리팹 3, SVG 2, `sim35.py`·`t136b.py`, 테스트 씬 3 + OBJ 9줄, `AssetPreview` 2, 글꼴 서브셋(테스트 씬 제목 "청색" 글자), GIMMICKS PNG 3.
-- **엔진 = 시뮬(헤드리스 OBJ, 첫 시도 일치):** ms_pulsar_window MAP_OUT 394(원본 펄서 WIN 445) · ms_pulsar_launch0 MAP_OUT 253(원본 336) · ms_pulsar_ability_off WIN 445(= 원본) · solar_tail WIN 159(원본 183) · solar_ability_off WIN 183(= 원본 띠, 원본 띠 무효는 267) · solar_cap(상한 200) WIN 218 · blue_giant_calm CORONA 64(태양 WIN 174) · blue_giant_ability_off WIN 174(= 태양) · blue_giant_flare CORONA 241(태양 257).
+- **엔진 = 시뮬(헤드리스 OBJ, 첫 시도 일치):** ms_pulsar_window MAP_OUT 353(÷3 때 394, 원본 펄서 WIN 445) · ms_pulsar_launch0 MAP_OUT 493(÷3 때 253, 원본 336 — ÷2 고침은 T138에서 OBJ 줄 갱신) · ms_pulsar_ability_off WIN 445(= 원본) · solar_tail WIN 159(원본 183) · solar_ability_off WIN 183(= 원본 띠, 원본 띠 무효는 267) · solar_cap(상한 200) WIN 218 · blue_giant_calm CORONA 64(태양 WIN 174) · blue_giant_ability_off WIN 174(= 태양) · blue_giant_flare CORONA 241(태양 257).
 - **sim35 = sim34:** `t136b.py eq 0 20` 79배치 32,808 run fails 0.
 - **리플레이 1~105 + objects:** 헤드리스 전부 DONE, false 0개(1~30·31~62·63~92·93~105).
 - **스크린샷:** [`T136b-strong-b.png`](../screenshots/T136b-strong-b.png) · [`T136b-strong-b-giant.png`](../screenshots/T136b-strong-b-giant.png)
