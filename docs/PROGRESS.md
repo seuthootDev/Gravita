@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T141a 강화판 C 🔍** — 혜성·초대질량 블랙홀·암흑 성운(PLAN "111~120 구간 태스크 표" T141a, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 1절 시작안, T136a/b 방식: 실패 사유 `COMET`·`DISK` 번역 키, `sim36` eq fails 0, 능력 무효 = 원본 수준, SVG 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷) → Stage 111~115 → T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **T142a Stage 111 "꼬리까지 지나간 뒤"** — 혜성 입문(원본 소행성과 같은 화면, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 3절 111 줄 · 2절 판단 세는 법, 111~ 새 기준: 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸, 시뮬 `sim36` `lay['comet']`). 그 뒤 112~115 → T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -237,7 +237,7 @@
 - [x] T138. 110 중간 QA 🔍 (리플레이 1~110 + objects true(밀리초 펄서 OBJ 두 줄 ÷2 기대값 고침), FlowRunner ok=true, 곡선 단원 20·21 + ◆ 부정 문구 고침, difficulty 101~110 튀는 목록, 사람 확인 목록 [`docs/tasks/T138-qa.md`](tasks/T138-qa.md)) — 2026-12-18
 - [x] T139. Stage 111~120 아이디어 문서 (만들지 않음, `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md`: 단원 22 "꼬리와 그림자"(111~115, 혜성·초대질량 블랙홀·암흑 성운 = 수치 그룹 끝)·23 "겹쳐 오는 폭풍"(116~120, 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 = 박자·범위 그룹 시작) · 강화판 수치 시작안·무효 → 원본 · 새 실패 사유 `COMET`·`DISK` · 테서랙트 114·118 · 판단 4 칸 ≥ 3·연료 판단 칸 ≥ 2(T138 ②③, RULES) · 지름길 시작안 여덟 · 보상 stage110 무효 2·약화 1, stage115 무효 2·약화 1 · 피날레 115 꼬리 통로 → 고리 틈 새총(≈100과 다름)·120 캐링턴 S자 + 반복 파면(≈25와 다름) · PLAN 111~120 표 T140~T143, 코드 변경 없음) — 2026-12-18
 - [x] T140. 120칸 + 선택 화면 🔍 (2026-12-18, [`docs/tasks/T140-units2223.md`](tasks/T140-units2223.md): `SLOT_COUNT` 120·단원 22 "꼬리와 그림자"·23 "겹쳐 오는 폭풍" 번역 키·`S111~S120_NAME` 13언어·별자리 22 혜성·23 겹·stage110 보상 무효 2·약화 1·엔딩 = 120 뒤, 리플레이 1~110 + objects true, FlowRunner ok=true)
-- [ ] T141a. 강화판 C — 혜성·초대질량 블랙홀·암흑 성운 🔍
+- [x] T141a. 강화판 C — 혜성·초대질량 블랙홀·암흑 성운 🔍 (혜성 꼬리 140 `COMET` · 초대질량 2,700만·영향권 390 + 도는 고리 r180 틈 2개 `DISK` · 암흑 성운 × 1.6 왕복 12 px/s, 무효 = 원본 수준, sim36 eq fails 0, OBJ 9줄 엔진 = 시뮬) — 2026-12-18
 - [ ] T142a~e. Stage 111~115
 - [ ] T141b. 강화판 D — 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 🔍
 - [ ] T142f~j. Stage 116~120 (**T142j 마감 바퀴 끝 `loop/STOP`**)
@@ -252,16 +252,17 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-18):** T140 120칸 + 선택 화면 — `GameState` SLOT_COUNT 120·`UNITS` 22·23·`UNIT_REWARDS` stage110 = 무효 2·약화 1, `StageSelect` 단원 22·23 키·별자리, `strings.csv` 12키 × 13언어(+ `.translation`), FlowRunner 120칸·23페이지·final stage120. 리플레이 1~110 + objects true, FlowRunner `DONE ok=true`.
-- **다음:** T141a 강화판 C(T136a 문서 `docs/tasks/T136a-*.md`·T136b `docs/tasks/T136b-strong-b.md` 방식). 혜성 꼬리·초대질량 고리는 실패 사유 `COMET`·`DISK`(번역 키) — 영역이 아니라 위험물. 암흑 성운 = 가스 구름 규칙(안 보임).
-- **110 → 111:** 111이 생기는 T142a에서 FlowRunner에 `_check_mid_unit_clear("stage110")` 한 줄을 더한다(지금은 stage110 = STAGES 끝 경로가 봄).
-- **단원 이름 폭:** 왼쪽 목록에서 라틴 ≈ 15자 넘으면 "0/5"와 겹침(pt "Tempestades duplas" 겹침 → 줄임). 새 단원 이름은 15자 이내로.
+- **이번(2026-12-18):** T141a 강화판 C — `Comet`(꼬리 `COMET`) · `BlackHoleSm`(SMBH + 고리 `DISK`) · `DarkNebula`(× 1.6 왕복), `sim36`(eq fails 0), OBJ 9줄 엔진 = 시뮬, 리플레이 1~110 + objects true. 문서 `docs/tasks/T141a-strong-c.md`.
+- **다음:** T142a Stage 111(혜성 입문 — 원본 소행성과 같은 화면). 시뮬 = `sim36`: 혜성 `lay['comet']`(소행성 dict + item), 초대질량 `lay['smbh']`(dict p·phase 도·item), 성운 `clouds` 항목 `strong=True, travel, phase`.
+- **고리 반경 180(시작안 58에서 바꿈):** 상한 410이면 고리 안에 든 길은 전부 코어로 빨려 듦. 112 같은 초대질량 칸은 속도 상한 600 안팎(테스트 `T141a_Smbh` = 600, 틈 통과 창 L 48~57)이나 "틈 안쪽 Goal·웜홀" 형태로 설계.
+- **110 → 111:** T142a에서 FlowRunner에 `_check_mid_unit_clear("stage110")` 한 줄을 더한다(지금은 stage110 = STAGES 끝 경로가 봄).
+- **단원 이름 폭:** 왼쪽 목록에서 라틴 ≈ 15자 넘으면 "0/5"와 겹침. 새 단원 이름은 15자 이내로.
 - **111~ 새 기준:** 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸 ≥ 2(111·117·119). 앞 구간 강화판은 끔 비교에서 효과 있을 때만(PLAN 9번).
 - **일정:** 2026-12-17 12:55 INBOX — T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`.
-- **씬 만들 때 꼭:** `max_speed`는 시뮬 `vmax`와 같게, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, 새 화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py`.
-- **CSV 다시 import:** `reimport`로는 `.translation`이 안 바뀜 — 같은 내용을 `filesystem_manage(write_text)`로 다시 써야 함. `subset.py`는 글자가 같아도 ttf 바이트가 바뀜 → 새 글리프가 없으면 `git checkout -- assets/fonts`(C17이 검사).
+- **씬 만들 때 꼭:** `max_speed`는 시뮬 `vmax`와 같게, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, 새 화면 글자 = `tr("UI_…")` + CSV 13언어 + `tools/fonts/subset.py`. 새 실패 사유 문구도 키(`FAIL_TEXT` 값 = `FAIL_*`).
+- **CSV 다시 import:** 이번엔 SVG `write_text`가 부른 스캔이 CSV·글꼴도 함께 다시 import함(`.translation` 13개 갱신 확인). 안 되면 같은 내용을 `write_text`. `subset.py`는 글자가 같아도 ttf 바이트가 바뀜 → 새 글리프가 없으면 `git checkout -- assets/fonts`.
 - **checks 실행:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. SVG 다시 import: 한 바이트 바꿔 `write_text`.
-- **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(약 24칸 4분). objects = `_tmp/rrobj.sh`.
+- **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(약 22칸 4분 — 한 명령 5분 안, 백그라운드로 묶지 말 것). objects = `_tmp/rrobj.sh`.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
 - **멈추지 않음:** FlowRunner(창)와 헤드리스 ReplayRunner/robust 동시 실행 금지.
 - **주의(T133):** 게임 실행·정지 뒤 에디터가 열린 씬·`.translation`을 디스크에 다시 쓸 수 있음 — 바퀴 시작·마감 때 `git status`에 안 고친 파일이 있으면 되돌린다.

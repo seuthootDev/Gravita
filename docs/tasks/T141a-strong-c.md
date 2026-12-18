@@ -19,7 +19,18 @@
 - **검증 방법:** checks PASS, `t141a.py eq` fails 0, `t141a.py obj` = ReplayRunner OBJ(결과·프레임), objects 전부 true, 리플레이 1~110 true(StageBase·GameState를 건드렸으므로). 스크린샷: 원본·강화판·무효를 나란히 둔 진열 씬.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (작성 예정)
+- 스크린샷(임시 진열 씬 `_tmp/showcase_c0/c1.tscn` + `showcase_c.gd`, 커밋 안 함): `docs/screenshots/T141a-strong-c.png`(왼쪽 원본 → 가운데 강화판 → 오른쪽 무효, 위 소행성·혜성 · 아래 가스 구름·암흑 성운) · `T141a-strong-c-smbh.png`(블랙홀 → 초대질량 → 무효).
+- 혜성 꼬리: 대안 A 가는 선 하나 → 판정 폭(반폭 10)이 안 보여 스침이 억울함 / **B 판정 띠 폭 그대로 옅은 원 겹 + 가늘어지는 밝은 심(적용)**. 첫 그림(원 18개)은 구슬처럼 끊겨 보여 40개로 늘려 매끈한 띠로. 몸통은 소행성 실루엣 그대로 얼음색이라 "같은 돌, 꼬리 달림"이 읽힘.
+- 초대질량 고리: 판정과 같은 각으로 그린 두 호(띠 12 + 옅은 겉 6 + 밝은 심) — 틈 두 개가 멀리서도 보임. 영향권 링은 주황 점선(블랙홀 보라와 갈림), 무효면 보라 점선·고리 없음으로 바로 블랙홀처럼 보임. 대안(SVG 안에 고리) → 회전·틈 위치가 판정과 어긋날 수 있어 버림.
+- **고리 반경 58 → 180(설계 줄 참고):** 시뮬 확인 — 상한 410에선 고리(180) 안에 든 길은 전부 코어로(BH/DISK), 상한 600에서 틈을 지나 나오는 창이 생김(테스트 `smbh_gap` L 48~57). 스테이지는 초대질량 칸의 속도 상한을 600 안팎으로 두거나, 고리 밖 스침 + 틈 안쪽 Goal·웜홀 형태로 쓴다.
+- 암흑 성운: 거의 검은 보라 + 숨김 경계 빛 테 — 커진 숨김 범위가 테로 바로 보임. 무효(오른쪽)는 원본 크기 테로 줄고 멈춤. 아래 Goal·별이 비쳐 보임(구름 규칙 그대로).
+- 결함 확인: 테두리·헤일로 없음, 글자 없음, 겹침 없음.
 
 ## 구현 결과 (마감 시 작성)
-- (작성 예정)
+- **만든 것·바꾼 것:** 설계대로. `BodyClass` 강화판 C 표, `Comet.gd`·`BlackHoleSm.gd`·`DarkNebula.gd` + 프리팹 3, SVG 3, `StageBase`(`SHIELD_BLOCKS` + `COMET`·`DISK`, `_apply_hazards`·`_update_shield`), `GameState`(`FAIL_TEXT` 키 + `fail_text` tr), CSV 2키 × 13언어(+ `.translation`, 글꼴 서브셋), `sim36.py`·`t141a.py`, 테스트 씬 3 + OBJ 9줄, `AssetPreview` 3, GIMMICKS PNG 3.
+- **엔진 = 시뮬(헤드리스 OBJ, 첫 시도 일치):** comet_tail COMET 130 · comet_late(L 180) WIN 422 · comet_ability_off WIN 242 · smbh_disk(L 0) DISK 82 · smbh_gap(L 48) WIN 181 · smbh_ability_off MAP_OUT 294 · nebula_hides WIN 217 숨김 80 · nebula_late WIN 309 숨김 67 · nebula_ability_off WIN 217 숨김 51(= 원본 `cloud_hides`).
+- **sim36 = sim35:** `t141a.py eq 0 20` 88배치 36,516 run fails 0.
+- **리플레이 1~110 + objects:** 헤드리스 전부 DONE, false 0개.
+- **스크린샷:** [`T141a-strong-c.png`](../screenshots/T141a-strong-c.png) · [`T141a-strong-c-smbh.png`](../screenshots/T141a-strong-c-smbh.png)
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 ✓
+- **알려진 한계:** 실패 문구 화면은 실제로 띄워 보지 않음(창 실행은 Enter 출발이 필요 — `.translation` 13개 갱신은 확인). 혜성 꼬리 판정은 우주선 중심(선체 캡슐 아님, 레이저·제트와 같은 말투). 고리 건넘 판정은 각을 이 프레임 자리에서만 본다(SGR 링과 같음). 설치탄 `Payload`·피날레 길은 강화판 C를 따로 다루지 않음.

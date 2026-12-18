@@ -44,6 +44,7 @@
 | 16 | 81~90 | 주황 블랙홀 → 테서랙트 방 → 오렌지 요소 (T126a 엔진) | 주황 블랙홀(블랙홀 등급 중력·보라 링, 몸체만 주황) 코어에 닿으면 빛 줄 격자 방(본 맵 밖 먼 좌표, 고정 진입 자리·속도, frame·연료 탱크 1 이어짐)으로. 방 천체로 스윙바이해 포인트 셋(●▲◆) 중 하나에 닿으면 그 오렌지 요소(원본 물리 그대로 + 주황 + 빛 줄 격자 테)가 본 맵에 생기고 본 맵 준비 단계로(frame 0, 연료 다시 가득, 주황 블랙홀 닫힘). 본 맵 1 준비에서 후보 셋 자리 = 주황 점선 윤곽 + 기호. 틀린 포인트면 본 맵 해법 없음(`WRONGk`). 아이템은 본 맵 1·2 준비 단계(2026-12-17 — 본 맵 1 출발 때 건 것은 본 맵 2에서 못 풂, 방에서는 안 씀) | `BlackHole_Orange` · `TesseractRoom` + `TesseractPoint` · `TessOutline` | ![blackhole_orange](gimmicks/space_blackhole_orange.png) ![orange_veil](gimmicks/effects_orange_veil.png) [본 맵 1](screenshots/T126a-main1.png) [방](screenshots/T126a-room.png) [본 맵 2](screenshots/T126a-main2.png) · 85 웜홀 짝 요소(노드 여럿 `elements`, [본 맵 2](screenshots/T127e-stage85-main2.png)) · 86~ 단원 17: 방 안 달(들어가는 frame = 달 자리, [방](screenshots/T128a-stage86-room.png)) + 달 붙은 오렌지 행성 요소([본 맵 2](screenshots/T128a-stage86-main2.png)) |
 | 20 | 101~ | 강화판 A: 용암 행성 · 액체질소 행성 · 가속 반사판 (T136a) | 원본 규칙 그대로 수치만 셈. 용암 = 열 영역 × 1.3·열 오름 × 2, 액체질소 = 서리 영역 × 1.3·감속 × 2(겹치면 센 값 하나, 김 규칙 그대로), 가속 반사판 = 튕긴 뒤 × 1.2(원본 × 0.9) 뒤 스테이지 상한으로 자름. 판정 링 바깥 끊긴 링 = 강화 표시. **능력 무효 = 원본 수준**(용암 → 화염, 액체질소 → 얼음, 가속 → 보통 반사판) | `Planet_Lava` · `Planet_Ln2` · `Reflector_Boost` | ![lava](gimmicks/planets_lava.png) ![ln2](gimmicks/planets_ln2.png) ![reflector_boost](gimmicks/space_reflector_boost.png) [원본과 나란히](screenshots/T136a-strong-a.png) |
 | 21 | 106~ | 강화판 B: 밀리초 펄서 · 태양풍 폭풍 · 청색 거성 (T136b) | 원본 규칙 그대로 수치만 셈. 밀리초 펄서 = 켜짐·꺼짐 프레임 ÷ 2(위상 그대로, 2026-12-18 사람 결정 ÷3 → ÷2), 태양풍 = 바람 띠 가속 × 2(240), 청색 거성 = 몸체·영향권·코로나 × 1.4·세기 1,750만·플레어 켜짐 × 1.5. 끊긴 링·줄 = 강화 표시. **능력 무효 = 원본 수준**(원본 박자 · 바람 120 · 태양 수치, 거성 몸체 크기는 그대로) | `Pulsar_Ms` · `WindBelt_Solar` · `BlueGiant` | ![pulsar_ms](gimmicks/space_pulsar_ms.png) ![wind_solar](gimmicks/space_wind_solar.png) ![blue_giant](gimmicks/space_blue_giant.png) [원본과 나란히](screenshots/T136b-strong-b.png) · [거성](screenshots/T136b-strong-b-giant.png) |
+| 22 | 111~ | 강화판 C: 혜성 · 초대질량 블랙홀 · 암흑 성운 (T141a) | 원본 규칙 그대로 위험·크기를 더함. 혜성 = 소행성 + 진행 반대쪽 꼬리(길이 140, 반폭 10, 우주선 중심 → `COMET`), 초대질량 = 세기 2,700만·영향권 390 + 도는 강착원반 고리(반경 180, 띠 ±6, 마주 본 틈 2개 각 60°, 6초에 한 바퀴 → `DISK`), 암흑 성운 = 숨김 반경 × 1.6 + 선을 따라 12 px/s 왕복. `COMET`·`DISK` 보호막 막음. **능력 무효 = 원본 수준**(꼬리 없음 · 블랙홀 수치·고리 없음 · 제자리 원본 크기 구름, 숨김은 그대로) | `Obstacle_Comet` · `BlackHole_Sm` · `DarkNebula` | ![space_comet](gimmicks/space_comet.png) ![space_blackhole_sm](gimmicks/space_blackhole_sm.png) ![space_dark_nebula](gimmicks/space_dark_nebula.png) · [스크린샷](screenshots/T141a-strong-c.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -67,10 +68,10 @@
 | 화염 행성 | 용암 행성 ✅ T136a 구현(1절) | 열 영역이 넓고 열이 2배 빨리 오름 | 검은 지각 사이로 흐르는 용암, 더 짙은 붉은빛 | ![planets_blaze](gimmicks/planets_blaze.png) → ![planets_lava](gimmicks/planets_lava.png) |
 | 얼음(서리) 행성 | 액체질소 행성 ✅ T136a 구현(1절) | 감속이 2배, 영역도 넓음 | 흰-연청색, 흘러내리는 하얀 냉기 안개 | ![planets_frost](gimmicks/planets_frost.png) → ![planets_ln2](gimmicks/planets_ln2.png) |
 | 태양 | 청색 거성 ✅ T136b 구현(1절) | **크기·범위·열을 강화**: 몸체·영향권·코로나가 커지고 플레어가 길어짐. 세기는 시작안 1,750만(태양 1,600만) — 몸체가 커서 최대 당김은 블랙홀보다 훨씬 약하게 유지 | 흰색에서 파란색, 더 큰 코로나 | ![space_sun](gimmicks/space_sun.png) → ![space_blue_giant](gimmicks/space_blue_giant.png) |
-| 블랙홀 | 초대질량 블랙홀 | **세기를 강화**: 시작안 2,700만(블랙홀 1,800만의 1.5배 = 중력 강화 아이템 배율), 영향권 확대, 도는 강착원반 링은 위험(틈으로 통과). 최대 당김은 게임에서 가장 셈 | 더 크고 주황빛 강착원반 | ![space_blackhole](gimmicks/space_blackhole.png) → (아직) |
+| 블랙홀 | 초대질량 블랙홀 ✅ T141a 구현(1절) | **세기를 강화**: 시작안 2,700만(블랙홀 1,800만의 1.5배 = 중력 강화 아이템 배율), 영향권 확대, 도는 강착원반 링은 위험(틈으로 통과). 최대 당김은 게임에서 가장 셈 | 더 크고 주황빛 강착원반 | ![space_blackhole](gimmicks/space_blackhole.png) → ![space_blackhole_sm](gimmicks/space_blackhole_sm.png) |
 | 펄서 | 밀리초 펄서 ✅ T136b 구현(1절) | 켜짐·꺼짐 박자가 빠름(÷2, 2026-12-18 ÷3에서 늦춤) | 빛줄기 4줄기(X자) + 회전 잔상 호 + 흰→자홍 색(2026-12-17 다시 그림) | ![space_pulsar](gimmicks/space_pulsar.png) → ![space_pulsar_ms](gimmicks/space_pulsar_ms.png) |
-| 소행성 | 혜성 | 몸통 외에 꼬리도 위험 | 푸른 꼬리 | ![space_asteroid_a](gimmicks/space_asteroid_a.png) → (아직) |
-| 가스 구름 | 암흑 성운 | 더 크고, 천천히 떠다님 | 거의 검은 보라색, 가장자리만 희미하게 빛남 | ![space_gas_cloud](gimmicks/space_gas_cloud.png) → (아직) |
+| 소행성 | 혜성 ✅ T141a 구현(1절) | 몸통 외에 꼬리도 위험 | 푸른 꼬리 | ![space_asteroid_a](gimmicks/space_asteroid_a.png) → ![space_comet](gimmicks/space_comet.png) |
+| 가스 구름 | 암흑 성운 ✅ T141a 구현(1절) | 더 크고, 천천히 떠다님 | 거의 검은 보라색, 가장자리만 희미하게 빛남 | ![space_gas_cloud](gimmicks/space_gas_cloud.png) → ![space_dark_nebula](gimmicks/space_dark_nebula.png) |
 | 플라즈마 폭풍 | 플라즈마 허리케인 | 더 크고, 주변에 회전 영역 | 나선 팔이 더 많고 진한 분홍 | ![space_plasma_storm](gimmicks/space_plasma_storm.png) → (아직) |
 | 지자기 폭풍 | 캐링턴 폭풍 | 방향이 더 자주 뒤집히고 회전도 셈 | 오로라가 붉은색까지 번짐 | — |
 | 바람 띠 · 금성 바람 | 태양풍 폭풍 ✅ T136b 구현(1절, 직선 띠만) | 가속이 2배 | 화살 점이 더 빽빽하고 빠름(금빛) + 긴 변 바깥 끊긴 줄 | ![planets_venus_wind](gimmicks/planets_venus_wind.png) → ![space_wind_solar](gimmicks/space_wind_solar.png) |
@@ -93,6 +94,12 @@
 ![T136b 원본과 강화판](screenshots/T136b-strong-b.png)
 
 ![T136b 태양과 청색 거성](screenshots/T136b-strong-b-giant.png)
+
+**강화판 C 원본과 나란히(T141a):** 왼쪽 = 원본 → 가운데 = 강화판 → 오른쪽 = 능력 무효를 쓴 강화판(원본 수준). 위 = 소행성 → 혜성(꼬리) · 아래 = 가스 구름 → 암흑 성운(× 1.6, 테 = 숨김 경계) / 블랙홀 그림 = 블랙홀 → 초대질량(주황 고리·틈 2개, 영향권 390) → 무효(블랙홀 수치, 고리 없음)
+
+![T141a 원본과 강화판](screenshots/T141a-strong-c.png)
+
+![T141a 블랙홀과 초대질량 블랙홀](screenshots/T141a-strong-c-smbh.png)
 
 **중력 기준 메모(2026-12-10 사람 세션):** 당김 = 세기 ÷ 거리². 체감 차이는 세기보다 **얼마나 가까이 갈 수 있느냐**에서 나온다 — 태양(1,600만, 코로나 때문에 100 밖) 최대 약 1,600 / 블랙홀(1,800만, 40까지) 최대 약 11,250. 그래서 청색 거성은 크기·범위로, 초대질량 블랙홀은 세기로 강화한다. 최대 당김 순서: 행성 < 청색 거성 ≈ 태양 < 블랙홀 < 초대질량 블랙홀. 수치는 구현할 때 시뮬로 확정. **기존 태양·블랙홀 수치는 바꾸지 않는다**(사람 결정 — 바꾸면 그 천체가 있는 모든 스테이지의 해답을 다시 찾아야 함).
 

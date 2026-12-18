@@ -63,7 +63,7 @@ func _draw() -> void:
 	if not ability_on:
 		return
 	var d := tail_dir()
-	var n := 18
+	var n := 40
 	for i in n + 1:
 		var k := float(i) / n
 		var c := d * (BodyClass.COMET_TAIL_LEN * k)
