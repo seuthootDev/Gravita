@@ -23,6 +23,8 @@ const ABILITY_GROUP := "ability_planet"
 const CLOUD_GROUP := "gas_cloud"
 ## T65 지자기 폭풍(GeoStorm.gd): 자기장과 같은 회전, 방향이 박자로 뒤집힌다.
 const GEO_GROUP := "geo_storm"
+## T141b 플라즈마 허리케인(PlasmaHurricane.gd): 바깥 회전 고리 = 자기장과 같은 회전(세기 × HURR_MULT).
+const HURR_GROUP := "hurricane"
 ## T74 직선 바람 띠(WindBelt.gd). 바람 능력 행성(AbilityPlanet WIND)과 함께 _wind_accel()이 본다.
 const WIND_GROUP := "wind_belt"
 ## 중력원이 아니어도 아이템을 걸 수 있는 노드(T42 가스 구름, GasCloud.ITEM_GROUP).
@@ -602,14 +604,15 @@ func _apply_abilities() -> void:
 	var planets := get_tree().get_nodes_in_group(ABILITY_GROUP)
 	var clouds := get_tree().get_nodes_in_group(CLOUD_GROUP)
 	var geos := get_tree().get_nodes_in_group(GEO_GROUP)
-	if planets.is_empty() and clouds.is_empty() and geos.is_empty():
+	var hurrs := get_tree().get_nodes_in_group(HURR_GROUP)
+	if planets.is_empty() and clouds.is_empty() and geos.is_empty() and hurrs.is_empty():
 		return
 	var pos := ship.global_position
 	var frost := false
 	var hot := false
 	var mag := false
 	var spark := false
-	var turn := 0
+	var turn := 0.0  # T141b: float(캐링턴 × 1.5 · 허리케인 × 2). 정수 spin만 더하면 옛 int 합과 같은 값
 	var mturn := 0  # T91 마그네타 spin 합
 	var drag := 0.0  # T136a: 서리 감속(센 값 하나 — 액체질소 × LN2_DRAG)
 	var hot_rate := 0.0  # T136a: 열 오름(센 값 하나 — 용암 × LAVA_HEAT)
@@ -632,10 +635,14 @@ func _apply_abilities() -> void:
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
 				turn += int(p.spin)
-	for g in geos:  # T65: 이 프레임의 방향(시뮬 sim16 geo와 같은 frame)
+	for g in geos:  # T65: 이 프레임의 방향(시뮬 sim16 geo와 같은 frame), T141b 캐링턴 × CARRINGTON_TURN
 		if g.in_zone(pos):
 			mag = true
-			turn += g.spin_at(fr)
+			turn += g.spin_at(fr) * g.turn_mult()
+	for h in hurrs:  # T141b 허리케인 바깥 고리(시뮬 sim37 HUf, 폭풍 자리 = 이 프레임 sim_tick)
+		if h.in_ring(pos):
+			mag = true
+			turn += h.ring_turn()
 	# T96j 서리·열 상쇄: 서리 영역과 화염 열 영역 안에 동시에 있으면 둘 다 효과 없음(감속 없음, 열 그대로). 시뮬 sim25 steam_f.
 	var steam := frost and hot
 	if steam:
@@ -671,8 +678,8 @@ func _apply_abilities() -> void:
 
 
 ## 자기장 회전(T42·T91): 자기장 행성·지자기 spin 합 turn, 마그네타 spin 합 mturn. 마그네타가 없으면 T42와 같은 값(시뮬 sim20).
-func _rotate_ship(turn: int, mturn: int) -> void:
-	if turn == 0 and mturn == 0:
+func _rotate_ship(turn: float, mturn: int) -> void:
+	if turn == 0.0 and mturn == 0:
 		return
 	ship.velocity = ship.velocity.rotated((turn * BodyClass.MAG_TURN + mturn * BodyClass.MGR_TURN) * DT)
 	if ship.velocity.length_squared() > 1.0:

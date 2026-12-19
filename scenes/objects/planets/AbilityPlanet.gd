@@ -74,6 +74,7 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 		queue_redraw()
 
 ## 강화판(T136a): ICE + strong = 액체질소, FIRE + strong = 용암. 프리팹 Planet_Ln2·Planet_Lava.
+## T141b: FRB + strong = 반복 FRB(파면 FRB_REPEAT 겹, 무효 = 한 겹). 프리팹 Planet_FrbRep.
 @export var strong := false:
 	set(value):
 		strong = value
@@ -95,6 +96,7 @@ const C_SPRITE := Color(1.0, 0.25, 0.3)
 const C_SPRITE_HOT := Color(1.0, 0.62, 0.7)
 const C_WIND := Color(1.0, 0.86, 0.62)
 const C_FRB := Color(0.4, 1.0, 0.85)
+const C_FRB_REP := Color(0.55, 0.85, 1.0)  # T141b 반복 FRB 뒤 겹: 더 푸른 청록
 const C_BLUE := Color(0.36, 0.66, 1.0)
 const C_BLUE_HOT := Color(0.78, 0.9, 1.0)
 const C_GIANT := Color(1.0, 0.3, 0.62)
@@ -175,29 +177,38 @@ func frb_front(f: int) -> float:
 	return body_radius + k * BodyClass.FRB_STEP
 
 
-## 마지막으로 민 파면 번호(파면 하나는 한 번만 민다).
-var _frb_last_wave := -2147483648
+## 겹마다 마지막으로 민 파면 번호(파면 하나는 한 번만 민다). 원본 = 겹 0만.
+var _frb_last_wave := [-2147483648, -2147483648, -2147483648]
+
+
+## 파면 겹 수(T141b): 반복 FRB(strong)이고 능력이 켜졌으면 FRB_REPEAT, 아니면 1(능력 무효 = 원본 한 겹).
+func frb_reps() -> int:
+	return BodyClass.FRB_REPEAT if (strong and ability_on and ability == Ability.FRB) else 1
 
 
 ## 파면이 이번 프레임에 우주선을 지났으면 바깥쪽 속도(px/s)를, 아니면 0. 지남 = 직전 프레임 시작 위치(prev)는 그때 파면 밖,
-## 이번 프레임 시작 위치(pos)는 지금 파면 안(경계 포함). 능력이 꺼졌으면 0. 시뮬 sim18과 같은 식.
+## 이번 프레임 시작 위치(pos)는 지금 파면 안(경계 포함). 능력이 꺼졌으면 0(반복 FRB는 무효여도 원본 한 겹). 시뮬 sim18·sim37과 같은 식.
+## 반복 FRB: 겹 i는 FRB_REPEAT_GAP × i 프레임 늦은 같은 파면. 한 프레임에 겹 하나만 민다(겹 0부터).
 func frb_push(prev: Vector2, pos: Vector2, f: int) -> Vector2:
-	if ability != Ability.FRB or not ability_on:
+	if ability != Ability.FRB or not (ability_on or strong):
 		return Vector2.ZERO
-	var g := f + _frb_shift()
-	var wave := floori(float(g) / BodyClass.FRB_PERIOD_F)
-	if wave == _frb_last_wave:
-		return Vector2.ZERO
-	var k := g - wave * BodyClass.FRB_PERIOD_F
-	var r_now := body_radius + k * BodyClass.FRB_STEP
-	if r_now >= gravity_radius:
-		return Vector2.ZERO
-	var r_prev := body_radius + (k - 1) * BodyClass.FRB_STEP
 	var d := pos.distance_to(global_position)
-	if d > r_now or prev.distance_to(global_position) <= r_prev:
-		return Vector2.ZERO
-	_frb_last_wave = wave
-	return (pos - global_position).normalized() * BodyClass.FRB_PUSH
+	var dp := prev.distance_to(global_position)
+	for i in frb_reps():
+		var g := f + _frb_shift() - i * BodyClass.FRB_REPEAT_GAP
+		var wave := floori(float(g) / BodyClass.FRB_PERIOD_F)
+		if wave == _frb_last_wave[i]:
+			continue
+		var k := g - wave * BodyClass.FRB_PERIOD_F
+		var r_now := body_radius + k * BodyClass.FRB_STEP
+		if r_now >= gravity_radius:
+			continue
+		var r_prev := body_radius + (k - 1) * BodyClass.FRB_STEP
+		if d > r_now or dp <= r_prev:
+			continue
+		_frb_last_wave[i] = wave
+		return (pos - global_position).normalized() * BodyClass.FRB_PUSH
+	return Vector2.ZERO
 
 
 ## 블루·자이언트 몸체 무늬(SVG에서 위 = −90°)를 빔 방향으로 돌린다(그림만).
@@ -337,9 +348,9 @@ func in_zone(world_pos: Vector2) -> bool:
 	return absf(angle_difference(deg_to_rad(fan_dir_deg), rel.angle())) <= deg_to_rad(BodyClass.SPRITE_HALF_ANGLE)
 
 
-## 능력 무효여도 능력이 남는가(강화판 얼음·화염 = 원본으로 내려갈 뿐).
+## 능력 무효여도 능력이 남는가(강화판 얼음·화염·반복 FRB = 원본으로 내려갈 뿐).
 func _keeps_ability() -> bool:
-	return strong and (ability == Ability.ICE or ability == Ability.FIRE)
+	return strong and (ability == Ability.ICE or ability == Ability.FIRE or ability == Ability.FRB)
 
 
 func sim_tick(t: float) -> void:
@@ -525,18 +536,28 @@ func _draw_frb(zr: float) -> void:
 		var a0 := -PI / 2.0
 		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(C_FRB, 0.5 + 0.45 * u), 4.0, true)
 		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(C_FRB, 0.12 + 0.18 * u), 12.0, true)
+	var reps := frb_reps()
+	if reps > 1:  # T141b 반복 FRB: 몸체 둘레 링을 겹 수만큼(늘 보임) — 원본 옆에서 "겹으로 터진다"를 알아보게
+		for i in range(1, reps):
+			draw_arc(Vector2.ZERO, rb + 7.0 + 5.0 * i, 0.0, TAU, 64, Color(C_FRB_REP, 0.3 - 0.06 * i), 1.5, true)
+	for i in reps:
+		_draw_frb_wave(posmod(k - i * BodyClass.FRB_REPEAT_GAP, BodyClass.FRB_PERIOD_F), zr, C_FRB if i == 0 else C_FRB_REP)
+
+
+## 파면 하나(나이 k): 링 + 뒤따르는 잔물결 둘, 영향권에 가까울수록 옅어짐. 터진 직후 몸체 번쩍임.
+func _draw_frb_wave(k: int, zr: float, c: Color) -> void:
+	var rb := body_radius
 	var r := rb + k * BodyClass.FRB_STEP
 	if r < zr:
 		var fade := 1.0 - (r - rb) / (zr - rb)  # 1 → 0
-		# 터진 직후 몸체 번쩍임.
 		if k < 8:
-			draw_circle(Vector2.ZERO, rb + 10.0, Color(C_FRB, 0.25 * (1.0 - k / 8.0)))
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.16 * fade + 0.1), 10.0, true)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(C_FRB, 0.4 * fade + 0.55), 2.5, true)
+			draw_circle(Vector2.ZERO, rb + 10.0, Color(c, 0.25 * (1.0 - k / 8.0)))
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c, 0.16 * fade + 0.1), 10.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c, 0.4 * fade + 0.55), 2.5, true)
 		for j in 2:
 			var rr := r - 14.0 * (j + 1)
 			if rr > rb + 4.0:
-				draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(C_FRB, (0.22 - 0.08 * j) * fade), 1.5, true)
+				draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(c, (0.22 - 0.08 * j) * fade), 1.5, true)
 
 
 ## 바람 고리: 옅은 연노랑 고리 면 + 안·밖 경계 + spin 방향으로 도는 구름 줄무늬 호(세 겹, 안쪽이 빠름) + 화살촉.

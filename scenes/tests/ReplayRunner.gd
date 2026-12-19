@@ -208,6 +208,17 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "nebula_hides", "scene": "T141a_Nebula.tscn", "expect": "WIN", "frames": 217, "hidden": 80},
 	{"name": "nebula_late", "scene": "T141a_Nebula.tscn", "launch_frame": 120, "expect": "WIN", "frames": 309, "hidden": 67},
 	{"name": "nebula_ability_off", "scene": "T141a_Nebula.tscn", "items": {"Cloud": "ability_off"}, "expect": "WIN", "frames": 217, "hidden": 51},
+	# T141b 강화판 D(tools/stage_sim/t141b.py obj, sim37). 반복 FRB = T76a 배치, 캐링턴 = T65 배치, 허리케인 = 고정 r 40(우주선 y 390 / 290).
+	{"name": "frb_rep_push", "scene": "T141b_FrbRep.tscn", "launch_frame": 60, "expect": "WIN", "frames": 307, "pushes": 1},
+	{"name": "frb_rep_second", "scene": "T141b_FrbRep.tscn", "launch_frame": 140, "expect": "FAIL(MAP_OUT)", "frames": 415, "pushes": 1},
+	{"name": "frb_rep_ability_off", "scene": "T141b_FrbRep.tscn", "launch_frame": 140, "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 508, "pushes": 0},
+	{"name": "carrington_flip", "scene": "T141b_Carrington.tscn", "expect": "FAIL(MAP_OUT)", "frames": 360},
+	{"name": "carrington_window", "scene": "T141b_Carrington.tscn", "launch_frame": 110, "expect": "WIN", "frames": 246},
+	{"name": "carrington_ability_off", "scene": "T141b_Carrington.tscn", "items": {"GeoStorm": "ability_off"}, "expect": "WIN", "frames": 123},
+	{"name": "hurricane_hit", "scene": "T141b_Hurricane.tscn", "expect": "FAIL(STORM)", "frames": 137},
+	{"name": "hurricane_ring", "scene": "T141b_Hurricane.tscn", "props": {"Ship": {"position": Vector2(110, 290)}}, "expect": "FAIL(MAP_OUT)", "frames": 273},
+	{"name": "hurricane_cw", "scene": "T141b_Hurricane.tscn", "props": {"Hurricane": {"spin": 1}}, "expect": "FAIL(MAP_OUT)", "frames": 313},
+	{"name": "hurricane_ability_off", "scene": "T141b_Hurricane.tscn", "items": {"Hurricane": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 360},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
 	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.

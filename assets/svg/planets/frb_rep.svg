@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: frb_rep (T141b 반복 FRB 행성, frb_planet 강화판), 256x256, 원점=중심, 몸체 R_svg=112. frb_planet 실루엣 그대로 + 더 짙은 몸체 + 방출점 셋(삼각) + 겹 물결 호 5겹(청록 → 푸른 청록). 퍼지는 파면 3겹은 코드(AbilityPlanet FRB strong) (그림 v1) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.38" r="0.72">
+<stop offset="0" stop-color="#3A2F86"/>
+<stop offset="0.55" stop-color="#1E1858"/>
+<stop offset="1" stop-color="#0A0826"/>
+</radialGradient>
+<radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.45" stop-color="#B8E8FF"/>
+<stop offset="1" stop-color="#8CD9FF" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="127" fill="#8CD9FF" fill-opacity="0.05"/>
+<circle cx="128" cy="128" r="120" fill="#66FFD9" fill-opacity="0.09"/>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g clip-path="url(#c)" fill="none" stroke-linecap="round">
+<path d="M 190 40 A 120 120 0 0 1 232 200 A 120 120 0 0 1 60 232" stroke="#05081A" stroke-width="40" opacity="0.35"/>
+<circle cx="128" cy="128" r="30" stroke="#66FFD9" stroke-width="6" opacity="0.8"/>
+<circle cx="128" cy="128" r="44" stroke="#8CD9FF" stroke-width="4" opacity="0.6"/>
+<circle cx="128" cy="128" r="60" stroke="#66FFD9" stroke-width="4" opacity="0.45" stroke-dasharray="48 14"/>
+<circle cx="128" cy="128" r="76" stroke="#8CD9FF" stroke-width="3" opacity="0.35" stroke-dasharray="36 16"/>
+<circle cx="128" cy="128" r="94" stroke="#66FFD9" stroke-width="3" opacity="0.22" stroke-dasharray="28 20"/>
+</g>
+<circle cx="128" cy="128" r="22" fill="url(#core)"/>
+<circle cx="128" cy="119" r="5" fill="#FFFFFF"/>
+<circle cx="120" cy="133" r="5" fill="#FFFFFF"/>
+<circle cx="136" cy="133" r="5" fill="#FFFFFF"/>
+<path d="M 56 80 A 84 84 0 0 1 116 44" fill="none" stroke="#C9D8FF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#66FFD9" stroke-width="2" opacity="0.85"/>
+<circle cx="128" cy="128" r="116" fill="none" stroke="#8CD9FF" stroke-width="1.5" opacity="0.5"/>
+</svg>

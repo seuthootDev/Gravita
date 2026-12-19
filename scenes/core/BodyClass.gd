@@ -116,6 +116,17 @@ const DISK_PERIOD := 360
 ## 암흑 성운: 숨김 반경 × NEBULA_SCALE, 시작점 ↔ 끝점 왕복 NEBULA_SPEED px/s.
 const NEBULA_SCALE := 1.6
 const NEBULA_SPEED := 12.0
+## 강화판 D(T141b, 단원 23~). 능력 무효면 원본 수준. 시뮬 sim37 상단과 같아야 한다.
+## 반복 FRB: 원본 박자마다 파면 FRB_REPEAT 겹, 겹 i는 FRB_REPEAT_GAP × i 프레임 늦게(세기·속도 같음, 겹마다 한 번 밂).
+const FRB_REPEAT := 3
+const FRB_REPEAT_GAP := 30
+## 캐링턴 폭풍: 반주기 프레임 ÷ CARRINGTON_DIV(반올림, 위상 그대로), 도는 세기 × CARRINGTON_TURN.
+const CARRINGTON_DIV := 2.0
+const CARRINGTON_TURN := 1.5
+## 플라즈마 허리케인: 위험 반경 × HURR_SCALE, 바깥 회전 고리 = 중심 거리 < radius × HURR_RING이면 spin × HURR_MULT × MAG_TURN 회전.
+const HURR_SCALE := 1.3
+const HURR_RING := 2.2
+const HURR_MULT := 2.0
 ## 붉은 요정: 영역 = 행성 중심에서 (몸체 + SPRITE_MARGIN) 이상 영향권 미만, fan_dir_deg ± SPRITE_HALF_ANGLE 부채꼴.
 ## 안이면 연료 += SPRITE_FUEL·DT(초/초, 상한 = 탱크), 열 += HEAT_RATE × SPRITE_HEAT·DT(화염과 같은 게이지, 화염 영역이면 화염 값).
 const SPRITE_MARGIN := 30.0
