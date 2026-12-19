@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GeoStorm.tscn" id="geo"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GeoStorm_Carrington.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar_Ms.tscn" id="ms"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Sprite.tscn" id="sprite"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnetar.tscn" id="mgr"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage117" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage117"
+display_name = "S117_NAME"
+fuel_seconds = 0.26
+world_bounds = Rect2(0, 0, 1600, 756)
+max_speed = 466.0
+solution_thrust = PackedInt32Array(138, 146, 266, 281)
+launch_frame = 108
+star_solution_thrust = PackedInt32Array(124, 136, 292, 319)
+star_launch_frame = 112
+item_solution_thrust = PackedInt32Array(306, 324, 384, 411)
+item_launch_frame = 192
+item_solution_items = {
+"Magnetar": "ability_off"
+}
+
+[node name="GeoStorm" parent="." instance=ExtResource("geo")]
+position = Vector2(314.7, 228.4)
+radius = 72.5
+flip_seconds = 1.25
+phase_seconds = 1.78
+
+[node name="CarringtonStorm" parent="." instance=ExtResource("car")]
+position = Vector2(516.2, 196.4)
+radius = 83.0
+flip_seconds = 1.0
+phase_seconds = 0.28
+
+[node name="SpritePlanet" parent="." instance=ExtResource("sprite")]
+size_class = 1
+fan_dir_deg = -109.2
+position = Vector2(724.9, 252.7)
+
+[node name="GravityViz" type="Node2D" parent="SpritePlanet"]
+script = ExtResource("4")
+
+[node name="PulsarMs" parent="." instance=ExtResource("ms")]
+position = Vector2(567.0, 634.0)
+on_seconds = 1.0
+off_seconds = 1.5
+phase_seconds = 1.49
+
+[node name="PlanetS" parent="." instance=ExtResource("rocky")]
+size_class = 0
+position = Vector2(864.9, 496.2)
+
+[node name="GravityViz" type="Node2D" parent="PlanetS"]
+script = ExtResource("4")
+
+[node name="Magnetar" parent="." instance=ExtResource("mgr")]
+size_class = 0
+position = Vector2(1035.1, 461.1)
+spin = -1
+sgr_phase = 1.86
+
+[node name="GravityViz" type="Node2D" parent="Magnetar"]
+script = ExtResource("4")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 244.8)
+initial_velocity = Vector2(158.43, -13.59)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1194.7, 460.5)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(689.5, 118.6)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
