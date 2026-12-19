@@ -261,6 +261,7 @@
 - **116~ 기준:** 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸 ≥ 2(117·119). stage115 보상 = 무효 2·약화 1(116 → 봉인탄 무효, 117·120 무효, 119 약화).
 - **씬 만들 때 꼭:** `max_speed` = 시뮬 `vmax`, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, `robust.py` MAX_STAGE 올림(지금 116), 새 글자 = `tr()` + CSV 13언어.
 - **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(한 명령 36칸쯤 5분 — 78~115는 114·115가 잘려 따로 돌림).
+- **difficulty.md 150줄 한도(C):** 116 행 뒤 148줄(T142f가 튀는 스테이지 빈 줄 3개를 지움) — 120 행 때 넘으면 1~60 요약처럼 한 구간 목록을 줄일 것.
 - **SVG import:** 디스크와 같은 내용을 `write_text`하면 import가 안 됨(md5 같음) → 주석 한 글자라도 바꿔 쓰기(C11).
 - **일정:** 2026-12-17 12:55 INBOX — T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
