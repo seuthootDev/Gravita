@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T141b 강화판 D 🔍 — 반복 FRB·캐링턴 폭풍(코드 그림)·플라즈마 허리케인** — PLAN 111~120 표 T141b, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 1절(시작안), `sim37`(= sim36 + 강화판 D, eq fails 0), T141a 방식(능력 무효 = 원본 수준, SVG 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷). 그 뒤 T142f~j(116~120). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **T142f Stage 116 "세 번째 파면에 실려"** — PLAN 111~120 표 T142f, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 4절 116 줄(반복 FRB·FRB·은하수 길·봉인탄·액체질소·행성 M, 지름길 반복 FRB 능력 무효), 시뮬 `sim37`(강화판 D, `docs/tasks/T141b-strong-d.md`). 그 뒤 T142g~j(117~120). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -240,7 +240,7 @@
 - [x] T141a. 강화판 C — 혜성·초대질량 블랙홀·암흑 성운 🔍 (혜성 꼬리 140 `COMET` · 초대질량 2,700만·영향권 390 + 도는 고리 r180 틈 2개 `DISK` · 암흑 성운 × 1.6 왕복 12 px/s, 무효 = 원본 수준, sim36 eq fails 0, OBJ 9줄 엔진 = 시뮬) — 2026-12-18
 - [x] T142a~e. Stage 111~115 — 2026-12-19 — 111 ✓ 2026-12-19 ([`docs/stages/stage111.md`](stages/stage111.md): 혜성 꼬리·소행성 4초 박자 출발 창 37% · 블루 제트 · 용암 · 정거장 급유 뒤 밀기 2 · 행성 M, 지름길 혜성 능력 무효, robust 0 below, 리플레이 1~111 true) · 112 ✓ 2026-12-19 ([`docs/stages/stage112.md`](stages/stage112.md): 펄서 꺼짐 + 초대질량 고리 틈 출발 창 21% → 고리 안 웜홀 입구 → 출구 · 반사판 · 밀기 2 · 행성 L · 원본 블랙홀 곁 Goal, 지름길 펄서 제거(창 33%), robust 0 below, 리플레이 1~112 true) · 113 ✓ 2026-12-19 ([`docs/stages/stage113.md`](stages/stage113.md): 레이저 셋 박자 출발 창 37% → 성운 들기 전 밀기 1, 떠다니는 암흑 성운 속에서 뗌 → 행성 M 도는 플라즈마 폭풍 곁 → 태양풍 띠 앞 밀기 2 → 밀리초 펄서 → Goal, 지름길 Laser2 능력 무효(창 70%), robust 0 below, 리플레이 1~113 true) · 114 ✓ 2026-12-19 ([`docs/stages/stage114.md`](stages/stage114.md): 테서랙트 — 혜성 흐름 꼬리 사이 출발 창 31% → 액체질소 서리 → 주황 블랙홀 → 방(행성 M + 달 둘, ◆ N 14~21) → 본 맵 2 오렌지 자기장 ✔ → 제트 둘 사이 → 초대질량 고리 틈 안 Goal, 창 17.5%, 틀린 ●바람·▲웜홀 WIN 0, 본 맵 1 Goal 0, robust 0 below, 리플레이 1~114 true) · 115 ✓ 2026-12-19 ([`docs/stages/stage115.md`](stages/stage115.md): 성운 속 출발 · 거성 플레어 박자 창 26.7% → 초대질량 곁 밀기 하나 → 가속 반사판 → **피날레 새 무대**: 은하수 길 입구 = 진입 원 → 가속 반사판이 속력을 상한 145로 묶음 → 나란한 혜성 셋 곁 → 행성 S U턴 → Goal, 입력 없이 Goal 94.4%, 지름길 거성 능력 무효(창 100%), robust 0 below, 리플레이 1~115 true, FlowRunner ok=true)
 - [x] INBOX 2026-12-19 01:04 혜성 꼬리 "타들어 가는" 연출 (`Comet._draw` 폴리곤 띠 4겹 + 불티 + 코마, 프레임 시간 그리기 전용, 판정 그대로, 리플레이 111·112 true, [`docs/tasks/INBOX-comet-tail.md`](tasks/INBOX-comet-tail.md)) — 2026-12-19
-- [ ] T141b. 강화판 D — 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 🔍
+- [x] T141b. 강화판 D — 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 🔍 (반복 FRB = 파면 3겹 30f 간격·겹마다 한 번 밂 · 캐링턴 = 지자기 반주기 ÷ 2·회전 × 1.5·붉은 오로라 코드 그림 · 허리케인 = 위험 × 1.3 + 바깥 회전 고리 × 2.2(회전 × 2 = 2.4 rad/s, 기본 반시계) · 무효 = 원본 수준, sim37 eq fails 0, OBJ 10줄 엔진 = 시뮬, [`docs/tasks/T141b-strong-d.md`](tasks/T141b-strong-d.md)) — 2026-12-19
 - [ ] T142f~j. Stage 116~120 (**T142j 마감 바퀴 끝 `loop/STOP`**)
 - [ ] T143. 120 중간 QA 🔍 (재개 뒤)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
@@ -253,15 +253,17 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-19 저녁):** T142e Stage 115 마감 → 단원 22(111~115) 끝. 피날레를 바꿈: 옛 "초대질량 고리 틈" 안은 격자 전체로 입력 없이 Goal 12%라 버리고 **은하수 길 입구 = 진입 원 + 가속 반사판 속력 잘림**(94.4%). TGF는 결과가 같아 보통 행성 S로. 자세히 `docs/stages/stage115.md`.
-- **다음 = T141b 강화판 D**(반복 FRB·캐링턴 폭풍·플라즈마 허리케인, `sim37`) → T142f~j(116~120).
-- **피날레 요령(115에서 배움):** 퍼즐 도착이 흩어지면 은하수 길 입구를 진입 원으로(자리·방향 모임), 도착 최저 속력 × 1.2 ≥ 상한인 가속 반사판으로 속력도 모음 → 시간 기믹은 길과 나란히(건너지 않게). 초대질량은 상한 아래 속력을 거의 다 붙잡아 피날레용으론 안 맞음.
-- **별 띠는 혼돈:** 4·2·1 격자 여유 4가 엔진 A0 3이었음 → 1프레임 격자로 띠 폭을 직접 재고(`t142e_starfine.py`) 띠 한가운데로.
-- **FlowRunner:** 창 모드(`--fixed-fps 60`, 헤드리스 아님 — 카메라 검사가 창 크기를 봄) `DONE ok=true`, T142a의 "stage1 중 exit 0"은 다시 안 남(BACKLOG에서 뺌). 사람 저장 `progress.cfg`는 `progress.before-T142e.cfg`로 백업·복원함. DONE 뒤 프로세스가 안 끝나 timeout으로 끊김(무해).
-- **116~ 기준:** 한 맵 판단 4 칸 ≥ 3(111~114 채움) · 연료 판단 칸 ≥ 2(117·119). stage115 보상 = 무효 2·약화 1(116·117·120 무효, 119 약화).
+- **이번(2026-12-19 저녁):** T141b 강화판 D 끝 — `Planet_FrbRep`(FRB + `strong`) · `GeoStorm_Carrington`(GeoStorm + `strong`) · `PlasmaHurricane`(새 스크립트). 수치 `BodyClass` 강화판 D 표, 시뮬 `sim37`(planets frb / geo / storm 항목 `strong=True`). 자세히 `docs/tasks/T141b-strong-d.md`.
+- **다음 = T142f Stage 116** "세 번째 파면에 실려" → T142g~j(117~120). 116·117·118 = 원본(FRB·지자기·플라즈마 폭풍)과 같은 화면(스펙 1절 "첫 만남").
+- **반복 FRB:** 한 화면 파면은 최대 둘(첫 겹이 54f에 사라진 뒤 셋째가 60f). 출발 박자 판단 = "몇 번째 겹에 실리나" — 겹마다 밂 1번, `frb_n`으로 셈. 무효 = 원본 한 겹(밂 남음).
+- **캐링턴:** 반주기 ÷ 2(원본 3초 → 1.5초)·회전 1.8 rad/s. 지나는 동안 두 번 뒤집히게 하려면 영역 통과 시간 > 반주기(반경 100에 속력 130 이하쯤).
+- **허리케인:** `radius`는 원본 폭풍 숫자(위험 = × 1.3, 고리 = × 2.2). 고리 회전 2.4 rad/s(자기장 × 2 — 1.2면 고리를 스치고 지나갈 뿐). 시계 고리를 위로 스치면 v 220·y 띠 6px에서 149° 꺾임 → 119 "반 바퀴"는 띠가 좁으니 속력·자리를 맞추고 robust로 잴 것. 기본 spin −1(반시계).
+- **피날레 요령(115):** 퍼즐 도착이 흩어지면 은하수 길 입구를 진입 원 + 가속 반사판(도착 최저 속력 × 1.2 ≥ 상한)으로 모음, 시간 기믹은 길과 나란히.
+- **116~ 기준:** 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸 ≥ 2(117·119). stage115 보상 = 무효 2·약화 1(116·117·120 무효, 119 약화).
+- **씬 만들 때 꼭:** `max_speed` = 시뮬 `vmax`, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, `robust.py` MAX_STAGE 올림(지금 115), 새 글자 = `tr()` + CSV 13언어(테스트 씬 이름 글자도 글꼴 검사 대상 → `python tools/fonts/subset.py`).
+- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(한 명령 40칸쯤 5분 안). objects = `_tmp/rr94.tscn`의 stage94 → objects.
+- **SVG import:** 디스크와 같은 내용을 `write_text`하면 import가 안 됨(md5 같음) → 주석 한 글자라도 바꿔 쓰기(C11).
 - **일정:** 2026-12-17 12:55 INBOX — T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`.
-- **씬 만들 때 꼭:** `max_speed` = 시뮬 `vmax`, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, `robust.py` MAX_STAGE 올림(지금 115), 새 글자 = `tr()` + CSV 13언어.
-- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(1~16 50초, 17~60 · 61~95 · 96~114 각 5분 안).
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)

@@ -45,6 +45,7 @@
 | 20 | 101~ | 강화판 A: 용암 행성 · 액체질소 행성 · 가속 반사판 (T136a) | 원본 규칙 그대로 수치만 셈. 용암 = 열 영역 × 1.3·열 오름 × 2, 액체질소 = 서리 영역 × 1.3·감속 × 2(겹치면 센 값 하나, 김 규칙 그대로), 가속 반사판 = 튕긴 뒤 × 1.2(원본 × 0.9) 뒤 스테이지 상한으로 자름. 판정 링 바깥 끊긴 링 = 강화 표시. **능력 무효 = 원본 수준**(용암 → 화염, 액체질소 → 얼음, 가속 → 보통 반사판) | `Planet_Lava` · `Planet_Ln2` · `Reflector_Boost` | ![lava](gimmicks/planets_lava.png) ![ln2](gimmicks/planets_ln2.png) ![reflector_boost](gimmicks/space_reflector_boost.png) [원본과 나란히](screenshots/T136a-strong-a.png) |
 | 21 | 106~ | 강화판 B: 밀리초 펄서 · 태양풍 폭풍 · 청색 거성 (T136b) | 원본 규칙 그대로 수치만 셈. 밀리초 펄서 = 켜짐·꺼짐 프레임 ÷ 2(위상 그대로, 2026-12-18 사람 결정 ÷3 → ÷2), 태양풍 = 바람 띠 가속 × 2(240), 청색 거성 = 몸체·영향권·코로나 × 1.4·세기 1,750만·플레어 켜짐 × 1.5. 끊긴 링·줄 = 강화 표시, 밀리초 펄서는 영향권 링도 자홍(2026-12-18 사람, 무효면 원본 파랑). **능력 무효 = 원본 수준**(원본 박자 · 바람 120 · 태양 수치, 거성 몸체 크기는 그대로) | `Pulsar_Ms` · `WindBelt_Solar` · `BlueGiant` | ![pulsar_ms](gimmicks/space_pulsar_ms.png) ![wind_solar](gimmicks/space_wind_solar.png) ![blue_giant](gimmicks/space_blue_giant.png) [원본과 나란히](screenshots/T136b-strong-b.png) · [거성](screenshots/T136b-strong-b-giant.png) |
 | 22 | 111~ | 강화판 C: 혜성 · 초대질량 블랙홀 · 암흑 성운 (T141a) | 원본 규칙 그대로 위험·크기를 더함. 혜성 = 소행성 + 진행 반대쪽 꼬리(길이 140, 반폭 10, 우주선 중심 → `COMET`), 초대질량 = 세기 2,700만·영향권 390 + 도는 강착원반 고리(반경 180, 띠 ±6, 마주 본 틈 2개 각 60°, 6초에 한 바퀴 → `DISK`), 암흑 성운 = 숨김 반경 × 1.6 + 선을 따라 12 px/s 왕복. `COMET`·`DISK` 보호막 막음. **능력 무효 = 원본 수준**(꼬리 없음 · 블랙홀 수치·고리 없음 · 제자리 원본 크기 구름, 숨김은 그대로) | `Obstacle_Comet` · `BlackHole_Sm` · `DarkNebula` | ![space_comet](gimmicks/space_comet.png) ![space_blackhole_sm](gimmicks/space_blackhole_sm.png) ![space_dark_nebula](gimmicks/space_dark_nebula.png) · [스크린샷](screenshots/T141a-strong-c.png) |
+| 23 | 116~ | 강화판 D: 반복 FRB · 캐링턴 폭풍 · 플라즈마 허리케인 (T141b) | 원본 규칙 그대로 박자·범위를 더함. 반복 FRB = 원본 박자(3초)마다 파면 3겹(30f 간격, 세기 같음, 겹마다 한 번 밂), 캐링턴 = 지자기 반주기 ÷ 2·회전 × 1.5(오로라 아랫단·바깥 링이 붉음, 코드 그림), 허리케인 = 위험 반경 × 1.3(`STORM`) + 바깥 회전 고리(반경 × 2.2 안이면 자기장처럼 속도 방향을 2.4 rad/s 돌림, 기본 반시계 = 소용돌이 방향). **능력 무효 = 원본 수준**(한 겹 · 원본 박자·세기 · 원본 크기 폭풍, 고리 없음) | `Planet_FrbRep` · `GeoStorm_Carrington` · `PlasmaHurricane` | ![planets_frb_rep](gimmicks/planets_frb_rep.png) ![space_carrington](gimmicks/space_carrington.png) ![space_plasma_hurricane](gimmicks/space_plasma_hurricane.png) · [스크린샷](screenshots/T141b-strong-d.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -72,10 +73,10 @@
 | 펄서 | 밀리초 펄서 ✅ T136b 구현(1절) | 켜짐·꺼짐 박자가 빠름(÷2, 2026-12-18 ÷3에서 늦춤) | 빛줄기 4줄기(X자) + 회전 잔상 호 + 흰→자홍 색(2026-12-17 다시 그림) | ![space_pulsar](gimmicks/space_pulsar.png) → ![space_pulsar_ms](gimmicks/space_pulsar_ms.png) |
 | 소행성 | 혜성 ✅ T141a 구현(1절) | 몸통 외에 꼬리도 위험 | 타들어 가는 푸른 꼬리(깜빡이는 띠·불티·일렁이는 코마, 2026-12-19 INBOX) | ![space_asteroid_a](gimmicks/space_asteroid_a.png) → ![space_comet](gimmicks/space_comet.png) |
 | 가스 구름 | 암흑 성운 ✅ T141a 구현(1절) | 더 크고, 천천히 떠다님 | 거의 검은 보라색, 가장자리만 희미하게 빛남 | ![space_gas_cloud](gimmicks/space_gas_cloud.png) → ![space_dark_nebula](gimmicks/space_dark_nebula.png) |
-| 플라즈마 폭풍 | 플라즈마 허리케인 | 더 크고, 주변에 회전 영역 | 나선 팔이 더 많고 진한 분홍 | ![space_plasma_storm](gimmicks/space_plasma_storm.png) → (아직) |
-| 지자기 폭풍 | 캐링턴 폭풍 | 방향이 더 자주 뒤집히고 회전도 셈 | 오로라가 붉은색까지 번짐 | — |
+| 플라즈마 폭풍 | 플라즈마 허리케인 ✅ T141b 구현(1절) | 더 크고, 주변에 회전 영역 | 나선 팔이 더 많고 진한 분홍 | ![space_plasma_storm](gimmicks/space_plasma_storm.png) → ![space_plasma_hurricane](gimmicks/space_plasma_hurricane.png) |
+| 지자기 폭풍 | 캐링턴 폭풍 ✅ T141b 구현(1절, 코드 그림) | 방향이 더 자주 뒤집히고 회전도 셈 | 오로라가 붉은색까지 번짐 | ![space_geo_storm](gimmicks/space_geo_storm.png) → ![space_carrington](gimmicks/space_carrington.png) |
 | 바람 띠 · 금성 바람 | 태양풍 폭풍 ✅ T136b 구현(1절, 직선 띠만) | 가속이 2배 | 화살 점이 더 빽빽하고 빠름(금빛) + 긴 변 바깥 끊긴 줄 | ![planets_venus_wind](gimmicks/planets_venus_wind.png) → ![space_wind_solar](gimmicks/space_wind_solar.png) |
-| FRB | 반복 FRB | 파면이 2~3겹 연달아 퍼짐 | 동심원이 겹겹이 | ![planets_frb_planet](gimmicks/planets_frb_planet.png) → (아직) |
+| FRB | 반복 FRB ✅ T141b 구현(1절) | 파면이 2~3겹 연달아 퍼짐 | 동심원이 겹겹이 | ![planets_frb_planet](gimmicks/planets_frb_planet.png) → ![planets_frb_rep](gimmicks/planets_frb_rep.png) |
 | 붉은 요정 | 거대 요정 | 급유 영역이 넓지만 열도 더 쌓임 | 번개 가닥이 더 많음 | ![planets_sprite](gimmicks/planets_sprite.png) → (아직) |
 | 블루 제트 | 강화 블루 제트 | 빔이 길고 가속이 셈 | 빔이 더 굵고 흼 | ![planets_jet_blue](gimmicks/planets_jet_blue.png) → (아직) |
 | 자이언트 제트 | 초거대 제트 | 빔이 굵고 길며 예고가 짧음 | 기둥 두 겹 | ![planets_jet_giant](gimmicks/planets_jet_giant.png) → (아직) |
@@ -104,6 +105,12 @@
 ![혜성 꼬리 확대](screenshots/INBOX-comet-tail.png)
 
 ![T141a 블랙홀과 초대질량 블랙홀](screenshots/T141a-strong-c-smbh.png)
+
+**강화판 D 원본과 나란히(T141b):** 왼쪽 = 원본 → 가운데 = 강화판 → 오른쪽 = 능력 무효를 쓴 강화판(원본 수준). FRB 그림 = 같은 프레임(첫 파면 나이 45f): 반복 FRB만 30f 뒤 겹(푸른 청록)이 따라옴 / 아래 그림 위 = 지자기 → 캐링턴(붉은 아랫단·바깥 링, 남은 초 점이 반) · 아래 = 플라즈마 폭풍 → 허리케인(× 1.3 + 화살촉이 도는 바깥 고리)
+
+![T141b 반복 FRB](screenshots/T141b-strong-d-frb.png)
+
+![T141b 캐링턴과 허리케인](screenshots/T141b-strong-d.png)
 
 **중력 기준 메모(2026-12-10 사람 세션):** 당김 = 세기 ÷ 거리². 체감 차이는 세기보다 **얼마나 가까이 갈 수 있느냐**에서 나온다 — 태양(1,600만, 코로나 때문에 100 밖) 최대 약 1,600 / 블랙홀(1,800만, 40까지) 최대 약 11,250. 그래서 청색 거성은 크기·범위로, 초대질량 블랙홀은 세기로 강화한다. 최대 당김 순서: 행성 < 청색 거성 ≈ 태양 < 블랙홀 < 초대질량 블랙홀. 수치는 구현할 때 시뮬로 확정. **기존 태양·블랙홀 수치는 바꾸지 않는다**(사람 결정 — 바꾸면 그 천체가 있는 모든 스테이지의 해답을 다시 찾아야 함).
 

@@ -17,7 +17,18 @@
 - **검증 방법:** checks PASS, `t141b.py eq` fails 0, `t141b.py obj` = ReplayRunner OBJ(결과·프레임·민 횟수), objects 전부 true, 리플레이 1~115 true(StageBase·AbilityPlanet·GeoStorm을 건드렸으므로). 스크린샷: 원본·강화판·무효를 나란히 둔 진열 씬.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (작성 중)
+- 스크린샷(임시 진열 씬 `_tmp/showcase_d0/d1.tscn` + `showcase_d.gd`, 커밋 안 함, d0은 `freeze` 프레임 고정): `docs/screenshots/T141b-strong-d-frb.png`(FRB → 반복 FRB → 무효, 첫 파면 나이 45f) · `T141b-strong-d.png`(위 지자기 → 캐링턴 → 무효 · 아래 폭풍 → 허리케인 → 무효).
+- 반복 FRB 파면: 대안 A 세 겹을 같은 색 → 겹이 원본 잔물결 링(파면 뒤 14px 두 줄)과 섞여 "몇 번째 겹"이 안 읽힘 / **B 뒤 겹을 푸른 청록(`C_FRB_REP`)으로 + 몸체 둘레 얇은 링을 겹 수만큼(적용)**. 한 화면에 파면은 최대 둘(첫 겹이 54f에 영향권에서 사라진 뒤 셋째가 60f에 나옴) — 스크린샷에서 원본 옆에 둘째 겹이 바로 보임. 무효는 원본과 같은 그림.
+- 캐링턴(코드 그림): 대안 A 커튼 전체를 붉게 → 지자기 색(초록 = 시계·보라 = 반시계) 규칙이 사라져 방향이 안 읽힘 / **B 방향 색 커튼은 그대로, 아랫단만 붉은 커튼 + 바깥 붉은 링(적용)**. 반주기가 반이라 위쪽 남은 초 점이 2개(원본 3개) — 박자가 빠른 게 점 수로도 보임.
+- 허리케인: 나선 팔 5개·진한 분홍 SVG(위험 원 × 1.3) + 바깥 고리(옅은 띠·경계 링·도는 호 8개와 화살촉). 화살촉 방향 = 우주선이 꺾이는 방향(자기장 그림과 같은 말투). 무효는 원본 크기 그림·고리 없음. 테스트 씬 창 실행(HUD 포함)도 확인 — 겹침·글자 잘림 없음.
+- **고리 회전 × 2 확인(설계 줄):** 시뮬 sim37 — 반시계 고리를 위로 스치면 최대 94° 꺾여 빠져나감(`hurricane_ring`), 시계 고리(`spin` 1)를 위로 스치면 v 220·y 238~244에서 149° 꺾임(거의 U턴, 위험 원 안 닿음). 119 "반 바퀴 타고 돌아 나간다"는 띠가 좁으니(6px) 스테이지 바퀴가 속력·자리를 맞추고 robust로 잰다.
+- 결함 확인: 테두리·헤일로 없음, `<filter>` 없음, 겹침 없음.
 
 ## 구현 결과 (마감 시 작성)
-- (작성 중)
+- **만든 것·바꾼 것:** 설계대로. `BodyClass` 강화판 D 표, `AbilityPlanet`(FRB `strong`: `frb_reps`·겹별 `frb_push`·`_draw_frb_wave`, `_keeps_ability`에 FRB), `GeoStorm`(`strong`·`half_frames`·`turn_mult`·`_draw_red`), 새 `PlasmaHurricane.gd`, 프리팹 3(`Planet_FrbRep`·`GeoStorm_Carrington`·`PlasmaHurricane`), SVG 2, `StageBase._apply_abilities`(float `turn` + 캐링턴 배율 + 허리케인 고리), `sim37.py`·`t141b.py`, 테스트 씬 3 + OBJ 10줄, `AssetPreview` 2, GIMMICKS PNG 4(반복 FRB·허리케인 SVG 변환 + 지자기·캐링턴 스크린샷 자름), 글꼴 서브셋(테스트 씬 이름 글자).
+- **엔진 = 시뮬(헤드리스 OBJ, 첫 시도 일치):** frb_rep_push WIN 307 밂 1 · frb_rep_second(L 140, 원본은 0번 밂) MAP_OUT 415 밂 1 · frb_rep_ability_off MAP_OUT 508 밂 0(= 원본) · carrington_flip(L 0, 원본 WIN 123) MAP_OUT 360 · carrington_window(L 110) WIN 246 · carrington_ability_off WIN 123(= 원본) · hurricane_hit(원본 MAP_OUT) STORM 137 · hurricane_ring(y 290, 원본 STORM) MAP_OUT 273 · hurricane_cw MAP_OUT 313 · hurricane_ability_off MAP_OUT 360(= 원본). `t141b.py orig`로 같은 배치 원본 값 확인.
+- **sim37 = sim36:** `t141b.py eq 0 8` 85배치 35,280 run fails 0.
+- **리플레이 1~115 + objects:** 헤드리스 1~115 전부 DONE `all_win=true`, false 0개(1~40 · 41~80 · 81~115) · objects 줄 전부 true(`objects_ok=true`).
+- **스크린샷:** [`T141b-strong-d-frb.png`](../screenshots/T141b-strong-d-frb.png) · [`T141b-strong-d.png`](../screenshots/T141b-strong-d.png)
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 ✓
+- **알려진 한계:** 반복 FRB 겹은 한 프레임에 하나만 민다(겹 사이 120px라 실제로 둘이 겹칠 일 없음). 허리케인 고리 판정은 우주선 중심·이 프레임 폭풍 자리(자기장과 같은 말투), 고리 안 위험 원은 그대로 `STORM`. 설치탄 `Payload` 폭풍은 원본 폭풍 그대로(허리케인 아님). 캐링턴 장식(`decor`)은 원본 그림.

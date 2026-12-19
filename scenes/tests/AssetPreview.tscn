@@ -59,6 +59,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/comet.svg" id="t141a_comet"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/blackhole_sm.svg" id="t141a_smbh"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/dark_nebula.svg" id="t141a_neb"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/frb_rep.svg" id="t141b_frb"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/plasma_hurricane.svg" id="t141b_hurr"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -349,3 +351,13 @@ texture = ExtResource("t141a_smbh")
 position = Vector2(1100, 500)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("t141a_neb")
+
+[node name="frb_rep" type="Sprite2D" parent="."]
+position = Vector2(960, 570)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t141b_frb")
+
+[node name="plasma_hurricane" type="Sprite2D" parent="."]
+position = Vector2(1030, 570)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("t141b_hurr")
