@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T142g Stage 117 "두 번 뒤집히는 동안"** — PLAN 111~120 표 T142f~j, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 4절 117 줄(캐링턴 폭풍·지자기 폭풍·붉은 요정·밀리초 펄서·마그네타·행성 S, 판단 4 · 연료 판단 칸(붉은 요정), 지름길 마그네타 능력 무효), 시뮬 `sim37`(강화판 D, `docs/tasks/T141b-strong-d.md`). 그 뒤 T142h~j(118~120). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
+**다음 태스크:** **T142h Stage 118 "소용돌이 바깥을 돌아"(테서랙트)** — PLAN 111~120 표 T142f~j, 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 4절 118 줄(테서랙트·플라즈마 허리케인·플라즈마 폭풍·바람 띠(오렌지)·반복 FRB·가속 반사판, 판단 ① 폭풍 공전 박자 출발 ②③ 방 들어가는 때·길이 ④ 파면 사이 출발, 지름길 없음), 시뮬 `sim37`(강화판 D, `docs/tasks/T141b-strong-d.md`), 테서랙트 틀 = `docs/stages/stage114.md`. 그 뒤 T142i~j(119~120). **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -241,7 +241,7 @@
 - [x] T142a~e. Stage 111~115 — 2026-12-19 — 111 ✓ 2026-12-19 ([`docs/stages/stage111.md`](stages/stage111.md): 혜성 꼬리·소행성 4초 박자 출발 창 37% · 블루 제트 · 용암 · 정거장 급유 뒤 밀기 2 · 행성 M, 지름길 혜성 능력 무효, robust 0 below, 리플레이 1~111 true) · 112 ✓ 2026-12-19 ([`docs/stages/stage112.md`](stages/stage112.md): 펄서 꺼짐 + 초대질량 고리 틈 출발 창 21% → 고리 안 웜홀 입구 → 출구 · 반사판 · 밀기 2 · 행성 L · 원본 블랙홀 곁 Goal, 지름길 펄서 제거(창 33%), robust 0 below, 리플레이 1~112 true) · 113 ✓ 2026-12-19 ([`docs/stages/stage113.md`](stages/stage113.md): 레이저 셋 박자 출발 창 37% → 성운 들기 전 밀기 1, 떠다니는 암흑 성운 속에서 뗌 → 행성 M 도는 플라즈마 폭풍 곁 → 태양풍 띠 앞 밀기 2 → 밀리초 펄서 → Goal, 지름길 Laser2 능력 무효(창 70%), robust 0 below, 리플레이 1~113 true) · 114 ✓ 2026-12-19 ([`docs/stages/stage114.md`](stages/stage114.md): 테서랙트 — 혜성 흐름 꼬리 사이 출발 창 31% → 액체질소 서리 → 주황 블랙홀 → 방(행성 M + 달 둘, ◆ N 14~21) → 본 맵 2 오렌지 자기장 ✔ → 제트 둘 사이 → 초대질량 고리 틈 안 Goal, 창 17.5%, 틀린 ●바람·▲웜홀 WIN 0, 본 맵 1 Goal 0, robust 0 below, 리플레이 1~114 true) · 115 ✓ 2026-12-19 ([`docs/stages/stage115.md`](stages/stage115.md): 성운 속 출발 · 거성 플레어 박자 창 26.7% → 초대질량 곁 밀기 하나 → 가속 반사판 → **피날레 새 무대**: 은하수 길 입구 = 진입 원 → 가속 반사판이 속력을 상한 145로 묶음 → 나란한 혜성 셋 곁 → 행성 S U턴 → Goal, 입력 없이 Goal 94.4%, 지름길 거성 능력 무효(창 100%), robust 0 below, 리플레이 1~115 true, FlowRunner ok=true)
 - [x] INBOX 2026-12-19 01:04 혜성 꼬리 "타들어 가는" 연출 (`Comet._draw` 폴리곤 띠 4겹 + 불티 + 코마, 프레임 시간 그리기 전용, 판정 그대로, 리플레이 111·112 true, [`docs/tasks/INBOX-comet-tail.md`](tasks/INBOX-comet-tail.md)) — 2026-12-19
 - [x] T141b. 강화판 D — 반복 FRB·캐링턴 폭풍·플라즈마 허리케인 🔍 (반복 FRB = 파면 3겹 30f 간격·겹마다 한 번 밂 · 캐링턴 = 지자기 반주기 ÷ 2·회전 × 1.5·붉은 오로라 코드 그림 · 허리케인 = 위험 × 1.3 + 바깥 회전 고리 × 2.2(회전 × 2 = 2.4 rad/s, 기본 반시계) · 무효 = 원본 수준, sim37 eq fails 0, OBJ 10줄 엔진 = 시뮬, [`docs/tasks/T141b-strong-d.md`](tasks/T141b-strong-d.md)) — 2026-12-19
-- [ ] T142f~j. Stage 116~120 (**T142j 마감 바퀴 끝 `loop/STOP`**) — 116 ✓ 2026-12-19 ([`docs/stages/stage116.md`](stages/stage116.md): 반복 FRB 세 겹마다 출발 덩이(창 29.4%, 기본 = 셋째 겹 L 53~72) → 은하수 길 → 출구 뒤 밀기(봉인탄 1초 잠김) → 액체질소 서리 가장자리 → 행성 M → Goal, 지름길 봉인탄 포대 능력 무효(스펙 반복 FRB 무효는 창 11.1%로 좁아짐), robust 0 below, 리플레이 1~116 true)
+- [ ] T142f~j. Stage 116~120 (**T142j 마감 바퀴 끝 `loop/STOP`**) — 116 ✓ 2026-12-19 ([`docs/stages/stage116.md`](stages/stage116.md): 반복 FRB 세 겹마다 출발 덩이(창 29.4%, 기본 = 셋째 겹 L 53~72) → 은하수 길 → 출구 뒤 밀기(봉인탄 1초 잠김) → 액체질소 서리 가장자리 → 행성 M → Goal, 지름길 봉인탄 포대 능력 무효(스펙 반복 FRB 무효는 창 11.1%로 좁아짐), robust 0 below, 리플레이 1~116 true) · 117 ✓ 2026-12-19 ([`docs/stages/stage117.md`](stages/stage117.md): 원본 지자기 색 출발 → 밀기 1이 캐링턴에 드는 때(두 번 뒤집힘) → 붉은 요정 급유 → 밀기 2(급유 있어야) → 밀리초 펄서·행성 S → 마그네타 SGR 링 사이 Goal, 좋은 창 32%, 지름길 마그네타 능력 무효, robust 0 below, 리플레이 1~117 true)
 - [ ] T143. 120 중간 QA 🔍 (재개 뒤)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
@@ -253,15 +253,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-19 밤):** T142f Stage 116 끝 — 씬 `scenes/stages/stage116/Stage116.tscn`(생성 `tools/stage_sim/t142f_scene.py`, 배치 `t142f_final.json`). 자세히 `docs/stages/stage116.md` 구현 결과.
-- **다음 = T142g Stage 117** "두 번 뒤집히는 동안"(캐링턴 = 원본 지자기와 같은 화면, 판단 4 · 연료 판단 칸 = 붉은 요정) → T142h~j(118~120).
-- **116에서 배운 것:** 반복 FRB는 첫 밂 뒤 우주선이 파면보다 빨라 **한 번만** 밀림 → 출발 창이 겹마다 덩이 하나(세 덩이). 반복 FRB 능력 무효 = 덩이 하나 = 더 어려움(지름길 아님) — 118·120 지름길 고를 때 참고.
-- **생성 요령:** 행성 중력이 세서 속력 < 130이면 M·S 곁에서 거의 다 떨어짐 → 출구·도착 속력 조건부터. 포대·Goal·별은 생성 뒤 따로 국소 탐색(`t142f_tu`·`t142f_goal`·`t142f_star`), 해법은 1f 격자 축별 띠 최소가 큰 칸(`t142f_sol`).
-- **방치 WIN 아이템 검사:** 모든 행성 × (약화·무효·강화) + 포대 무효로 `idle_any` — 116은 약화로 방치 WIN이 남음(BACKLOG).
-- **116~ 기준:** 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸 ≥ 2(117·119). stage115 보상 = 무효 2·약화 1(116 → 봉인탄 무효, 117·120 무효, 119 약화).
-- **씬 만들 때 꼭:** `max_speed` = 시뮬 `vmax`, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, `robust.py` MAX_STAGE 올림(지금 116), 새 글자 = `tr()` + CSV 13언어.
-- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(한 명령 36칸쯤 5분 — 78~115는 114·115가 잘려 따로 돌림).
-- **difficulty.md 150줄 한도(C):** 116 행 뒤 148줄(T142f가 튀는 스테이지 빈 줄 3개를 지움) — 120 행 때 넘으면 1~60 요약처럼 한 구간 목록을 줄일 것.
+- **이번(2026-12-19 밤):** T142g Stage 117 끝 — 씬 `scenes/stages/stage117/Stage117.tscn`(생성 `tools/stage_sim/t142g_scene.py`, 배치 `t142g_final.json`). 자세히 `docs/stages/stage117.md` 구현 결과.
+- **다음 = T142h Stage 118** "소용돌이 바깥을 돌아"(테서랙트 — 틀은 stage114, 허리케인 바깥 고리가 주황 블랙홀로 꺾음) → T142i~j(119~120).
+- **117에서 배운 것:** 지자기·캐링턴은 L 1f마다 길이 크게 바뀜 → 격자 깊이로 고른 해법은 1f에서 바늘. 해법은 `t142g_rb`(표본 칸마다 1f 띠, robust adapt 셈 = L·A0·N0은 다음 타이밍 ±8)로 고를 것.
+- **방치 검사:** `idle_any`는 1f로(3f 간격은 놓침) · 모든 행성 × (약화·제거·무효) + 강화판 무효. 방치 길을 Goal 이동으로 못 막으면 행성 하나를 그 흐름 위로 옮김(117 = 행성 S).
+- **116~ 기준:** 한 맵 판단 4 칸 ≥ 3 · 연료 판단 칸 ≥ 2(117 ✓ 붉은 요정, 119 급유선). stage115 보상 = 무효 2·약화 1(116 → 봉인탄 무효, 117 마그네타 무효 ✓, 120 무효, 119 약화).
+- **씬 만들 때 꼭:** `max_speed` = 시뮬 `vmax`, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`, `robust.py` MAX_STAGE 올림(지금 117), 새 글자 = `tr()` + CSV 13언어.
+- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`(1~34 · 35~70 · 71~100 · 101~113 · 114~117로 나눠 각 5분 안).
+- **difficulty.md 150줄 한도(C):** 117 행 뒤 150줄 — 118 행 전에 줄일 것(1~60 요약처럼 한 구간 목록을 줄이거나 튀는 목록 합치기).
 - **SVG import:** 디스크와 같은 내용을 `write_text`하면 import가 안 됨(md5 같음) → 주석 한 글자라도 바꿔 쓰기(C11).
 - **일정:** 2026-12-17 12:55 INBOX — T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
@@ -281,6 +280,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T142g] Stage 117 **아이템 방치 WIN 바늘**(붉은 요정 약화 L 44·278, 캐링턴 무효 L 32 — 각 1f) · 기본·별 L 띠 7f(원본 지자기 뒤집힘 경계, 기준 근처) · 이긴 입력 70%가 급유 없이 이김(연료 판단은 좋은 승리에만) · 밀리초 펄서는 판단보다 길 막이 · 맵 오른쪽 x > 1260 빈 곳 — 130 뒤 품질 점검 때 볼 것
 - [T142f] Stage 116 **약화(×0.5)를 반복 FRB·액체질소·행성 M에(중력 제거를 반복 FRB·M에) 쓰면 방치 WIN**(길 출구 뒤 흘러가기만으로 Goal — Goal 자리 탐색으로 못 없앰) · 길 건너뛰기 한 프레임 바늘 약 100칸(L 84~168 FRB에 안 밀림, 밀기 시작 a 16·23만) · 지름길이 스펙(반복 FRB 무효)과 달리 봉인탄 무효 · 원본 FRB는 창을 안 바꿈 — 130 뒤 품질 점검 때 볼 것
 - [T142e] Stage 115 **이긴 칸 약 절반이 퍼즐 가속 반사판을 안 거침**(밀기만으로 행성 S 곁 → 길 입구) · 판단 3(스펙 4, TGF 판단 ④ 없음 — TGF가 결과를 안 바꿔 보통 행성으로) · 초대질량 능력 무효면 길 없이 Goal 388칸(아이템 지름길 하나 더) · robust GRID 단위 시간 초과(긴 피날레) — 130 뒤 품질 점검 때 볼 것
 - [T142d] Stage 114 **본 맵 2 덩이 L 560~612는 아무 밀기나 이김**(이긴 칸 56%, 판단 ④ "고리 틈 앞 길이"는 L 78~99 덩이에서만) · 방 ◆ 판단이 본 맵 1 밀기 길이(코어 때)에 묶임 · 스펙 "제트 사이 Goal" → 제트 둘 사이를 지나 고리 안 Goal · 방·본 맵 2 스크린샷 없음 — 130 뒤 품질 점검 때 볼 것
