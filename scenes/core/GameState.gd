@@ -296,8 +296,12 @@ func _ready() -> void:
 ## 조용한 창(사람 2026-12-17, 영화 보는 동안): `loop/QUIET_WINDOW` 파일이 있고 에디터에서 실행한 게임이면
 ## 게임 창을 화면 밖에 두고 포커스를 뺏지 않으며 소리를 끈다. 그림은 계속 그려져 MCP 게임 스크린샷은 그대로 된다.
 ## 배포판(에디터 아님)에는 영향 없음. 끄려면 파일을 지운다.
+## 루프 자동(INBOX 2026-12-19 10:05): `loop.ps1`이 도는 동안 `loop/LOOP_ACTIVE`(내용 = 루프 PID)를 두면
+## 그 PID가 살아 있을 때만 같은 조용한 창이 켜진다. 루프가 잘려 파일이 남아도 PID가 죽었으면 평소대로.
 func _quiet_window() -> void:
-	if not OS.is_debug_build() or not FileAccess.file_exists("res://loop/QUIET_WINDOW"):
+	if not OS.is_debug_build():
+		return
+	if not FileAccess.file_exists("res://loop/QUIET_WINDOW") and not _loop_active():
 		return
 	if DisplayServer.get_name() == "headless":
 		return
@@ -312,6 +316,15 @@ func _quiet_window() -> void:
 	for i in 10:
 		DisplayServer.window_set_position(Vector2i(right + 200, 0))
 		await get_tree().process_frame
+
+
+## `loop/LOOP_ACTIVE`의 PID가 살아 있는 프로세스인가(루프가 도는 중인가).
+func _loop_active() -> bool:
+	var path := "res://loop/LOOP_ACTIVE"
+	if not FileAccess.file_exists(path):
+		return false
+	var pid := FileAccess.get_file_as_string(path).strip_edges().to_int()
+	return pid > 0 and OS.is_process_running(pid)
 
 
 ## 언어가 바뀌면 한중일 글꼴 순서를 그 언어 먼저로(UiKit, INBOX 2026-12-14 글꼴).

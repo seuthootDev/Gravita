@@ -64,6 +64,13 @@ Set-Boost $LoopBoostMode
 # Numba thread cap (2026-12-10, human): inherited by claude -> bash -> python in every round.
 $env:NUMBA_NUM_THREADS = "$LoopNumbaThreads"
 
+# Quiet game window (2026-12-19 INBOX, human works on the same PC): while this loop runs,
+# loop/LOOP_ACTIVE holds this process id. GameState._quiet_window() (debug/editor runs only)
+# mutes audio, takes no focus and moves the window off-screen while that pid is alive.
+# Removed in the finally below; a stale file after a crash is ignored (pid dead).
+$ActiveFile = Join-Path $PSScriptRoot "LOOP_ACTIVE"
+Set-Content -Path $ActiveFile -Value "$PID" -Encoding ASCII -NoNewline
+
 # Temperature monitor (2026-12-10, human request after repeated thermal power-offs).
 # While a round runs, read the CPU thermal zone every $LoopTempPollSeconds and log when it
 # reaches $LoopHotC, when it is back at $LoopCoolC, and the per-round peak. Log only.
@@ -204,5 +211,6 @@ while ($true) {
     Write-LoopLog "loop cleanup (finally) after round $round"
     $null = [Gravita.Power]::SetThreadExecutionState($ES_CONTINUOUS)   # allow sleep again
     Set-Boost $LoopBoostNormal
+    Remove-Item -Path $ActiveFile -Force -ErrorAction SilentlyContinue
 }
 Write-LoopLog "loop exit"

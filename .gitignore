@@ -19,3 +19,4 @@ tools/fonts/src/*.ttf
 # 내보낸 빌드(export_presets.cfg)
 build/
 loop/QUIET_WINDOW
+loop/LOOP_ACTIVE
