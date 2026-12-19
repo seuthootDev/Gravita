@@ -971,3 +971,11 @@
 {"id": "stage114", "sol": "star", "layer": "main", "var": "GRID", "timeout": true}
 {"L0": 586, "adapt": {"hi": 8, "lo": -8, "w": 17, "why_hi": "span", "why_lo": "span"}, "adapt_var": "A0", "base_win": true, "fixed": {"hi": 8, "lo": -8, "w": 17}, "frames": 794, "id": "stage114", "layer": "main", "segs": [[675, 678]], "sol": "star", "var": "L"}
 {"L0": 586, "adapt": {"hi": 8, "lo": -2, "w": 11, "why_hi": "span", "why_lo": "edge"}, "adapt_var": "", "base_win": true, "fixed": {"hi": 8, "lo": -2, "w": 11}, "frames": 794, "id": "stage114", "layer": "main", "segs": [[675, 678]], "sol": "star", "var": "N0"}
+{"L0": 46, "adapt": {"hi": 8, "lo": -8, "w": 17, "why_hi": "span", "why_lo": "span"}, "adapt_var": "", "base_win": true, "fixed": {"hi": 8, "lo": -8, "w": 17}, "frames": 839, "id": "stage115", "layer": "main", "segs": [[171, 185]], "sol": "base", "var": "A0"}
+{"id": "stage115", "sol": "base", "layer": "main", "var": "GRID", "timeout": true}
+{"L0": 46, "adapt": {"hi": 8, "lo": -8, "w": 17, "why_hi": "span", "why_lo": "span"}, "adapt_var": "A0", "base_win": true, "fixed": {"hi": 8, "lo": -8, "w": 17}, "frames": 839, "id": "stage115", "layer": "main", "segs": [[171, 185]], "sol": "base", "var": "L"}
+{"L0": 46, "adapt": {"hi": 5, "lo": -8, "w": 14, "why_hi": "MAP_OUT", "why_lo": "span"}, "adapt_var": "", "base_win": true, "fixed": {"hi": 5, "lo": -8, "w": 14}, "frames": 839, "id": "stage115", "layer": "main", "segs": [[171, 185]], "sol": "base", "var": "N0"}
+{"L0": 46, "adapt": {"hi": 1, "lo": -8, "w": 10, "why_hi": "nostar", "why_lo": "span"}, "adapt_var": "", "base_win": true, "fixed": {"hi": 1, "lo": -8, "w": 10}, "frames": 873, "id": "stage115", "layer": "main", "segs": [[163, 171]], "sol": "star", "var": "A0"}
+{"id": "stage115", "sol": "star", "layer": "main", "var": "GRID", "timeout": true}
+{"L0": 46, "adapt": {"hi": 8, "lo": -8, "w": 17, "why_hi": "span", "why_lo": "span"}, "adapt_var": "A0", "base_win": true, "fixed": {"hi": 8, "lo": -8, "w": 17}, "frames": 873, "id": "stage115", "layer": "main", "segs": [[163, 171]], "sol": "star", "var": "L"}
+{"L0": 46, "adapt": {"hi": 3, "lo": -2, "w": 6, "why_hi": "nostar", "why_lo": "MAP_OUT"}, "adapt_var": "", "base_win": true, "fixed": {"hi": 3, "lo": -2, "w": 6}, "frames": 873, "id": "stage115", "layer": "main", "segs": [[163, 171]], "sol": "star", "var": "N0"}

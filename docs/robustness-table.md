@@ -238,3 +238,5 @@
 | 114 | base | main | L 13 · A0 10 · N0 9 | ? |
 | 114 | base | tess | L ≥17 · N0 16 · A1 ≥17 · N1 8 | ? |
 | 114 | star | main | L ≥17 · A0 ≥17 · N0 11 | ? |
+| 115 | base | main | L ≥17 · A0 ≥17 · N0 14 | ? |
+| 115 | star | main | L ≥17 · A0 10 · N0 6 | ? |
