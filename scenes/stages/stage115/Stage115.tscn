@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlueGiant.tscn" id="giant"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Sm.tscn" id="smbh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector_Boost.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Toxic.tscn" id="toxic"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/DarkNebula.tscn" id="neb"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Comet.tscn" id="cm"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage115" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage115"
+display_name = "S115_NAME"
+fuel_seconds = 0.61
+world_bounds = Rect2(0, 0, 1800, 756)
+max_speed = 500.0
+solution_thrust = PackedInt32Array(171, 185)
+launch_frame = 46
+star_solution_thrust = PackedInt32Array(158, 167)
+star_launch_frame = 44
+item_solution_thrust = PackedInt32Array(130, 164)
+item_launch_frame = 100
+item_solution_items = {
+"BlueGiant": "ability_off"
+}
+
+[node name="DarkNebula" parent="." instance=ExtResource("neb")]
+position = Vector2(110.0, 215.0)
+radius = 70.0
+travel = Vector2(0.0, 36.0)
+drift_phase = 0.0
+
+[node name="BlueGiant" parent="." instance=ExtResource("giant")]
+position = Vector2(238.64, 420.6)
+flare_period_seconds = 3.0
+flare_on_seconds = 1.37
+phase_seconds = 0.82
+
+[node name="BlackHoleSm" parent="." instance=ExtResource("smbh")]
+position = Vector2(639.63, 176.99)
+disk_phase_deg = 342.7
+
+[node name="BoostRefl" parent="." instance=ExtResource("refl")]
+position = Vector2(763.12, 455.46)
+rotation = -0.1804
+length = 108.3
+
+[node name="PlanetS" parent="." instance=ExtResource("rocky")]
+size_class = 0
+position = Vector2(958.88, 504.27)
+
+[node name="GravityViz" type="Node2D" parent="PlanetS"]
+script = ExtResource("4")
+
+[node name="FinRail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1072.24, 366.98, 1150.0, 405.0, 1230.0, 490.0, 1300.0, 560.0)
+
+[node name="FinaleZone" parent="." instance=ExtResource("fz")]
+position = Vector2(1072.24, 366.98)
+radius = 40.0
+ride = true
+ride_max_speed = 145.0
+finale_path = Array[NodePath]([NodePath("../FinRail"), NodePath("../FinRefl"), NodePath("../FinPlanet"), NodePath("../FinComet1"), NodePath("../FinComet2"), NodePath("../FinComet3")])
+
+[node name="FinRefl" parent="." instance=ExtResource("refl")]
+position = Vector2(1385.0, 645.0)
+rotation = -0.044
+length = 120.0
+
+[node name="FinPlanet" parent="." instance=ExtResource("toxic")]
+size_class = 0
+position = Vector2(1474.7, 215.3)
+
+[node name="GravityViz" type="Node2D" parent="FinPlanet"]
+script = ExtResource("4")
+
+[node name="FinComet1" parent="." instance=ExtResource("cm")]
+position = Vector2(1246.78, 928.0)
+drift_velocity = Vector2(57.96, -68.85)
+drift_period = 12.512
+drift_phase = 0.0
+
+[node name="FinComet2" parent="." instance=ExtResource("cm")]
+position = Vector2(1246.78, 928.0)
+drift_velocity = Vector2(57.96, -68.85)
+drift_period = 12.512
+drift_phase = 6.256
+
+[node name="FinComet3" parent="." instance=ExtResource("cm")]
+position = Vector2(1325.21, 928.0)
+drift_velocity = Vector2(57.96, -68.85)
+drift_period = 11.159
+drift_phase = 2.79
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 201.09)
+initial_velocity = Vector2(223.96, -61.54)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1459.8, 70.7)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1001.4, 601.6)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

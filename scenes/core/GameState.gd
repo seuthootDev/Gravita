@@ -177,6 +177,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage112", "icon": "blackhole", "name": "S112_NAME", "path": "res://scenes/stages/stage112/Stage112.tscn"},
 	{"id": "stage113", "icon": "cloud", "name": "S113_NAME", "path": "res://scenes/stages/stage113/Stage113.tscn"},
 	{"id": "stage114", "icon": "blackhole", "name": "S114_NAME", "path": "res://scenes/stages/stage114/Stage114.tscn"},
+	{"id": "stage115", "icon": "sun", "name": "S115_NAME", "path": "res://scenes/stages/stage115/Stage115.tscn"},
 ]
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
@@ -261,6 +262,8 @@ const UNIT_REWARDS := {
 	"stage105": {"ability_off": 1, "gravity_down": 1, "shield": 1},
 	# T140: 111~115 지름길용 시작안(111~120 스펙 0절 무효 2·약화 1). docs/tasks/T140-units2223.md
 	"stage110": {"ability_off": 2, "gravity_down": 1},
+	# T142e: 116~120 지름길용(111~120 스펙 4절 무효 2·약화 1). docs/stages/stage115.md
+	"stage115": {"ability_off": 2, "gravity_down": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
