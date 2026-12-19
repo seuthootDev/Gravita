@@ -6,8 +6,9 @@ extends "res://scenes/objects/space_objects/BlackHole.gd"
 ## 능력 무효 아이템이면 블랙홀 수치, 고리 없음(몸체 그림 그대로). 시뮬 sim36 `smbh` 항목과 같은 식.
 
 const GROUP := "smbh"
-const C_DISK := Color(1.0, 0.6, 0.22)
-const C_DISK_HOT := Color(1.0, 0.86, 0.55)
+## 짙은 남보라 원반 + 진홍·자홍 빛(2026-12-19 사람 결정 B2: 테서랙트 주황과 구분, 무섭게).
+const C_DISK := Color(0.33, 0.05, 0.62)
+const C_DISK_HOT := Color(1.0, 0.18, 0.54)
 
 ## 첫 틈 가운데 각(도, 0 = 오른쪽, 화면 시계 방향 +), frame 0 기준.
 @export var disk_phase_deg := 0.0
@@ -83,6 +84,6 @@ func _draw() -> void:
 	for k in 2:
 		var a0 := g + k * PI + h
 		var a1 := g + (k + 1) * PI - h
-		draw_arc(Vector2.ZERO, r, a0, a1, 48, Color(C_DISK, 0.28), BodyClass.DISK_HALF_W * 2.0 + 6.0, true)
+		draw_arc(Vector2.ZERO, r, a0, a1, 48, Color(C_DISK_HOT, 0.45), BodyClass.DISK_HALF_W * 2.0 + 10.0, true)
 		draw_arc(Vector2.ZERO, r, a0, a1, 48, Color(C_DISK, 0.85), BodyClass.DISK_HALF_W * 2.0, true)
 		draw_arc(Vector2.ZERO, r, a0, a1, 48, Color(C_DISK_HOT, 0.9), 2.5, true)

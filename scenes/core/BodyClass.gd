@@ -108,7 +108,7 @@ const COMET_TAIL_HALF := 10.0
 ## 초대질량 블랙홀: 코어 그대로, 영향권 × 1.3, 세기 × 1.5 + 강착원반 고리(반경·띠 반폭·마주 본 틈 2개 각도·한 바퀴 프레임).
 ## 고리 반경 180: 2,700만에서 원궤도 속력 410이 되는 r ≈ 160 밖(안쪽 고리는 틈을 지나도 상한 때문에 코어로 빨려 들어 판단이 안 됨).
 const SMBH := {"body": 24.0, "radius": 390.0, "strength": 27_000_000.0, "min_dist": 40.0,
-	"color": Color(1.0, 0.62, 0.3, 0.92), "width": 3.0}
+	"color": Color(0.55, 0.12, 0.85, 0.92), "width": 3.0}
 const DISK_RADIUS := 180.0
 const DISK_HALF_W := 6.0
 const DISK_GAP_DEG := 60.0

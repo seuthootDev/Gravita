@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-<!-- gravita: blackhole_sm (초대질량 블랙홀, T141a, 블랙홀 강화판), 256x256, 원점=중심, 코어 반경 R=40(= blackhole과 같음, KillZone 24 / scale 0.6). 주황 강착원반·더 두꺼운 광환. 판정 고리(반경 180)는 코드 -->
+<!-- gravita: blackhole_sm (초대질량 블랙홀, T141a, 블랙홀 강화판), 256x256, 원점=중심, 코어 반경 R=40(= blackhole과 같음, KillZone 24 / scale 0.6). 짙은 남보라 강착원반 + 진홍·자홍 가장자리·더 짙은 광환(2026-12-19 사람: 테서랙트 주황과 구분, 무섭게 — 목업 B2). 판정 고리(반경 180)는 코드 -->
 <defs>
 <clipPath id="front"><rect x="0" y="128" width="256" height="128"/></clipPath>
 </defs>
-<circle cx="128" cy="128" r="74" fill="#FF9A3C" fill-opacity="0.07"/>
-<circle cx="128" cy="128" r="62" fill="#FF9A3C" fill-opacity="0.12"/>
-<circle cx="128" cy="128" r="50" fill="#FFB060" fill-opacity="0.22"/>
+<circle cx="128" cy="128" r="74" fill="#4A0A8C" fill-opacity="0.18"/>
+<circle cx="128" cy="128" r="62" fill="#4A0A8C" fill-opacity="0.25"/>
+<circle cx="128" cy="128" r="50" fill="#7A1AC8" fill-opacity="0.22"/>
 <g transform="rotate(-18 128 128)">
-<ellipse cx="128" cy="128" rx="120" ry="38" fill="none" stroke="#FF8A2A" stroke-opacity="0.5" stroke-width="18"/>
-<ellipse cx="128" cy="128" rx="98" ry="29" fill="none" stroke="#FFD08A" stroke-opacity="0.85" stroke-width="5"/>
+<ellipse cx="128" cy="128" rx="120" ry="38" fill="none" stroke="#5B0FA8" stroke-opacity="0.5" stroke-width="18"/>
+<ellipse cx="128" cy="128" rx="98" ry="29" fill="none" stroke="#FF2F8A" stroke-opacity="0.85" stroke-width="5"/>
 </g>
-<circle cx="128" cy="128" r="40" fill="#000000" stroke="#FFB060" stroke-width="3.5"/>
+<circle cx="128" cy="128" r="40" fill="#000000" stroke="#7A1AC8" stroke-width="3.5"/>
 <g transform="rotate(-18 128 128)">
 <g clip-path="url(#front)">
-<ellipse cx="128" cy="128" rx="120" ry="38" fill="none" stroke="#FF8A2A" stroke-opacity="0.8" stroke-width="18"/>
-<ellipse cx="128" cy="128" rx="98" ry="29" fill="none" stroke="#FFF0D0" stroke-width="5"/>
+<ellipse cx="128" cy="128" rx="120" ry="38" fill="none" stroke="#5B0FA8" stroke-opacity="0.8" stroke-width="18"/>
+<ellipse cx="128" cy="128" rx="98" ry="29" fill="none" stroke="#FF7AB8" stroke-width="5"/>
 </g>
 </g>
 </svg>
