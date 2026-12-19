@@ -305,8 +305,11 @@ func _quiet_window() -> void:
 		return
 	if DisplayServer.get_name() == "headless":
 		return
+	print("[quiet] mute + no focus (embedded=%s)" % Engine.is_embedded_in_editor())
 	AudioServer.set_bus_mute(0, true)
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS, true)
+	if Engine.is_embedded_in_editor():
+		return  # 에디터 Game 탭에 박힌 창은 옮길 수 없다(소리·포커스만).
 	# 에디터가 창 자리를 정한 뒤에 옮긴다(몇 프레임 동안 다시 맞춤).
 	# 모든 화면의 오른쪽 끝 너머(음수 큰 값은 Windows가 막음).
 	var right := 0
@@ -324,7 +327,13 @@ func _loop_active() -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var pid := FileAccess.get_file_as_string(path).strip_edges().to_int()
-	return pid > 0 and OS.is_process_running(pid)
+	if pid <= 0:
+		return false
+	# OS.is_process_running는 Godot가 띄운 프로세스만 알아서(Windows) tasklist로 본다. PID 재사용 대비 이름도 확인.
+	var out := []
+	OS.execute("tasklist", ["/FI", "PID eq %d" % pid, "/NH", "/FO", "CSV"], out)
+	var line := ("".join(out)).to_lower()
+	return ("\"%d\"" % pid) in line and ("powershell" in line or "pwsh" in line)
 
 
 ## 언어가 바뀌면 한중일 글꼴 순서를 그 언어 먼저로(UiKit, INBOX 2026-12-14 글꼴).

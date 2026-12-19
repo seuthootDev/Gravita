@@ -1,6 +1,6 @@
 # 진행 상황
 
-**상태:** BLOCKED: godot-ai MCP 서버 끊김(ECONNREFUSED, T142e 도중 2026-12-19) — 사람이 Godot 에디터·MCP를 다시 켜고 `loop/STOP`을 지움  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
+**상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
 **다음 태스크:** **T142e Stage 115 "센 쪽 곁은 멀리"** — 단원 22 마무리 + 피날레(1800×756), 스펙 `docs/superpowers/specs/2026-12-18-stage111-120-ideas.md` 3절 115 줄 · 6절 피날레 · 4절 보상(stage115 = 무효 2·약화 1, `UNIT_REWARDS`), 시뮬 `sim36`. **마감 전 FlowRunner 고장(BACKLOG T142a) 고침** — 단원 넘김 검사. 그 뒤 T141b → 116~120. **일정(INBOX 2026-12-17 12:55 사람): Stage 120까지 하고 멈춤** — **T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`**(내용: `human 2026-12-17 12:55: stop after Stage 120 (user schedule)`). 해답 영상은 이번에도 녹화 안 함(BACKLOG 범위만 늘림).
 
 ## 태스크 체크리스트
@@ -253,17 +253,17 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-19):** T142e Stage 115 **WIP, BLOCKED** — 시뮬 탐색 도중 godot-ai MCP가 끊김(ECONNREFUSED, 다시 붙이기 2번 실패, ③-15대로 살리지 않음). 씬·코드 변경 없음. 설계·탐색 결과는 `docs/stages/stage115.md` "리뷰와 추천".
+- **이번(2026-12-19 오후):** INBOX 10:05 처리 — 루프가 띄운 게임은 조용한 창(`loop/LOOP_ACTIVE` = 루프 PID, ARCHITECTURE GameState 아래 줄). 직전 T142e 바퀴는 MCP 끊김으로 WIP(씬·코드 변경 없음, 설계·탐색은 `docs/stages/stage115.md` "리뷰와 추천"). 에디터·MCP 지금 연결됨.
 - **다음 = T142e 이어서:** 퍼즐(거성 플레어 창 22~33%, 초대질량 관여 ✔)·혜성 관문(3초 간격, 78~95px/s)은 됨. **피날레 = 초대질량 고리 틈 안은 입력 없이 Goal 59~84%로 안 됨**(문서 1~3번) → 피날레 무대를 바꾼다(문서 추천 ①/②, ③-21 비교 줄).
 - **초대질량 배운 것(115):** 영향권 390 안에 든 진입은 상한 500·900 모두 거의 다 고리·코어로 — "멀리 지나 새총"은 영향권 가장자리에서만. 고리 끈 궤적(`_t142e_sim36nd.py`)에 교차 각을 계산하면 위상 탐색이 빠름(틈 각 = phase + f도, f = 절대 frame).
 - **혜성 흐름:** 3초 간격이면 꼬리 틈 = (3v − 170)/v 초 → 45~75px/s는 틈 10f(바늘), 78~95px/s가 맞음.
-- **작업 트리 주의:** 이 바퀴 도중 다른 세션이 초대질량 색(`BodyClass.gd` SMBH color 보라, `BlackHoleSm.gd`, `blackhole_sm.svg`, ASSETS·GIMMICKS·스크린샷 3장)을 고치는 중이었음 — 이 바퀴는 손대지 않고 커밋에서 뺌. 다음 바퀴 시작 때 그 변경이 커밋됐는지 확인(안 됐으면 ⑤-4).
+- **초대질량 색:** 사람이 보라·마젠타로 바꿔 커밋함(69419b0) — 115 스크린샷은 새 색.
 - **111~ 기준:** 한 맵 판단 4 칸 ≥ 3(111~114 채움) · 연료 판단 칸 ≥ 2(117·119).
 - **일정:** 2026-12-17 12:55 INBOX — T142j(Stage 120) 마감 바퀴 끝에 `loop/STOP`.
 - **씬 만들 때 꼭:** `max_speed` = 시뮬 `vmax`, `GameState.STAGES` + 칸 이름, 단원 마무리면 `UNIT_REWARDS`(stage115 = 무효 2·약화 1), `robust.py` MAX_STAGE 올림(지금 114), 새 글자 = `tr()` + CSV 13언어.
 - **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last > _tmp/rr_x.txt` 뒤 `grep -E "false|NO DONE"`.
 - **FlowRunner 고장(T142a 발견, BACKLOG) 그대로** — 115 마감 전엔 고쳐야 단원 넘김 검사가 돎.
-- **🧑 사람 할 일:** Godot 에디터·godot-ai MCP 다시 켜기 + `loop/STOP` 지우기. 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 해답 영상 96~120. T138 사람 확인 목록.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
