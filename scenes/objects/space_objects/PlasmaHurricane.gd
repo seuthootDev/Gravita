@@ -6,8 +6,9 @@ extends "res://scenes/objects/space_objects/PlasmaStorm.gd"
 ## radius는 원본 폭풍과 같은 뜻(원본이면 이 크기) — 스테이지는 원본 폭풍과 같은 숫자를 쓴다. 시뮬 sim37 storm strong.
 
 const GROUP := "hurricane"
-const C_HURR := Color(1.0, 0.25, 0.75)
-const C_RING_HOT := Color(1.0, 0.82, 0.95)
+## 짙은 자홍·보라(2026-12-20 사람: 원본 분홍 폭풍과 한눈에 구분). 무효면 원본 분홍 점선.
+const C_HURR := Color(0.78, 0.1, 1.0)
+const C_RING_HOT := Color(1.0, 0.55, 0.95)
 const ARMS := 8
 
 ## 고리 방향: −1 = 반시계(소용돌이 그림과 같은 방향, 기본), +1 = 시계.
@@ -84,13 +85,13 @@ func _draw() -> void:
 	var n := 16
 	for i in n:
 		var a := i * TAU / n + _t * 0.6
-		draw_arc(Vector2.ZERO, hr * 1.05, a, a + TAU / n * 0.55, 6, Color(C_RING, 0.45 + 0.15 * sin(_t * 3.0)), 1.5, true)
+		draw_arc(Vector2.ZERO, hr * 1.05, a, a + TAU / n * 0.55, 6, Color(C_HURR if ability_on else C_RING, 0.55 + 0.15 * sin(_t * 3.0)), 2.0 if ability_on else 1.5, true)
 	if not ability_on or _dep != null:
 		return
 	var rr := ring_radius()
 	var s := float(signi(spin) if spin != 0 else -1)
-	draw_arc(Vector2.ZERO, (rr + hr * 1.05) * 0.5, 0.0, TAU, 96, Color(C_HURR, 0.07), rr - hr * 1.05, true)
-	draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(C_HURR, 0.55), 2.0, true)
+	draw_arc(Vector2.ZERO, (rr + hr * 1.05) * 0.5, 0.0, TAU, 96, Color(C_HURR, 0.11), rr - hr * 1.05, true)
+	draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(C_HURR, 0.75), 2.5, true)
 	draw_arc(Vector2.ZERO, rr + 4.0, 0.0, TAU, 96, Color(C_HURR, 0.12), 6.0, true)
 	var mid := (rr + hr * 1.05) * 0.5
 	for i in ARMS:
@@ -98,7 +99,7 @@ func _draw() -> void:
 		var span := TAU / ARMS * 0.55
 		# 호가 도는 방향 쪽 끝에 화살촉(진행 방향 = 우주선이 꺾이는 방향).
 		var a1 := a0 + s * span
-		draw_arc(Vector2.ZERO, mid, minf(a0, a1), maxf(a0, a1), 10, Color(C_HURR, 0.5), 3.0, true)
+		draw_arc(Vector2.ZERO, mid, minf(a0, a1), maxf(a0, a1), 10, Color(C_HURR, 0.7), 3.0, true)
 		var p := Vector2.RIGHT.rotated(a1) * mid
 		var tdir := Vector2.DOWN.rotated(a1) * s
 		var nrm := p.normalized()

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-<!-- gravita: ln2 (액체질소 행성, 얼음의 강화판, T136a), 256x256, 원점=중심, 몸체 반경 R=112. frost.svg 실루엣(결정 면 + 눈송이)을 더 희게, 아래로 흘러내리는 냉기 안개(반투명 원 겹) + 흰 림 두 겹 -->
+<!-- gravita: ln2 (액체질소 행성, 얼음의 강화판, T136a), 256x256, 원점=중심, 몸체 반경 R=112. frost.svg 실루엣(결정 면 + 눈송이)을 더 희게, 아래로 흘러내리는 냉기 안개(반투명 원 겹) + 흰 림 두 겹  · 2026-12-20 사람: 강화판 색 = 원본보다 짙고 다른 색(한눈에 구분) -->
 <defs>
-<radialGradient id="b" cx="0.4" cy="0.36" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#E6F7FF"/><stop offset="1" stop-color="#8CC4EC"/></radialGradient>
+<radialGradient id="b" cx="0.4" cy="0.36" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#78B7C7"/><stop offset="1" stop-color="#1A98B8"/></radialGradient>
 <clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
 </defs>
-<circle cx="128" cy="128" r="127" fill="#E6F7FF" fill-opacity="0.12"/>
-<circle cx="128" cy="128" r="119" fill="#E6F7FF" fill-opacity="0.22"/>
+<circle cx="128" cy="128" r="127" fill="#78B7C7" fill-opacity="0.12"/>
+<circle cx="128" cy="128" r="119" fill="#78B7C7" fill-opacity="0.22"/>
 <circle cx="128" cy="128" r="112" fill="url(#b)"/>
 <g clip-path="url(#k)">
 <g fill="#FFFFFF" fill-opacity="0.55">
@@ -13,7 +13,7 @@
 <polygon points="200,92 240,150 198,176 176,124"/>
 <polygon points="40,120 82,108 96,164 52,190"/>
 </g>
-<g fill="#5E9ACC" fill-opacity="0.22">
+<g fill="#007F9F" fill-opacity="0.22">
 <polygon points="176,60 230,70 200,92 176,124 128,90"/>
 <polygon points="96,164 128,190 112,240 52,190"/>
 <polygon points="160,190 198,176 214,230 150,236"/>
@@ -22,10 +22,10 @@
 <circle cx="84" cy="206" r="18"/><circle cx="118" cy="218" r="22"/><circle cx="156" cy="212" r="18"/><circle cx="186" cy="196" r="14"/>
 <circle cx="100" cy="236" r="14"/><circle cx="140" cy="240" r="16"/>
 </g>
-<g stroke="#5E9ACC" stroke-width="6" stroke-linecap="round" stroke-opacity="0.95" fill="none">
+<g stroke="#007F9F" stroke-width="6" stroke-linecap="round" stroke-opacity="0.95" fill="none">
 <path d="M128 84 V172 M90 106 L166 150 M90 150 L166 106"/>
 </g>
-<g stroke="#5E9ACC" stroke-width="4" stroke-linecap="round" stroke-opacity="0.95" fill="none">
+<g stroke="#007F9F" stroke-width="4" stroke-linecap="round" stroke-opacity="0.95" fill="none">
 <path d="M116 92 L128 104 L140 92 M116 164 L128 152 L140 164"/>
 <path d="M95 120 L111 116 L106 100 M161 136 L145 140 L150 156"/>
 <path d="M95 136 L111 140 L106 156 M161 120 L145 116 L150 100"/>
@@ -34,6 +34,6 @@
 </g>
 <path d="M41.5 96.5 A92 92 0 0 1 96.5 41.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="7" stroke-linecap="round"/>
 <circle cx="128" cy="128" r="111" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.95"/>
-<circle cx="128" cy="128" r="104" fill="none" stroke="#BFE9FF" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="128" cy="128" r="104" fill="none" stroke="#4AAEC7" stroke-width="2" stroke-opacity="0.7"/>
 </svg>
 

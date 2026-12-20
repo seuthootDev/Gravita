@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<!-- gravita: giant sprite planet (T145b 거대 요정), 256x256, 원점=중심, 몸체 R_svg=112. 원본 sprite 실루엣 + 더 짙은 진홍 + 번개 가닥 다섯 + 바깥 진홍 테두리 겹. 부채꼴·번개는 코드 -->
+<!-- gravita: giant sprite planet (T145b 거대 요정), 256x256, 원점=중심, 몸체 R_svg=112. 원본 sprite 실루엣 + 더 짙은 진홍 + 번개 가닥 다섯 + 바깥 진홍 테두리 겹. 부채꼴·번개는 코드  · 2026-12-20 사람: 강화판 색 = 원본보다 짙고 다른 색(한눈에 구분) -->
 <defs>
 <radialGradient id="body" cx="0.4" cy="0.36" r="0.7">
-<stop offset="0" stop-color="#FF6E86"/>
-<stop offset="0.5" stop-color="#B0102E"/>
-<stop offset="1" stop-color="#36030F"/>
+<stop offset="0" stop-color="#9E223B"/>
+<stop offset="0.5" stop-color="#6D0016"/>
+<stop offset="1" stop-color="#210007"/>
 </radialGradient>
 <clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
 </defs>
 <circle cx="128" cy="128" r="112" fill="url(#body)"/>
 <g clip-path="url(#c)" fill="none" stroke-linecap="round">
-<path d="M 10 96 Q 128 76 246 100" stroke="#7A0A22" stroke-width="14" opacity="0.6"/>
-<path d="M 10 150 Q 128 132 246 156" stroke="#F0284E" stroke-width="8" opacity="0.5"/>
-<path d="M 20 188 Q 128 172 236 194" stroke="#5A0619" stroke-width="12" opacity="0.65"/>
+<path d="M 10 96 Q 128 76 246 100" stroke="#4C000F" stroke-width="14" opacity="0.6"/>
+<path d="M 10 150 Q 128 132 246 156" stroke="#95001E" stroke-width="8" opacity="0.5"/>
+<path d="M 20 188 Q 128 172 236 194" stroke="#38000B" stroke-width="12" opacity="0.65"/>
 </g>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M 120 196 L 134 212 L 124 216 L 140 238" stroke="#FFE0E8" stroke-width="5"/>
-<path d="M 96 192 L 104 206 L 96 210 L 104 226" stroke="#FF5A7A" stroke-width="4" opacity="0.9"/>
-<path d="M 158 192 L 152 206 L 160 210 L 150 226" stroke="#FF5A7A" stroke-width="4" opacity="0.9"/>
-<path d="M 70 176 L 74 192 L 66 196 L 70 212" stroke="#FF3D66" stroke-width="3.5" opacity="0.8"/>
-<path d="M 186 176 L 182 192 L 190 196 L 186 212" stroke="#FF3D66" stroke-width="3.5" opacity="0.8"/>
+<path d="M 120 196 L 134 212 L 124 216 L 140 238" stroke="#9E777F" stroke-width="5"/>
+<path d="M 96 192 L 104 206 L 96 210 L 104 226" stroke="#9E142F" stroke-width="4" opacity="0.9"/>
+<path d="M 158 192 L 152 206 L 160 210 L 150 226" stroke="#9E142F" stroke-width="4" opacity="0.9"/>
+<path d="M 70 176 L 74 192 L 66 196 L 70 212" stroke="#9E0020" stroke-width="3.5" opacity="0.8"/>
+<path d="M 186 176 L 182 192 L 190 196 L 186 212" stroke="#9E0020" stroke-width="3.5" opacity="0.8"/>
 </g>
-<path d="M 58 84 A 84 84 0 0 1 118 44" fill="none" stroke="#FFD6DE" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
-<circle cx="128" cy="128" r="111" fill="none" stroke="#FF5C7C" stroke-width="2.5"/>
-<circle cx="128" cy="128" r="104" fill="none" stroke="#DC0A3C" stroke-width="2" opacity="0.7"/>
+<path d="M 58 84 A 84 84 0 0 1 118 44" fill="none" stroke="#9E7079" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#9E1530" stroke-width="2.5"/>
+<circle cx="128" cy="128" r="104" fill="none" stroke="#88001B" stroke-width="2" opacity="0.7"/>
 </svg>

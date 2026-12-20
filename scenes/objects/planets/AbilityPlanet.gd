@@ -122,8 +122,18 @@ const C_SGR_HOT := Color(1.0, 0.86, 0.97)
 const C_SPRITE_GIANT := Color(0.86, 0.04, 0.24)  # T145b 거대 요정: 진홍
 const C_FLARE := Color(1.0, 0.97, 1.0)  # T145b 거대 링: 흰
 const C_AURORA := Color(0.45, 1.0, 0.7)  # T145b 자기꼬리: 오로라 초록
-const C_LN2 := Color(0.9, 0.98, 1.0)  # T136a 액체질소: 더 흰 서리
+const C_LN2 := Color(0.2, 0.85, 1.0)  # T136a 액체질소: 시안 서리(2026-12-20 사람: 원본 흰 서리와 구분)
 const C_LAVA := Color(1.0, 0.3, 0.12)  # T136a 용암: 더 짙은 붉은 열
+## 2026-12-20 사람: 강화판은 색으로 한눈에 구분(능력 켜짐일 때만, 무효면 원본 색).
+const C_BLUE_S := Color(0.0, 0.85, 1.0)  # 강화 블루 제트: 전기 시안
+const C_BLUE_HOT_S := Color(0.75, 1.0, 1.0)
+const C_GIANT_S := Color(0.72, 0.0, 0.16)  # 초거대 제트: 검붉은 기둥 + 흰 심
+const C_GIANT_HOT_S := Color(1.0, 0.92, 0.92)
+const C_TGF_S := Color(0.68, 0.42, 1.0)  # 강화 TGF: 짙은 보라 번개
+const C_SPRITE_GIANT_BOLT := Color(1.0, 0.68, 0.12)  # 거대 요정: 주황·금빛 번개
+const C_SGR_S := Color(0.92, 0.08, 0.72)  # 거대 플레어 마그네타: 짙은 자홍
+const C_MAG_S := Color(0.15, 0.95, 0.85)  # 자기꼬리 행성: 청록 자기장선
+const C_MGR_S := Color(1.0, 0.55, 0.92)  # 거대 플레어 마그네타 자기력선: 자홍빛
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -505,32 +515,34 @@ func _beam_poly(a0: float, a1: float, w0: float, w1: float) -> PackedVector2Arra
 func _draw_blue() -> void:
 	var w := jet_half_w()
 	var st := jet_strong()
+	var cb: Color = C_BLUE_S if st else C_BLUE
+	var cbh: Color = C_BLUE_HOT_S if st else C_BLUE_HOT
 	var a0 := body_radius
 	var a1 := beam_end()
 	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
 	var n := d.orthogonal()
-	draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(C_BLUE, 0.13))
-	draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * 0.55, w * 0.3, w * 0.85), Color(C_BLUE, 0.22))
+	draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(cb, 0.13))
+	draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * 0.55, w * 0.3, w * 0.85), Color(cb, 0.22))
 	for e: float in [-1.0, 1.0]:
-		draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(C_BLUE, 0.55), 1.5, true)
-	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_BLUE, 0.3), 1.0, true)
+		draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(cb, 0.55), 1.5, true)
+	draw_line(d * a1 + n * w, d * a1 - n * w, Color(cb, 0.3), 1.0, true)
 	var span := a1 - a0
 	for i in 3:
 		var u := fposmod(_t * 1.4 + i / 3.0, 1.0)
 		var c := d * (a0 + 10.0 + (span - 20.0) * u)
 		var alpha := 0.9 * sin(u * PI)
-		draw_polyline(PackedVector2Array([c - d * 7.0 + n * 11.0, c, c - d * 7.0 - n * 11.0]), Color(C_BLUE_HOT, alpha), 2.5, true)
-	draw_circle(d * (a0 + 2.0), 7.0, Color(C_BLUE_HOT, 0.55))
+		draw_polyline(PackedVector2Array([c - d * 7.0 + n * 11.0, c, c - d * 7.0 - n * 11.0]), Color(cbh, alpha), 2.5, true)
+	draw_circle(d * (a0 + 2.0), 7.0, Color(cbh, 0.55))
 	if st:  # T145a 강화: 흰 심(뿌리 → 끝 가늘어짐) + 바깥 겹 테두리 + 화살촉 한 줄 더
-		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.15), Color(C_BLUE_HOT, 0.22))
+		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.15), Color(cbh, 0.22))
 		for e: float in [-1.0, 1.0]:
-			draw_line(d * a0 + n * (w + 4.0) * e, d * a1 + n * (w + 4.0) * e, Color(C_BLUE_HOT, 0.35), 1.0, true)
+			draw_line(d * a0 + n * (w + 4.0) * e, d * a1 + n * (w + 4.0) * e, Color(cbh, 0.35), 1.0, true)
 		for i in 3:
 			var u2 := fposmod(_t * 1.4 + i / 3.0 + 1.0 / 6.0, 1.0)
 			var c2 := d * (a0 + 10.0 + (span - 20.0) * u2)
 			draw_polyline(PackedVector2Array([c2 - d * 7.0 + n * 15.0, c2, c2 - d * 7.0 - n * 15.0]),
-				Color(C_BLUE_HOT, 0.7 * sin(u2 * PI)), 2.0, true)
-		draw_circle(d * (a0 + 2.0), 11.0, Color(C_BLUE_HOT, 0.3))
+				Color(cbh, 0.7 * sin(u2 * PI)), 2.0, true)
+		draw_circle(d * (a0 + 2.0), 11.0, Color(cbh, 0.3))
 
 
 ## 자이언트 제트: 꺼짐 = 빔 자리 점선 테두리(어디에 켜질지) / 예고 = 켜지기 JET_WARN_F 전부터 뿌리가 밝아지고 커짐 /
@@ -540,6 +552,8 @@ func _draw_giant() -> void:
 	var k := jet_age(f)
 	var w := jet_half_w()
 	var st := jet_strong()
+	var cg: Color = C_GIANT_S if st else C_GIANT
+	var cgh: Color = C_GIANT_HOT_S if st else C_GIANT_HOT
 	var a0 := body_radius
 	var a1 := beam_end()
 	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
@@ -547,23 +561,23 @@ func _draw_giant() -> void:
 	var on := k < BodyClass.GIANT_ON_F
 	if on:
 		var flick := 0.85 + 0.15 * sin(f * 1.9)
-		draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(C_GIANT, 0.3 * flick))
-		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.3), Color(C_GIANT, 0.45 * flick))
-		draw_line(d * a0, d * a1, Color(C_GIANT_HOT, 0.9), 3.0, true)
+		draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(cg, 0.3 * flick))
+		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.3), Color(cg, 0.45 * flick))
+		draw_line(d * a0, d * a1, Color(cgh, 0.9), 3.0, true)
 		for e: float in [-1.0, 1.0]:
-			draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(C_GIANT, 0.85), 2.0, true)
+			draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(cg, 0.85), 2.0, true)
 		var step := f / 4
 		var pts := PackedVector2Array()
 		for i in 9:
 			var zig := (w * 0.6) * (1.0 if (i + step) % 2 == 0 else -1.0)
 			pts.append(d * lerpf(a0, a1, i / 8.0) + n * zig * (0.4 + 0.6 * absf(sin(i * 1.7 + step))))
-		draw_polyline(pts, Color(C_GIANT_HOT, 0.75), 1.5, true)
-		draw_circle(d * a0, 12.0, Color(C_GIANT_HOT, 0.7))
+		draw_polyline(pts, Color(cgh, 0.75), 1.5, true)
+		draw_circle(d * a0, 12.0, Color(cgh, 0.7))
 		if st:  # T145a 초거대: 바깥 진홍 겹(기둥 두 겹) + 굵은 테두리
 			draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(C_SUPER, 0.18 * flick))
 			for e: float in [-1.0, 1.0]:
 				draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(C_SUPER, 0.95), 3.0, true)
-				draw_line(d * a0 + n * w * 0.55 * e, d * a1 + n * w * 0.55 * e, Color(C_GIANT, 0.6), 1.5, true)
+				draw_line(d * a0 + n * w * 0.55 * e, d * a1 + n * w * 0.55 * e, Color(cg, 0.6), 1.5, true)
 			draw_circle(d * a0, 18.0, Color(C_SUPER, 0.35))
 		return
 	# 꺼짐: 점선 테두리(켜질 자리).
@@ -572,17 +586,17 @@ func _draw_giant() -> void:
 	while a < a1:
 		var b := minf(a + dash, a1)
 		for e: float in [-1.0, 1.0]:
-			draw_line(d * a + n * w * e, d * b + n * w * e, Color(C_SUPER if st else C_GIANT, 0.5 if st else 0.4), 1.5, true)
+			draw_line(d * a + n * w * e, d * b + n * w * e, Color(C_SUPER if st else cg, 0.5 if st else 0.4), 1.5, true)
 		a += dash * 2.0
-	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_SUPER if st else C_GIANT, 0.5 if st else 0.4), 1.5, true)
+	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_SUPER if st else cg, 0.5 if st else 0.4), 1.5, true)
 	var warn_f := BodyClass.SUPER_JET_WARN_F if st else BodyClass.JET_WARN_F  # T145a 초거대 = 짧은 예고
 	var warn_k := BodyClass.JET_PERIOD_F - warn_f
 	if k >= warn_k:
 		var u := float(k - warn_k) / warn_f  # 0 → 1
-		draw_circle(d * a0, 4.0 + 10.0 * u, Color(C_GIANT, 0.25 + 0.35 * u))
-		draw_circle(d * a0, 2.0 + 5.0 * u, Color(C_GIANT_HOT, 0.4 + 0.5 * u))
+		draw_circle(d * a0, 4.0 + 10.0 * u, Color(cg, 0.25 + 0.35 * u))
+		draw_circle(d * a0, 2.0 + 5.0 * u, Color(cgh, 0.4 + 0.5 * u))
 		if u > 0.05:  # 길이 0인 다각형은 그리지 않는다
-			draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * u, w, w), Color(C_GIANT, 0.06 + 0.06 * u))
+			draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * u, w, w), Color(cg, 0.06 + 0.06 * u))
 
 
 ## TGF: 영역 테두리(옅은 흰 링) / 예고 = 섬광 JET_WARN_F 전부터 영역 바깥 링이 위에서 시계로 하얗게 차오름 /
@@ -590,24 +604,25 @@ func _draw_giant() -> void:
 func _draw_tgf(zr: float) -> void:
 	var f := roundi(_t * 60.0)
 	var k := jet_age(f)
-	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_TGF, 0.35), 1.5, true)
-	draw_arc(Vector2.ZERO, body_radius + 6.0, 0.0, TAU, 64, Color(C_TGF, 0.18), 1.5, true)
+	var ct: Color = C_TGF_S if jet_strong() else C_TGF
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(ct, 0.35), 1.5, true)
+	draw_arc(Vector2.ZERO, body_radius + 6.0, 0.0, TAU, 64, Color(ct, 0.18), 1.5, true)
 	if jet_strong():  # T145a 강화 TGF: 영역 링 두 겹(안쪽 끊긴 고리가 천천히 돎)
 		for i in 12:
 			var b := i * TAU / 12.0 + _t * 0.4
-			draw_arc(Vector2.ZERO, zr - 9.0, b, b + 0.32, 8, Color(C_TGF, 0.3), 2.0, true)
+			draw_arc(Vector2.ZERO, zr - 9.0, b, b + 0.32, 8, Color(ct, 0.3), 2.0, true)
 	if k < BodyClass.TGF_FLASH_F:
 		var u := 1.0 - float(k) / BodyClass.TGF_FLASH_F
-		draw_circle(Vector2.ZERO, zr, Color(C_TGF, 0.12 + 0.2 * u))
-		draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_TGF, 0.95), 4.0, true)
-		draw_arc(Vector2.ZERO, zr - 6.0, 0.0, TAU, 96, Color(C_TGF, 0.4 * u), 10.0, true)
+		draw_circle(Vector2.ZERO, zr, Color(ct, 0.12 + 0.2 * u))
+		draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(ct, 0.95), 4.0, true)
+		draw_arc(Vector2.ZERO, zr - 6.0, 0.0, TAU, 96, Color(ct, 0.4 * u), 10.0, true)
 		return
 	var warn_k := BodyClass.JET_PERIOD_F - BodyClass.JET_WARN_F
 	if k >= warn_k:
 		var u := float(k - warn_k) / BodyClass.JET_WARN_F
 		var a0 := -PI / 2.0
-		draw_arc(Vector2.ZERO, zr, a0, a0 + TAU * u, 96, Color(C_TGF, 0.45 + 0.5 * u), 3.0, true)
-		draw_arc(Vector2.ZERO, zr - 4.0, a0, a0 + TAU * u, 96, Color(C_TGF, 0.1 + 0.15 * u), 8.0, true)
+		draw_arc(Vector2.ZERO, zr, a0, a0 + TAU * u, 96, Color(ct, 0.45 + 0.5 * u), 3.0, true)
+		draw_arc(Vector2.ZERO, zr - 4.0, a0, a0 + TAU * u, 96, Color(ct, 0.1 + 0.15 * u), 8.0, true)
 
 
 ## 마그네타: 좁은 영역 = 옅은 흰-보라 원판 + 실선 링 + 몸체를 촘촘히 감는 흰 자기력선 호 세 겹(spin 방향으로 빠르게 흐름, 화살촉) /
@@ -617,8 +632,10 @@ func _draw_magnetar(zr: float) -> void:
 	var k := sgr_age(f)
 	var rb := body_radius
 	var s := float(spin)
-	draw_circle(Vector2.ZERO, zr, Color(C_MGR, 0.05))
-	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_MGR, 0.5), 2.0, true)
+	var csg: Color = C_SGR_S if f_strong() else C_SGR
+	var cm: Color = C_MGR_S if f_strong() else C_MGR
+	draw_circle(Vector2.ZERO, zr, Color(cm, 0.05))
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(cm, 0.5), 2.0, true)
 	var span := zr - rb
 	for ring in 3:
 		var r := rb + span * (0.25 + 0.3 * ring)
@@ -628,17 +645,17 @@ func _draw_magnetar(zr: float) -> void:
 		for i in n:
 			var a0 := i * TAU / n + s * _t * speed + ring * 0.4
 			var a1 := a0 + arc_len
-			draw_arc(Vector2.ZERO, r, a0, a1, 10, Color(C_MGR, 0.8 - 0.15 * ring), 1.8, true)
+			draw_arc(Vector2.ZERO, r, a0, a1, 10, Color(cm, 0.8 - 0.15 * ring), 1.8, true)
 			var tip_a := a1 if s > 0 else a0
 			var tip := Vector2.RIGHT.rotated(tip_a) * r
 			var fwd := Vector2.RIGHT.rotated(tip_a + s * PI / 2.0)
 			var side := Vector2.RIGHT.rotated(tip_a)
 			draw_colored_polygon(PackedVector2Array([tip + fwd * 5.0, tip - fwd * 2.0 + side * 3.5, tip - fwd * 2.0 - side * 3.5]),
-				Color(C_MGR, 0.9 - 0.15 * ring))
+				Color(cm, 0.9 - 0.15 * ring))
 	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.SGR_WARN_F
 	if k >= warn_k:
 		var u := float(k - warn_k) / BodyClass.SGR_WARN_F  # 0 → 1
-		draw_circle(Vector2.ZERO, rb + 4.0 + 10.0 * u, Color(C_SGR, 0.12 + 0.3 * u))
+		draw_circle(Vector2.ZERO, rb + 4.0 + 10.0 * u, Color(csg, 0.12 + 0.3 * u))
 		draw_circle(Vector2.ZERO, rb + 2.0 + 4.0 * u, Color(C_SGR_HOT, 0.1 + 0.35 * u))
 		draw_arc(Vector2.ZERO, rb + 4.0 + 10.0 * u, 0.0, TAU, 64, Color(C_SGR_HOT, 0.5 + 0.45 * u), 2.0 + 1.5 * u, true)
 	if f_strong():  # T145b 거대 플레어: 거대 링이 닿는 끝(옅은 흰 점선) + 예고(몸체가 부풀고 번쩍임) + 거대 링
@@ -651,8 +668,8 @@ func _draw_magnetar(zr: float) -> void:
 		if k < 8:
 			draw_circle(Vector2.ZERO, rb + 12.0, Color(C_SGR_HOT, 0.45 * (1.0 - k / 8.0)))
 		var w := BodyClass.SGR_HALF_W
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR, 0.18 + 0.12 * fade), w * 2.0, true)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR, 0.35 + 0.3 * fade), w, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.18 + 0.12 * fade), w * 2.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.35 + 0.3 * fade), w, true)
 		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
 
 
@@ -667,7 +684,7 @@ func _draw_flare(f: int, k: int, rb: float) -> void:
 	if k >= warn_k and flare_cycle(f + BodyClass.SGR_PERIOD_F - k):
 		var u := float(k - warn_k) / BodyClass.FLARE_WARN_F  # 0 → 1
 		var blink := 0.5 + 0.5 * sin(u * 30.0)
-		draw_circle(Vector2.ZERO, rb + 6.0 + 18.0 * u, Color(C_SGR, 0.1 + 0.25 * u))
+		draw_circle(Vector2.ZERO, rb + 6.0 + 18.0 * u, Color(C_SGR_S, 0.1 + 0.25 * u))
 		draw_circle(Vector2.ZERO, rb + 3.0 + 8.0 * u, Color(C_FLARE, (0.15 + 0.4 * u) * (0.6 + 0.4 * blink)))
 		draw_arc(Vector2.ZERO, rb + 6.0 + 18.0 * u, 0.0, TAU, 64, Color(C_FLARE, 0.5 + 0.45 * u), 2.5 + 2.5 * u, true)
 	if not flare_cycle(f):
@@ -679,7 +696,7 @@ func _draw_flare(f: int, k: int, rb: float) -> void:
 	if k < 8:
 		draw_circle(Vector2.ZERO, rb + 20.0, Color(C_FLARE, 0.6 * (1.0 - k / 8.0)))
 	var w := BodyClass.FLARE_HALF_W
-	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR, 0.2 + 0.15 * fade), w * 2.0, true)
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR_S, 0.2 + 0.15 * fade), w * 2.0, true)
 	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.35 + 0.35 * fade), w, true)
 	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.7 + 0.3 * fade), 4.0, true)
 
@@ -818,8 +835,9 @@ func _draw_strong_mark(zr: float, c: Color) -> void:
 func _draw_mag(zr: float) -> void:
 	if f_strong():
 		_draw_magtail(zr)
-	draw_circle(Vector2.ZERO, zr, Color(C_MAG, 0.06))
-	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_MAG, 0.55), 2.0, true)
+	var cmg: Color = C_MAG_S if f_strong() else C_MAG
+	draw_circle(Vector2.ZERO, zr, Color(cmg, 0.06))
+	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(cmg, 0.55), 2.0, true)
 	var s := float(spin)
 	var span := zr - body_radius
 	for ring in 2:
@@ -830,14 +848,14 @@ func _draw_mag(zr: float) -> void:
 		for i in n:
 			var a0 := i * TAU / n + s * _t * speed + ring * 0.3
 			var a1 := a0 + arc_len
-			draw_arc(Vector2.ZERO, r, a0, a1, 12, Color(C_MAG, 0.75), 2.0, true)
+			draw_arc(Vector2.ZERO, r, a0, a1, 12, Color(cmg, 0.75), 2.0, true)
 			# 화살촉: 호의 앞쪽 끝(spin 방향)에.
 			var tip_a := a1 if s > 0 else a0
 			var tip := Vector2.RIGHT.rotated(tip_a) * r
 			var fwd := Vector2.RIGHT.rotated(tip_a + s * PI / 2.0)
 			var side := Vector2.RIGHT.rotated(tip_a)
 			draw_colored_polygon(PackedVector2Array([tip + fwd * 6.0, tip - fwd * 2.0 + side * 4.5, tip - fwd * 2.0 - side * 4.5]),
-				Color(C_MAG, 0.9))
+				Color(cmg, 0.9))
 
 
 ## 자기꼬리(T145b): 물방울 꼬리 면(오로라 초록) + 테두리 + 꼬리 따라 흘러가는 오로라 가닥 + 원 바깥 끊긴 링 + 자기력선 한 겹 더.
@@ -872,7 +890,7 @@ func _draw_magtail(zr: float) -> void:
 	var r3 := body_radius + (zr - body_radius) * 0.6
 	for i in 9:  # 자기력선 한 겹 더(1.25배 빠르게)
 		var a0 := i * TAU / 9.0 + float(spin) * _t * 0.9 * BodyClass.MAGTAIL_TURN + 0.15
-		draw_arc(Vector2.ZERO, r3, a0, a0 + 0.35, 10, Color(C_MAG, 0.6), 1.5, true)
+		draw_arc(Vector2.ZERO, r3, a0, a0 + 0.35, 10, Color(C_MAG_S, 0.6), 1.5, true)
 
 
 ## 붉은 요정 영역: 옅은 붉은 부채꼴 + 가장자리 선 + 행성에서 아래로 갈라져 내려오는 깜빡이는 번개 + 위쪽 희미한 헤일로.
@@ -897,7 +915,7 @@ func _draw_sprite(zr: float) -> void:
 	draw_arc(Vector2.ZERO, zr, c - half, c + half, 32, Color(cs, 0.55), 2.0, true)
 	draw_arc(Vector2.ZERO, r0, c - half, c + half, 16, Color(cs, 0.35), 1.5, true)
 	if giant:
-		draw_arc(Vector2.ZERO, zr + 6.0, c - half, c + half, 48, Color(C_SPRITE_HOT, 0.45), 1.5, true)
+		draw_arc(Vector2.ZERO, zr + 6.0, c - half, c + half, 48, Color(C_SPRITE_GIANT_BOLT, 0.6), 2.0, true)
 	for e: float in [-1.0, 1.0]:
 		var a: float = c + e * half
 		draw_line(Vector2.from_angle(a) * r0, Vector2.from_angle(a) * zr, Color(cs, 0.4), 1.5, true)
@@ -918,4 +936,4 @@ func _draw_sprite(zr: float) -> void:
 			pts.append(Vector2.from_angle(a) * rr)
 		var alpha := 0.45 + 0.4 * flick
 		draw_polyline(pts, Color(cs, alpha * 0.45), 4.0, true)
-		draw_polyline(pts, Color(C_SPRITE_HOT, alpha), 1.5, true)
+		draw_polyline(pts, Color(C_SPRITE_GIANT_BOLT if giant else C_SPRITE_HOT, alpha), 1.5, true)

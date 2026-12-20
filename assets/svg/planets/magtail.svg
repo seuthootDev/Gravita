@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-<!-- gravita: magnetotail planet (T145b 자기꼬리 행성), 256x256, 원점=중심, 몸체 반경 R=112. 원본 magnet 실루엣 + 자기력선 한 겹 더(오로라 초록) + 바깥 끊긴 링. 꼬리 영역·오로라 가닥은 코드(AbilityPlanet MAG + strong) -->
+<!-- gravita: magnetotail planet (T145b 자기꼬리 행성), 256x256, 원점=중심, 몸체 반경 R=112. 원본 magnet 실루엣 + 자기력선 한 겹 더(오로라 초록) + 바깥 끊긴 링. 꼬리 영역·오로라 가닥은 코드(AbilityPlanet MAG + strong)  · 2026-12-20 사람: 강화판 색 = 원본보다 짙고 다른 색(한눈에 구분) -->
 <defs>
-<radialGradient id="b" cx="0.4" cy="0.36" r="0.8"><stop offset="0" stop-color="#6F9AC8"/><stop offset="0.5" stop-color="#2F4A80"/><stop offset="1" stop-color="#121A3A"/></radialGradient>
+<radialGradient id="b" cx="0.4" cy="0.36" r="0.8"><stop offset="0" stop-color="#23A09C"/><stop offset="0.5" stop-color="#006663"/><stop offset="1" stop-color="#002E2D"/></radialGradient>
 <clipPath id="k"><circle cx="128" cy="128" r="112"/></clipPath>
 </defs>
-<circle cx="128" cy="128" r="126" fill="#73FFB3" fill-opacity="0.07"/>
-<circle cx="128" cy="128" r="119" fill="#FFF27A" fill-opacity="0.12"/>
+<circle cx="128" cy="128" r="126" fill="#12CCC6" fill-opacity="0.07"/>
+<circle cx="128" cy="128" r="119" fill="#19CCC6" fill-opacity="0.12"/>
 <circle cx="128" cy="128" r="112" fill="url(#b)"/>
 <g clip-path="url(#k)">
 <ellipse cx="128" cy="22" rx="62" ry="26" fill="#FF5A6A"/>
-<ellipse cx="128" cy="234" rx="62" ry="26" fill="#3FA0FF"/>
-<g stroke="#FFF27A" stroke-width="5" stroke-linecap="round" fill="none" stroke-opacity="0.95">
+<ellipse cx="128" cy="234" rx="62" ry="26" fill="#00CCC5"/>
+<g stroke="#19CCC6" stroke-width="5" stroke-linecap="round" fill="none" stroke-opacity="0.95">
 <path d="M128 40 C 78 70, 78 186, 128 216"/>
 <path d="M128 40 C 178 70, 178 186, 128 216"/>
 </g>
-<g stroke="#73FFB3" stroke-width="4" stroke-linecap="round" fill="none" stroke-opacity="0.8">
+<g stroke="#12CCC6" stroke-width="4" stroke-linecap="round" fill="none" stroke-opacity="0.8">
 <path d="M128 40 C 58 66, 58 190, 128 216"/>
 <path d="M128 40 C 198 66, 198 190, 128 216"/>
 </g>
-<g stroke="#FFF27A" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.5">
+<g stroke="#19CCC6" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.5">
 <path d="M128 40 C 30 60, 30 196, 128 216"/>
 <path d="M128 40 C 226 60, 226 196, 128 216"/>
 </g>
 <path d="M203.2 45 A112 112 0 1 1 32.8 187 A112 112 0 0 0 203.2 45 Z" fill="#0B1020" fill-opacity="0.35"/>
 </g>
-<circle cx="128" cy="128" r="110" fill="none" stroke="#9FE8C4" stroke-width="2" stroke-opacity="0.7"/>
-<circle cx="128" cy="128" r="122" fill="none" stroke="#73FFB3" stroke-width="2.5" stroke-dasharray="10 8" stroke-opacity="0.75"/>
+<circle cx="128" cy="128" r="110" fill="none" stroke="#49BAB6" stroke-width="2" stroke-opacity="0.7"/>
+<circle cx="128" cy="128" r="122" fill="none" stroke="#12CCC6" stroke-width="2.5" stroke-dasharray="10 8" stroke-opacity="0.75"/>
 </svg>

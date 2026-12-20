@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-<!-- gravita: plasma_hurricane (T141b, plasma_storm 강화판), 128x128, 원점=중심, 위험 원 R_svg=48(scale = 위험 반경/48). plasma_storm 실루엣 + 나선 팔 5개(3 → 5), 더 진한 분홍, 밝은 눈. 바깥 회전 고리·회전은 코드 -->
+<!-- gravita: plasma_hurricane (T141b, plasma_storm 강화판), 128x128, 원점=중심, 위험 원 R_svg=48(scale = 위험 반경/48). plasma_storm 실루엣 + 나선 팔 5개(3 → 5), 더 진한 분홍, 밝은 눈. 바깥 회전 고리·회전은 코드  · 2026-12-20 사람: 강화판 색 = 원본보다 짙고 다른 색(한눈에 구분) -->
 <defs>
 <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
 <stop offset="0" stop-color="#FFFFFF"/>
-<stop offset="0.4" stop-color="#FF5FCF" stop-opacity="0.95"/>
-<stop offset="1" stop-color="#A040FF" stop-opacity="0"/>
+<stop offset="0.4" stop-color="#A507CC" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#A300CC" stop-opacity="0"/>
 </radialGradient>
 </defs>
-<circle cx="64" cy="64" r="52" fill="#A040FF" opacity="0.16"/>
-<circle cx="64" cy="64" r="44" fill="#E04AC8" opacity="0.2"/>
+<circle cx="64" cy="64" r="52" fill="#A300CC" opacity="0.16"/>
+<circle cx="64" cy="64" r="44" fill="#8F00B3" opacity="0.2"/>
 <g fill="none" stroke-linecap="round">
-<path d="M 64 64 C 66 42 86 30 108 38" stroke="#FF3FC0" stroke-width="7"/>
-<path d="M 64 64 C 84 66 98 86 88 106" stroke="#FF3FC0" stroke-width="7"/>
-<path d="M 64 64 C 70 84 56 104 34 104" stroke="#FF3FC0" stroke-width="7"/>
-<path d="M 64 64 C 44 76 22 68 18 46" stroke="#FF3FC0" stroke-width="7"/>
-<path d="M 64 64 C 46 50 46 26 66 16" stroke="#FF3FC0" stroke-width="7"/>
-<path d="M 64 64 C 66 42 86 30 108 38" stroke="#FFE6F7" stroke-width="2"/>
-<path d="M 64 64 C 84 66 98 86 88 106" stroke="#FFE6F7" stroke-width="2"/>
-<path d="M 64 64 C 70 84 56 104 34 104" stroke="#FFE6F7" stroke-width="2"/>
-<path d="M 64 64 C 44 76 22 68 18 46" stroke="#FFE6F7" stroke-width="2"/>
-<path d="M 64 64 C 46 50 46 26 66 16" stroke="#FFE6F7" stroke-width="2"/>
-<path d="M 64 64 C 76 54 92 58 96 70" stroke="#A040FF" stroke-width="4" opacity="0.85"/>
-<path d="M 64 64 C 56 78 40 80 32 70" stroke="#A040FF" stroke-width="4" opacity="0.85"/>
+<path d="M 64 64 C 66 42 86 30 108 38" stroke="#A300CC" stroke-width="7"/>
+<path d="M 64 64 C 84 66 98 86 88 106" stroke="#A300CC" stroke-width="7"/>
+<path d="M 64 64 C 70 84 56 104 34 104" stroke="#A300CC" stroke-width="7"/>
+<path d="M 64 64 C 44 76 22 68 18 46" stroke="#A300CC" stroke-width="7"/>
+<path d="M 64 64 C 46 50 46 26 66 16" stroke="#A300CC" stroke-width="7"/>
+<path d="M 64 64 C 66 42 86 30 108 38" stroke="#C193CC" stroke-width="2"/>
+<path d="M 64 64 C 84 66 98 86 88 106" stroke="#C193CC" stroke-width="2"/>
+<path d="M 64 64 C 70 84 56 104 34 104" stroke="#C193CC" stroke-width="2"/>
+<path d="M 64 64 C 44 76 22 68 18 46" stroke="#C193CC" stroke-width="2"/>
+<path d="M 64 64 C 46 50 46 26 66 16" stroke="#C193CC" stroke-width="2"/>
+<path d="M 64 64 C 76 54 92 58 96 70" stroke="#A300CC" stroke-width="4" opacity="0.85"/>
+<path d="M 64 64 C 56 78 40 80 32 70" stroke="#A300CC" stroke-width="4" opacity="0.85"/>
 </g>
 <circle cx="64" cy="64" r="20" fill="url(#core)"/>
 <circle cx="64" cy="64" r="6" fill="#FFFFFF"/>
-<circle cx="64" cy="64" r="47" fill="none" stroke="#FF3FC0" stroke-width="1.5" opacity="0.6"/>
+<circle cx="64" cy="64" r="47" fill="none" stroke="#A300CC" stroke-width="1.5" opacity="0.6"/>
 </svg>

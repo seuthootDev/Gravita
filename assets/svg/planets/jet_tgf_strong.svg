@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<!-- gravita: jet_tgf_strong (T145a 강화 TGF 행성), 256x256, 원점=중심, 몸체 R_svg=112. jet_tgf 뇌운 몸체 + 더 큰 흰 섬광 별(8갈래) + 고리 두 겹(끊긴 안 고리·바깥 고리) + 번개 넷. 실제 섬광 영역·예고는 코드(AbilityPlanet TGF strong) -->
+<!-- gravita: jet_tgf_strong (T145a 강화 TGF 행성), 256x256, 원점=중심, 몸체 R_svg=112. jet_tgf 뇌운 몸체 + 더 큰 흰 섬광 별(8갈래) + 고리 두 겹(끊긴 안 고리·바깥 고리) + 번개 넷. 실제 섬광 영역·예고는 코드(AbilityPlanet TGF strong)  · 2026-12-20 사람: 강화판 색 = 원본보다 짙고 다른 색(한눈에 구분) -->
 <defs>
 <radialGradient id="body" cx="0.42" cy="0.38" r="0.72">
-<stop offset="0" stop-color="#626E8A"/>
-<stop offset="0.55" stop-color="#363E56"/>
+<stop offset="0" stop-color="#370075"/>
+<stop offset="0.55" stop-color="#220049"/>
 <stop offset="1" stop-color="#11151F"/>
 </radialGradient>
 <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
@@ -28,6 +28,6 @@
 </g>
 <circle cx="128" cy="128" r="38" fill="url(#core)"/>
 <path d="M 128 96 L 134 120 L 156 106 L 140 126 L 160 128 L 140 130 L 156 150 L 134 136 L 128 160 L 122 136 L 100 150 L 116 130 L 96 128 L 116 126 L 100 106 L 122 120 Z" fill="#FFFFFF"/>
-<path d="M 56 80 A 84 84 0 0 1 96 50" fill="none" stroke="#DDE3F5" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+<path d="M 56 80 A 84 84 0 0 1 96 50" fill="none" stroke="#894AD0" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
 <circle cx="128" cy="128" r="111" fill="none" stroke="#F4F6FF" stroke-width="2.5" opacity="0.9"/>
 </svg>

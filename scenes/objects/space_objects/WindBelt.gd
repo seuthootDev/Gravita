@@ -17,6 +17,9 @@ const C_OFF := Color(0.6, 0.62, 0.7)
 ## 태양풍(T136b) 강화 표시·화살 색.
 const C_SOLAR := Color(1.0, 0.84, 0.45)
 const C_SOLAR_ARROW := Color(1.0, 0.95, 0.78)
+## 태양풍 폭풍(능력 켜짐) 띠·울타리 색: 짙은 주황·호박(2026-12-20 사람: 원본 보라 띠와 한눈에 구분). 무효면 원본 색.
+const C_SOLAR_BAND := Color(1.0, 0.5, 0.08)
+const C_SOLAR_FENCE := Color(1.0, 0.72, 0.25)
 ## 그림 흐름 속도(px/s, 판정과 무관).
 const FLOW := 70.0
 const FENCE_GAP := 22.0
@@ -107,12 +110,15 @@ func _draw() -> void:
 		draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_OFF, 0.3), 1.5, true)
 		draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_OFF, 0.3), 1.5, true)
 		return
-	draw_rect(rect, Color(C_BAND, 0.08))
+	var st0 := strong_active()
+	var cb: Color = C_SOLAR_BAND if st0 else C_BAND
+	var cfe: Color = C_SOLAR_FENCE if st0 else C_FENCE
+	draw_rect(rect, Color(cb, 0.14 if st0 else 0.08))
 	# 긴 두 변 = 판정 경계. 짧은 두 변은 점선 느낌의 옅은 선.
-	draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_BAND, 0.6), 2.0, true)
-	draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_BAND, 0.6), 2.0, true)
-	draw_line(Vector2(-hx, -hy), Vector2(-hx, hy), Color(C_BAND, 0.22), 1.0, true)
-	draw_line(Vector2(hx, -hy), Vector2(hx, hy), Color(C_BAND, 0.22), 1.0, true)
+	draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(cb, 0.6), 2.0, true)
+	draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(cb, 0.6), 2.0, true)
+	draw_line(Vector2(-hx, -hy), Vector2(-hx, hy), Color(cb, 0.22), 1.0, true)
+	draw_line(Vector2(hx, -hy), Vector2(hx, hy), Color(cb, 0.22), 1.0, true)
 	# 울타리 줄: 바람 방향(+x)으로 흐르고, 띠 양 끝에서 옅어진다. 줄마다 높이가 다르고 아래쪽만 옅게 칠한다
 	# (꽉 찬 진한 줄은 창살·벽으로 읽혔다 — T65 커튼과 같은 교훈).
 	var off := fposmod(_t * FLOW, FENCE_GAP)
@@ -123,8 +129,8 @@ func _draw() -> void:
 		var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
 		var k := float(posmod(i, 5))
 		var top := hy * (0.1 - 0.12 * k)
-		draw_line(Vector2(x, top), Vector2(x, hy * 0.85), Color(C_FENCE, 0.13 * fade), 3.0, true)
-		draw_line(Vector2(x, top), Vector2(x, top + 8.0), Color(C_FENCE, 0.4 * fade), 2.0, true)
+		draw_line(Vector2(x, top), Vector2(x, hy * 0.85), Color(cfe, 0.13 * fade), 3.0, true)
+		draw_line(Vector2(x, top), Vector2(x, top + 8.0), Color(cfe, 0.4 * fade), 2.0, true)
 		x += FENCE_GAP
 		i -= 1
 	# 화살촉 점 줄(은하수 길 말투): 가운데 줄 하나 + 폭이 넓으면 위아래 줄.
