@@ -9,9 +9,9 @@ const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
 const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
-## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage120)을 클리어하면 엔딩.
-## 91~ 칸 이름은 번역 키(`assets/i18n/strings.csv`, 보여 줄 때 tr() — ARCHITECTURE "번역"). 91~100 키는 T131(스테이지는 T132a~j), 101~110 키는 T135(스테이지는 T137a~j), 111~120 키는 T140(스테이지는 T142a~j).
-const SLOT_COUNT := 120
+## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage130)을 클리어하면 엔딩.
+## 91~ 칸 이름은 번역 키(`assets/i18n/strings.csv`, 보여 줄 때 tr() — ARCHITECTURE "번역"). 91~100 키는 T131(스테이지는 T132a~j), 101~110 키는 T135(스테이지는 T137a~j), 111~120 키는 T140(스테이지는 T142a~j), 121~130 키는 T146(스테이지는 T147a~j).
+const SLOT_COUNT := 130
 const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "달이 떠오르면", "갈림길",
 	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
 	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "급유 뒤 한 번 더",
@@ -23,7 +23,8 @@ const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바
 	"벽 뒤로 꺾을 판", "블랙홀 반대편에 무게", "길 끝에 바람을", "돌려 감을 쪽", "문을 내가 놓는다", "얼면 다른 문", "세진 동안의 주황", "폭풍이 걷히면", "보이는 곳이 아닌 문", "고른 중력으로 돌아간다",
 	"S091_NAME", "S092_NAME", "S093_NAME", "S094_NAME", "S095_NAME", "S096_NAME", "S097_NAME", "S098_NAME", "S099_NAME", "S100_NAME",
 	"S101_NAME", "S102_NAME", "S103_NAME", "S104_NAME", "S105_NAME", "S106_NAME", "S107_NAME", "S108_NAME", "S109_NAME", "S110_NAME",
-	"S111_NAME", "S112_NAME", "S113_NAME", "S114_NAME", "S115_NAME", "S116_NAME", "S117_NAME", "S118_NAME", "S119_NAME", "S120_NAME"]
+	"S111_NAME", "S112_NAME", "S113_NAME", "S114_NAME", "S115_NAME", "S116_NAME", "S117_NAME", "S118_NAME", "S119_NAME", "S120_NAME",
+	"S121_NAME", "S122_NAME", "S123_NAME", "S124_NAME", "S125_NAME", "S126_NAME", "S127_NAME", "S128_NAME", "S129_NAME", "S130_NAME"]
 ## 단원: 칸 번호(1부터) 범위. 선택 화면 페이지 제목에 쓴다. 단원 끝 칸의 첫 클리어 보상은 UNIT_REWARDS.
 const UNITS: Array[Dictionary] = [
 	{"unit": 1, "first": 1, "last": 10},
@@ -49,6 +50,8 @@ const UNITS: Array[Dictionary] = [
 	{"unit": 21, "first": 106, "last": 110},
 	{"unit": 22, "first": 111, "last": 115},
 	{"unit": 23, "first": 116, "last": 120},
+	{"unit": 24, "first": 121, "last": 125},
+	{"unit": 25, "first": 126, "last": 130},
 ]
 
 ## 은하(T105): 은하마다 칸 범위·단원·테마. 저장 섹션은 은하마다 따로("<id>/stage1"). 지금은 우리은하 하나 = 칸 1~SLOT_COUNT 전부.
@@ -270,6 +273,9 @@ const UNIT_REWARDS := {
 	"stage110": {"ability_off": 2, "gravity_down": 1},
 	# T142e: 116~120 지름길용(111~120 스펙 4절 무효 2·약화 1). docs/stages/stage115.md
 	"stage115": {"ability_off": 2, "gravity_down": 1},
+	# T146: 121~125·126~130 지름길용 시작안(121~130 스펙 0절 무효 2·약화 1). docs/tasks/T146-units2425.md
+	"stage120": {"ability_off": 2, "gravity_down": 1},
+	"stage125": {"ability_off": 2, "gravity_down": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
