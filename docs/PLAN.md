@@ -963,7 +963,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 
 | 태스크 | 내용 |
 |---|---|
-| T145a | 강화판 E 🔍 — 강화 블루 제트·초거대 제트·강화 TGF(스펙 1절 시작안, `sim38` eq fails 0, 능력 무효 = 원본 수준, SVG 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 원본과 나란히 스크린샷) |
+| T145a | **완료(2026-12-20)** 강화판 E 🔍 — 강화 블루 제트·초거대 제트·강화 TGF(스펙 1절 시작안, `sim38` eq fails 0, 능력 무효 = 원본 수준, SVG 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 원본과 나란히 스크린샷) |
 | T145b | 강화판 F 🔍 — 거대 요정·거대 플레어 마그네타(실패 사유 `FLARE` 번역 키 13언어)·자기꼬리 행성(C13 물방울 겹침)(같은 방식, `sim39`) |
 | T145c | 강화판 G 🔍 — 강화 테서랙트(붉은 주황 블랙홀, 방 포인트 = 강화판 요소)·불안정 웜홀(출구 A/B 240f 주기)(같은 방식, `sim40`) → **마감 바퀴 끝 `loop/STOP`** |
 | T146 | (재개 뒤) 130칸 + 선택 화면 🔍 (T140 방식: `SLOT_COUNT` 130, 단원 24·25 이름·`S121~S130_NAME` 번역 키 13언어 + 글꼴, `UNIT_SHAPES`, `UNIT_REWARDS` stage120·125 = 무효 2·약화 1, 엔딩 = 130 뒤, 리플레이 1~120, FlowRunner ok=true) |

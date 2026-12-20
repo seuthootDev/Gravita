@@ -18,7 +18,16 @@
 - **검증 방법:** checks PASS, `t145a.py eq` fails 0, `t145a.py obj` = ReplayRunner OBJ, objects 전부 true, 리플레이 1~120 true. 스크린샷 = 원본·강화판·무효 진열.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (작성 예정)
+- 스크린샷(임시 진열 씬 `_tmp/showcase_e30/e225.tscn` + `showcase_e.gd`, 커밋 안 함, `freeze` 프레임 고정, 줄 = 블루 · 자이언트/초거대 · TGF, 열 = 원본 → 강화 → 강화(무효)): [`T145a-strong-e.png`](../screenshots/T145a-strong-e.png)(f 30: 기둥 켜짐·섬광) · [`T145a-strong-e-warn.png`](../screenshots/T145a-strong-e-warn.png)(f 225: 예고).
+- 강화 블루: 대안 A 빔 색만 흰색 → 원본과 "같은 것"이 안 읽힘 / **B 원본 파랑 면 그대로 + 흰 심(뿌리 → 끝 가늘어짐) + 바깥 흰 테두리 + 화살촉 한 줄 더(적용)**. 길이 × 1.5·폭 × 1.3이 나란히 놓으면 바로 보임.
+- 초거대: 대안 A 기둥 전체를 진홍 → 자이언트 색 규칙(붉은-보라 = 위험 기둥)이 사라짐 / **B 원본 기둥 그대로 + 바깥 진홍 겹·굵은 진홍 테두리, 꺼짐 점선도 진홍(적용)**. 예고 프레임(f 225)에서 원본은 기둥 75%까지 차오르고 초거대는 50% — "예고가 짧다"가 같은 순간에 보임. 영향권 링 밖까지 닿는 기둥 끝은 테스트 씬(HUD 포함) 창 실행으로도 확인(글자 잘림 없음).
+- 강화 TGF: 영역 링이 1.33배 + 안쪽 끊긴 고리(12조각)가 천천히 돎 = 스펙 "고리 두 겹". 섬광 때는 면이 하얘져 안쪽 고리는 거의 안 보이지만 영역 크기 차이가 충분히 읽힘.
+- SVG 3(후보 하나씩, 원본 실루엣 + 스펙 그림 줄) → ASSETS "사람 선택 대기(나중에)". 결함 확인: 테두리·헤일로 없음, `<filter>` 없음, 겹침 없음, 로그 에러 0.
 
 ## 구현 결과 (마감 시 작성)
-- (작성 예정)
+- **만든 것·바꾼 것:** 설계대로. `BodyClass` 강화판 E 표 8줄, `AbilityPlanet`(`jet_strong`·`jet_half_w`·`beam_end`·`tgf_margin`·`tgf_lock_f`, `_keeps_ability` 제트 셋, 그림 셋, `zone_radius` GIANT = `beam_end`), `StageBase._apply_tgf`(max), `TgfLock`(시작 길이), 프리팹 3, SVG 3 + GIMMICKS PNG 3, `sim38.py`·`t145a.py`, 테스트 씬 3 + OBJ 10줄, `AssetPreview` 3, 글꼴 서브셋(테스트 씬 이름 넓·둥).
+- **엔진 = 시뮬(헤드리스 OBJ, 결과·프레임 첫 시도 일치):** blue_strong_push WIN 197(원본 충돌 186) · blue_strong_wide(y 347) MAP_OUT 262(원본 충돌 142) · blue_strong_ability_off 충돌 186(= 원본) · super_off_pass WIN 303(= 원본) · super_reach(y 170, L 120) JET 250(원본 MAP_OUT 480) · super_shield / super_ability_off MAP_OUT 480 · tgf_strong_lock 충돌 91 잠김 91(원본 90·71) · tgf_strong_wide(L 216) 충돌 366 잠김 126(원본 WIN 388) · tgf_strong_ability_off WIN 388. 카운터 셋은 충돌 프레임을 엔진이 하나 더 셈(시뮬 113·90·125, `blue_gravity_up`과 같은 이유) → 엔진 값으로 적고 주석.
+- **sim38 = sim37:** `t145a.py eq 0 4` 42,284 run + `eq 1 20` 48,876 run fails 0(T80 제트 배치·봉인탄 배치 포함).
+- **리플레이 1~120 + objects:** 헤드리스 1~120 전부 `all_win=true … objects_ok=true`, false 0개.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 ✓
+- **알려진 한계:** 봉인탄 잠김은 옛 식(덮어씀)이라 강화 TGF 120 잠김 중 봉인탄에 맞으면 60으로 줄 수 있음(스테이지 바퀴가 둘을 겹치면 BACKLOG 대신 배치로 피함). 초거대 기둥 끝은 영향권 밖이라 C13 같은 겹침 검사 대상 아님(빔은 원이 아님).

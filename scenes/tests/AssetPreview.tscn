@@ -61,6 +61,9 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/dark_nebula.svg" id="t141a_neb"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/frb_rep.svg" id="t141b_frb"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/plasma_hurricane.svg" id="t141b_hurr"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/jet_blue_strong.svg" id="t145a_blue"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/jet_super.svg" id="t145a_super"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/jet_tgf_strong.svg" id="t145a_tgf"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -361,3 +364,18 @@ texture = ExtResource("t141b_frb")
 position = Vector2(1030, 570)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("t141b_hurr")
+
+[node name="jet_blue_strong" type="Sprite2D" parent="."]
+position = Vector2(960, 630)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t145a_blue")
+
+[node name="jet_super" type="Sprite2D" parent="."]
+position = Vector2(1030, 630)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t145a_super")
+
+[node name="jet_tgf_strong" type="Sprite2D" parent="."]
+position = Vector2(1100, 630)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t145a_tgf")
