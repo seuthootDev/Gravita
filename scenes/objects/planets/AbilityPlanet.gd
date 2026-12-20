@@ -75,6 +75,8 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 
 ## 강화판(T136a): ICE + strong = 액체질소, FIRE + strong = 용암. 프리팹 Planet_Ln2·Planet_Lava.
 ## T141b: FRB + strong = 반복 FRB(파면 FRB_REPEAT 겹, 무효 = 한 겹). 프리팹 Planet_FrbRep.
+## T145a: BLUE + strong = 강화 블루 제트, GIANT + strong = 초거대 제트, TGF + strong = 강화 TGF(BodyClass 강화판 E 표, 무효 = 원본).
+##   프리팹 Planet_JetBlueStrong·Planet_JetSuper·Planet_TgfStrong.
 @export var strong := false:
 	set(value):
 		strong = value
@@ -102,6 +104,7 @@ const C_BLUE_HOT := Color(0.78, 0.9, 1.0)
 const C_GIANT := Color(1.0, 0.3, 0.62)
 const C_GIANT_HOT := Color(1.0, 0.78, 0.92)
 const C_TGF := Color(0.96, 0.97, 1.0)
+const C_SUPER := Color(0.9, 0.08, 0.26)  # T145a 초거대 제트 바깥 겹: 진홍
 const C_MGR := Color(0.93, 0.9, 1.0)
 const C_SGR := Color(1.0, 0.42, 0.86)
 const C_SGR_HOT := Color(1.0, 0.86, 0.97)
@@ -235,9 +238,33 @@ func jet_age(f: int) -> int:
 	return posmod(f + roundi(jet_phase * 60.0), BodyClass.JET_PERIOD_F)
 
 
-## 빔 끝(행성 중심에서 축 거리): 블루 = 영향권 × BLUE_REACH, 자이언트 = 영향권.
+## 강화판 E(T145a)가 걸렸나: 제트 셋 + strong + 능력 켜짐(무효면 원본 수준).
+func jet_strong() -> bool:
+	return strong and ability_on and (ability == Ability.BLUE or ability == Ability.GIANT or ability == Ability.TGF)
+
+
+## 빔 반폭: 원본 JET_HALF_W, 강화 블루 BLUE_STRONG_HALF_W, 초거대 SUPER_JET_HALF_W.
+func jet_half_w() -> float:
+	if not jet_strong():
+		return BodyClass.JET_HALF_W
+	return BodyClass.BLUE_STRONG_HALF_W if ability == Ability.BLUE else BodyClass.SUPER_JET_HALF_W
+
+
+## 빔 끝(행성 중심에서 축 거리): 블루 = 영향권 × BLUE_REACH(강화 BLUE_STRONG_REACH), 자이언트 = 영향권(초거대 × SUPER_JET_REACH).
 func beam_end() -> float:
-	return gravity_radius * BodyClass.BLUE_REACH if ability == Ability.BLUE else gravity_radius
+	var st := jet_strong()
+	if ability == Ability.BLUE:
+		return gravity_radius * (BodyClass.BLUE_STRONG_REACH if st else BodyClass.BLUE_REACH)
+	return gravity_radius * BodyClass.SUPER_JET_REACH if st else gravity_radius
+
+
+## TGF 영역 여유·잠김 프레임(강화 TGF면 강화 값).
+func tgf_margin() -> float:
+	return BodyClass.TGF_STRONG_MARGIN if jet_strong() else BodyClass.TGF_MARGIN
+
+
+func tgf_lock_f() -> int:
+	return BodyClass.TGF_STRONG_LOCK_F if jet_strong() else BodyClass.TGF_LOCK_F
 
 
 ## 우주선 중심이 빔 직사각형 안인가(켜짐과 무관). 시뮬 sim19와 같은 식.
@@ -245,25 +272,25 @@ func in_beam(world_pos: Vector2) -> bool:
 	var rel := world_pos - global_position
 	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
 	var along := rel.dot(d)
-	return along >= body_radius and along < beam_end() and absf(rel.cross(d)) < BodyClass.JET_HALF_W
+	return along >= body_radius and along < beam_end() and absf(rel.cross(d)) < jet_half_w()
 
 
 ## 블루 제트: 빔 안이면 빔 방향 가속(px/s²), 아니면 0.
 func blue_accel(world_pos: Vector2) -> Vector2:
-	if ability != Ability.BLUE or not ability_on or not in_beam(world_pos):
+	if ability != Ability.BLUE or not (ability_on or strong) or not in_beam(world_pos):
 		return Vector2.ZERO
-	return Vector2.from_angle(deg_to_rad(jet_dir_deg)) * BodyClass.BLUE_ACCEL
+	return Vector2.from_angle(deg_to_rad(jet_dir_deg)) * (BodyClass.BLUE_STRONG_ACCEL if jet_strong() else BodyClass.BLUE_ACCEL)
 
 
 ## 자이언트 제트: 프레임 f에 빔이 켜져 있고 우주선 중심이 빔 안이면 true(실패 JET).
 func giant_hits(world_pos: Vector2, f: int) -> bool:
-	return ability == Ability.GIANT and ability_on and jet_age(f) < BodyClass.GIANT_ON_F and in_beam(world_pos)
+	return ability == Ability.GIANT and (ability_on or strong) and jet_age(f) < BodyClass.GIANT_ON_F and in_beam(world_pos)
 
 
 ## TGF: 프레임 f가 섬광이고 우주선 중심이 영역 안이면 true(추진 잠김).
 func tgf_hits(world_pos: Vector2, f: int) -> bool:
-	return ability == Ability.TGF and ability_on and jet_age(f) < BodyClass.TGF_FLASH_F \
-		and world_pos.distance_to(global_position) < body_radius + BodyClass.TGF_MARGIN
+	return ability == Ability.TGF and (ability_on or strong) and jet_age(f) < BodyClass.TGF_FLASH_F \
+		and world_pos.distance_to(global_position) < body_radius + tgf_margin()
 
 
 func is_magnetar() -> bool:
@@ -315,12 +342,14 @@ func zone_radius() -> float:
 			return gravity_radius
 		Ability.WIND:
 			return gravity_radius * BodyClass.WIND_OUTER
-		Ability.FRB, Ability.GIANT:
+		Ability.FRB:
 			return gravity_radius
+		Ability.GIANT:
+			return beam_end()
 		Ability.BLUE:
-			return gravity_radius * BodyClass.BLUE_REACH
+			return beam_end()
 		Ability.TGF:
-			return body_radius + BodyClass.TGF_MARGIN
+			return body_radius + tgf_margin()
 		Ability.MAGNETAR:
 			return body_radius + BodyClass.MGR_MARGIN
 	return body_radius + BodyClass.MAG_MARGIN
@@ -348,9 +377,9 @@ func in_zone(world_pos: Vector2) -> bool:
 	return absf(angle_difference(deg_to_rad(fan_dir_deg), rel.angle())) <= deg_to_rad(BodyClass.SPRITE_HALF_ANGLE)
 
 
-## 능력 무효여도 능력이 남는가(강화판 얼음·화염·반복 FRB = 원본으로 내려갈 뿐).
+## 능력 무효여도 능력이 남는가(강화판 얼음·화염·반복 FRB·제트 셋 = 원본으로 내려갈 뿐).
 func _keeps_ability() -> bool:
-	return strong and (ability == Ability.ICE or ability == Ability.FIRE or ability == Ability.FRB)
+	return strong and ability != Ability.MAG and ability != Ability.SPRITE and ability != Ability.WIND and ability != Ability.MAGNETAR
 
 
 func sim_tick(t: float) -> void:
@@ -396,7 +425,8 @@ func _beam_poly(a0: float, a1: float, w0: float, w1: float) -> PackedVector2Arra
 ## 블루 제트: 판정 직사각형 = 옅은 파랑 면 + 가장자리 선, 안에서 빔 방향으로 흘러가는 갈매기 화살촉(밀리는 방향),
 ## 뿌리는 밝은 원뿔(넓어지며 바깥으로). 늘 켜져 있다.
 func _draw_blue() -> void:
-	var w := BodyClass.JET_HALF_W
+	var w := jet_half_w()
+	var st := jet_strong()
 	var a0 := body_radius
 	var a1 := beam_end()
 	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
@@ -413,6 +443,16 @@ func _draw_blue() -> void:
 		var alpha := 0.9 * sin(u * PI)
 		draw_polyline(PackedVector2Array([c - d * 7.0 + n * 11.0, c, c - d * 7.0 - n * 11.0]), Color(C_BLUE_HOT, alpha), 2.5, true)
 	draw_circle(d * (a0 + 2.0), 7.0, Color(C_BLUE_HOT, 0.55))
+	if st:  # T145a 강화: 흰 심(뿌리 → 끝 가늘어짐) + 바깥 겹 테두리 + 화살촉 한 줄 더
+		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.15), Color(C_BLUE_HOT, 0.22))
+		for e: float in [-1.0, 1.0]:
+			draw_line(d * a0 + n * (w + 4.0) * e, d * a1 + n * (w + 4.0) * e, Color(C_BLUE_HOT, 0.35), 1.0, true)
+		for i in 3:
+			var u2 := fposmod(_t * 1.4 + i / 3.0 + 1.0 / 6.0, 1.0)
+			var c2 := d * (a0 + 10.0 + (span - 20.0) * u2)
+			draw_polyline(PackedVector2Array([c2 - d * 7.0 + n * 15.0, c2, c2 - d * 7.0 - n * 15.0]),
+				Color(C_BLUE_HOT, 0.7 * sin(u2 * PI)), 2.0, true)
+		draw_circle(d * (a0 + 2.0), 11.0, Color(C_BLUE_HOT, 0.3))
 
 
 ## 자이언트 제트: 꺼짐 = 빔 자리 점선 테두리(어디에 켜질지) / 예고 = 켜지기 JET_WARN_F 전부터 뿌리가 밝아지고 커짐 /
@@ -420,7 +460,8 @@ func _draw_blue() -> void:
 func _draw_giant() -> void:
 	var f := roundi(_t * 60.0)
 	var k := jet_age(f)
-	var w := BodyClass.JET_HALF_W
+	var w := jet_half_w()
+	var st := jet_strong()
 	var a0 := body_radius
 	var a1 := beam_end()
 	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
@@ -440,6 +481,12 @@ func _draw_giant() -> void:
 			pts.append(d * lerpf(a0, a1, i / 8.0) + n * zig * (0.4 + 0.6 * absf(sin(i * 1.7 + step))))
 		draw_polyline(pts, Color(C_GIANT_HOT, 0.75), 1.5, true)
 		draw_circle(d * a0, 12.0, Color(C_GIANT_HOT, 0.7))
+		if st:  # T145a 초거대: 바깥 진홍 겹(기둥 두 겹) + 굵은 테두리
+			draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(C_SUPER, 0.18 * flick))
+			for e: float in [-1.0, 1.0]:
+				draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(C_SUPER, 0.95), 3.0, true)
+				draw_line(d * a0 + n * w * 0.55 * e, d * a1 + n * w * 0.55 * e, Color(C_GIANT, 0.6), 1.5, true)
+			draw_circle(d * a0, 18.0, Color(C_SUPER, 0.35))
 		return
 	# 꺼짐: 점선 테두리(켜질 자리).
 	var dash := 12.0
@@ -447,12 +494,13 @@ func _draw_giant() -> void:
 	while a < a1:
 		var b := minf(a + dash, a1)
 		for e: float in [-1.0, 1.0]:
-			draw_line(d * a + n * w * e, d * b + n * w * e, Color(C_GIANT, 0.4), 1.5, true)
+			draw_line(d * a + n * w * e, d * b + n * w * e, Color(C_SUPER if st else C_GIANT, 0.5 if st else 0.4), 1.5, true)
 		a += dash * 2.0
-	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_GIANT, 0.4), 1.5, true)
-	var warn_k := BodyClass.JET_PERIOD_F - BodyClass.JET_WARN_F
+	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_SUPER if st else C_GIANT, 0.5 if st else 0.4), 1.5, true)
+	var warn_f := BodyClass.SUPER_JET_WARN_F if st else BodyClass.JET_WARN_F  # T145a 초거대 = 짧은 예고
+	var warn_k := BodyClass.JET_PERIOD_F - warn_f
 	if k >= warn_k:
-		var u := float(k - warn_k) / BodyClass.JET_WARN_F  # 0 → 1
+		var u := float(k - warn_k) / warn_f  # 0 → 1
 		draw_circle(d * a0, 4.0 + 10.0 * u, Color(C_GIANT, 0.25 + 0.35 * u))
 		draw_circle(d * a0, 2.0 + 5.0 * u, Color(C_GIANT_HOT, 0.4 + 0.5 * u))
 		if u > 0.05:  # 길이 0인 다각형은 그리지 않는다
@@ -466,6 +514,10 @@ func _draw_tgf(zr: float) -> void:
 	var k := jet_age(f)
 	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_TGF, 0.35), 1.5, true)
 	draw_arc(Vector2.ZERO, body_radius + 6.0, 0.0, TAU, 64, Color(C_TGF, 0.18), 1.5, true)
+	if jet_strong():  # T145a 강화 TGF: 영역 링 두 겹(안쪽 끊긴 고리가 천천히 돎)
+		for i in 12:
+			var b := i * TAU / 12.0 + _t * 0.4
+			draw_arc(Vector2.ZERO, zr - 9.0, b, b + 0.32, 8, Color(C_TGF, 0.3), 2.0, true)
 	if k < BodyClass.TGF_FLASH_F:
 		var u := 1.0 - float(k) / BodyClass.TGF_FLASH_F
 		draw_circle(Vector2.ZERO, zr, Color(C_TGF, 0.12 + 0.2 * u))

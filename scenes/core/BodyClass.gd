@@ -163,6 +163,17 @@ const GIANT_ON_F := 90
 const TGF_MARGIN := 90.0
 const TGF_FLASH_F := 12
 const TGF_LOCK_F := 60
+## 강화판 E(T145a, 단원 24~): AbilityPlanet BLUE/GIANT/TGF + strong. 능력 무효면 원본 수준. 시뮬 sim38 상단과 같아야 한다.
+## 강화 블루: 반폭·끝 배율·가속. 초거대 제트: 반폭·끝 = 영향권 × 배율·예고 프레임(그림만, 켜짐·주기 그대로).
+## 강화 TGF: 영역 = 몸체 + 여유, 잠김 프레임(잠김은 max로 합침 — 긴 잠김을 짧은 섬광이 줄이지 않음).
+const BLUE_STRONG_HALF_W := 26.0
+const BLUE_STRONG_REACH := 0.9
+const BLUE_STRONG_ACCEL := 450.0
+const SUPER_JET_HALF_W := 32.0
+const SUPER_JET_REACH := 1.3
+const SUPER_JET_WARN_F := 30
+const TGF_STRONG_MARGIN := 135.0
+const TGF_STRONG_LOCK_F := 120
 
 ## 마그네타(T91, AbilityPlanet MAGNETAR). 시뮬 tools/stage_sim/sim20.py 상단과 같아야 한다. 중력·몸체는 행성 등급 그대로.
 ## 자기장: 중심 거리 < 몸체 + MGR_MARGIN이면 속도를 spin × MGR_TURN × DT 돌린다(자기장 행성과 같은 자리, 각을 더함).

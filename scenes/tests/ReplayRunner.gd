@@ -219,6 +219,18 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "hurricane_ring", "scene": "T141b_Hurricane.tscn", "props": {"Ship": {"position": Vector2(110, 290)}}, "expect": "FAIL(MAP_OUT)", "frames": 273},
 	{"name": "hurricane_cw", "scene": "T141b_Hurricane.tscn", "props": {"Hurricane": {"spin": 1}}, "expect": "FAIL(MAP_OUT)", "frames": 313},
 	{"name": "hurricane_ability_off", "scene": "T141b_Hurricane.tscn", "items": {"Hurricane": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 360},
+	# T145a 강화판 E(tools/stage_sim/t145a.py obj, sim38). T80 배치 + strong. 블루: v0 300(원본은 되떨어져 충돌) · y 347(원본 빔 밖, 강화 반폭 26 안).
+	# 초거대: 출발 60 = 꺼진 기둥 통과(원본과 같음) / y 170 출발 120 = 원본 빔 끝 위지만 × 1.3 기둥에 JET. TGF: 출발 216 = 원본 영역 밖, 넓은 영역에 잠겨 충돌.
+	{"name": "blue_strong_push", "scene": "T145a_BlueStrong.tscn", "expect": "WIN", "frames": 197, "jetf": 50},
+	{"name": "blue_strong_wide", "scene": "T145a_BlueStrong.tscn", "props": {"Ship": {"position": Vector2(460, 347)}}, "expect": "FAIL(MAP_OUT)", "frames": 262, "jetf": 43},
+	{"name": "blue_strong_ability_off", "scene": "T145a_BlueStrong.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 186, "jetf": 114},  # 충돌 프레임도 엔진이 셈(시뮬 113)
+	{"name": "super_off_pass", "scene": "T145a_Super.tscn", "expect": "WIN", "frames": 303},
+	{"name": "super_reach", "scene": "T145a_Super.tscn", "launch_frame": 120, "props": {"Ship": {"position": Vector2(110, 170)}}, "expect": "FAIL(JET)", "frames": 250},
+	{"name": "super_shield", "scene": "T145a_Super.tscn", "launch_frame": 120, "props": {"Ship": {"position": Vector2(110, 170)}}, "items": {"@shield": "shield"}, "expect": "FAIL(MAP_OUT)", "frames": 480},
+	{"name": "super_ability_off", "scene": "T145a_Super.tscn", "launch_frame": 120, "props": {"Ship": {"position": Vector2(110, 170)}}, "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 480},
+	{"name": "tgf_strong_lock", "scene": "T145a_TgfStrong.tscn", "launch_frame": 0, "thrust": [0, 400], "expect": "FAIL(PLANET_COLLISION)", "frames": 91, "locked": 91},  # 충돌 프레임까지 잠김(시뮬 90)
+	{"name": "tgf_strong_wide", "scene": "T145a_TgfStrong.tscn", "launch_frame": 216, "thrust": [216, 616], "expect": "FAIL(PLANET_COLLISION)", "frames": 366, "locked": 126},  # 같은 이유(시뮬 125)
+	{"name": "tgf_strong_ability_off", "scene": "T145a_TgfStrong.tscn", "launch_frame": 216, "thrust": [216, 616], "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 388, "locked": 0},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
 	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.

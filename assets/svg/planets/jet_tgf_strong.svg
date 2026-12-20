@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: jet_tgf_strong (T145a 강화 TGF 행성), 256x256, 원점=중심, 몸체 R_svg=112. jet_tgf 뇌운 몸체 + 더 큰 흰 섬광 별(8갈래) + 고리 두 겹(끊긴 안 고리·바깥 고리) + 번개 넷. 실제 섬광 영역·예고는 코드(AbilityPlanet TGF strong) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.38" r="0.72">
+<stop offset="0" stop-color="#626E8A"/>
+<stop offset="0.55" stop-color="#363E56"/>
+<stop offset="1" stop-color="#11151F"/>
+</radialGradient>
+<radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.5" stop-color="#F4F6FF" stop-opacity="0.65"/>
+<stop offset="1" stop-color="#F4F6FF" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#F4F6FF" fill-opacity="0.06"/>
+<circle cx="128" cy="128" r="119" fill="#F4F6FF" fill-opacity="0.1"/>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g clip-path="url(#c)">
+<path d="M 190 40 A 120 120 0 0 1 232 200 A 120 120 0 0 1 60 232" fill="none" stroke="#0B1020" stroke-width="40" opacity="0.35"/>
+<circle cx="128" cy="128" r="62" fill="none" stroke="#F4F6FF" stroke-width="3" opacity="0.6" stroke-dasharray="28 10"/>
+<circle cx="128" cy="128" r="88" fill="none" stroke="#F4F6FF" stroke-width="12" opacity="0.16"/>
+<circle cx="128" cy="128" r="88" fill="none" stroke="#F4F6FF" stroke-width="3" opacity="0.7"/>
+<path d="M 128 128 L 152 102 L 144 98 L 176 64" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" opacity="0.8"/>
+<path d="M 128 128 L 102 152 L 110 158 L 80 190" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" opacity="0.65"/>
+<path d="M 128 128 L 158 148 L 154 156 L 188 172" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" opacity="0.5"/>
+<path d="M 128 128 L 98 106 L 104 100 L 70 82" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" opacity="0.45"/>
+</g>
+<circle cx="128" cy="128" r="38" fill="url(#core)"/>
+<path d="M 128 96 L 134 120 L 156 106 L 140 126 L 160 128 L 140 130 L 156 150 L 134 136 L 128 160 L 122 136 L 100 150 L 116 130 L 96 128 L 116 126 L 100 106 L 122 120 Z" fill="#FFFFFF"/>
+<path d="M 56 80 A 84 84 0 0 1 96 50" fill="none" stroke="#DDE3F5" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#F4F6FF" stroke-width="2.5" opacity="0.9"/>
+</svg>

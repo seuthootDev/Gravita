@@ -714,10 +714,11 @@ func _wind_accel(pos: Vector2) -> Vector2:
 
 
 ## TGF(T80): 섬광 프레임에 영역 안이면 잠김 끝을 frame + TGF_LOCK_F로(섬광이 이어지면 늘어남). 시뮬 sim19와 같은 식.
+## T145a: 잠김 = 행성 tgf_lock_f()(강화 TGF 120), max로 합침(원본만이면 옛 식과 같음, 시뮬 sim38).
 func _apply_tgf(pos: Vector2) -> void:
 	for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
 		if p.is_tgf() and p.tgf_hits(pos, frame):
-			tgf_lock_until = frame + BodyClass.TGF_LOCK_F
+			tgf_lock_until = maxi(tgf_lock_until, frame + p.tgf_lock_f())
 
 
 ## 추진 봉인탄(T110a): 프레임 시작 위치가 탄에 닿으면 그 탄이 사라지고 SEAL_LOCK_F 잠김(보호막 READY면 대신 깨짐). 피날레 중엔 쏘지 않는다.

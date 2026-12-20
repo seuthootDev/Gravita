@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: jet_super (T145a 초거대 제트 행성), 256x256, 원점=중심, 몸체 R_svg=112. jet_giant 자두색 몸체 + 기둥 두 겹(안 = 붉은-보라, 바깥 = 진홍 넓은 기둥) + 진홍 테두리. 실제 빔(주기·판정)은 코드(AbilityPlanet GIANT strong) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.38" r="0.72">
+<stop offset="0" stop-color="#7A1E4E"/>
+<stop offset="0.55" stop-color="#46102E"/>
+<stop offset="1" stop-color="#1A0510"/>
+</radialGradient>
+<linearGradient id="outer" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#E61442" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#E61442" stop-opacity="0.6"/>
+<stop offset="1" stop-color="#E61442" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="col" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#FF4D9E" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#FF4D9E" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#FF4D9E" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#E61442" fill-opacity="0.06"/>
+<circle cx="128" cy="128" r="119" fill="#E61442" fill-opacity="0.1"/>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g clip-path="url(#c)">
+<path d="M 190 40 A 120 120 0 0 1 232 200 A 120 120 0 0 1 60 232" fill="none" stroke="#0B1020" stroke-width="40" opacity="0.35"/>
+<rect x="88" y="10" width="80" height="236" fill="url(#outer)"/>
+<rect x="108" y="10" width="40" height="236" fill="url(#col)"/>
+<rect x="123" y="10" width="10" height="236" fill="#FFC6E2" opacity="0.8"/>
+<line x1="92" y1="10" x2="92" y2="246" stroke="#E61442" stroke-width="3" opacity="0.6"/>
+<line x1="164" y1="10" x2="164" y2="246" stroke="#E61442" stroke-width="3" opacity="0.6"/>
+<path d="M 128 24 L 118 52 L 138 66 L 120 96" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" opacity="0.8"/>
+<path d="M 128 232 L 138 204 L 118 190 L 136 160" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" opacity="0.6"/>
+<ellipse cx="128" cy="128" rx="76" ry="15" fill="none" stroke="#FF6A8E" stroke-width="4" opacity="0.4"/>
+</g>
+<circle cx="128" cy="128" r="24" fill="#E61442" opacity="0.4"/>
+<circle cx="128" cy="128" r="10" fill="#FFFFFF"/>
+<path d="M 56 80 A 84 84 0 0 1 96 50" fill="none" stroke="#FFC6E2" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#E61442" stroke-width="2.5" opacity="0.9"/>
+</svg>

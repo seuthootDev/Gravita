@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: jet_blue_strong (T145a 강화 블루 제트 행성), 256x256, 원점=중심, 몸체 R_svg=112. jet_blue 몸체 + 더 굵고 흰 원뿔 둘(겹친 이중 원뿔) + 흰 바깥 테두리 두 줄. 실제 빔(방향·판정)은 코드(AbilityPlanet BLUE strong) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.38" r="0.72">
+<stop offset="0" stop-color="#3A6CC8"/>
+<stop offset="0.55" stop-color="#1C3A80"/>
+<stop offset="1" stop-color="#0A1636"/>
+</radialGradient>
+<linearGradient id="cone" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.35" stop-color="#B8DAFF"/>
+<stop offset="1" stop-color="#8CC4FF" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#8CC4FF" fill-opacity="0.07"/>
+<circle cx="128" cy="128" r="119" fill="#8CC4FF" fill-opacity="0.12"/>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g clip-path="url(#c)">
+<path d="M 190 40 A 120 120 0 0 1 232 200 A 120 120 0 0 1 60 232" fill="none" stroke="#0B1020" stroke-width="40" opacity="0.35"/>
+<path d="M 10 176 C 60 158 100 186 150 172 C 190 160 220 168 250 160" fill="none" stroke="#9CC8FF" stroke-width="10" stroke-linecap="round" opacity="0.2"/>
+<path d="M 128 134 L 84 10 L 172 10 Z" fill="url(#cone)" opacity="0.7"/>
+<path d="M 128 134 L 104 30 L 152 30 Z" fill="url(#cone)" opacity="0.9"/>
+<path d="M 128 134 L 118 36 L 138 36 Z" fill="#FFFFFF" opacity="0.8"/>
+</g>
+<circle cx="128" cy="136" r="20" fill="#B8DAFF" opacity="0.4"/>
+<circle cx="128" cy="136" r="10" fill="#FFFFFF"/>
+<path d="M 56 80 A 84 84 0 0 1 96 50" fill="none" stroke="#E6F2FF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+<circle cx="128" cy="128" r="111" fill="none" stroke="#B8DAFF" stroke-width="2.5" opacity="0.95"/>
+<circle cx="128" cy="128" r="104" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.35"/>
+</svg>

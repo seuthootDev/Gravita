@@ -8,16 +8,19 @@ const R := 22.0
 
 var left := 0
 var frame := 0
+var total := BodyClass.TGF_LOCK_F  # T145a: 잠김 시작 길이(강화 TGF 120). 남은 프레임이 늘면 그 값이 새 시작 길이.
 
 
 func set_state(frames_left: int, f: int) -> void:
+	if frames_left > left:
+		total = maxi(frames_left, BodyClass.TGF_LOCK_F)  # 원본(60 이하)은 옛 그림 그대로
 	left = frames_left
 	frame = f
 	queue_redraw()
 
 
 func _draw() -> void:
-	var u := clampf(float(left) / BodyClass.TGF_LOCK_F, 0.0, 1.0)
+	var u := clampf(float(left) / total, 0.0, 1.0)
 	# 남은 시간 호(굵고 옅은 + 가는 밝은). 회전하는 우주선 안에서도 화면 위에서 시작하게 부모 회전을 되돌린다.
 	var a0: float = -PI / 2.0 - (get_parent() as Node2D).rotation
 	draw_arc(Vector2.ZERO, R, a0, a0 + TAU * u, 48, Color(C_LOCK, 0.25), 6.0, true)
