@@ -110,8 +110,8 @@ def complete(r, pre):
             if q2['res'][0] in (0, 4) and len(inR) and len(xy2) - 2 > inR.max() + 90 \
                     and turned(xy2, max(inR.min() - 4, 0), inR.max() + 4) > math.radians(float(os.environ.get('RTURN', 40))): break
         else: continue
-        kx = int(inR.max()); kw = [q_ for q_ in range(kx + 40, min(len(xy2) - 2, kx + 160)) if inside(xy2[q_], 60) and not in_fin(xy2[q_])
-                                    and np.hypot(*(xy2[q_] - ph_)) > 130 and far(l2, xy2[q_], 150)]
+        kx = int(inR.max()); kw = [q_ for q_ in range(kx + int(os.environ.get('KW0', 40)), min(len(xy2) - 2, kx + int(os.environ.get('KW1', 160)))) if inside(xy2[q_], 60) and not in_fin(xy2[q_])
+                                    and np.hypot(*(xy2[q_] - ph_)) > float(os.environ.get('KWD', 130)) and far(l2, xy2[q_], 150)]
         if not kw: continue
         W = xy2[kw[r.integers(len(kw))]]; l2['worm'] = [dict(p=rd(W), partner=1, off=(0.0, 0.0)), dict(p=WEXIT, partner=0, off=(0.0, 0.0))]
         l2['G'] = rd(W); l2['GR'] = 22.0 + sim37.REACH  # 퍼즐 평가 = 입구에 닿기(웜홀 반경)
@@ -144,7 +144,7 @@ def evals(l, st=None):
     lj = copy.deepcopy(l); [p.update(item='ability_off') for p in lj['planets'] if p.get('ab') == 'giant']
     s['jet_off'] = round(float((g.wins(lj, st)).any(axis=(1, 2, 3, 4)).mean()), 3)
     s['score'] = round(s['d']**2/36*np.log1p(s['G'])*min(1.0, s['Lw']/0.15)*max(0.05, 1 - 5*max(0, s['LwA'] - 0.4))
-                       * (0.0 if idle else 1.0)*min(1.0, 120/max(s['arr'], 1))*max(0.1, min(1.0, (s['jet_off'] - s['LwA'])/0.1)), 3)
+                       * (0.0 if idle else 1.0)*(1.0 if os.environ.get('NOARR') == '1' else min(1.0, 120/max(s['arr'], 1)))*max(0.1, min(1.0, (s['jet_off'] - s['LwA'])/0.1)), 3)
     return s
 if __name__ == '__main__':
     seed = int(sys.argv[1]); secs = float(sys.argv[2]); r = np.random.default_rng(seed); t0 = time.time(); best = []; st = dict(tries=0, gen=0); pre = None
