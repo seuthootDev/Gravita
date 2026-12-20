@@ -36,7 +36,7 @@ const FUEL_BOOST := 1.5
 ## T80: 자이언트 제트 빔(JET)도 막는다(TGF 잠김은 실패가 아니라 막을 것이 없다).
 ## T110a: 레이저 포대 빔(LASER)도 막는다. 포대 몸체는 HAZARD.
 ## T141a: 혜성 꼬리(COMET)·강착원반 고리(DISK)도 막는다(SGR·JET과 같은 띠 위험). 코어(BLACK_HOLE)는 그대로 못 막음.
-const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET", "SGR", "LASER", "COMET", "DISK"]
+const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_COLLISION", "CORONA", "STORM", "JET", "SGR", "LASER", "COMET", "DISK", "FLARE"]
 ## 강화판 C 그룹(T141a): 혜성 꼬리·초대질량 강착원반 고리 = _apply_hazards(적분 뒤, 포대 다음).
 const COMET_GROUP := "comet"
 const SMBH_GROUP := "smbh"
@@ -616,6 +616,7 @@ func _apply_abilities() -> void:
 	var mturn := 0  # T91 마그네타 spin 합
 	var drag := 0.0  # T136a: 서리 감속(센 값 하나 — 액체질소 × LN2_DRAG)
 	var hot_rate := 0.0  # T136a: 열 오름(센 값 하나 — 용암 × LAVA_HEAT)
+	var spark_rate := 0.0  # T145b: 요정 열 오름(센 값 하나 — 거대 요정 × GIANT_SPRITE_HEAT)
 	for p in planets:
 		if p.in_zone(pos):
 			if p.is_ice():
@@ -626,6 +627,7 @@ func _apply_abilities() -> void:
 				hot_rate = maxf(hot_rate, p.heat_rate())
 			elif p.is_sprite():
 				spark = true
+				spark_rate = maxf(spark_rate, p.sprite_heat())
 			elif p.is_wind():
 				pass  # T74: 바람은 _wind_accel()이 중력과 같은 자리에서 더한다
 			elif p.is_magnetar():
@@ -634,7 +636,10 @@ func _apply_abilities() -> void:
 				mgr_frames += 1
 			else:
 				mag = true  # 시계·반시계가 겹쳐 turn 0이어도 전기 불꽃은 보인다
-				turn += int(p.spin)
+				if p.f_strong():
+					turn += p.spin * p.mag_turn_mult()  # T145b 자기꼬리 × MAGTAIL_TURN
+				else:
+					turn += int(p.spin)
 	for g in geos:  # T65: 이 프레임의 방향(시뮬 sim16 geo와 같은 frame), T141b 캐링턴 × CARRINGTON_TURN
 		if g.in_zone(pos):
 			mag = true
@@ -662,7 +667,7 @@ func _apply_abilities() -> void:
 		elif hot:
 			rate = hot_rate
 		elif spark:
-			rate = BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT
+			rate = spark_rate
 		heat = clampf(heat + rate * DT, 0.0, 1.0)
 	var hidden := false
 	for c in clouds:
@@ -797,6 +802,9 @@ func _apply_hazards() -> void:
 			return
 		if p.is_magnetar() and p.sgr_hits(_frame_pos, ship.global_position, frame):  # T91 SGR 링
 			game_over("SGR")
+			return
+		if p.is_magnetar() and p.flare_hits(_frame_pos, ship.global_position, frame):  # T145b 거대 링
+			game_over("FLARE")
 			return
 	for t in get_tree().get_nodes_in_group(TURRET_GROUP):  # T110a 포대 몸체(HAZARD) + 레이저 빔(LASER, 피날레 중엔 안 쏨)
 		if t.body_hits(ship):
@@ -961,7 +969,7 @@ func _update_shield() -> void:
 		for p in get_tree().get_nodes_in_group(ABILITY_GROUP):
 			if p.is_giant() and p.giant_hits(ship.global_position, frame):
 				_shield_last_in = frame
-			if p.is_magnetar() and p.sgr_hits(_frame_pos, ship.global_position, frame):
+			if p.is_magnetar() and (p.sgr_hits(_frame_pos, ship.global_position, frame) or p.flare_hits(_frame_pos, ship.global_position, frame)):
 				_shield_last_in = frame
 		for t in get_tree().get_nodes_in_group(TURRET_GROUP):
 			if t.body_hits(ship) or (not finale_active and t.is_laser() and t.laser_hits(ship.global_position, frame)):

@@ -73,10 +73,18 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 		sgr_phase = value
 		queue_redraw()
 
+## 자기꼬리 방향(도, T145b): 0 = 오른쪽, 90 = 화면 아래. MAG + strong(자기꼬리 행성)에만 쓴다.
+@export var tail_dir_deg := 0.0:
+	set(value):
+		tail_dir_deg = value
+		queue_redraw()
+
 ## 강화판(T136a): ICE + strong = 액체질소, FIRE + strong = 용암. 프리팹 Planet_Ln2·Planet_Lava.
 ## T141b: FRB + strong = 반복 FRB(파면 FRB_REPEAT 겹, 무효 = 한 겹). 프리팹 Planet_FrbRep.
 ## T145a: BLUE + strong = 강화 블루 제트, GIANT + strong = 초거대 제트, TGF + strong = 강화 TGF(BodyClass 강화판 E 표, 무효 = 원본).
 ##   프리팹 Planet_JetBlueStrong·Planet_JetSuper·Planet_TgfStrong.
+## T145b: SPRITE + strong = 거대 요정, MAGNETAR + strong = 거대 플레어 마그네타, MAG + strong = 자기꼬리 행성(BodyClass 강화판 F 표, 무효 = 원본).
+##   프리팹 Planet_SpriteGiant·Planet_MagnetarFlare·Planet_Magtail.
 @export var strong := false:
 	set(value):
 		strong = value
@@ -108,6 +116,9 @@ const C_SUPER := Color(0.9, 0.08, 0.26)  # T145a 초거대 제트 바깥 겹: �
 const C_MGR := Color(0.93, 0.9, 1.0)
 const C_SGR := Color(1.0, 0.42, 0.86)
 const C_SGR_HOT := Color(1.0, 0.86, 0.97)
+const C_SPRITE_GIANT := Color(0.86, 0.04, 0.24)  # T145b 거대 요정: 진홍
+const C_FLARE := Color(1.0, 0.97, 1.0)  # T145b 거대 링: 흰
+const C_AURORA := Color(0.45, 1.0, 0.7)  # T145b 자기꼬리: 오로라 초록
 const C_LN2 := Color(0.9, 0.98, 1.0)  # T136a 액체질소: 더 흰 서리
 const C_LAVA := Color(1.0, 0.3, 0.12)  # T136a 용암: 더 짙은 붉은 열
 const BOLTS := 7
@@ -297,6 +308,56 @@ func is_magnetar() -> bool:
 	return ability == Ability.MAGNETAR
 
 
+## 강화판 F(T145b)가 걸렸나: 요정·마그네타·자기장 + strong + 능력 켜짐(무효면 원본 수준).
+func f_strong() -> bool:
+	return strong and ability_on and (ability == Ability.SPRITE or ability == Ability.MAGNETAR or ability == Ability.MAG)
+
+
+## 붉은 요정 부채꼴 반각(도). 거대 요정 = GIANT_SPRITE_HALF_ANGLE.
+func sprite_half_deg() -> float:
+	return BodyClass.GIANT_SPRITE_HALF_ANGLE if f_strong() else BodyClass.SPRITE_HALF_ANGLE
+
+
+## 붉은 요정 열 오름(초당). 거대 요정 = × GIANT_SPRITE_HEAT. 원본은 옛 식(HEAT_RATE × SPRITE_HEAT) 그대로.
+func sprite_heat() -> float:
+	if f_strong():
+		return BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT * BodyClass.GIANT_SPRITE_HEAT
+	return BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT
+
+
+## 자기장 회전 배율(자기꼬리 = MAGTAIL_TURN, 원본 1).
+func mag_turn_mult() -> float:
+	return BodyClass.MAGTAIL_TURN if f_strong() else 1.0
+
+
+## 프레임 f의 SGR 차례가 거대 링인가(거대 플레어 + 능력 켜짐, 차례 c의 posmod(c, FLARE_EVERY) == FLARE_EVERY − 1).
+func flare_cycle(f: int) -> bool:
+	if not (f_strong() and ability == Ability.MAGNETAR):
+		return false
+	var n := f + roundi(sgr_phase * 60.0)
+	var c := (n - posmod(n, BodyClass.SGR_PERIOD_F)) / BodyClass.SGR_PERIOD_F
+	return posmod(c, BodyClass.FLARE_EVERY) == BodyClass.FLARE_EVERY - 1
+
+
+## 거대 링 반경(나이 k).
+func flare_radius(k: int) -> float:
+	return body_radius + k * BodyClass.FLARE_STEP
+
+
+## 거대 링(T145b): sgr_hits와 같은 식에 속도·반폭·끝(영향권 × FLARE_REACH)만 다름. 시뮬 sim39와 같은 식.
+func flare_hits(prev: Vector2, pos: Vector2, f: int) -> bool:
+	if not flare_cycle(f):
+		return false
+	var k := sgr_age(f)
+	var r1 := flare_radius(k)
+	if r1 >= gravity_radius * BodyClass.FLARE_REACH:
+		return false
+	var s1 := pos.distance_to(global_position) - r1
+	if absf(s1) <= BodyClass.FLARE_HALF_W:
+		return true
+	return k >= 1 and (prev.distance_to(global_position) - (r1 - BodyClass.FLARE_STEP)) * s1 < 0.0
+
+
 ## 프레임 f의 SGR 링 나이(0 ~ SGR_PERIOD_F − 1).
 func sgr_age(f: int) -> int:
 	return posmod(f + roundi(sgr_phase * 60.0), BodyClass.SGR_PERIOD_F)
@@ -310,7 +371,7 @@ func sgr_radius(k: int) -> float:
 ## SGR 링: 프레임 f에 살아 있는 링이 우주선 중심(끝 위치 pos)에서 SGR_HALF_W 안이거나, 프레임 시작 위치(prev)와 끝 위치 사이에
 ## 링이 우주선을 넘어갔으면 true(실패 SGR). 능력이 꺼졌으면 false. 시뮬 sim20과 같은 식.
 func sgr_hits(prev: Vector2, pos: Vector2, f: int) -> bool:
-	if ability != Ability.MAGNETAR or not ability_on:
+	if ability != Ability.MAGNETAR or not (ability_on or strong) or flare_cycle(f):  # T145b: 거대 링 차례엔 작은 링 없음
 		return false
 	var k := sgr_age(f)
 	var r1 := sgr_radius(k)
@@ -369,17 +430,31 @@ func in_zone(world_pos: Vector2) -> bool:
 	var d := world_pos.distance_to(global_position)
 	if ability == Ability.WIND:
 		return d >= fan_inner() and d < zone_radius()
+	if ability == Ability.MAG and f_strong() and d >= zone_radius():
+		return in_tail(world_pos)
 	if ability != Ability.SPRITE:
 		return d < zone_radius()
 	if d < fan_inner() or d >= zone_radius():
 		return false
 	var rel := world_pos - global_position
-	return absf(angle_difference(deg_to_rad(fan_dir_deg), rel.angle())) <= deg_to_rad(BodyClass.SPRITE_HALF_ANGLE)
+	return absf(angle_difference(deg_to_rad(fan_dir_deg), rel.angle())) <= deg_to_rad(sprite_half_deg())
 
 
-## 능력 무효여도 능력이 남는가(강화판 얼음·화염·반복 FRB·제트 셋 = 원본으로 내려갈 뿐).
+## 자기꼬리 물방울(T145b, 원 밖 부분): 가늘어지는 캡슐. 축 = tail_dir_deg, 축 길이 Ls = R + MAGTAIL_LEN − MAGTAIL_END,
+## t = clamp(축 성분 / Ls, 0, 1), 반경 = R + (MAGTAIL_END − R)·t. 시뮬 sim39와 같은 식.
+func in_tail(world_pos: Vector2) -> bool:
+	var rel := world_pos - global_position
+	var d := Vector2.from_angle(deg_to_rad(tail_dir_deg))
+	var big_r := zone_radius()
+	var ls := big_r + BodyClass.MAGTAIL_LEN - BodyClass.MAGTAIL_END
+	var t := clampf((rel.x * d.x + rel.y * d.y) / ls, 0.0, 1.0)
+	var r := big_r + (BodyClass.MAGTAIL_END - big_r) * t
+	return (rel - d * (t * ls)).length() < r
+
+
+## 능력 무효여도 능력이 남는가(강화판 = 원본으로 내려갈 뿐).
 func _keeps_ability() -> bool:
-	return strong and ability != Ability.MAG and ability != Ability.SPRITE and ability != Ability.WIND and ability != Ability.MAGNETAR
+	return strong and ability != Ability.WIND  # T145b: 요정·마그네타·자기장 강화판도 원본으로 남음
 
 
 func sim_tick(t: float) -> void:
@@ -563,6 +638,10 @@ func _draw_magnetar(zr: float) -> void:
 		draw_circle(Vector2.ZERO, rb + 4.0 + 10.0 * u, Color(C_SGR, 0.12 + 0.3 * u))
 		draw_circle(Vector2.ZERO, rb + 2.0 + 4.0 * u, Color(C_SGR_HOT, 0.1 + 0.35 * u))
 		draw_arc(Vector2.ZERO, rb + 4.0 + 10.0 * u, 0.0, TAU, 64, Color(C_SGR_HOT, 0.5 + 0.45 * u), 2.0 + 1.5 * u, true)
+	if f_strong():  # T145b 거대 플레어: 거대 링이 닿는 끝(옅은 흰 점선) + 예고(몸체가 부풀고 번쩍임) + 거대 링
+		_draw_flare(f, k, rb)
+		if flare_cycle(f):
+			return
 	var r := sgr_radius(k)
 	if r < gravity_radius:
 		var fade := 1.0 - (r - rb) / (gravity_radius - rb)  # 1 → 0
@@ -572,6 +651,34 @@ func _draw_magnetar(zr: float) -> void:
 		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR, 0.18 + 0.12 * fade), w * 2.0, true)
 		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR, 0.35 + 0.3 * fade), w, true)
 		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
+
+
+## 거대 플레어 마그네타(T145b) 그림: 거대 링 끝 점선, 다음 차례가 거대 링이면 FLARE_WARN_F 프레임 전부터 부푸는 몸체 + 번쩍임,
+## 거대 링 차례면 흰 굵은 링(반폭 FLARE_HALF_W). 프레임은 sim_time에서(그림만).
+func _draw_flare(f: int, k: int, rb: float) -> void:
+	var reach := gravity_radius * BodyClass.FLARE_REACH
+	for i in 48:
+		var a0 := i * TAU / 48.0
+		draw_arc(Vector2.ZERO, reach, a0, a0 + TAU / 96.0, 4, Color(C_FLARE, 0.28), 1.5, true)
+	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.FLARE_WARN_F
+	if k >= warn_k and flare_cycle(f + BodyClass.SGR_PERIOD_F - k):
+		var u := float(k - warn_k) / BodyClass.FLARE_WARN_F  # 0 → 1
+		var blink := 0.5 + 0.5 * sin(u * 30.0)
+		draw_circle(Vector2.ZERO, rb + 6.0 + 18.0 * u, Color(C_SGR, 0.1 + 0.25 * u))
+		draw_circle(Vector2.ZERO, rb + 3.0 + 8.0 * u, Color(C_FLARE, (0.15 + 0.4 * u) * (0.6 + 0.4 * blink)))
+		draw_arc(Vector2.ZERO, rb + 6.0 + 18.0 * u, 0.0, TAU, 64, Color(C_FLARE, 0.5 + 0.45 * u), 2.5 + 2.5 * u, true)
+	if not flare_cycle(f):
+		return
+	var r := flare_radius(k)
+	if r >= reach:
+		return
+	var fade := 1.0 - (r - rb) / (reach - rb)
+	if k < 8:
+		draw_circle(Vector2.ZERO, rb + 20.0, Color(C_FLARE, 0.6 * (1.0 - k / 8.0)))
+	var w := BodyClass.FLARE_HALF_W
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR, 0.2 + 0.15 * fade), w * 2.0, true)
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.35 + 0.35 * fade), w, true)
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.7 + 0.3 * fade), 4.0, true)
 
 
 ## 전파 돌풍: 예고(터지기 FRB_WARN_F 프레임 전부터 몸체 둘레 호가 위에서 시계로 한 바퀴 차오르며 밝아짐) +
@@ -703,6 +810,8 @@ func _draw_strong_mark(zr: float, c: Color) -> void:
 
 ## 자기장 영역: 옅은 원판 + 링 + spin 방향으로 도는 자기력선 호(화살촉) 두 겹. 도는 방향 = 우주선이 꺾이는 방향.
 func _draw_mag(zr: float) -> void:
+	if f_strong():
+		_draw_magtail(zr)
 	draw_circle(Vector2.ZERO, zr, Color(C_MAG, 0.06))
 	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(C_MAG, 0.55), 2.0, true)
 	var s := float(spin)
@@ -725,34 +834,74 @@ func _draw_mag(zr: float) -> void:
 				Color(C_MAG, 0.9))
 
 
+## 자기꼬리(T145b): 물방울 꼬리 면(오로라 초록) + 테두리 + 꼬리 따라 흘러가는 오로라 가닥 + 원 바깥 끊긴 링 + 자기력선 한 겹 더.
+## 경계는 in_tail과 같은 식(가늘어지는 캡슐의 바깥 윤곽 근사: 원 R과 끝 원 MAGTAIL_END의 공통 접선).
+func _draw_magtail(zr: float) -> void:
+	var d := Vector2.from_angle(deg_to_rad(tail_dir_deg))
+	var nrm := Vector2(-d.y, d.x)
+	var ls := zr + BodyClass.MAGTAIL_LEN - BodyClass.MAGTAIL_END
+	var poly := PackedVector2Array()
+	for i in 33:  # 한쪽 옆선(뿌리 → 끝)
+		var t := float(i) / 32.0
+		poly.append(d * (t * ls) + nrm * lerpf(zr, BodyClass.MAGTAIL_END, t))
+	for i in 17:  # 끝 반원
+		poly.append(d * ls + Vector2.from_angle(d.angle() + PI / 2.0 - PI * i / 16.0) * BodyClass.MAGTAIL_END)
+	for i in 33:
+		var t := 1.0 - float(i) / 32.0
+		poly.append(d * (t * ls) - nrm * lerpf(zr, BodyClass.MAGTAIL_END, t))
+	draw_colored_polygon(poly, Color(C_AURORA, 0.07))
+	draw_polyline(poly, Color(C_AURORA, 0.5), 2.0, true)
+	for j in 5:  # 오로라 가닥: 뿌리에서 끝으로 흘러감(spin 무관, 꼬리 방향)
+		var off := (float(j) / 4.0 - 0.5) * 1.4
+		var u0 := fposmod(_t * 0.35 + j * 0.21, 1.0)
+		var pts := PackedVector2Array()
+		for i in 9:
+			var t := clampf(u0 * 0.7 + i * 0.04, 0.0, 1.0)
+			var wv := sin(_t * 2.0 + j * 1.7 + i * 0.8) * 0.15
+			pts.append(d * (t * ls) + nrm * (lerpf(zr, BodyClass.MAGTAIL_END, t) * (off * 0.5 + wv)))
+		draw_polyline(pts, Color(C_AURORA, 0.55), 2.0, true)
+	for i in 24:  # 바깥 끊긴 링
+		var a0 := i * TAU / 24.0 + float(spin) * _t * 0.3
+		draw_arc(Vector2.ZERO, zr + 8.0, a0, a0 + TAU / 48.0, 6, Color(C_AURORA, 0.6), 2.0, true)
+	var r3 := body_radius + (zr - body_radius) * 0.6
+	for i in 9:  # 자기력선 한 겹 더(1.25배 빠르게)
+		var a0 := i * TAU / 9.0 + float(spin) * _t * 0.9 * BodyClass.MAGTAIL_TURN + 0.15
+		draw_arc(Vector2.ZERO, r3, a0, a0 + 0.35, 10, Color(C_MAG, 0.6), 1.5, true)
+
+
 ## 붉은 요정 영역: 옅은 붉은 부채꼴 + 가장자리 선 + 행성에서 아래로 갈라져 내려오는 깜빡이는 번개 + 위쪽 희미한 헤일로.
 ## 번개 모양은 sim_time을 0.1초 칸으로 나눈 값으로 정한다(결정적, 판정과 무관).
 func _draw_sprite(zr: float) -> void:
 	var c := deg_to_rad(fan_dir_deg)
-	var half := deg_to_rad(BodyClass.SPRITE_HALF_ANGLE)
+	var half := deg_to_rad(sprite_half_deg())
 	var r0 := fan_inner()
+	var giant := f_strong()  # T145b 거대 요정: 진홍 + 번개 가닥 두 배 + 바깥 테두리 두 겹
+	var cs := C_SPRITE_GIANT if giant else C_SPRITE
+	var nb := BOLTS * 2 if giant else BOLTS
 	# 헤일로: 부채꼴 반대쪽(위)에 반투명 호 두 겹.
-	draw_arc(Vector2.ZERO, body_radius + 10.0, c + PI - 1.1, c + PI + 1.1, 32, Color(C_SPRITE, 0.22), 6.0, true)
-	draw_arc(Vector2.ZERO, body_radius + 18.0, c + PI - 0.8, c + PI + 0.8, 32, Color(C_SPRITE, 0.1), 8.0, true)
+	draw_arc(Vector2.ZERO, body_radius + 10.0, c + PI - 1.1, c + PI + 1.1, 32, Color(cs, 0.22), 6.0, true)
+	draw_arc(Vector2.ZERO, body_radius + 18.0, c + PI - 0.8, c + PI + 0.8, 32, Color(cs, 0.1), 8.0, true)
 	# 부채꼴 면과 테두리(판정 경계).
 	var poly := PackedVector2Array()
 	for i in 25:
 		poly.append(Vector2.from_angle(c - half + 2.0 * half * i / 24.0) * zr)
 	for i in 25:
 		poly.append(Vector2.from_angle(c + half - 2.0 * half * i / 24.0) * r0)
-	draw_colored_polygon(poly, Color(C_SPRITE, 0.08))
-	draw_arc(Vector2.ZERO, zr, c - half, c + half, 32, Color(C_SPRITE, 0.55), 2.0, true)
-	draw_arc(Vector2.ZERO, r0, c - half, c + half, 16, Color(C_SPRITE, 0.35), 1.5, true)
+	draw_colored_polygon(poly, Color(cs, 0.08))
+	draw_arc(Vector2.ZERO, zr, c - half, c + half, 32, Color(cs, 0.55), 2.0, true)
+	draw_arc(Vector2.ZERO, r0, c - half, c + half, 16, Color(cs, 0.35), 1.5, true)
+	if giant:
+		draw_arc(Vector2.ZERO, zr + 6.0, c - half, c + half, 48, Color(C_SPRITE_HOT, 0.45), 1.5, true)
 	for e: float in [-1.0, 1.0]:
 		var a: float = c + e * half
-		draw_line(Vector2.from_angle(a) * r0, Vector2.from_angle(a) * zr, Color(C_SPRITE, 0.4), 1.5, true)
+		draw_line(Vector2.from_angle(a) * r0, Vector2.from_angle(a) * zr, Color(cs, 0.4), 1.5, true)
 	# 번개: 몸체 가장자리에서 바깥으로 갈라지는 지그재그 선(해파리 촉수).
 	var tick := int(floor(_t * 10.0))
-	for i in BOLTS:
+	for i in nb:
 		var flick := sin(tick * 1.7 + i * 2.3)
 		if flick < -0.35:
 			continue
-		var base_a := c - half * 0.85 + 1.7 * half * (i + 0.5) / BOLTS
+		var base_a := c - half * 0.85 + 1.7 * half * (i + 0.5) / nb
 		var pts := PackedVector2Array([Vector2.from_angle(base_a) * (body_radius + 4.0)])
 		var a := base_a
 		var steps := 6
@@ -762,5 +911,5 @@ func _draw_sprite(zr: float) -> void:
 			var rr := lerpf(body_radius + 4.0, zr * (0.75 + 0.2 * absf(sin(i * 1.3 + tick * 0.3))), float(k) / steps)
 			pts.append(Vector2.from_angle(a) * rr)
 		var alpha := 0.45 + 0.4 * flick
-		draw_polyline(pts, Color(C_SPRITE, alpha * 0.45), 4.0, true)
+		draw_polyline(pts, Color(cs, alpha * 0.45), 4.0, true)
 		draw_polyline(pts, Color(C_SPRITE_HOT, alpha), 1.5, true)

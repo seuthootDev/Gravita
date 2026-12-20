@@ -174,6 +174,22 @@ const SUPER_JET_REACH := 1.3
 const SUPER_JET_WARN_F := 30
 const TGF_STRONG_MARGIN := 135.0
 const TGF_STRONG_LOCK_F := 120
+## 강화판 F(T145b, 단원 25~): AbilityPlanet SPRITE/MAGNETAR/MAG + strong. 능력 무효면 원본 수준. 시뮬 sim39 상단과 같아야 한다.
+## 거대 요정: 부채꼴 반각·열 배율(급유 그대로, 겹치면 센 값 하나).
+## 거대 플레어 마그네타: SGR 차례 c(나이의 몫)가 posmod(c, 3) == 2면 작은 링 대신 거대 링 — 퍼지는 속도·반폭·끝 = 영향권 × 배율,
+##   예고 FLARE_WARN_F(그림만). 닿으면 실패 FLARE(보호막이 막음).
+## 자기꼬리 행성: 영역 = 원(몸체 + MAG_MARGIN = R) + 꼬리(tail_dir_deg, 끝 = 중심에서 R + MAGTAIL_LEN, 끝 반폭 MAGTAIL_END).
+##   판정 = 가늘어지는 캡슐(AbilityPlanet.in_zone). 회전 = spin × MAGTAIL_TURN × MAG_TURN.
+const GIANT_SPRITE_HALF_ANGLE := 60.0
+const GIANT_SPRITE_HEAT := 2.0
+const FLARE_EVERY := 3
+const FLARE_STEP := 10.0
+const FLARE_HALF_W := 16.0
+const FLARE_REACH := 1.6
+const FLARE_WARN_F := 90
+const MAGTAIL_LEN := 260.0
+const MAGTAIL_END := 30.0
+const MAGTAIL_TURN := 1.25
 
 ## 마그네타(T91, AbilityPlanet MAGNETAR). 시뮬 tools/stage_sim/sim20.py 상단과 같아야 한다. 중력·몸체는 행성 등급 그대로.
 ## 자기장: 중심 거리 < 몸체 + MGR_MARGIN이면 속도를 spin × MGR_TURN × DT 돌린다(자기장 행성과 같은 자리, 각을 더함).

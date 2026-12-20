@@ -8,12 +8,17 @@
 T136a 강화판: 용암(Planet_Lava, 열 영역 (몸체 + 80) × 1.3)이 다른 열 영역(화염 Planet_Blaze·용암)과, 액체질소(Planet_Ln2, 서리 영역
 (몸체 + 60) × 1.3)가 다른 서리 영역(얼음 Planet_Frost·액체질소)과 겹치면 실패. 왜: 같은 종류가 겹치면 어느 수치가 걸리는지 안 보인다
 (강화판은 원본과의 차이를 읽는 기믹). 용암 × 액체질소(김)는 허용. 피날레 길 기믹은 같은 예외.
+T145b 강화판 F: 거대 플레어(Planet_MagnetarFlare)는 마그네타와 같음. 자기꼬리(Planet_Magtail)는 원(몸체 + 90) + 물방울 꼬리
+(tail_dir_deg, 끝 = 중심에서 R + 260, 끝 반폭 30)를 축 위 원 21개로 근사해 다른 자기장 영역(자기장 행성 포함)과 겹치면 실패(2026-12-17 사람:
+C13이 물방울을 다룬다).
 출력: 문제 줄들(없으면 빈 출력). 종료 코드 0/1."""
 import glob, math, re, sys
 
 BODY = {0: 40.0, 1: 50.0, 2: 62.0}
 CAP_STAGES = range(51, 61)  # 마그네타 '둘까지'를 거는 스테이지 번호
-KIND = {'Planet_Magnet.tscn': ('mag', 90.0), 'Planet_Magnetar.tscn': ('magnetar', 60.0)}
+KIND = {'Planet_Magnet.tscn': ('mag', 90.0), 'Planet_Magnetar.tscn': ('magnetar', 60.0), 'Planet_MagnetarFlare.tscn': ('magnetar', 60.0),
+        'Planet_Magtail.tscn': ('magtail', 90.0)}
+TAIL_LEN, TAIL_END = 260.0, 30.0  # BodyClass MAGTAIL_LEN·MAGTAIL_END
 # T136a: (종류, 여유, 배율). 같은 무리(heat/frost) 안에서 강화판이 낀 쌍만 검사.
 TEMP = {'Planet_Blaze.tscn': ('fire', 80.0, 1.0), 'Planet_Lava.tscn': ('lava', 80.0, 1.3),
         'Planet_Frost.tscn': ('ice', 60.0, 1.0), 'Planet_Ln2.tscn': ('ln2', 60.0, 1.3)}
@@ -44,8 +49,22 @@ def scan(path, table=None):
         p = re.search(r'^position = Vector2\(([-\d.]+), ([-\d.]+)\)', blk, re.M)
         c = re.search(r'^size_class = (\d)', blk, re.M)
         cls = int(c.group(1)) if c else prefab_class(prefab)
-        zones.append((m.group(1), 'finale' if m.group(1) in finale else kind, float(p.group(1)) if p else 0.0, float(p.group(2)) if p else 0.0, (BODY[cls] + margin) * mul))
+        td = re.search(r'^tail_dir_deg = ([-\d.e]+)', blk, re.M)
+        zones.append((m.group(1), 'finale' if m.group(1) in finale else kind, float(p.group(1)) if p else 0.0, float(p.group(2)) if p else 0.0, (BODY[cls] + margin) * mul,
+                      float(td.group(1)) if td else 0.0))
     return zones
+
+
+def circles(z):
+    """영역을 원 목록으로: 보통 = 원 하나, 자기꼬리 = 축 위 원 21개(가늘어지는 캡슐 근사)."""
+    if z[1] != 'magtail':
+        return [(z[2], z[3], z[4])]
+    R = z[4]; Ls = R + TAIL_LEN - TAIL_END; a = math.radians(z[5])
+    return [(z[2] + math.cos(a) * Ls * t, z[3] + math.sin(a) * Ls * t, R + (TAIL_END - R) * t) for t in (i / 20 for i in range(21))]
+
+
+def overlap(a, b):
+    return any(math.hypot(p[0] - q[0], p[1] - q[1]) < p[2] + q[2] for p in circles(a) for q in circles(b))
 
 
 def main():
@@ -60,9 +79,9 @@ def main():
                 a, b = z[i], z[j]
                 if 'finale' in (a[1], b[1]):
                     continue  # 피날레 길 기믹은 겹쳐도 된다(2026-12-10 INBOX) — 퍼즐 기믹끼리만
-                if 'magnetar' not in (a[1], b[1]):
-                    continue  # 자기장 행성끼리는 예전 스테이지(22)가 일부러 겹친다 — 규칙은 마그네타에만
-                if math.hypot(a[2] - b[2], a[3] - b[3]) < a[4] + b[4]:
+                if 'magnetar' not in (a[1], b[1]) and 'magtail' not in (a[1], b[1]):
+                    continue  # 자기장 행성끼리는 예전 스테이지(22)가 일부러 겹친다 — 규칙은 마그네타·자기꼬리에만
+                if overlap(a, b):
                     bad.append('%s: %s/%s zones overlap' % (path, a[0], b[0]))
         t = scan(path, TEMP)  # T136a 강화판 겹침
         for i in range(len(t)):

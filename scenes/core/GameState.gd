@@ -201,6 +201,7 @@ const FAIL_TEXT := {
 	"LASER": "레이저 포대에 맞았습니다",
 	"COMET": "FAIL_COMET",  # T141a: 새 사유는 번역 키(fail_text가 tr)
 	"DISK": "FAIL_DISK",
+	"FLARE": "FAIL_FLARE",  # T145b 거대 플레어 마그네타 거대 링
 }
 
 ## 아이템(T19). 준비 단계에 중력원(gravity_source) 하나에 하나씩 걸면 그 판 동안 그 천체 중력에 mult를 곱한다.

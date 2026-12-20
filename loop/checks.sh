@@ -150,6 +150,7 @@ else pass "every built stage has a slot name"; fi
 # (T136a) the same script also fails a lava zone overlapping another heat zone (blaze/lava) and a liquid-nitrogen zone
 # overlapping another frost zone (frost/ln2). why: with same-kind overlap you cannot see which numbers apply, and an
 # enhanced version is read as 'the original, but stronger'. Lava x LN2 (steam) is allowed.
+# (T145b) the magnetotail teardrop (Planet_Magtail, tail_dir_deg) is checked against every magnetic zone, sampled as 21 circles.
 ov=$(python tools/mag_overlap.py 2>&1)
 if [ -n "$ov" ]; then
   bad "magnetar/strong zone overlap: $ov" "move the magnetar (zone body+60) or lava/LN2 (zone x1.3) clear of same-kind zones"

@@ -231,6 +231,19 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "tgf_strong_lock", "scene": "T145a_TgfStrong.tscn", "launch_frame": 0, "thrust": [0, 400], "expect": "FAIL(PLANET_COLLISION)", "frames": 91, "locked": 91},  # 충돌 프레임까지 잠김(시뮬 90)
 	{"name": "tgf_strong_wide", "scene": "T145a_TgfStrong.tscn", "launch_frame": 216, "thrust": [216, 616], "expect": "FAIL(PLANET_COLLISION)", "frames": 366, "locked": 126},  # 같은 이유(시뮬 125)
 	{"name": "tgf_strong_ability_off", "scene": "T145a_TgfStrong.tscn", "launch_frame": 216, "thrust": [216, 616], "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 388, "locked": 0},
+	# T145b 강화판 F(tools/stage_sim/t145b.py obj, sim39). 거대 요정 = T58 배치(열 × 2 → 원본 해법이 HEAT, 머무르면 넓은 부채꼴에 일찍 HEAT),
+	# 거대 플레어 = T91 Ring 배치 + 위상 10초(출발 무렵이 셋째 차례 = 거대 링 FLARE, 출발 120 = 지나간 뒤), 자기꼬리 = T42 배치 + 꼬리 −90°(y 200: 원 밖을 꼬리가 감아 충돌).
+	{"name": "sprite_giant_refuel", "scene": "T145b_SpriteGiant.tscn", "expect": "FAIL(HEAT)", "frames": 187},
+	{"name": "sprite_giant_linger", "scene": "T145b_SpriteGiant.tscn", "thrust": [],
+		"props": {"Ship": {"position": Vector2(576, 420), "initial_velocity": Vector2(135, 0)}}, "expect": "FAIL(HEAT)", "frames": 62},
+	{"name": "sprite_giant_ability_off", "scene": "T145b_SpriteGiant.tscn", "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 281},
+	{"name": "flare_hit", "scene": "T145b_Flare.tscn", "expect": "FAIL(FLARE)", "frames": 25},
+	{"name": "flare_after", "scene": "T145b_Flare.tscn", "launch_frame": 120, "expect": "WIN", "frames": 270},
+	{"name": "flare_shield", "scene": "T145b_Flare.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 150},
+	{"name": "flare_ability_off", "scene": "T145b_Flare.tscn", "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 150},
+	{"name": "magtail_catch", "scene": "T145b_Magtail.tscn", "expect": "FAIL(PLANET_COLLISION)", "frames": 165},
+	{"name": "magtail_ability_off", "scene": "T145b_Magtail.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 359},
+	{"name": "magtail_side", "scene": "T145b_Magtail.tscn", "props": {"Ship": {"position": Vector2(110, 250)}, "Planet": {"tail_dir_deg": 0.0}}, "expect": "WIN", "frames": 235},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
 	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.
