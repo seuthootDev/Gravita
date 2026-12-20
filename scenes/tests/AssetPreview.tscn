@@ -67,6 +67,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/sprite_giant.svg" id="t145b_sprite"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/magnetar_flare.svg" id="t145b_flare"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/magtail.svg" id="t145b_magtail"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/blackhole_redorange.svg" id="t145c_hole"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_unstable.svg" id="t145c_worm"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -397,3 +399,13 @@ texture = ExtResource("t145b_flare")
 position = Vector2(700, 610)
 scale = Vector2(0.22, 0.22)
 texture = ExtResource("t145b_magtail")
+
+[node name="blackhole_redorange" type="Sprite2D" parent="."]
+position = Vector2(780, 610)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t145c_hole")
+
+[node name="wormhole_unstable" type="Sprite2D" parent="."]
+position = Vector2(850, 610)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("t145c_worm")

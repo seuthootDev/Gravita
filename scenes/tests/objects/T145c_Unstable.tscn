@@ -32,7 +32,7 @@ beat_source = NodePath("../In")
 
 [node name="ExitB" parent="." instance=ExtResource("wh")]
 position = Vector2(700, 500)
-portal_tint = Color(1, 0.42, 0.86, 1)
+portal_tint = Color(3.2, 0.5, 0.86, 1)
 exit_only = true
 beat_source = NodePath("../In")
 beat_slot = 1
