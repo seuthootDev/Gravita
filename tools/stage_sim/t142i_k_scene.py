@@ -7,7 +7,7 @@ def gv(n): return f'\n[node name="GravityViz" type="Node2D" parent="{n}"]\nscrip
 def thr(s):
     L, a, n, A2, n2 = s; A = L + a
     return f"PackedInt32Array({A2}, {A2 + n2})" if n == 0 else f"PackedInt32Array({A}, {A + n}, {A2}, {A2 + n2})"
-SOL = LY.REF; STAR_P = (1722.0, 228.0); STAR = (78, 0, 0, 158, 30); ITEM = (87, 80, 26, 273, 12)  # 별 = 늦게 한 번 길게 · 아이템 = 블루 제트 능력 무효
+SOL = LY.REF; STAR_P = (1760.7, 263.1); STAR = (87, 98, 20, 219, 12); ITEM = (87, 80, 26, 273, 12)  # 별 = 짧은 밀기 1(고리가 더 꺾음) + 밀기 2 · 아이템 = 블루 제트 능력 무효
 jet = l['planets'][0]; car = l['geo'][0]; sm = l['smbh'][0]; hu = l['storm'][0]; nb = l['clouds'][0]
 s = f'''[gd_scene format=3]
 

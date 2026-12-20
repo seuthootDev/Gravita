@@ -172,7 +172,7 @@ def complete(r, pre):
         return l
     return None
 
-def band1(l, ref, w=12):
+def band1(l, ref, w=12, star=False):
     """기준 둘레 1f 띠: 축마다 기준을 품은 이긴 구간 길이(L, a1, N1, gap, N2)."""
     L0, a1, N1, A2, N2 = ref; g0 = A2 - (L0 + a1 + N1); out = []
     for ax in range(5):
@@ -182,7 +182,7 @@ def band1(l, ref, w=12):
         for Lv in np.unique(Ls):
             m = Ls == Lv; s_ = Lv + A[m]; b_ = s_ + np.maximum(N[m], 0); a2 = b_ + np.maximum(G_[m], 0)
             q = sim37.run(l, s_, b_, A2=a2, B2=a2 + np.maximum(M[m], 0), L=int(Lv), maxf=int(Lv) + 1500)
-            ok[m] = q['res'] == 1
+            ok[m] = (q['res'] == 1) & ((np.asarray(q['got']) > 0) if star else True)
         c = w; lo = c; hi = c
         while lo > 0 and ok[lo - 1]: lo -= 1
         while hi < len(d) - 1 and ok[hi + 1]: hi += 1

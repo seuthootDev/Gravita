@@ -20,13 +20,13 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage119"
 display_name = "S119_NAME"
-fuel_seconds = 0.93
+fuel_seconds = 0.97
 world_bounds = Rect2(0, 0, 2000, 756)
 max_speed = 680.0
 solution_thrust = PackedInt32Array(193, 238, 286, 293)
 launch_frame = 87
-star_solution_thrust = PackedInt32Array(158, 188)
-star_launch_frame = 78
+star_solution_thrust = PackedInt32Array(185, 205, 219, 231)
+star_launch_frame = 87
 item_solution_thrust = PackedInt32Array(167, 193, 273, 285)
 item_launch_frame = 87
 item_solution_items = {
@@ -77,7 +77,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1722.0, 228.0)
+position = Vector2(1760.7, 263.1)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
