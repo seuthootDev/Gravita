@@ -25,7 +25,16 @@
 - **검증:** checks PASS, `t145b.py eq` fails 0, `t145b.py obj` = ReplayRunner OBJ, objects 전부 true, 리플레이 1~120 true. 스크린샷 = 원본·강화판·무효 진열.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-(마감 때)
+- 스크린샷(임시 진열 씬 `_tmp/showcase_f.gd` + `showcase_f620.tscn`(freeze 612)·`showcase_f555.tscn`, 커밋 안 함, 줄 = 요정 · 마그네타 · 자기장, 열 = 원본 → 강화 → 강화(무효)): [`T145b-strong-f.png`](../screenshots/T145b-strong-f.png)(f 612: 거대 링 나이 12) · [`T145b-strong-f-warn.png`](../screenshots/T145b-strong-f-warn.png)(f 555: 거대 링 45f 전 예고).
+- 거대 요정: 대안 A 부채꼴 색만 진하게 → 넓이 차이가 안 읽힘 / **B 원본 부채꼴 색 그대로 + 반각 60°·번개 가닥 더 많음 + 진홍 테두리 두 줄(적용)**. 나란히 놓으면 부채꼴이 1.5배 넓은 게 바로 보이고, 무효 열은 원본과 같다.
+- 거대 플레어: 대안 A 거대 링도 작은 링 색(자홍) → 작은 링과 구분 안 됨 / **B 흰 굵은 링 + 자홍 바깥 겹, 끝(영향권 × 1.6)은 옅은 점선(적용)**. 예고 프레임에서 원본은 평소 작은 링 예고, 강화판은 몸체가 부풀고 흰 테 — "큰 링이 온다"가 같은 순간에 구분된다. 거대 링 끝 점선이 이웃 행성까지 닿는 크기라 스테이지 배치 때 겹침 주의(진열 씬 간격 660에서도 겹침).
+- 자기꼬리: 원 영역(노랑) + 청록 꼬리 물방울 + 오로라 줄무늬, 바깥 끊긴 청록 링 = 강화 표시. 물방울 끝 반폭 30이 화면에서 둥글게 닫혀 판정 모양과 같다. 무효 열은 원형만.
+- SVG 3(후보 하나씩) → ASSETS "사람 선택 대기(나중에)". 몸체 SVG 차이(특히 자기꼬리 몸체)는 작아서 구분은 주로 코드 그림(부채꼴·링·꼬리)이 맡는다 — 사람이 바꿀 때 참고. 결함 확인: 테두리·헤일로 없음, `<filter>` 없음, 로그 에러 0.
 
 ## 구현 결과 (마감 시 작성)
-(마감 때)
+- **만든 것·바꾼 것:** 설계대로(커밋 15d7434). `BodyClass` 강화판 F 표, `AbilityPlanet`(`f_strong`·`sprite_half_deg`·`sprite_heat`·`flare_cycle`·`flare_hits`·`mag_turn_mult`·물방울 `in_zone`, 그림 셋), `StageBase`(요정 열 센 값·꼬리 회전·`FLARE`), 실패 키 `FAIL_FLARE` 13언어 + 글꼴 서브셋, 프리팹 3, SVG 3 + GIMMICKS PNG 3, `sim39.py`·`t145b.py`, 테스트 씬 3 + OBJ 10줄, `mag_overlap.py`(C13 물방울), `AssetPreview` 3.
+- **엔진 = 시뮬(OBJ 10줄, `ReplayRunner.OBJECT_TESTS` T145b 절):** sprite_giant_refuel HEAT 187(원본 해법 WIN) · sprite_giant_linger HEAT 62 · sprite_giant_ability_off WIN 281 · flare_hit FLARE 25 · flare_after(출발 120) WIN 270 · flare_shield / flare_ability_off WIN 150 · magtail_catch 충돌 165 · magtail_ability_off MAP_OUT 359 · magtail_side(꼬리 0°) WIN 235.
+- **sim39 = sim38:** `t145b.py eq` 99,400 run fails 0(T145a OBJ 배치 포함).
+- **리플레이 1~120 + objects:** 헤드리스(`_tmp/rrloop.sh 1 120`) 결과는 아래 줄.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 (아래)
+- **알려진 한계:** 거대 플레어 예고는 그림만(소리 없음, 충돌음은 실패 때만). 거대 링 끝(영향권 × 1.6)은 C13 겹침 검사 대상이 아님(초거대 기둥과 같음) — 126~128 배치 바퀴가 거대 링이 다른 행성·Goal을 덮는지 직접 볼 것.

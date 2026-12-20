@@ -47,6 +47,7 @@
 | 22 | 111~ | 강화판 C: 혜성 · 초대질량 블랙홀 · 암흑 성운 (T141a) | 원본 규칙 그대로 위험·크기를 더함. 혜성 = 소행성 + 진행 반대쪽 꼬리(길이 140, 반폭 10, 우주선 중심 → `COMET`), 초대질량 = 세기 2,700만·영향권 390 + 도는 강착원반 고리(반경 180, 띠 ±6, 마주 본 틈 2개 각 60°, 6초에 한 바퀴 → `DISK`), 암흑 성운 = 숨김 반경 × 1.6 + 선을 따라 12 px/s 왕복. `COMET`·`DISK` 보호막 막음. **능력 무효 = 원본 수준**(꼬리 없음 · 블랙홀 수치·고리 없음 · 제자리 원본 크기 구름, 숨김은 그대로) | `Obstacle_Comet` · `BlackHole_Sm` · `DarkNebula` | ![space_comet](gimmicks/space_comet.png) ![space_blackhole_sm](gimmicks/space_blackhole_sm.png) ![space_dark_nebula](gimmicks/space_dark_nebula.png) · [스크린샷](screenshots/T141a-strong-c.png) |
 | 23 | 116~ | 강화판 D: 반복 FRB · 캐링턴 폭풍 · 플라즈마 허리케인 (T141b) | 원본 규칙 그대로 박자·범위를 더함. 반복 FRB = 원본 박자(3초)마다 파면 3겹(30f 간격, 세기 같음, 겹마다 한 번 밂), 캐링턴 = 지자기 반주기 ÷ 2·회전 × 1.5(오로라 아랫단·바깥 링이 붉음, 코드 그림), 허리케인 = 위험 반경 × 1.3(`STORM`) + 바깥 회전 고리(반경 × 2.2 안이면 자기장처럼 속도 방향을 2.4 rad/s 돌림, 기본 반시계 = 소용돌이 방향). **능력 무효 = 원본 수준**(한 겹 · 원본 박자·세기 · 원본 크기 폭풍, 고리 없음) | `Planet_FrbRep` · `GeoStorm_Carrington` · `PlasmaHurricane` | ![planets_frb_rep](gimmicks/planets_frb_rep.png) ![space_carrington](gimmicks/space_carrington.png) ![space_plasma_hurricane](gimmicks/space_plasma_hurricane.png) · [스크린샷](screenshots/T141b-strong-d.png) |
 | 24 | 121~ | 강화판 E: 강화 블루 제트 · 초거대 제트 · 강화 TGF (T145a) | 원본 규칙 그대로 범위·세기·박자를 더함. 강화 블루 = 빔 반폭 26·끝 영향권 × 0.9·가속 450(원본 20·0.6·300) — 흰 심과 바깥 테두리, 초거대 = 반폭 32·끝 영향권 × 1.3(영향권 밖까지)·예고 30f(원본 60f)·켜짐 90f 그대로, `JET` — 바깥 진홍 겹, 강화 TGF = 영역 몸체 + 135·잠김 120f(원본 90·60f), 잠김은 긴 쪽이 남음 — 안쪽 끊긴 고리가 도는 두 겹 링. **능력 무효 = 원본 수준**(원본 블루·자이언트·TGF) | `Planet_JetBlueStrong` · `Planet_JetSuper` · `Planet_TgfStrong` | ![planets_jet_blue_strong](gimmicks/planets_jet_blue_strong.png) ![planets_jet_super](gimmicks/planets_jet_super.png) ![planets_jet_tgf_strong](gimmicks/planets_jet_tgf_strong.png) · [스크린샷](screenshots/T145a-strong-e.png) |
+| 25 | 126~ | 강화판 F: 거대 요정 · 거대 플레어 마그네타 · 자기꼬리 행성 (T145b) | 원본 규칙 그대로 범위·세기·박자를 더함. 거대 요정 = 부채꼴 반각 60°(원본 40°)·열 × 2(0.8 → 1.6), 급유 그대로 — 번개 가닥이 더 많은 진홍 부채꼴, 거대 플레어 = 평소 5초 SGR 링 박자 그대로 셋째 차례마다 작은 링 대신 거대 링(속도·반폭 × 2, 끝 = 영향권 × 1.6), 1.5초 전 몸체가 부풀고 번쩍이는 예고, `FLARE` — 흰 굵은 링, 자기꼬리 = 원 영역 + 꼬리 물방울(배치 값 `tail_dir_deg`, 끝 = 중심에서 R + 260·끝 반폭 30), 도는 각도 × 1.25 — 오로라 빛 꼬리와 바깥 끊긴 링. **능력 무효 = 원본 수준**(원본 요정·마그네타·자기장 행성) | `Planet_SpriteGiant` · `Planet_MagnetarFlare` · `Planet_Magtail` | ![planets_sprite_giant](gimmicks/planets_sprite_giant.png) ![planets_magnetar_flare](gimmicks/planets_magnetar_flare.png) ![planets_magtail](gimmicks/planets_magtail.png) · [스크린샷](screenshots/T145b-strong-f.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -78,14 +79,14 @@
 | 지자기 폭풍 | 캐링턴 폭풍 ✅ T141b 구현(1절, 코드 그림) | 방향이 더 자주 뒤집히고 회전도 셈 | 오로라가 붉은색까지 번짐 | ![space_geo_storm](gimmicks/space_geo_storm.png) → ![space_carrington](gimmicks/space_carrington.png) |
 | 바람 띠 · 금성 바람 | 태양풍 폭풍 ✅ T136b 구현(1절, 직선 띠만) | 가속이 2배 | 화살 점이 더 빽빽하고 빠름(금빛) + 긴 변 바깥 끊긴 줄 | ![planets_venus_wind](gimmicks/planets_venus_wind.png) → ![space_wind_solar](gimmicks/space_wind_solar.png) |
 | FRB | 반복 FRB ✅ T141b 구현(1절) | 파면이 2~3겹 연달아 퍼짐 | 동심원이 겹겹이 · 짙은 에메랄드 몸체·파면 + 짙은 청록 뒤 겹(2026-12-20 사람: 원본 아쿠아마린과 한눈에 구분, 무효면 원본 색) | ![planets_frb_planet](gimmicks/planets_frb_planet.png) → ![planets_frb_rep](gimmicks/planets_frb_rep.png) |
-| 붉은 요정 | 거대 요정 | 급유 영역이 넓지만 열도 더 쌓임 | 번개 가닥이 더 많음 | ![planets_sprite](gimmicks/planets_sprite.png) → (아직) |
+| 붉은 요정 | 거대 요정 ✅ T145b 구현(1절) | 급유 영역이 넓지만 열도 더 쌓임 | 번개 가닥이 더 많음 | ![planets_sprite](gimmicks/planets_sprite.png) → ![planets_sprite_giant](gimmicks/planets_sprite_giant.png) |
 | 블루 제트 | 강화 블루 제트 ✅ T145a 구현(1절) | 빔이 길고 가속이 셈 | 빔이 더 굵고 흼 | ![planets_jet_blue](gimmicks/planets_jet_blue.png) → ![planets_jet_blue_strong](gimmicks/planets_jet_blue_strong.png) |
 | 자이언트 제트 | 초거대 제트 ✅ T145a 구현(1절) | 빔이 굵고 길며 예고가 짧음 | 기둥 두 겹 | ![planets_jet_giant](gimmicks/planets_jet_giant.png) → ![planets_jet_super](gimmicks/planets_jet_super.png) |
 | TGF | 강화 TGF ✅ T145a 구현(1절) | 섬광 영역이 넓고 잠김이 2초 | 섬광 별이 더 큼 | ![planets_jet_tgf](gimmicks/planets_jet_tgf.png) → ![planets_jet_tgf_strong](gimmicks/planets_jet_tgf_strong.png) |
 | 웜홀 | 불안정 웜홀 | 정해진 주기로 출구가 두 곳을 번갈아 바뀜 | 흔들리는 테두리, 출구에 박자 표시 | ![space_wormhole](gimmicks/space_wormhole.png) → (아직) |
 | 반사판 | 가속 반사판 ✅ T136a 구현(1절) | 튕길 때 속도가 붙음(×1.2) | 금색 테두리 | ![space_reflector](gimmicks/space_reflector.png) → ![space_reflector_boost](gimmicks/space_reflector_boost.png) |
-| 자기장 행성 | 자기꼬리 행성 | 영역이 원이 아니라 **한쪽으로 길게 늘어진 물방울(꼬리) 모양**(꼬리 방향 = 배치 값). 안 규칙은 원본과 같음(속력 그대로·방향만 돎), 도는 각도만 조금 더(시작안 ×1.2~1.3 — 마그네타처럼 크게 꺾지 않음). 판단 = 꼬리를 따라 길게 휘기 vs 꼬리를 가로질러 짧게 스치기. 능력 무효 = 원본 수준(원형 영역·원본 각도·원본 그림). 2번 그룹(범위). C13 자기장 영역 겹침 검사가 물방울도 다루게 하는 건 구현 태스크 때(2026-12-17 INBOX, 사람 결정) | 원본 실루엣 + 색 더 극단 + 겹 하나 더(자기력선 겹·오로라 빛 꼬리), 판정 링 바깥 끊긴 링. 모티프 = 지구 자기권 꼬리(magnetotail) | ![planets_magnet](gimmicks/planets_magnet.png) → (아직) |
-| 마그네타 | 거대 플레어 마그네타 | 평소 5초 위험 링은 그대로, 몇 번에 한 번 **훨씬 크고 빠른 거대 링**(1~2초 전 표면이 부풀고 번쩍이는 예고). "작은 링은 버티고 큰 링 전에 빠져나가기". 2번 그룹(박자·범위). 겹침 확인: 반복 FRB = 미는 파면(안 죽음)·강화 TGF = 영역 섬광 잠김·캐링턴 = 회전 방향 뒤집힘 → 거대 링만 "닿으면 실패하는 퍼지는 링"이라 감각이 다름(2026-12-16 INBOX, 사람 결정) | 몸체가 부풀고 링이 더 굵고 흼, 모티프 = SGR 1806-20 거대 플레어(2004) | ![planets_magnetar](gimmicks/planets_magnetar.png) → (아직) |
+| 자기장 행성 | 자기꼬리 행성 ✅ T145b 구현(1절) | 영역이 원이 아니라 **한쪽으로 길게 늘어진 물방울(꼬리) 모양**(꼬리 방향 = 배치 값). 안 규칙은 원본과 같음(속력 그대로·방향만 돎), 도는 각도만 조금 더(시작안 ×1.2~1.3 — 마그네타처럼 크게 꺾지 않음). 판단 = 꼬리를 따라 길게 휘기 vs 꼬리를 가로질러 짧게 스치기. 능력 무효 = 원본 수준(원형 영역·원본 각도·원본 그림). 2번 그룹(범위). C13 자기장 영역 겹침 검사가 물방울도 다루게 하는 건 구현 태스크 때(2026-12-17 INBOX, 사람 결정) | 원본 실루엣 + 색 더 극단 + 겹 하나 더(자기력선 겹·오로라 빛 꼬리), 판정 링 바깥 끊긴 링. 모티프 = 지구 자기권 꼬리(magnetotail) | ![planets_magnet](gimmicks/planets_magnet.png) → ![planets_magtail](gimmicks/planets_magtail.png) |
+| 마그네타 | 거대 플레어 마그네타 ✅ T145b 구현(1절) | 평소 5초 위험 링은 그대로, 몇 번에 한 번 **훨씬 크고 빠른 거대 링**(1~2초 전 표면이 부풀고 번쩍이는 예고). "작은 링은 버티고 큰 링 전에 빠져나가기". 2번 그룹(박자·범위). 겹침 확인: 반복 FRB = 미는 파면(안 죽음)·강화 TGF = 영역 섬광 잠김·캐링턴 = 회전 방향 뒤집힘 → 거대 링만 "닿으면 실패하는 퍼지는 링"이라 감각이 다름(2026-12-16 INBOX, 사람 결정) | 몸체가 부풀고 링이 더 굵고 흼, 모티프 = SGR 1806-20 거대 플레어(2004) | ![planets_magnetar](gimmicks/planets_magnetar.png) → ![planets_magnetar_flare](gimmicks/planets_magnetar_flare.png) |
 
 **강화판 A 원본과 나란히(T136a):** 윗줄 = 원본 → 강화판, 아랫줄 = 능력 무효를 쓴 강화판(원본 수준) · 반사판 → 가속 반사판
 
@@ -118,6 +119,12 @@
 ![T145a 강화판 E 켜짐](screenshots/T145a-strong-e.png)
 
 ![T145a 강화판 E 예고](screenshots/T145a-strong-e-warn.png)
+
+**강화판 F 원본과 나란히(T145b):** 왼쪽 = 원본 → 가운데 = 강화판 → 오른쪽 = 능력 무효를 쓴 강화판(원본 수준). 줄 = 붉은 요정/거대 요정 · 마그네타/거대 플레어 · 자기장 행성/자기꼬리. 첫 그림 = 거대 링 차례(나이 12, 원본·무효는 같은 나이의 작은 링), 둘째 = 거대 링 45f 전 예고(가운데 몸체가 부풂, 원본은 평소 링 예고)
+
+![T145b 강화판 F 거대 링](screenshots/T145b-strong-f.png)
+
+![T145b 강화판 F 예고](screenshots/T145b-strong-f-warn.png)
 
 **중력 기준 메모(2026-12-10 사람 세션):** 당김 = 세기 ÷ 거리². 체감 차이는 세기보다 **얼마나 가까이 갈 수 있느냐**에서 나온다 — 태양(1,600만, 코로나 때문에 100 밖) 최대 약 1,600 / 블랙홀(1,800만, 40까지) 최대 약 11,250. 그래서 청색 거성은 크기·범위로, 초대질량 블랙홀은 세기로 강화한다. 최대 당김 순서: 행성 < 청색 거성 ≈ 태양 < 블랙홀 < 초대질량 블랙홀. 수치는 구현할 때 시뮬로 확정. **기존 태양·블랙홀 수치는 바꾸지 않는다**(사람 결정 — 바꾸면 그 천체가 있는 모든 스테이지의 해답을 다시 찾아야 함).
 

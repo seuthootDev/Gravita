@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T145b 강화판 F 🔍 — 거대 요정·거대 플레어 마그네타(`FLARE`)·자기꼬리 행성** (INBOX 2026-12-20 17:33 ③, 스펙 `docs/superpowers/specs/2026-12-20-stage121-130-ideas.md` 1절 시작안, T145a 방식, `sim39`). 그다음 T145c → **T145c 마감 바퀴 끝 `loop/STOP`**(④, Stage 121 씬 안 만듦).
+**다음 태스크:** **T145c 강화판 G 🔍 — 강화 테서랙트(붉은 주황 블랙홀)·불안정 웜홀(출구 A/B 240f 주기)** (INBOX 2026-12-20 20:51 ②, 스펙 `docs/superpowers/specs/2026-12-20-stage121-130-ideas.md` 1절, T145a·b 방식, `sim40`). 그다음 T146 칸 준비 → Stage 121~125 → **Stage 125 마감 끝 `loop/STOP`**(INBOX 20:51 ⑤).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -245,7 +245,8 @@
 - [x] T143. 120 중간 QA 🔍 ([`docs/tasks/T143-qa.md`](tasks/T143-qa.md): 리플레이 1~120 + objects 모두 true · FlowRunner ok=true(120칸, 엔딩 = 120 뒤) · 곡선 단원 22·23 · difficulty 111~120 튀는 목록(91~110 한 줄로 줄임) · 사람 확인 목록 111~120 · BACKLOG 분류 · 선택 화면 단원 22·23 스크린샷, 게임 코드 변경 없음) — 2026-12-20
 - [x] T144. Stage 121~130 아이디어 문서 (만들지 않음, `docs/superpowers/specs/2026-12-20-stage121-130-ideas.md`: 단원 24 "길어진 번개"(121~125, 강화 블루 제트·초거대 제트·강화 TGF)·25 "크게 부푸는 하늘"(126~130, 거대 요정·거대 플레어 마그네타·자기꼬리 행성 + 129 강화 테서랙트·130 불안정 웜홀) · 강화판 여덟 수치 시작안·무효 → 원본 · 새 실패 사유 `FLARE` · 테서랙트 124(일반)·129(강화) · 기믹 하한 7·판단 4 기본(상한 뒤 밀기 안 셈)·지름길 = 방치 WIN 아닌 것만(RULES) · 지름길 여덟 + 방치 대안 · 피날레 125 번개 사다리(≈50·65와 다름)·130 꼬리 레일 + 바뀌는 출구(≈30과 다름) · PLAN 121~130 표 T145a~T148, 코드 변경 없음) — 2026-12-20
 - [x] T145a. 강화판 E — 강화 블루 제트·초거대 제트·강화 TGF 🔍 (`AbilityPlanet` BLUE/GIANT/TGF + `strong`: 블루 반폭 26·끝 × 0.9·가속 450, 초거대 반폭 32·끝 영향권 × 1.3·예고 30f, 강화 TGF 영역 + 135·잠김 120f(max로 합침), 능력 무효 = 원본, `sim38` eq fails 0(91,160 run), OBJ 10줄 엔진 = 시뮬, SVG 3 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷, 리플레이 1~120 + objects true, [`docs/tasks/T145a-strong-e.md`](tasks/T145a-strong-e.md)) — 2026-12-20
-- [ ] T145a~c. 121~130 새 강화판 E·F·G (INBOX 17:33 ③, PLAN 121~130 표) → **T145c 마감 끝 STOP**(④)
+- [x] T145b. 강화판 F — 거대 요정·거대 플레어 마그네타·자기꼬리 행성 🔍 (`AbilityPlanet` SPRITE/MAGNETAR/MAG + `strong`: 요정 반각 60°·열 × 2, 셋째 SGR 차례마다 거대 링(속도·반폭 × 2, 끝 영향권 × 1.6, 예고 90f, 실패 `FLARE` 13언어), 꼬리 물방울(R + 260, 끝 반폭 30, 회전 × 1.25), 능력 무효 = 원본, `sim39` eq fails 0(99,400 run), OBJ 10줄, C13 물방울, SVG 3 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷, 리플레이 1~120 + objects true, [`docs/tasks/T145b-strong-f.md`](tasks/T145b-strong-f.md)) — 2026-12-20
+- [ ] T145a~c. 121~130 새 강화판 E·F·G (INBOX 17:33 ③, PLAN 121~130 표) — E·F 완료, 남은 G(T145c). STOP 없음 → T146 → Stage 121~125 → **125 마감 끝 STOP**(INBOX 20:51)
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
 - [x] INBOX 내보내기 (2026-12-14 사람 결정: `export_presets.cfg` Windows Desktop(exe + pck → `build/windows/`, 테스트·도구·에디터 애드온 빼고 번역·OFL·음악 크레딧 넣음) · pck만 내보내 엔진 `--main-pack`으로 스모크(FlowRunner ok·13언어·음악·저장 경로 같음) · checks C18 · RELEASE 4절 빌드 단계 · **템플릿 미설치 = 사람 할 일** · `docs/tasks/INBOX-export.md`, 스크린샷 `docs/screenshots/INBOX-export-pck.png`) — 2026-12-14
@@ -256,13 +257,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-20 밤):** T145a 강화판 E **완료**. 강화 블루·초거대·강화 TGF = `AbilityPlanet` + `strong`(프리팹 `Planet_JetBlueStrong`·`Planet_JetSuper`·`Planet_TgfStrong`), 값 = `BodyClass` 강화판 E 표, 시뮬 `sim38`(JETf 13칸). [태스크 문서](tasks/T145a-strong-e.md).
-- **다음:** T145b 강화판 F — 거대 요정(반각 60°·열 × 2)·거대 플레어 마그네타(세 번째마다 거대 링, 예고 90f, 새 실패 `FLARE` 번역 키 13언어 + 결과 패널)·자기꼬리 행성(원 + 꼬리 물방울, 회전 × 1.25, C13 자기장 겹침이 물방울을 다루게). 스펙 1절 표. `sim39` = sim38 + F 셋, eq는 `t145a.py eq` 틀 복사(T145a OBJ 배치도 eq에 넣기).
-- **T145a에서 배운 것:** 새 SVG는 `reimport`로는 `.import`가 안 생김 → `write_text`로 써야 함(③-17). 엔진 카운터(jetf·locked)는 충돌로 끝나는 줄에서 시뮬보다 1 큼(충돌 프레임도 셈) — OBJ 기대값은 엔진 값 + 주석. `rrloop.sh`는 콘솔 Godot을 전부 죽이므로 그동안 다른 헤드리스 Godot(PNG 변환 등)을 돌리지 않는다.
-- **그 뒤:** T145c(강화 테서랙트·불안정 웜홀) → **T145c 마감 끝 `loop/STOP`**(내용 `human 2026-12-20 17:33: stop after 121-130 strong gimmicks (user schedule)`) + INBOX 17:33 처리됨으로. Stage 121 씬·T146 슬롯은 재개 뒤.
+- **이번(2026-12-20 밤):** T145b 강화판 F **완료**(구현 15d7434 + 이번 마감: 진열 스크린샷 2·리뷰·GIMMICKS·ASSETS·AssetPreview·리플레이 1~120). 거대 요정·거대 플레어·자기꼬리 = `AbilityPlanet` + `strong`(프리팹 `Planet_SpriteGiant`·`Planet_MagnetarFlare`·`Planet_Magtail`), 값 = `BodyClass` 강화판 F 표, 시뮬 `sim39`. [태스크 문서](tasks/T145b-strong-f.md).
+- **다음:** T145c 강화판 G — 강화 테서랙트(붉은 주황 블랙홀, 방 포인트 = 강화판 요소)·불안정 웜홀(출구 A/B 240f 주기). 스펙 1절 표. `sim40` = sim39 + G, eq는 `t145b.py eq` 틀 복사(T145a·b OBJ 배치도 eq에 넣기). 진열은 `_tmp/showcase_f.gd` 틀(`freeze` 프레임 고정).
+- **일정(INBOX 20:51, 17:33의 STOP을 대신함):** T145c 마감에서 STOP **안 함** → T146 칸 준비(슬롯·단원 24 이름·번역 키, PLAN 121~130 표) → T147a~e Stage 121~125(125 = 마무리 + 피날레) → **125 마감 바퀴 끝 `loop/STOP`**(내용 `human 2026-12-20 20:51: stop after Stage 125 (user schedule)`) + INBOX 17:33·20:51 처리됨으로.
+- **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`, frb_rep.svg v2) — 되돌리지 말 것.
+- **T145a·b에서 배운 것:** 새 SVG는 `write_text`로 써야 `.import`가 생김(③-17). 엔진 카운터는 충돌로 끝나는 줄에서 시뮬보다 1 큼 — OBJ 기대값은 엔진 값 + 주석. `rrloop.sh`는 콘솔 Godot을 전부 죽이므로 그동안 다른 헤드리스 Godot(PNG 변환 `_tmp/png56f.gd` 틀 등)을 돌리지 않는다. 새 `_tmp` 진열 씬은 첫 `project_run` 직후 화면이 검게 나옴 → 한 번 더 찍기. 거대 플레어 링 끝(영향권 × 1.6)은 C13 밖 — 126~128 배치 때 눈으로.
 - **119 교훈(초대질량 곁 통과):** 속력 상한이 있으면 원반(180) 안으로 들면 붙잡힘 — 빠져나가려면 상한 ≥ ~650. 새총 **앞**의 추진은 1f 띠 바늘, 추진은 새총 **뒤**에.
-- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(60개 약 12분, 백그라운드로), objects만 = `_tmp/rr_obj.tscn`. FlowRunner는 에디터 `project_run`(약 5분, 로그 `[FLOW] DONE ok=`), 사람 진행도 백업 → 되돌림.
-- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). T143 사람 확인 목록(❓ ① 아이템 방치 WIN, ❓ ② 아이콘). 119 BACKLOG. T144 스펙 단원 이름·129~130 배치(🅰)를 뒤집으려면 INBOX. T145a SVG 3 = ASSETS "사람 선택 대기(나중에)".
+- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(120개 약 25분, 백그라운드로), objects만 = `_tmp/rr_obj.tscn`. FlowRunner는 에디터 `project_run`(약 5분, 로그 `[FLOW] DONE ok=`), 사람 진행도 백업 → 되돌림.
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). T143 사람 확인 목록(❓ ① 아이템 방치 WIN, ❓ ② 아이콘). 119 BACKLOG. T144 스펙 단원 이름·129~130 배치(🅰)를 뒤집으려면 INBOX. T145a·b SVG 6 = ASSETS "사람 선택 대기(나중에)".
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표

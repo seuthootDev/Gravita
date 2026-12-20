@@ -64,6 +64,9 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_blue_strong.svg" id="t145a_blue"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_super.svg" id="t145a_super"]
 [ext_resource type="Texture2D" path="res://assets/svg/planets/jet_tgf_strong.svg" id="t145a_tgf"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/sprite_giant.svg" id="t145b_sprite"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/magnetar_flare.svg" id="t145b_flare"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/magtail.svg" id="t145b_magtail"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -379,3 +382,18 @@ texture = ExtResource("t145a_super")
 position = Vector2(1100, 630)
 scale = Vector2(0.22, 0.22)
 texture = ExtResource("t145a_tgf")
+
+[node name="sprite_giant" type="Sprite2D" parent="."]
+position = Vector2(560, 610)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t145b_sprite")
+
+[node name="magnetar_flare" type="Sprite2D" parent="."]
+position = Vector2(630, 610)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t145b_flare")
+
+[node name="magtail" type="Sprite2D" parent="."]
+position = Vector2(700, 610)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("t145b_magtail")
