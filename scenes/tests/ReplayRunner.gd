@@ -244,6 +244,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "magtail_catch", "scene": "T145b_Magtail.tscn", "expect": "FAIL(PLANET_COLLISION)", "frames": 165},
 	{"name": "magtail_ability_off", "scene": "T145b_Magtail.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 359},
 	{"name": "magtail_side", "scene": "T145b_Magtail.tscn", "props": {"Ship": {"position": Vector2(110, 250)}, "Planet": {"tail_dir_deg": 0.0}}, "expect": "WIN", "frames": 235},
+	# T145c 강화판 G(tools/stage_sim/t145c.py obj, sim40). 불안정 웜홀 = 중력원 없는 직선: 입구(400,324) → 출구 A(700,150) = Goal / B(700,500) = 맵 밖.
+	# 출발 0 = A 차례, 60 = B 차례, 능력 무효 = A 고정, 44·45 = 바뀌는 경계(엔진 frame = 시뮬 f + WSEL 0 — 경계가 시뮬과 같음; 결과 프레임은 다섯 줄 모두 시뮬 − 1, 갈래와 무관). 강화 테서랙트 = T126a 줄 + Room.strong(칠만 — 결과 같아야).
+	{"name": "unstable_a", "scene": "T145c_Unstable.tscn", "expect": "WIN", "frames": 132},
+	{"name": "unstable_b", "scene": "T145c_Unstable.tscn", "launch_frame": 60, "expect": "FAIL(MAP_OUT)", "frames": 304},
+	{"name": "unstable_ability_off", "scene": "T145c_Unstable.tscn", "launch_frame": 60, "items": {"In": "ability_off"}, "expect": "WIN", "frames": 192},
+	{"name": "unstable_edge_a", "scene": "T145c_Unstable.tscn", "launch_frame": 44, "expect": "WIN", "frames": 176},
+	{"name": "unstable_edge_b", "scene": "T145c_Unstable.tscn", "launch_frame": 45, "expect": "FAIL(MAP_OUT)", "frames": 289},
+	{"name": "tess_strong_answer", "scene": "T126a_Tess.tscn", "props": {"Room": {"strong": true}}, "expect": "WIN", "frames": 179, "point": 0},
+	{"name": "tess_strong_p1", "scene": "T126a_Tess.tscn", "props": {"Room": {"strong": true}}, "tess": {"launch_frame": 0, "thrust": [254, 264]}, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 1},
+	{"name": "tess_strong_force_p2", "scene": "T126a_Tess.tscn", "props": {"Room": {"strong": true}}, "force_point": 2, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 2},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).
 	# 봉인탄: 출발 0 = 탄에 맞아 60프레임 잠김(늦게 Goal), 100 = 탄이 먼저 지나감, 보호막 = 보호막이 대신 깨짐, 능력 무효 = 안 쏨. seals = StageBase.seal_hits.

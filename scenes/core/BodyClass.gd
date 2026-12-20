@@ -19,6 +19,11 @@ const SHIP_REACH_RADIUS := 18.0
 const REACH_LAYER := 4
 ## T126a 테서랙트 방 포인트 판정 반경(Goal과 같은 26, + Reach 18 = 44). 시뮬 sim32와 같은 값.
 const TESS_POINT_R := 26.0
+## T145c 강화 테서랙트: 주황 그림 전부에 곱하는 붉은 주황 색조(주황 (1, .66, .30) → (1, .42, .21)). 규칙은 원본 그대로.
+const TESS_STRONG_TINT := Color(1.0, 0.64, 0.70)
+## T145c 불안정 웜홀: 출구 A/B가 swap_period마다 swap_open씩 번갈아 열린다(입구 export 기본값).
+const WORM_SWAP_PERIOD := 240
+const WORM_SWAP_OPEN := 120
 
 # body: 충돌·시각 반경, radius: 영향권, strength, min_dist, color/width: 링
 const PLANET := {

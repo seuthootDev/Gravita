@@ -241,12 +241,16 @@ func _setup_tesseract() -> void:
 			# 웜홀 연결 점선(a_path)처럼 몸 없는 장식은 윤곽을 그리지 않는다(T127e).
 			if el.get("a_path") == null:
 				var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
+				if tess_room.strong:
+					o.modulate = BodyClass.TESS_STRONG_TINT  # T145c 강화 테서랙트
 				add_child(o)
 				_tess_outlines.append(o)
 		_tess_elements[p.index] = pairs
 	# 달의 그림자(사람 2026-12-17): 방 안 달을 주황 블랙홀 둘레에 같은 각도로 비춘다(그림만).
 	for h in get_tree().get_nodes_in_group("orange_hole"):
 		preload("res://scenes/objects/space_objects/MoonEcho.gd").attach(h, tess_room.rect(), self)
+		if tess_room.strong:
+			h.make_strong()
 	if GameState.replay_mode:
 		_tess_items = items
 		items = {}
@@ -367,6 +371,8 @@ func _start_main2(k: int) -> void:
 ## 오렌지 요소 외형: 원본 그림 + 주황 modulate + 빛 줄 격자 테(orange_veil). 물리는 원본 그대로.
 func _orangeify(el: Node2D) -> void:
 	el.modulate = Color(1.0, 0.72, 0.42)
+	if tess_room != null and tess_room.strong:
+		el.modulate *= BodyClass.TESS_STRONG_TINT  # T145c: 붉은 주황(중력장 링 meta 색은 나눠 둔 값이라 같이 붉어짐)
 	_orange_fields(el)
 	if el.get("a_path") != null:
 		return  # 웜홀 연결 점선(T127e): 색만

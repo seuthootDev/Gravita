@@ -16,11 +16,17 @@ const CELL := 72.0
 ## 방 진입 자리(로컬)·속도. 블랙홀에 들어간 자리·속도와 무관하게 늘 같다(스펙 2절).
 @export var entry_pos := Vector2(120, 324)
 @export var entry_vel := Vector2(160, 0)
+## T145c 강화 테서랙트: 붉은 주황 칠(블랙홀·윤곽·방·포인트·오렌지 요소). 규칙·판정은 원본 그대로.
+@export var strong := false
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	z_index = -2
+	if strong:
+		self_modulate = BodyClass.TESS_STRONG_TINT
+		for p in points():
+			(p as CanvasItem).self_modulate = BodyClass.TESS_STRONG_TINT
 
 
 func is_tesseract_room() -> bool:

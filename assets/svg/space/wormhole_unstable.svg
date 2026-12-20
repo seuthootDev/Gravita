@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- gravita: wormhole_unstable (T145c 불안정 웜홀 입구), 128x128, 원점=중심, 바깥 링 반경 R=56. 원본 wormhole 실루엣 + 청록·자홍 두 색 끊긴 이중 테. 회전·흔들리는 테두리는 코드 -->
+<defs>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF4FC"/><stop offset="0.5" stop-color="#B07CFF" stop-opacity="0.6"/><stop offset="1" stop-color="#B07CFF" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="64" cy="64" r="62" fill="#B07CFF" fill-opacity="0.1"/>
+<circle cx="64" cy="64" r="26" fill="url(#c)"/>
+<g fill="none" stroke-linecap="round">
+<circle cx="64" cy="64" r="56" stroke="#5CEBF2" stroke-width="5" stroke-dasharray="40 48"/>
+<circle cx="64" cy="64" r="56" stroke="#FF6BDB" stroke-width="5" stroke-dasharray="40 48" stroke-dashoffset="-44"/>
+<circle cx="64" cy="64" r="49" stroke="#FF6BDB" stroke-width="2" stroke-opacity="0.6" stroke-dasharray="14 20"/>
+<circle cx="64" cy="64" r="42" stroke="#5CEBF2" stroke-width="4" stroke-opacity="0.75" stroke-dasharray="30 36" stroke-dashoffset="20"/>
+<circle cx="64" cy="64" r="28" stroke="#E6D4FF" stroke-width="3" stroke-opacity="0.55" stroke-dasharray="20 24" stroke-dashoffset="10"/>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: blackhole_redorange (T145c 강화 테서랙트 입구 = 붉은 주황 블랙홀), 256x256, 원점=중심, 코어 반경 R=40. 원본 blackhole_orange 실루엣 + 바깥 원반 한 겹 더. 중력 링은 코드 -->
+<defs>
+<clipPath id="front"><rect x="0" y="128" width="256" height="128"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="70" fill="#FF5A2A" fill-opacity="0.08"/>
+<circle cx="128" cy="128" r="57" fill="#FF5A2A" fill-opacity="0.15"/>
+<circle cx="128" cy="128" r="46" fill="#FF7A3C" fill-opacity="0.26"/>
+<g transform="rotate(-18 128 128)">
+<ellipse cx="128" cy="128" rx="124" ry="38" fill="none" stroke="#C8281A" stroke-opacity="0.35" stroke-width="6"/>
+<ellipse cx="128" cy="128" rx="112" ry="32" fill="none" stroke="#FF4A1E" stroke-opacity="0.45" stroke-width="14"/>
+<ellipse cx="128" cy="128" rx="92" ry="25" fill="none" stroke="#FFB08A" stroke-opacity="0.8" stroke-width="4"/>
+</g>
+<circle cx="128" cy="128" r="40" fill="#000000" stroke="#FF5A2A" stroke-width="3.5"/>
+<circle cx="128" cy="128" r="33" fill="none" stroke="#FF9A6A" stroke-opacity="0.4" stroke-width="1.5"/>
+<circle cx="128" cy="128" r="26" fill="none" stroke="#FF5A2A" stroke-opacity="0.25" stroke-width="1"/>
+<g transform="rotate(-18 128 128)">
+<g clip-path="url(#front)">
+<ellipse cx="128" cy="128" rx="124" ry="38" fill="none" stroke="#C8281A" stroke-opacity="0.6" stroke-width="6"/>
+<ellipse cx="128" cy="128" rx="112" ry="32" fill="none" stroke="#FF4A1E" stroke-opacity="0.75" stroke-width="14"/>
+<ellipse cx="128" cy="128" rx="92" ry="25" fill="none" stroke="#FFD8C4" stroke-width="4"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="wh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="T145c_Unstable" type="Node2D"]
+script = ExtResource("1")
+display_name = "T145c 테스트 — 불안정 웜홀(출구 A/B 240f 주기)"
+fuel_seconds = 1.0
+world_bounds = Rect2(0, 0, 1152, 648)
+solution_thrust = PackedInt32Array()
+launch_frame = 0
+
+[node name="In" parent="." instance=ExtResource("wh")]
+position = Vector2(400, 324)
+partner_path = NodePath("../ExitA")
+unstable = true
+partner_b_path = NodePath("../ExitB")
+
+[node name="ExitA" parent="." instance=ExtResource("wh")]
+position = Vector2(700, 150)
+portal_tint = Color(0.36, 0.92, 0.95, 1)
+exit_only = true
+beat_source = NodePath("../In")
+
+[node name="ExitB" parent="." instance=ExtResource("wh")]
+position = Vector2(700, 500)
+portal_tint = Color(1, 0.42, 0.86, 1)
+exit_only = true
+beat_source = NodePath("../In")
+beat_slot = 1
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(110, 324)
+initial_velocity = Vector2(200, 0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(980, 150)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

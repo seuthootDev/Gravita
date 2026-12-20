@@ -32,6 +32,21 @@ func is_orange_hole() -> bool:
 	return true
 
 
+## T145c 강화 테서랙트: 붉은 주황 그림(규칙 그대로). StageBase._setup_tesseract가 TesseractRoom.strong일 때 부른다.
+func make_strong() -> void:
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if sp:
+		sp.texture = preload("res://assets/svg/space/blackhole_redorange.svg")
+	var viz := get_node_or_null("GravityViz")
+	if viz:
+		var c: Color = BodyClass.BLACK_HOLE["color"]
+		viz.set("dash_color", Color(TESS_FIELD * BodyClass.TESS_STRONG_TINT, c.a))
+		viz.queue_redraw()
+	var echo := get_node_or_null("MoonEcho") as CanvasItem
+	if echo:
+		echo.modulate = BodyClass.TESS_STRONG_TINT
+
+
 ## 코어에 닿았나: 우주선 중심 거리 < 코어 판정 반경(그림 반경 × HITBOX_SCALE). 시뮬 sim32와 같은 식(T126b).
 func core_hits(pos: Vector2) -> bool:
 	return not closed and pos.distance_to(global_position) < BodyClass.hitbox(body_radius)
