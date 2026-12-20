@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **T147a Stage 121 "빔이 실어 줄 만큼만"** — PLAN 121~130 표 T147a~e·스펙 `docs/superpowers/specs/2026-12-20-stage121-130-ideas.md` 3절(121 = 강화 블루 빔이 다음 행성 곁까지 실어 감). 121을 `STAGES`에 넣을 때 FlowRunner `_check_mid_unit_clear("stage120")` 한 줄 더하기. 그다음 T147b~e → **Stage 125 마감 끝 `loop/STOP`**(INBOX 20:51 ⑤).
+**다음 태스크:** **T147b Stage 122 "예고를 보기 전에"** — PLAN 121~130 표 T147b·스펙 `docs/superpowers/specs/2026-12-20-stage121-130-ideas.md` 3절 122행(초거대 제트 예고 30f, 원본 자이언트로 박자 익힘 → 중력건 · 행성 L · 캐링턴 · 혜성 · 밀리초 펄서). 그다음 T147c~e → **Stage 125 마감 끝 `loop/STOP`**(INBOX 20:51 ⑤).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -248,6 +248,7 @@
 - [x] T145b. 강화판 F — 거대 요정·거대 플레어 마그네타·자기꼬리 행성 🔍 (`AbilityPlanet` SPRITE/MAGNETAR/MAG + `strong`: 요정 반각 60°·열 × 2, 셋째 SGR 차례마다 거대 링(속도·반폭 × 2, 끝 영향권 × 1.6, 예고 90f, 실패 `FLARE` 13언어), 꼬리 물방울(R + 260, 끝 반폭 30, 회전 × 1.25), 능력 무효 = 원본, `sim39` eq fails 0(99,400 run), OBJ 10줄, C13 물방울, SVG 3 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 나란히 스크린샷, 리플레이 1~120 + objects true, [`docs/tasks/T145b-strong-f.md`](tasks/T145b-strong-f.md)) — 2026-12-20
 - [x] T145a~c. 121~130 새 강화판 E·F·G (INBOX 17:33 ③, PLAN 121~130 표) — E(T145a)·F(T145b)·G(T145c: 강화 테서랙트 `TesseractRoom.strong` 붉은 주황 칠·불안정 웜홀 출구 A/B 240f, `sim40` eq fails 0, OBJ 8줄, [`docs/tasks/T145c-strong-g.md`](tasks/T145c-strong-g.md)) — 2026-12-20. STOP 없음 → T146 → Stage 121~125 → **125 마감 끝 STOP**(INBOX 20:51)
 - [x] T146. 130칸 + 선택 화면 🔍 ([`docs/tasks/T146-units2425.md`](tasks/T146-units2425.md): `SLOT_COUNT` 130 · 단원 24 "길어진 번개"·25 "크게 부푸는 하늘"(별자리 번개 ⚡·부푸는 나선) · `S121~S130_NAME`·`UNIT24/25_NAME` 13언어 + 글꼴 서브셋 · 보상 stage120·125 = 무효 2·약화 1 · 엔딩 = 130 뒤 · FlowRunner 130칸·25페이지·stage115 단원 넘김 `DONE ok=true` · 리플레이 1~120 + objects true) — 2026-12-20
+- [x] T147a. Stage 121 — 빔이 실어 줄 만큼만 (흐름 틈 + 빙결탄을 피해 출발 → 덜 밀어 강화 블루 빔이 행성 M 곁까지 실어 감 → 정거장 급유 → 밀기 2 → 블루 빔 → 액체질소 서리 가장자리 Goal, 창 26.7%(포대 무효 40% = 지름길 아님), 별 = 늦게 짧게 + 탱크 끝까지, 기믹 7, 판단 4, robust 6f 미만 0, [`docs/stages/stage121.md`](stages/stage121.md)) — 2026-12-21
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
 - [x] INBOX 내보내기 (2026-12-14 사람 결정: `export_presets.cfg` Windows Desktop(exe + pck → `build/windows/`, 테스트·도구·에디터 애드온 빼고 번역·OFL·음악 크레딧 넣음) · pck만 내보내 엔진 `--main-pack`으로 스모크(FlowRunner ok·13언어·음악·저장 경로 같음) · checks C18 · RELEASE 4절 빌드 단계 · **템플릿 미설치 = 사람 할 일** · `docs/tasks/INBOX-export.md`, 스크린샷 `docs/screenshots/INBOX-export-pck.png`) — 2026-12-14
@@ -258,16 +259,16 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-20 23시):** INBOX 22:48 아인슈타인 링 **문서만** 처리(GIMMICKS 3절 줄·PLAN 6번·스펙 8절·사람 결정 대기에 자리 추천 131~140). 코드·일정 변경 없음 — 링 구현·배치는 STOP 뒤 사람이 정함, 131~140 아이디어 문서(T148 뒤)가 이 추천을 읽을 것.
-- **직전:** T146 칸 준비 완료 — 130칸·25페이지, 단원 24·25, `S121~S130_NAME` 13언어(ko = 스펙 제목, 스테이지 바퀴가 제목을 바꾸면 CSV 그 줄만), 보상 stage120·125 = 무효 2·약화 1, 엔딩 = 130 뒤. [태스크 문서](tasks/T146-units2425.md).
-- **다음:** T147a Stage 121(스펙 3절, 1600×756, RULES 101~ 창 ≤ 40%·지름길 = 방치 WIN 아닌 것만·기믹 하한 7·판단 4). `STAGES`에 넣고 칸 아이콘 정하고, FlowRunner에 `_check_mid_unit_clear("stage120")`.
+- **이번(2026-12-21):** T147a Stage 121 완료 — 리플레이 WIN·별·아이템, 방치 MAP_OUT, robust 0 below, 회귀 1~120 true, FlowRunner `DONE ok=true`(stage120 → 121 단원 넘김 줄 더함). [스테이지 문서](stages/stage121.md).
+- **다음:** T147b Stage 122(스펙 3절 122행, 1600×756, 기믹 7·판단 4·창 ≤ 40%·지름길 = 방치 WIN 아닌 것만). `STAGES`에 stage122, `robust.py` MAX_STAGE 122.
+- **121에서 배운 탐색법(긴 체인이면 이것부터):** 생성기는 ±3f에도 길이 갈라져 수확 0 → `t147a_opt.py`(해법 네 조작 ±8 연속 WIN 띠 최솟값을 배치·해법과 함께 담금질, 앞 후보 140 안 고정, 기믹 끔·아이템 방치 = 벌점)가 4~5분에 띠 1 → 12. 제약 없이 돌리면 정거장을 출발점 옆으로 옮기는 꼼수를 찾으니 닻(ANCHOR·AR)과 "정거장은 밀기 1 뒤"를 꼭 넣을 것.
+- **빙결탄은 30f 멈춤뿐** — 뒤에 박자 기믹이 없으면 창을 거의 안 바꿈. 흐름이 출발 직후(밀기로 못 피하는 곳)를 가로지르고 탄이 그 앞에서 맞혀야 걸림(`t147a_gate2`). 포대 무효는 1.5배 → 121 지름길 없음(시작안 여덟 중 일곱 남음, ≥ 5).
 - **일정(INBOX 20:51):** **Stage 125 마감 바퀴 끝 `loop/STOP`**(내용 `human 2026-12-20 20:51: stop after Stage 125 (user schedule)`) + INBOX 17:33·20:51 처리됨으로. 그 전에는 STOP 안 함.
-- **번역 CSV를 고치면:** `reimport`로는 `.translation`이 안 바뀜 → `touch strings.csv` 뒤 `_tmp`에 아무 파일 `write_text`(스캔) → `.translation` 13개 바뀌었는지 `git status`로 확인, 새 한중일 글자는 `python tools/fonts/subset.py`.
-- **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`, frb_rep.svg v2) — 되돌리지 말 것.
-- **129·130 배치 메모:** 거대 링 끝(영향권 × 1.6)은 C13 밖(126~128). 불안정 웜홀은 연결 점선 없이 A/B 글자·색으로 짝을 보여 줌 — 130 화면에서 읽히는지 볼 것, 무효는 지름길 금지(스펙).
-- **119 교훈(초대질량 곁 통과):** 속력 상한이 있으면 원반(180) 안으로 들면 붙잡힘 — 빠져나가려면 상한 ≥ ~650. 새총 **앞**의 추진은 1f 띠 바늘, 추진은 새총 **뒤**에.
-- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(120개 약 25분, 백그라운드로), objects만 = `_tmp/rr_obj.tscn`. FlowRunner는 에디터 `project_run`(약 5분, 로그 `[FLOW] DONE ok=`), 사람 진행도 백업 → 되돌림.
-- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). T143 사람 확인 목록(❓ ① 아이템 방치 WIN, ❓ ② 아이콘). 119 BACKLOG. T144 스펙 단원 이름·129~130 배치(🅰)를 뒤집으려면 INBOX. T145a~c SVG 8 = ASSETS "사람 선택 대기(나중에)".
+- **번역 CSV를 고치면:** `touch strings.csv` 뒤 `_tmp`에 아무 파일 `write_text`(스캔) → `.translation` 13개 바뀌었는지 확인, 새 한중일 글자는 `python tools/fonts/subset.py`.
+- **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`) — 되돌리지 말 것.
+- **129·130 배치 메모:** 거대 링 끝(영향권 × 1.6)은 C13 밖. 불안정 웜홀은 A/B 글자·색으로 짝을 보여 줌 — 130 화면에서 읽히는지 볼 것, 무효는 지름길 금지.
+- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`. **헤드리스 리플레이:** `_tmp/rrloop.sh first last`(120개 약 25분, 백그라운드로 — 그동안 다른 헤드리스 리플레이 금지: 같은 로그 파일·taskkill). FlowRunner는 에디터 `project_run`(약 5분, 로그 `[FLOW] DONE ok=`), 사람 진행도 백업 → 되돌림.
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). T143 사람 확인 목록. 119 BACKLOG. T145a~c SVG 8 = ASSETS "사람 선택 대기(나중에)". 아인슈타인 링 자리(사람 결정 대기).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T118a] 구조 보상 다시 정하기 — 사람이 나중에 정함(원래 생각 = 구출한 아군이 다음 스테이지에 직접 나와 돕기, 적 기믹은 클리어에 쓰이기도 해서 지금 보상 "레이저 셋째 발 막기·탄 효과 절반"은 바뀔 예정). 루프 추천 없음, 그때까지 코드 그대로 · 81~90은 구조 캡슐 선택으로만·보상에 기대는 설계 금지 — INBOX 2026-12-13, PLAN 9차 목표
@@ -285,6 +286,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T147a] Stage 121 **이긴 칸 94.5%가 정거장 없이 이김**(연료 판단은 기본 해법 쪽만, 111과 같은 모양) · **지름길 없음**(빙결탄 무효 창 1.5배, 소행성에 거는 아이템 없음) · 액체질소 → 얼음이면 좋은 승리 83.5% 남음(해법 자체는 짐, 새 승리 1.8배) — 130 뒤 품질 점검 때 볼 것
 - [T143] (보상 줄 115·120은 T146에서 더함) 선택 칸 아이콘 111 `jet_blue`·115 `sun`·117·120 `magnet`·초대질량 칸 = 검은 블랙홀(❓ ② 묶음)
 - [T142i] Stage 119 **밀기 1 꾹 WIN**(상한 680에 닿으면 더 밀어도 같음) + **밀기 2가 길을 거의 안 바꿈**(이긴 칸 72%가 밀기 2 없이) → 실제 판단 L·a1·N1 하한 셋 · **지름길 없음**(어느 아이템도 창을 안 넓힘, 스펙의 초대질량 약화 = 승리 0) · 블루 제트 빔 무효여도 승리 96%(행성 중력만 필요) · 별/WIN 0.40(기준 0.35, 별 띠 ≥ 6f 되는 자리 중 가장 낮음) · 아이템 방치 WIN 블루 제트 약화·중력 제거 1/360 · 준비 단계에 별·Goal이 성운에 가림 · 급유선(스펙) 없음 — 130 뒤 품질 점검 때 볼 것
 - [T142j] Stage 120 **아이템 방치 WIN**(720 L 중 반복 FRB 약화 12 · 자이언트 제트 약화 7 · 초대질량 능력 무효 20 — 원반 없으면 출발만으로 입구, 112와 같음) · 이긴 칸 약 85%가 밀기 2 없이도 이김(판단 ④ 약함) · 허리케인은 퍼즐 판단이 아닌 피날레 첫 구간 · 피날레 반복 FRB 뺌(보통 행성) · 피날레 소행성이 맨 위 캐링턴 원에 걸쳐 그려짐 — 130 뒤 품질 점검 때 볼 것

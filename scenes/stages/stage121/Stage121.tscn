@@ -120,8 +120,8 @@ drift_period = 14.0
 drift_phase = 13.5412
 
 [node name="TurretFreeze" parent="." instance=ExtResource("freeze")]
-position = Vector2(183.9, 357.4)
-aim_deg = 103.7
+position = Vector2(283.4, 429.9)
+aim_deg = 148.6
 reach = 293.9
 period_frames = 120
 phase_seconds = 0.791
