@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Asteroid.tscn" id="ast"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Freeze.tscn" id="freeze"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetBlueStrong.tscn" id="sjet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetBlue.tscn" id="jet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ln2.tscn" id="ln2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/ChargeStation.tscn" id="ch"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rocky"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage121" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage121"
+display_name = "S121_NAME"
+fuel_seconds = 0.63
+world_bounds = Rect2(0, 0, 1600, 756)
+max_speed = 500.0
+solution_thrust = PackedInt32Array(98, 122, 279, 297)
+launch_frame = 52
+star_solution_thrust = PackedInt32Array(164, 184, 280, 316)
+star_launch_frame = 52
+item_solution_thrust = PackedInt32Array(160, 184, 341, 359)
+item_launch_frame = 114
+item_solution_items = {
+"TurretFreeze": "ability_off"
+}
+
+[node name="Asteroid" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 0.5412
+
+[node name="Asteroid2" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 1.5412
+
+[node name="Asteroid3" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 2.5412
+
+[node name="Asteroid4" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 3.5412
+
+[node name="Asteroid5" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 4.5412
+
+[node name="Asteroid6" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 5.5412
+
+[node name="Asteroid7" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 6.5412
+
+[node name="Asteroid8" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 7.5412
+
+[node name="Asteroid9" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 8.5412
+
+[node name="Asteroid10" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 9.5412
+
+[node name="Asteroid11" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 10.5412
+
+[node name="Asteroid12" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 11.5412
+
+[node name="Asteroid13" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 12.5412
+
+[node name="Asteroid14" parent="." instance=ExtResource("ast")]
+position = Vector2(253.6, -24.0)
+drift_velocity = Vector2(-9.7, 58.1)
+drift_period = 14.0
+drift_phase = 13.5412
+
+[node name="TurretFreeze" parent="." instance=ExtResource("freeze")]
+position = Vector2(183.9, 357.4)
+aim_deg = 103.7
+reach = 293.9
+period_frames = 120
+phase_seconds = 0.791
+
+[node name="StrongJet" parent="." instance=ExtResource("sjet")]
+size_class = 0
+jet_dir_deg = -44.3
+position = Vector2(584.5, 664.0)
+
+[node name="GravityViz" type="Node2D" parent="StrongJet"]
+script = ExtResource("4")
+
+[node name="PlanetM" parent="." instance=ExtResource("rocky")]
+size_class = 1
+position = Vector2(770.3, 616.2)
+
+[node name="GravityViz" type="Node2D" parent="PlanetM"]
+script = ExtResource("4")
+
+[node name="ChargeStation" parent="." instance=ExtResource("ch")]
+position = Vector2(1006.7, 598.5)
+
+[node name="BlueJet" parent="." instance=ExtResource("jet")]
+size_class = 0
+jet_dir_deg = -1.4
+position = Vector2(1118.2, 351.9)
+
+[node name="GravityViz" type="Node2D" parent="BlueJet"]
+script = ExtResource("4")
+
+[node name="Ln2Planet" parent="." instance=ExtResource("ln2")]
+size_class = 1
+position = Vector2(1474.4, 224.3)
+
+[node name="GravityViz" type="Node2D" parent="Ln2Planet"]
+script = ExtResource("4")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(90.0, 504.4)
+initial_velocity = Vector2(168.28, 28.24)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1434.6, 137.4)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1380.0, 220.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
