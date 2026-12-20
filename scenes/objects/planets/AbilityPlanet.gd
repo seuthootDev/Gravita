@@ -478,6 +478,7 @@ func sim_tick(t: float) -> void:
 
 func _draw() -> void:
 	if not (ability_on or _keeps_ability()):
+		_mag_rings_hide()
 		return
 	var zr := zone_radius()
 	match ability:
@@ -628,15 +629,33 @@ func _draw_tgf(zr: float) -> void:
 ## 마그네타: 좁은 영역 = 옅은 흰-보라 원판 + 실선 링 + 몸체를 촘촘히 감는 흰 자기력선 호 세 겹(spin 방향으로 빠르게 흐름, 화살촉) /
 ## 예고 = 터지기 SGR_WARN_F 전부터 몸체 둘레가 흰-자홍으로 부풀어 오름 / 링 = 흰-자홍 반투명 원 두세 겹(판정 = 가운데 선 ± SGR_HALF_W).
 func _draw_magnetar(zr: float) -> void:
-	var f := roundi(_t * 60.0)
-	var k := sgr_age(f)
 	var rb := body_radius
 	var s := float(spin)
-	var csg: Color = C_SGR_S if f_strong() else C_SGR
 	var cm: Color = C_MGR_S if f_strong() else C_MGR
+	var span := zr - rb
+	var specs := []
+	for ring in 3:
+		specs.append([rb + span * (0.25 + 0.3 * ring), 6 + 2 * ring, 0.5 - 0.08 * ring, ring * 0.4, 2.6 - 0.6 * ring, cm,
+			10, 1.8, 0.8 - 0.15 * ring, 0.9 - 0.15 * ring, 5.0, 2.0, 3.5])
+	if not Engine.is_editor_hint() and is_inside_tree():
+		# 원판·회전 호 = 부모 뒤 자식(2026-12-20 성능), 부모는 그 위의 예고·링만
+		if _mgr_disc == null:
+			_mgr_disc = ZoneDisc.new()
+			_mgr_disc.name = "_MgrDisc"
+			_mgr_disc.show_behind_parent = true
+			add_child(_mgr_disc, false, Node.INTERNAL_MODE_FRONT)
+		var key := [zr, cm]
+		if key != _mgr_disc.key:
+			_mgr_disc.key = key
+			_mgr_disc.r = zr
+			_mgr_disc.col = cm
+			_mgr_disc.queue_redraw()
+		_mgr_disc.visible = true
+		_rings_update(specs, s, true)
+		_draw_magnetar_front(self)
+		return
 	draw_circle(Vector2.ZERO, zr, Color(cm, 0.05))
 	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(cm, 0.5), 2.0, true)
-	var span := zr - rb
 	for ring in 3:
 		var r := rb + span * (0.25 + 0.3 * ring)
 		var n := 6 + 2 * ring
@@ -652,41 +671,50 @@ func _draw_magnetar(zr: float) -> void:
 			var side := Vector2.RIGHT.rotated(tip_a)
 			draw_colored_polygon(PackedVector2Array([tip + fwd * 5.0, tip - fwd * 2.0 + side * 3.5, tip - fwd * 2.0 - side * 3.5]),
 				Color(cm, 0.9 - 0.15 * ring))
+	_draw_magnetar_front(self)
+
+
+## 마그네타 예고·거대 플레어·SGR 링(ci = 그릴 캔버스: 자기 자신 또는 앞 자식).
+func _draw_magnetar_front(ci: CanvasItem) -> void:
+	var f := roundi(_t * 60.0)
+	var k := sgr_age(f)
+	var rb := body_radius
+	var csg: Color = C_SGR_S if f_strong() else C_SGR
 	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.SGR_WARN_F
 	if k >= warn_k:
 		var u := float(k - warn_k) / BodyClass.SGR_WARN_F  # 0 → 1
-		draw_circle(Vector2.ZERO, rb + 4.0 + 10.0 * u, Color(csg, 0.12 + 0.3 * u))
-		draw_circle(Vector2.ZERO, rb + 2.0 + 4.0 * u, Color(C_SGR_HOT, 0.1 + 0.35 * u))
-		draw_arc(Vector2.ZERO, rb + 4.0 + 10.0 * u, 0.0, TAU, 64, Color(C_SGR_HOT, 0.5 + 0.45 * u), 2.0 + 1.5 * u, true)
+		ci.draw_circle(Vector2.ZERO, rb + 4.0 + 10.0 * u, Color(csg, 0.12 + 0.3 * u))
+		ci.draw_circle(Vector2.ZERO, rb + 2.0 + 4.0 * u, Color(C_SGR_HOT, 0.1 + 0.35 * u))
+		ci.draw_arc(Vector2.ZERO, rb + 4.0 + 10.0 * u, 0.0, TAU, 64, Color(C_SGR_HOT, 0.5 + 0.45 * u), 2.0 + 1.5 * u, true)
 	if f_strong():  # T145b 거대 플레어: 거대 링이 닿는 끝(옅은 흰 점선) + 예고(몸체가 부풀고 번쩍임) + 거대 링
-		_draw_flare(f, k, rb)
+		_draw_flare(f, k, rb, ci)
 		if flare_cycle(f):
 			return
 	var r := sgr_radius(k)
 	if r < gravity_radius:
 		var fade := 1.0 - (r - rb) / (gravity_radius - rb)  # 1 → 0
 		if k < 8:
-			draw_circle(Vector2.ZERO, rb + 12.0, Color(C_SGR_HOT, 0.45 * (1.0 - k / 8.0)))
+			ci.draw_circle(Vector2.ZERO, rb + 12.0, Color(C_SGR_HOT, 0.45 * (1.0 - k / 8.0)))
 		var w := BodyClass.SGR_HALF_W
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.18 + 0.12 * fade), w * 2.0, true)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.35 + 0.3 * fade), w, true)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
+		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.18 + 0.12 * fade), w * 2.0, true)
+		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.35 + 0.3 * fade), w, true)
+		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
 
 
 ## 거대 플레어 마그네타(T145b) 그림: 거대 링 끝 점선, 다음 차례가 거대 링이면 FLARE_WARN_F 프레임 전부터 부푸는 몸체 + 번쩍임,
 ## 거대 링 차례면 흰 굵은 링(반폭 FLARE_HALF_W). 프레임은 sim_time에서(그림만).
-func _draw_flare(f: int, k: int, rb: float) -> void:
+func _draw_flare(f: int, k: int, rb: float, ci: CanvasItem) -> void:
 	var reach := gravity_radius * BodyClass.FLARE_REACH
 	for i in 48:
 		var a0 := i * TAU / 48.0
-		draw_arc(Vector2.ZERO, reach, a0, a0 + TAU / 96.0, 4, Color(C_FLARE, 0.28), 1.5, true)
+		ci.draw_arc(Vector2.ZERO, reach, a0, a0 + TAU / 96.0, 4, Color(C_FLARE, 0.28), 1.5, true)
 	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.FLARE_WARN_F
 	if k >= warn_k and flare_cycle(f + BodyClass.SGR_PERIOD_F - k):
 		var u := float(k - warn_k) / BodyClass.FLARE_WARN_F  # 0 → 1
 		var blink := 0.5 + 0.5 * sin(u * 30.0)
-		draw_circle(Vector2.ZERO, rb + 6.0 + 18.0 * u, Color(C_SGR_S, 0.1 + 0.25 * u))
-		draw_circle(Vector2.ZERO, rb + 3.0 + 8.0 * u, Color(C_FLARE, (0.15 + 0.4 * u) * (0.6 + 0.4 * blink)))
-		draw_arc(Vector2.ZERO, rb + 6.0 + 18.0 * u, 0.0, TAU, 64, Color(C_FLARE, 0.5 + 0.45 * u), 2.5 + 2.5 * u, true)
+		ci.draw_circle(Vector2.ZERO, rb + 6.0 + 18.0 * u, Color(C_SGR_S, 0.1 + 0.25 * u))
+		ci.draw_circle(Vector2.ZERO, rb + 3.0 + 8.0 * u, Color(C_FLARE, (0.15 + 0.4 * u) * (0.6 + 0.4 * blink)))
+		ci.draw_arc(Vector2.ZERO, rb + 6.0 + 18.0 * u, 0.0, TAU, 64, Color(C_FLARE, 0.5 + 0.45 * u), 2.5 + 2.5 * u, true)
 	if not flare_cycle(f):
 		return
 	var r := flare_radius(k)
@@ -694,11 +722,11 @@ func _draw_flare(f: int, k: int, rb: float) -> void:
 		return
 	var fade := 1.0 - (r - rb) / (reach - rb)
 	if k < 8:
-		draw_circle(Vector2.ZERO, rb + 20.0, Color(C_FLARE, 0.6 * (1.0 - k / 8.0)))
+		ci.draw_circle(Vector2.ZERO, rb + 20.0, Color(C_FLARE, 0.6 * (1.0 - k / 8.0)))
 	var w := BodyClass.FLARE_HALF_W
-	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR_S, 0.2 + 0.15 * fade), w * 2.0, true)
-	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.35 + 0.35 * fade), w, true)
-	draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.7 + 0.3 * fade), 4.0, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR_S, 0.2 + 0.15 * fade), w * 2.0, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.35 + 0.35 * fade), w, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.7 + 0.3 * fade), 4.0, true)
 
 
 ## 전파 돌풍: 예고(터지기 FRB_WARN_F 프레임 전부터 몸체 둘레 호가 위에서 시계로 한 바퀴 차오르며 밝아짐) +
@@ -840,6 +868,8 @@ func _draw_mag(zr: float) -> void:
 	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(cmg, 0.55), 2.0, true)
 	var s := float(spin)
 	var span := zr - body_radius
+	if _mag_rings_update(zr, cmg, s, span):
+		return  # 호·화살촉은 회전하는 자식 MagRing이 그림(2026-12-20 성능)
 	for ring in 2:
 		var r := body_radius + span * (0.42 if ring == 0 else 0.78)
 		var n := 5 if ring == 0 else 7
@@ -856,6 +886,111 @@ func _draw_mag(zr: float) -> void:
 			var side := Vector2.RIGHT.rotated(tip_a)
 			draw_colored_polygon(PackedVector2Array([tip + fwd * 6.0, tip - fwd * 2.0 + side * 4.5, tip - fwd * 2.0 - side * 4.5]),
 				Color(cmg, 0.9))
+
+
+## 자기장 회전 호(2026-12-20 성능): 매 프레임 호·화살촉 수십 개를 다시 그리던 것을, 무늬(_t = 0 모양)를 자식 노드에
+## 한 번 그려 두고 rotation = spin·_t·speed로 돌린다 — 원래 각 a0 + spin·_t·speed와 같은 그림. 무늬 값이 바뀔 때만 다시 그림.
+## 내부 자식(INTERNAL_MODE_FRONT)이라 get_children()에 안 나오고 몸체 Sprite보다 먼저(아래) 그려진다. 에디터에선 만들지 않고 직접 그림.
+class MagRing extends Node2D:
+	var r := 0.0
+	var n := 0
+	var arc_len := 0.0
+	var phase := 0.0
+	var s := 1.0
+	var col := Color.WHITE
+	var seg := 12
+	var width := 2.0
+	var a_line := 0.75
+	var a_arrow := 0.9
+	var af := 6.0  # 화살촉 앞 길이
+	var ab := 2.0  # 화살촉 뒤 길이
+	var aw := 4.5  # 화살촉 반폭
+	var key := []
+
+	func _draw() -> void:
+		for i in n:
+			var a0 := i * TAU / n + phase
+			var a1 := a0 + arc_len
+			draw_arc(Vector2.ZERO, r, a0, a1, seg, Color(col, a_line), width, true)
+			# 화살촉: 호의 앞쪽 끝(spin 방향)에.
+			var tip_a := a1 if s > 0 else a0
+			var tip := Vector2.RIGHT.rotated(tip_a) * r
+			var fwd := Vector2.RIGHT.rotated(tip_a + s * PI / 2.0)
+			var side := Vector2.RIGHT.rotated(tip_a)
+			draw_colored_polygon(PackedVector2Array([tip + fwd * af, tip - fwd * ab + side * aw, tip - fwd * ab - side * aw]),
+				Color(col, a_arrow))
+
+
+## 마그네타 영역 원판 + 테두리(회전 호보다 아래).
+class ZoneDisc extends Node2D:
+	var r := 0.0
+	var col := Color.WHITE
+	var key := []
+
+	func _draw() -> void:
+		draw_circle(Vector2.ZERO, r, Color(col, 0.05))
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(col, 0.5), 2.0, true)
+
+
+var _mag_rings: Array[MagRing] = []
+
+
+## 회전 호 노드를 맞춘다. specs = 링마다 [r, n, arc_len, phase, speed, col, seg, width, a_line, a_arrow, af, ab, aw].
+## 만들 수 없으면(에디터·트리 밖) false → 원래대로 직접 그림.
+func _rings_update(specs: Array, s: float, behind := false) -> bool:
+	if Engine.is_editor_hint() or not is_inside_tree():
+		return false
+	while _mag_rings.size() < specs.size():
+		var m := MagRing.new()
+		m.name = "_MagRing%d" % _mag_rings.size()
+		m.show_behind_parent = behind
+		add_child(m, false, Node.INTERNAL_MODE_FRONT)
+		_mag_rings.append(m)
+	for i in specs.size():
+		var sp: Array = specs[i]
+		var m := _mag_rings[i]
+		var key := sp.duplicate()
+		key.append(s)
+		if key != m.key:
+			m.key = key
+			m.r = sp[0]
+			m.n = sp[1]
+			m.arc_len = sp[2]
+			m.phase = sp[3]
+			m.col = sp[5]
+			m.seg = sp[6]
+			m.width = sp[7]
+			m.a_line = sp[8]
+			m.a_arrow = sp[9]
+			m.af = sp[10]
+			m.ab = sp[11]
+			m.aw = sp[12]
+			m.s = s
+			m.queue_redraw()
+		m.rotation = s * _t * float(sp[4])
+		m.visible = true
+	return true
+
+
+## 자기장: 링 둘.
+func _mag_rings_update(zr: float, col: Color, s: float, span: float) -> bool:
+	var specs := []
+	for ring in 2:
+		specs.append([body_radius + span * (0.42 if ring == 0 else 0.78), 5 if ring == 0 else 7, 0.55 if ring == 0 else 0.42,
+			ring * 0.3, 0.9 if ring == 0 else 0.6, col, 12, 2.0, 0.75, 0.9, 6.0, 2.0, 4.5])
+	return _rings_update(specs, s)
+
+
+## 마그네타: 원판·테두리(_mgr_disc)와 회전 호를 부모 뒤(show_behind_parent)에 두고, 부모는 예고·거대 플레어·SGR 링만 그린다
+## → 원래 순서(원판 → 테두리 → 호 → 예고·링 → 몸체) 그대로.
+var _mgr_disc: ZoneDisc = null
+
+
+func _mag_rings_hide() -> void:
+	for m in _mag_rings:
+		m.visible = false
+	if _mgr_disc:
+		_mgr_disc.visible = false
 
 
 ## 자기꼬리(T145b): 물방울 꼬리 면(오로라 초록) + 테두리 + 꼬리 따라 흘러가는 오로라 가닥 + 원 바깥 끊긴 링 + 자기력선 한 겹 더.
