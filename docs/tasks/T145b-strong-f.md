@@ -35,6 +35,6 @@
 - **만든 것·바꾼 것:** 설계대로(커밋 15d7434). `BodyClass` 강화판 F 표, `AbilityPlanet`(`f_strong`·`sprite_half_deg`·`sprite_heat`·`flare_cycle`·`flare_hits`·`mag_turn_mult`·물방울 `in_zone`, 그림 셋), `StageBase`(요정 열 센 값·꼬리 회전·`FLARE`), 실패 키 `FAIL_FLARE` 13언어 + 글꼴 서브셋, 프리팹 3, SVG 3 + GIMMICKS PNG 3, `sim39.py`·`t145b.py`, 테스트 씬 3 + OBJ 10줄, `mag_overlap.py`(C13 물방울), `AssetPreview` 3.
 - **엔진 = 시뮬(OBJ 10줄, `ReplayRunner.OBJECT_TESTS` T145b 절):** sprite_giant_refuel HEAT 187(원본 해법 WIN) · sprite_giant_linger HEAT 62 · sprite_giant_ability_off WIN 281 · flare_hit FLARE 25 · flare_after(출발 120) WIN 270 · flare_shield / flare_ability_off WIN 150 · magtail_catch 충돌 165 · magtail_ability_off MAP_OUT 359 · magtail_side(꼬리 0°) WIN 235.
 - **sim39 = sim38:** `t145b.py eq` 99,400 run fails 0(T145a OBJ 배치 포함).
-- **리플레이 1~120 + objects:** 헤드리스(`_tmp/rrloop.sh 1 120`) 결과는 아래 줄.
-- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 (아래)
+- **리플레이 1~120 + objects:** 헤드리스(`_tmp/rrloop.sh 1 120`) 120줄 전부 `all_win=true … objects_ok=true`, false 0개.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬) · 회귀 ✓
 - **알려진 한계:** 거대 플레어 예고는 그림만(소리 없음, 충돌음은 실패 때만). 거대 링 끝(영향권 × 1.6)은 C13 겹침 검사 대상이 아님(초거대 기둥과 같음) — 126~128 배치 바퀴가 거대 링이 다른 행성·Goal을 덮는지 직접 볼 것.
