@@ -107,6 +107,9 @@ const C_SPRITE_HOT := Color(1.0, 0.62, 0.7)
 const C_WIND := Color(1.0, 0.86, 0.62)
 const C_FRB := Color(0.4, 1.0, 0.85)
 const C_FRB_REP := Color(0.55, 0.85, 1.0)  # T141b 반복 FRB 뒤 겹: 더 푸른 청록
+## 반복 FRB(능력 켜짐) 색: 짙은 에메랄드 + 뒤 겹 짙은 청록(2026-12-20 사람: 원본과 한눈에 구분). 무효면 원본 색.
+const C_FRB_STRONG := Color(0.0, 0.88, 0.5)
+const C_FRB_REP_STRONG := Color(0.0, 0.68, 0.72)
 const C_BLUE := Color(0.36, 0.66, 1.0)
 const C_BLUE_HOT := Color(0.78, 0.9, 1.0)
 const C_GIANT := Color(1.0, 0.3, 0.62)
@@ -687,24 +690,27 @@ func _draw_frb(zr: float) -> void:
 	var f := roundi(_t * 60.0)
 	var k := posmod(f + _frb_shift(), BodyClass.FRB_PERIOD_F)
 	var rb := body_radius
+	var reps := frb_reps()
+	var c0: Color = C_FRB_STRONG if reps > 1 else C_FRB
+	var c1: Color = C_FRB_REP_STRONG if reps > 1 else C_FRB_REP
+	var wline := 3.5 if reps > 1 else 2.5
 	# 늘 보이는 몸체 둘레 얇은 링(어떤 행성인지 알려 줌).
-	draw_arc(Vector2.ZERO, rb + 7.0, 0.0, TAU, 64, Color(C_FRB, 0.22), 2.0, true)
+	draw_arc(Vector2.ZERO, rb + 7.0, 0.0, TAU, 64, Color(c0, 0.35 if reps > 1 else 0.22), 2.0, true)
 	var warn_k := BodyClass.FRB_PERIOD_F - BodyClass.FRB_WARN_F
 	if k >= warn_k:
 		var u := float(k - warn_k) / BodyClass.FRB_WARN_F  # 0 → 1
 		var a0 := -PI / 2.0
-		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(C_FRB, 0.5 + 0.45 * u), 4.0, true)
-		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(C_FRB, 0.12 + 0.18 * u), 12.0, true)
-	var reps := frb_reps()
+		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(c0, 0.5 + 0.45 * u), 4.0, true)
+		draw_arc(Vector2.ZERO, rb + 7.0, a0, a0 + TAU * u, 64, Color(c0, 0.12 + 0.18 * u), 12.0, true)
 	if reps > 1:  # T141b 반복 FRB: 몸체 둘레 링을 겹 수만큼(늘 보임) — 원본 옆에서 "겹으로 터진다"를 알아보게
 		for i in range(1, reps):
-			draw_arc(Vector2.ZERO, rb + 7.0 + 5.0 * i, 0.0, TAU, 64, Color(C_FRB_REP, 0.3 - 0.06 * i), 1.5, true)
+			draw_arc(Vector2.ZERO, rb + 7.0 + 5.0 * i, 0.0, TAU, 64, Color(c1, 0.45 - 0.08 * i), 2.0, true)
 	for i in reps:
-		_draw_frb_wave(posmod(k - i * BodyClass.FRB_REPEAT_GAP, BodyClass.FRB_PERIOD_F), zr, C_FRB if i == 0 else C_FRB_REP)
+		_draw_frb_wave(posmod(k - i * BodyClass.FRB_REPEAT_GAP, BodyClass.FRB_PERIOD_F), zr, c0 if i == 0 else c1, wline)
 
 
 ## 파면 하나(나이 k): 링 + 뒤따르는 잔물결 둘, 영향권에 가까울수록 옅어짐. 터진 직후 몸체 번쩍임.
-func _draw_frb_wave(k: int, zr: float, c: Color) -> void:
+func _draw_frb_wave(k: int, zr: float, c: Color, wline := 2.5) -> void:
 	var rb := body_radius
 	var r := rb + k * BodyClass.FRB_STEP
 	if r < zr:
@@ -712,7 +718,7 @@ func _draw_frb_wave(k: int, zr: float, c: Color) -> void:
 		if k < 8:
 			draw_circle(Vector2.ZERO, rb + 10.0, Color(c, 0.25 * (1.0 - k / 8.0)))
 		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c, 0.16 * fade + 0.1), 10.0, true)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c, 0.4 * fade + 0.55), 2.5, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 96, Color(c, 0.4 * fade + 0.55), wline, true)
 		for j in 2:
 			var rr := r - 14.0 * (j + 1)
 			if rr > rb + 4.0:

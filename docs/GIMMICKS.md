@@ -77,7 +77,7 @@
 | 플라즈마 폭풍 | 플라즈마 허리케인 ✅ T141b 구현(1절) | 더 크고, 주변에 회전 영역 | 나선 팔이 더 많고 진한 분홍 | ![space_plasma_storm](gimmicks/space_plasma_storm.png) → ![space_plasma_hurricane](gimmicks/space_plasma_hurricane.png) |
 | 지자기 폭풍 | 캐링턴 폭풍 ✅ T141b 구현(1절, 코드 그림) | 방향이 더 자주 뒤집히고 회전도 셈 | 오로라가 붉은색까지 번짐 | ![space_geo_storm](gimmicks/space_geo_storm.png) → ![space_carrington](gimmicks/space_carrington.png) |
 | 바람 띠 · 금성 바람 | 태양풍 폭풍 ✅ T136b 구현(1절, 직선 띠만) | 가속이 2배 | 화살 점이 더 빽빽하고 빠름(금빛) + 긴 변 바깥 끊긴 줄 | ![planets_venus_wind](gimmicks/planets_venus_wind.png) → ![space_wind_solar](gimmicks/space_wind_solar.png) |
-| FRB | 반복 FRB ✅ T141b 구현(1절) | 파면이 2~3겹 연달아 퍼짐 | 동심원이 겹겹이 | ![planets_frb_planet](gimmicks/planets_frb_planet.png) → ![planets_frb_rep](gimmicks/planets_frb_rep.png) |
+| FRB | 반복 FRB ✅ T141b 구현(1절) | 파면이 2~3겹 연달아 퍼짐 | 동심원이 겹겹이 · 짙은 에메랄드 몸체·파면 + 짙은 청록 뒤 겹(2026-12-20 사람: 원본 아쿠아마린과 한눈에 구분, 무효면 원본 색) | ![planets_frb_planet](gimmicks/planets_frb_planet.png) → ![planets_frb_rep](gimmicks/planets_frb_rep.png) |
 | 붉은 요정 | 거대 요정 | 급유 영역이 넓지만 열도 더 쌓임 | 번개 가닥이 더 많음 | ![planets_sprite](gimmicks/planets_sprite.png) → (아직) |
 | 블루 제트 | 강화 블루 제트 ✅ T145a 구현(1절) | 빔이 길고 가속이 셈 | 빔이 더 굵고 흼 | ![planets_jet_blue](gimmicks/planets_jet_blue.png) → ![planets_jet_blue_strong](gimmicks/planets_jet_blue_strong.png) |
 | 자이언트 제트 | 초거대 제트 ✅ T145a 구현(1절) | 빔이 굵고 길며 예고가 짧음 | 기둥 두 겹 | ![planets_jet_giant](gimmicks/planets_jet_giant.png) → ![planets_jet_super](gimmicks/planets_jet_super.png) |
