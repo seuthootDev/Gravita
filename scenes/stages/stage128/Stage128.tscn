@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetBlue.tscn" id="jet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magtail.tscn" id="tail"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnet.tscn" id="mag"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Gas.tscn" id="gas"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlueGiant.tscn" id="giant"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Ally_Tanker.tscn" id="tanker"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GravLens.tscn" id="lens"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Rescue_Capsule.tscn" id="cap"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage128" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage128"
+display_name = "S128_NAME"
+fuel_seconds = 0.58
+world_bounds = Rect2(0, 0, 1680, 756)
+max_speed = 355.0
+solution_thrust = PackedInt32Array(251, 286, 380, 386)
+launch_frame = 150
+star_solution_thrust = PackedInt32Array(218, 231, 278, 314)
+star_launch_frame = 132
+item_solution_thrust = PackedInt32Array(367, 371, 386, 423)
+item_launch_frame = 264
+item_solution_items = {
+"PlanetM": "gravity_down"
+}
+
+[node name="JetBlue" parent="." instance=ExtResource("jet")]
+position = Vector2(257.6, 502.1)
+size_class = 0
+jet_dir_deg = 90.2
+
+[node name="GravityViz" type="Node2D" parent="JetBlue"]
+script = ExtResource("4")
+
+[node name="Magtail" parent="." instance=ExtResource("tail")]
+position = Vector2(829.5, 526.2)
+size_class = 0
+spin = 1
+tail_dir_deg = 232.9
+
+[node name="GravityViz" type="Node2D" parent="Magtail"]
+script = ExtResource("4")
+
+[node name="MagnetPlanet" parent="." instance=ExtResource("mag")]
+position = Vector2(1407.2, 136.8)
+size_class = 0
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="MagnetPlanet"]
+script = ExtResource("4")
+
+[node name="PlanetM" parent="." instance=ExtResource("gas")]
+position = Vector2(1411.0, 348.1)
+size_class = 1
+
+[node name="GravityViz" type="Node2D" parent="PlanetM"]
+script = ExtResource("4")
+
+[node name="BlueGiant" parent="." instance=ExtResource("giant")]
+position = Vector2(1179.6, 550.5)
+flare_period_seconds = 2.5
+flare_on_seconds = 0.73
+phase_seconds = 3.45
+
+[node name="Tanker" parent="." instance=ExtResource("tanker")]
+position = Vector2(1023.1, 282.2)
+aim_deg = 180.7
+reach = 434.0
+period_frames = 300
+phase_seconds = 2.46
+
+[node name="Lens" parent="." instance=ExtResource("lens")]
+position = Vector2(540.0, 372.0)
+rotation = -0.75
+radii = Vector2(78.0, 52.0)
+shift = Vector2(-20.0, -22.0)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(110.9, 550.1)
+initial_velocity = Vector2(194.8, 77.9)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1565.8, 184.0)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1486.0, 164.0)
+
+[node name="Capsule" parent="." instance=ExtResource("cap")]
+position = Vector2(653.0, 311.5)
+drift_deg = -106.0
+drift_len = 57.0
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

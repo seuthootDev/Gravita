@@ -4,10 +4,10 @@
 #  출력 = 자리·표류·구조 해법·띠. free = 구조 WIN 중 캡슐이 없어도 같은 입력이 WIN인 비율(낮을수록 밀기를 고쳐야 함).
 import sys, json, time, numpy as np, sim40, tg_lay as T, t128c_lay as Y88
 s, seed, secs = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]); r = np.random.default_rng(seed); t0 = time.time()
-CLEAR = 25.0; TOP = 14 if len(sys.argv) < 5 else int(sys.argv[4]); D = np.arange(-8, 9); l0 = T.lay(s); TWO = s in (112, 121)
+CLEAR = 25.0; TOP = 14 if len(sys.argv) < 5 else int(sys.argv[4]); D = np.arange(-8, 9); l0 = T.lay(s); TWO = s in (112, 121, 128)
 # 탐색 범위: L, 밀기 1 시작(출발 뒤)·길이, 밀기 2 시작(1 끝 뒤)·길이
 RNG = {88: ((60, 281, 10), (0, 90), (8, 54)), 96: ((0, 240, 10), (100, 230), (8, 83)), 103: ((0, 180, 8), (20, 170), (8, 37)),
-       112: ((0, 180, 8), (10, 90), (6, 34), (0, 70), (4, 34)), 121: ((0, 240, 10), (0, 140), (8, 38), (60, 260), (4, 40))}[s]
+       112: ((0, 180, 8), (10, 90), (6, 34), (0, 70), (4, 34)), 121: ((0, 240, 10), (0, 140), (8, 38), (60, 260), (4, 40)), 128: ((97, 125, 3), (55, 150), (4, 36), (1, 130), (3, 38))}[s]
 def go(l, P, **kw):  # P (m,5) L A1 N1 G N2(길이·간격) → L마다 묶어
     P = np.asarray(P); L = P[:, 0]; A = L + P[:, 1]; B = A + P[:, 2]; A2 = B + P[:, 3]; B2 = A2 + P[:, 4]; o = {k: np.zeros(len(P), t) for k, t in (('res', int), ('resc', bool), ('tow_f', int), ('fr', int), ('got', bool), ('fuel', float))}
     for v in np.unique(L):
@@ -28,19 +28,19 @@ for nm, (L, t) in T.SOL[s].items():
 if s == 88:
     for d in D: keep.append(traces(dict(Y88.main1(), star=None), [Y88.TESS_L + d, 0, 0, 0, 0]))
 K = np.vstack([np.c_[tr, L + np.arange(len(tr))] for L, tr in keep])
-Ls = np.arange(*RNG[0]); per = 700 if TWO else 400
+Ls = np.arange(*RNG[0]); per = 5000 if s == 128 else 700 if TWO else 400
 P = np.vstack([np.c_[np.full(per, v), *[r.integers(a, b, per) for a, b in RNG[1:]], *([np.zeros(per, int)]*(0 if TWO else 2))] for v in Ls])
 o0 = go(l0, P); W0 = o0['res'] == 1; wi = np.flatnonzero(W0); print('win0', int(W0.sum()), '/', len(P), 'sec', round(time.time()-t0, 1), flush=True)
 wb = l0['wb']; solid = [(p['p'], (45, 65, 140)[p['cls']]) for p in l0.get('planets', [])] + [(h, 70) for h in l0.get('bh', [])] + [(h['p'], 110) for h in l0.get('smbh', [])] + \
-    [(w['p'], 55) for w in l0.get('worm', [])] + [(x['p'], 50) for k in ('turret', 'refl', 'pulsar') for x in l0.get(k, [])] + [(c, 50) for c in l0.get('charger', [])] + [(l0["G"], 65), (l0["star"], 45), (l0['ship'], 45)]
+    [(w['p'], 55) for w in l0.get('worm', [])] + [(x['p'], 50) for k in ('turret', 'refl', 'pulsar') for x in l0.get(k, [])] + [(c, 50) for c in l0.get('charger', [])] + [(q['p'], 230) for q in l0.get('sun', [])] + [(l0["G"], 65), (l0["star"], 45), (l0['ship'], 45)]
 if s == 88: solid += [((227.8, 285.0), 72), (Y88.OH, 70), (Y88.REFL['p'], 60), (Y88.PS['p'], 60)]
 trc = {}; found = []; tried = 0; rej = [0, 0, 0, 0]; near = []
 while time.time() - t0 < secs:
-    i = int(r.choice(wi)); c = P[i]
+    i = int(r.choice(wi if s != 128 else wi[P[wi, 0] <= 110])); c = P[i]
     if i not in trc: trc[i] = traces(l0, c)
     L, tr = trc[i]; end = c[1] + c[2] + (c[3] + c[4] if TWO else 0); f = int(r.integers(2, max(4, min(end - 4, len(tr) - 1))))
     ang = float(np.round(r.uniform(-180, 180), 1)); u = np.array([np.cos(np.radians(ang)), np.sin(np.radians(ang))]); fr = L + f
-    p = np.round(tr[f] + r.uniform(-21, 21, 2) - u*12.0*fr/60, 1); ln = float(np.ceil((12.0*fr/60 + r.uniform(25, 90))/10)*10)
+    p = np.round(tr[f] + r.uniform(-21, 21, 2) - u*12.0*fr/60, 1); ln = float(np.ceil(12.0*fr/60 + r.uniform(.5, 4))) if s == 128 else float(np.ceil((12.0*fr/60 + r.uniform(25, 90))/10)*10)  # 128: 서둘러 떠나야 잡히게(저장 해법이 지날 때는 이미 사라짐)
     seg = p + u*np.linspace(0, ln, 13)[:, None]
     if not ((seg[:, 0] > 45) & (seg[:, 0] < wb[2]-45) & (seg[:, 1] > 60) & (seg[:, 1] < wb[3]-60)).all(): rej[0] += 1; continue
     if any(np.hypot(seg[:, 0]-q[0], seg[:, 1]-q[1]).min() < d for q, d in solid): rej[1] += 1; continue
