@@ -1,9 +1,9 @@
-"""난이도 곡선 그림: docs/stages/difficulty.md 표 → docs/stages/difficulty-curve.svg (+ PNG, cairosvg 있으면).
+"""난이도 곡선 그림: docs/stages/difficulty-1-60.md(1~60) + difficulty.md(61~) 표 → docs/stages/difficulty-curve.svg (+ PNG, cairosvg 있으면).
 사용: python tools/difficulty/curve.py   (저장소 루트에서). 표에 행을 더하면 x축이 늘어난다.
 칸 읽기: 출발 창 L·시작 창 A = 셀의 첫 정수(첫 값이 a~b면 폭, A1·A2 이름은 건너뜀, 없으면 없음), 연료 = '기본/별', 판단 = 정수, 기믹 = '수:' 앞 정수,
 지름길에 '방치 WIN'이 있으면 ◆, 맵 칸에 🎆 = 피날레, 맵이 1152×648보다 크면 큰 맵, 연료 칸에 ¹·² = 급유 스테이지."""
 import re
-rows=[l for l in open('docs/stages/difficulty.md',encoding='utf-8') if re.match(r'^\| \d+ \|',l)]
+rows=[l for f in ('docs/stages/difficulty-1-60.md','docs/stages/difficulty.md') for l in open(f,encoding='utf-8') if re.match(r'^\| \d+ \|',l)]
 def num(c):
     # T117: 'A1 6~10 · A2 = …'처럼 판단 이름(A1·A2·N1)이 앞에 오면 건너뛰고, 첫 값이 'a~b'면 폭 b-a+1로 읽는다.
     if c.strip().startswith('없음'): return None

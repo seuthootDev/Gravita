@@ -159,14 +159,16 @@ else pass "magnetar and lava/LN2 zones clear of same-kind zones"; fi
 # C14 — (T129) a stage whose scene has a FinaleZone carries 🎆 in the map column of docs/stages/difficulty.md, and 🎆
 # appears in no other column. why: curve.py reads the finale ▼ only from the map column; 75·80 (T121) and 90 (T129)
 # lost their ▼ — the second time a finale mark was in the wrong place or missing.
+# The table is split in two files (1~60, 61~; 2026-12-21): rows must run 1..N once each, or curve.py loses a stage.
 fin=$(python - <<'PY'
 import re,glob,os
-rows={}
-for l in open('docs/stages/difficulty.md',encoding='utf-8'):
-    if re.match(r'^\| \d+ \|',l):
-        c=[x.strip() for x in l.strip().strip('|').split('|')]
-        rows[int(c[0])]=c
-bad=[]
+rows={}; ns=[]
+for f in ('docs/stages/difficulty-1-60.md','docs/stages/difficulty.md'):
+    for l in open(f,encoding='utf-8'):
+        if re.match(r'^\| \d+ \|',l):
+            c=[x.strip() for x in l.strip().strip('|').split('|')]
+            rows[int(c[0])]=c; ns.append(int(c[0]))
+bad=[f'{n}:{ns.count(n)}-rows' for n in range(1,max(ns)+1) if ns.count(n)!=1]
 for n,c in rows.items():
     sc=f'scenes/stages/stage{n}/Stage{n}.tscn'
     has=os.path.exists(sc) and 'FinaleZone' in open(sc,encoding='utf-8').read()
@@ -176,8 +178,8 @@ print(' '.join(bad))
 PY
 )
 if [ -n "$fin" ]; then
-  bad "difficulty.md finale mark: $fin" "put 🎆 in the map column of every stage with a FinaleZone, nowhere else"
-else pass "difficulty.md finale marks in map column"; fi
+  bad "difficulty table: $fin" "one row per stage across difficulty-1-60.md + difficulty.md; 🎆 in the map column of every FinaleZone stage, nowhere else"
+else pass "difficulty rows 1..N once each, finale marks in map column"; fi
 
 # C15/C16 — (2026-12-14 INBOX, human decision: default language = English + ~10-language setting) new screen text goes
 # through Godot translation from the start so it never has to be rewritten: key in `assets/i18n/strings.csv` (English =
