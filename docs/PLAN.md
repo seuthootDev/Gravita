@@ -981,7 +981,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | 태스크 | 내용 |
 |---|---|
 | T149 | **완료(2026-12-22)** Stage 131~140 아이디어 문서 (만들지 않음) |
-| T150 | 140칸 + 선택 화면 🔍 (T146 방식: `SLOT_COUNT` 140, 단원 26·27 이름·`S131~S140_NAME` 번역 키 13언어 + 글꼴, `UNIT_SHAPES`, `UNIT_REWARDS` stage130·135 = 무효 2·약화 1, 엔딩 = 140 뒤, 리플레이 1~130, FlowRunner) |
+| T150 | **완료(2026-12-22)** 140칸 + 선택 화면 🔍 ([`docs/tasks/T150-units2627.md`](tasks/T150-units2627.md), T146 방식: `SLOT_COUNT` 140, 단원 26·27 이름·`S131~S140_NAME` 번역 키 13언어 + 글꼴, `UNIT_SHAPES`, `UNIT_REWARDS` stage130·135 = 무효 2·약화 1, 엔딩 = 140 뒤, 리플레이 1~130, FlowRunner) |
 | T151a | 강화판 H 🔍 — 연사 포대·역중력건·극저온탄(스펙 1절 시작안, `sim41` eq fails 0, 능력 무효 = 원본 수준, SVG 추천안 → ASSETS 대기, GIMMICKS 1·3절 그림 + 원본과 나란히 스크린샷) |
 | T151b | 강화판 I 🔍 — 확산 봉인탄·강화 설치탄·아인슈타인 링(같은 방식, `sim42`, 링은 보기만 — 물리·판정 실제 자리) |
 | T152a~e | Stage 131 세 발을 다 세고 · 132 밀어낼 때 스친다 · 133 얼어서 기다린다 · 134 뒤집힌 동안 방으로(테서랙트) · 135 멈췄다가 튕겨 나간다(마무리 + 피날레) |
