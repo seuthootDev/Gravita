@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
-<!-- gravita: creatures/moth, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 분홍 팔랑이 — 무늬 있는 날개 넷과 깃털 더듬이. 표 = scenes/core/Rescues.gd -->
-<defs><radialGradient id="b" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFE4F3"/><stop offset="0.6" stop-color="#FF8FCB"/><stop offset="1" stop-color="#C04A92"/></radialGradient></defs>
-<path d="M44 42 C30 12 4 14 5 34 C6 50 26 54 44 50 Z M52 42 C66 12 92 14 91 34 C90 50 70 54 52 50 Z" fill="#FFC0E2" stroke="#FFE8F5" stroke-width="2"/>
-<path d="M44 52 C22 52 10 66 18 78 C26 88 42 76 46 60 Z M52 52 C74 52 86 66 78 78 C70 88 54 76 50 60 Z" fill="#E77CC0" stroke="#FFE8F5" stroke-width="2"/>
-<circle cx="21" cy="33" r="7" fill="#7A3FA8"/><circle cx="75" cy="33" r="7" fill="#7A3FA8"/><circle cx="21" cy="33" r="3" fill="#FFE36B"/><circle cx="75" cy="33" r="3" fill="#FFE36B"/>
-<path d="M42 22 Q38 10 28 7 M54 22 Q58 10 68 7" stroke="#FFE4F3" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-<ellipse cx="48" cy="66" rx="12" ry="23" fill="url(#b)" stroke="#FFE4F3" stroke-width="2"/><path d="M38 68 L58 68 M39 77 L57 77" stroke="#C04A92" stroke-width="3"/>
-<circle cx="48" cy="37" r="17" fill="url(#b)" stroke="#FFE4F3" stroke-width="2"/>
-<circle cx="41" cy="36" r="6.5" fill="#FFFFFF"/><circle cx="41.8" cy="36.6" r="3.8" fill="#0B1020"/><circle cx="40.2" cy="34.7" r="1.3" fill="#FFFFFF"/>
-<circle cx="55" cy="36" r="6.5" fill="#FFFFFF"/><circle cx="55.8" cy="36.6" r="3.8" fill="#0B1020"/><circle cx="54.2" cy="34.7" r="1.3" fill="#FFFFFF"/>
-<path d="M44 45 Q48 49.8 52 45" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<!-- gravita: creatures/moth, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 빛장막 — 굽은 뼈대에 늘어진 막, 주름 속 높이 다른 눈 둘. 표 = scenes/core/Rescues.gd -->
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4FFC9" stop-opacity="0.95"/><stop offset="0.4" stop-color="#35B98E" stop-opacity="0.8"/><stop offset="0.75" stop-color="#8A3FB0" stop-opacity="0.75"/><stop offset="1" stop-color="#F070D0" stop-opacity="0.6"/></linearGradient></defs>
+<path d="M9 20 C28 2 62 2 89 12 C86 30 91 42 84 58 C80 52 76 52 73 60 C71 68 72 74 66 80 C62 68 57 62 52 68 C46 74 48 84 40 88 C39 76 34 70 28 76 C22 82 22 90 13 94 C18 70 5 48 9 20 Z" fill="url(#b)"/>
+<path d="M9 20 C5 48 18 70 13 94 M89 12 C86 30 91 42 84 58" fill="none" stroke="#E0B8FF" stroke-width="1.8" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 13 C22 36 32 52 28 74 M42 8 C40 32 52 48 51 66 M60 7 C60 28 72 40 73 58 M75 9 C75 26 82 38 80 52" fill="none" stroke="#DFFFE8" stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 22 C28 2 62 1 91 12" fill="none" stroke="#F2FFF4" stroke-width="3.4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="13" cy="94" r="2" fill="#FFD0F4"/><circle cx="40" cy="88" r="1.8" fill="#FFD0F4"/><circle cx="66" cy="80" r="1.7" fill="#FFD0F4"/>
+<g transform="translate(36 36) rotate(74)"><ellipse rx="14.4" ry="6.5" fill="#FFF3A8" fill-opacity="0.22"/><path d="M-9 0 Q0 -6.8 9 0 Q0 6.8 -9 0 Z" fill="#FFF3A8"/><ellipse rx="4.5" ry="1.5" fill="#FFFFFF"/></g>
+<g transform="translate(66 28) rotate(82)"><ellipse rx="9.6" ry="4.8" fill="#FFF3A8" fill-opacity="0.22"/><path d="M-6 0 Q0 -5 6 0 Q0 5 -6 0 Z" fill="#FFF3A8"/><ellipse rx="3" ry="1.1" fill="#FFFFFF"/></g>
 </svg>

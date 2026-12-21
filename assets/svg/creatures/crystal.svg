@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
-<!-- gravita: creatures/crystal, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 얼음빛 결정 — 각진 몸과 세모로 놓인 눈 셋. 표 = scenes/core/Rescues.gd -->
-<path d="M48 4 L82 27 L82 66 L48 92 L14 66 L14 27 Z" fill="#8FBDF2" stroke="#F2FAFF" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M48 4 L82 27 L48 38 L14 27 Z" fill="#E4F4FF"/><path d="M14 27 L48 38 L48 92 L14 66 Z" fill="#B4D8FF"/><path d="M82 27 L48 38 L48 92 L82 66 Z" fill="#6E9FE0"/>
-<path d="M48 4 L48 38 M14 27 L48 38 L82 27 M48 38 L48 92" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.6"/>
-<circle cx="48" cy="28" r="8" fill="#FFFFFF"/><circle cx="49.0" cy="28.8" r="4.6" fill="#0B1020"/><circle cx="47.0" cy="26.4" r="1.6" fill="#FFFFFF"/>
-<circle cx="31" cy="53" r="8.5" fill="#FFFFFF"/><circle cx="32.0" cy="53.9" r="4.9" fill="#0B1020"/><circle cx="30.0" cy="51.3" r="1.7" fill="#FFFFFF"/>
-<circle cx="65" cy="53" r="8.5" fill="#FFFFFF"/><circle cx="66.0" cy="53.9" r="4.9" fill="#0B1020"/><circle cx="64.0" cy="51.3" r="1.7" fill="#FFFFFF"/>
-<path d="M42 69 Q48 75.0 54 69" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<!-- gravita: creatures/crystal, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 흩조각 — 핵 둘레에 떨어져 떠 있는 결정 조각 일곱. 표 = scenes/core/Rescues.gd -->
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.5" stop-color="#A9C8F2" stop-opacity="0.85"/><stop offset="1" stop-color="#4E63B8" stop-opacity="0.8"/></linearGradient></defs>
+<path d="M48 48 L50 26 M48 48 L66 34 M48 48 L68 54 M48 48 L56 70 M48 48 L38 70 M48 48 L26 57 M48 48 L28 38" fill="none" stroke="#C9DCFF" stroke-width="1.3" stroke-opacity="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 3 L58 12 L53 33 L42 28 Z" fill="url(#b)" stroke="#F4FAFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M66 18 L87 14 L80 33 L62 37 Z" fill="url(#b)" stroke="#F4FAFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M68 47 L93 52 L74 64 L63 57 Z" fill="url(#b)" stroke="#F4FAFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M58 65 L70 78 L60 94 L50 72 Z" fill="url(#b)" stroke="#F4FAFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M41 66 L43 82 L27 88 L31 70 Z" fill="url(#b)" stroke="#F4FAFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M29 50 L33 60 L10 72 L3 59 Z" fill="url(#b)" stroke="#F4FAFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M34 32 L30 43 L8 37 L18 22 Z" fill="url(#b)" stroke="#F4FAFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M46 3 L49 30 M87 14 L64 35 M93 52 L66 56 M60 94 L57 70 M27 88 L38 70 M3 59 L30 54 M18 22 L31 38" fill="none" stroke="#3F55A6" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="48" cy="48" r="18.9" fill="#C6A8FF" fill-opacity="0.14"/><circle cx="48" cy="48" r="13.5" fill="#C6A8FF" fill-opacity="0.26"/>
+<path d="M48 37 L58 47 L49 60 L38 49 Z" fill="#1D1748" stroke="#E4D6FF" stroke-width="1.6" stroke-linejoin="round"/>
+<g transform="translate(48 48.5) rotate(-50)"><ellipse rx="12.8" ry="6.1" fill="#E9C9FF" fill-opacity="0.22"/><path d="M-8 0 Q0 -6.4 8 0 Q0 6.4 -8 0 Z" fill="#E9C9FF"/><ellipse rx="4" ry="1.4" fill="#FFFFFF"/></g>
 </svg>

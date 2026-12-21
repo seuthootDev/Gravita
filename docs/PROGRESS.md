@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** **INBOX 2026-12-21 14:40 구조 생명체 12마리 다시 그림**(낯설고 신비한 외계 느낌, b617220 그림을 본 사람 결정 — 원문대로) → 그다음 **T147e Stage 125 — 세 번개를 갈아탄다**(단원 24 마무리 + 피날레) → 마감 끝 `loop/STOP`(INBOX 20:51 ⑤). 그다음(STOP 뒤, 사람이 다시 켤 때) 후보 = **TG 구조 7칸 추가**(PLAN TG)와 126~130.
+**다음 태스크:** **T147e Stage 125 — 세 번개를 갈아탄다**(단원 24 마무리 + 피날레) → 마감 끝 `loop/STOP`(INBOX 20:51 ⑤). 그다음(STOP 뒤, 사람이 다시 켤 때) 후보 = **TG 구조 7칸 추가**(PLAN TG)와 126~130.
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -264,8 +264,8 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-21):** INBOX 10:55 구조 보상 바꿈 완료 — 옛 아군 보호 삭제, 구조 도감(12마리) + 첫 구조 아이템 1개. 회귀 1~124 true. [태스크 문서](tasks/INBOX-rescue-reward.md). 11:15 펫·11:05 한도·구조 7칸은 PLAN(TS·수집품 자리 후보·TG)에 적음.
-- **다음:** **INBOX 14:40 생명체 다시 그림 먼저** — 그림만 바꾸면 됨: `assets/svg/creatures/<같은 이름>.svg`(192px, `.import` 밉맵 유지, 이름을 바꾸면 `core/Rescues.gd` tex도), 캡슐 창 19px·실루엣 확인, 스크린샷 `_tmp/rescue_shot.tscn -- full ko`(다른 모드 book·clear, `APPDATA` 분리). 그다음 T147e Stage 125(단원 24 마무리 + 피날레, 스펙 121~130). **125에는 구조 캡슐을 넣지 않는다**(PLAN TG 표).
+- **이번(2026-12-21):** INBOX 14:40 구조 생명체 12마리 다시 그림 완료 — 낯선 외계 모습 + 새 이름(13개 언어), 코드·표·파일 경로 그대로. 회귀 1~124 true. [태스크 문서](tasks/INBOX-creature-redraw.md).
+- **다음:** T147e Stage 125(단원 24 마무리 + 피날레, 스펙 121~130). **125에는 구조 캡슐을 넣지 않는다**(PLAN TG 표).
 - **일정(INBOX 20:51):** **Stage 125 마감 바퀴 끝 `loop/STOP`**(내용 `human 2026-12-20 20:51: stop after Stage 125 (user schedule)`) + INBOX 17:33·20:51 처리됨으로. 그 전에는 STOP 안 함.
 - **125 탐색에 쓸 것:** `tools/stage_sim/t147d_fast.py`(출발 프레임을 한 호출로 묶음, sim40과 비트까지 같음 — 제트·TGF·펄서만 있는 배치) · `t147d_rob.py`(조작 띠를 바로 점수로) · `t147d_opt2.py`(국소 탐색). `STAGES`에 stage125, `robust.py` MAX_STAGE 125.
 - **배운 것:** 박자 위험물 하나는 창 50~60% — 둘을 어긋나게 두면 27%. 강화 TGF는 길이 영역 안에서 밀 때만 관여(밀기 전에 끝나면 무관). 잠김은 방까지 이어짐. 좌표를 반올림하면 1f 바늘이 되살아나니 반올림한 값으로 다시 잴 것. 고정 폭풍은 샛길 막기에 좋음.
@@ -273,7 +273,7 @@
 - **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`(약 2분). **헤드리스 리플레이:** `python _tmp/rrpar.py 1 124 [출력]`(4개 병렬, 124개 약 5분, 240초마다 멈추니 다시 부르면 이어 감, 새로 재려면 출력 파일을 지울 것 — robust와 동시에 돌리지 말 것). 하나만은 `_tmp/rrloop.sh n n`.
 - **FlowRunner**는 단원 첫 칸(126)에서만 줄 더함. **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`) — 되돌리지 말 것.
 - **FlowRunner·창 실행은 저장 파일을 지운다:** 사람이 에디터에서 플레이 중일 수 있으니 `APPDATA`를 `_tmp/appdata`로 바꾼 별도 Godot 프로세스로 돌릴 것(`_tmp/flow.sh`). `is_playing`이 true면 사람 게임일 수 있다 — `project_manage(stop)` 전에 확인.
-- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 생명체 12마리·도감 보기(`docs/screenshots/INBOX-rescue-12creatures.png`). T143 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)". 아인슈타인 링 자리(사람 결정 대기).
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 다시 그린 생명체 12마리 보기(`docs/screenshots/INBOX-rescue-12creatures.png`). T143 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)". 아인슈타인 링 자리(사람 결정 대기).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [INBOX 2026-12-21] 펫 디자인(구조 12칸 모두 보상) — 사람이 아직 못 정함. **추천:** 구현 바퀴(TS와 같이)에서 구조 도감 생명체와 같은 세계관의 SVG 추천안 여럿을 만들어 ASSETS "사람 선택 대기"로, 그때까지 멈출 일 없음 — PLAN TS 펫 절

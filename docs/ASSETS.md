@@ -7,6 +7,7 @@
   - 스프라이트 노드의 `texture_filter`는 기본값(Linear)으로 둔다.
 - 쓰지 않는 기능: SVG 필터(`<filter>`, blur)는 Godot의 SVG 렌더러(ThorVG) 지원이 불안정하다.
   - 글로우는 반투명 원을 겹쳐 흉내 낸다. 그라디언트(linear/radial)는 써도 된다.
+  - 그라디언트를 쓴 도형이 Godot에서 통째로 안 그려질 때가 있다(생명체 snail, 다른 렌더러로는 정상). `gradientUnits="userSpaceOnUse"`로 바꾸니 나왔다. SVG 견본은 Godot 화면으로 확인한다.
 - 파일 상단에 주석으로 `<!-- gravita: <이름>, <크기>, 원점=중심 -->`을 단다.
 
 ## 스타일: "플랫 네온 우주"
@@ -68,7 +69,7 @@
 | `planets/sprite_giant.svg`, `planets/magnetar_flare.svg`, `planets/magtail.svg` | 256×256 | 강화판 F(T145b). 원본(`sprite`·`magnetar`·`magnet`) 실루엣·R_svg 112 그대로 + 거대 요정 = 번개 가닥 더 많고 진홍, 거대 플레어 = 부푼 몸체·흰 굵은 링, 자기꼬리 = 자기력선 한 겹 더·오로라 빛 꼬리. 부채꼴·거대 링·예고·꼬리 영역은 코드(`AbilityPlanet`) |
 | `space/blackhole_redorange.svg`, `space/wormhole_unstable.svg` | 256×256 · 128×128 | 강화판 G(T145c). 원본 `blackhole_orange`(코어 R 40)·`wormhole`(바깥 링 R 56) 실루엣 그대로 + 붉은 주황·원반 한 겹 / 청록·자홍 끊긴 이중 테. 흔들리는 테두리·박자 호·A/B 글자·출구 색(원본 wormhole.svg × `portal_tint`)은 코드 |
 | `space/rescue_capsule.svg` | 48×48 | 구조 캡슐(T118a). 흰-회 둥근 캡슐 + 주황 테·안테나 + 빈 큰 둥근 창(r 10.2), 몸체 R≈14(scale 1). 창 안 생명체 = 그 칸의 `creatures/*.svg`. 표류 점선·끝 ×·"!" 말풍선·끄는 줄은 코드(`RescueCapsule._draw`) |
-| `creatures/*.svg` 12 | 96×96(192px로 그림) | 구조 도감 생명체(표 `core/Rescues.gd`). 공통 = 둥근 실루엣·밝은 림 2px·흰 눈 + ink 눈동자 + 흰 반짝임. 특징은 하나씩: sprout 더듬이 · twins 머리 둘 · cyclops 외눈+뿔 · peepers 눈 여섯 · foxtail 말린 꼬리 · jelly 촉수 · crystal 각진 몸+눈 셋 · snail 눈자루+껍데기 · moth 날개 · star 다섯 팔 · spiky 가시+송곳니 · longneck 긴 목. `.import` 밉맵 켬(캡슐에서 19px) |
+| `creatures/*.svg` 12 | 96×96(192px로 그림) | 구조 도감 생명체 v2 — 낯설고 신비한 외계(표 `core/Rescues.gd`, 파일 이름은 옛 뜻 그대로라 모습과 다름). 공통 = 어두운 반투명 막 + 밝은 림 + 안쪽 빛 무늬 + 흰자·눈동자 없는 **빛나는 틈 눈**(크기·높이 서로 다름). **쓰지 않음:** 큰 흰 눈·입·볼터치·귀·발, 지구 동물·흔한 캐릭터 모양. sprout 고리 · twins 갈라진 두 머리 · cyclops 세로 막 틈 · peepers 거품 덩이 눈 일곱 · foxtail 세잎 매듭 · jelly 뾰족한 문 · crystal 떠 있는 조각 · snail 렌즈 판 다섯 · moth 늘어진 막 · star 끝이 말린 세 갈래 · spiky 한쪽 가시 액체 · longneck 빛 달린 가지. `.import` 밉맵 켬(캡슐에서 19px) |
 | `space/moon_titan.svg` | 128×128 | 타이탄(T118a, 단원 14 배경 고향 위성). 주황 방사 그라디언트 + 안개 띠 셋·메탄 호수 둘 + 대기 테(반투명 원 겹침), R=56(moon.svg와 같아 Moon 그림만 바꿔 씀) |
 | `space/turret_deploy.svg` | 64×64 | 기믹 설치탄 포대(T118b). T110a 육각 받침을 어두운 황갈 `#2E2C24`로 + 넓은 박격포 포신 + 노랑·검정 경고 띠 포구 + 노랑 핵에 검정 "!". 탄(노랑 + 검정 "!")·착탄 점선 원·설치될 기믹 아이콘·남은 시간 테두리는 코드(`Turret._draw`) |
 | `space/blackhole_orange.svg` | 256×256 | 주황 블랙홀(T126a, 테서랙트 입구). `blackhole.svg`와 같은 틀(코어 R 40, scale 0.6 = 24)에 주황 원반 `#FF8A2A`·`#FFD29A` + 코어 안 흐린 고리. 영향권 링은 코드 보라(같은 중력 = 같은 색) |
@@ -129,4 +130,4 @@
 - [T145a] `planets/jet_blue_strong.svg`·`jet_super.svg`·`jet_tgf_strong.svg` — 강화판 E 몸체 · 후보 하나씩(원본 실루엣 + 스펙 그림 줄: 흰 원뿔 둘 / 기둥 두 겹 자두 → 진홍 / 큰 섬광 별 + 고리 두 겹) · 추천 이유: 원본 옆에서 같은 행성의 센 판으로 읽히고, 코드 빔 그림(흰 심·진홍 겹·두 겹 링)과 색이 같음(스크린샷 `docs/screenshots/T145a-strong-e*.png`) · 바꾸는 법: SVG만 바꾸고 `write_text`로 다시 import(크기·중심 그대로), 코드 색은 `AbilityPlanet.C_SUPER`·`C_BLUE_HOT`
 - [T145b] `planets/sprite_giant.svg`·`magnetar_flare.svg`·`magtail.svg` — 강화판 F 몸체 · 후보 하나씩(원본 실루엣 + 스펙 그림 줄: 번개 가닥 더 많은 진홍 / 부푼 몸체 + 흰 굵은 링 / 자기력선 겹 + 오로라 빛 꼬리) · 추천 이유: 원본 옆에서 같은 천체의 센 판으로 읽히고, 코드 그림(진홍 넓은 부채꼴·흰 거대 링·청록 꼬리 물방울)과 색이 같음(스크린샷 `docs/screenshots/T145b-strong-f*.png`) · 바꾸는 법: SVG만 바꾸고 `write_text`로 다시 import(크기·중심 그대로), 코드 그림은 `AbilityPlanet._draw_sprite/_draw_flare/_draw_magtail`
 - [T145c] `space/blackhole_redorange.svg`·`space/wormhole_unstable.svg` — 강화 테서랙트 입구·불안정 웜홀 입구 · 후보 하나씩(원본 실루엣 + 붉은 주황·바깥 원반 한 겹 / 청록·자홍 두 색 끊긴 이중 테) · 추천 이유: 원본 옆에서 같은 것의 센 판으로 읽히고, 코드 색(색조 `BodyClass.TESS_STRONG_TINT`, 출구 A 청록·B 자홍 `WormholeEndpoint.C_A`·`C_B`)과 같음(스크린샷 `docs/screenshots/T145c-strong-*.png`) · 바꾸는 법: SVG만 바꾸고 `write_text`로 다시 import(크기·중심 그대로)
-- [INBOX 2026-12-21] `creatures/*.svg` 12마리 + 구조 도감 화면(`ui/RescueBook`) — 구조 도감 생명체 · 후보 하나씩(특징이 겹치지 않게 12마리를 한 묶음으로 디자인) · 추천 이유: 실루엣만으로 서로 구별되고(도감 실루엣), 캡슐 창 19px에서도 색과 큰 특징이 읽힘(`docs/screenshots/INBOX-rescue-12creatures.png`) · 바꾸는 법: SVG를 같은 이름으로 바꾸고 `write_text`로 다시 import, 순서·칸·아이템은 `core/Rescues.gd`
+- [INBOX 2026-12-21] `creatures/*.svg` 12마리 v2 + 구조 도감 화면(`ui/RescueBook`) — 구조 도감 생명체 · 후보: 옛 마스코트 묶음(커밋 `b617220`, 사람이 너무 귀엽다고 함) / 낯선 외계 묶음(적용) · 추천 이유: 지구 동물·마스코트로 읽히지 않고, 실루엣 12개가 도감과 캡슐 창 19px에서 서로 구별됨(`docs/screenshots/INBOX-rescue-12creatures.png`) · 바꾸는 법: SVG를 같은 이름으로 바꾸고 `write_text`로 다시 import, 이름은 `strings.csv` `CREATURE_nn`, 순서·칸·아이템은 `core/Rescues.gd`

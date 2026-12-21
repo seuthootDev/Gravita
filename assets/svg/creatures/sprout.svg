@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
-<!-- gravita: creatures/sprout, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 초록 새싹이 — 끝이 둥근 더듬이 둘. 표 = scenes/core/Rescues.gd -->
-<defs><radialGradient id="b" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#C9FFD0"/><stop offset="0.6" stop-color="#7CF08E"/><stop offset="1" stop-color="#35A85A"/></radialGradient></defs>
-<path d="M37 28 Q32 14 23 13 M59 28 Q64 14 73 13" stroke="#7CF08E" stroke-width="4" fill="none" stroke-linecap="round"/>
-<circle cx="22" cy="13" r="6" fill="#D6FF7A"/><circle cx="74" cy="13" r="6" fill="#D6FF7A"/>
-<path d="M48 22 C70 22 78 42 78 58 C78 78 64 87 48 87 C32 87 18 78 18 58 C18 42 26 22 48 22 Z" fill="url(#b)" stroke="#D2FFD8" stroke-width="2"/>
-<ellipse cx="48" cy="72" rx="16" ry="11" fill="#E8FFE4" fill-opacity="0.55"/>
-<circle cx="36" cy="48" r="9" fill="#FFFFFF"/><circle cx="37.1" cy="48.9" r="5.2" fill="#0B1020"/><circle cx="34.9" cy="46.2" r="1.8" fill="#FFFFFF"/>
-<circle cx="60" cy="48" r="9" fill="#FFFFFF"/><circle cx="61.1" cy="48.9" r="5.2" fill="#0B1020"/><circle cx="58.9" cy="46.2" r="1.8" fill="#FFFFFF"/>
-<path d="M42 60 Q48 67.2 54 60" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<ellipse cx="26" cy="60" rx="4" ry="2.6" fill="#FF8FA8" fill-opacity="0.55"/>
-<ellipse cx="70" cy="60" rx="4" ry="2.6" fill="#FF8FA8" fill-opacity="0.55"/>
+<!-- gravita: creatures/sprout, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 빈고리 — 두께가 고르지 않은 고리, 빈 속에 실로 매달린 핵. 표 = scenes/core/Rescues.gd -->
+<defs><radialGradient id="b" cx="0.5" cy="0.45" r="0.55"><stop offset="0" stop-color="#0C3A48" stop-opacity="0.5"/><stop offset="0.65" stop-color="#127C80" stop-opacity="0.9"/><stop offset="1" stop-color="#2FD3C0" stop-opacity="0.95"/></radialGradient></defs>
+<path d="M48 6 C73 6 91 25 90 50 C89 74 70 91 46 90 C22 89 5 70 6 46 C7 23 24 6 48 6 Z M57 21 C40 18 25 30 24 47 C23 64 36 76 51 75 C66 74 77 62 77 47 C77 33 69 23 57 21 Z" fill="url(#b)" stroke="#A6FFF0" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/>
+<path d="M16 62 C22 76 34 83 48 83 M13 40 C15 28 23 18 34 14" fill="none" stroke="#D8FFF8" stroke-width="2.4" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="82" r="2.6" fill="#E9FFFA"/><circle cx="79" cy="73" r="2.1" fill="#E9FFFA"/><circle cx="84" cy="62" r="1.6" fill="#E9FFFA"/><circle cx="62" cy="87" r="1.8" fill="#E9FFFA"/>
+<path d="M27 38 Q40 40 50 46 M50 74 Q49 62 53 52 M76 40 Q66 40 58 45 M62 23 Q60 34 56 42" fill="none" stroke="#8CF5E4" stroke-width="1.5" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="54" cy="47" r="16.8" fill="#7DFFE6" fill-opacity="0.14"/><circle cx="54" cy="47" r="12" fill="#7DFFE6" fill-opacity="0.26"/>
+<circle cx="54" cy="47" r="8.5" fill="#0A2A38"/>
+<g transform="translate(54 47) rotate(62)"><ellipse rx="12.8" ry="6.1" fill="#C9FFF3" fill-opacity="0.22"/><path d="M-8 0 Q0 -6.4 8 0 Q0 6.4 -8 0 Z" fill="#C9FFF3"/><ellipse rx="4" ry="1.4" fill="#FFFFFF"/></g>
 </svg>

@@ -69,15 +69,15 @@ UI_BOOK_HINT,←→↑↓ Browse    Esc Menu,←→↑↓ 둘러보기    Esc �
 UI_RESCUED,%s rescued!,%s 구조!,%sを救助！,%s获救！,%s獲救！,¡Rescate: %s!,%s : sauvetage réussi !,%s gerettet!,Resgate: %s!,Спасение: %s!,Uratowano: %s!,%s kurtarıldı!,Salvataggio: %s!
 UI_RESCUE_ITEM,First rescue: %s ×1,첫 구조 보상  %s ×1,初救助の報酬  %s ×1,首次救援奖励  %s ×1,首次救援獎勵  %s ×1,Primer rescate: %s ×1,Premier sauvetage : %s ×1,Erste Rettung: %s ×1,Primeiro resgate: %s ×1,Первое спасение: %s ×1,Pierwszy ratunek: %s ×1,İlk kurtarma: %s ×1,Primo salvataggio: %s ×1
 UI_RESCUE_AGAIN,Already in the Rescue Log,이미 도감에 있습니다,すでに図鑑にいます,已在图鉴中,已在圖鑑中,Ya está en el diario,Déjà dans le carnet,Schon im Rettungsbuch,Já está no diário,Уже есть в журнале,Już w dzienniku,Zaten defterde,Già nel diario
-CREATURE_01,Sprout,새싹이,フタバ,芽芽,芽芽,Brotín,Pousse,Sprössling,Brotinho,Росток,Kiełek,Filiz,Germoglio
-CREATURE_02,Twins,두리,フタゴ,双双,雙雙,Gemelos,Jumeaux,Zwilling,Gêmeos,Двойняшка,Bliźniak,İkizcik,Gemellini
-CREATURE_03,Blinker,외눈이,ヒトツメ,独眼仔,獨眼仔,Ojazo,Gros-Œil,Großauge,Olhão,Одноглазик,Jednooczek,Tekgöz,Occhione
-CREATURE_04,Peepers,말똥이,ギョロリ,多眼仔,多眼仔,Milojos,Mille-Yeux,Vielauge,Milolhos,Многоглазик,Wielooczek,Çokgöz,Millocchi
-CREATURE_05,Swishtail,살랑이,シッポ,摇尾仔,搖尾仔,Colita,Panache,Wedel,Rabinho,Хвостик,Ogonek,Kuyrukçuk,Codina
-CREATURE_06,Jelly,말랑이,プルル,水母仔,水母仔,Medusín,Méduline,Quallchen,Medusinha,Медузка,Meduzka,Jöle,Medusina
-CREATURE_07,Facet,반짝이,キラリ,晶晶,晶晶,Cristalín,Cristallin,Kristalli,Cristalino,Кристаллик,Kryształek,Kristal,Cristallino
-CREATURE_08,Swirl,빙글이,グルリ,蜗蜗,蝸蝸,Caracolín,Spirale,Schneckchen,Caracolzinho,Завиток,Ślimaczek,Salyangoz,Chiocciolina
-CREATURE_09,Flutter,팔랑이,ヒラリ,蝶蝶,蝶蝶,Aleteo,Voltige,Flatterchen,Borboletinha,Мотылёк,Motylek,Pırpır,Farfallina
-CREATURE_10,Twinkle,별똥이,ホシコ,星星,星星,Estrellín,Étincelle,Sternchen,Estrelinha,Звёздочка,Gwiazdka,Yıldızcık,Stellina
-CREATURE_11,Prickle,따끔이,トゲトゲ,刺刺,刺刺,Pinchitos,Piquant,Stachel,Espinho,Колючка,Kolczatek,Diken,Spinetto
-CREATURE_12,Longneck,쭉쭉이,ノッポ,长颈仔,長頸仔,Cuellilargo,Long-Cou,Langhals,Pescoçudo,Длинношейка,Długoszyjek,Uzunboyun,Collolungo
+CREATURE_01,Hollow Ring,빈고리,ウツロワ,空环,空環,Halo hueco,Halo creux,Hohlring,Halo oco,Пустой ореол,Pusta aureola,Boş Hale,Alone cavo
+CREATURE_02,Forked Mind,갈래넋,フタマタ,歧魂,歧魂,Mente bífida,Esprit fourchu,Gabelgeist,Mente bifurcada,Раздвоенный разум,Rozdwojony umysł,Çatal Zihin,Mente biforcuta
+CREATURE_03,Rift Eye,틈새눈,サケメ,隙瞳,隙瞳,Ojo de grieta,Œil-faille,Spaltauge,Olho da fenda,Око разлома,Oko szczeliny,Yarık Göz,Occhio di faglia
+CREATURE_04,Many-Gaze,뭇시선,センガン,众目,眾目,Mil miradas,Mille-regards,Vielblick,Mil olhares,Многовзор,Wielowzrok,Bin Bakış,Mille sguardi
+CREATURE_05,Endless Knot,무한매듭,ムゲンムスビ,无尽结,無盡結,Nudo sin fin,Nœud sans fin,Endlosknoten,Nó sem fim,Бесконечный узел,Węzeł bez końca,Sonsuz Düğüm,Nodo infinito
+CREATURE_06,Still Arch,고요문,シズカモン,静门,靜門,Arco quieto,Arche muette,Stiller Bogen,Arco silente,Тихая арка,Cichy łuk,Sessiz Kemer,Arco muto
+CREATURE_07,Drift Shards,흩조각,チリカケラ,浮晶,浮晶,Esquirlas,Éclats errants,Schwebsplitter,Estilhaços,Осколки,Odłamki,Süzülen Kırık,Schegge
+CREATURE_08,Stacked Echo,겹울림,カサネオト,叠响,疊響,Eco apilado,Écho empilé,Schichtecho,Eco em camadas,Слоистое эхо,Warstwowe echo,Katmanlı Yankı,Eco a strati
+CREATURE_09,Light Veil,빛장막,ヒカリトバリ,光幕,光幕,Velo de luz,Voile de lueur,Lichtschleier,Véu de luz,Световая вуаль,Świetlny welon,Işık Perdesi,Velo di luce
+CREATURE_10,Trine,트라인,トライン,三隅,三隅,Trígono,Trigone,Trigon,Trígono,Тригон,Trygon,Trigon,Trigono
+CREATURE_11,Dark Tide,검은물결,クロナミ,黑潮,黑潮,Marea oscura,Marée sombre,Dunkle Flut,Maré sombria,Тёмный прилив,Ciemny przypływ,Kara Gelgit,Marea scura
+CREATURE_12,Lantern Branch,등불가지,トモシビエダ,灯枝,燈枝,Rama farol,Branche-fanal,Laternenzweig,Galho-lume,Ветвь огней,Gałąź świateł,Fener Dalı,Ramo lanterna
