@@ -267,7 +267,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
 
 ### 사운드 (2026-12-13 사람 세션)
 - `scenes/core/Audio.gd`(autoload `Audio`): 배경음악·효과음 한 곳. 곡·효과음 표(`MUSIC`·`SFX`), 크기(`SFX_DB`·`MUSIC_TRACK_DB` — 파일 LUFS를 재서 맞춤, 자주 나는 소리는 낮게), 버스 "Music"·"SFX"(실행 때 만든다). 파일 = `assets/audio/music|sfx/`, 출처·라이선스 = `assets/audio/CREDITS.md`, 합성 효과음 생성 코드 = `tools/sfx/`.
-- 곡: 메뉴 화면(`MENU_SCENES` = startScreen·ui) = 메뉴 곡(화면을 오가도 이어서), 스테이지 = Seaside 두 판 번갈아(`HARD_STAGES`에 든 id면 하드 곡 — 범위 = 최종 구간 141~150, 사람 결정 2026-12-14), 테서랙트 방 = 방 곡(나오면 스테이지 곡).
+- 곡: 메뉴 화면(`MENU_SCENES` = startScreen·ui) = 메뉴 곡(화면을 오가도 이어서), 스테이지 = Seaside 두 판 번갈아(`HARD_STAGES`에 든 id면 하드 곡 — 범위 = 최종 구간 141~150, 사람 결정 2026-12-14 — 이중 테서랙트는 146~150뿐이지만 곡 범위는 그대로), 테서랙트 방 = 방 곡(나오면 스테이지 곡).
 - 효과음: `StageBase._ready`가 `Audio.attach_stage(self)` → 자식 `StageAudio`가 스테이지 상태를 **읽기만** 하고 바뀐 순간에 `Audio.sfx(key)`(출발·추진 반복·스윙바이·별·급유·웜홀·테서랙트 출입·빙결/봉인 맞음·보호막·포대 발사(우주선 500px 안)·클리어·실패(맵 밖·열 = 부드러운 실패, 그 밖 = 충돌)·아이템 장착). 기믹(사람 선택): 반사판 튕김(`hits`)·은하수 길 타기/내리기(`ship.riding`)·구조 캡슐 잡기(`towing`)·TGF 잠김(`tgf_lock_until`이 늘고 봉인탄 아님)·제트에 밀리기 시작(`jet_frames`)·FRB 파면(`frb_pushes`)·설치탄 설치(`deploy_on` 켜짐) = 한 번, 영역 안(자기장·마그네타·지자기 / 바람 / 서리 / 화염(열에 비례) / 가스 구름 / 중력건 강화) = `Audio.zone(key, 0~1)` 반복이 서서히 따라감. 피날레 진입 소리는 없음(사람). UI: 포커스 이동 = 이동음, 버튼 `pressed` = 확인음(출발과 같은 버튼음), Esc = 뒤로.
 - 시계 대신 프레임 수(`Engine.get_process_frames`)로 간격을 잰다(checks.sh 결정성 규칙). 물리·판정에 영향 없음 — 리플레이 1~90·FlowRunner 결과가 사운드 전후로 같다.
 

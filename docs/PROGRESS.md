@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 미처리 문서 항목 둘(2026-12-21 18:15 141~150 테서랙트 배치 · 18:05 150 전용 최상위판) → `difficulty.md` 나누기 → T147f Stage 126(단원 25 첫 칸, PLAN 121~130 표).
+**다음 태스크:** `difficulty.md` 나누기(126 행을 넣기 전에) → T147f Stage 126(단원 25 첫 칸, PLAN 121~130 표).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -259,27 +259,27 @@
 - [x] INBOX 개발 도구 빼기 (2026-12-14 사람 결정: `addons/release_strip` EditorExportPlugin — 내보낼 때만 autoload `_mcp_game_helper` 숨김·godot_ai·loop_sync·release_strip 파일 skip, 프리셋 exclude 세 애드온 전부, `project.godot` autoload 그대로 · 복사본 pck 개발 애드온 0개·부팅 오류 0·FlowRunner ok · C18 뒤집음 · RELEASE 4절 · `docs/tasks/INBOX-release-strip.md`) — 2026-12-14
 - [x] INBOX 구조 보상 바꿈 🔍 (2026-12-21 사람 결정: 옛 "아군 보호" 삭제 · 구조 도감 화면 + 생명체 12마리 · 그 칸 첫 구조에 우주선 아이템 1개 · checks C21 · `docs/tasks/INBOX-rescue-reward.md`, 스크린샷 `docs/screenshots/INBOX-rescue-12creatures.png`·`INBOX-rescue-clear.png`) — 2026-12-21
 - [x] TG. 구조 캡슐 5칸 추가 🔍 (88·96·103·112·121, 저장 해법 판정 그대로, ReplayRunner `RESCUE` 줄, 전체 12칸 중 10칸 — 남은 128·137은 그 칸을 만들 때, [`docs/tasks/TG-rescue-5.md`](tasks/TG-rescue-5.md)) — 2026-12-21
+- [x] INBOX 최종 구간 배치 (문서만, 2026-12-21 사람 결정: 141~145 강화 테서랙트 2칸 정도 · 146~149 이중 테서랙트 단계적 · 150 초강화판 + 초강화 이중 테서랙트 · 아인슈타인 링 = 131~140, [`docs/tasks/INBOX-final-stretch.md`](tasks/INBOX-final-stretch.md)) — 2026-12-21
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
 - [ ] TL. 언어 전환 🔍 (1~140 글자 영어 키 + 13개 언어 + 옵션 언어 선택 + 글꼴, TR 뒤·10차 마감 QA 앞 — PLAN 10차 TL)
 - [ ] TS. 수집품 시스템 + 우주선 스킨 🔍 (10차 마감 QA 뒤 — PLAN TS)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-21):** INBOX 17:40 처리 = TG 구조 캡슐 5칸(88·96·103·112·121). [태스크 문서](tasks/TG-rescue-5.md). **미처리 셋**(17:50 · 18:05 · 18:15 — 이 바퀴 도중에 들어와 손대지 않음).
-- **일정:** 다음 = 문서 항목 둘(18:05·18:15) → `difficulty.md` 나누기 → T147f Stage 126(단원 25 "크게 부푸는 하늘"). 128·137을 만들 때 구조 캡슐을 함께 넣음(PLAN TG 표). INBOX 17:50 = Stage 140까지, **140 마감 끝에 `loop/STOP`**, 아인슈타인 링은 131~140. 17:50은 140까지 미처리에 둠.
+- **이번(2026-12-21):** INBOX 18:15·18:05 처리(문서만) = 최종 구간 141~150 배치·초강화판 자리. [태스크 문서](tasks/INBOX-final-stretch.md). **미처리에 남은 것 = 17:50 일정 하나**(140 마감 때 닫음, 따로 할 일 아님).
+- **일정:** 다음 = `difficulty.md` 나누기 → T147f Stage 126(단원 25 "크게 부푸는 하늘"). 128·137을 만들 때 구조 캡슐을 함께 넣음(PLAN TG 표). INBOX 17:50 = Stage 140까지, **140 마감 끝에 `loop/STOP`**, 아인슈타인 링은 131~140. 17:50은 140까지 미처리에 둠.
 - **다음 스테이지 탐색에 쓸 것:** `t147e_fast.py`(출발 프레임 묶음 — 반복 FRB·캐링턴까지, sim40과 같음, 첫 컴파일 약 2분) · `t147e_g.py`(생성) → `t147e_opt.py`(끔 비교·조작 띠·도착 때를 점수로) → `t147e_fine.py`(마감 수치). `robust.py` MAX_STAGE 125.
 - **배운 것:** 끔 비교를 점수에 처음부터 넣을 것. 피날레를 이은 뒤 웜홀을 안 거친 WIN을 셀 것(위쪽 샛길 14% → 고정 폭풍으로 막음). 강화 블루 S는 옆에서 드는 우주선을 못 꺾음 — 모서리 반사판 뒤에 두면 꼭 있어야 하는 기믹이 됨.
 - **박자:** 위험물 하나는 창 50~60%라 박자 둘을 어긋나게. 좌표는 반올림한 값으로 다시 잴 것.
 - **초대질량:** 세기 27e6라 고리(180)를 건너면 원반 아니면 빨려 듦 — 고리 안 Goal이나 먼 새총으로.
-- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`(약 2분). **헤드리스 리플레이:** `python _tmp/rrpar.py 1 125 [출력]`(4개 병렬, 125개 약 5분, 240초마다 멈추니 다시 부르면 이어 감, 새로 재려면 출력 파일을 지울 것 — robust와 동시에 돌리지 말 것). 하나만은 `_tmp/rrloop.sh n n`. `rrloop.sh`는 같은 이름의 Godot을 모두 끄니 `rrpar.py n n`을 쓸 것.
+- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`(약 2분 30초) 또는 `bash _tmp/chkpar.sh`(같은 검사 전부를 네 갈래로 동시에, 약 1분 50초). **헤드리스 리플레이:** `python _tmp/rrpar.py 1 125 [출력]`(4개 병렬, 125개 약 5분, 240초마다 멈추니 다시 부르면 이어 감, 새로 재려면 출력 파일을 지울 것 — robust와 동시에 돌리지 말 것). 하나만은 `_tmp/rrloop.sh n n`. `rrloop.sh`는 같은 이름의 Godot을 모두 끄니 `rrpar.py n n`을 쓸 것.
 - **비행 스크린샷:** `_tmp/s125.tscn`(저장 해법을 재생하며 정한 프레임에 저장, `APPDATA` 분리)을 복사해 쓸 것.
 - **FlowRunner**는 단원 첫 칸(126)에서만 줄 더함. **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`) — 되돌리지 말 것.
 - **FlowRunner·창 실행은 저장 파일을 지운다:** 사람이 에디터에서 플레이 중일 수 있으니 `APPDATA`를 `_tmp/appdata`로 바꾼 별도 Godot 프로세스로 돌릴 것(`_tmp/flow.sh`). `is_playing`이 true면 사람 게임일 수 있다 — `project_manage(stop)` 전에 확인.
-- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 새 구조 칸 다섯 보기(`docs/screenshots/TG-rescue-5-prep.png`). T143 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)". 아인슈타인 링 자리(사람 결정 대기).
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 새 구조 칸 다섯 보기(`docs/screenshots/TG-rescue-5-prep.png`). T143 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)".
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [INBOX 2026-12-21] 펫 디자인(구조 12칸 모두 보상) — 사람이 아직 못 정함. **추천:** 구현 바퀴(TS와 같이)에서 구조 도감 생명체와 같은 세계관의 SVG 추천안 여럿을 만들어 ASSETS "사람 선택 대기"로, 그때까지 멈출 일 없음 — PLAN TS 펫 절
-- [INBOX 22:48] 아인슈타인 링(중력 렌즈 강화판) 자리 — 선택지: (가) 131~140 규칙 한 겹 그룹(아이디어 문서 T148 뒤가 칸을 정함) · (나) 126~130(128 "중력 렌즈" 칸을 링으로) — **추천 (가)**: 126~130 오브젝트·칸·보상이 이미 정해졌고 (나)는 125 STOP 앞에 오브젝트 태스크가 끼며 128 판단을 다시 짬; 링은 보기 어긋남이 한 겹 더해지는 규칙 층이라 셋째 그룹(129~140)과 맞고 131~140엔 다섯 + 링 = 여섯이 열 칸에 여유 있게 들어감. 구현·배치는 STOP 뒤 사람이 정함 — GIMMICKS 3절 줄, PLAN "91~ 계획 결정" 6번, 스펙 121~130 8절
 
 ## 에셋 선택 대기 (사람이 몰아서 고름: `- [T<n>] 파일 — 용도`)
 - (2026-12-11부터 새 에셋은 여기 말고 `docs/ASSETS.md` "사람 선택 대기(나중에)"에 후보·추천 이유와 함께 쌓는다. 아래는 그 전 항목)
