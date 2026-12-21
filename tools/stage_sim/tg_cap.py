@@ -31,7 +31,7 @@ K = np.vstack([np.c_[tr, L + np.arange(len(tr))] for L, tr in keep])
 Ls = np.arange(*RNG[0]); per = 700 if TWO else 400
 P = np.vstack([np.c_[np.full(per, v), *[r.integers(a, b, per) for a, b in RNG[1:]], *([np.zeros(per, int)]*(0 if TWO else 2))] for v in Ls])
 o0 = go(l0, P); W0 = o0['res'] == 1; wi = np.flatnonzero(W0); print('win0', int(W0.sum()), '/', len(P), 'sec', round(time.time()-t0, 1), flush=True)
-wb = l0['wb']; solid = [(p['p'], (45, 65, 95)[p['cls']]) for p in l0.get('planets', [])] + [(h, 70) for h in l0.get('bh', [])] + [(h['p'], 110) for h in l0.get('smbh', [])] + \
+wb = l0['wb']; solid = [(p['p'], (45, 65, 140)[p['cls']]) for p in l0.get('planets', [])] + [(h, 70) for h in l0.get('bh', [])] + [(h['p'], 110) for h in l0.get('smbh', [])] + \
     [(w['p'], 55) for w in l0.get('worm', [])] + [(x['p'], 50) for k in ('turret', 'refl', 'pulsar') for x in l0.get(k, [])] + [(c, 50) for c in l0.get('charger', [])] + [(l0["G"], 65), (l0["star"], 45), (l0['ship'], 45)]
 if s == 88: solid += [((227.8, 285.0), 72), (Y88.OH, 70), (Y88.REFL['p'], 60), (Y88.PS['p'], 60)]
 trc = {}; found = []; tried = 0; rej = [0, 0, 0, 0]; near = []

@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** (Stage 125 STOP 뒤, 사람이 다시 켤 때) **TG 구조 캡슐 7칸 추가**(PLAN TG) → T147f Stage 126. 사람이 INBOX로 다른 일정을 주면 그것이 먼저.
+**다음 태스크:** INBOX 미처리 문서 항목 둘(2026-12-21 18:15 141~150 테서랙트 배치 · 18:05 150 전용 최상위판) → `difficulty.md` 나누기 → T147f Stage 126(단원 25 첫 칸, PLAN 121~130 표).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -258,15 +258,15 @@
 - [x] INBOX 내보내기 (2026-12-14 사람 결정: `export_presets.cfg` Windows Desktop(exe + pck → `build/windows/`, 테스트·도구·에디터 애드온 빼고 번역·OFL·음악 크레딧 넣음) · pck만 내보내 엔진 `--main-pack`으로 스모크(FlowRunner ok·13언어·음악·저장 경로 같음) · checks C18 · RELEASE 4절 빌드 단계 · **템플릿 미설치 = 사람 할 일** · `docs/tasks/INBOX-export.md`, 스크린샷 `docs/screenshots/INBOX-export-pck.png`) — 2026-12-14
 - [x] INBOX 개발 도구 빼기 (2026-12-14 사람 결정: `addons/release_strip` EditorExportPlugin — 내보낼 때만 autoload `_mcp_game_helper` 숨김·godot_ai·loop_sync·release_strip 파일 skip, 프리셋 exclude 세 애드온 전부, `project.godot` autoload 그대로 · 복사본 pck 개발 애드온 0개·부팅 오류 0·FlowRunner ok · C18 뒤집음 · RELEASE 4절 · `docs/tasks/INBOX-release-strip.md`) — 2026-12-14
 - [x] INBOX 구조 보상 바꿈 🔍 (2026-12-21 사람 결정: 옛 "아군 보호" 삭제 · 구조 도감 화면 + 생명체 12마리 · 그 칸 첫 구조에 우주선 아이템 1개 · checks C21 · `docs/tasks/INBOX-rescue-reward.md`, 스크린샷 `docs/screenshots/INBOX-rescue-12creatures.png`·`INBOX-rescue-clear.png`) — 2026-12-21
-- [ ] TG. 구조 캡슐 7칸 추가 🔍 (전체 정확히 12칸, 88·96·103·112·121 + 126~140 두 칸은 그 칸을 만들 때 — **125 STOP 뒤**, PLAN TG)
+- [x] TG. 구조 캡슐 5칸 추가 🔍 (88·96·103·112·121, 저장 해법 판정 그대로, ReplayRunner `RESCUE` 줄, 전체 12칸 중 10칸 — 남은 128·137은 그 칸을 만들 때, [`docs/tasks/TG-rescue-5.md`](tasks/TG-rescue-5.md)) — 2026-12-21
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
 - [ ] TL. 언어 전환 🔍 (1~140 글자 영어 키 + 13개 언어 + 옵션 언어 선택 + 글꼴, TR 뒤·10차 마감 QA 앞 — PLAN 10차 TL)
 - [ ] TS. 수집품 시스템 + 우주선 스킨 🔍 (10차 마감 QA 뒤 — PLAN TS)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-21):** T147e Stage 125 완료(단원 24 마무리 + 피날레 "번개 사다리"). [스테이지 문서](stages/stage125.md). INBOX 17:33·20:51 처리됨, 미처리 없음.
-- **일정:** INBOX 20:51 ⑤대로 `loop/STOP`을 만듦. 사람이 지우고 다시 켜면 TG(구조 캡슐 7칸, PLAN TG) → T147f Stage 126(단원 25 "크게 부푸는 하늘").
+- **이번(2026-12-21):** INBOX 17:40 처리 = TG 구조 캡슐 5칸(88·96·103·112·121). [태스크 문서](tasks/TG-rescue-5.md). **미처리 셋**(17:50 · 18:05 · 18:15 — 이 바퀴 도중에 들어와 손대지 않음).
+- **일정:** 다음 = 문서 항목 둘(18:05·18:15) → `difficulty.md` 나누기 → T147f Stage 126(단원 25 "크게 부푸는 하늘"). 128·137을 만들 때 구조 캡슐을 함께 넣음(PLAN TG 표). INBOX 17:50 = Stage 140까지, **140 마감 끝에 `loop/STOP`**, 아인슈타인 링은 131~140. 17:50은 140까지 미처리에 둠.
 - **다음 스테이지 탐색에 쓸 것:** `t147e_fast.py`(출발 프레임 묶음 — 반복 FRB·캐링턴까지, sim40과 같음, 첫 컴파일 약 2분) · `t147e_g.py`(생성) → `t147e_opt.py`(끔 비교·조작 띠·도착 때를 점수로) → `t147e_fine.py`(마감 수치). `robust.py` MAX_STAGE 125.
 - **배운 것:** 끔 비교를 점수에 처음부터 넣을 것. 피날레를 이은 뒤 웜홀을 안 거친 WIN을 셀 것(위쪽 샛길 14% → 고정 폭풍으로 막음). 강화 블루 S는 옆에서 드는 우주선을 못 꺾음 — 모서리 반사판 뒤에 두면 꼭 있어야 하는 기믹이 됨.
 - **박자:** 위험물 하나는 창 50~60%라 박자 둘을 어긋나게. 좌표는 반올림한 값으로 다시 잴 것.
@@ -275,7 +275,7 @@
 - **비행 스크린샷:** `_tmp/s125.tscn`(저장 해법을 재생하며 정한 프레임에 저장, `APPDATA` 분리)을 복사해 쓸 것.
 - **FlowRunner**는 단원 첫 칸(126)에서만 줄 더함. **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`) — 되돌리지 말 것.
 - **FlowRunner·창 실행은 저장 파일을 지운다:** 사람이 에디터에서 플레이 중일 수 있으니 `APPDATA`를 `_tmp/appdata`로 바꾼 별도 Godot 프로세스로 돌릴 것(`_tmp/flow.sh`). `is_playing`이 true면 사람 게임일 수 있다 — `project_manage(stop)` 전에 확인.
-- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 다시 그린 생명체 12마리 보기(`docs/screenshots/INBOX-rescue-12creatures.png`). T143 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)". 아인슈타인 링 자리(사람 결정 대기).
+- **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 새 구조 칸 다섯 보기(`docs/screenshots/TG-rescue-5-prep.png`). T143 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)". 아인슈타인 링 자리(사람 결정 대기).
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [INBOX 2026-12-21] 펫 디자인(구조 12칸 모두 보상) — 사람이 아직 못 정함. **추천:** 구현 바퀴(TS와 같이)에서 구조 도감 생명체와 같은 세계관의 SVG 추천안 여럿을 만들어 ASSETS "사람 선택 대기"로, 그때까지 멈출 일 없음 — PLAN TS 펫 절

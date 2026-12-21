@@ -161,6 +161,7 @@ StageN (Node2D, StageBase.gd)  — export: stage_id, display_name, fuel_seconds,
   - start는 포함, end는 제외한다.
 - 리플레이 모드에서는 키보드 입력을 무시한다.
 - 해법을 찾는 방법은 자유다. 수동 플레이 기록, 탐색 스크립트 모두 된다. 다만 최종 값은 스테이지 씬과 스테이지 문서 **양쪽**에 기록한다.
+- **구조 해법(TG, 2026-12-21):** `Rescues.LIST`에 칸이 있는 스테이지는 `scenes/tests/RescueRuns.gd`의 입력으로 두 번 더 돌고(`<id> RESCUE … towf= rescued=`), 끌고 WIN이 아니면 `all_win=false`. FlowRunner·해답 영상도 같은 표를 읽는다. 자리 찾기 = `tools/stage_sim/tg_lay.py`(배치·저장 해법) → `tg_cap.py <칸> <seed> <초>` → `tg_final.py`(저장 해법을 두 조작씩 ±8 흔들어 결과가 그대로인지).
 - ReplayRunner 출력 형식은 `[REPLAY] <stage_id> WIN frames=<n> fuel_left=<0.00> star=<bool>` 또는 `[REPLAY] <stage_id> FAIL(<reason>) frames=<n>`이다.
   - 스테이지마다 해법 2회 + 무추진(`IDLE`) 1회, 그 뒤 `ITEM_TESTS`(아이템 없음 1회 + 걸고 2회), `OBJECT_TESTS`(오브젝트 테스트 씬 ×2, `only_stage="objects"`면 이것만). 마지막 줄 `[REPLAY] DONE all_win= deterministic= idle_fails= all_star= base_no_star= items_deterministic= items_effect= objects_ok= wrong_fails=`(wrong_fails = T126a 테서랙트 틀린 포인트 해법이 모두 실패, all_star = 별을 증명하는 해법이 별을 먹음, base_no_star = 두 해법 스테이지의 기본 해법이 별을 안 먹음).
   - 실행: `project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn")` → `logs_read(source="game")`. 무추진이 실패하지 않으면 `max_frames`(7200=120초)까지 돈다.

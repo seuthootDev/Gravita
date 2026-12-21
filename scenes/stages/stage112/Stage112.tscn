@@ -95,9 +95,9 @@ shape = SubResource("CircleShape2D_1")
 position = Vector2(950.0, 172.0)
 
 [node name="Capsule" parent="." instance=ExtResource("cap")]
-position = Vector2(1032.2, 224.9)
-drift_deg = -71.9
-drift_len = 80.0
+position = Vector2(932.3, 281.2)
+drift_deg = -51.6
+drift_len = 70.0
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
