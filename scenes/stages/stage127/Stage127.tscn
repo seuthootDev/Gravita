@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnetar.tscn" id="mgr"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_MagnetarFlare.tscn" id="mgf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnet.tscn" id="mag"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt_Solar.tscn" id="solar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Shell.tscn" id="shell"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage127" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage127"
+display_name = "S127_NAME"
+fuel_seconds = 0.58
+world_bounds = Rect2(0, 0, 1680, 756)
+max_speed = 368.0
+solution_thrust = PackedInt32Array(469, 493, 719, 728)
+launch_frame = 270
+star_solution_thrust = PackedInt32Array(421, 438, 706, 734)
+star_launch_frame = 200
+item_solution_thrust = PackedInt32Array(768, 795, 1017, 1040)
+item_launch_frame = 570
+item_solution_items = {
+"FlareMagnetar": "ability_off"
+}
+
+[node name="Magnetar" parent="." instance=ExtResource("mgr")]
+position = Vector2(411.6, 482.6)
+size_class = 0
+spin = 1
+sgr_phase = 1.64
+
+[node name="GravityViz" type="Node2D" parent="Magnetar"]
+script = ExtResource("4")
+
+[node name="FlareMagnetar" parent="." instance=ExtResource("mgf")]
+position = Vector2(715.1, 573.4)
+size_class = 1
+spin = -1
+sgr_phase = 11.65
+
+[node name="GravityViz" type="Node2D" parent="FlareMagnetar"]
+script = ExtResource("4")
+
+[node name="MagnetPlanet" parent="." instance=ExtResource("mag")]
+position = Vector2(1417.7, 154.1)
+size_class = 0
+spin = 1
+
+[node name="GravityViz" type="Node2D" parent="MagnetPlanet"]
+script = ExtResource("4")
+
+[node name="PlanetS" parent="." instance=ExtResource("rock")]
+position = Vector2(1301.1, 412.0)
+size_class = 0
+
+[node name="GravityViz" type="Node2D" parent="PlanetS"]
+script = ExtResource("4")
+
+[node name="SolarWind" parent="." instance=ExtResource("solar")]
+position = Vector2(1221.4, 324.5)
+rotation = -1.642355
+size = Vector2(185.0, 147.0)
+
+[node name="Rail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(934.8, 388.5, 1075.9, 411.6, 1228.0, 319.8)
+
+[node name="TurretShell" parent="." instance=ExtResource("shell")]
+position = Vector2(1503.7, 223.1)
+aim_deg = 162.3
+reach = 315.0
+period_frames = 100
+phase_seconds = 0.95
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(87.2, 529.2)
+initial_velocity = Vector2(169.7, 63.4)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1590.0, 150.0)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(888.0, 422.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
