@@ -1,6 +1,6 @@
 # T147f: t147f_lay.py → scenes/stages/stage126/Stage126.tscn . 값은 배치에서 그대로.
 import os, t147f_lay as LY, t147f_g as g
-l = g.full(LY.base()); SOL = LY.SOL; STAR = [104, 55, 16, 22, 22]; ITEM = [44, 29, 24, 41, 22]; SP = (1070.0, 493.0)
+l = g.full(LY.base()); SOL = LY.SOL; STAR = [100, 66, 23, 9, 12]; ITEM = [44, 29, 24, 41, 22]; SP = (1190.0, 499.0)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n, gp, m = s; A = L + a; return f"PackedInt32Array({A}, {A+n}, {A+n+gp}, {A+n+gp+m})"
 def nd(n, res, pos, **kw): return f'[node name="{n}" parent="." instance=ExtResource("{res}")]\nposition = {v(pos)}\n' + ''.join(f'{k} = {x}\n' for k, x in kw.items()) + '\n'
