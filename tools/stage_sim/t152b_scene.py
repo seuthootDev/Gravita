@@ -1,7 +1,7 @@
 # T152b: t152b_c.json → scenes/stages/stage132/Stage132.tscn + 마감 확인(해법 셋·행성 L 약화 지름길·아이템 방치). python t152b_scene.py [chk]
 import os, sys, json, copy, numpy as np, sim42, t152b_g as g
 _, l0, _ = json.load(open('t152b_c.json'))[0]; l = g.full(l0)
-SOL = [276, 2, 23, 332, 5]; STAR = [292, 22, 25, 165, 23]; SP = (980.0, 430.0); ITEM = json.loads(os.environ.get('ITEM', '[172, 58, 16, 46, 25]'))
+SOL = [272, 101, 22, 145, 6]; STAR = [260, 47, 19, 97, 24]; SP = (1290.0, 410.0); ITEM = json.loads(os.environ.get('ITEM', '[172, 58, 16, 46, 25]'))
 def ab(s): L, a, n, gp, m = s; return L, [L+a, L+a+n, L+a+n+gp, L+a+n+gp+m]
 def one(l, s, **kw): L, t = ab(s); q = sim42.run(dict(l, star=SP), [t[0]], [t[1]], A2=[t[2]], B2=[t[3]], L=L, maxf=L + 1300, **kw); return int(q['res'][0]), int(q['fr'][0]), round(float(1 - q['used'][0]), 2), bool(q['got'][0])
 def wk(m): m = copy.deepcopy(m); m['planets'][0]['item'] = 'gravity_down'; return m

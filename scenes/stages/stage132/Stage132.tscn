@@ -24,10 +24,10 @@ display_name = "S132_NAME"
 fuel_seconds = 0.52
 world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 361.0
-solution_thrust = PackedInt32Array(278, 301, 633, 638)
-launch_frame = 276
-star_solution_thrust = PackedInt32Array(314, 339, 504, 527)
-star_launch_frame = 292
+solution_thrust = PackedInt32Array(373, 395, 540, 546)
+launch_frame = 272
+star_solution_thrust = PackedInt32Array(307, 326, 423, 447)
+star_launch_frame = 260
 item_solution_thrust = PackedInt32Array(230, 246, 292, 317)
 item_launch_frame = 172
 item_solution_items = {
@@ -110,7 +110,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(980.0, 430.0)
+position = Vector2(1290.0, 410.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
