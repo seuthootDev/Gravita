@@ -77,6 +77,7 @@ func _ready() -> void:
 	await _check_mid_unit_clear("stage115")  # T146(BACKLOG T143): 단원 22 마무리(피날레) → 보상(무효 2·약화 1) → 단원 23 첫 칸(116)
 	await _check_mid_unit_clear("stage120")  # T147a: 단원 23 마무리(피날레) → 보상(무효 2·약화 1) → 단원 24 첫 칸(121)
 	await _check_mid_unit_clear("stage125")  # T147f: 단원 24 마무리(피날레) → 보상 → 단원 25 첫 칸(126)
+	await _check_mid_unit_clear("stage130")  # T152a: 단원 25 마무리(피날레) → 보상(무효 2·약화 1) → 단원 26 첫 칸(131)
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -254,9 +255,9 @@ func _check_select_pages() -> void:
 	_key(KEY_E, false)
 	await _frames(2)
 	print("[FLOW] select last page title: %s" % sel._unit_label.text)
-	_check("select: E x26 -> one unit per page up to unit 27 · 136-140 (stays), cells 131~140 not playable", each and sel.page == 26
+	_check("select: E x26 -> one unit per page up to unit 27 · 136-140 (stays), cells 132~140 not playable", each and sel.page == 26
 		and sel._unit_label.text.contains("136–140") and cells[135].visible and not cells[134].visible
-		and cells.slice(130, 140).all(func(b: Button) -> bool: return b.disabled))
+		and cells.slice(131, 140).all(func(b: Button) -> bool: return b.disabled))
 	# T131·T135·T140·T146·T150: 91~ 단원 이름은 번역 키 → 화면에는 tr() 값(키 글자가 그대로 보이면 안 됨).
 	_check("select: unit 27 title is translated (no raw key)", not sel._unit_label.text.contains("UNIT27_NAME")
 		and sel._unit_label.text.contains(tr("UNIT27_NAME")) and tr("UNIT27_NAME") != "UNIT27_NAME")
