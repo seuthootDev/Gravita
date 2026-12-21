@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: turret_deploy_strong, 64x64, 원점=중심, 몸체 반경 R=18(육각 받침 꼭짓점), 포신 +X(오른쪽). 강화 설치탄 포대(T151b, turret_deploy의 강화판): 짙은 갈색 + 주황·검정 경고 띠 두 겹 + 겹화살촉. 탄·착탄 점·강화 표시는 코드(Turret._draw) -->
+<path d="M14 32 L23 16.4 L41 16.4 L50 32 L41 47.6 L23 47.6 Z" fill="#231108" stroke="#D9661A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M50 32 L41 47.6 L23 47.6 L30 38 Z" fill="#0B1020" fill-opacity="0.4"/>
+<path d="M34 22 L52 19 L52 45 L34 42 Z" fill="#3E1E0C" stroke="#FF8A33" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="43" y="19.5" width="4.5" height="25" rx="1.5" fill="#FF7A1A" stroke="#1A0C04" stroke-width="1"/>
+<rect x="51" y="17" width="9" height="30" rx="2.5" fill="#FF7A1A"/>
+<path d="M51 24 L60 19 M51 31 L60 26 M51 38 L60 33 M51 45 L60 40" stroke="#1A0C04" stroke-width="3" stroke-linecap="butt"/>
+<rect x="51" y="17" width="9" height="30" rx="2.5" fill="none" stroke="#FFE0C2" stroke-width="1.5"/>
+<circle cx="32" cy="32" r="9.5" fill="#3E1E0C" stroke="#FF8A33" stroke-width="1.5"/>
+<path d="M27.5 32 L32 27.5 L36.5 32 M27.5 37 L32 32.5 L36.5 37" fill="none" stroke="#FFE0C2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 27 L16.8 32 L19 37" fill="none" stroke="#FF8A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

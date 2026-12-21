@@ -3,6 +3,7 @@ extends "res://scenes/objects/space_objects/PlasmaStorm.gd"
 ## 플라즈마 허리케인(T141b, 플라즈마 폭풍의 강화판): 위험 반경 = radius × BodyClass.HURR_SCALE(닿으면 STORM, 판정 = 폭풍 hitbox 식),
 ## 바깥 회전 고리 = 중심 거리 < radius × HURR_RING이면 자기장처럼 속도를 spin × HURR_MULT × MAG_TURN × DT 돌린다(속력 그대로,
 ## StageBase._apply_abilities, 자리 = 이 프레임 sim_tick). 능력 무효 아이템이면 원본 폭풍(위험 반경 radius, 고리 없음).
+## T151b: 강화 설치탄(부모 Turret DEPLOY + strong)의 Payload면 설치된 동안만 고리도 켜진다. 원본 설치탄 아래면 고리 없음(옛 그대로).
 ## radius는 원본 폭풍과 같은 뜻(원본이면 이 크기) — 스테이지는 원본 폭풍과 같은 숫자를 쓴다. 시뮬 sim37 storm strong.
 
 const GROUP := "hurricane"
@@ -22,6 +23,7 @@ var ability_on := true:
 
 ## ItemMark·HUD 클릭 크기.
 var body_radius := 52.0
+var _f := 0
 
 
 func _ready() -> void:
@@ -29,9 +31,14 @@ func _ready() -> void:
 	_fit()
 	if Engine.is_editor_hint():
 		return
-	if _dep == null:
+	if _ring_allowed():
 		add_to_group(GROUP)
+	if _dep == null:
 		add_to_group("item_target")
+
+
+func _ring_allowed() -> bool:
+	return _dep == null or _dep.strong
 
 
 func is_ability_object() -> bool:
@@ -63,7 +70,9 @@ func _fit() -> void:
 
 ## 우주선 중심이 바깥 회전 고리 안인가(능력 무효면 늘 false).
 func in_ring(pos: Vector2) -> bool:
-	return ability_on and _dep == null and pos.distance_to(global_position) < ring_radius()
+	if not ability_on or not _ring_allowed() or (_dep != null and not _dep.deploy_on(_f)):
+		return false
+	return pos.distance_to(global_position) < ring_radius()
 
 
 ## 고리 회전(MAG_TURN 배수, 부호 = 방향).
@@ -73,6 +82,7 @@ func ring_turn() -> float:
 
 func sim_tick(t: float) -> void:
 	super.sim_tick(t)
+	_f = roundi(t * 60.0)
 	var sp := get_node_or_null("Hazard/Sprite") as Sprite2D
 	if sp:
 		var s := float(signi(spin) if spin != 0 else -1)
@@ -86,7 +96,7 @@ func _draw() -> void:
 	for i in n:
 		var a := i * TAU / n + _t * 0.6
 		draw_arc(Vector2.ZERO, hr * 1.05, a, a + TAU / n * 0.55, 6, Color(C_HURR if ability_on else C_RING, 0.55 + 0.15 * sin(_t * 3.0)), 2.0 if ability_on else 1.5, true)
-	if not ability_on or _dep != null:
+	if not ability_on or not _ring_allowed():
 		return
 	var rr := ring_radius()
 	var s := float(signi(spin) if spin != 0 else -1)

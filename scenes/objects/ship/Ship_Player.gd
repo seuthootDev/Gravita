@@ -248,15 +248,46 @@ func set_lens_offset(world_off: Vector2) -> void:
 	var local := world_off.rotated(-rotation)
 	$ShipSprite.position = local
 	booster_sprite.position = BOOSTER_POS + local
-	for n in [_sparks, _lock, _shield]:
+	for n in [_sparks, _lock, _ice, _shield]:
 		if n:
 			n.position = local
+
+
+## 아인슈타인 링(T151b) 둘째 상: on이면 우주선 그림 전체(선체·불꽃·전기 불꽃·잠김·얼음·보호막)를 같은 상태로 world_off 자리에 하나 더 그린다.
+## 첫 상과 다른 점은 없다(진짜 표시 없음). 덮개 그림은 get_parent().rotation을 보므로 복사본도 우주선 바로 아래 자식이다.
+## set_lens_offset 다음에 부른다. 판정·물리와 무관.
+var _ghosts := {}
+
+
+func set_ghost(on: bool, world_off: Vector2) -> void:
+	if not on:
+		for g in _ghosts.values():
+			g.visible = false
+		return
+	var d := (world_off - lens_offset).rotated(-rotation)
+	for src: Node2D in [booster_sprite, $ShipSprite, _sparks, _lock, _ice, _shield]:
+		if src == null:
+			continue
+		var g: Node2D = _ghosts.get(src)
+		if g == null:
+			g = src.duplicate()
+			_ghosts[src] = g
+			add_child(g)
+		for p in src.get_property_list():
+			if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+				g.set(p.name, src.get(p.name))
+		g.visible = src.visible
+		g.modulate = src.modulate
+		g.scale = src.scale
+		g.position = src.position + d
+		g.queue_redraw()
 
 
 ## 과열 폭발(T30): 선체를 숨기고 폭발 연출을 붙인다. 결과가 난 뒤에만 부른다.
 func explode() -> void:
 	stop_booster()
 	$ShipSprite.visible = false
+	set_ghost(false, Vector2.ZERO)
 	var burst := Node2D.new()
 	burst.set_script(preload("res://scenes/objects/ship/HeatBurst.gd"))
 	add_child(burst)

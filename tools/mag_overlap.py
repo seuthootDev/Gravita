@@ -11,6 +11,8 @@ T136a 강화판: 용암(Planet_Lava, 열 영역 (몸체 + 80) × 1.3)이 다른 
 T145b 강화판 F: 거대 플레어(Planet_MagnetarFlare)는 마그네타와 같음. 자기꼬리(Planet_Magtail)는 원(몸체 + 90) + 물방울 꼬리
 (tail_dir_deg, 끝 = 중심에서 R + 260, 끝 반폭 30)를 축 위 원 21개로 근사해 다른 자기장 영역(자기장 행성 포함)과 겹치면 실패(2026-12-17 사람:
 C13이 물방울을 다룬다).
+T151b 강화판 I: 강화 설치탄이 설치하는 자기꼬리 영역(포대 자식 MagtailZone, 자리 = 포대 + 방향 × reach, 원 radius + 같은 꼬리)도 자기꼬리로 센다
+(켜진 240f 동안 겹치면 바늘 창은 같다 — 켜지는 때는 안 봄).
 출력: 문제 줄들(없으면 빈 출력). 종료 코드 0/1."""
 import glob, math, re, sys
 
@@ -55,6 +57,35 @@ def scan(path, table=None):
     return zones
 
 
+def deployed(path):
+    """포대 자식 MagtailZone(강화 설치탄)을 자기꼬리 영역으로. 값이 씬에 없으면 노드 기본값(reach 400, radius 100, 각 0)."""
+    txt = open(path, encoding='utf-8').read()
+    m = re.search(r'\[ext_resource [^\]]*space_objects/MagtailZone\.tscn" id="([^"]+)"', txt)
+    if not m:
+        return []
+    blks = re.split(r'\n(?=\[)', txt)
+
+    def num(b, key, d):
+        q = re.search(r'^%s = ([-\d.e]+)' % key, b, re.M)
+        return float(q.group(1)) if q else d
+    out = []
+    for b in blks:
+        h = re.match(r'\[node name="([^"]+)" (?:[^\]]* )?parent="([^"]+)" instance=ExtResource\("%s"\)' % re.escape(m.group(1)), b)
+        if not h:
+            continue
+        x = y = 0.0
+        if h.group(2) != '.':
+            par, _, nm = h.group(2).rpartition('/')
+            t = next(q for q in blks if re.match(r'\[node name="%s" [^\]]*parent="%s"' % (re.escape(nm), re.escape(par or '.')), q))
+            p = re.search(r'^position = Vector2\(([-\d.]+), ([-\d.]+)\)', t, re.M); a = math.radians(num(t, 'aim_deg', 0.0)); r = num(t, 'reach', 400.0)
+            x = (float(p.group(1)) if p else 0.0) + math.cos(a) * r; y = (float(p.group(2)) if p else 0.0) + math.sin(a) * r
+        else:
+            p = re.search(r'^position = Vector2\(([-\d.]+), ([-\d.]+)\)', b, re.M)
+            if p: x, y = float(p.group(1)), float(p.group(2))
+        out.append((h.group(2) + '/' + h.group(1), 'magtail', x, y, num(b, 'radius', 100.0), num(b, 'tail_dir_deg', 0.0)))
+    return out
+
+
 def circles(z):
     """영역을 원 목록으로: 보통 = 원 하나, 자기꼬리 = 축 위 원 21개(가늘어지는 캡슐 근사)."""
     if z[1] != 'magtail':
@@ -70,7 +101,7 @@ def overlap(a, b):
 def main():
     bad = []
     for path in sorted(glob.glob('scenes/stages/stage*/*.tscn')):
-        z = scan(path)
+        z = scan(path) + deployed(path)
         n = re.search(r'stage(\d+)[/\\]', path)
         if n and int(n.group(1)) in CAP_STAGES and sum(1 for q in z if q[1] == 'magnetar') > 2:
             bad.append('%s: magnetar > 2' % path)

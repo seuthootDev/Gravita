@@ -119,6 +119,8 @@ var flight_burn := PackedByteArray()
 @export var lens_result_paths := false
 var lens_frames := 0
 var lens_full_frames := 0
+## 아인슈타인 링(T151b): 우주선 상이 둘이던 출발 뒤 프레임 수.
+var ring_frames := 0
 ## 출발 뒤 붉은 요정 영역 안에 있던 물리 프레임 수(T58, 테스트용. 시뮬 sim14 `sprite_f`).
 var sprite_frames := 0
 ## 출발 뒤 바람(직선 띠·원형 고리)을 받은 물리 프레임 수(T74, 테스트용. 시뮬 sim17 `wind_f`).
@@ -577,17 +579,27 @@ func _update_lens(count: bool) -> void:
 		return
 	var pos := ship.global_position
 	var off := Vector2.ZERO
+	var off2 := Vector2.ZERO  # T151b 둘째 상: 보통 렌즈는 같은 어긋남, 링은 반대
+	var two := false
 	var w := 0.0
 	for l in _lenses:
 		var lw: float = l.weight(pos)
 		off += l.shift * lw
 		w = maxf(w, lw)
+		if l.has_method("ghost_shift"):
+			off2 += l.ghost_shift() * lw
+			two = two or (lw > 0.0 and l.doubles())
+		else:
+			off2 += l.shift * lw
 	ship.set_lens_offset(off)
+	ship.set_ghost(two, off2)
 	if count:
 		if w > 0.0:
 			lens_frames += 1
 		if w >= 1.0:
 			lens_full_frames += 1
+		if two:
+			ring_frames += 1
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -742,11 +754,12 @@ func _apply_tgf(pos: Vector2) -> void:
 
 ## 추진 봉인탄(T110a): 프레임 시작 위치가 탄에 닿으면 그 탄이 사라지고 SEAL_LOCK_F 잠김(보호막 READY면 대신 깨짐). 피날레 중엔 쏘지 않는다.
 ## T110b: 빙결탄 = 같은 자리에서 FREEZE_F 멈춤(보호막 같음), 급유 캡슐 = 연료 + 지급량 × CAPSULE_RATIO(보호막 무관). 포대 트리 순서. 시뮬 sim29와 같은 식.
+## T151b: 확산 봉인탄(strong SHELL) = 사거리 끝 터짐도 맞음(burst_hits), 잠김 BURST_LOCK_F. 시뮬 sim42.
 func _apply_shells(pos: Vector2) -> void:
 	if finale_active:
 		return
 	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
-		if not t.fires_shot() or not t.shell_hits(pos, frame):
+		if not t.fires_shot() or not (t.shell_hits(pos, frame) or t.burst_hits(pos, frame)):
 			continue
 		if t.is_tanker():
 			ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + ship.fuel_max * BodyClass.CAPSULE_RATIO)
@@ -763,7 +776,7 @@ func _apply_shells(pos: Vector2) -> void:
 				if t.leaves_frost():
 					_add_cryo_frost(pos)
 			else:
-				tgf_lock_until = frame + BodyClass.SEAL_LOCK_F
+				tgf_lock_until = maxi(tgf_lock_until, frame + t.seal_f())  # T151b: 긴 쪽이 남음(원본 봉인탄이 90·120f 잠김을 줄이지 않게)
 				seal_hits += 1
 
 

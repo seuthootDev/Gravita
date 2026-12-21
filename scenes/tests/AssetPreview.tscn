@@ -72,6 +72,8 @@
 [ext_resource type="Texture2D" path="res://assets/svg/space/turret_rapid.svg" id="t151a_rapid"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/turret_gunrev.svg" id="t151a_gunrev"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/turret_cryo.svg" id="t151a_cryo"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_burst.svg" id="t151b_burst"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_deploy_strong.svg" id="t151b_deploy"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -424,3 +426,11 @@ texture = ExtResource("t151a_gunrev")
 [node name="turret_cryo" type="Sprite2D" parent="."]
 position = Vector2(1040, 610)
 texture = ExtResource("t151a_cryo")
+
+[node name="turret_burst" type="Sprite2D" parent="."]
+position = Vector2(40, 40)
+texture = ExtResource("t151b_burst")
+
+[node name="turret_deploy_strong" type="Sprite2D" parent="."]
+position = Vector2(100, 40)
+texture = ExtResource("t151b_deploy")

@@ -248,6 +248,13 @@ const GUN_REVERSE := -0.8
 const CRYO_FREEZE_F := 45
 const CRYO_FROST_R := 80.0
 const CRYO_FROST_F := 180
+## 강화판 I(T151b): Turret SHELL/DEPLOY + strong. 시뮬 sim42 상단과 같아야 한다.
+## 확산 봉인탄: 직접 맞지 않은 탄이 사거리 끝(착탄 나이 = gun_hit_age)부터 BURST_F 동안 터짐, 프레임 시작 위치가 BURST_R 안이면 잠김 BURST_LOCK_F
+## (직접 맞아도 같음, 탄 하나에 한 번, 잠김은 긴 쪽이 남음). period ≥ 착탄 나이 + BURST_F. 능력 무효 = 원본(직접 맞을 때만 SEAL_LOCK_F).
+## 강화 설치탄: 설치물이 태양풍 띠(SOLAR_WIND)·자기꼬리 영역(MAGTAIL_*)·허리케인(HURR_*). 능력 무효 = 원본 설치물. 새 수치 없음.
+const BURST_R := 90.0
+const BURST_F := 12
+const BURST_LOCK_F := 90
 ## T118a 구조 캡슐: RESCUE_DRIFT px/s로 곧게 표류(중력 아님), drift_len을 다 가면 잃음. 프레임 시작 위치와 중심 거리 < RESCUE_HIT면 끌기 시작,
 ## 끄는 동안 추진 가속 × RESCUE_THRUST, 그림은 우주선 뒤 RESCUE_TOW px.
 const RESCUE_DRIFT := 12.0

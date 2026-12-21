@@ -10,6 +10,8 @@ extends Node2D
 ## PlasmaStorm, 기존 기믹 그대로)를 켠다(deploy_on). Payload는 _enter_tree에서 착탄 점으로 옮기고, 스스로 부모 deploy_on을 보고 판정·그림을 켠다(sim31).
 ## T151a 강화판 H(strong): LASER = 연사 포대(20f × 3), GRAVGUN = 역중력건(× −0.8), FREEZE = 극저온탄(45f + 서리 영역 CryoFrost).
 ## 능력 무효면 원본 수준으로 남는다(fires, strong_on). 시뮬 sim41.
+## T151b 강화판 I(strong): SHELL = 확산 봉인탄(burst_hits: 사거리 끝에서 반지름 BURST_R로 터짐, 잠김 BURST_LOCK_F),
+## DEPLOY = 강화 설치탄(Payload가 강화판 기믹, 이 포대의 ability_on을 Payload가 따라감). 시뮬 sim42.
 ## 중력 없음. 수치 = BodyClass 포대 표, 시뮬 tools/stage_sim/sim28.py와 같은 식(프레임 정수 나이, 우주선 중심 판정).
 ## 판정은 StageBase가 부른다: 레이저 = _apply_hazards(적분 뒤) laser_hits, 봉인탄 = 프레임 시작 위치 shell_hits(TGF 자리),
 ## 몸체 = body_hits(선체 캡슐, 코로나와 같은 기하). 능력 무효(is_ability_object) = 쏘지 않음(몸체 충돌은 그대로).
@@ -32,6 +34,10 @@ const C_DEPLOY := Color(1.0, 0.82, 0.25)
 const C_RAPID := Color(0.86, 0.06, 0.24)
 const C_GUN_REV := Color(0.5, 0.3, 1.0)
 const C_CRYO := Color(0.1, 0.72, 0.88)
+const C_BURST := Color(0.66, 0.3, 1.0)
+const C_BURST_DARK := Color(0.2, 0.06, 0.34)
+const C_DEPLOY_STRONG := Color(1.0, 0.5, 0.1)
+const C_DEPLOY_DARK := Color(0.3, 0.13, 0.03)
 const C_DARK := Color(0.1, 0.1, 0.1)
 ## 착탄 점 아이콘 원 반경(px).
 const BADGE_R := 20.0
@@ -63,7 +69,7 @@ const GAP := 7.0
 		gun_up = value
 		queue_redraw()
 @export var target: NodePath
-## 강화판 H(T151a): LASER·GRAVGUN·FREEZE에만 뜻이 있다.
+## 강화판 H·I(T151a·T151b): TANKER만 빼고 모두 뜻이 있다.
 @export var strong := false:
 	set(value):
 		strong = value
@@ -75,6 +81,7 @@ var ability_on := true:
 		var b := get_node_or_null("Body") as CanvasItem
 		if b:
 			b.modulate = Color.WHITE if value or strong else Color(0.6, 0.62, 0.7, 0.8)
+		_pass_ability()
 		queue_redraw()
 
 ## ItemMark·HUD 클릭 크기.
@@ -83,6 +90,10 @@ var _frame := 0
 var _silent := false
 ## 우주선에 맞아 사라진 탄 번호(한 탄은 한 번만).
 var _hit_shell := -1000000
+## 확산 봉인탄(그림용): 우주선에 직접 맞은 프레임·자리, 사거리 끝 터짐에 맞은 탄 번호(맞은 뒤에도 터짐 그림을 끝까지 그린다).
+var _hit_frame := -1000000
+var _hit_pos := Vector2.ZERO
+var _burst_shell := -1000000
 ## 중력건: 탄이 사라지는(행성에 닿는) 주기 안 나이, 목표 노드.
 var _gun_hit_age := 0
 var _target: Node2D = null
@@ -98,6 +109,15 @@ func _place_payload() -> void:
 	var p := get_node_or_null("Payload") as Node2D
 	if p and kind == Kind.DEPLOY:
 		p.position = aim() * reach
+
+
+## 강화 설치탄: 능력 무효를 설치물에 넘긴다(설치물 = 원본 수준). 원본 포대는 deploy_on이 꺼지므로 그대로 둔다.
+func _pass_ability() -> void:
+	if Engine.is_editor_hint() or kind != Kind.DEPLOY or not strong:
+		return
+	var p := get_node_or_null("Payload")
+	if p:
+		p.set("ability_on", ability_on)
 
 
 func _ready() -> void:
@@ -118,6 +138,9 @@ func _ready() -> void:
 		push_warning("Turret %s: 중력건은 period ≥ GUN_F이고 target이 있어야 함(시뮬 sim30 assert)" % name)
 	if kind == Kind.DEPLOY and (period_frames < BodyClass.DEPLOY_F or get_node_or_null("Payload") == null):
 		push_warning("Turret %s: 설치탄은 period ≥ DEPLOY_F이고 자식 Payload가 있어야 함(시뮬 sim31 assert)" % name)
+	if kind == Kind.SHELL and strong and period_frames < _gun_hit_age + BodyClass.BURST_F:
+		push_warning("Turret %s: 확산 봉인탄은 다음 주기 전에 터짐이 끝나야 함(시뮬 sim42 assert)" % name)
+	_pass_ability()
 
 
 func _orient() -> void:
@@ -143,6 +166,11 @@ func fires() -> bool:
 ## 맞으면 멈추는 프레임 / 서리 영역을 남기는가(극저온탄).
 func freeze_f() -> int:
 	return BodyClass.CRYO_FREEZE_F if strong_on() else BodyClass.FREEZE_F
+
+
+## 봉인탄에 맞으면 잠기는 프레임(확산 봉인탄은 터짐에 닿아도 같음).
+func seal_f() -> int:
+	return BodyClass.BURST_LOCK_F if strong_on() else BodyClass.SEAL_LOCK_F
 
 
 func leaves_frost() -> bool:
@@ -176,7 +204,7 @@ func is_deployer() -> bool:
 
 ## 설치된 기믹이 켜진 프레임인가: 능력 켬, 피날레 아님(지금 값), (나이 − 착탄 나이) % period < DEPLOY_F. 시뮬 sim31 ON[f].
 func deploy_on(f: int) -> bool:
-	if kind != Kind.DEPLOY or not ability_on:
+	if kind != Kind.DEPLOY or not fires():
 		return false
 	var st := get_tree().get_first_node_in_group("stage") if is_inside_tree() else null
 	if st != null and st.get("finale_active") == true:
@@ -297,6 +325,25 @@ func shell_hits(world_pos: Vector2, f: int) -> bool:
 	if world_pos.distance_to(global_position + aim() * dd) >= shot_hit():
 		return false
 	_hit_shell = _g(f) / period_frames
+	_hit_frame = f
+	_hit_pos = world_pos
+	return true
+
+
+## 확산 봉인탄이 사거리 끝에서 터진 뒤 지난 프레임(0 ~ BURST_F − 1), 아니면 −1. 직접 맞아 사라진 탄은 여기서 안 터진다.
+func burst_k(f: int) -> int:
+	if kind != Kind.SHELL or not strong_on() or _g(f) / period_frames == _hit_shell:
+		return -1
+	var k := age(f) - _gun_hit_age
+	return k if k >= 0 and k < BodyClass.BURST_F else -1
+
+
+## 프레임 시작 위치가 터짐 안인가. 탄 하나에 한 번(번호 기억). 시뮬 sim42 같은 식.
+func burst_hits(world_pos: Vector2, f: int) -> bool:
+	if burst_k(f) < 0 or world_pos.distance_to(global_position + aim() * reach) >= BodyClass.BURST_R:
+		return false
+	_hit_shell = _g(f) / period_frames
+	_burst_shell = _hit_shell
 	return true
 
 
@@ -325,7 +372,7 @@ func _draw() -> void:
 	var p1 := d * reach
 	var col: Color = [C_LASER, C_RIM, C_ICE, C_FUEL, C_GUN_UP if gun_up and not strong else C_GUN_DOWN, C_DEPLOY][kind]
 	if strong_on():
-		col = {Kind.LASER: C_RAPID, Kind.GRAVGUN: C_GUN_REV, Kind.FREEZE: C_CRYO}.get(kind, col)
+		col = {Kind.LASER: C_RAPID, Kind.GRAVGUN: C_GUN_REV, Kind.FREEZE: C_CRYO, Kind.SHELL: C_BURST, Kind.DEPLOY: C_DEPLOY_STRONG}.get(kind, col)
 	var live := fires() and not _silent
 	# 정해진 선: 늘 보이는 옅은 점선 + 끝 눈금(준비 단계에서 길이 읽힌다).
 	_dashed(p0, p1, Color(col if live else C_OFF, 0.22), 1.5)
@@ -335,6 +382,8 @@ func _draw() -> void:
 	if not live:
 		return
 	var a := age(_frame)
+	if kind == Kind.SHELL and strong_on():
+		_draw_burst(p1, a)
 	if kind == Kind.GRAVGUN:
 		_draw_gun_effect(col)
 		draw_circle(d * (BodyClass.TURRET_BODY - 3.0), 4.0, col)  # 포구 색(몸체 SVG는 봉인탄 것)
@@ -384,11 +433,15 @@ func _draw() -> void:
 				_draw_chevron(c, 3.5, Color(1, 1, 1, 0.95))
 		elif dd >= 0.0:
 			var c := d * dd
+			if strong_on():  # 확산 봉인탄: 짙은 보라 탄 + 도는 돌기 넷
+				for i in 4:
+					var u := Vector2.from_angle(i * TAU / 4.0 + _frame * 0.1)
+					_draw_out(c + u * 10.0, u, 4.5, col)
 			for i in range(3, 0, -1):  # 꼬리
-				draw_circle(c - d * (i * 7.0), 5.0 - i, Color(C_RIM, 0.08 * (4 - i)))
-			draw_circle(c, 11.0, Color(C_RIM, 0.12))
-			draw_circle(c, 7.0, C_SHELL)
-			draw_arc(c, 7.0, 0.0, TAU, 24, C_RIM, 2.0, true)
+				draw_circle(c - d * (i * 7.0), 5.0 - i, Color(col, 0.08 * (4 - i)))
+			draw_circle(c, 11.0, Color(col, 0.12))
+			draw_circle(c, 7.0, C_BURST_DARK if strong_on() else C_SHELL)
+			draw_arc(c, 7.0, 0.0, TAU, 24, col, 2.0, true)
 			draw_circle(c, 2.0, C_RIM)
 
 
@@ -424,12 +477,40 @@ func _draw_gun_effect(col: Color) -> void:
 		_draw_chevron(p, 4.0, Color(1, 1, 1, fade))
 
 
+## 확산 봉인탄: 터질 자리 점선 원(늘 보임, 탄이 다가올수록 진해짐) → 터지는 BURST_F 동안 판정 원판 + 퍼지는 고리(뒤 10f 사그라짐).
+## 직접 맞은 탄은 맞은 자리에서 터진다(그림만, 이미 잠김).
+func _draw_burst(end: Vector2, a: int) -> void:
+	var id := _g(_frame) / period_frames
+	var direct := id == _hit_shell and id != _burst_shell
+	var u := 0.0
+	if a < _gun_hit_age and not direct:
+		u = clampf(float(a - BodyClass.SHELL_WARN_F) / maxi(1, _gun_hit_age - BodyClass.SHELL_WARN_F), 0.0, 1.0)
+	draw_circle(end, BodyClass.BURST_R, Color(C_BURST, 0.03 + 0.07 * u))
+	_dashed_circle(end, BodyClass.BURST_R, Color(C_BURST, 0.4 + 0.5 * u))
+	var c := to_local(_hit_pos) if direct else end
+	var k := _frame - _hit_frame if direct else a - _gun_hit_age
+	const FADE := 10
+	if k < 0 or k >= BodyClass.BURST_F + FADE:
+		return
+	var al := 1.0 if k < BodyClass.BURST_F else 1.0 - float(k - BodyClass.BURST_F + 1) / (FADE + 1)
+	var g := 1.0 - pow(1.0 - minf(1.0, float(k + 1) / BodyClass.BURST_F), 2.0)
+	draw_circle(c, BodyClass.BURST_R, Color(C_BURST, 0.26 * al))
+	draw_arc(c, BodyClass.BURST_R, 0.0, TAU, 72, Color(C_BURST.lightened(0.45), 0.95 * al), 3.0, true)
+	draw_arc(c, BodyClass.BURST_R * g, 0.0, TAU, 72, Color(C_BURST, 0.55 * al), 9.0, true)
+	for i in 8:
+		var v := Vector2.from_angle(i * TAU / 8.0)
+		draw_line(c + v * BodyClass.BURST_R * g * 0.55, c + v * BodyClass.BURST_R * g * 0.9, Color(C_RIM, 0.7 * al), 2.0, true)
+
+
 ## 설치탄 착탄 점: 설치될 자리 점선 윤곽(꺼진 동안) + 아이콘 원(점선 원 + 기믹 아이콘) + 켜진 동안 줄어드는 노랑 테두리(남은 시간).
 func _draw_deploy_badge(c: Vector2, live: bool) -> void:
 	var p := get_node_or_null("Payload") as Node2D
+	if p and Engine.is_editor_hint() and p.get_script() != null and not p.get_script().is_tool():
+		p = null  # 에디터에서 @tool 아닌 설치물(폭풍)은 자리 표시 인스턴스라 메서드를 부를 수 없다(아이콘·윤곽 생략)
 	var dk: String = p.deploy_kind() if p and p.has_method("deploy_kind") else ""
 	var left := deploy_left(_frame) if live and not _silent else 0
-	var base := C_DEPLOY if live else C_OFF
+	var cd := C_DEPLOY_STRONG if strong_on() else C_DEPLOY
+	var base := cd if live else C_OFF
 	if left <= 0 and p:  # 생길 자리: 기믹 윤곽 점선(옅게)
 		var oc := Color(base, 0.3)
 		if dk == "wind":
@@ -438,19 +519,41 @@ func _draw_deploy_badge(c: Vector2, live: bool) -> void:
 			for i in 4:
 				_dashed(c + (corners[i] * 0.5).rotated(p.rotation), c + (corners[(i + 1) % 4] * 0.5).rotated(p.rotation), oc, 1.5)
 		else:
-			var r: float = p.get("radius")
-			_dashed_circle(c, r, oc)
+			_dashed_circle(c, _payload_r(p), oc)
+			if strong_on() and p.has_method("tail_outline"):  # 자기꼬리 영역: 꼬리 윤곽도
+				var tp: PackedVector2Array = p.tail_outline()
+				for i in range(0, tp.size() - 1, 2):
+					draw_line(c + tp[i], c + tp[i + 1], oc, 1.5, true)
+			if strong_on() and p.has_method("ring_radius"):  # 허리케인: 바깥 회전 고리도
+				_dashed_circle(c, p.ring_radius(), oc)
 	# 아이콘 원: 어두운 바탕 + 점선 테 + 아이콘
 	draw_circle(c, BADGE_R, Color(0.05, 0.06, 0.1, 0.7))
 	_dashed_circle(c, BADGE_R, Color(base, 0.85 if live else 0.5))
 	_draw_dep_icon(c, dk, p, live)
+	if live and strong_on():
+		_draw_strong_mark(c)
 	if left > 0:  # 남은 시간: 줄어드는 테두리 + 끝나기 30f 전 깜빡. 둥근 기믹(폭풍·자기장)은 몸이 아이콘을 덮으므로 기믹 바깥에 두른다.
 		var blink := 1.0 if left > 30 else 0.45 + 0.55 * absf(sin(left * 0.35))
 		var rr := BADGE_R + 4.0
 		if p and dk != "wind":
-			rr = float(p.get("radius")) + 14.0
-		draw_arc(c, rr, 0.0, TAU, 64, Color(C_DEPLOY, 0.18 * blink), 4.0, true)
-		draw_arc(c, rr, -PI / 2.0, -PI / 2.0 + TAU * left / BodyClass.DEPLOY_F, 64, Color(C_DEPLOY, 0.95 * blink), 4.0, true)
+			rr = _payload_r(p) + 14.0
+		draw_arc(c, rr, 0.0, TAU, 64, Color(cd, 0.18 * blink), 4.0, true)
+		draw_arc(c, rr, -PI / 2.0, -PI / 2.0 + TAU * left / BodyClass.DEPLOY_F, 64, Color(cd, 0.95 * blink), 4.0, true)
+
+
+## 설치될 기믹의 지금 몸 반경(허리케인은 × HURR_SCALE, 무효면 원본).
+func _payload_r(p: Node2D) -> float:
+	return p.hazard_radius() if p.has_method("hazard_radius") else float(p.get("radius"))
+
+
+## 강화 표시: 아이콘 원 위쪽의 겹친 위 화살촉 둘(짙은 바탕).
+func _draw_strong_mark(c: Vector2) -> void:
+	var m := c + Vector2(0, -BADGE_R)
+	draw_circle(m, 8.5, C_DEPLOY_DARK)
+	draw_arc(m, 8.5, 0.0, TAU, 24, C_DEPLOY_STRONG, 1.5, true)
+	for i in 2:
+		var y := -1.0 + i * 4.0
+		draw_polyline(PackedVector2Array([m + Vector2(-4.0, y + 1.5), m + Vector2(0, y - 2.5), m + Vector2(4.0, y + 1.5)]), Color(1, 0.95, 0.85), 1.8, true)
 
 
 ## 설치될 기믹 아이콘(코드 그림): 자기장 = 도는 화살 호(초록 시계/보라 반시계), 바람 = 바람 방향 화살촉 셋, 폭풍 = 분홍 소용돌이.
@@ -483,6 +586,15 @@ func _draw_dep_icon(c: Vector2, dk: String, p: Node2D, live: bool) -> void:
 
 ## 설치탄 탄: 노랑 탄 + 검정 "!" + 꼬리.
 func _draw_deploy_shot(c: Vector2, d: Vector2) -> void:
+	if strong_on():  # 강화: 어두운 탄 + 주황 테 두 겹 + 흰 "!"
+		for i in range(3, 0, -1):
+			draw_circle(c - d * (i * 7.0), 5.0 - i, Color(C_DEPLOY_STRONG, 0.16 * (4 - i)))
+		draw_circle(c, 9.0, C_DEPLOY_DARK)
+		draw_arc(c, 9.0, 0.0, TAU, 24, C_DEPLOY_STRONG, 2.0, true)
+		draw_arc(c, 13.0, 0.0, TAU, 24, Color(C_DEPLOY_STRONG, 0.7), 1.5, true)
+		draw_line(c + Vector2(0, -4.5), c + Vector2(0, 1.0), C_RIM, 2.2, true)
+		draw_circle(c + Vector2(0, 3.6), 1.2, C_RIM)
+		return
 	for i in range(3, 0, -1):
 		draw_circle(c - d * (i * 7.0), 5.0 - i, Color(C_DEPLOY, 0.12 * (4 - i)))
 	draw_circle(c, 12.0, Color(C_DEPLOY, 0.16))

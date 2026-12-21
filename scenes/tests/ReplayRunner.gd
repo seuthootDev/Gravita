@@ -255,6 +255,30 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "tess_strong_answer", "scene": "T126a_Tess.tscn", "props": {"Room": {"strong": true}}, "expect": "WIN", "frames": 179, "point": 0},
 	{"name": "tess_strong_p1", "scene": "T126a_Tess.tscn", "props": {"Room": {"strong": true}}, "tess": {"launch_frame": 0, "thrust": [254, 264]}, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 1},
 	{"name": "tess_strong_force_p2", "scene": "T126a_Tess.tscn", "props": {"Room": {"strong": true}}, "force_point": 2, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 2},
+	# T151b 강화판 I(tools/stage_sim/t151b.py obj, sim42). 확산 봉인탄 = T110a 배치, 사거리 끝 (448,480)이 길에서 60px(원본이면 안 맞음). 출발 60 = 터진 뒤 지나감.
+	# 강화 설치탄 = T118b 배치(착탄 점 (576,400)): 자기꼬리(꼬리 60°)·태양풍 띠·허리케인. storm_ring = 고리(88)만 스침. 능력 무효 = 원본 설치물.
+	# 아인슈타인 링 = T97 배치(물리는 그대로 217): ringf = 상이 둘이던 프레임.
+	{"name": "burst_hit", "scene": "T151b_Burst.tscn", "expect": "WIN", "frames": 189, "seals": 1, "locked": 90},
+	{"name": "burst_late", "scene": "T151b_Burst.tscn", "launch_frame": 60, "thrust": [60, 460], "expect": "WIN", "frames": 224, "seals": 0, "locked": 0},
+	{"name": "burst_shield", "scene": "T151b_Burst.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 164, "seals": 0, "locked": 0},
+	{"name": "burst_ability_off", "scene": "T151b_Burst.tscn", "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 164, "seals": 0, "locked": 0},
+	{"name": "burst_direct", "scene": "T151b_Burst.tscn", "props": {"Turret": {"reach": 400.0}}, "expect": "WIN", "frames": 183, "seals": 1, "locked": 90},
+	{"name": "burst_direct_off", "scene": "T151b_Burst.tscn", "props": {"Turret": {"reach": 400.0}}, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 178, "seals": 1, "locked": 60},
+	{"name": "depS_mag_on", "scene": "T151b_DepMag.tscn", "expect": "WIN", "frames": 150},
+	{"name": "depS_mag_late", "scene": "T151b_DepMag.tscn", "launch_frame": 300, "expect": "FAIL(MAP_OUT)", "frames": 590},
+	{"name": "depS_mag_ability_off", "scene": "T151b_DepMag.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 241},
+	{"name": "depS_wind_on", "scene": "T151b_DepWind.tscn", "expect": "WIN", "frames": 202},
+	{"name": "depS_wind_late", "scene": "T151b_DepWind.tscn", "launch_frame": 300, "expect": "FAIL(MAP_OUT)", "frames": 590},
+	{"name": "depS_wind_ability_off", "scene": "T151b_DepWind.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 290},
+	{"name": "depS_storm_on", "scene": "T151b_DepStorm.tscn", "expect": "FAIL(STORM)", "frames": 93},
+	{"name": "depS_storm_late", "scene": "T151b_DepStorm.tscn", "launch_frame": 300, "expect": "WIN", "frames": 515},
+	{"name": "depS_storm_ability_off", "scene": "T151b_DepStorm.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(STORM)", "frames": 96},
+	{"name": "depS_storm_shield", "scene": "T151b_DepStorm.tscn", "items": {"@shield": "shield"}, "expect": "FAIL(MAP_OUT)", "frames": 239},
+	{"name": "depS_storm_ring", "scene": "T151b_DepStorm.tscn", "props": {"Ship": {"position": Vector2(150, 320)}}, "expect": "FAIL(MAP_OUT)", "frames": 306},
+	{"name": "depS_storm_ring_off", "scene": "T151b_DepStorm.tscn", "props": {"Ship": {"position": Vector2(150, 320)}}, "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 290},
+	{"name": "depS_mag_ends_inside", "scene": "T151b_DepMag.tscn", "launch_frame": 210, "expect": "FAIL(MAP_OUT)", "frames": 524},
+	{"name": "ring_two", "scene": "T151b_Ring.tscn", "expect": "WIN", "frames": 217, "lensf": 63, "lensfull": 53, "ringf": 63},
+	{"name": "ring_ability_off", "scene": "T151b_Ring.tscn", "items": {"Lens": "ability_off"}, "expect": "WIN", "frames": 217, "lensf": 63, "lensfull": 53, "ringf": 0},
 	# T151a 강화판 H(tools/stage_sim/t151a.py obj, sim41). 연사 = T110a 레이저 배치(발사 60~79·100~119·140~159): 출발 0 = 첫 틈, 20 = 둘째 발, 60 = 셋째 발, 90 = 셋째 발 뒤,
 	# 능력 무효 = 원본 30f 한 번(20 통과·0 걸림). 역중력건 = T118a 배치(×−0.8 = 밀려 올라가 Goal, 무효 = 원본 ×0.5 = gun_down 줄과 같은 291). 극저온 = T110b 배치(멈춤 45 + 서리로 느려짐,
 	# 무효 = freeze_hit 줄과 같은 302, 용암 열과 겹친 서리 = 김 15프레임).
@@ -459,7 +483,7 @@ func _ready() -> void:
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["steamf", "steam"], ["seals", "seals"], ["freezes", "freezes"], ["frozen", "frozen"], ["caps", "caps"], ["towf", "towf"], ["gunf", "gunf"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["ringf", "ring"], ["steamf", "steam"], ["seals", "seals"], ["freezes", "freezes"], ["frozen", "frozen"], ["caps", "caps"], ["towf", "towf"], ["gunf", "gunf"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
@@ -510,7 +534,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0, "towf": -1, "gunf": 0, "rescued": false, "point": -1, "tess_n": 0, "tess_answer": -1}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "ring": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0, "towf": -1, "gunf": 0, "rescued": false, "point": -1, "tess_n": 0, "tess_answer": -1}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -536,6 +560,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.finage = stage.get("_done_age_mark")
 	result.lens = stage.get("lens_frames")
 	result.lensfull = stage.get("lens_full_frames")
+	result.ring = stage.get("ring_frames")
 	result.steam = stage.get("steam_frames")
 	result.seals = stage.get("seal_hits")
 	result.freezes = stage.get("freeze_hits")

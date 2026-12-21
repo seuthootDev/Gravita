@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- gravita: turret_burst, 64x64, 원점=중심, 몸체 반경 R=18(육각 받침 꼭짓점), 포신 +X(오른쪽). 확산 봉인탄 포대(T151b, turret_shell의 강화판): 짙은 보라 + 나팔 포신 + 받침 돌기. 탄·터질 자리·터짐은 코드(Turret._draw) -->
+<path d="M14 32 L23 16.4 L41 16.4 L50 32 L41 47.6 L23 47.6 Z" fill="#1E1030" stroke="#A566FF" stroke-width="2" stroke-linejoin="round"/>
+<path d="M50 32 L41 47.6 L23 47.6 L30 38 Z" fill="#0B1020" fill-opacity="0.4"/>
+<path d="M23 16.4 L19 11.5 L28 14 Z M23 47.6 L19 52.5 L28 50 Z M14 32 L7.5 28 L7.5 36 Z" fill="#A566FF" stroke="#E2CCFF" stroke-width="1" stroke-linejoin="round"/>
+<path d="M34 26.5 L49 26.5 L58 19 L60 21 L60 43 L58 45 L49 37.5 L34 37.5 Z" fill="#3A1C5E" stroke="#C79BFF" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M58 20 L58 44" stroke="#F1E6FF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M50 32 L56 32 M49.5 29.5 L55 25.5 M49.5 34.5 L55 38.5" stroke="#C79BFF" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="9.5" fill="#2E154C" stroke="#C79BFF" stroke-width="1.5"/>
+<circle cx="32" cy="32" r="6" fill="none" stroke="#A566FF" stroke-width="1.6" stroke-dasharray="3 2"/>
+<circle cx="32" cy="32" r="3" fill="#F1E6FF"/>
+<path d="M25.5 29 A7.5 7.5 0 0 1 31 24.6" fill="none" stroke="#F1E6FF" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+</svg>
