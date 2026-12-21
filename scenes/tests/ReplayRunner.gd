@@ -5,6 +5,7 @@ extends Node
 ## 출력: [REPLAY] <id> WIN frames=<n> fuel_left=<0.00> star=<bool> | [REPLAY] <id> FAIL(<reason>) frames=<n>
 ## 별 해법 두 개 형식(T22, Stage 11~): 씬에 star_solution_thrust가 있으면 기본 해법 ×2(별을 먹지 않아야 함)
 ## + 별 해법 ×2(줄 머리 `<id> STAR`, 별을 먹어야 함)를 돈다. 없으면(1~10) 기본 해법이 별을 먹어야 한다.
+## 구조 칸(Rescues.LIST)은 캡슐을 끌고 깨는 해법(RescueRuns.gd) ×2 — `<id> RESCUE`, WIN이면서 rescued여야 함(all_win·deterministic에 넣는다). 해법이 표에 없으면 실패.
 ## 마지막 줄: [REPLAY] DONE all_win= deterministic= idle_fails= all_star=(별을 증명하는 해법이 모든 스테이지에서 별을 먹었는가)
 ##   base_no_star=(두 해법 스테이지의 기본 해법이 별을 지나지 않았는가)
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/ReplayRunner.tscn") 후 logs_read(source="game").
@@ -34,6 +35,8 @@ const ITEM_TESTS: Array[Dictionary] = [
 ## 오브젝트 테스트 씬(T23). 씬의 해법을 그대로(또는 launch_frame/remove로 바꿔) 두 번 돌려 결과·프레임이 기대(= 파이썬 시뮬
 ## tools/stage_sim/t23.py)와 같은지 본다. remove = 넣기 전에 지울 노드(메커니즘 끄기). 줄: [REPLAY] OBJ <이름> <결과> frames=<n> expect=<결과>@<n>.
 ## 마지막 DONE 줄의 objects_ok=(모두 기대와 같고 두 번 같은가).
+const RescueRuns := preload("res://scenes/tests/RescueRuns.gd")
+const Rescues := preload("res://scenes/core/Rescues.gd")
 const OBJ_DIR := "res://scenes/tests/objects/"
 const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "pulsar_off_window", "scene": "T23_Pulsar.tscn", "expect": "WIN", "frames": 445},
@@ -360,6 +363,14 @@ func _ready() -> void:
 			var ib := await _run(entry.path, false, item_test, item_items)
 			_all_win = _all_win and ia.win and ib.win
 			_deterministic = _deterministic and ia.frames == ib.frames and ia.win == ib.win
+		if Rescues.index_of(id) >= 0:
+			var rr: Dictionary = RescueRuns.RUNS.get(id, {"launch": 0, "thrust": []})
+			var rt := {"thrust": rr.thrust, "launch_frame": rr.launch}
+			var ra := await _run(entry.path, false, rt)
+			print(_fmt(id, ra).replace("[REPLAY] %s " % id, "[REPLAY] %s RESCUE " % id) + " towf=%d rescued=%s" % [ra.towf, ra.rescued])
+			var rb := await _run(entry.path, false, rt)
+			_all_win = _all_win and ra.win and rb.win and ra.rescued and rb.rescued
+			_deterministic = _deterministic and ra.frames == rb.frames and ra.win == rb.win
 		# T126a 테서랙트: 답이 아닌 포인트(force_point = k)로 본 맵 2 해법(기본·별)이 모두 실패해야 한다(`<id> WRONGk`, ITEM 줄은 찍기만).
 		if a.tess_n > 0:
 			for k in a.tess_n:

@@ -13,14 +13,8 @@ var _inject_target := "Stage1"
 ## 비어 있지 않으면 _on_node_added가 씬의 해법 대신 이 추진 구간을 꽂는다(T19 아이템 검사).
 var _inject_sol := PackedInt32Array()
 var _inject_launch := -1  # 0 이상이면 _inject_sol과 함께 쓸 출발 프레임(구조 해법)
-## 구조하며 깨는 해법(tools/reel/SolutionReel.gd RESCUE_RUNS와 같은 값, 83은 본 맵 2 입력).
-const RESCUE_RUNS := {
-	"stage71": {"launch": 30, "thrust": [86, 126]},
-	"stage73": {"launch": 300, "thrust": [304, 328]},
-	"stage75": {"launch": 210, "thrust": [210, 245]},
-	"stage80": {"launch": 80, "thrust": [80, 111]},
-	"stage83": {"launch": 60, "thrust": [240, 271]},
-}
+## 구조하며 깨는 해법.
+const RESCUE_RUNS := preload("res://scenes/tests/RescueRuns.gd").RUNS
 
 
 func _ready() -> void:

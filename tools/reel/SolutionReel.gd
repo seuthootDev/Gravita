@@ -7,13 +7,7 @@ const CARD_FRAMES := 75
 const HOLD_FRAMES := 70
 const MAX_FRAMES := 7200
 ## 사람 2026-12-12: 구조 캡슐이 있는 칸은 별 해법 대신 구조하는 길(엔진에서 rescued=true + WIN 확인, 2026-12-13 · 83은 본 맵 2 입력, 2026-12-16).
-const RESCUE_RUNS := {
-	"stage71": {"launch": 30, "thrust": [86, 126]},
-	"stage73": {"launch": 300, "thrust": [304, 328]},
-	"stage75": {"launch": 210, "thrust": [210, 245]},
-	"stage80": {"launch": 80, "thrust": [80, 111]},
-	"stage83": {"launch": 60, "thrust": [240, 271]},
-}
+const RESCUE_RUNS := preload("res://scenes/tests/RescueRuns.gd").RUNS
 
 var _card: CanvasLayer
 
