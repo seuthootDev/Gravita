@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+<!-- gravita: creatures/sprout, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 초록 새싹이 — 끝이 둥근 더듬이 둘. 표 = scenes/core/Rescues.gd -->
+<defs><radialGradient id="b" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#C9FFD0"/><stop offset="0.6" stop-color="#7CF08E"/><stop offset="1" stop-color="#35A85A"/></radialGradient></defs>
+<path d="M37 28 Q32 14 23 13 M59 28 Q64 14 73 13" stroke="#7CF08E" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="22" cy="13" r="6" fill="#D6FF7A"/><circle cx="74" cy="13" r="6" fill="#D6FF7A"/>
+<path d="M48 22 C70 22 78 42 78 58 C78 78 64 87 48 87 C32 87 18 78 18 58 C18 42 26 22 48 22 Z" fill="url(#b)" stroke="#D2FFD8" stroke-width="2"/>
+<ellipse cx="48" cy="72" rx="16" ry="11" fill="#E8FFE4" fill-opacity="0.55"/>
+<circle cx="36" cy="48" r="9" fill="#FFFFFF"/><circle cx="37.1" cy="48.9" r="5.2" fill="#0B1020"/><circle cx="34.9" cy="46.2" r="1.8" fill="#FFFFFF"/>
+<circle cx="60" cy="48" r="9" fill="#FFFFFF"/><circle cx="61.1" cy="48.9" r="5.2" fill="#0B1020"/><circle cx="58.9" cy="46.2" r="1.8" fill="#FFFFFF"/>
+<path d="M42 60 Q48 67.2 54 60" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="26" cy="60" rx="4" ry="2.6" fill="#FF8FA8" fill-opacity="0.55"/>
+<ellipse cx="70" cy="60" rx="4" ry="2.6" fill="#FF8FA8" fill-opacity="0.55"/>
+</svg>

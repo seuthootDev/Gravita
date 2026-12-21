@@ -7,6 +7,8 @@ const SAVE_PATH := "user://progress.cfg"
 const MENU_SCENE := "res://scenes/startScreen/StartScreen.tscn"
 const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
 const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
+const RESCUE_BOOK_SCENE := "res://scenes/ui/RescueBook.tscn"
+const Rescues := preload("res://scenes/core/Rescues.gd")
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
 ## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage130)을 클리어하면 엔딩.
@@ -295,6 +297,8 @@ var cleared_this_visit := ""
 var select_focus_slot := -1
 ## 마지막 record_clear가 준 단원 보상 {아이템 id: 개수}(없으면 빈 사전).
 var last_reward := {}
+## 이번 클리어의 구조 {index: Rescues.LIST 줄 번호, item: 처음 구조에 받은 아이템 id("" = 이미 구한 칸)}. 구조 없으면 빈 사전(HUD 클리어 패널).
+var last_rescue := {}
 
 ## 지금 은하 id(GALAXIES). 저장 섹션 접두사와 테마를 정한다.
 var galaxy := DEFAULT_GALAXY
@@ -482,16 +486,29 @@ func is_rescued(id: String) -> bool:
 	return bool(_cfg.get_value(sec(id), "rescued", false))
 
 
-## 바로 앞 스테이지(STAGES 순서)를 구조했는가 = 이 스테이지에서 아군이 돕는다(StageBase.ally_help).
-func prev_rescued(id: String) -> bool:
-	var i := stage_index(id)
-	return i > 0 and is_rescued(STAGES[i - 1].id)
+## 도감에 모인 생명체 수(Rescues.LIST 중 구조한 칸).
+func rescue_count() -> int:
+	var n := 0
+	for r in Rescues.LIST:
+		if r.stage != "" and is_rescued(r.stage):
+			n += 1
+	return n
 
 
 ## 구조한 채 클리어(StageBase.win, record_clear 전에 부른다). 리플레이 모드·테스트 씬은 기록하지 않는다.
+## 그 칸을 **처음** 구조하면 표의 아이템 1개(INBOX 2026-12-21 10:55). 다시 구조하면 주지 않는다.
 func record_rescue(id: String) -> void:
 	if replay_mode or stage_index(id) < 0:
 		return
+	var i := Rescues.index_of(id)
+	if i < 0:
+		push_error("GameState: Rescues.LIST에 없는 구조 칸: %s" % id)
+		return
+	var item := ""
+	if not is_rescued(id):
+		item = Rescues.LIST[i].item
+		_cfg.set_value(sec(INVENTORY_SECTION), item, item_count(item) + 1)
+	last_rescue = {"index": i, "item": item}
 	_cfg.set_value(sec(id), "rescued", true)
 	_cfg.save(SAVE_PATH)
 
@@ -712,6 +729,12 @@ func goto_stage_select() -> void:
 	current_stage_id = ""
 	clear_armed()
 	get_tree().change_scene_to_file(SELECT_SCENE)
+
+
+func goto_rescue_book() -> void:
+	current_stage_id = ""
+	clear_armed()
+	get_tree().change_scene_to_file(RESCUE_BOOK_SCENE)
 
 
 func goto_ending() -> void:

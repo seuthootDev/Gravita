@@ -172,7 +172,7 @@ func _check_turrets(f: int, ship: Node2D) -> void:
 			continue
 		if t.is_laser():
 			if a == BodyClass.LASER_WARN_F:
-				Audio.sfx("shield" if t.ally_blocked(f) else "laser")
+				Audio.sfx("laser")
 				_turret_last = f
 		elif not t.is_tanker() and a == BodyClass.SHELL_WARN_F:
 			Audio.sfx("shell")

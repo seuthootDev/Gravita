@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+<!-- gravita: creatures/star, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 노란 별똥이 — 둥근 다섯 팔. 표 = scenes/core/Rescues.gd -->
+<defs><radialGradient id="b" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFBD6"/><stop offset="0.6" stop-color="#FFE36B"/><stop offset="1" stop-color="#E0A024"/></radialGradient></defs>
+<path d="M48 9 L59 34 L87 37 L66 56 L72 84 L48 69 L24 84 L30 56 L9 37 L37 34 Z" fill="url(#b)" stroke="url(#b)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M48 12 L51 20 M83 40 L75 42 M13 40 L21 42" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="46" r="7.5" fill="#FFFFFF"/><circle cx="38.9" cy="46.8" r="4.3" fill="#0B1020"/><circle cx="37.1" cy="44.5" r="1.5" fill="#FFFFFF"/>
+<circle cx="58" cy="46" r="7.5" fill="#FFFFFF"/><circle cx="58.9" cy="46.8" r="4.3" fill="#0B1020"/><circle cx="57.1" cy="44.5" r="1.5" fill="#FFFFFF"/>
+<path d="M41 57 Q48 69 55 57 Z" fill="#7A2B2B"/>
+<ellipse cx="29" cy="56" rx="4" ry="2.6" fill="#FF8A5C" fill-opacity="0.55"/>
+<ellipse cx="67" cy="56" rx="4" ry="2.6" fill="#FF8A5C" fill-opacity="0.55"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+<!-- gravita: creatures/moth, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 분홍 팔랑이 — 무늬 있는 날개 넷과 깃털 더듬이. 표 = scenes/core/Rescues.gd -->
+<defs><radialGradient id="b" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFE4F3"/><stop offset="0.6" stop-color="#FF8FCB"/><stop offset="1" stop-color="#C04A92"/></radialGradient></defs>
+<path d="M44 42 C30 12 4 14 5 34 C6 50 26 54 44 50 Z M52 42 C66 12 92 14 91 34 C90 50 70 54 52 50 Z" fill="#FFC0E2" stroke="#FFE8F5" stroke-width="2"/>
+<path d="M44 52 C22 52 10 66 18 78 C26 88 42 76 46 60 Z M52 52 C74 52 86 66 78 78 C70 88 54 76 50 60 Z" fill="#E77CC0" stroke="#FFE8F5" stroke-width="2"/>
+<circle cx="21" cy="33" r="7" fill="#7A3FA8"/><circle cx="75" cy="33" r="7" fill="#7A3FA8"/><circle cx="21" cy="33" r="3" fill="#FFE36B"/><circle cx="75" cy="33" r="3" fill="#FFE36B"/>
+<path d="M42 22 Q38 10 28 7 M54 22 Q58 10 68 7" stroke="#FFE4F3" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="48" cy="66" rx="12" ry="23" fill="url(#b)" stroke="#FFE4F3" stroke-width="2"/><path d="M38 68 L58 68 M39 77 L57 77" stroke="#C04A92" stroke-width="3"/>
+<circle cx="48" cy="37" r="17" fill="url(#b)" stroke="#FFE4F3" stroke-width="2"/>
+<circle cx="41" cy="36" r="6.5" fill="#FFFFFF"/><circle cx="41.8" cy="36.6" r="3.8" fill="#0B1020"/><circle cx="40.2" cy="34.7" r="1.3" fill="#FFFFFF"/>
+<circle cx="55" cy="36" r="6.5" fill="#FFFFFF"/><circle cx="55.8" cy="36.6" r="3.8" fill="#0B1020"/><circle cx="54.2" cy="34.7" r="1.3" fill="#FFFFFF"/>
+<path d="M44 45 Q48 49.8 52 45" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</svg>

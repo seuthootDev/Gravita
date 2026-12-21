@@ -292,5 +292,23 @@ if [ -n "$db" ]; then
   bad "drift obstacle teleports on screen: $db" "extend the path off-map both ends (same speed, several nodes phase-shifted by the old period — see Stage 111)"
 else pass "repeating drift obstacles enter and leave off-map"; fi
 
+# C21 — (2026-12-21 INBOX 10:55 + 11:05, human decision) stages with a rescue capsule = the `stage` rows of
+# scenes/core/Rescues.gd, one to one, and none after Stage 140 (so the all-12 reward can be used in 141~150).
+# why: a capsule without a row records no rescue (no creature, no item) and nothing on screen says so.
+rs=$(python - <<'PY'
+import re,glob
+want=set(re.findall(r'"stage": "(stage\d+)"',open('scenes/core/Rescues.gd',encoding='utf-8').read()))
+rows=re.findall(r'"stage": "(stage\d+)"',open('scenes/core/Rescues.gd',encoding='utf-8').read())
+have=set('stage'+re.search(r'Stage(\d+)\.tscn',f.replace('\\','/')).group(1) for f in glob.glob('scenes/stages/stage*/Stage*.tscn') if 'Rescue_Capsule.tscn' in open(f,encoding='utf-8').read())
+out=[f'{s}:capsule-without-row' for s in sorted(have-want)]+[f'{s}:row-without-capsule' for s in sorted(want-have)]
+if len(rows)!=len(want): out.append('duplicate-stage-row')
+out+=[f'{s}:after-140' for s in sorted(have|want) if int(s[5:])>140]
+print(' '.join(out))
+PY
+)
+if [ -n "$rs" ]; then
+  bad "rescue capsules vs Rescues.gd: $rs" "fill the stage of an empty row in scenes/core/Rescues.gd when a stage gets a capsule (<= 140)"
+else pass "rescue capsules match the rescue log table"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail

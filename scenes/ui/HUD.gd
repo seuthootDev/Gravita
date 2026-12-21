@@ -709,6 +709,8 @@ func _on_cleared(star: bool, _fuel_ratio: float) -> void:
 		for item in GameState.last_reward:
 			parts.append("%s ×%d" % [GameState.ITEMS[item].name if GameState.ITEMS.has(item) else item, GameState.last_reward[item]])
 		panel.add_child(_label("단원 보상  " + "  ·  ".join(parts), 17, UiKit.C_STAR, true))
+	if not GameState.last_rescue.is_empty():
+		panel.add_child(_rescue_row(GameState.last_rescue))
 	var buttons: Array[Button] = []
 	if GameState.has_next_stage(id):
 		buttons.append(_button("다음 스테이지", GameState.goto_next_stage, true))
@@ -718,6 +720,30 @@ func _on_cleared(star: bool, _fuel_ratio: float) -> void:
 		buttons.append(_button("스테이지 선택", GameState.goto_stage_select))
 	buttons.append(_button("다시 하기", GameState.restart_stage))
 	_add_buttons(panel, buttons)
+
+
+## 구조한 채 클리어(INBOX 2026-12-21 10:55): 생명체 그림 + "○○ 구조!" + 처음이면 받은 아이템(아이콘·이름), 아니면 이미 도감에 있다는 줄.
+func _rescue_row(r: Dictionary) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	var art := UiKit.icon(GameState.Rescues.texture(r.index), 64)
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	row.add_child(art)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 4)
+	row.add_child(v)
+	v.add_child(_label(tr("UI_RESCUED") % tr(GameState.Rescues.LIST[r.index].name), 18, C_HULL))
+	if r.item == "":
+		v.add_child(_label(tr("UI_RESCUE_AGAIN"), 13, UiKit.C_MUTED))
+		return row
+	var got := HBoxContainer.new()
+	got.add_theme_constant_override("separation", 6)
+	got.add_child(UiKit.icon(load(GameState.ITEMS[r.item].icon), 22))
+	got.add_child(_label(tr("UI_RESCUE_ITEM") % tr(GameState.ITEMS[r.item].name), 14, UiKit.C_STAR))
+	v.add_child(got)
+	return row
 
 
 func _on_failed(reason: String) -> void:

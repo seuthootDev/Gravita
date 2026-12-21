@@ -5,7 +5,7 @@ extends Node2D
 ## T110b: 빙결탄(kind FREEZE, 적, 맞으면 FREEZE_F 멈춤)·아군 급유선(kind TANKER, 연료 캡슐, 몸체 충돌·아이템 대상 없음).
 ## 탄 셋(봉인·빙결·캡슐)은 같은 식(shell_dist/shell_hits), 종류마다 속도·맞음 반경만 다르다(sim29).
 ## T118a: 중력건(kind GRAVGUN, 적): 같은 탄이 target 행성 표면(reach)에서 사라진 나이부터 GUN_F 동안 그 행성 중력 ×1.5/×0.5(gun_mult,
-## StageBase 중력 합산에서 아이템과 곱). 우주선에 무해. 구조 보상(stage.ally_help): 레이저 발사 번호 % 3 == 2 발을 아군이 막음(sim30).
+## StageBase 중력 합산에서 아이템과 곱). 우주선에 무해.
 ## T118b: 기믹 설치탄(kind DEPLOY, 적): 같은 탄이 reach(착탄 점)에서 사라진 나이부터 DEPLOY_F 동안 자식 "Payload"(WindBelt·GeoStorm·
 ## PlasmaStorm, 기존 기믹 그대로)를 켠다(deploy_on). Payload는 _enter_tree에서 착탄 점으로 옮기고, 스스로 부모 deploy_on을 보고 판정·그림을 켠다(sim31).
 ## 중력 없음. 수치 = BodyClass 포대 표, 시뮬 tools/stage_sim/sim28.py와 같은 식(프레임 정수 나이, 우주선 중심 판정).
@@ -26,7 +26,6 @@ const C_ICE := Color(0.72, 0.92, 1.0)
 const C_FUEL := Color(0.36, 0.95, 0.52)
 const C_GUN_UP := Color(1.0, 0.42, 0.36)
 const C_GUN_DOWN := Color(0.4, 0.68, 1.0)
-const C_ALLY := Color(0.45, 1.0, 0.62)
 const C_DEPLOY := Color(1.0, 0.82, 0.25)
 const C_DARK := Color(0.1, 0.1, 0.1)
 ## 착탄 점 아이콘 원 반경(px).
@@ -74,8 +73,6 @@ var _frame := 0
 var _silent := false
 ## 우주선에 맞아 사라진 탄 번호(한 탄은 한 번만).
 var _hit_shell := -1000000
-## 구조 보상(T118a): 스테이지 ally_help(sim_tick에서 읽음).
-var _ally := false
 ## 중력건: 탄이 사라지는(행성에 닿는) 주기 안 나이, 목표 노드.
 var _gun_hit_age := 0
 var _target: Node2D = null
@@ -192,16 +189,6 @@ func gun_left(f: int) -> int:
 	return BodyClass.GUN_F - posmod(age(f) - _gun_hit_age, period_frames)
 
 
-## 발사 번호(구조 보상 셋째 발 판정). 시뮬: (f + phase % period) // period.
-func shot_no(f: int) -> int:
-	return (f + posmod(roundi(phase_seconds * 60.0), period_frames)) / period_frames
-
-
-## 구조 보상: 레이저 셋째 발(번호 % 3 == 2)을 아군이 막는다.
-func ally_blocked(f: int) -> bool:
-	return _ally and kind == Kind.LASER and shot_no(f) % 3 == 2
-
-
 ## 탄을 쏘는 종류(봉인·빙결·캡슐).
 func fires_shot() -> bool:
 	return kind != Kind.LASER
@@ -230,7 +217,7 @@ func age(f: int) -> int:
 
 func laser_on(f: int) -> bool:
 	var a := age(f)
-	return kind == Kind.LASER and ability_on and not ally_blocked(f) and a >= BodyClass.LASER_WARN_F and a < BodyClass.LASER_WARN_F + BodyClass.LASER_ON_F
+	return kind == Kind.LASER and ability_on and a >= BodyClass.LASER_WARN_F and a < BodyClass.LASER_WARN_F + BodyClass.LASER_ON_F
 
 
 ## 켜진 빔 안인가(우주선 중심).
@@ -282,7 +269,6 @@ func sim_tick(t: float) -> void:
 	_frame = roundi(t * 60.0)
 	var st := get_tree().get_first_node_in_group("stage")
 	_silent = st != null and st.get("finale_active") == true
-	_ally = st != null and st.get("ally_help") == true
 	queue_redraw()
 
 
@@ -304,10 +290,7 @@ func _draw() -> void:
 	if kind == Kind.GRAVGUN:
 		_draw_gun_effect(col)
 		draw_circle(d * (BodyClass.TURRET_BODY - 3.0), 4.0, col)  # 포구 색(몸체 SVG는 봉인탄 것)
-	if kind == Kind.LASER and ally_blocked(_frame):
-		if a < BodyClass.LASER_WARN_F + BodyClass.LASER_ON_F:
-			_draw_ally_shield(d * (BodyClass.TURRET_BODY + 14.0), d, a)
-	elif kind == Kind.LASER:
+	if kind == Kind.LASER:
 		if a < BodyClass.LASER_WARN_F:  # 예고: 가는 조준선 깜빡임(끝으로 갈수록 빨라짐)
 			var u := float(a) / BodyClass.LASER_WARN_F
 			var blink := 0.5 + 0.5 * sin(a * (0.35 + 0.5 * u))
@@ -451,19 +434,6 @@ func _dashed_circle(c: Vector2, r: float, col: Color) -> void:
 func _draw_chevron(c: Vector2, s: float, col: Color) -> void:
 	var k := -1.0 if gun_up else 1.0
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, k * s), c + Vector2(-s, -k * s * 0.7), c + Vector2(s, -k * s * 0.7)]), col)
-
-
-## 구조 보상: 아군이 막은 레이저 발 — 포구 앞 초록 육각 방패(예고·발사 창 동안, 빔 없음).
-func _draw_ally_shield(c: Vector2, d: Vector2, a: int) -> void:
-	var u := minf(1.0, a / 10.0)
-	var n := Vector2(-d.y, d.x)
-	var pts := PackedVector2Array()
-	for i in 6:
-		pts.append(c + Vector2.from_angle(i * TAU / 6.0 + d.angle()) * 15.0 * u)
-	draw_colored_polygon(pts, Color(C_ALLY, 0.25))
-	pts.append(pts[0])
-	draw_polyline(pts, Color(C_ALLY, 0.9), 2.0, true)
-	draw_line(c - n * 5.0 * u, c + n * 5.0 * u, Color(1, 1, 1, 0.8), 1.5, true)
 
 
 ## 빙결탄: 흰-연청 육각 결정 + 꼬리(봉인탄과 같은 크기, 판정 14).

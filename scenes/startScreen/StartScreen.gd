@@ -1,6 +1,6 @@
 extends Control
 
-## 홈(UI 개편 2026-12-08, 설계 2절): 왼쪽 = 라벨 + GRAVITA + 소개 + 세로 메뉴(이어하기·스테이지 선택·종료).
+## 홈(UI 개편 2026-12-08, 설계 2절): 왼쪽 = 라벨 + GRAVITA + 소개 + 세로 메뉴(이어하기·스테이지 선택·구조 도감·종료).
 ## 오른쪽 = "기믹 모음"(사람 2026-12-13, 시안 B 채택): 게임 별 바탕 위에 게임 안 그림(SVG)들이 둥둥 떠서 각자 제 동작만 조금씩.
 ## 옛 관측도(격자·동심원·궤적선)는 뺐다. 그림 자리는 1152×648 기준 좌표, 창 크기에 맞춰 _layout이 비율로 옮긴다.
 
@@ -60,6 +60,7 @@ func _ready() -> void:
 	start_button = _menu_item("이어하기", "%d · %s" % [cont + 1, tr(GameState.SLOT_NAMES[cont])], _on_continue.bind(cont))
 	left.add_child(start_button)
 	left.add_child(_menu_item("스테이지 선택", "", GameState.goto_stage_select))
+	left.add_child(_menu_item(tr("UI_BOOK_TITLE"), "%d / %d" % [GameState.rescue_count(), GameState.Rescues.LIST.size()], GameState.goto_rescue_book))
 	quit_button = _menu_item("종료", "", _on_quit_pressed)
 	left.add_child(quit_button)
 

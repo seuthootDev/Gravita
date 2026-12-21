@@ -12,6 +12,15 @@ var _injected_at := -1
 var _inject_target := "Stage1"
 ## 비어 있지 않으면 _on_node_added가 씬의 해법 대신 이 추진 구간을 꽂는다(T19 아이템 검사).
 var _inject_sol := PackedInt32Array()
+var _inject_launch := -1  # 0 이상이면 _inject_sol과 함께 쓸 출발 프레임(구조 해법)
+## 구조하며 깨는 해법(tools/reel/SolutionReel.gd RESCUE_RUNS와 같은 값, 83은 본 맵 2 입력).
+const RESCUE_RUNS := {
+	"stage71": {"launch": 30, "thrust": [86, 126]},
+	"stage73": {"launch": 300, "thrust": [304, 328]},
+	"stage75": {"launch": 210, "thrust": [210, 245]},
+	"stage80": {"launch": 80, "thrust": [80, 111]},
+	"stage83": {"launch": 60, "thrust": [240, 271]},
+}
 
 
 func _ready() -> void:
@@ -132,6 +141,7 @@ func _ready() -> void:
 	await _check_prep_phase()
 	await _check_delayed_launch()
 	await _check_items()
+	await _check_rescue()
 	await _check_big_map()
 	await _check_goal_cover()
 	await _check_stats()
@@ -355,6 +365,8 @@ func _on_node_added(n: Node) -> void:
 			n.launch_frame = n.star_launch_frame
 		if not _inject_sol.is_empty():
 			sol = _inject_sol
+			if _inject_launch >= 0:
+				n.launch_frame = _inject_launch
 		var tess: Dictionary = n.tess_solution
 		if tess.is_empty():
 			n.input = ThrustInput.replay(sol, n.launch_frame)
@@ -854,6 +866,75 @@ func _first_button(n: Node) -> Button:
 		if (b as Button).visible and (b as Button).custom_minimum_size.y >= 40:
 			return b
 	return null
+
+
+## 구조 보상(INBOX 2026-12-21 10:55): 표(Rescues.LIST)의 구조 칸마다 처음 구조 = 표의 아이템 1개 + 클리어 패널 줄,
+## 같은 칸을 다시 구조하면 아이템 없음, 도감 화면이 구한 만큼 열리고 나머지는 실루엣.
+func _check_rescue() -> void:
+	var inv := GameState.sec(GameState.INVENTORY_SECTION)
+	var keep := {}
+	for item in ["fuel_boost", "shield"]:
+		if GameState._cfg.has_section_key(inv, item):
+			keep[item] = GameState.item_count(item)
+			GameState._cfg.erase_section_key(inv, item)
+	var want := {"fuel_boost": 0, "shield": 0}
+	var n := 0
+	for r in GameState.Rescues.LIST:
+		if r.stage == "":
+			continue
+		if not RESCUE_RUNS.has(r.stage):
+			_check("rescue: %s has a rescue run in FlowRunner" % r.stage, false)
+			continue
+		want[r.item] += 1
+		n += 1
+		var st := await _rescue_run(r.stage)
+		_check("rescue: %s first rescue gives %s x1 (count %d)" % [r.stage, r.item, want[r.item]], st.rescued
+			and GameState.last_rescue.get("item", "") == r.item and GameState.item_count(r.item) == want[r.item]
+			and GameState.rescue_count() == n and _has_label(st.get_node("HUD"), tr("UI_RESCUED") % tr(r.name)))
+	var again := await _rescue_run("stage71")
+	_check("rescue: second rescue of stage71 gives nothing", again.rescued and GameState.last_rescue == {"index": 0, "item": ""}
+		and GameState.item_count("fuel_boost") == want.fuel_boost and _has_label(again.get_node("HUD"), tr("UI_RESCUE_AGAIN")))
+	GameState.goto_rescue_book()
+	var book := await _wait_scene("RescueBook")
+	var shades := 0
+	for c in book._cards:
+		shades += 1 if _has_label(c, "???") else 0
+	_check("rescue: log shows %d creatures, %d silhouettes" % [n, 12 - n], book._cards.size() == 12 and shades == 12 - n)
+	for item in want:
+		if GameState._cfg.has_section_key(inv, item):
+			GameState._cfg.erase_section_key(inv, item)
+		if keep.has(item):
+			GameState.set_item_count(item, keep[item])
+	GameState._cfg.save(GameState.SAVE_PATH)
+
+
+func _rescue_run(id: String) -> Node:
+	var path: String = GameState.STAGES[GameState.stage_index(id)].path
+	_inject_target = path.get_file().get_basename()
+	_inject_sol = PackedInt32Array(RESCUE_RUNS[id].thrust)
+	_inject_launch = RESCUE_RUNS[id].launch
+	get_tree().node_added.connect(_on_node_added)
+	GameState.goto_menu()
+	await _wait_scene("StartScreen")
+	GameState.goto_stage(id)
+	var st := await _wait_scene(_inject_target)
+	var res := [""]
+	st.stage_cleared.connect(func(_s: bool, _f: float) -> void: res[0] = "WIN")
+	st.stage_failed.connect(func(r: String) -> void: res[0] = "FAIL(%s)" % r)
+	while res[0] == "" and st.frame < 7200:
+		await get_tree().physics_frame
+	await get_tree().process_frame
+	print("[FLOW] rescue %s %s rescued=%s last=%s" % [id, res[0], st.rescued, GameState.last_rescue])
+	_inject_sol = PackedInt32Array()
+	_inject_launch = -1
+	return st
+
+
+func _has_label(n: Node, text: String) -> bool:
+	for l in n.find_children("*", "Label", true, false):
+		if (l as Label).text == text:
+			return true
+	return false
 
 
 ## T48: 큰 맵 카메라(BigMapTest 2304×972, STAGES 밖 테스트 씬). 전체 보기 배율, 휠 확대(마우스 아래 점 유지),

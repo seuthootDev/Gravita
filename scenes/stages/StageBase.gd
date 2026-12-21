@@ -140,8 +140,6 @@ var capsule_hits := 0
 var towing: Node2D = null
 var tow_frame := -1
 var rescued := false
-## T118a 구조 보상: 앞 스테이지를 구조했으면 아군이 레이저 셋째 발을 막고 봉인·빙결을 절반으로(GameState.prev_rescued, 리플레이는 테스트가 켬).
-var ally_help := false
 ## T118a 중력건 효과 중 평소 중력 프레임 수(테스트용, 시뮬 sim30 gun_f). _guns = 중력건 포대.
 var gun_frames := 0
 var _guns: Array = []
@@ -198,7 +196,6 @@ func _ready() -> void:
 	ship.hold()
 	if not GameState.replay_mode and stage_id != "":
 		items = GameState.armed_items(stage_id)
-		ally_help = GameState.prev_rescued(stage_id)
 	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
 		if t.is_gun():
 			_guns.append(t)
@@ -750,10 +747,10 @@ func _apply_shells(pos: Vector2) -> void:
 				_shield_last_in = frame
 				ship.show_shield(shield_state, frame, shield_break_frame)
 			elif t.is_freeze():
-				freeze_until = frame + (BodyClass.FREEZE_F / 2 if ally_help else BodyClass.FREEZE_F)  # T118a 구조 보상 = 절반
+				freeze_until = frame + BodyClass.FREEZE_F
 				freeze_hits += 1
 			else:
-				tgf_lock_until = frame + (BodyClass.SEAL_LOCK_F / 2 if ally_help else BodyClass.SEAL_LOCK_F)
+				tgf_lock_until = frame + BodyClass.SEAL_LOCK_F
 				seal_hits += 1
 
 
@@ -1052,6 +1049,7 @@ func win() -> void:
 ## 플레이 기록(T38): 떠날 때(R·Esc·다음·선택)와 창을 닫을 때 머문 시간을 넘긴다.
 ## 구조(T118a) = 캡슐을 끄는 채 WIN(경로 모드 피날레 진입 포함). 저장은 GameState(리플레이·테스트 씬 제외).
 func _record_rescue() -> void:
+	GameState.last_rescue = {}
 	if towing != null:
 		rescued = true
 		GameState.record_rescue(stage_id)

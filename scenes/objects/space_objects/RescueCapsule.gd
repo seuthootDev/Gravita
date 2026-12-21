@@ -5,8 +5,10 @@ extends Node2D
 ## 자리 = 시작 자리 + 방향 × drift_speed × frame/60 (sim_tick, 출발 전에도 표류). drift_len을 다 가면 잃음(행성에 닿음 — 배치에서 끝 = 행성 표면).
 ## 잡기·끌기는 StageBase(_apply_rescue)가 판정한다: 프레임 시작 위치와 중심 거리 < RESCUE_HIT면 끌기 시작(추진 × RESCUE_THRUST).
 ## 끄는 동안은 follow(ship)로 우주선 뒤 RESCUE_TOW에 매달린다(보이기만). 시뮬 tools/stage_sim/sim30.py와 같은 식.
+## 창 안 생명체(Body/Creature) = 구조 도감 표(core/Rescues.gd)에서 이 스테이지의 줄 — 표에 없는 씬(테스트)은 첫 줄.
 ## 그림: 몸체 SVG(자식 Body) + _draw(표류 길 점선·끝 ×, "!" 말풍선, 끄는 줄). 충돌·중력·아이템 없음.
 
+const Rescues := preload("res://scenes/core/Rescues.gd")
 const GROUP := "rescue_capsule"
 const C_LINE := Color(0.55, 1.0, 0.7)
 const C_BUBBLE := Color(1.0, 0.95, 0.75)
@@ -30,14 +32,12 @@ var _lost_frame := -1
 
 func _ready() -> void:
 	_origin = position
+	var sid = get_parent().get("stage_id")
+	$Body/Creature.texture = Rescues.texture(maxi(Rescues.index_of(sid if sid is String else ""), 0))
 	if Engine.is_editor_hint():
 		return
 	add_to_group(GROUP)
 	add_to_group("sim_mover")
-
-
-func is_rescue_capsule() -> bool:
-	return true
 
 
 func dir() -> Vector2:

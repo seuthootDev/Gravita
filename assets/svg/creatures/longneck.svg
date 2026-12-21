@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+<!-- gravita: creatures/longneck, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 붉은 쭉쭉이 — 긴 목과 점무늬. 표 = scenes/core/Rescues.gd -->
+<defs><radialGradient id="b" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFD0D6"/><stop offset="0.6" stop-color="#F0637A"/><stop offset="1" stop-color="#A82F55"/></radialGradient></defs>
+<path d="M76 74 Q90 70 91 58" stroke="#D94E6C" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M32 82 L32 91 M44 84 L44 92 M60 84 L60 92 M71 82 L71 91" stroke="#C2405F" stroke-width="8" stroke-linecap="round"/>
+<path d="M26 30 L42 30 L45 56 Q78 52 80 72 Q80 86 52 86 Q26 86 25 68 Z" fill="url(#b)" stroke="#FFD0D6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M27 12 L25 4 M40 12 L43 4" stroke="#F0637A" stroke-width="3.6" stroke-linecap="round"/><circle cx="25" cy="4.5" r="3.2" fill="#FFE36B"/><circle cx="43" cy="4.5" r="3.2" fill="#FFE36B"/>
+<ellipse cx="32" cy="24" rx="21" ry="15" fill="url(#b)" stroke="#FFD0D6" stroke-width="2"/>
+<circle cx="35" cy="47" r="3.6" fill="#8E2549"/><circle cx="36" cy="61" r="4.4" fill="#8E2549"/><circle cx="53" cy="66" r="5.4" fill="#8E2549"/><circle cx="68" cy="68" r="4.2" fill="#8E2549"/><circle cx="60" cy="78" r="3.4" fill="#8E2549"/>
+<circle cx="24" cy="21" r="6" fill="#FFFFFF"/><circle cx="24.7" cy="21.6" r="3.5" fill="#0B1020"/><circle cx="23.3" cy="19.8" r="1.2" fill="#FFFFFF"/>
+<circle cx="40" cy="21" r="6" fill="#FFFFFF"/><circle cx="40.7" cy="21.6" r="3.5" fill="#0B1020"/><circle cx="39.3" cy="19.8" r="1.2" fill="#FFFFFF"/>
+<path d="M26.5 30 Q31 35.4 35.5 30" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</svg>

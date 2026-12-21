@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+<!-- gravita: creatures/crystal, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 얼음빛 결정 — 각진 몸과 세모로 놓인 눈 셋. 표 = scenes/core/Rescues.gd -->
+<path d="M48 4 L82 27 L82 66 L48 92 L14 66 L14 27 Z" fill="#8FBDF2" stroke="#F2FAFF" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M48 4 L82 27 L48 38 L14 27 Z" fill="#E4F4FF"/><path d="M14 27 L48 38 L48 92 L14 66 Z" fill="#B4D8FF"/><path d="M82 27 L48 38 L48 92 L82 66 Z" fill="#6E9FE0"/>
+<path d="M48 4 L48 38 M14 27 L48 38 L82 27 M48 38 L48 92" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.6"/>
+<circle cx="48" cy="28" r="8" fill="#FFFFFF"/><circle cx="49.0" cy="28.8" r="4.6" fill="#0B1020"/><circle cx="47.0" cy="26.4" r="1.6" fill="#FFFFFF"/>
+<circle cx="31" cy="53" r="8.5" fill="#FFFFFF"/><circle cx="32.0" cy="53.9" r="4.9" fill="#0B1020"/><circle cx="30.0" cy="51.3" r="1.7" fill="#FFFFFF"/>
+<circle cx="65" cy="53" r="8.5" fill="#FFFFFF"/><circle cx="66.0" cy="53.9" r="4.9" fill="#0B1020"/><circle cx="64.0" cy="51.3" r="1.7" fill="#FFFFFF"/>
+<path d="M42 69 Q48 75.0 54 69" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</svg>

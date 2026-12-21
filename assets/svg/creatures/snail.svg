@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+<!-- gravita: creatures/snail, 96x96(192px로 그림), 원점=중심. 구조 도감 생명체: 모래색 빙글이 — 눈자루와 소용돌이 껍데기. 표 = scenes/core/Rescues.gd -->
+<defs><radialGradient id="b" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFF6CC"/><stop offset="0.6" stop-color="#EBCB66"/><stop offset="1" stop-color="#B08A2C"/></radialGradient><radialGradient id="s" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFC2A0"/><stop offset="0.6" stop-color="#D9744A"/><stop offset="1" stop-color="#8A3A2C"/></radialGradient></defs>
+<path d="M20 50 L12 22 M32 48 L33 18" stroke="#EBCB66" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M10 58 Q10 44 24 44 Q38 44 40 60 L74 72 Q88 74 93 86 Q70 91 26 89 Q8 86 10 58 Z" fill="url(#b)" stroke="#FFF3C2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="62" cy="51" r="27" fill="url(#s)" stroke="#FFD9C2" stroke-width="2"/>
+<path d="M62 51 C62 45 71 45 71 53 C71 63 55 64 53 52 C51 38 72 33 79 47" stroke="#FFE3CC" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="12" cy="19" r="8" fill="#FFFFFF"/><circle cx="13.0" cy="19.8" r="4.6" fill="#0B1020"/><circle cx="11.0" cy="17.4" r="1.6" fill="#FFFFFF"/>
+<circle cx="33" cy="15" r="8" fill="#FFFFFF"/><circle cx="34.0" cy="15.8" r="4.6" fill="#0B1020"/><circle cx="32.0" cy="13.4" r="1.6" fill="#FFFFFF"/>
+<path d="M17 66 Q23 73.2 29 66" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="15" cy="62" rx="4" ry="2.6" fill="#FF8FA8" fill-opacity="0.55"/>
+</svg>
