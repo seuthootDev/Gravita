@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_TgfStrong.tscn" id="stgf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetSuper.tscn" id="super"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_SpriteGiant.tscn" id="gsp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magtail.tscn" id="tail"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_MagnetarFlare.tscn" id="mgf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/PlasmaStorm.tscn" id="storm"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage130" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage130"
+display_name = "S130_NAME"
+fuel_seconds = 0.24
+world_bounds = Rect2(0, 0, 2160, 756)
+max_speed = 370.0
+solution_thrust = PackedInt32Array(341, 355, 438, 448)
+launch_frame = 246
+star_solution_thrust = PackedInt32Array(586, 599, 658, 670)
+star_launch_frame = 480
+item_solution_thrust = PackedInt32Array(563, 577, 701, 711)
+item_launch_frame = 465
+item_solution_items = {
+"StrongTgf": "ability_off"
+}
+
+[node name="StrongTgf" parent="." instance=ExtResource("stgf")]
+position = Vector2(283.1, 637.9)
+size_class = 0
+jet_phase = 3.91
+
+[node name="GravityViz" type="Node2D" parent="StrongTgf"]
+script = ExtResource("4")
+
+[node name="SuperJet" parent="." instance=ExtResource("super")]
+position = Vector2(495.3, 493.0)
+size_class = 0
+jet_dir_deg = 120.1
+jet_phase = 0.78
+
+[node name="GravityViz" type="Node2D" parent="SuperJet"]
+script = ExtResource("4")
+
+[node name="GiantSprite" parent="." instance=ExtResource("gsp")]
+position = Vector2(787.4, 540.7)
+size_class = 0
+fan_dir_deg = 51.0
+
+[node name="GravityViz" type="Node2D" parent="GiantSprite"]
+script = ExtResource("4")
+
+[node name="Magtail" parent="." instance=ExtResource("tail")]
+position = Vector2(853.2, 325.0)
+size_class = 1
+spin = -1
+tail_dir_deg = 149.5
+
+[node name="GravityViz" type="Node2D" parent="Magtail"]
+script = ExtResource("4")
+
+[node name="FlareMagnetar" parent="." instance=ExtResource("mgf")]
+position = Vector2(1051.7, 94.3)
+size_class = 0
+spin = 1
+sgr_phase = 4.26
+
+[node name="GravityViz" type="Node2D" parent="FlareMagnetar"]
+script = ExtResource("4")
+
+[node name="Storm1" parent="." instance=ExtResource("storm")]
+position = Vector2(1372.0, 10.0)
+
+[node name="Storm2" parent="." instance=ExtResource("storm")]
+position = Vector2(1368.0, 105.0)
+
+[node name="Storm3" parent="." instance=ExtResource("storm")]
+position = Vector2(1160.0, 275.0)
+
+[node name="WormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(910.1, 650.8)
+partner_path = NodePath("../WormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(538.4, 225.6)
+partner_path = NodePath("../WormIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../WormIn")
+b_path = NodePath("../WormOut")
+
+[node name="Unstable" parent="." instance=ExtResource("4w")]
+position = Vector2(1246.6, 113.8)
+partner_path = NodePath("../UnstableExitA")
+arrival_offset = Vector2(0, 0)
+unstable = true
+partner_b_path = NodePath("../UnstableExitB")
+arrival_offset_b = Vector2(0, 0)
+swap_phase = 230
+
+[node name="UnstableExitA" parent="." instance=ExtResource("4w")]
+position = Vector2(1468.8, 63.2)
+portal_tint = Color(0.36, 0.92, 0.95, 1)
+exit_only = true
+beat_source = NodePath("../Unstable")
+
+[node name="UnstableExitB" parent="." instance=ExtResource("4w")]
+position = Vector2(1433.9, 652.9)
+portal_tint = Color(3.2, 0.5, 0.86, 1)
+exit_only = true
+beat_source = NodePath("../Unstable")
+beat_slot = 1
+
+[node name="FinUnstable" parent="." instance=ExtResource("4w")]
+position = Vector2(1390.2, 435.6)
+partner_path = NodePath("../FinUnstableExitA")
+arrival_offset = Vector2(0, 0)
+unstable = true
+partner_b_path = NodePath("../FinUnstableExitB")
+arrival_offset_b = Vector2(0, 0)
+swap_phase = 216
+
+[node name="FinUnstableExitA" parent="." instance=ExtResource("4w")]
+position = Vector2(2053.8, 196.3)
+portal_tint = Color(0.36, 0.92, 0.95, 1)
+exit_only = true
+beat_source = NodePath("../FinUnstable")
+
+[node name="FinUnstableExitB" parent="." instance=ExtResource("4w")]
+position = Vector2(1636.7, 75.6)
+portal_tint = Color(3.2, 0.5, 0.86, 1)
+exit_only = true
+beat_source = NodePath("../FinUnstable")
+beat_slot = 1
+
+[node name="FinRail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1468.8, 63.2, 1495.8, 105.2, 1522.8, 147.3)
+
+[node name="FinaleZone" parent="." instance=ExtResource("fz")]
+position = Vector2(1468.8, 63.2)
+radius = 40.0
+ride = true
+ride_max_speed = 205.6
+finale_path = Array[NodePath]([NodePath("../FinRail"), NodePath("../FinMagtail1"), NodePath("../FinMagtail2"), NodePath("../FinMagtail3"), NodePath("../FinUnstable")])
+
+[node name="FinMagtail1" parent="." instance=ExtResource("tail")]
+position = Vector2(1747.5, 160.9)
+size_class = 0
+spin = 1
+tail_dir_deg = 100.1
+
+[node name="GravityViz" type="Node2D" parent="FinMagtail1"]
+script = ExtResource("4")
+
+[node name="FinMagtail2" parent="." instance=ExtResource("tail")]
+position = Vector2(1853.4, 397.8)
+size_class = 0
+spin = 1
+tail_dir_deg = 143.2
+
+[node name="GravityViz" type="Node2D" parent="FinMagtail2"]
+script = ExtResource("4")
+
+[node name="FinMagtail3" parent="." instance=ExtResource("tail")]
+position = Vector2(1570.2, 652.2)
+size_class = 0
+spin = 1
+tail_dir_deg = 237.4
+
+[node name="GravityViz" type="Node2D" parent="FinMagtail3"]
+script = ExtResource("4")
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(91.6, 486.4)
+initial_velocity = Vector2(196.7, 12.3)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1941.8, 68.4)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(820.0, 653.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
