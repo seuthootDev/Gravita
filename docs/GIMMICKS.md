@@ -49,6 +49,7 @@
 | 24 | 121~ | 강화판 E: 강화 블루 제트 · 초거대 제트 · 강화 TGF (T145a) | 원본 규칙 그대로 범위·세기·박자를 더함. 강화 블루 = 빔 반폭 26·끝 영향권 × 0.9·가속 450(원본 20·0.6·300) — 흰 심과 바깥 테두리, 초거대 = 반폭 32·끝 영향권 × 1.3(영향권 밖까지)·예고 30f(원본 60f)·켜짐 90f 그대로, `JET` — 바깥 진홍 겹, 강화 TGF = 영역 몸체 + 135·잠김 120f(원본 90·60f), 잠김은 긴 쪽이 남음 — 안쪽 끊긴 고리가 도는 두 겹 링. **능력 무효 = 원본 수준**(원본 블루·자이언트·TGF) | `Planet_JetBlueStrong` · `Planet_JetSuper` · `Planet_TgfStrong` | ![planets_jet_blue_strong](gimmicks/planets_jet_blue_strong.png) ![planets_jet_super](gimmicks/planets_jet_super.png) ![planets_jet_tgf_strong](gimmicks/planets_jet_tgf_strong.png) · [스크린샷](screenshots/T145a-strong-e.png) |
 | 25 | 126~ | 강화판 F: 거대 요정 · 거대 플레어 마그네타 · 자기꼬리 행성 (T145b) | 원본 규칙 그대로 범위·세기·박자를 더함. 거대 요정 = 부채꼴 반각 60°(원본 40°)·열 × 2(0.8 → 1.6), 급유 그대로 — 번개 가닥이 더 많은 진홍 부채꼴, 거대 플레어 = 평소 5초 SGR 링 박자 그대로 셋째 차례마다 작은 링 대신 거대 링(속도·반폭 × 2, 끝 = 영향권 × 1.6), 1.5초 전 몸체가 부풀고 번쩍이는 예고, `FLARE` — 흰 굵은 링, 자기꼬리 = 원 영역 + 꼬리 물방울(배치 값 `tail_dir_deg`, 끝 = 중심에서 R + 260·끝 반폭 30), 도는 각도 × 1.25 — 오로라 빛 꼬리와 바깥 끊긴 링. **능력 무효 = 원본 수준**(원본 요정·마그네타·자기장 행성) | `Planet_SpriteGiant` · `Planet_MagnetarFlare` · `Planet_Magtail` | ![planets_sprite_giant](gimmicks/planets_sprite_giant.png) ![planets_magnetar_flare](gimmicks/planets_magnetar_flare.png) ![planets_magtail](gimmicks/planets_magtail.png) · [스크린샷](screenshots/T145b-strong-f.png) |
 | 26 | 129~ | 강화판 G: 강화 테서랙트 · 불안정 웜홀 (T145c) | 강화 테서랙트 = 81~90 구조·판정·연료·아이템 그대로, `TesseractRoom.strong`이면 붉은 주황 칠(블랙홀 그림·중력장 링·윤곽·방·포인트·오렌지 요소 × 색조 (1, .64, .70)) — 방 포인트 요소로 그때까지 나온 강화판을 고르는 건 스테이지(129~). 불안정 웜홀 = 입구 하나 + 출구 둘(A 청록·B 자홍, 출구 전용), 들어간 frame에 g = (frame + 위상) mod 240 < 120이면 A, 아니면 B(도착 속도·쿨다운 = 원본), 입구 테두리가 열린 출구 색으로 흔들리고 바뀌기 30f 전 다음 색이 깜박임, 출구마다 "A"/"B" + 남은 박자 호. **능력 무효 = 원본 웜홀(출구 A 고정)** | `TesseractRoom.strong` · `WormholeEndpoint`(`unstable`·`exit_only`·`beat_source`) | ![space_blackhole_redorange](gimmicks/space_blackhole_redorange.png) ![space_wormhole_unstable](gimmicks/space_wormhole_unstable.png) · [진열](screenshots/T145c-strong-g.png) [본 맵 1](screenshots/T145c-strong-tess.png) |
+| 27 | 131~ | 강화판 H: 연사 포대 · 역중력건 · 극저온탄 (T151a) | 원본 규칙 그대로 한 겹을 더함. 연사 = 예고 1초 뒤 20f 발사 × 3(사이 20f 꺼짐, 반폭·주기 그대로, 남은 발수 눈금 셋), 역중력건 = 맞은 행성 중력 × −0.8을 3초(바깥 화살표 링, 아이템 배율과 곱 — 역중력 아이템과 겹치면 다시 당김), 극저온탄 = 멈춤 45f + 맞은 자리에 서리 원판(반지름 80, 3초, 감속 = 얼음 행성, 겹치면 센 값 하나, 화염·용암 열과 겹치면 김). **능력 무효 = 원본 수준**(30f 한 번 · ×0.5 · 멈춤 30f만) | `Turret.strong`(`Turret_Rapid`·`Turret_GunRev`·`Turret_Cryo`) · `CryoFrost.gd` | ![space_turret_rapid](gimmicks/space_turret_rapid.png) ![space_turret_gunrev](gimmicks/space_turret_gunrev.png) ![space_turret_cryo](gimmicks/space_turret_cryo.png) [원본과 나란히](screenshots/T151a-strong-h.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -140,13 +141,19 @@
 ### 계획된 기믹
 | 원본 | 강화판 | 강화 내용(안) | 그림 (원본 → 강화판) |
 |---|---|---|---|
-| 레이저 포대 | 연사 포대 | 2~3연발, 또는 회전하며 쏘기, 또는 쏘는 순간 우주선을 향하는 조준형(T108: 61~80은 정해진 선만) | ![space_turret_laser](gimmicks/space_turret_laser.png) → (아직) |
-| 중력건 | 역중력건 | 중력을 뒤집어 밀어내게 함 | — |
-| 빙결탄 | 극저온탄 | 더 오래 멈추고, 맞은 자리에 서리 영역이 남음 | ![space_turret_freeze](gimmicks/space_turret_freeze.png) → (아직) |
+| 레이저 포대 | 연사 포대 ✅ T151a 구현(1절) | 20f 발사 × 3(사이 20f), 정해진 선만(회전·조준형은 안 만듦) | ![space_turret_laser](gimmicks/space_turret_laser.png) → ![space_turret_rapid](gimmicks/space_turret_rapid.png) |
+| 중력건 | 역중력건 ✅ T151a 구현(1절) | 맞은 행성 중력 × −0.8을 3초 — 밀어냄 | ![space_turret_shell](gimmicks/space_turret_shell.png) → ![space_turret_gunrev](gimmicks/space_turret_gunrev.png) |
+| 빙결탄 | 극저온탄 ✅ T151a 구현(1절) | 멈춤 45f, 맞은 자리에 서리 영역(반지름 80, 3초)이 남음 | ![space_turret_freeze](gimmicks/space_turret_freeze.png) → ![space_turret_cryo](gimmicks/space_turret_cryo.png) |
 | 추진 봉인탄 | 확산 봉인탄 | 터지면서 넓은 범위를 잠금 | ![space_turret_shell](gimmicks/space_turret_shell.png) → (아직) |
 | 기믹 설치탄 | 강화 기믹 설치탄 | 강화판 기믹을 설치 | ![space_turret_deploy](gimmicks/space_turret_deploy.png) → (아직) |
 | 테서랙트 | 이중 테서랙트 | 한 맵에 주황 블랙홀 2개(중첩 아님): 본 맵 → 방 1 → 본 맵 → 방 2 → 본 맵, 포인트 2개를 차례로 고름. 146~149에 단계적으로(일반 2 → 강화 1 + 일반 1 → 강화 2), 150은 초강화 이중 테서랙트(2026-12-21 사람 결정). 각 맵은 작게. 직렬(1의 요소가 2로 가는 길) · 병렬(두 요소가 함께 있어야 Goal) | ![space_blackhole_orange](gimmicks/space_blackhole_orange.png) → (아직) |
 | 테서랙트 | 강화 테서랙트(옛 이름 "변형 오렌지") ✅ T145c 구현(1절) | 방 포인트가 그때까지 나온 **강화판 기믹**을 본 맵에 만들어 줌(구조는 81~90과 같음). 그림 = 일반 테서랙트에 붉은 기(주황 → 붉은 주황). 세기·방향만 바꾼 별도 오렌지 요소는 안 만듦 | ![space_blackhole_orange](gimmicks/space_blackhole_orange.png) → ![space_blackhole_redorange](gimmicks/space_blackhole_redorange.png) |
+
+**강화판 H 원본과 나란히(T151a):** 왼쪽 = 원본 → 가운데 = 강화판 → 오른쪽 = 능력 무효를 쓴 강화판(원본 수준). 줄 = 레이저/연사 · 중력건/역중력건 · 빙결탄/극저온탄. 첫 그림 = 나이 70(첫 발), 둘째 = 나이 150(셋째 발 — 원본은 이미 꺼짐)
+
+![T151a 강화판 H 첫 발](screenshots/T151a-strong-h.png)
+
+![T151a 강화판 H 셋째 발](screenshots/T151a-strong-h-third.png)
 
 ### 초강화판 — 150 전용 최상위판 (2026-12-21 INBOX 18:05·18:15, 사람 결정 — 자리만, 아직 안 고름)
 Stage 150에만 나오는 **강화판보다 한 단계 더 센 판**. 모든 기믹이 아니라 추려서 몇 개만 만들고, 150에는 초강화판 기믹만 나온다. **초강화 이중 테서랙트는 꼭 넣는다.** 후보 목록·추천 3~5개·동작 시작안은 141~150 아이디어 문서에서 적고 사람이 고른다(140 STOP 뒤). 고르는 기준: 엔딩 직전 마지막 판에 어울림 · 이중 테서랙트와 겹쳐도 읽힘 · 강화판과 그림·동작이 한눈에 다름.
