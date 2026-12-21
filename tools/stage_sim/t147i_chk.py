@@ -1,10 +1,10 @@
 # T147i 마감 확인: 별 해법 L, 방치(아이템 하나씩), 본 맵 1 Goal, 틀린 요소, 방 이어 돌리기. python t147i_chk.py
 import json, copy, numpy as np, sim40, t147i_g as g, t137h_join as J, t147i_wrong as Wr
 c = json.load(open('t147i_c.json')); l = c['l']; Rm = json.load(open('t147i_room.json'))[5]; wr = json.load(open('t147i_wr.json')); ST = (1008., 348.)
-print('base', g.go(l, [[x] for x in [450, 37, 25, 222, 16]])['fr']); ls = dict(l, star=ST); o = []
+print('base', g.go(l, [[x] for x in [490, 16, 25, 213, 8]])['fr']); ls = dict(l, star=ST); o = []
 for L in range(15, 900, 15):
     b = g.bands(ls, [L, 11, 25, 325, 14], got=True); o.append((min(b), sum(b), L, b))
-print('star', sorted(o, reverse=True)[:4]); q = g.go(ls, [[x] for x in [450, 37, 25, 222, 16]]); print('base got', q['got'], q['res'])
+print('star', sorted(o, reverse=True)[:4]); q = g.go(ls, [[x] for x in [490, 16, 25, 213, 8]]); print('base got', q['got'], q['res'])
 print('idle main2', g.idle(l, 2, 1), 'main1', g.idle(l, 1, 1)); bad = {}
 for i, n in enumerate(('sj', 'gs', 'fl', 'mt')):
     for it in ('ability_off', 'gravity_down', 'gravity_off', 'gravity_up', 'gravity_invert'):
