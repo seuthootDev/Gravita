@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_FrbRep.tscn" id="frbrep"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetSuper.tscn" id="super"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetBlueStrong.tscn" id="sjet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_TgfStrong.tscn" id="stgf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector_Boost.tscn" id="boost"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector.tscn" id="refl"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GeoStorm_Carrington.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/PlasmaHurricane.tscn" id="hurr"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/PlasmaStorm.tscn" id="storm"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/WormholeLink.gd" id="4l"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage125" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage125"
+display_name = "S125_NAME"
+fuel_seconds = 0.8
+world_bounds = Rect2(0, 0, 2140, 756)
+max_speed = 441.0
+solution_thrust = PackedInt32Array(308, 324, 468, 493)
+launch_frame = 250
+star_solution_thrust = PackedInt32Array(544, 564, 680, 700)
+star_launch_frame = 490
+item_solution_thrust = PackedInt32Array(214, 221, 332, 344)
+item_launch_frame = 130
+item_solution_items = {
+"SuperJet": "ability_off"
+}
+
+[node name="FrbRep" parent="." instance=ExtResource("frbrep")]
+position = Vector2(145.5, 231.8)
+size_class = 0
+burst_phase = 1.78
+
+[node name="GravityViz" type="Node2D" parent="FrbRep"]
+script = ExtResource("4")
+
+[node name="SuperJet" parent="." instance=ExtResource("super")]
+position = Vector2(358.1, 533.3)
+size_class = 0
+jet_dir_deg = -86.3
+jet_phase = 1.66
+
+[node name="GravityViz" type="Node2D" parent="SuperJet"]
+script = ExtResource("4")
+
+[node name="StrongJet" parent="." instance=ExtResource("sjet")]
+position = Vector2(468.5, 271.6)
+size_class = 0
+jet_dir_deg = 90.7
+
+[node name="GravityViz" type="Node2D" parent="StrongJet"]
+script = ExtResource("4")
+
+[node name="StrongTgf" parent="." instance=ExtResource("stgf")]
+position = Vector2(809.6, 272.2)
+size_class = 1
+jet_phase = 2.32
+
+[node name="GravityViz" type="Node2D" parent="StrongTgf"]
+script = ExtResource("4")
+
+[node name="ReflectorBoost" parent="." instance=ExtResource("boost")]
+position = Vector2(834.5, 100.3)
+rotation = 0.0985
+length = 102.2
+
+[node name="CarringtonStorm" parent="." instance=ExtResource("car")]
+position = Vector2(1043.3, 548.1)
+radius = 86.9
+flip_seconds = 4.0
+phase_seconds = 3.1
+
+[node name="Hurricane" parent="." instance=ExtResource("hurr")]
+position = Vector2(1443.4, 572.2)
+spin = 1
+
+[node name="StormTop" parent="." instance=ExtResource("storm")]
+position = Vector2(1100.0, 50.0)
+
+[node name="StormExit" parent="." instance=ExtResource("storm")]
+position = Vector2(1440.0, 255.0)
+
+[node name="WormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(1485.1, 701.6)
+partner_path = NodePath("../WormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(1554.4, 294.1)
+partner_path = NodePath("../WormIn")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormLink" type="Node2D" parent="."]
+script = ExtResource("4l")
+a_path = NodePath("../WormIn")
+b_path = NodePath("../WormOut")
+
+[node name="FinRail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1554.4, 294.1, 1597.2, 259.5, 1640.0, 225.0)
+
+[node name="FinaleZone" parent="." instance=ExtResource("fz")]
+position = Vector2(1554.4, 294.1)
+radius = 40.0
+ride = true
+ride_max_speed = 157.5
+finale_path = Array[NodePath]([NodePath("../FinRail"), NodePath("../FinReflector1"), NodePath("../FinJet1"), NodePath("../FinReflector2"), NodePath("../FinJet2"), NodePath("../FinReflector3"), NodePath("../FinJet3"), NodePath("../FinReflector4"), NodePath("../FinJet4")])
+
+[node name="FinJet1" parent="." instance=ExtResource("sjet")]
+position = Vector2(1627.9, 117.5)
+size_class = 0
+jet_dir_deg = 60.3
+
+[node name="GravityViz" type="Node2D" parent="FinJet1"]
+script = ExtResource("4")
+
+[node name="FinReflector1" parent="." instance=ExtResource("refl")]
+position = Vector2(1683.8, 189.7)
+rotation = 0.1715
+length = 87.1
+
+[node name="FinJet2" parent="." instance=ExtResource("sjet")]
+position = Vector2(1679.5, 406.7)
+size_class = 0
+jet_dir_deg = -46.0
+
+[node name="GravityViz" type="Node2D" parent="FinJet2"]
+script = ExtResource("4")
+
+[node name="FinReflector2" parent="." instance=ExtResource("refl")]
+position = Vector2(1758.9, 366.3)
+rotation = 0.1447
+length = 74.9
+
+[node name="FinJet3" parent="." instance=ExtResource("sjet")]
+position = Vector2(1831.6, 49.0)
+size_class = 0
+jet_dir_deg = 59.6
+
+[node name="GravityViz" type="Node2D" parent="FinJet3"]
+script = ExtResource("4")
+
+[node name="FinReflector3" parent="." instance=ExtResource("refl")]
+position = Vector2(1909.3, 134.9)
+rotation = 0.0846
+length = 83.0
+
+[node name="FinJet4" parent="." instance=ExtResource("sjet")]
+position = Vector2(1954.2, 432.1)
+size_class = 0
+jet_dir_deg = -68.1
+
+[node name="GravityViz" type="Node2D" parent="FinJet4"]
+script = ExtResource("4")
+
+[node name="FinReflector4" parent="." instance=ExtResource("refl")]
+position = Vector2(1992.7, 371.7)
+rotation = -0.031
+length = 65.6
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(230.0, 300.0)
+initial_velocity = Vector2(143.9, 48.9)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(2060.8, 131.9)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(951.1, 401.5)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
