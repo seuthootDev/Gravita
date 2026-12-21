@@ -33,7 +33,9 @@ var _lost_frame := -1
 func _ready() -> void:
 	_origin = position
 	var sid = get_parent().get("stage_id")
-	$Body/Creature.texture = Rescues.texture(maxi(Rescues.index_of(sid if sid is String else ""), 0))
+	var art := get_node_or_null("Body/Creature") as Sprite2D  # 에디터가 옛 프리팹을 들고 있으면 없을 수 있다
+	if art:
+		art.texture = Rescues.texture(maxi(Rescues.index_of(sid if sid is String else ""), 0))
 	if Engine.is_editor_hint():
 		return
 	add_to_group(GROUP)
