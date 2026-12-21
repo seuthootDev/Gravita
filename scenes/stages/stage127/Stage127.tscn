@@ -69,9 +69,9 @@ size_class = 0
 script = ExtResource("4")
 
 [node name="SolarWind" parent="." instance=ExtResource("solar")]
-position = Vector2(1221.4, 324.5)
+position = Vector2(1219.5, 298.5)
 rotation = -1.642355
-size = Vector2(185.0, 147.0)
+size = Vector2(133.0, 147.0)
 
 [node name="Rail" parent="." instance=ExtResource("mw")]
 points = PackedVector2Array(934.8, 388.5, 1075.9, 411.6, 1228.0, 319.8)
