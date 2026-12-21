@@ -1,7 +1,7 @@
 # T152a: t152a_c.json → scenes/stages/stage131/Stage131.tscn + 마감 확인(해법 셋·혜성 하나만 무효 창·아이템 방치). python t152a_scene.py [chk]
 import os, sys, json, copy, numpy as np, sim42, t152a_g as g, t152a_fine as f
 _, l0, _ = json.load(open('t152a_c.json'))[0]; l = g.full(l0)
-SOL = [180, 74, 17, 127, 6]; STAR = [180, 90, 19, 111, 12]; ITEM = [12, 50, 19, 154, 18]; SP = (1112.0, 226.0)
+SOL = [180, 74, 17, 132, 5]; STAR = [180, 90, 19, 111, 12]; ITEM = [12, 50, 19, 154, 18]; SP = (1112.0, 226.0)
 def ab(s, base=0): L, a, n, gp, m = s; L += base; return L, [L+a, L+a+n, L+a+n+gp, L+a+n+gp+m]
 def one(l, s, base=0, **kw): L, t = ab(s, base); q = sim42.run(dict(l, star=SP), [t[0]], [t[1]], A2=[t[2]], B2=[t[3]], L=L, maxf=L + 1200, **kw); return int(q['res'][0]), int(q['fr'][0]), round(float(1 - q['used'][0]), 2), bool(q['got'][0])
 def com(k): m = copy.deepcopy(l); m['comet'][k]['item'] = 'ability_off'; return m

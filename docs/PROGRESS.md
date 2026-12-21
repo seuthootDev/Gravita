@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T152a Stage 131 세 발을 다 세고 (PLAN 131~140 표, 스펙 131 절, 탐색 `sim42`).
+**다음 태스크:** T152b Stage 132 밀어낼 때 스친다 (PLAN 131~140 표, 스펙 132 절, 탐색 `sim42`).
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -271,7 +271,8 @@
 - [x] T150. 140칸 + 선택 화면 🔍 (27페이지, 단원 26 쐐기·27 Z 별자리, 13언어 제목, stage130·135 보상 무효 2·약화 1, 리플레이 1~130 + objects 전부 true · FlowRunner ok=true, [`docs/tasks/T150-units2627.md`](tasks/T150-units2627.md)) — 2026-12-22
 - [x] T151a. 강화판 H — 연사 포대·역중력건·극저온탄 🔍 (`Turret` LASER/GRAVGUN/FREEZE + `strong`: 20f × 3 · 중력 × −0.8 · 멈춤 45f + 맞은 자리 서리 `CryoFrost`, 능력 무효 = 원본 수준, `sim41` eq fails 0(66,180 run), OBJ 16줄 엔진 = 시뮬, SVG 3 추천안 → ASSETS 대기, 리플레이 1~130 + objects true, [`docs/tasks/T151a-strong-h.md`](tasks/T151a-strong-h.md)) — 2026-12-22
 - [x] T151b. 강화판 I — 확산 봉인탄·강화 설치탄·아인슈타인 링 🔍 (사거리 끝 터짐 r 90 × 12f·잠김 90f · 설치물 = 태양풍 띠·자기꼬리 영역·허리케인 · 상 둘(보기만), 능력 무효 = 원본 수준, `sim42` eq fails 0(71,622 run), OBJ 21줄(시뮬 19줄 모두 같음), C13에 설치된 자기꼬리, SVG 2 추천안 → ASSETS 대기, 리플레이 1~130 + objects true, [`docs/tasks/T151b-strong-i.md`](tasks/T151b-strong-i.md)) — 2026-12-22
-- [ ] T152a~j. Stage 131~140 (140 마감 끝 `loop/STOP`)
+- [x] T152a. Stage 131 — 세 발을 다 세고 (혜성 흐름 × 레이저 사이로 떠나 연사 줄 앞에서 밀어 셋째 발 직후에 건넘 → 행성 M → 정거장 급유 → 밀기 2로 태양풍 띠를 뚫어 Goal, 창 32.5%, 별/WIN 0.23, 지름길 = 혜성 하나 무효, robust 0 below, [문서](stages/stage131.md)) — 2026-12-22
+- [ ] T152b~j. Stage 132~140 (140 마감 끝 `loop/STOP`)
 - [ ] T153. 140 중간 QA 🔍 (재개 뒤)
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
 - [ ] TL. 언어 전환 🔍 (1~140 글자 영어 키 + 13개 언어 + 옵션 언어 선택 + 글꼴, TR 뒤·10차 마감 QA 앞 — PLAN 10차 TL)
@@ -279,16 +280,12 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-22):** T151b 강화판 I([문서](tasks/T151b-strong-i.md)) — `Turret_Burst`·`Turret_DeployStrong`·`MagtailZone`·`EinsteinRing`, `sim42`, OBJ 21줄. 남은 강화판 여섯(H·I)이 다 준비됨. INBOX 미처리에 남은 것 = 17:50 일정 하나(140 마감 때 닫음, 따로 할 일 아님).
-- **일정:** 다음 = T152a~j Stage 131~140([스펙](superpowers/specs/2026-12-22-stage131-140-ideas.md), 탐색은 `sim42`, 131에서 FlowRunner `_check_mid_unit_clear("stage130")` 한 줄, 137에 구조 캡슐 12 등불가지) → **140 마감 끝에 `loop/STOP`**(INBOX 17:50). 스테이지 문서마다 "수집품 자리 후보" 한 줄.
-- **다음 스테이지 탐색에 쓸 것:** 불안정 웜홀·피날레 = `t147j_g.py`(퍼즐) → `t147j_fin.py`(피날레, 도착 속도·방향 폭 거름) → `t147j_place.py`·`t147j_join.py`(문 건너뛰기) → `t147j_chk.py`·`t147j_idle.py`·`t147j_scene.py`. 보통 칸 = `t147i_g.py gen|opt`(앞으로 돌리며 요소 붙이기 + 국소 탐색, 두 번 약 4분씩이면 좋은 배치) → `t147i_ph.py`(위상만 훑어 창 맞춤) → `t147i_fine.py`(창·끔 비교) → `t147i_star2.py`·`t147i_chk.py`·`t147i_scene.py`. 출발 프레임 묶음: 자이언트·혜성·링 = `t147i_fast.py`(3600), 급유선·거성 = `t147h_fast.py`(300), 링·봉인탄 = `t147g_fast.py`(900), 레이저·혜성·펄서 = `t147f_fast.py`(240), 반복 FRB·캐링턴 = `t147e_fast.py`. 방 = `t147i_room.py`·`t147i_roomopt.py`·`t147i_join.py`(칸의 `max_speed`를 넣을 것). 구조 캡슐 = `tg_lay.py` → `tg_cap.py` → `tg_final.py <칸>`. `robust.py` MAX_STAGE 130(비행이 1,000f를 넘으면 200초 제한에 걸릴 수 있음 → 그 단위만 `_tmp/rob1.py`로 따로).
-- **배운 것:** 좁은 조작 표본은 배치를 좋게만 보이게 함(넓은 표본 + 시드 둘). 밀기는 둘로, 둘 다 꼭 필요하게. 한 번 꾹 승리와 기본 연료 90% 초과를 처음부터 점수에서 뺄 것. 끔 비교도 점수에. 창·별 비율은 넓은 조작 표본으로. 긴 파이썬은 heredoc이 막히니 Write로 저장해 실행. CSV를 고치면 `write_text`로 아무 파일이나 써서 편집기가 `.translation`을 다시 만들게 하고 시각을 확인할 것.
-- **박자:** 위험물 하나는 창 50~60%라 박자 둘을 어긋나게. 좌표는 반올림한 값으로 다시 잴 것.
-- **초대질량:** 세기 27e6라 고리(180)를 건너면 원반 아니면 빨려 듦 — 고리 안 Goal이나 먼 새총으로.
-- **checks:** `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 bash loop/checks.sh`(약 2분 30초) 또는 `bash _tmp/chkpar.sh`(같은 검사 전부를 네 갈래로 동시에, 약 1분 50초). **헤드리스 리플레이:** `python _tmp/rrpar.py 1 130 [출력]`(4개 병렬, 130개 약 5분, 240초마다 멈추니 다시 부르면 이어 감, 새로 재려면 출력 파일을 지울 것 — robust와 동시에 돌리지 말 것). 하나만은 `_tmp/rrloop.sh n n`. `rrloop.sh`는 같은 이름의 Godot을 모두 끄니 `rrpar.py n n`을 쓸 것. objects만은 `python _tmp/t151_obj.py`(약 95초, 249줄). 새 시뮬의 첫 호출은 numba 컴파일 약 2분 30초라 `timeout 295`로 배경에서 한 번 돌려 캐시를 만들 것.
-- **비행 스크린샷:** `_tmp/s129.tscn`(테서랙트는 층·프레임마다 저장, 보통 칸은 `_tmp/s128.tscn`, `APPDATA` 분리)을 복사해 쓸 것.
-- **FlowRunner**는 단원 첫 칸(다음 131)에서만 줄 더함. **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`) — 되돌리지 말 것.
-- **FlowRunner·창 실행은 저장 파일을 지운다:** 사람이 에디터에서 플레이 중일 수 있으니 `APPDATA`를 `_tmp/appdata`로 바꾼 별도 Godot 프로세스로 돌릴 것(`_tmp/flow.sh`). `is_playing`이 true면 사람 게임일 수 있다 — `project_manage(stop)` 전에 확인.
+- **이번(2026-12-22):** T152a Stage 131([문서](stages/stage131.md)) — 연사 포대 첫 칸. 맵 1440×756. 남은 한계 = 창 32.5%·펄서 우회로 2~8%(BACKLOG).
+- **일정:** 다음 = T152b~j Stage 132~140([스펙](superpowers/specs/2026-12-22-stage131-140-ideas.md), 탐색은 `sim42`, 137에 구조 캡슐 12 등불가지) → **140 마감 끝에 `loop/STOP`**(INBOX 17:50). 스테이지 문서마다 "수집품 자리 후보" 한 줄. FlowRunner "아직 없는 칸" 줄(`cells.slice(131, 140)`·"132~140")을 칸마다 한 칸씩 줄일 것.
+- **다음 스테이지 탐색에 쓸 것:** 보통 칸 = `t152a_g.py gen|opt`(생성 70초 + 국소 탐색 200초씩이면 좋은 배치, 점수에 넓은 표본 "빼면 짐"·한 번 꾹·아이템 방치·띠·끔 비교·연사 건너는 때) → `t152a_ph.py`(위상만) → `t152a_nud.py`(Goal·펄서 몇 px — 결과가 예민할 때) → `t152a_fine.py`(넓은 표본 수치) → `t152a_star.py` → `t152a_scene.py chk`. 출발 프레임 묶음 = `t152a_fast.py`(레이저·연사·혜성·밀리초 펄서 240f, sim42 같음 확인 `python t152a_fast.py <json>`, 첫 호출 numba 컴파일 약 3분). 앞 묶음·방·구조·피날레 도구는 `stage130.md`·`stage129.md`·`stage128.md` "다음 스테이지가 알아야 할 것".
+- **배운 것:** 기본 해법은 창 가운데 L로(창 끝 L은 엔진과 1f 차로 혜성에 걸림). 밀기 2 시작은 급유 프레임 뒤로. 점수에 넣지 않은 성질(틈으로 건너기·우회로)은 넓은 표본에서만 보임. 긴 파이썬은 Write로 저장해 실행(heredoc 길면 막힘).
+- **checks:** `bash _tmp/chkpar.sh`(네 갈래, 약 2분). **리플레이:** `python _tmp/rrpar.py 1 131 [출력]`(240초마다 멈춤, 다시 부르면 이어 감, robust와 동시에 돌리지 말 것, 실패 칸 로그는 `_tmp/rrp_<n>.log`에 남음). objects = `python _tmp/t151_obj.py`. FlowRunner = `bash _tmp/flow.sh`(저장 파일 분리). 비행 스크린샷 = `_tmp/s131.tscn`/`.gd` 복사(프레임 `at`), `_tmp/shot131.sh`.
+- **FlowRunner**는 단원 첫 칸(다음 136)에서만 넘어가기 줄을 더함. **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`) — 되돌리지 말 것. `is_playing`이 true면 사람 게임일 수 있음 — `project_manage(stop)` 전에 확인.
 - **🧑 사람 할 일:** 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 새 구조 칸 다섯 보기(`docs/screenshots/TG-rescue-5-prep.png`). T143·T148 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)".
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
@@ -306,6 +303,7 @@
 - (참고) [T9] `hazard_ring.svg`, [T11] `star_pickup.svg`는 2026-12-03 사람 승인. 대기였던 [T18]~[T42] 15개는 2026-12-08, [T56]~[T64] 6개(`milkyway_gate`, `item_fuel_boost`, `item_shield`+보호막 연출, `sun`, `sprite`, `plasma_storm`)는 2026-12-09 사람이 전부 승인
 
 ## BACKLOG (범위 밖 발견 사항: `- [발견 태스크] 내용`)
+- [T152a] Stage 131 **출발 창 32.5%**(131~ 목표 15~27% 위, 단원 첫 칸 한도 35% 안) · **밀기 1·밀기 2·급유를 빼도 이기는 펄서 우회로 2.1·6.2·7.8%**(스펙 "하나만 빼도 0" 미달 — Goal 곁을 스치는 다발이라 Goal 몇 px에 크게 바뀜) · 밀기 2 길이는 하한만(급유 뒤 탱크 약 6f) · 혜성 지름길 1.35배(흐름 셋 중 하나만 무효) — 140 뒤 품질 점검 때 볼 것
 - [T151b] 아인슈타인 링 안에서 직접 맞은 확산 봉인탄의 터짐·극저온 서리는 진짜 자리에 그려져 진짜 위치가 드러남(판정 자리라 그대로 둠). 링과 포대를 함께 쓰는 스테이지에서 풀이가 새는지 볼 것
 - [T151a] 극저온 서리가 화염·용암 열 영역과 겹칠 때 김 그림(`SteamVeil`)이 없음(판정은 맞음 — 감속 없음·열 그대로). 133에서 둘이 겹치면 그릴지 정할 것
 - [T150] 선택 화면 칸 아래 스테이지 이름이 영어 등에서 116px를 넘으면 양쪽이 잘림(오른쪽 패널에는 전부 보임) — TL 때 줄바꿈·말줄임 중 정할 것

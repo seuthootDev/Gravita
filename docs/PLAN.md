@@ -984,7 +984,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | T150 | **완료(2026-12-22)** 140칸 + 선택 화면 🔍 ([`docs/tasks/T150-units2627.md`](tasks/T150-units2627.md), T146 방식: `SLOT_COUNT` 140, 단원 26·27 이름·`S131~S140_NAME` 번역 키 13언어 + 글꼴, `UNIT_SHAPES`, `UNIT_REWARDS` stage130·135 = 무효 2·약화 1, 엔딩 = 140 뒤, 리플레이 1~130, FlowRunner) |
 | T151a | **완료(2026-12-22)** 강화판 H 🔍 — 연사 포대(`Turret_Rapid` 20f × 3)·역중력건(`Turret_GunRev` × −0.8)·극저온탄(`Turret_Cryo` 45f + 서리 r 80 180f)(`sim41` eq fails 0, OBJ 16줄, SVG 3 → ASSETS 대기, [`docs/tasks/T151a-strong-h.md`](tasks/T151a-strong-h.md)) |
 | T151b | **완료(2026-12-22)** 강화판 I 🔍 — 확산 봉인탄(`Turret_Burst` r 90·잠김 90f)·강화 설치탄(`Turret_DeployStrong` 태양풍 띠·자기꼬리 영역·허리케인)·아인슈타인 링(`EinsteinRing` 상 둘, 물리·판정 실제 자리)(`sim42` eq fails 0, OBJ 21줄, SVG 2 → ASSETS 대기, C13에 설치된 자기꼬리, [`docs/tasks/T151b-strong-i.md`](tasks/T151b-strong-i.md)) |
-| T152a~e | Stage 131 세 발을 다 세고 · 132 밀어낼 때 스친다 · 133 얼어서 기다린다 · 134 뒤집힌 동안 방으로(테서랙트) · 135 멈췄다가 튕겨 나간다(마무리 + 피날레) |
+| T152a~e | Stage 131 세 발을 다 세고(**완료 2026-12-22**, [`docs/stages/stage131.md`](stages/stage131.md)) · 132 밀어낼 때 스친다 · 133 얼어서 기다린다 · 134 뒤집힌 동안 방으로(테서랙트) · 135 멈췄다가 튕겨 나간다(마무리 + 피날레) |
 | T152f~j | Stage 136 터질 자리 밖에서 민다 · 137 깔릴 바람을 먼저(**구조 캡슐** — 12 등불가지) · 138 둘 중 하나는 가짜 · 139 잠기기 전에 붉은 문(강화 테서랙트) · 140 진짜 자리에서 떠난다(마무리 + 피날레 → 엔딩) → **`loop/STOP`** |
 | T153 | 140 중간 QA 🔍 (재개 뒤) → 다음 = 141~150 아이디어 문서(초강화판 후보 + 추천 3~5개를 사람 결정 대기로) |
 
