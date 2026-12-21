@@ -50,6 +50,7 @@
 | 25 | 126~ | 강화판 F: 거대 요정 · 거대 플레어 마그네타 · 자기꼬리 행성 (T145b) | 원본 규칙 그대로 범위·세기·박자를 더함. 거대 요정 = 부채꼴 반각 60°(원본 40°)·열 × 2(0.8 → 1.6), 급유 그대로 — 번개 가닥이 더 많은 진홍 부채꼴, 거대 플레어 = 평소 5초 SGR 링 박자 그대로 셋째 차례마다 작은 링 대신 거대 링(속도·반폭 × 2, 끝 = 영향권 × 1.6), 1.5초 전 몸체가 부풀고 번쩍이는 예고, `FLARE` — 흰 굵은 링, 자기꼬리 = 원 영역 + 꼬리 물방울(배치 값 `tail_dir_deg`, 끝 = 중심에서 R + 260·끝 반폭 30), 도는 각도 × 1.25 — 오로라 빛 꼬리와 바깥 끊긴 링. **능력 무효 = 원본 수준**(원본 요정·마그네타·자기장 행성) | `Planet_SpriteGiant` · `Planet_MagnetarFlare` · `Planet_Magtail` | ![planets_sprite_giant](gimmicks/planets_sprite_giant.png) ![planets_magnetar_flare](gimmicks/planets_magnetar_flare.png) ![planets_magtail](gimmicks/planets_magtail.png) · [스크린샷](screenshots/T145b-strong-f.png) |
 | 26 | 129~ | 강화판 G: 강화 테서랙트 · 불안정 웜홀 (T145c) | 강화 테서랙트 = 81~90 구조·판정·연료·아이템 그대로, `TesseractRoom.strong`이면 붉은 주황 칠(블랙홀 그림·중력장 링·윤곽·방·포인트·오렌지 요소 × 색조 (1, .64, .70)) — 방 포인트 요소로 그때까지 나온 강화판을 고르는 건 스테이지(129~). 불안정 웜홀 = 입구 하나 + 출구 둘(A 청록·B 자홍, 출구 전용), 들어간 frame에 g = (frame + 위상) mod 240 < 120이면 A, 아니면 B(도착 속도·쿨다운 = 원본), 입구 테두리가 열린 출구 색으로 흔들리고 바뀌기 30f 전 다음 색이 깜박임, 출구마다 "A"/"B" + 남은 박자 호. **능력 무효 = 원본 웜홀(출구 A 고정)** | `TesseractRoom.strong` · `WormholeEndpoint`(`unstable`·`exit_only`·`beat_source`) | ![space_blackhole_redorange](gimmicks/space_blackhole_redorange.png) ![space_wormhole_unstable](gimmicks/space_wormhole_unstable.png) · [진열](screenshots/T145c-strong-g.png) [본 맵 1](screenshots/T145c-strong-tess.png) |
 | 27 | 131~ | 강화판 H: 연사 포대 · 역중력건 · 극저온탄 (T151a) | 원본 규칙 그대로 한 겹을 더함. 연사 = 예고 1초 뒤 20f 발사 × 3(사이 20f 꺼짐, 반폭·주기 그대로, 남은 발수 눈금 셋), 역중력건 = 맞은 행성 중력 × −0.8을 3초(바깥 화살표 링, 아이템 배율과 곱 — 역중력 아이템과 겹치면 다시 당김), 극저온탄 = 멈춤 45f + 맞은 자리에 서리 원판(반지름 80, 3초, 감속 = 얼음 행성, 겹치면 센 값 하나, 화염·용암 열과 겹치면 김). **능력 무효 = 원본 수준**(30f 한 번 · ×0.5 · 멈춤 30f만) | `Turret.strong`(`Turret_Rapid`·`Turret_GunRev`·`Turret_Cryo`) · `CryoFrost.gd` | ![space_turret_rapid](gimmicks/space_turret_rapid.png) ![space_turret_gunrev](gimmicks/space_turret_gunrev.png) ![space_turret_cryo](gimmicks/space_turret_cryo.png) [원본과 나란히](screenshots/T151a-strong-h.png) |
+| 28 | 131~ | 강화판 I: 확산 봉인탄 · 강화 설치탄 · 아인슈타인 링 (T151b) | 원본 규칙 그대로 한 겹을 더함. 확산 봉인탄 = 직접 맞으면 그 자리에서, 아니면 사거리 끝에서 터짐(반지름 90, 0.2초), 닿으면 추진 잠김 90f(탄 하나에 한 번, 보호막이 한 번 막음) — 터질 자리는 늘 점선 원. 강화 설치탄 = 같은 자리·4초에 강화판 기믹(태양풍 띠 · 자기꼬리 영역(행성 없음, 원 + 꼬리, 회전 × 1.25) · 허리케인) — 어두운 주황 탄, 아이콘 위 겹화살촉. 아인슈타인 링 = 원 안에서 우주선이 **똑같은 상 둘**(+어긋남·−어긋남)로 보이고 가장자리 20px에서 진짜 자리로 모임(진짜 = 두 상의 가운데, 표시 없음, 물리·판정 그대로). **능력 무효 = 원본 수준**(직접 맞을 때만 60f · 원본 설치물 · 상 하나) | `Turret.strong`(`Turret_Burst`·`Turret_DeployStrong`) · `MagtailZone` · `EinsteinRing` | ![space_turret_burst](gimmicks/space_turret_burst.png) ![space_turret_deploy_strong](gimmicks/space_turret_deploy_strong.png) ![space_einstein_ring](gimmicks/space_einstein_ring.png) [원본과 나란히](screenshots/T151b-strong-i.png) · [설치물](screenshots/T151b-strong-i-deploy.png) |
 
 **아이템:** ![gravity_up](gimmicks/ui_item_gravity_up.png) ![gravity_down](gimmicks/ui_item_gravity_down.png) ![gravity_off](gimmicks/ui_item_gravity_off.png) ![gravity_invert](gimmicks/ui_item_gravity_invert.png) ![ability_off](gimmicks/ui_item_ability_off.png) ![fuel_boost](gimmicks/ui_item_fuel_boost.png) ![shield](gimmicks/ui_item_shield.png)
 
@@ -90,7 +91,7 @@
 | 반사판 | 가속 반사판 ✅ T136a 구현(1절) | 튕길 때 속도가 붙음(×1.2) | 금색 테두리 | ![space_reflector](gimmicks/space_reflector.png) → ![space_reflector_boost](gimmicks/space_reflector_boost.png) |
 | 자기장 행성 | 자기꼬리 행성 ✅ T145b 구현(1절) | 영역이 원이 아니라 **한쪽으로 길게 늘어진 물방울(꼬리) 모양**(꼬리 방향 = 배치 값). 안 규칙은 원본과 같음(속력 그대로·방향만 돎), 도는 각도만 조금 더(시작안 ×1.2~1.3 — 마그네타처럼 크게 꺾지 않음). 판단 = 꼬리를 따라 길게 휘기 vs 꼬리를 가로질러 짧게 스치기. 능력 무효 = 원본 수준(원형 영역·원본 각도·원본 그림). 2번 그룹(범위). C13 자기장 영역 겹침 검사가 물방울도 다루게 하는 건 구현 태스크 때(2026-12-17 INBOX, 사람 결정) | 원본 실루엣 + 색 더 극단 + 겹 하나 더(자기력선 겹·오로라 빛 꼬리), 판정 링 바깥 끊긴 링. 모티프 = 지구 자기권 꼬리(magnetotail) | ![planets_magnet](gimmicks/planets_magnet.png) → ![planets_magtail](gimmicks/planets_magtail.png) |
 | 마그네타 | 거대 플레어 마그네타 ✅ T145b 구현(1절) | 평소 5초 위험 링은 그대로, 몇 번에 한 번 **훨씬 크고 빠른 거대 링**(1~2초 전 표면이 부풀고 번쩍이는 예고). "작은 링은 버티고 큰 링 전에 빠져나가기". 2번 그룹(박자·범위). 겹침 확인: 반복 FRB = 미는 파면(안 죽음)·강화 TGF = 영역 섬광 잠김·캐링턴 = 회전 방향 뒤집힘 → 거대 링만 "닿으면 실패하는 퍼지는 링"이라 감각이 다름(2026-12-16 INBOX, 사람 결정) | 몸체가 부풀고 링이 더 굵고 흼, 모티프 = SGR 1806-20 거대 플레어(2004) | ![planets_magnetar](gimmicks/planets_magnetar.png) → ![planets_magnetar_flare](gimmicks/planets_magnetar_flare.png) |
-| 중력 렌즈 | 아인슈타인 링 (2026-12-20 사람: 다시 넣음 — 12-13 "버림"을 뒤집음, 규칙 한 겹 그룹·보기 어긋남, 자리 = 131~140, 2026-12-21 사람 확정) | 렌즈 구역 안에서 우주선 그림이 **둘 이상의 상**(원본처럼 옮겨진 상 + 링 반대편 상)으로 보이고, 구역 경계에서 상들이 진짜 자리로 모여 하나가 됨(경계 보간). 물리·판정은 늘 실제 자리(T97 규약). 진짜 구분 장치 없음 — 렌즈 밖에서 하나로 보이는 것이 답. 능력 무효 = 원본 렌즈 수준(상 하나 어긋남) | 렌즈 고리가 닫힌 원(링), 원본보다 짙은 색(강화판 그림 원칙) | (코드 그림) → (아직) |
+| 중력 렌즈 | 아인슈타인 링 ✅ T151b 구현(1절, 코드 그림) (2026-12-20 사람: 다시 넣음 — 12-13 "버림"을 뒤집음, 규칙 한 겹 그룹·보기 어긋남, 자리 = 131~140, 2026-12-21 사람 확정) | 렌즈 구역 안에서 우주선 그림이 **둘 이상의 상**(원본처럼 옮겨진 상 + 링 반대편 상)으로 보이고, 구역 경계에서 상들이 진짜 자리로 모여 하나가 됨(경계 보간). 물리·판정은 늘 실제 자리(T97 규약). 진짜 구분 장치 없음 — 렌즈 밖에서 하나로 보이는 것이 답. 능력 무효 = 원본 렌즈 수준(상 하나 어긋남) | 렌즈 고리가 닫힌 원(링), 원본보다 짙은 색(강화판 그림 원칙) | ![space_grav_lens](gimmicks/space_grav_lens.png) → ![space_einstein_ring](gimmicks/space_einstein_ring.png) |
 
 **강화판 A 원본과 나란히(T136a):** 윗줄 = 원본 → 강화판, 아랫줄 = 능력 무효를 쓴 강화판(원본 수준) · 반사판 → 가속 반사판
 
@@ -144,8 +145,8 @@
 | 레이저 포대 | 연사 포대 ✅ T151a 구현(1절) | 20f 발사 × 3(사이 20f), 정해진 선만(회전·조준형은 안 만듦) | ![space_turret_laser](gimmicks/space_turret_laser.png) → ![space_turret_rapid](gimmicks/space_turret_rapid.png) |
 | 중력건 | 역중력건 ✅ T151a 구현(1절) | 맞은 행성 중력 × −0.8을 3초 — 밀어냄 | ![space_turret_shell](gimmicks/space_turret_shell.png) → ![space_turret_gunrev](gimmicks/space_turret_gunrev.png) |
 | 빙결탄 | 극저온탄 ✅ T151a 구현(1절) | 멈춤 45f, 맞은 자리에 서리 영역(반지름 80, 3초)이 남음 | ![space_turret_freeze](gimmicks/space_turret_freeze.png) → ![space_turret_cryo](gimmicks/space_turret_cryo.png) |
-| 추진 봉인탄 | 확산 봉인탄 | 터지면서 넓은 범위를 잠금 | ![space_turret_shell](gimmicks/space_turret_shell.png) → (아직) |
-| 기믹 설치탄 | 강화 기믹 설치탄 | 강화판 기믹을 설치 | ![space_turret_deploy](gimmicks/space_turret_deploy.png) → (아직) |
+| 추진 봉인탄 | 확산 봉인탄 ✅ T151b 구현(1절) | 사거리 끝(또는 맞은 자리)에서 반지름 90으로 터져 닿으면 90f 잠금 | ![space_turret_shell](gimmicks/space_turret_shell.png) → ![space_turret_burst](gimmicks/space_turret_burst.png) |
+| 기믹 설치탄 | 강화 설치탄 ✅ T151b 구현(1절) | 강화판 기믹(태양풍 띠·자기꼬리 영역·허리케인)을 설치 | ![space_turret_deploy](gimmicks/space_turret_deploy.png) → ![space_turret_deploy_strong](gimmicks/space_turret_deploy_strong.png) |
 | 테서랙트 | 이중 테서랙트 | 한 맵에 주황 블랙홀 2개(중첩 아님): 본 맵 → 방 1 → 본 맵 → 방 2 → 본 맵, 포인트 2개를 차례로 고름. 146~149에 단계적으로(일반 2 → 강화 1 + 일반 1 → 강화 2), 150은 초강화 이중 테서랙트(2026-12-21 사람 결정). 각 맵은 작게. 직렬(1의 요소가 2로 가는 길) · 병렬(두 요소가 함께 있어야 Goal) | ![space_blackhole_orange](gimmicks/space_blackhole_orange.png) → (아직) |
 | 테서랙트 | 강화 테서랙트(옛 이름 "변형 오렌지") ✅ T145c 구현(1절) | 방 포인트가 그때까지 나온 **강화판 기믹**을 본 맵에 만들어 줌(구조는 81~90과 같음). 그림 = 일반 테서랙트에 붉은 기(주황 → 붉은 주황). 세기·방향만 바꾼 별도 오렌지 요소는 안 만듦 | ![space_blackhole_orange](gimmicks/space_blackhole_orange.png) → ![space_blackhole_redorange](gimmicks/space_blackhole_redorange.png) |
 
@@ -154,6 +155,16 @@
 ![T151a 강화판 H 첫 발](screenshots/T151a-strong-h.png)
 
 ![T151a 강화판 H 셋째 발](screenshots/T151a-strong-h-third.png)
+
+**강화판 I 원본과 나란히(T151b):** 왼쪽 = 원본 → 가운데 = 강화판 → 오른쪽 = 능력 무효를 쓴 강화판(원본 수준). 첫 그림 = 봉인탄/확산 봉인탄(터짐) · 바람 띠/태양풍 띠 설치 · 렌즈/아인슈타인 링(보호막·잠김·얼음도 두 상에 같이). 둘째 = 터지기 전(점선 원). 셋째 = 자기장/자기꼬리 영역 · 폭풍/허리케인 설치, 넷째 = 설치 전 윤곽
+
+![T151b 강화판 I](screenshots/T151b-strong-i.png)
+
+![T151b 강화판 I 터지기 전](screenshots/T151b-strong-i-warn.png)
+
+![T151b 강화판 I 설치물](screenshots/T151b-strong-i-deploy.png)
+
+![T151b 강화판 I 설치 전](screenshots/T151b-strong-i-deploy-warn.png)
 
 ### 초강화판 — 150 전용 최상위판 (2026-12-21 INBOX 18:05·18:15, 사람 결정 — 자리만, 아직 안 고름)
 Stage 150에만 나오는 **강화판보다 한 단계 더 센 판**. 모든 기믹이 아니라 추려서 몇 개만 만들고, 150에는 초강화판 기믹만 나온다. **초강화 이중 테서랙트는 꼭 넣는다.** 후보 목록·추천 3~5개·동작 시작안은 141~150 아이디어 문서에서 적고 사람이 고른다(140 STOP 뒤). 고르는 기준: 엔딩 직전 마지막 판에 어울림 · 이중 테서랙트와 겹쳐도 읽힘 · 강화판과 그림·동작이 한눈에 다름.

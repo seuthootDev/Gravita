@@ -512,7 +512,7 @@ func _draw_deploy_badge(c: Vector2, live: bool) -> void:
 	var cd := C_DEPLOY_STRONG if strong_on() else C_DEPLOY
 	var base := cd if live else C_OFF
 	if left <= 0 and p:  # 생길 자리: 기믹 윤곽 점선(옅게)
-		var oc := Color(base, 0.3)
+		var oc := Color(base, 0.5 if strong_on() else 0.3)
 		if dk == "wind":
 			var sz: Vector2 = p.get("size")
 			var corners := [Vector2(-sz.x, -sz.y), Vector2(sz.x, -sz.y), Vector2(sz.x, sz.y), Vector2(-sz.x, sz.y)]

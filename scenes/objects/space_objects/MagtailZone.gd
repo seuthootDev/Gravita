@@ -64,7 +64,10 @@ func _draw() -> void:
 	var nrm := Vector2(-d.y, d.x)
 	var ls := _axis_len()
 	var poly := tail_outline()
-	draw_colored_polygon(poly, Color(C_AURORA, 0.09))
+	var fill := poly.duplicate()
+	for i in range(1, 16):  # 원 뒤쪽 반까지 채운다(꼬리 뿌리에서 원이 반으로 갈라져 보이지 않게)
+		fill.append(-nrm.rotated(-PI * i / 16.0) * radius)
+	draw_colored_polygon(fill, Color(C_AURORA, 0.09))
 	draw_polyline(poly, Color(C_AURORA, 0.6), 2.0, true)
 	for j in 5:  # 오로라 가닥: 뿌리에서 끝으로 흘러감
 		var off := (float(j) / 4.0 - 0.5) * 0.7
