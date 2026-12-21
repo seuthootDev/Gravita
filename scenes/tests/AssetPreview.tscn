@@ -69,6 +69,9 @@
 [ext_resource type="Texture2D" path="res://assets/svg/planets/magtail.svg" id="t145b_magtail"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/blackhole_redorange.svg" id="t145c_hole"]
 [ext_resource type="Texture2D" path="res://assets/svg/space/wormhole_unstable.svg" id="t145c_worm"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_rapid.svg" id="t151a_rapid"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_gunrev.svg" id="t151a_gunrev"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/turret_cryo.svg" id="t151a_cryo"]
 
 [node name="AssetPreview" type="Node2D"]
 
@@ -409,3 +412,15 @@ texture = ExtResource("t145c_hole")
 position = Vector2(850, 610)
 scale = Vector2(0.44, 0.44)
 texture = ExtResource("t145c_worm")
+
+[node name="turret_rapid" type="Sprite2D" parent="."]
+position = Vector2(920, 610)
+texture = ExtResource("t151a_rapid")
+
+[node name="turret_gunrev" type="Sprite2D" parent="."]
+position = Vector2(980, 610)
+texture = ExtResource("t151a_gunrev")
+
+[node name="turret_cryo" type="Sprite2D" parent="."]
+position = Vector2(1040, 610)
+texture = ExtResource("t151a_cryo")

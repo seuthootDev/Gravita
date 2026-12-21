@@ -165,13 +165,13 @@ func _check_turrets(f: int, ship: Node2D) -> void:
 	if st.finale_active:
 		return
 	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
-		if not t.ability_on:
+		if not t.fires():
 			continue
 		var a: int = t.age(f)
 		if (t as Node2D).global_position.distance_to(ship.global_position) > TURRET_NEAR or f - _turret_last < TURRET_GAP_F:
 			continue
 		if t.is_laser():
-			if a == BodyClass.LASER_WARN_F:
+			if t.laser_starts(a):
 				Audio.sfx("laser")
 				_turret_last = f
 		elif not t.is_tanker() and a == BodyClass.SHELL_WARN_F:
@@ -236,6 +236,9 @@ func _check_gimmicks(f: int, ship: Node2D) -> void:
 				mag = true
 			elif not (pl.is_sprite() or pl.is_wind() or pl.is_frb() or pl.is_blue() or pl.is_giant() or pl.is_tgf()):
 				mag = true
+		for c in get_tree().get_nodes_in_group("cryo_frost"):  # T151a
+			if not st.finale_active and c.in_zone(pos, f):
+				frost = true
 		for g in get_tree().get_nodes_in_group(GEO_GROUP):
 			if g.in_zone(pos):
 				mag = true

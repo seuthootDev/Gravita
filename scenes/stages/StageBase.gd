@@ -42,6 +42,9 @@ const COMET_GROUP := "comet"
 const SMBH_GROUP := "smbh"
 ## 적 포대 그룹(T110a, Turret.gd): 봉인탄 = _apply_shells(프레임 시작 위치), 레이저·몸체 = _apply_hazards.
 const TURRET_GROUP := "turret"
+## 극저온 서리 영역 그룹(T151a, CryoFrost.gd): 맞은 순간 _apply_shells가 만들고 _apply_abilities가 얼음처럼 감속한다.
+const CRYO_GROUP := "cryo_frost"
+const CRYO_FROST := preload("res://scenes/objects/space_objects/CryoFrost.gd")
 ## 태양 그룹(T58, Sun.GROUP). _apply_hazards()가 코로나 겹침을 본다.
 const SUN_GROUP := "sun"
 ## 보호막이 깨진 뒤, 막는 위험물과 마지막으로 겹친 프레임에서 이만큼(0.5초) 더 무적(통과 방식). 시뮬 sim13 SHIELD_GRACE.
@@ -332,6 +335,9 @@ func _start_main2(k: int) -> void:
 	heat = 0.0
 	tgf_lock_until = -1
 	freeze_until = -1
+	for c in get_tree().get_nodes_in_group(CRYO_GROUP):
+		c.remove_from_group(CRYO_GROUP)
+		c.queue_free()
 	star_collected = false
 	ship.riding = null
 	# T127c: 본 맵 2는 본 맵 1과 독립 — 한 판 한 번 상태(길 탑승·정거장 급유·캡슐 끌기)를 되돌린다(시뮬 = 새 run).
@@ -608,7 +614,8 @@ func _apply_abilities() -> void:
 	var clouds := get_tree().get_nodes_in_group(CLOUD_GROUP)
 	var geos := get_tree().get_nodes_in_group(GEO_GROUP)
 	var hurrs := get_tree().get_nodes_in_group(HURR_GROUP)
-	if planets.is_empty() and clouds.is_empty() and geos.is_empty() and hurrs.is_empty():
+	var cryos := get_tree().get_nodes_in_group(CRYO_GROUP)
+	if planets.is_empty() and clouds.is_empty() and geos.is_empty() and hurrs.is_empty() and cryos.is_empty():
 		return
 	var pos := ship.global_position
 	var frost := false
@@ -643,6 +650,10 @@ func _apply_abilities() -> void:
 					turn += p.spin * p.mag_turn_mult()  # T145b 자기꼬리 × MAGTAIL_TURN
 				else:
 					turn += int(p.spin)
+	for c in cryos:  # T151a 극저온 서리(피날레 중엔 꺼짐 — 포대가 안 쏘는 것과 같음)
+		if not finale_active and c.in_zone(pos, fr):
+			frost = true
+			drag = maxf(drag, BodyClass.ICE_DRAG)
 	for g in geos:  # T65: 이 프레임의 방향(시뮬 sim16 geo와 같은 frame), T141b 캐링턴 × CARRINGTON_TURN
 		if g.in_zone(pos):
 			mag = true
@@ -747,11 +758,21 @@ func _apply_shells(pos: Vector2) -> void:
 				_shield_last_in = frame
 				ship.show_shield(shield_state, frame, shield_break_frame)
 			elif t.is_freeze():
-				freeze_until = frame + BodyClass.FREEZE_F
+				freeze_until = frame + t.freeze_f()
 				freeze_hits += 1
+				if t.leaves_frost():
+					_add_cryo_frost(pos)
 			else:
 				tgf_lock_until = frame + BodyClass.SEAL_LOCK_F
 				seal_hits += 1
+
+
+## 극저온탄(T151a)이 맞은 자리의 서리 영역. 맞은 프레임부터 CRYO_FROST_F. 시뮬 sim41 cfu.
+func _add_cryo_frost(pos: Vector2) -> void:
+	var c := Node2D.new()
+	c.set_script(CRYO_FROST)
+	add_child(c)
+	c.start(pos, frame)
 
 
 ## 구조 캡슐(T118a): 프레임 시작 위치(탄 판정 다음, 길 위·멈춘 프레임에도)가 표류 중인 캡슐에 닿으면 끌기 시작 → 추진 × RESCUE_THRUST.
@@ -776,6 +797,11 @@ func _gun_mult(g: Node) -> float:
 	for t in _guns:
 		m *= t.gun_mult(g, frame)
 	return m
+
+
+## 이 중력원의 최종 배율(아이템 × 건들, T151a 역중력건 링 화살표가 부호를 따름). 그림용.
+func net_gravity_mult(g: Node) -> float:
+	return float(_item_mult.get(g, 1.0)) * _gun_mult(g)
 
 
 ## 전파 돌풍(T76a): 이번 프레임에 파면이 지난 FRB 행성마다 바깥쪽 FRB_PUSH를 가속(÷DT)으로 바꿔 더한다 → 적분에서

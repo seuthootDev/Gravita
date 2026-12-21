@@ -8,17 +8,20 @@ const C_RIM := Color(0.96, 0.98, 1.0)
 const R := 21.0
 
 var left := 0
+var total := BodyClass.FREEZE_F  # 이번 멈춤 길이(극저온탄 45 — 호가 가득 찬 데서 줄게)
 var frame := 0
 
 
 func set_state(frames_left: int, f: int) -> void:
+	if frames_left > left:
+		total = maxi(BodyClass.FREEZE_F, frames_left)
 	left = frames_left
 	frame = f
 	queue_redraw()
 
 
 func _draw() -> void:
-	var u := clampf(float(left) / BodyClass.FREEZE_F, 0.0, 1.0)
+	var u := clampf(float(left) / total, 0.0, 1.0)
 	# 얼음 껍질: 선체 축(로컬 x)으로 길쭉한 육각. 풀릴 때가 가까우면 옅어진다.
 	var a := 0.35 + 0.35 * u
 	var pts := PackedVector2Array([Vector2(-20, 0), Vector2(-11, -13), Vector2(13, -13), Vector2(23, 0), Vector2(13, 13), Vector2(-11, 13)])

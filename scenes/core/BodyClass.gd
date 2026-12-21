@@ -237,6 +237,17 @@ const GUN_DOWN := 0.5
 ## T118b 기믹 설치탄(kind DEPLOY): 봉인탄과 같은 탄(우주선에 무해), 사거리 끝(착탄 점)에서 사라진 나이부터 DEPLOY_F 프레임 동안
 ## 자식 Payload(바람 띠·자기장 영역·플라즈마 폭풍)가 켜진다. period ≥ DEPLOY_F. 시뮬 sim31.
 const DEPLOY_F := 240
+## 강화판 H(T151a, 단원 26~): Turret LASER/GRAVGUN/FREEZE + strong. 능력 무효면 원본 수준. 시뮬 sim41 상단과 같아야 한다.
+## 연사 포대: 예고 뒤 RAPID_ON_F 켜짐 × RAPID_SHOTS, 사이 RAPID_GAP_F 꺼짐(반폭·주기 = 레이저).
+## 역중력건: 목표 행성 중력 × GUN_REVERSE(GUN_F 동안, 아이템 배율과 곱). 능력 무효 = × GUN_DOWN.
+## 극저온탄: 멈춤 CRYO_FREEZE_F + 맞은 자리에 서리 영역(반지름 CRYO_FROST_R, 맞은 프레임부터 CRYO_FROST_F, 감속 ICE_DRAG — 얼음과 겹치면 센 값 하나).
+const RAPID_ON_F := 20
+const RAPID_GAP_F := 20
+const RAPID_SHOTS := 3
+const GUN_REVERSE := -0.8
+const CRYO_FREEZE_F := 45
+const CRYO_FROST_R := 80.0
+const CRYO_FROST_F := 180
 ## T118a 구조 캡슐: RESCUE_DRIFT px/s로 곧게 표류(중력 아님), drift_len을 다 가면 잃음. 프레임 시작 위치와 중심 거리 < RESCUE_HIT면 끌기 시작,
 ## 끄는 동안 추진 가속 × RESCUE_THRUST, 그림은 우주선 뒤 RESCUE_TOW px.
 const RESCUE_DRIFT := 12.0

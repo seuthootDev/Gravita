@@ -8,6 +8,8 @@ extends Node2D
 ## StageBase 중력 합산에서 아이템과 곱). 우주선에 무해.
 ## T118b: 기믹 설치탄(kind DEPLOY, 적): 같은 탄이 reach(착탄 점)에서 사라진 나이부터 DEPLOY_F 동안 자식 "Payload"(WindBelt·GeoStorm·
 ## PlasmaStorm, 기존 기믹 그대로)를 켠다(deploy_on). Payload는 _enter_tree에서 착탄 점으로 옮기고, 스스로 부모 deploy_on을 보고 판정·그림을 켠다(sim31).
+## T151a 강화판 H(strong): LASER = 연사 포대(20f × 3), GRAVGUN = 역중력건(× −0.8), FREEZE = 극저온탄(45f + 서리 영역 CryoFrost).
+## 능력 무효면 원본 수준으로 남는다(fires, strong_on). 시뮬 sim41.
 ## 중력 없음. 수치 = BodyClass 포대 표, 시뮬 tools/stage_sim/sim28.py와 같은 식(프레임 정수 나이, 우주선 중심 판정).
 ## 판정은 StageBase가 부른다: 레이저 = _apply_hazards(적분 뒤) laser_hits, 봉인탄 = 프레임 시작 위치 shell_hits(TGF 자리),
 ## 몸체 = body_hits(선체 캡슐, 코로나와 같은 기하). 능력 무효(is_ability_object) = 쏘지 않음(몸체 충돌은 그대로).
@@ -27,6 +29,9 @@ const C_FUEL := Color(0.36, 0.95, 0.52)
 const C_GUN_UP := Color(1.0, 0.42, 0.36)
 const C_GUN_DOWN := Color(0.4, 0.68, 1.0)
 const C_DEPLOY := Color(1.0, 0.82, 0.25)
+const C_RAPID := Color(0.86, 0.06, 0.24)
+const C_GUN_REV := Color(0.5, 0.3, 1.0)
+const C_CRYO := Color(0.1, 0.72, 0.88)
 const C_DARK := Color(0.1, 0.1, 0.1)
 ## 착탄 점 아이콘 원 반경(px).
 const BADGE_R := 20.0
@@ -58,13 +63,18 @@ const GAP := 7.0
 		gun_up = value
 		queue_redraw()
 @export var target: NodePath
+## 강화판 H(T151a): LASER·GRAVGUN·FREEZE에만 뜻이 있다.
+@export var strong := false:
+	set(value):
+		strong = value
+		queue_redraw()
 
 var ability_on := true:
 	set(value):
 		ability_on = value
 		var b := get_node_or_null("Body") as CanvasItem
 		if b:
-			b.modulate = Color.WHITE if value else Color(0.6, 0.62, 0.7, 0.8)
+			b.modulate = Color.WHITE if value or strong else Color(0.6, 0.62, 0.7, 0.8)
 		queue_redraw()
 
 ## ItemMark·HUD 클릭 크기.
@@ -120,6 +130,25 @@ func is_ability_object() -> bool:
 	return kind != Kind.TANKER
 
 
+## 강화가 걸렸나(강화판 + 능력 무효 아님).
+func strong_on() -> bool:
+	return strong and ability_on
+
+
+## 쏘는가: 강화판은 능력 무효여도 원본 수준으로 쏜다.
+func fires() -> bool:
+	return ability_on or strong
+
+
+## 맞으면 멈추는 프레임 / 서리 영역을 남기는가(극저온탄).
+func freeze_f() -> int:
+	return BodyClass.CRYO_FREEZE_F if strong_on() else BodyClass.FREEZE_F
+
+
+func leaves_frost() -> bool:
+	return kind == Kind.FREEZE and strong_on()
+
+
 func is_laser() -> bool:
 	return kind == Kind.LASER
 
@@ -172,13 +201,15 @@ func gun_hit_age() -> int:
 
 ## 중력건 효과가 켜진 프레임인가(능력 무효면 없음). 주기 그림과 같은 식이라 출발 전·프레임 0에도 이어진다.
 func gun_active(f: int) -> bool:
-	return kind == Kind.GRAVGUN and ability_on and posmod(age(f) - _gun_hit_age, period_frames) < BodyClass.GUN_F
+	return kind == Kind.GRAVGUN and fires() and posmod(age(f) - _gun_hit_age, period_frames) < BodyClass.GUN_F
 
 
 ## 이 중력원에 거는 배율(목표가 아니거나 꺼져 있으면 1).
 func gun_mult(g: Node, f: int) -> float:
 	if g != _target or not gun_active(f):
 		return 1.0
+	if strong:
+		return BodyClass.GUN_REVERSE if ability_on else BodyClass.GUN_DOWN
 	return BodyClass.GUN_UP if gun_up else BodyClass.GUN_DOWN
 
 
@@ -216,8 +247,23 @@ func age(f: int) -> int:
 
 
 func laser_on(f: int) -> bool:
-	var a := age(f)
-	return kind == Kind.LASER and ability_on and a >= BodyClass.LASER_WARN_F and a < BodyClass.LASER_WARN_F + BodyClass.LASER_ON_F
+	return kind == Kind.LASER and fires() and laser_k(age(f)) >= 0
+
+
+## 나이 a가 켜진 발 안이면 그 발 안 프레임(0~), 아니면 −1. 원본 = 한 발 LASER_ON_F, 연사 = RAPID_ON_F × RAPID_SHOTS.
+func laser_k(a: int) -> int:
+	var k := a - BodyClass.LASER_WARN_F
+	if k < 0:
+		return -1
+	if strong_on():
+		var per := BodyClass.RAPID_ON_F + BodyClass.RAPID_GAP_F
+		return k % per if k < per * BodyClass.RAPID_SHOTS and k % per < BodyClass.RAPID_ON_F else -1
+	return k if k < BodyClass.LASER_ON_F else -1
+
+
+## 한 발이 켜지는 나이인가(소리용).
+func laser_starts(a: int) -> bool:
+	return laser_k(a) == 0
 
 
 ## 켜진 빔 안인가(우주선 중심).
@@ -232,7 +278,7 @@ func laser_hits(world_pos: Vector2, f: int) -> bool:
 
 ## 이 프레임 탄의 포대 중심 거리(살아 있지 않으면 −1). 맞아 사라진 탄도 −1.
 func shell_dist(f: int) -> float:
-	if kind == Kind.LASER or not ability_on:
+	if kind == Kind.LASER or not fires():
 		return -1.0
 	var a := age(f) - BodyClass.SHELL_WARN_F
 	if a < 0 or _g(f) / period_frames == _hit_shell:
@@ -277,8 +323,10 @@ func _draw() -> void:
 	var n := Vector2(-d.y, d.x)
 	var p0 := d * (BodyClass.TURRET_BODY + 2.0)
 	var p1 := d * reach
-	var col: Color = [C_LASER, C_RIM, C_ICE, C_FUEL, C_GUN_UP if gun_up else C_GUN_DOWN, C_DEPLOY][kind]
-	var live := ability_on and not _silent
+	var col: Color = [C_LASER, C_RIM, C_ICE, C_FUEL, C_GUN_UP if gun_up and not strong else C_GUN_DOWN, C_DEPLOY][kind]
+	if strong_on():
+		col = {Kind.LASER: C_RAPID, Kind.GRAVGUN: C_GUN_REV, Kind.FREEZE: C_CRYO}.get(kind, col)
+	var live := fires() and not _silent
 	# 정해진 선: 늘 보이는 옅은 점선 + 끝 눈금(준비 단계에서 길이 읽힌다).
 	_dashed(p0, p1, Color(col if live else C_OFF, 0.22), 1.5)
 	draw_line(p1 - n * 6.0, p1 + n * 6.0, Color(col if live else C_OFF, 0.35), 1.5, true)
@@ -294,17 +342,20 @@ func _draw() -> void:
 		if a < BodyClass.LASER_WARN_F:  # 예고: 가는 조준선 깜빡임(끝으로 갈수록 빨라짐)
 			var u := float(a) / BodyClass.LASER_WARN_F
 			var blink := 0.5 + 0.5 * sin(a * (0.35 + 0.5 * u))
-			draw_line(p0, p1, Color(C_LASER, 0.15 + 0.5 * blink * (0.4 + 0.6 * u)), 1.5, true)
-			draw_circle(d * (BodyClass.TURRET_BODY + 4.0), 3.0 + 3.0 * u, Color(C_LASER, 0.25 + 0.4 * u))
-		elif a < BodyClass.LASER_WARN_F + BodyClass.LASER_ON_F:  # 발사: 판정 폭(±10)을 바깥 띠로
-			var k := a - BodyClass.LASER_WARN_F
-			var fade := minf(1.0, minf(k + 1, BodyClass.LASER_ON_F - k) / 4.0)
-			draw_line(p0, p1, Color(C_LASER, 0.18 * fade), BodyClass.LASER_HALF_W * 2.0, true)
-			draw_line(p0, p1, Color(C_LASER, 0.55 * fade), 8.0, true)
+			draw_line(p0, p1, Color(col, 0.15 + 0.5 * blink * (0.4 + 0.6 * u)), 1.5, true)
+			draw_circle(d * (BodyClass.TURRET_BODY + 4.0), 3.0 + 3.0 * u, Color(col, 0.25 + 0.4 * u))
+		elif laser_k(a) >= 0:  # 발사: 판정 폭(±10)을 바깥 띠로
+			var k := laser_k(a)
+			var on := BodyClass.RAPID_ON_F if strong_on() else BodyClass.LASER_ON_F
+			var fade := minf(1.0, minf(k + 1, on - k) / 4.0)
+			draw_line(p0, p1, Color(col, (0.34 if strong_on() else 0.18) * fade), BodyClass.LASER_HALF_W * 2.0, true)
+			draw_line(p0, p1, Color(col, (0.85 if strong_on() else 0.55) * fade), 8.0, true)
 			draw_line(p0, p1, Color(C_CORE, 0.95 * fade), 3.0, true)
-			draw_circle(p0, 7.0, Color(C_LASER, 0.35 * fade))
+			draw_circle(p0, 7.0, Color(col, 0.35 * fade))
 			draw_circle(p0, 4.0, Color(C_CORE, 0.9 * fade))
-			draw_circle(p1, 6.0, Color(C_LASER, 0.3 * fade))
+			draw_circle(p1, 6.0, Color(col, 0.3 * fade))
+		if strong_on():
+			_draw_shots(a, col)
 	else:
 		if a < BodyClass.SHELL_WARN_F:  # 예고: 포구 반짝임(종류 색 고리가 부풂)
 			var u := float(a) / BodyClass.SHELL_WARN_F
@@ -325,7 +376,12 @@ func _draw() -> void:
 			draw_circle(c, 11.0, Color(col, 0.16))
 			draw_circle(c, 7.0, col)
 			draw_arc(c, 7.0, 0.0, TAU, 24, C_RIM, 1.5, true)
-			_draw_chevron(c, 3.5, Color(1, 1, 1, 0.95))
+			if strong_on():  # 역중력탄: 바깥 겹 + 바깥 화살표 둘
+				draw_arc(c, 11.0, 0.0, TAU, 24, Color(col, 0.8), 1.5, true)
+				_draw_out(c + n * 2.5, n, 3.0, Color(1, 1, 1, 0.95))
+				_draw_out(c - n * 2.5, -n, 3.0, Color(1, 1, 1, 0.95))
+			else:
+				_draw_chevron(c, 3.5, Color(1, 1, 1, 0.95))
 		elif dd >= 0.0:
 			var c := d * dd
 			for i in range(3, 0, -1):  # 꼬리
@@ -349,6 +405,19 @@ func _draw_gun_effect(col: Color) -> void:
 	var fade := minf(1.0, (BodyClass.GUN_F - left + 1) / 8.0)
 	draw_arc(c, r, 0.0, TAU, 64, Color(col, 0.28 * fade), 6.0, true)
 	draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * left / BodyClass.GUN_F, 64, Color(col, 0.9 * fade), 2.5, true)
+	if strong_on():  # 역중력: 링 화살표 여섯이 최종 부호 방향(밀면 바깥, 역중력 아이템과 겹쳐 당기면 안쪽)
+		var st := get_tree().get_first_node_in_group("stage")
+		var push: bool = st == null or not st.has_method("net_gravity_mult") or st.net_gravity_mult(_target) < 0.0
+		draw_arc(c, r + 5.0, 0.0, TAU, 64, Color(col, 0.6 * fade), 1.5, true)
+		for i in 6:
+			var u := Vector2.from_angle(i * TAU / 6.0)
+			var slide := fposmod(_frame * 0.25, 10.0)
+			var q := c + u * (r + 16.0 + (slide if push else 10.0 - slide))
+			var dir := u if push else -u
+			var ac := Color(col.lightened(0.45), 0.95 * fade)
+			draw_line(q - dir * 9.0, q, ac, 3.0, true)
+			_draw_out(q + dir * 3.0, dir, 8.0, ac)
+		return
 	for i in 3:
 		var p := c + Vector2.from_angle(-PI / 2.0 + i * TAU / 3.0 + PI / 3.0) * (r + 11.0)
 		draw_circle(p, 7.0, Color(col, 0.85 * fade))
@@ -430,21 +499,46 @@ func _dashed_circle(c: Vector2, r: float, col: Color) -> void:
 		draw_arc(c, r, a0, a0 + TAU / n * DASH / (DASH + GAP), 4, col, 1.5, true)
 
 
+## 연사 포대 남은 발수: 몸체 뒤쪽 눈금 셋(남은 발 = 채움, 쏜 발 = 빈 칸). 다음 주기에 다시 셋.
+func _draw_shots(a: int, col: Color) -> void:
+	var d := aim()
+	var n := Vector2(-d.y, d.x)
+	var per := BodyClass.RAPID_ON_F + BodyClass.RAPID_GAP_F
+	var spent := 0 if a < BodyClass.LASER_WARN_F else mini(BodyClass.RAPID_SHOTS, floori(float(a - BodyClass.LASER_WARN_F) / per) + 1)
+	for i in BodyClass.RAPID_SHOTS:
+		var p := -d * (BodyClass.TURRET_BODY + 9.0) + n * (i - 1) * 9.0
+		if i >= spent:
+			draw_circle(p, 3.2, col.lightened(0.25))
+		draw_arc(p, 3.2, 0.0, TAU, 16, Color(C_RIM, 0.85 if i >= spent else 0.35), 1.2, true)
+
+
+## u 방향을 가리키는 화살촉.
+func _draw_out(p: Vector2, u: Vector2, s: float, col: Color) -> void:
+	var w := Vector2(-u.y, u.x)
+	draw_colored_polygon(PackedVector2Array([p + u * s, p - u * s * 0.6 + w * s * 0.65, p - u * s * 0.6 - w * s * 0.65]), col)
+
+
 ## ▲(강화) 또는 ▼(약화) 작은 삼각형.
 func _draw_chevron(c: Vector2, s: float, col: Color) -> void:
-	var k := -1.0 if gun_up else 1.0
+	var k := -1.0 if gun_up and not strong else 1.0
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, k * s), c + Vector2(-s, -k * s * 0.7), c + Vector2(s, -k * s * 0.7)]), col)
 
 
 ## 빙결탄: 흰-연청 육각 결정 + 꼬리(봉인탄과 같은 크기, 판정 14).
 func _draw_crystal(c: Vector2, d: Vector2) -> void:
+	var cryo := strong_on()
+	var col := C_CRYO if cryo else C_ICE
+	if cryo:  # 극저온탄: 바깥 결정 가시 여섯(짙은 시안)
+		for i in 6:
+			var u := Vector2.from_angle((i + 0.5) * TAU / 6.0 + _frame * 0.08)
+			_draw_out(c + u * 8.0, u, 5.0, col)
 	for i in range(3, 0, -1):
-		draw_circle(c - d * (i * 7.0), 5.0 - i, Color(C_ICE, 0.1 * (4 - i)))
-	draw_circle(c, 12.0, Color(C_ICE, 0.14))
+		draw_circle(c - d * (i * 7.0), 5.0 - i, Color(col, 0.1 * (4 - i)))
+	draw_circle(c, 12.0, Color(col, 0.14))
 	var pts := PackedVector2Array()
 	for i in 6:
 		pts.append(c + Vector2.from_angle(i * TAU / 6.0 + _frame * 0.08) * 8.0)
-	draw_colored_polygon(pts, Color(0.86, 0.96, 1.0))
+	draw_colored_polygon(pts, Color(0.04, 0.42, 0.6) if cryo else Color(0.86, 0.96, 1.0))
 	pts.append(pts[0])
 	draw_polyline(pts, C_RIM, 1.5, true)
 	for i in 3:
