@@ -2,7 +2,7 @@
 import sys, json, time, math, numpy as np, t152c_g as g, t152c_g4 as G4
 g.VAR = [('cryo1', ('turret', 0)), ('cryo2', ('turret', 1)), ('frz', ('turret', 2)), ('sprite', ('planets', 1)), ('lava', ('planets', 3)), ('tgf', ('planets', 0))]
 g.REM = [('S-', ('planets', 2)), ('refl-', ('refl', 0)), ('frz-', ('turret', 2))]
-o, l, S = json.load(open('t152c_c.json'))[0]; md = sys.argv[1]; secs = float(sys.argv[2]); t0 = time.time()
+import os; o, l, S = json.load(open(os.environ.get('F', 't152c_c.json')))[0]; md = sys.argv[1]; secs = float(sys.argv[2]); t0 = time.time()
 def Xw(l, seed=11, m=3000, step=4):
     r = np.random.default_rng(seed); T = int(round(l['fuel']*60)); I = lambda a, b: r.integers(a, b, m); return [np.arange(0, g.PER, step), I(0, 180), I(3, T + 1), I(0, 340), I(3, T + 1)]
 def W_(l, X, **kw): return np.concatenate([g.go(l, g.fl_([x] + list(X[1:])), **kw)['res'].reshape(len(x), -1) for x in np.array_split(X[0], 6)]) == 1
@@ -25,10 +25,11 @@ elif md == 'item':  # 아이템 하나가 창을 1.2배 넘게 넓히고 방치 
         l2 = g.off(l, k, it); v = W_(l2, X); print(k, it, 'win %.3f x%.2f idle %d' % (v.any(1).mean(), v.any(1).mean()/A.mean(), g.idle(l2, 2)))
 else:  # 별 자리 + 별 해법
     SOL = json.loads(sys.argv[3]); _, T = g.xy(l, SOL); ob = [p['p'] for p in l['planets']] + [l['G'], l['refl'][0]['p']] + [t['p'] for t in l['turret']]
+    V = V[V[:, 2] < int(round(l['fuel']*60))] if os.environ.get('NH') else V  # NH=1: 꾹 무리(N1 = 탱크 전부) 빼고 별 자리
     V2 = V[np.random.default_rng(1).permutation(len(V))[:3000]]; q = g.go(l, V2.T, trace=True); x = np.array([t[0] for t in q['tr']]); y = np.array([t[1] for t in q['tr']]); fr = np.arange(len(x))[:, None]; x[fr >= q['fr'][None]] = np.nan; C = []
     for px in np.arange(300, 1500, 10.):
         for py in np.arange(50, 700, 10.):
-            if min(math.dist((px, py), p) for p in ob) < 72 or np.hypot(T[:, 0]-px, T[:, 1]-py).min() < 40: continue
+            if min(math.dist((px, py), p) for p in ob) < float(os.environ.get('OD', 72)) or np.hypot(T[:, 0]-px, T[:, 1]-py).min() < float(os.environ.get('BD', 40)): continue
             s = float((np.nanmin(np.hypot(x - px, y - py), 0) < g.F.M.STAR_R).mean())
             if .15 <= s <= .35: C.append((px, py, s))
     print('spots', len(C)); out = []; r = np.random.default_rng(0)
