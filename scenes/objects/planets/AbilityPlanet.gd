@@ -859,6 +859,8 @@ func _draw_strong_mark(zr: float, c: Color) -> void:
 func _draw_mag(zr: float) -> void:
 	if f_strong():
 		_draw_magtail(zr)
+	else:
+		_tail_hide()
 	var cmg: Color = C_MAG_S if f_strong() else C_MAG
 	draw_circle(Vector2.ZERO, zr, Color(cmg, 0.06))
 	draw_arc(Vector2.ZERO, zr, 0.0, TAU, 96, Color(cmg, 0.55), 2.0, true)
@@ -987,6 +989,7 @@ func _mag_rings_hide() -> void:
 		m.visible = false
 	if _mgr_disc:
 		_mgr_disc.visible = false
+	_tail_hide()
 
 
 ## 자기꼬리(T145b): 물방울 꼬리 면(오로라 초록) + 테두리 + 꼬리 따라 흘러가는 오로라 가닥 + 원 바깥 끊긴 링 + 자기력선 한 겹 더.
@@ -995,6 +998,64 @@ func _draw_magtail(zr: float) -> void:
 	var d := Vector2.from_angle(deg_to_rad(tail_dir_deg))
 	var nrm := Vector2(-d.y, d.x)
 	var ls := zr + BodyClass.MAGTAIL_LEN - BodyClass.MAGTAIL_END
+	var r3 := body_radius + (zr - body_radius) * 0.6
+	if not Engine.is_editor_hint() and is_inside_tree():
+		# 2026-12-22 성능(Stage 130 자기꼬리 넷): 꼬리 면·테두리는 한 번만, 끊긴 링·자기력선은 무늬를 한 번 그려 돌리고,
+		# 가닥만 매 프레임. 넷 다 부모 뒤(show_behind_parent) 자식이라 원래 순서(면 → 가닥 → 링 → 자기력선 → 원판) 그대로.
+		if _tail_nodes.is_empty():
+			for i in 4:
+				var nd: Node2D = TailShape.new() if i == 0 else (TailStrands.new() if i == 1 else DashRing.new())
+				nd.name = "_Tail%d" % i
+				nd.show_behind_parent = true
+				add_child(nd, false, Node.INTERNAL_MODE_FRONT)
+				_tail_nodes.append(nd)
+		var shape: TailShape = _tail_nodes[0]
+		var key := [d, zr]
+		if key != shape.key:
+			shape.key = key
+			shape.poly = _tail_poly(d, nrm, ls, zr)
+			shape.queue_redraw()
+		var st: TailStrands = _tail_nodes[1]
+		st.d = d
+		st.nrm = nrm
+		st.ls = ls
+		st.zr = zr
+		st.t = _t
+		st.queue_redraw()
+		var specs := [[zr + 8.0, 24, TAU / 48.0, 0.0, 6, Color(C_AURORA, 0.6), 2.0, float(spin) * _t * 0.3],
+			[r3, 9, 0.35, 0.15, 10, Color(C_MAG_S, 0.6), 1.5, float(spin) * _t * 0.9 * BodyClass.MAGTAIL_TURN]]
+		for k in 2:
+			var sp: Array = specs[k]
+			var dr: DashRing = _tail_nodes[2 + k]
+			var dk := sp.slice(0, 7)
+			if dk != dr.key:
+				dr.key = dk
+				dr.r = sp[0]
+				dr.n = sp[1]
+				dr.arc_len = sp[2]
+				dr.phase = sp[3]
+				dr.seg = sp[4]
+				dr.col = sp[5]
+				dr.width = sp[6]
+				dr.queue_redraw()
+			dr.rotation = sp[7]
+		for nd in _tail_nodes:
+			nd.visible = true
+		return
+	var poly := _tail_poly(d, nrm, ls, zr)
+	draw_colored_polygon(poly, Color(C_AURORA, 0.07))
+	draw_polyline(poly, Color(C_AURORA, 0.5), 2.0, true)
+	_tail_strands_draw(self, d, nrm, ls, zr, _t)
+	for i in 24:  # 바깥 끊긴 링
+		var a0 := i * TAU / 24.0 + float(spin) * _t * 0.3
+		draw_arc(Vector2.ZERO, zr + 8.0, a0, a0 + TAU / 48.0, 6, Color(C_AURORA, 0.6), 2.0, true)
+	for i in 9:  # 자기력선 한 겹 더(1.25배 빠르게)
+		var a0 := i * TAU / 9.0 + float(spin) * _t * 0.9 * BodyClass.MAGTAIL_TURN + 0.15
+		draw_arc(Vector2.ZERO, r3, a0, a0 + 0.35, 10, Color(C_MAG_S, 0.6), 1.5, true)
+
+
+## 꼬리 물방울 윤곽(뿌리 원 R → 끝 원 MAGTAIL_END).
+static func _tail_poly(d: Vector2, nrm: Vector2, ls: float, zr: float) -> PackedVector2Array:
 	var poly := PackedVector2Array()
 	for i in 33:  # 한쪽 옆선(뿌리 → 끝)
 		var t := float(i) / 32.0
@@ -1004,24 +1065,65 @@ func _draw_magtail(zr: float) -> void:
 	for i in 33:
 		var t := 1.0 - float(i) / 32.0
 		poly.append(d * (t * ls) - nrm * lerpf(zr, BodyClass.MAGTAIL_END, t))
-	draw_colored_polygon(poly, Color(C_AURORA, 0.07))
-	draw_polyline(poly, Color(C_AURORA, 0.5), 2.0, true)
-	for j in 5:  # 오로라 가닥: 뿌리에서 끝으로 흘러감(spin 무관, 꼬리 방향)
+	return poly
+
+
+## 오로라 가닥: 뿌리에서 끝으로 흘러감(spin 무관, 꼬리 방향).
+static func _tail_strands_draw(ci: CanvasItem, d: Vector2, nrm: Vector2, ls: float, zr: float, tt: float) -> void:
+	for j in 5:
 		var off := (float(j) / 4.0 - 0.5) * 1.4
-		var u0 := fposmod(_t * 0.35 + j * 0.21, 1.0)
+		var u0 := fposmod(tt * 0.35 + j * 0.21, 1.0)
 		var pts := PackedVector2Array()
 		for i in 9:
 			var t := clampf(u0 * 0.7 + i * 0.04, 0.0, 1.0)
-			var wv := sin(_t * 2.0 + j * 1.7 + i * 0.8) * 0.15
+			var wv := sin(tt * 2.0 + j * 1.7 + i * 0.8) * 0.15
 			pts.append(d * (t * ls) + nrm * (lerpf(zr, BodyClass.MAGTAIL_END, t) * (off * 0.5 + wv)))
-		draw_polyline(pts, Color(C_AURORA, 0.55), 2.0, true)
-	for i in 24:  # 바깥 끊긴 링
-		var a0 := i * TAU / 24.0 + float(spin) * _t * 0.3
-		draw_arc(Vector2.ZERO, zr + 8.0, a0, a0 + TAU / 48.0, 6, Color(C_AURORA, 0.6), 2.0, true)
-	var r3 := body_radius + (zr - body_radius) * 0.6
-	for i in 9:  # 자기력선 한 겹 더(1.25배 빠르게)
-		var a0 := i * TAU / 9.0 + float(spin) * _t * 0.9 * BodyClass.MAGTAIL_TURN + 0.15
-		draw_arc(Vector2.ZERO, r3, a0, a0 + 0.35, 10, Color(C_MAG_S, 0.6), 1.5, true)
+		ci.draw_polyline(pts, Color(C_AURORA, 0.55), 2.0, true)
+
+
+var _tail_nodes: Array[Node2D] = []
+
+
+func _tail_hide() -> void:
+	for nd in _tail_nodes:
+		nd.visible = false
+
+
+class TailShape extends Node2D:
+	var poly := PackedVector2Array()
+	var key := []
+
+	func _draw() -> void:
+		draw_colored_polygon(poly, Color(C_AURORA, 0.07))
+		draw_polyline(poly, Color(C_AURORA, 0.5), 2.0, true)
+
+
+class TailStrands extends Node2D:
+	var d := Vector2.RIGHT
+	var nrm := Vector2.DOWN
+	var ls := 0.0
+	var zr := 0.0
+	var t := 0.0
+
+	func _draw() -> void:
+		get_parent()._tail_strands_draw(self, d, nrm, ls, zr, t)
+
+
+## 끊긴 호 n개(화살촉 없음): 무늬를 한 번 그리고 rotation으로 돌린다.
+class DashRing extends Node2D:
+	var r := 0.0
+	var n := 0
+	var arc_len := 0.0
+	var phase := 0.0
+	var seg := 6
+	var col := Color.WHITE
+	var width := 2.0
+	var key := []
+
+	func _draw() -> void:
+		for i in n:
+			var a0 := i * TAU / n + phase
+			draw_arc(Vector2.ZERO, r, a0, a0 + arc_len, seg, col, width, true)
 
 
 ## 붉은 요정 영역: 옅은 붉은 부채꼴 + 가장자리 선 + 행성에서 아래로 갈라져 내려오는 깜빡이는 번개 + 위쪽 희미한 헤일로.
