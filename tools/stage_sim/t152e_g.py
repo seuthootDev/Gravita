@@ -79,7 +79,7 @@ def gen(r):
     l0 = copy.deepcopy(l); l0['turret'][2]['item'] = 'ability_off'
     if MODE == 'A' and alive(go(dict(l, turret=l['turret'][:2]), S), k + 90) and alive(go(l0, S), k + 90): return no('A0')  # 안 맞아도·원본에 맞아도 지나가면 멈춤이 판단이 아님
     for _ in range(int(os.environ.get('TAILN', 8))):
-        x = tail(r, l, S, T, p, e1, t)
+        x = (tail_b if os.environ.get('ORD') == 'B' else tail)(r, l, S, T, p, e1, t)
         if x: return x
     return None
 def tail(r, l, S, T, p, e1, t):
@@ -88,11 +88,18 @@ def tail(r, l, S, T, p, e1, t):
     q, T = xy(l, S)
     if not alive(q, kL + 80): return no('n2')
     # 강화 블루 제트: 길이 빔을 지나도록(빔 방향 ≈ 진행 방향)
-    nsim = 0
-    for _ in range(80):
-        j = int(U(kL + 25, min(len(T) - 10, kL + 140))) if len(T) > kL + 40 and nsim < 12 else -1
+    nsim = 0; DIV = float(os.environ.get('DIV', 0)); A0, A1_ = [float(x) for x in os.environ.get('BANG', '35,80').split(',')]
+    if DIV:  # 3바퀴: 밀기 2 있는 길과 없는 길이 DIV px 넘게 갈라지는 첫 프레임부터 80f 안에만 빔을 둠
+        S0 = list(S); S0[4] = 0; T0 = xy(l, S0)[1]; n_ = min(len(T), len(T0)); dv = np.hypot(*(T[:n_, :2] - T0[:n_, :2]).T)
+        kd = [k_ for k_ in range(kL, n_) if dv[k_] > DIV]; kd0 = kd[0] if kd else (n_ if n_ < len(T) - 20 else -1)
+        if kd0 < 0 or kd0 > len(T) - 30: return no('div0')
+    for _ in range(int(os.environ.get('BLN', 80))):
+        lo_, hi_ = (kd0, min(len(T) - 10, kd0 + 80)) if DIV else (kL + 25, min(len(T) - 10, kL + 140))
+        j = int(U(lo_, hi_)) if hi_ > lo_ + 5 and nsim < 12 else -1
         if j < 0: break
-        cls = int(r.integers(0, 2)); b0, gr = F.M.PLANET[cls][0], F.M.PLANET[cls][1]; dr = hd(T, j) + sg()*U(35, 80); D = U(b0 + 30, gr*.9 - 30); bp = T[j, :2] - D*u(dr)
+        cls = int(r.integers(0, 2)); b0, gr = F.M.PLANET[cls][0], F.M.PLANET[cls][1]; dr = hd(T, j) + sg()*U(A0, A1_)
+        if os.environ.get('BCEN') and u(dr)@(V_((W/2 + 150, H/2)) - T[j, :2]) < 0: dr = 2*hd(T, j) - dr  # 빔이 맵 가운데 쪽으로 밀게
+        D = U(b0 + 30, gr*.9 - 30); bp = T[j, :2] - D*u(dr)
         if math.cos(math.radians(dr)) < float(os.environ.get('BLC', -2)): no('blc'); continue
         if not inb(bp, b0 + 20): no('blb'); continue
         if np.hypot(*(T[:, :2] - bp).T).min() < b0 + 40 or dist(bp, p) < 300: no('bln'); continue
@@ -106,16 +113,18 @@ def tail(r, l, S, T, p, e1, t):
     else: return no('bl0')
     if len(l['planets']) < 2: return no('bl1')
     jb = jx
-    for _ in range(30):
+    for _ in range(int(os.environ.get('BHN', 30))):
         kk = [k_ for k_ in range(jb + 20, min(len(T) - 10, jb + 220)) if inb(T[k_], 150)]
         if not kk: no('bhk'); break
         j = int(r.choice(kk))
-        dd = U(200, 320); sp, _ = side(T, j, sg()*dd)
+        dd = U(*[float(x) for x in os.environ.get('BHD', '200,320').split(',')]); sp, _ = side(T, j, sg()*dd)
         if not inb(sp, 70): sp, _ = side(T, j, -(sp - T[j, :2])@V_([-T[j, 3], T[j, 2]])/np.hypot(T[j, 2], T[j, 3]))
         if not inb(sp, 70): no('bhb'); continue
         if any(dist(sp, q_['p']) < 186 + R_(q_) + 32 for q_ in l['planets']): no('bhp'); continue
         l2 = copy.deepcopy(l); l2['smbh'] = [dict(p=rd(sp), phase=round(U(0, 180), 1))]; q, T2 = xy(l2, S)
-        if alive(q, j + 80) and np.hypot(*(T2[:, :2] - sp).T).min() > 192: l = l2; T = T2; break
+        if not alive(q, j + 80): no('bhd%d' % q['res'][0]); continue
+        if np.hypot(*(T2[:, :2] - sp).T).min() <= 192: no('bhr'); continue
+        l = l2; T = T2; break
     else: return no('bh0')
     if not l['smbh']: return no('bh1')
     js = near(T, l['smbh'][0]['p']); ks = [i for i in range(js + 15, min(len(T) - 2, js + 140)) if inb(T[i], 70) and T[i, 0] > 700]
@@ -128,6 +137,52 @@ def tail(r, l, S, T, p, e1, t):
         if MODE == 'A' and go(dict(l, turret=l['turret'][:2]), S)['res'][0] == 1: no('Gfz'); continue
         return l, S
     return no('G1')
+def tail_b(r, l, S, T, p, e1, t):  # 3바퀴 ORD=B: L → 밀기 2 → 초대질량 고리 밖 → (밀기 2 길이 갈라지는 곳) 블루 빔 → 빔이 웜홀 입구로 쏨
+    U = r.uniform; sg = lambda: float(r.choice([-1, 1])); E = os.environ
+    kL = near(T, p); l = copy.deepcopy(l); S = list(S); S[3] = max(0, kL - e1 + int(U(-15, 25))); S[4] = int(U(.4, 1)*(t - S[2]))
+    q, T = xy(l, S)
+    if not alive(q, kL + 80): return no('n2')
+    for _ in range(int(E.get('BHN', 200))):
+        kk = [k_ for k_ in range(kL + 20, min(len(T) - 10, kL + 200)) if inb(T[k_], 150)]
+        if not kk: no('bhk'); break
+        j = int(r.choice(kk)); dd = U(*[float(x) for x in E.get('BHD', '270,420').split(',')]); sp, _ = side(T, j, sg()*dd)
+        if not inb(sp, 70): sp, _ = side(T, j, -(sp - T[j, :2])@V_([-T[j, 3], T[j, 2]])/np.hypot(T[j, 2], T[j, 3]))
+        if not inb(sp, 70): no('bhb'); continue
+        if any(dist(sp, q_['p']) < 186 + R_(q_) + 32 for q_ in l['planets']): no('bhp'); continue
+        l2 = copy.deepcopy(l); l2['smbh'] = [dict(p=rd(sp), phase=round(U(0, 180), 1))]; q, T2 = xy(l2, S)
+        if not alive(q, j + 100): no('bhd%d' % q['res'][0]); continue
+        if np.hypot(*(T2[:, :2] - sp).T).min() <= 192: no('bhr'); continue
+        l = l2; T = T2; break
+    else: return no('bh0')
+    if not l['smbh']: return no('bh1')
+    kb = near(T, l['smbh'][0]['p']); DIV = float(E.get('DIV', 40)); A0, A1_ = [float(x) for x in E.get('BANG', '35,80').split(',')]
+    S0 = list(S); S0[4] = 0; T0 = xy(l, S0)[1]; n_ = min(len(T), len(T0)); dv = np.hypot(*(T[:n_, :2] - T0[:n_, :2]).T)
+    kd = [k_ for k_ in range(kb, n_) if dv[k_] > DIV]; kd0 = kd[0] if kd else (n_ if n_ < len(T) - 20 else -1)
+    if kd0 < 0 or kd0 > len(T) - 30: return no('div0')
+    nsim = 0
+    for _ in range(int(E.get('BLN', 600))):
+        j = int(U(kd0, min(len(T) - 10, kd0 + 80))) if nsim < 16 and len(T) - 10 > kd0 + 5 else -1
+        if j < 0: break
+        cls = int(r.integers(0, 2)); b0, gr = F.M.PLANET[cls][0], F.M.PLANET[cls][1]; dr = hd(T, j) + sg()*U(A0, A1_); D = U(b0 + 30, gr*.9 - 60); bp = T[j, :2] - D*u(dr)
+        if not inb(bp, b0 + 20): no('blb'); continue
+        if np.hypot(*(T[:, :2] - bp).T).min() < b0 + 40 or dist(bp, p) < 300 or dist(bp, l['smbh'][0]['p']) < 186 + b0 + 32: no('bln'); continue
+        nsim += 1
+        l2 = copy.deepcopy(l); l2['planets'].append(dict(p=rd(bp), cls=cls, ab='blue', strong=True, dir=round(dr % 360, 1))); q, T2 = xy(l2, S); jf = beamk(l2, T2)
+        if not (q['jet_f'][0] > 4 and jf > kb): no('blj'); continue
+        if not alive(q, jf + 30): no('bla%d' % q['res'][0]); continue
+        if any(beamk(l2, xy(l2, [S[0], S[1] + da, max(2, S[2] + dn), S[3] - da - dn, 0])[1]) >= 0 for da in (-8, 0, 8) for dn in (-6, 0, 6)): no('bl2'); continue
+        ks = [i for i in range(jf + int(E.get('GJ0', 15)), min(len(T2) - 2, jf + 140)) if inb(T2[i], 70) and T2[i, 0] > 700]
+        if not ks: no('G0'); continue
+        for i in r.permutation(ks)[:10]:
+            l2['G'] = rd(T2[i, :2])
+            if not (ok(l2) and go(l2, S)['res'][0] == 1): continue
+            S1 = list(S); S1[2] = 0; S1[3] += S[2]; S2 = list(S); S2[4] = 0
+            if go(l2, S1)['res'][0] == 1 or go(l2, S2)['res'][0] == 1: no('Gpush'); continue
+            if MODE == 'A' and go(dict(l2, turret=l2['turret'][:2]), S)['res'][0] == 1: no('Gfz'); continue
+            if go(off(l2, ('planets', BL)), S)['res'][0] == 1: no('Gbl'); continue  # 빔을 끄면 못 닿는 자리만
+            return l2, S
+        no('G1')
+    return no('bl0')
 def samples(l, S, n=9600, seed=7, nL=48):
     r = np.random.default_rng(seed); Ls = np.arange(nL)*(PER//nL); m = n//nL; t = int(round(l['fuel']*60)); I = lambda a, b: r.integers(max(0, int(a)), max(int(a) + 1, int(b)), m)
     a1 = I(S[1]-50, S[1]+70); n1 = I(2, t + 1); return Ls, a1, n1, I(S[3]-30, S[3]+30), np.maximum(0, np.minimum(I(2, t + 1), t - n1))
@@ -156,7 +211,7 @@ def beamk(l, T):  # 블루 빔 안에 처음 든 프레임(없으면 -1)
     k = np.nonzero((al >= b0) & (al < gr*F.M.BLUE_STRONG_REACH) & (sd < F.M.BLUE_STRONG_HALF_W))[0]; return int(k[0]) if len(k) else -1
 def struct(l, S):  # 순서: 극저온 → L(밀기 2 시작이 L 곁 ±30f) → 블루 빔 → 초대질량 → Goal, 밀기 2가 비행 안에서 끝남
     q, T = xy(l, S); kL = near(T, l['planets'][LP]['p']); p2 = S[1] + S[2] + S[3]; fr = int(q['fr'][0]); jf = beamk(l, T); kb = near(T, l['smbh'][0]['p'])
-    return int(q['res'][0] == 1) + int(S[1] + S[2] <= q['frz_f'][0] < kL) + int(abs(p2 - kL) <= 30) + int(p2 + S[4] < fr - 20 and S[4] >= 3) + int(kL < jf < kb) + int(kb < fr - 10)
+    return int(q['res'][0] == 1) + int(S[1] + S[2] <= q['frz_f'][0] < kL) + int(abs(p2 - kL) <= 30) + int(p2 + S[4] < fr - 20 and S[4] >= 3) + (int(kL < kb < jf) + int(jf < fr - 4) if os.environ.get('ORD') == 'B' else int(kL < jf < kb) + int(kb < fr - 10))
 def score(l, S, cur=0., n=9600):
     X = samples(l, S, n); q = go(l, fl_(X)); w = (q['res'] == 1).reshape(len(X[0]), -1); m = int(w.sum())
     if m < 12: return dict(s=m*1e-6, n=m)
@@ -178,7 +233,7 @@ def score(l, S, cur=0., n=9600):
     wd = wide(l); o['wide'] = wd
     s *= clip(wd['win']/.15)*max(.05, 1 - 5*max(0, wd['win'] - .27))*(.05 + .95*clip((wd['fz'] - .5)/.4))*(1 - .85*wd['d1'])*(1 - .85*wd['d2'])*(.2 if wd['idle'] else 1)
     o['s'] = s; return o
-def wide(l, M=300, seed=3):  # 넓은 표본(t152e_wide.py와 같은 식, M 작게)
+def wide(l, M=int(os.environ.get('WM', 300)), seed=3):  # 넓은 표본(t152e_wide.py와 같은 식, M 작게)
     r = np.random.default_rng(seed); t = int(round(l['fuel']*60)); n1 = r.integers(2, t + 1, M)
     X = [np.arange(0, 720, 4), r.integers(0, 151, M), n1, r.integers(0, 221, M), np.maximum(0, (r.random(M)*(t - n1 + 1)).astype(int))]
     q = go(l, fl_(X)); w = (q['res'] == 1).reshape(len(X[0]), -1); A = w.any(1)
