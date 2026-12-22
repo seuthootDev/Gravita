@@ -52,7 +52,7 @@ def gen(r):
     if not ks: return no('las0')
     k = int(r.choice(ks)); la = shell(r, T, k, U(150, 260), 'laser', 240); l['turret'].append(la)
     Q = sweep(l, S, la, 240, 0, 3); hit = V_([x['res'][0] == 15 for x in Q])
-    if not .25 <= hit.mean() <= .6: return no('las1')
+    if not .2 <= hit.mean() <= .45: return no('las1')
     c, n = runs(~hit)
     if n < 10: return no('las2')
     la['phase'] = round(3*c/60, 4); q, T = xy(l, S, 0)
@@ -83,34 +83,43 @@ def gen(r):
     else: return no('O1')
     l['S1'] = S1
     if len(T) < k + 60: return no('m2a')
-    # 본 맵 2: 블랙홀 자리 곁 자기장 행성, 밀기 2는 그 뒤
-    for _ in range(16):
-        l2 = copy.deepcopy(l); S2 = list(S); jj = int(U(k + 25, min(len(T) - 20, k + 160))); mp, _ = side(T, jj, sg()*U(95, 190)); mg = dict(p=rd(mp), cls=int(r.integers(0, 2)), ab='mag', spin=int(sg()))
-        l2['planets'] += [dict(p=(0., 0.), cls=0), mg]
-        l2['planets'][FB] = dict(p=(-3000., -3000.), cls=0)
-        if not inb(mp, R_(mg) + 20): no('m2_0'); continue
-        for _k in range(6):
-            S2[3] = max(0, jj + int(U(-40, 40)) - S[1] - S[2]); S2[4] = int(U(.3, 1)*t); q, T2 = xy(l2, S2)
-            if alive(q, jj + 50): break
-        if not alive(q, jj + 50): no(f"m2_1_{q['res'][0]}_{'in' if inb(mp, R_(mg) + 20) else 'out'}"); continue
+    # 본 맵 2: L 뒤 자기장 행성(답) → 반복 FRB → 극저온 둘 → Goal. 단계마다 몇 번 다시 해 봄
+    def pin(T_, jj, lo, hi, cls):  # 맵 안쪽 편에 놓기
+        for sg_ in r.permutation([-1, 1]):
+            p_, _ = side(T_, jj, sg_*U(lo, hi))
+            if inb(p_, F.M.PLANET[cls][0] + 25): return p_
+    for _ in range(12):
+        l2 = copy.deepcopy(l); S2 = list(S); jj = int(U(k + 25, min(len(T) - 20, k + 160))); cls = int(r.integers(0, 2)); mp = pin(T, jj, 140, 230, cls)
+        if mp is None: no('m2_0'); continue
+        mg = dict(p=rd(mp), cls=cls, ab='mag', spin=int(sg())); l2['planets'] += [dict(p=(-3000., -3000.), cls=0), mg]
+        for _k in range(8):
+            S2[1] = max(0, S[1] + int(U(-15, 40))); S2[2] = int(U(.3, 1)*t); S2[3] = S2[4] = 0; q, T2 = xy(l2, S2)
+            if alive(q, jj + 60): break
+        else: no('m2_1'); continue
         e = near(T2, mp); ks = [i for i in range(e + 15, min(len(T2) - 2, e + 110)) if inb(T2[i], 90)]
         if not ks: no('m2_2'); continue
-        i = int(r.choice(ks)); fp, _ = side(T2, i, sg()*U(90, 170)); l2['planets'][FB] = dict(p=rd(fp), cls=int(r.integers(0, 2)), ab='frb', strong=True, phase=round(U(0, 3), 2))
-        q, T2 = xy(l2, S2)
-        if not inb(fp, 60) or not alive(q, i + 60) or q['frb_n'][0] == 0: no('m2_3'); continue
-        e = near(T2, fp); ks = [i for i in range(e + 10, min(len(T2) - 2, e + 120)) if inb(T2[i], 90)]
-        if len(ks) < 10: no('m2_4'); continue
-        good = True
-        for _c in range(2):
-            i = int(r.choice(ks)); cr = shell(r, T2, i, U(160, 300), 'freeze', 240, ang=(20, 70)); l2['turret'].append(cr)
-            Q = sweep(l2, S2, cr, 240, 2, 4); hit = V_([x['frz_n'][0] > 0 for x in Q])
-            if not .15 <= hit.mean() <= .6: good = False; no('m2_cr'); break
-            c, n = runs(~hit); cr['phase'] = round(4*c/60, 4)
-        if not good: no('m2_5'); continue
+        for _k in range(6):
+            i = int(r.choice(ks)); fc = int(r.integers(0, 2)); fp = pin(T2, i, 100, 180, fc)
+            if fp is None: continue
+            l2['planets'][FB] = dict(p=rd(fp), cls=fc, ab='frb', strong=True, phase=round(U(0, 3), 2)); q, T3 = xy(l2, S2)
+            if alive(q, i + 50) and q['frb_n'][0] > 0: break
+        else: no('m2_3'); continue
+        T2 = T3; e = near(T2, fp); ks = [i for i in range(e + 10, min(len(T2) - 2, e + 120)) if inb(T2[i], 90)]
+        if len(ks) < 8: no('m2_4'); continue
+        n_ok = 0
+        for _k in range(8):
+            if n_ok == 2: break
+            i = int(r.choice(ks)); cr = shell(r, T2, i, U(160, 300), 'freeze', 240, ang=(20, 70))
+            if not inb(cr['p'], 30): continue
+            l2['turret'].append(cr); Q = sweep(l2, S2, cr, 240, 2, 4); hit = V_([x['frz_n'][0] > 0 for x in Q])
+            if not .1 <= hit.mean() <= .35: l2['turret'].pop(); continue
+            c, n = runs(~hit); cr['phase'] = round(4*c/60, 4); n_ok += 1
+        if n_ok < 2: no('m2_cr'); continue
         q, T2 = xy(l2, S2)
         if q['frz_n'][0] or not alive(q, i + 30) or idle(l2, 2, 6): no('m2_6'); continue
         i = max(i, gi_(T2, l2))
         if ok(l2): return l2, S2, i
+        no('m2_ok')
     return no('m2')
 def gi_(T, l):  # 극저온 탄 줄이 길을 건너는 가장 늦은 프레임
     out = 0
@@ -120,7 +129,7 @@ def gi_(T, l):  # 극저온 탄 줄이 길을 건너는 가장 늦은 프레임
     return out
 def samples(l, S, n=9600, seed=7, nL=48):
     r = np.random.default_rng(seed); Ls = np.arange(nL)*(PER//nL); m = n//nL; t = int(round(l['fuel']*60)); I = lambda a, b: r.integers(max(0, int(a)), max(1, int(b)), m)
-    return Ls, I(S[1]-40, S[1]+60), I(2, t + 1), I(S[3]-80, S[3]+80), I(2, t + 1)
+    return Ls, I(S[1]-50, S[1]+70), I(2, t + 1), I(0, 1)*0, I(0, 1)*0  # 본 맵 2 = 출발 + 밀기 하나(124와 같음)
 def fl_(X): return [np.repeat(X[0], len(X[1]))] + [np.tile(x, len(X[0])) for x in X[1:]]
 def res(l, X, mode=2, key='res', **kw): return go(l, fl_(X), mode, **kw)[key].reshape(len(X[0]), -1)
 def z(X, i): X = list(X); X[i] = X[i]*0; return X
@@ -140,7 +149,7 @@ def goal(l, S, gi, n=3600):  # Goal = 흔든 입력이 모이는 칸 − (답 �
     for c in range(len(v)):
         if v[c] > 0 and not ok(dict(l, G=CC[c])): v[c] = 0
     if v.max() < .05: return 0., (0, 0), None
-    nw = tmap(l, X, 0).sum(0)/np.maximum(A0.sum(0), 1); m1 = tmap(l, X, 1).sum(0)/np.maximum(A0.sum(0), 1); dr = [((tmap(l, z(X, i)) > 0) & A).sum(0)/den for i in (2, 4)]
+    nw = tmap(l, X, 0).sum(0)/np.maximum(A0.sum(0), 1); m1 = tmap(l, X, 1).sum(0)/np.maximum(A0.sum(0), 1); dr = [((tmap(l, z(X, i)) > 0) & A).sum(0)/den for i in (2,)]
     id_ = (tmap(l, [X[0]] + [np.zeros(1, int)]*4) > 0).any(0) | (tmap(l, [X[0]] + [np.zeros(1, int)]*4, 1) > 0).any(0)
     v = v*np.where(id_, .05, 1)*(1 - .9*np.minimum(1, nw*4))*(1 - .9*np.minimum(1, m1*4))
     for d in dr: v = v*(1 - .9*d)
@@ -162,31 +171,44 @@ def pick(l, V, k=16, m=300, **kw):
     sc = V_([(np.abs(V - v) <= (60, 9, 6, 9, 6)).all(1).sum() for v in V[:m]]); B = [(sum(min(x, 10) for x in b) + 4*min(min(b), 9), b, V[q].tolist()) for q in np.argsort(-sc)[:k] for b in [bands(l, V[q].tolist(), **kw)]]; return sorted(B, reverse=True)
 CH = [('las', ('turret', 0)), ('gun', ('turret', 1)), ('cr1', ('turret', 2)), ('cr2', ('turret', 3)), ('frb', ('planets', FB))]
 def m1tab(l, Ls):
-    a_, n_ = [x.ravel() for x in np.meshgrid(np.arange(0, 121, 8), np.arange(4, int(round(l['tf']*60)) + 1, 4))]; q = go(l, fl_((Ls, a_, n_, a_*0, a_*0)), 1); return (q['res'] == 17).reshape(len(Ls), -1), int((q['res'] == 1).sum())
+    a_, n_ = [x.ravel() for x in np.meshgrid(np.arange(0, 151, 6), np.arange(2, int(round(l['tf']*60)) + 1, 3))]; q = go(l, fl_((Ls, a_, n_, a_*0, a_*0)), 1); return (q['res'] == 17).reshape(len(Ls), -1), int((q['res'] == 1).sum())
+def hard(l):  # 답 없이(본 맵 2 연료)·본 맵 1(tf)로 Goal에 닿는 칸 — 중간 격자(L 6 · A 6 · N 3)
+    out = []
+    for mode, fu in ((0, l['fuel']), (1, l['tf'])):
+        a, n = [x.ravel() for x in np.meshgrid(np.arange(0, 151, 6), np.arange(2, int(round(fu*60)) + 1, 3))]; out.append(int((go(l, fl_((np.arange(0, PER, 6), a, n, a*0, a*0)), mode)['res'] == 1).sum()))
+    return out
 def score(l, S, cur=0., n=9600):
     X = samples(l, S, n); w = res(l, X) == 1; m = int(w.sum())
     if m < 12: return dict(s=m*1e-6, n=m)
-    A = w.any(1); Lw = float(A.mean()); dens = float(m/A.sum()/w.shape[1]); idl = idle(l, 2); nw = int((res(l, X, 0) == 1).sum()); dr = [float(((res(l, z(X, i)) == 1).any(1) & A).sum()/A.sum()) for i in (2, 4)]
-    o = dict(n=m, Lw=round(Lw, 3), dens=round(dens, 4), nw=nw, idle=idl, drop=[round(x, 2) for x in dr])
-    s = min(1., (dens/.03)**.7)*clip(Lw/.15)*max(.05, 1 - 5*max(0, Lw - .27))*(.2 if idl else 1)*(1 - .9*min(1, 5*nw/m))
+    A = w.any(1); Lw = float(A.mean()); dens = float(m/A.sum()/w.shape[1]); idl = idle(l, 2); nw = int((res(l, X, 0) == 1).sum()); dr = [float(((res(l, z(X, i)) == 1).any(1) & A).sum()/A.sum()) for i in (2,)]
+    o = dict(n=m, Lw=round(Lw, 3), dens=round(dens, 4), nw=nw, idle=idl, drop=[round(x, 2) for x in dr]); hd = hard(l); o['hard'] = hd
+    s = min(1., (dens/.03)**.7)*clip(Lw/.15)*max(.05, 1 - 5*max(0, Lw - .27))*(.2 if idl else 1)*(1 - .9*min(1, 5*nw/m))/(1 + hd[0]/2)/(1 + hd[1]/2)
     for x in dr: s *= 1 - .85*x
     if s < cur: return dict(o, s=0)
     c, g1 = m1tab(l, X[0]); Lc = float(c.any(1).mean()); c1 = float(c.mean()); i1 = idle(l, 1, 6)
     gl = copy.deepcopy(l); gl['turret'][1]['item'] = 'ability_off'; c0, _ = m1tab(gl, X[0]); lost1 = float((c & ~c0).sum()/max(1, c.sum()))
-    o['m1'] = (round(Lc, 2), round(c1, 3), i1, g1, round(lost1, 2)); s *= clip(Lc/.2)*max(.2, 1 - 2*max(0, Lc - .4))*clip(c1/.02)*(1/(1 + i1/5))*(.3 if g1 else 1)*(.3 + .7*clip(lost1/.3))
+    o['m1'] = (round(Lc, 2), round(c1, 3), i1, g1, round(lost1, 2)); s *= clip(Lc/.2)*max(.2, 1 - 2*max(0, Lc - .4))*clip(c1/.02)*(1/(1 + i1/5))*(1/(1 + g1))*(.3 + .7*clip(lost1/.3))
     if s < cur: return dict(o, s=0)
     b = pick(l, wins(X, w))[0]; o['band'] = b[1]; o['sol'] = b[2]; T_ = xy(l, b[2])[1]; s *= 1. if T_[:, 1].min() > 20 and T_[:, 1].max() < H - 20 and T_[:, 0].max() < W - 20 else .1; s *= clip((min(b[1]) - 1)/8)*.75 + .25*clip(b[0]/86); o['s'] = s
     if s < cur: return dict(o, s=0)
     ch = {}
     for nm, k in CH:
         w2 = res(off(l, k), X) == 1; lost = float((w & ~w2).sum()/m); new = float((w2 & ~w).sum()/m); ch[nm] = (round(lost, 2), round(new, 2), round(float(w2.any(1).mean()), 2))
-        s *= .4 + .6*clip((lost + .5*new)/.3)
+        s *= (.15 if nm[:2] == 'cr' else .4) + (.85 if nm[:2] == 'cr' else .6)*clip((lost + .5*new)/.3)
         if s < cur: return dict(o, s=0)
     o['ch'] = ch; o['s'] = s; return o
 def mut(l, r, sc):
     l = copy.deepcopy(l); N = r.normal
     for _ in range(r.integers(1, 4)):
-        k = int(r.integers(0, 12))
+        k = int(r.integers(0, 14))
+        if k >= 12:  # 극저온 하나를 해법 길의 Goal 앞 자리로 다시 겨눔(기본 해법은 비킴)
+            q, T = xy(l, mut.S); G = l.get('G')
+            if G is None: continue
+            e = near(T, G); ks = [i for i in range(max(5, e - 90), e - 5) if inb(T[i], 60)]
+            if not ks: continue
+            j = 2 + int(r.integers(0, 2)); cr = shell(r, T, int(r.choice(ks)), r.uniform(150, 280), 'freeze', 240, ang=(20, 70))
+            if not inb(cr['p'], 30): continue
+            l['turret'][j] = cr; Q = sweep(l, mut.S, cr, 240, 2, 4); hit = V_([x['frz_n'][0] > 0 for x in Q]); c, n = runs(~hit); cr['phase'] = round(4*c/60, 4); continue
         if k < 3: q = l['planets'][k]; q['p'] = rd(V_(q['p']) + N(0, 8*sc, 2))
         elif k < 7:
             q = l['turret'][k - 3]; q['phase'] = round((q['phase'] + N(0, .08*sc)) % (q['period']/60), 4)
@@ -208,15 +230,15 @@ if __name__ == '__main__':
             ng += 1; x = gen(r)
             if not x: continue
             l, S, gi = x; it += 1; v, G, info = goal(l, S, gi)
-            if v < .04: no('goal'); continue
+            if v < .01: no('goal'); continue
             l['G'] = G; o = score(l, S); C.append((dict(o, v=round(v, 2), info=info), l, o.get('sol', S))); print(len(C), round(o['s'], 4), {k_: o[k_] for k_ in ('Lw', 'n', 'm1', 'drop', 'nw', 'idle') if k_ in o}, flush=True)
         C.sort(key=lambda o: -o[0]['s']); pool = C[:K]; print('gen', ng, 'built', it, 'scored', len(C), FAIL, round(time.time()-t0))
     else:
         pool = sorted([(score(l, S), l, S) for f in sys.argv[4:] for o, l, S in json.load(open(f))[:K]], key=lambda o: -o[0]['s'])[:K]; print([round(o[0]['s'], 4) for o in pool], round(time.time()-t0), flush=True)
         while time.time() - t0 < secs:
-            i = int(r.integers(len(pool))); o, l, S = pool[i]; l2 = mut(l, r, r.choice([.3, 1, 2])); it += 1
+            i = int(r.integers(len(pool))); o, l, S = pool[i]; mut.S = S; l2 = mut(l, r, r.choice([.3, 1, 2])); it += 1
             if not ok(l2): continue
-            if r.random() < .15: v, G, _ = goal(l2, S, gi_(xy(l2, S)[1], l2)); l2['G'] = G if v > 0 else l2['G']
+            if r.random() < .3: v, G, _ = goal(l2, S, gi_(xy(l2, S)[1], l2)); l2['G'] = G if v > 0 else l2['G']
             o2 = score(l2, S, o['s'])
             if o2['s'] > o['s']: pool[i] = (o2, l2, o2.get('sol', S)); print(it, round(o2['s'], 4), flush=True)
         pool.sort(key=lambda o: -o[0]['s']); print('it', it)
