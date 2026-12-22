@@ -100,7 +100,7 @@ var _target: Node2D = null
 var _target_pos := Vector2.ZERO  # T128b: 목표가 트리 밖(테서랙트 본 맵 1 윤곽)일 때 그림 자리
 ## 발사 주기 숫자(INBOX 2026-12-23 00:05): 내부 자식이 그리고, 값이 바뀔 때만 다시 그린다.
 const CD_FONT := 11
-const CD_GAP := 9.0
+const CD_GAP := 12.0
 var _cd: Node2D = null
 var _cd_key := []
 
@@ -390,11 +390,15 @@ func _update_countdown() -> void:
 		return
 	var vis := fires() and not _silent
 	var rem := frames_to_fire(_frame)
-	var key := [vis, ceili(rem / 60.0), rem <= 60, aim_deg, kind, global_rotation]
+	# 연사 포대는 그 자리에 남은 발 점 셋이 있어 한 줄 더 바깥(_draw_shots), 확산 봉인탄은 뒤 돌기만큼 바깥.
+	var gap := CD_GAP
+	if strong_on():
+		gap += {Kind.LASER: 12.0, Kind.SHELL: 7.0}.get(kind, 0.0)
+	var key := [vis, ceili(rem / 60.0), rem <= 60, aim_deg, kind, global_rotation, gap]
 	if key == _cd_key:
 		return
 	_cd_key = key
-	_cd.position = -aim() * (BodyClass.TURRET_BODY + CD_GAP)
+	_cd.position = -aim() * (BodyClass.TURRET_BODY + gap)
 	_cd.rotation = -global_rotation
 	_cd.queue_redraw()
 
