@@ -88,24 +88,32 @@ def tail(r, l, S, T, p, e1, t):
     q, T = xy(l, S)
     if not alive(q, kL + 80): return no('n2')
     # 강화 블루 제트: 길이 빔을 지나도록(빔 방향 ≈ 진행 방향)
-    for _ in range(12):
-        j = int(U(kL + 25, min(len(T) - 10, kL + 140))) if len(T) > kL + 40 else -1
+    nsim = 0
+    for _ in range(80):
+        j = int(U(kL + 25, min(len(T) - 10, kL + 140))) if len(T) > kL + 40 and nsim < 12 else -1
         if j < 0: break
         cls = int(r.integers(0, 2)); b0, gr = F.M.PLANET[cls][0], F.M.PLANET[cls][1]; dr = hd(T, j) + sg()*U(35, 80); D = U(b0 + 30, gr*.9 - 30); bp = T[j, :2] - D*u(dr)
+        if math.cos(math.radians(dr)) < float(os.environ.get('BLC', -2)): no('blc'); continue
         if not inb(bp, b0 + 20): no('blb'); continue
         if np.hypot(*(T[:, :2] - bp).T).min() < b0 + 40 or dist(bp, p) < 300: no('bln'); continue
+        nsim += 1
         l2 = copy.deepcopy(l); l2['planets'].append(dict(p=rd(bp), cls=cls, ab='blue', strong=True, dir=round(dr % 360, 1))); q, T2 = xy(l2, S)
         if not (q['jet_f'][0] > 0 and beamk(l2, T2) > kL): no('blj'); continue
         if not alive(q, j + 60): no('bla%d' % q['res'][0]); continue
+        if sum(inb(T2[k_], 150) for k_ in range(j + 20, min(len(T2), j + 220))) < 30: no('blo'); continue
+        if any(beamk(l2, xy(l2, [S[0], S[1] + da, max(2, S[2] + dn), S[3] - da - dn, 0])[1]) >= 0 for da in (-8, 0, 8) for dn in (-6, 0, 6)): no('bl2'); continue  # 밀기 2 없이는 빔에 못 듦
         l = l2; T = T2; jx = j; break
     else: return no('bl0')
     if len(l['planets']) < 2: return no('bl1')
     jb = jx
-    for _ in range(12):
-        j = int(U(jb + 20, min(len(T) - 10, jb + 130))) if len(T) > jb + 30 else -1
-        if j < 0: break
-        sp, _ = side(T, j, sg()*U(200, 320))
-        if not inb(sp, 70) or dist(sp, l['planets'][0]['p']) < 290 or dist(sp, l['planets'][1]['p']) < 250: no('bhp'); continue
+    for _ in range(30):
+        kk = [k_ for k_ in range(jb + 20, min(len(T) - 10, jb + 220)) if inb(T[k_], 150)]
+        if not kk: no('bhk'); break
+        j = int(r.choice(kk))
+        dd = U(200, 320); sp, _ = side(T, j, sg()*dd)
+        if not inb(sp, 70): sp, _ = side(T, j, -(sp - T[j, :2])@V_([-T[j, 3], T[j, 2]])/np.hypot(T[j, 2], T[j, 3]))
+        if not inb(sp, 70): no('bhb'); continue
+        if any(dist(sp, q_['p']) < 186 + R_(q_) + 32 for q_ in l['planets']): no('bhp'); continue
         l2 = copy.deepcopy(l); l2['smbh'] = [dict(p=rd(sp), phase=round(U(0, 180), 1))]; q, T2 = xy(l2, S)
         if alive(q, j + 80) and np.hypot(*(T2[:, :2] - sp).T).min() > 192: l = l2; T = T2; break
     else: return no('bh0')
