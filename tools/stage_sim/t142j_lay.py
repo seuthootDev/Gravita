@@ -31,6 +31,6 @@ def base(**kw):
     d['star'] = STAR
     d['G'] = _mv(_F['G']); d.update(kw); return d
 REF = _l['ref']
-SOL = (432, 80, 33, 74, 21)  # 기본 해법(L, a1, N1, gap, N2) = 좋은 승리 가장 깊은 칸, 연료 93.8%
+SOL = (28, 84, 12, 39, 36)  # 기본 해법(L, a1, N1, gap, N2) — INBOX 2026-12-22 11:00(출발 ≤ 300f): _inb_t120rank.py 좋은 승리 중 띠 최대, 연료 83.3% (옛 432,80,33,74,21)
 if __name__ == '__main__':
     print('E', E, 'HC', HC, 'GATE', GATE, 'START', START, 'G', base()['G']); print('RAIL', RAIL)

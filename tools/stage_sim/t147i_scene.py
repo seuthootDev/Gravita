@@ -1,7 +1,7 @@
 # T147i: t147i_c.json(본 맵) + t147i_room.json[5](방) + t147i_wr.json(틀린 요소) → scenes/stages/stage129/Stage129.tscn (강화 테서랙트, 틀 = t147d_scene.py)
 import json, math, os, t147i_g as g
 c = json.load(open('t147i_c.json')); l = c['l']; R = json.load(open('t147i_room.json'))[5]; wr = json.load(open('t147i_wr.json')); cf = R['cfg']; RF, GE = wr['0'][0], wr['1'][1]
-SOL = [490, 16, 25, 213, 8]; STAR = [735, 11, 25, 325, 14]; SP = (1008., 348.); _, TL, TA, TN, CORE, *_x = R['b']; RA, RN = 12, 19   # 방 밀기 = 코어 + 12f부터 19f(답 15~24f)
+SOL = [22, 24, 26, 249, 7]; STAR = [735, 11, 25, 325, 14]; SP = (1008., 348.); _, TL, TA, TN, CORE, *_x = R['b']; RA, RN = 12, 19   # 방 밀기 = 코어 + 12f부터 19f(답 15~24f)  # 기본 = INBOX 2026-12-22 11:00(출발 ≤ 300f, _inb_t129rank2.py 별 안 먹는 칸, 옛 490,16,25,213,8)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n, gp, m = s; A = L + a; return f"PackedInt32Array({A}, {A+n}, {A+n+gp}, {A+n+gp+m})"
 def nd(n, res, pos, par='.', **kw): return f'[node name="{n}" parent="{par}" instance=ExtResource("{res}")]\nposition = {v(pos)}\n' + ''.join(f'{k} = {x}\n' for k, x in kw.items()) + '\n'

@@ -312,5 +312,23 @@ if [ -n "$rs" ]; then
   bad "rescue capsules vs Rescues.gd: $rs" "fill the stage of an empty row in scenes/core/Rescues.gd when a stage gets a capsule (<= 140)"
 else pass "rescue capsules match the rescue log table"; fi
 
+# C22 — (2026-12-22 INBOX 11:00, human decision) the base solution launches within 6 s: `launch_frame` (and a
+# tesseract stage's tess_solution launch_frame — each main map counts from its own prep phase) <= 360. Star and item
+# solutions are exempt. Exempt stages (human checked — the reason to wait is visible): 9, 77, 78, 95.
+# why: in the 114/120/125/129/130 answer videos nothing on screen said to wait 6~7 s (120 was 432f, 129 was 490f).
+lw=$(python - <<'PY'
+import re,glob
+EXEMPT={9,77,78,95}; out=[]
+for f in glob.glob('scenes/stages/stage*/Stage*.tscn'):
+    n=int(re.search(r'Stage(\d+)\.tscn',f.replace('\\','/')).group(1)); s=open(f,encoding='utf-8').read()
+    v=[int(x) for x in re.findall(r'^launch_frame = (\d+)',s,re.M)]+[int(x) for x in re.findall(r'tess_solution = \{[^}]*"launch_frame": (\d+)',s)]
+    if n not in EXEMPT and any(x>360 for x in v): out.append(f'stage{n}:{max(v)}f')
+print(' '.join(sorted(out)))
+PY
+)
+if [ -n "$lw" ]; then
+  bad "base solution launches after 360f (6 s): $lw" "find base inputs that launch <= 300f (else <= 360f) without moving the layout (INBOX 2026-12-22 11:00, docs/tasks/INBOX-launch-6s.md)"
+else pass "base solutions launch within 6 s (exempt 9/77/78/95)"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
