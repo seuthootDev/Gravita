@@ -98,6 +98,11 @@ var _burst_shell := -1000000
 var _gun_hit_age := 0
 var _target: Node2D = null
 var _target_pos := Vector2.ZERO  # T128b: 목표가 트리 밖(테서랙트 본 맵 1 윤곽)일 때 그림 자리
+## 발사 주기 숫자(INBOX 2026-12-23 00:05): 내부 자식이 그리고, 값이 바뀔 때만 다시 그린다.
+const CD_FONT := 11
+const CD_GAP := 9.0
+var _cd: Node2D = null
+var _cd_key := []
 
 
 ## 설치탄: 자식 Payload를 착탄 점으로(자식 _ready 전 — PlasmaStorm이 _ready에서 자리를 기억한다).
@@ -122,6 +127,10 @@ func _pass_ability() -> void:
 
 func _ready() -> void:
 	_orient()
+	_cd = Node2D.new()
+	_cd.name = "Countdown"
+	_cd.draw.connect(_draw_countdown)
+	add_child(_cd, false, Node.INTERNAL_MODE_FRONT)
 	_gun_hit_age = gun_hit_age()
 	_target = get_node_or_null(target) as Node2D
 	if _target and _target.is_inside_tree():
@@ -365,7 +374,45 @@ func sim_tick(t: float) -> void:
 	queue_redraw()
 
 
+## 실제로 탄·빔이 나가는 주기 안 나이(레이저·연사 = 첫 발, 탄 종류 = 포구를 떠나는 때).
+func fire_age() -> int:
+	return BodyClass.LASER_WARN_F if kind == Kind.LASER else BodyClass.SHELL_WARN_F
+
+
+## 다음 발사까지 남은 프레임(1..period). 발사 frame 바로 뒤부터 period가 다시 센다.
+func frames_to_fire(f: int) -> int:
+	return posmod(fire_age() - age(f) - 1, period_frames) + 1
+
+
+## 숫자 값(숫자·색·자리·숨김)이 바뀌었을 때만 자식을 다시 그린다.
+func _update_countdown() -> void:
+	if _cd == null:
+		return
+	var vis := fires() and not _silent
+	var rem := frames_to_fire(_frame)
+	var key := [vis, ceili(rem / 60.0), rem <= 60, aim_deg, kind, global_rotation]
+	if key == _cd_key:
+		return
+	_cd_key = key
+	_cd.position = -aim() * (BodyClass.TURRET_BODY + CD_GAP)
+	_cd.rotation = -global_rotation
+	_cd.queue_redraw()
+
+
+func _draw_countdown() -> void:
+	if _cd_key.is_empty() or not _cd_key[0]:
+		return
+	var txt := str(_cd_key[1])
+	var col := C_FUEL if kind == Kind.TANKER else (C_LASER if _cd_key[2] else C_RIM)
+	var f := ThemeDB.fallback_font
+	var sz := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, CD_FONT)
+	var o := Vector2(-sz.x * 0.5, f.get_ascent(CD_FONT) - sz.y * 0.5)
+	_cd.draw_string_outline(f, o, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, CD_FONT, 3, Color(0, 0, 0, 0.7))
+	_cd.draw_string(f, o, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, CD_FONT, Color(col, 0.95))
+
+
 func _draw() -> void:
+	_update_countdown()
 	var d := aim()
 	var n := Vector2(-d.y, d.x)
 	var p0 := d * (BodyClass.TURRET_BODY + 2.0)
