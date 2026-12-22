@@ -151,13 +151,12 @@ def ev(l, full=False):
     X = X_(l); w, fz = W(l, X); n = int(w.sum())
     if n < 10: return -1, dict(n=n)
     Lw = float(w.any(1).mean()); hw = float((w & (fz > 0)).sum()/n)  # 맞고도 이긴 칸
-    a = np.arange(0, 300, 3); T = tk(l); h = max(float((W(l, [X[0], a, a*0 + m_*T, a*0, a*0])[0]).any(1).mean()) for m_ in (2, 3, 4))
+    h = 0.0  # INBOX 17:40: 한 번 꾹 승리는 불합격 사유 아님 — 재지 않음
     np2 = float(W(l, g.z(X, 4))[0].sum()/n); nrf = float(W(l, X, True)[0].sum()/n); np1 = float(W(l, g.z(X, 2))[0].sum()/n)
     cr, crL = ch(l, off2(l), X, w, n); og, _ = ch(l, orig(l), X, w, n); lv, _ = ch(l, g.off(l, ('planets', 3)), X, w, n); tg, _ = ch(l, g.off(l, ('planets', 0)), X, w, n); fz_, _ = ch(l, g.off(l, ('turret', 2)), X, w, n); rf_, _ = ch(l, g.rm(l, ('refl', 0)), X, w, n)
     E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-4*max(0, Lw - .27))*E(-4*max(0, np2 - .05))*E(-4*max(0, np1 - .05))*E(-3*max(0, nrf - .1))*E(-8*h)*E(-6*max(0, hw - .03)) \
         *E(-3*max(0, .3 - lv))*E(-3*max(0, .5 - cr))*E(-3*max(0, .3 - og))*E(-2*max(0, .2 - tg))*E(-2*max(0, .2 - fz_))*E(-2*max(0, .3 - rf_))*min(1, n/150)**.3
-    its = [(('planets', i), it) for i in range(4) for it in ('gravity_down', 'gravity_off', 'gravity_up', 'gravity_invert', 'ability_off') if i or it == 'ability_off'] + [(('turret', i), 'ability_off') for i in range(3)]
-    idl = sum(g.idle(g.off(l, k, it), 3) for k, it in its) + g.idle(l, 3) + g.idle(g.off(l, ('planets', 1)), 1); s *= E(-.08*idl)
+    idl = g.idle(l, 3); s *= E(-.5*idl)  # INBOX 18:00: 아이템 하나 방치 WIN은 막지 않음 — 아이템 없는 방치만
     V = g.wins(X, w); V = V[np.random.default_rng(5).permutation(len(V))[:30]]; bb = max((min(b[:4] + [b[4] + 4]), b) for b in [g.bands(l, v.tolist()) for v in V])
     s *= .1 + .9*min(1, max(0, (bb[0] - 2)/6))**1.5
     return s, dict(bd=bb[1], idl=idl, n=n, Lw=round(Lw, 3), np1=round(np1, 2), np2=round(np2, 2), nrf=round(nrf, 2), hold=round(h, 2), hitwin=round(hw, 3), cr=round(cr, 2), crL=round(crL, 2), og=round(og, 2), lv=round(lv, 2), tg=round(tg, 2), fz=round(fz_, 2), rf=round(rf_, 2))
