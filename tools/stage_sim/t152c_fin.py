@@ -1,5 +1,7 @@
 # T152b 마감 수치: python t152c_fin.py base|star|item <secs> — t152c_c.json(배치 하나) 기준. 넓은 조작 표본 L 4f 걸음 × 3,000.
-import sys, json, time, math, numpy as np, t152c_g as g
+import sys, json, time, math, numpy as np, t152c_g as g, t152c_g4 as G4
+g.VAR = [('cryo1', ('turret', 0)), ('cryo2', ('turret', 1)), ('frz', ('turret', 2)), ('sprite', ('planets', 1)), ('lava', ('planets', 3)), ('tgf', ('planets', 0))]
+g.REM = [('S-', ('planets', 2)), ('refl-', ('refl', 0)), ('frz-', ('turret', 2))]
 o, l, S = json.load(open('t152c_c.json'))[0]; md = sys.argv[1]; secs = float(sys.argv[2]); t0 = time.time()
 def Xw(l, seed=11, m=3000, step=4):
     r = np.random.default_rng(seed); T = int(round(l['fuel']*60)); I = lambda a, b: r.integers(a, b, m); return [np.arange(0, g.PER, step), I(0, 180), I(3, T + 1), I(0, 340), I(3, T + 1)]
@@ -14,7 +16,7 @@ if md == 'base':
     print('win', round(float(A.mean()), 3), 'cells', n, 'dens', round(float(n/A.sum()/w.shape[1]), 4)); print(''.join('#' if a else '.' for a in A))
     for nm, v in (('no push1', W_(l, g.z(X, 2))), ('no push2', W_(l, g.z(X, 4))), ('no refuel', nf_(l, X))): print(nm, v.sum(), round(float(v.sum()/n), 3), round(float(v.any(1).mean()), 3))
     a = np.arange(0, 300, 2); T = int(round(l['fuel']*60)); h = W_(l, [X[0], a, a*0 + 2*T, a*0, a*0]); print('hold', h.sum(), 'L', h.any(1).mean(), 'idle', g.idle(l))
-    for nm, k in g.VAR + g.REM: v = W_(g.rm(l, k) if nm[-1] == '-' else g.off(l, k), X); print(nm, 'win %.3f lost %.2f new %.2f' % (v.any(1).mean(), (w & ~v).sum()/n, (v & ~w).sum()/n))
+    for nm, k in g.VAR + g.REM + [('cryo-both', None), ('cryo-orig', None)]: v = W_(G4.off2(l) if nm == 'cryo-both' else G4.orig(l) if nm == 'cryo-orig' else g.rm(l, k) if nm[-1] == '-' else g.off(l, k), X); print(nm, 'win %.3f lost %.2f new %.2f' % (v.any(1).mean(), (w & ~v).sum()/n, (v & ~w).sum()/n))
     q = g.go(l, V.T); print('used hist', np.histogram(q['used'], [0, .5, .7, .8, .9, 1.01])[0], 'N1', np.histogram(V[:, 2], 8)[0], 'N2', np.histogram(V[:, 4], 8)[0])
     keep = q['used'] <= .9; B = top(l, V[keep])[:6]; [print('base', x, g.go(l, [[y] for y in x[3]])['used'].round(2)) for x in B]
 elif md == 'item':  # 아이템 하나가 창을 1.2배 넘게 넓히고 방치 WIN이 없는지

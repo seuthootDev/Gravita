@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 14:00 → **T152c Stage 133 다시** — 중심 (가) 극저온탄을 **피하는** 판(맞으면 실패로 이어짐, 창 15~27% 등 기준 그대로) → 그다음 T152d Stage 134.
+**다음 태스크:** INBOX 14:00 → **T152c Stage 133 (가) 피하는 판 이어서** — 세 번째 바퀴 PARTIAL(구조는 찾음, 우회로·방치 남음 — HANDOFF) → 그다음 T152d Stage 134.
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -275,7 +275,7 @@
 - [x] T152b. Stage 132 — 밀어낼 때 스친다 (소행성 흐름 × 역중력건 × 중력건 박자에 출발 → 밀기 1로 뒤집힌 행성 L을 스쳐 위로 튕김 → 가속 반사판 → 튕긴 뒤 밀기 2 → 원본 중력건이 약하게 한 행성 M·캐링턴이 꺾어 Goal, 창 35.6%, 별/WIN 0.24, 지름길 = 행성 L 약화(1.43배), robust 0 below(N0 6f), [문서](stages/stage132.md)) — 2026-12-22
 - [x] INBOX 2026-12-22 11:00 기본 해법 출발 ≤ 6초 (배치 그대로: 120 L 432→28 · 129 본 맵 2 L 490→22, L 0~360 걸음 1 전부 훑음, 엔진 리플레이·robust 0 below, RULES + checks C22 예외 9·77·78·95, [`docs/tasks/INBOX-launch-6s.md`](tasks/INBOX-launch-6s.md)) — 2026-12-22
 - [x] INBOX 2026-12-22 09:20 강화판 × 능력 무효 = 능력 완전히 꺼짐 (엔진 5파일 + `sim42.off_full`, OBJ 13줄, 127 아이템 해법 → 태양풍 무효(배치 그대로), 리플레이 1~132 + objects true, 101~132 사라진/새 지름길 표 — 크게 쉬워진 판 없음, [`docs/tasks/INBOX-ability-off-full.md`](tasks/INBOX-ability-off-full.md)) — 2026-12-22
-- [ ] T152c. Stage 133 — (2026-12-22 첫 바퀴 PARTIAL · 두 번째 시도(시간 퍼즐) 실패 → 사람 답 INBOX 14:00: (가) 극저온탄을 피하는 판으로 다시 — [문서](stages/stage133.md))
+- [ ] T152c. Stage 133 — (2026-12-22 첫 바퀴 PARTIAL · 두 번째 시도(시간 퍼즐) 실패 → 사람 답 INBOX 14:00 (가) 피하는 판 · **세 번째 바퀴 PARTIAL: 극저온 둘이 출발 직선을 거슬러 쏘는 구조 찾음(창 15~18%, 띠 ≥ 7), 우회로·요정 무효 방치 남음, 씬 없음** — [문서](stages/stage133.md))
 - [ ] T152d~j. Stage 134~140 (140 마감 끝 `loop/STOP`)
 - [ ] T153. 140 중간 QA 🔍 (재개 뒤)
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
@@ -284,11 +284,12 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-22):** INBOX 09:20 처리 — 강화판 × 능력 무효 = 능력 완전히 꺼짐. 원본이 무효 대상인 강화판(행성 능력 9종·캐링턴·태양풍·암흑 성운·포대 전부)은 꺼짐, 아닌 것(혜성·초대질량·허리케인·밀리초 펄서·가속 반사판·청색 거성·불안정 웜홀·아인슈타인 링)은 덧붙인 것만 빠짐. 엔진 `AbilityPlanet`·`GeoStorm`·`WindBelt`·`DarkNebula`·`Turret` + 시뮬 `sim42.off_full`(run 첫 줄) — 133~는 이 규칙으로.
-- **결과:** 아이템 해법은 127만 짐 → 배치 그대로 태양풍 무효 L 240. OBJ 13줄 기대값 갱신. 리플레이 1~132 + objects true, checks 190. 표(사라진/새 지름길): 새 방치 WIN 0, 크게 쉬워진 판 없음 — [문서](tasks/INBOX-ability-off-full.md).
-- **다음:** **INBOX 14:00 → T152c Stage 133 다시**: 중심 (가) 극저온탄을 **피하는** 판(맞으면 멈춤 + 서리로 실패로 이어짐, 피하는 출발·밀기가 답, 창 15~27% 등 기준 그대로). [stage133.md](stages/stage133.md) 앞 두 시도 교훈·도구(`t152c_g3.py`·`t152c_opt3.py`·`t152c_lv3.py`·`t152c_lv4.py`) 참고. 그다음 T152d Stage 134.
+- **이번(2026-12-22):** INBOX 14:00 → T152c Stage 133 (가) 피하는 판, **PARTIAL**(게임 파일 변경 없음, 시뮬 도구·후보만). INBOX 14:00은 아직 "미처리"(133 완성 때 옮김).
+- **찾은 것:** 극저온 포대 **둘**이 출발 직후 직선을 거슬러 쏨 → 출발 박자가 맞는지를 정함(판단 ①), 맞으면 거의 다 짐, 극저온 무효·원본이면 창 4배. 창 15~18%, 해법 띠 [19,14,12,19,13]까지 나옴. 자세히·교훈 5개·후보 표는 [stage133.md](stages/stage133.md) "세 번째 시도".
+- **남은 문제(최신 `t152c_d_o34.json` = `t152c_c.json`):** 넓은 표본에서 밀기 2 없이 25%·급유 없이 59%·한 번 꾹 15%·반사판 관여 0, 거대 요정 능력 무효 방치 WIN이 생기기 쉬움(요정 열이 방치를 막는 유일한 것).
+- **다음:** **T152c 이어서** — `cd tools/stage_sim; TOPK=1 python t152c_g4.py opt <seed> 265 t152c_d_o34.json`(ev는 이제 넓은 표본, 한 번 약 80회) 반복 → `t152c_fin.py base|item`. 밀기 2·급유 필수는 Goal을 "급유 탱크를 다 쓰는 밀기 2 뒤" 길로 옮기는 게 가장 효과적(첫 바퀴 `reg`). 132 수준(작은 우회로)이면 한계를 적고 씬(`t152b_scene.py` 본떠, 프리팹 `Planet_TgfStrong`·`Planet_SpriteGiant`·`Planet_Lava`·`Turret_Cryo`×2·`Turret_Freeze`·`Reflector`)·리플레이·robust로. 이 방향으로 한 바퀴 더 안 되면 ③-9(사람에게 (나)/(다)).
 - **새 규칙 주의:** 133~140의 아이템 해법·지름길에서 강화판 무효는 "꺼짐"(극저온탄 무효 = 침묵). sim42는 자동으로 맞음.
-- **checks:** `bash _tmp/chkpar.sh`(네 갈래, 약 2분). **리플레이:** `python _tmp/rrpar.py 1 132 [새 출력 파일]`. objects = `python _tmp/t151_obj.py`. FlowRunner = `bash _tmp/flow.sh`. 비행 스크린샷 = `_tmp/s132.gd`·`_tmp/shot132.sh`를 복사. 무효 비교 = `_tmp/AbOff.gd` + `_tmp/abscan.py`(옛/새 규칙 같은 조작).
+- **checks:** `bash _tmp/chkpar.sh`(네 갈래, 약 2분). **리플레이:** `python _tmp/rrpar.py 1 132 [새 출력 파일]`. objects = `python _tmp/t151_obj.py`. FlowRunner = `bash _tmp/flow.sh`. 비행 스크린샷 = `_tmp/s132.gd`·`_tmp/shot132.sh`를 복사.
 - **일정:** T152c(133) → T152d~j Stage 134~140 → **140 마감 끝에 `loop/STOP`**(INBOX 17:50). 스테이지 문서마다 "수집품 자리 후보" 한 줄. 137에 구조 캡슐 12 등불가지. FlowRunner는 단원 첫 칸(다음 136)에서만 넘어가기 줄을 더함.
 - **반복 FRB 색은 사람이 짙은 에메랄드로 바꿈**(`AbilityPlanet.C_FRB_STRONG`) — 되돌리지 말 것. `is_playing`이 true면 사람 게임일 수 있음 — `project_manage(stop)` 전에 확인.
 - **🧑 사람 할 일:** 무효 표 보고 고칠 판 정하기(125·127·131 지름길 하나씩 사라짐, 130 +2칸). 내보내기 템플릿 4.7.2.stable 설치(RELEASE 4절). 새 구조 칸 다섯 보기(`docs/screenshots/TG-rescue-5-prep.png`). T143·T148 사람 확인 목록. 119 BACKLOG. ASSETS "사람 선택 대기(나중에)". 120·129 새 기본 해답 영상 확인(INBOX-launch-6s 표).
