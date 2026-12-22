@@ -5,7 +5,7 @@ def grid(l, mode, fuel, Ls=np.arange(0, g.PER, 2), A=np.arange(0, 151, 3), st=2)
     a, n = [x.ravel() for x in np.meshgrid(A, np.arange(2, int(round(fuel*60)) + 1, st), indexing='ij')]
     q = g.go(l, g.fl_((Ls, a, n, a*0, a*0)), mode); return q['res'].reshape(len(Ls), -1)
 r2 = grid(l, 2, l['fuel']); w = r2 == 1; print('map2 window %.3f wins %d' % (w.any(1).mean(), w.sum()), 'L runs', ''.join('#' if x else '.' for x in w.any(1)[::4]))
-r1 = grid(l, 1, l['tf']); print('map1 core window %.3f cells %d goal %d' % ((r1 == 17).any(1).mean(), (r1 == 17).sum(), (r1 == 1).sum()))
+r0 = grid(l, 0, l['fuel']); print('no-answer goal', (r0 == 1).sum()); r1 = grid(l, 1, l['tf']); print('map1 core window %.3f cells %d goal %d' % ((r1 == 17).any(1).mean(), (r1 == 17).sum(), (r1 == 1).sum()))
 print('idle2', g.idle(l, 2, 1), 'idle1', g.idle(l, 1, 1))
 for nm, k in g.CH:
     w2 = grid(g.off(l, k), 2, l['fuel']) == 1; print(nm, 'lost %.2f new %.2f win %.3f' % ((w & ~w2).sum()/w.sum(), (w2 & ~w).sum()/w.sum(), w2.any(1).mean()))
