@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_JetBlueStrong.tscn" id="sjet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Rapid.tscn" id="rapid"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_GunRev.tscn" id="gunrev"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Cryo.tscn" id="cryo"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Sm.tscn" id="smbh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/MilkyWay.tscn" id="mw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/FinaleZone.tscn" id="fz"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlueGiant.tscn" id="giant"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage135" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage135"
+display_name = "S135_NAME"
+fuel_seconds = 0.52
+world_bounds = Rect2(0, 0, 2160, 756)
+max_speed = 478.0
+solution_thrust = PackedInt32Array(336, 349, 412, 428)
+launch_frame = 236
+star_solution_thrust = PackedInt32Array(255, 273, 415, 428)
+star_launch_frame = 236
+item_solution_thrust = PackedInt32Array(93, 113, 210, 221)
+item_launch_frame = 16
+item_solution_items = {
+"RapidLaser": "ability_off"
+}
+
+[node name="PlanetL" parent="." instance=ExtResource("rock")]
+position = Vector2(589.7, 386.7)
+size_class = 2
+
+[node name="GravityViz" type="Node2D" parent="PlanetL"]
+script = ExtResource("4")
+
+[node name="StrongJet" parent="." instance=ExtResource("sjet")]
+position = Vector2(1143.8, 181.8)
+size_class = 1
+jet_dir_deg = 154.0
+
+[node name="GravityViz" type="Node2D" parent="StrongJet"]
+script = ExtResource("4")
+
+[node name="RapidLaser" parent="." instance=ExtResource("rapid")]
+position = Vector2(343.5, 35.4)
+aim_deg = 121.96
+reach = 349.1
+period_frames = 240
+phase_seconds = 3.4667
+
+[node name="GunRev" parent="." instance=ExtResource("gunrev")]
+position = Vector2(723.7, 473.9)
+aim_deg = 213.05
+reach = 93.9
+period_frames = 240
+phase_seconds = 3.7209
+target = NodePath("../PlanetL")
+
+[node name="Cryo" parent="." instance=ExtResource("cryo")]
+position = Vector2(515.4, 197.8)
+aim_deg = 175.32
+reach = 300.6
+period_frames = 240
+phase_seconds = 0.8694
+
+[node name="BlackHoleSm" parent="." instance=ExtResource("smbh")]
+position = Vector2(856.1, 237.1)
+disk_phase_deg = 78.3
+
+[node name="WormIn" parent="." instance=ExtResource("4w")]
+position = Vector2(1185.2, 295.2)
+partner_path = NodePath("../WormOut")
+arrival_offset = Vector2(0, 0)
+
+[node name="WormOut" parent="." instance=ExtResource("4w")]
+position = Vector2(1951.8, 244.0)
+exit_only = true
+arrival_offset = Vector2(0, 0)
+
+[node name="FinRail" parent="." instance=ExtResource("mw")]
+points = PackedVector2Array(1951.8, 244.0, 1947.8, 232.4, 1943.3, 220.9, 1938.3, 209.5, 1932.8, 198.4, 1926.8, 187.6, 1920.2, 177.0, 1913.1, 166.7, 1905.6, 156.6, 1897.6, 146.9, 1889.1, 137.6, 1880.2, 128.6, 1870.9, 120.1, 1861.1, 111.9, 1851.0, 104.2, 1840.5, 96.9, 1829.6, 90.1, 1818.5, 83.7, 1807.0, 77.9, 1795.2, 72.6, 1783.1, 67.8, 1770.9, 63.6, 1758.4, 59.9, 1745.7, 56.8, 1732.9, 54.3, 1719.9, 52.3, 1706.8, 51.0, 1693.6, 50.2, 1680.4, 50.0, 1667.1, 50.5, 1653.9, 51.5, 1640.7, 53.2, 1627.5, 55.4, 1614.4, 58.3, 1601.4, 61.8, 1588.6, 65.8, 1575.9, 70.5, 1563.4, 75.8, 1551.2, 81.6, 1539.2, 88.0, 1527.4, 94.9, 1516.0, 102.4, 1504.9, 110.5, 1494.1, 119.0, 1483.8, 128.1, 1473.8, 137.7, 1464.2, 147.7, 1455.1, 158.1, 1446.5, 169.0, 1438.3, 180.4, 1430.7, 192.1, 1423.5, 204.1, 1416.9, 216.5, 1410.9, 229.3, 1405.5, 242.3, 1400.6, 255.6, 1396.3, 269.1, 1392.7, 282.9, 1389.6, 296.8, 1387.2, 310.9, 1385.5, 325.1, 1384.4, 339.4, 1383.9, 353.8, 1384.1, 368.3, 1385.0, 382.7, 1386.5, 397.1, 1388.7, 411.5, 1391.5, 425.8, 1395.0, 440.0, 1399.2, 454.0, 1404.0, 467.9, 1409.4, 481.5, 1415.5, 495.0, 1422.2, 508.1, 1429.5, 521.0, 1437.4, 533.6, 1445.9, 545.8, 1455.0, 557.6, 1464.6, 569.1, 1474.7, 580.1, 1485.4, 590.7, 1496.5, 600.8, 1508.2, 610.4, 1520.3, 619.5, 1532.8, 628.0, 1545.7, 636.0, 1559.0, 643.4, 1572.7, 650.2, 1586.6, 656.4, 1600.9, 661.9, 1615.5, 666.8, 1630.3, 671.1, 1645.3, 674.7, 1660.5, 677.6, 1675.8, 679.8, 1691.3, 681.3, 1706.8, 682.1, 1722.4, 682.1, 1738.1, 681.5, 1753.7, 680.2, 1769.2, 678.1, 1784.7, 675.4, 1800.1, 671.9, 1815.4, 667.7, 1830.4, 662.8, 1845.3, 657.3, 1859.9, 651.0, 1874.3, 644.0, 1888.3, 636.4, 1899.8, 628.4)
+
+[node name="FinaleZone" parent="." instance=ExtResource("fz")]
+position = Vector2(1951.8, 244.0)
+radius = 40.0
+ride = true
+ride_max_speed = 251.7
+finale_path = Array[NodePath]([NodePath("../FinRail"), NodePath("../BlueGiant")])
+
+[node name="BlueGiant" parent="." instance=ExtResource("giant")]
+position = Vector2(1700.0, 340.0)
+phase_seconds = 0.0
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(113.5, 207.7)
+initial_velocity = Vector2(204.6, 20.2)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(2086.5, 187.8)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(570.0, 122.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
