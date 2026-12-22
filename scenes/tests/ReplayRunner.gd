@@ -182,10 +182,10 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	# 능력 무효 = 원본 수준(T30·T23 줄과 같은 값: 187·235·270). 용암은 화염이 살려 보내던 빠른 통과(T30 121 WIN)도 HEAT.
 	# 가속 반사판 상한: 스테이지 max_speed 250, 출발 밀기 60f면 튕긴 뒤 × 1.2가 250에서 잘림(peak 250).
 	{"name": "lava_orbit_heat", "scene": "T136a_Lava.tscn", "expect": "FAIL(HEAT)", "frames": 127},
-	{"name": "lava_ability_off", "scene": "T136a_Lava.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(HEAT)", "frames": 187},
+	{"name": "lava_ability_off", "scene": "T136a_Lava.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(TIMEOUT)", "frames": 7200},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "lava_fast_pass", "scene": "T136a_Lava.tscn", "thrust": [0, 90], "expect": "FAIL(HEAT)", "frames": 111},
 	{"name": "ln2_drag", "scene": "T136a_Ln2.tscn", "expect": "FAIL(PLANET_COLLISION)", "frames": 161},
-	{"name": "ln2_ability_off", "scene": "T136a_Ln2.tscn", "ability_off": "Planet", "expect": "FAIL(PLANET_COLLISION)", "frames": 235},
+	{"name": "ln2_ability_off", "scene": "T136a_Ln2.tscn", "ability_off": "Planet", "expect": "WIN", "frames": 209},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "boost_bounce", "scene": "T136a_Boost.tscn", "expect": "WIN", "frames": 245},
 	{"name": "boost_ability_off", "scene": "T136a_Boost.tscn", "items": {"Reflector": "ability_off"}, "expect": "WIN", "frames": 270},
 	{"name": "boost_cap", "scene": "T136a_Boost.tscn", "thrust": [0, 60], "expect": "WIN", "frames": 197},
@@ -194,7 +194,7 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "ms_pulsar_launch0", "scene": "T136b_MsPulsar.tscn", "launch_frame": 0, "expect": "FAIL(MAP_OUT)", "frames": 493},
 	{"name": "ms_pulsar_ability_off", "scene": "T136b_MsPulsar.tscn", "items": {"Pulsar": "ability_off"}, "expect": "WIN", "frames": 445},
 	{"name": "solar_tail", "scene": "T136b_Solar.tscn", "expect": "WIN", "frames": 159},
-	{"name": "solar_ability_off", "scene": "T136b_Solar.tscn", "items": {"WindBelt": "ability_off"}, "expect": "WIN", "frames": 183},
+	{"name": "solar_ability_off", "scene": "T136b_Solar.tscn", "items": {"WindBelt": "ability_off"}, "expect": "WIN", "frames": 267},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "solar_cap", "scene": "T136b_Solar.tscn", "props": {".": {"max_speed": 200.0}}, "expect": "WIN", "frames": 218},
 	{"name": "blue_giant_calm", "scene": "T136b_Giant.tscn", "expect": "FAIL(CORONA)", "frames": 64},
 	{"name": "blue_giant_ability_off", "scene": "T136b_Giant.tscn", "items": {"Sun": "ability_off"}, "expect": "WIN", "frames": 174},
@@ -208,14 +208,14 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "smbh_ability_off", "scene": "T141a_Smbh.tscn", "items": {"BlackHole": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 294},
 	{"name": "nebula_hides", "scene": "T141a_Nebula.tscn", "expect": "WIN", "frames": 217, "hidden": 80},
 	{"name": "nebula_late", "scene": "T141a_Nebula.tscn", "launch_frame": 120, "expect": "WIN", "frames": 309, "hidden": 67},
-	{"name": "nebula_ability_off", "scene": "T141a_Nebula.tscn", "items": {"Cloud": "ability_off"}, "expect": "WIN", "frames": 217, "hidden": 51},
+	{"name": "nebula_ability_off", "scene": "T141a_Nebula.tscn", "items": {"Cloud": "ability_off"}, "expect": "WIN", "frames": 217, "hidden": 0},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐(숨김 없음)
 	# T141b 강화판 D(tools/stage_sim/t141b.py obj, sim37). 반복 FRB = T76a 배치, 캐링턴 = T65 배치, 허리케인 = 고정 r 40(우주선 y 390 / 290).
 	{"name": "frb_rep_push", "scene": "T141b_FrbRep.tscn", "launch_frame": 60, "expect": "WIN", "frames": 307, "pushes": 1},
 	{"name": "frb_rep_second", "scene": "T141b_FrbRep.tscn", "launch_frame": 140, "expect": "FAIL(MAP_OUT)", "frames": 415, "pushes": 1},
 	{"name": "frb_rep_ability_off", "scene": "T141b_FrbRep.tscn", "launch_frame": 140, "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 508, "pushes": 0},
 	{"name": "carrington_flip", "scene": "T141b_Carrington.tscn", "expect": "FAIL(MAP_OUT)", "frames": 360},
 	{"name": "carrington_window", "scene": "T141b_Carrington.tscn", "launch_frame": 110, "expect": "WIN", "frames": 246},
-	{"name": "carrington_ability_off", "scene": "T141b_Carrington.tscn", "items": {"GeoStorm": "ability_off"}, "expect": "WIN", "frames": 123},
+	{"name": "carrington_ability_off", "scene": "T141b_Carrington.tscn", "items": {"GeoStorm": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 343},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "hurricane_hit", "scene": "T141b_Hurricane.tscn", "expect": "FAIL(STORM)", "frames": 137},
 	{"name": "hurricane_ring", "scene": "T141b_Hurricane.tscn", "props": {"Ship": {"position": Vector2(110, 290)}}, "expect": "FAIL(MAP_OUT)", "frames": 273},
 	{"name": "hurricane_cw", "scene": "T141b_Hurricane.tscn", "props": {"Hurricane": {"spin": 1}}, "expect": "FAIL(MAP_OUT)", "frames": 313},
@@ -224,7 +224,7 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	# 초거대: 출발 60 = 꺼진 기둥 통과(원본과 같음) / y 170 출발 120 = 원본 빔 끝 위지만 × 1.3 기둥에 JET. TGF: 출발 216 = 원본 영역 밖, 넓은 영역에 잠겨 충돌.
 	{"name": "blue_strong_push", "scene": "T145a_BlueStrong.tscn", "expect": "WIN", "frames": 197, "jetf": 50},
 	{"name": "blue_strong_wide", "scene": "T145a_BlueStrong.tscn", "props": {"Ship": {"position": Vector2(460, 347)}}, "expect": "FAIL(MAP_OUT)", "frames": 262, "jetf": 43},
-	{"name": "blue_strong_ability_off", "scene": "T145a_BlueStrong.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 186, "jetf": 114},  # 충돌 프레임도 엔진이 셈(시뮬 113)
+	{"name": "blue_strong_ability_off", "scene": "T145a_BlueStrong.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(PLANET_COLLISION)", "frames": 95, "jetf": 0},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "super_off_pass", "scene": "T145a_Super.tscn", "expect": "WIN", "frames": 303},
 	{"name": "super_reach", "scene": "T145a_Super.tscn", "launch_frame": 120, "props": {"Ship": {"position": Vector2(110, 170)}}, "expect": "FAIL(JET)", "frames": 250},
 	{"name": "super_shield", "scene": "T145a_Super.tscn", "launch_frame": 120, "props": {"Ship": {"position": Vector2(110, 170)}}, "items": {"@shield": "shield"}, "expect": "FAIL(MAP_OUT)", "frames": 480},
@@ -237,7 +237,7 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "sprite_giant_refuel", "scene": "T145b_SpriteGiant.tscn", "expect": "FAIL(HEAT)", "frames": 187},
 	{"name": "sprite_giant_linger", "scene": "T145b_SpriteGiant.tscn", "thrust": [],
 		"props": {"Ship": {"position": Vector2(576, 420), "initial_velocity": Vector2(135, 0)}}, "expect": "FAIL(HEAT)", "frames": 62},
-	{"name": "sprite_giant_ability_off", "scene": "T145b_SpriteGiant.tscn", "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 281},
+	{"name": "sprite_giant_ability_off", "scene": "T145b_SpriteGiant.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 524},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "flare_hit", "scene": "T145b_Flare.tscn", "expect": "FAIL(FLARE)", "frames": 25},
 	{"name": "flare_after", "scene": "T145b_Flare.tscn", "launch_frame": 120, "expect": "WIN", "frames": 270},
 	{"name": "flare_shield", "scene": "T145b_Flare.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 150},
@@ -263,16 +263,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "burst_shield", "scene": "T151b_Burst.tscn", "items": {"@shield": "shield"}, "expect": "WIN", "frames": 164, "seals": 0, "locked": 0},
 	{"name": "burst_ability_off", "scene": "T151b_Burst.tscn", "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 164, "seals": 0, "locked": 0},
 	{"name": "burst_direct", "scene": "T151b_Burst.tscn", "props": {"Turret": {"reach": 400.0}}, "expect": "WIN", "frames": 183, "seals": 1, "locked": 90},
-	{"name": "burst_direct_off", "scene": "T151b_Burst.tscn", "props": {"Turret": {"reach": 400.0}}, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 178, "seals": 1, "locked": 60},
+	{"name": "burst_direct_off", "scene": "T151b_Burst.tscn", "props": {"Turret": {"reach": 400.0}}, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 164, "seals": 0, "locked": 0},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "depS_mag_on", "scene": "T151b_DepMag.tscn", "expect": "WIN", "frames": 150},
 	{"name": "depS_mag_late", "scene": "T151b_DepMag.tscn", "launch_frame": 300, "expect": "FAIL(MAP_OUT)", "frames": 590},
-	{"name": "depS_mag_ability_off", "scene": "T151b_DepMag.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 241},
+	{"name": "depS_mag_ability_off", "scene": "T151b_DepMag.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 290},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "depS_wind_on", "scene": "T151b_DepWind.tscn", "expect": "WIN", "frames": 202},
 	{"name": "depS_wind_late", "scene": "T151b_DepWind.tscn", "launch_frame": 300, "expect": "FAIL(MAP_OUT)", "frames": 590},
 	{"name": "depS_wind_ability_off", "scene": "T151b_DepWind.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 290},
 	{"name": "depS_storm_on", "scene": "T151b_DepStorm.tscn", "expect": "FAIL(STORM)", "frames": 93},
 	{"name": "depS_storm_late", "scene": "T151b_DepStorm.tscn", "launch_frame": 300, "expect": "WIN", "frames": 515},
-	{"name": "depS_storm_ability_off", "scene": "T151b_DepStorm.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(STORM)", "frames": 96},
+	{"name": "depS_storm_ability_off", "scene": "T151b_DepStorm.tscn", "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 215},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "depS_storm_shield", "scene": "T151b_DepStorm.tscn", "items": {"@shield": "shield"}, "expect": "FAIL(MAP_OUT)", "frames": 239},
 	{"name": "depS_storm_ring", "scene": "T151b_DepStorm.tscn", "props": {"Ship": {"position": Vector2(150, 320)}}, "expect": "FAIL(MAP_OUT)", "frames": 306},
 	{"name": "depS_storm_ring_off", "scene": "T151b_DepStorm.tscn", "props": {"Ship": {"position": Vector2(150, 320)}}, "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 290},
@@ -288,15 +288,15 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "rapid_after", "scene": "T151a_Rapid.tscn", "launch_frame": 90, "expect": "WIN", "frames": 287},
 	{"name": "rapid_shield", "scene": "T151a_Rapid.tscn", "launch_frame": 20, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 217},
 	{"name": "rapid_ability_off", "scene": "T151a_Rapid.tscn", "launch_frame": 20, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 217},
-	{"name": "rapid_off_first", "scene": "T151a_Rapid.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(LASER)", "frames": 86},
+	{"name": "rapid_off_first", "scene": "T151a_Rapid.tscn", "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 197},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "gunrev_push", "scene": "T151a_GunRev.tscn", "expect": "WIN", "frames": 190, "gunf": 120},
-	{"name": "gunrev_ability_off", "scene": "T151a_GunRev.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 291, "gunf": 180},
+	{"name": "gunrev_ability_off", "scene": "T151a_GunRev.tscn", "items": {"Turret": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 303, "gunf": 0},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "gunrev_missed", "scene": "T151a_GunRev.tscn", "launch_frame": 240, "expect": "FAIL(MAP_OUT)", "frames": 543, "gunf": 10},
 	{"name": "gunrev_item", "scene": "T151a_GunRev.tscn", "items": {"Planet": "gravity_invert"}, "expect": "FAIL(MAP_OUT)", "frames": 296, "gunf": 180},
 	{"name": "cryo_hit", "scene": "T151a_Cryo.tscn", "remove": "Lava", "launch_frame": 30, "expect": "WIN", "frames": 370, "freezes": 1, "frozen": 45},
 	{"name": "cryo_dodge", "scene": "T151a_Cryo.tscn", "remove": "Lava", "expect": "WIN", "frames": 242, "freezes": 0, "frozen": 0},
 	{"name": "cryo_shield", "scene": "T151a_Cryo.tscn", "remove": "Lava", "launch_frame": 30, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 272, "freezes": 0, "frozen": 0},
-	{"name": "cryo_ability_off", "scene": "T151a_Cryo.tscn", "remove": "Lava", "launch_frame": 30, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 302, "freezes": 1, "frozen": 30},
+	{"name": "cryo_ability_off", "scene": "T151a_Cryo.tscn", "remove": "Lava", "launch_frame": 30, "items": {"Turret": "ability_off"}, "expect": "WIN", "frames": 272, "freezes": 0, "frozen": 0},  # INBOX 2026-12-22 09:20: 강화판 무효 = 능력 꺼짐
 	{"name": "cryo_steam", "scene": "T151a_Cryo.tscn", "launch_frame": 30, "expect": "FAIL(HEAT)", "frames": 204, "freezes": 1, "frozen": 45, "steamf": 15},
 	# T110a 레이저 포대·추진 봉인탄(tools/stage_sim/t110a.py obj, sim28). 레이저: 빔 x=500 위상 0(발사 60~89), 출발 60 = 꺼진 뒤 지남, 0 = 켜진 빔 LASER,
 	# 보호막·능력 무효 = 통과, 포대를 길 위로 = 몸체 HAZARD, 씬의 FinaleZone(빔 앞) = 진입 뒤 포대가 멈춰 통과(나머지 줄은 FinaleZone을 지움).

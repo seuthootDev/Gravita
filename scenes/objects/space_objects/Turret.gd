@@ -9,7 +9,7 @@ extends Node2D
 ## T118b: 기믹 설치탄(kind DEPLOY, 적): 같은 탄이 reach(착탄 점)에서 사라진 나이부터 DEPLOY_F 동안 자식 "Payload"(WindBelt·GeoStorm·
 ## PlasmaStorm, 기존 기믹 그대로)를 켠다(deploy_on). Payload는 _enter_tree에서 착탄 점으로 옮기고, 스스로 부모 deploy_on을 보고 판정·그림을 켠다(sim31).
 ## T151a 강화판 H(strong): LASER = 연사 포대(20f × 3), GRAVGUN = 역중력건(× −0.8), FREEZE = 극저온탄(45f + 서리 영역 CryoFrost).
-## 능력 무효면 원본 수준으로 남는다(fires, strong_on). 시뮬 sim41.
+## 능력 무효면 강화판도 침묵(fires, INBOX 2026-12-22 09:20). 시뮬 sim41·sim42(off_full).
 ## T151b 강화판 I(strong): SHELL = 확산 봉인탄(burst_hits: 사거리 끝에서 반지름 BURST_R로 터짐, 잠김 BURST_LOCK_F),
 ## DEPLOY = 강화 설치탄(Payload가 강화판 기믹, 이 포대의 ability_on을 Payload가 따라감). 시뮬 sim42.
 ## 중력 없음. 수치 = BodyClass 포대 표, 시뮬 tools/stage_sim/sim28.py와 같은 식(프레임 정수 나이, 우주선 중심 판정).
@@ -80,7 +80,7 @@ var ability_on := true:
 		ability_on = value
 		var b := get_node_or_null("Body") as CanvasItem
 		if b:
-			b.modulate = Color.WHITE if value or strong else Color(0.6, 0.62, 0.7, 0.8)
+			b.modulate = Color.WHITE if value else Color(0.6, 0.62, 0.7, 0.8)
 		_pass_ability()
 		queue_redraw()
 
@@ -111,7 +111,7 @@ func _place_payload() -> void:
 		p.position = aim() * reach
 
 
-## 강화 설치탄: 능력 무효를 설치물에 넘긴다(설치물 = 원본 수준). 원본 포대는 deploy_on이 꺼지므로 그대로 둔다.
+## 강화 설치탄: 능력 무효를 설치물에 넘긴다(포대가 침묵하므로 설치물도 꺼짐). 원본 포대는 deploy_on이 꺼지므로 그대로 둔다.
 func _pass_ability() -> void:
 	if Engine.is_editor_hint() or kind != Kind.DEPLOY or not strong:
 		return
@@ -158,9 +158,9 @@ func strong_on() -> bool:
 	return strong and ability_on
 
 
-## 쏘는가: 강화판은 능력 무효여도 원본 수준으로 쏜다.
+## 쏘는가: 능력 무효면 강화판도 침묵(INBOX 2026-12-22 09:20, 원본 포대와 같음).
 func fires() -> bool:
-	return ability_on or strong
+	return ability_on
 
 
 ## 맞으면 멈추는 프레임 / 서리 영역을 남기는가(극저온탄).

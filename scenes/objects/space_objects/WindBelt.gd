@@ -75,7 +75,7 @@ func is_ability_object() -> bool:
 
 ## 우주선 중심이 띠 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	if not ability_on and not strong:
+	if not ability_on:
 		return false
 	if _dep != null and not _dep.deploy_on(_f):
 		return false
@@ -105,7 +105,7 @@ func _draw() -> void:
 	var hx := size.x * 0.5
 	var hy := size.y * 0.5
 	var rect := Rect2(-hx, -hy, size.x, size.y)
-	if not ability_on and not strong:
+	if not ability_on:
 		draw_rect(rect, Color(C_OFF, 0.05))
 		draw_line(Vector2(-hx, -hy), Vector2(hx, -hy), Color(C_OFF, 0.3), 1.5, true)
 		draw_line(Vector2(-hx, hy), Vector2(hx, hy), Color(C_OFF, 0.3), 1.5, true)

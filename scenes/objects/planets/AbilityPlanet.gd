@@ -25,7 +25,8 @@ extends "res://scenes/objects/planets/PlanetGravity.gd"
 ##   (StageBase._apply_hazards, sgr_hits). 능력 무효면 둘 다 꺼진다. 위상 = sgr_phase(초).
 
 ## T136a 강화판 A: strong(ICE·FIRE에만 뜻) = 액체질소·용암. 영역 × STRONG_ZONE, 감속 × LN2_DRAG / 열 오름 × LAVA_HEAT.
-##   능력 무효(ability_on=false)면 능력은 남고 강화만 빠진다(원본 수준, 스펙 "무효 → 원본"). 그림도 원본으로.
+##   능력 무효(ability_on=false)면 강화판도 능력이 완전히 꺼진다(원본에 무효를 쓸 때와 같음, INBOX 2026-12-22 09:20 —
+##   12-13 "원본 수준까지만"을 뒤집음). 중력·몸체 그림은 그대로.
 
 const GROUP := "ability_planet"
 enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
@@ -80,10 +81,10 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 		queue_redraw()
 
 ## 강화판(T136a): ICE + strong = 액체질소, FIRE + strong = 용암. 프리팹 Planet_Ln2·Planet_Lava.
-## T141b: FRB + strong = 반복 FRB(파면 FRB_REPEAT 겹, 무효 = 한 겹). 프리팹 Planet_FrbRep.
-## T145a: BLUE + strong = 강화 블루 제트, GIANT + strong = 초거대 제트, TGF + strong = 강화 TGF(BodyClass 강화판 E 표, 무효 = 원본).
+## T141b: FRB + strong = 반복 FRB(파면 FRB_REPEAT 겹, 무효 = 파면 없음). 프리팹 Planet_FrbRep.
+## T145a: BLUE + strong = 강화 블루 제트, GIANT + strong = 초거대 제트, TGF + strong = 강화 TGF(BodyClass 강화판 E 표, 무효 = 능력 꺼짐).
 ##   프리팹 Planet_JetBlueStrong·Planet_JetSuper·Planet_TgfStrong.
-## T145b: SPRITE + strong = 거대 요정, MAGNETAR + strong = 거대 플레어 마그네타, MAG + strong = 자기꼬리 행성(BodyClass 강화판 F 표, 무효 = 원본).
+## T145b: SPRITE + strong = 거대 요정, MAGNETAR + strong = 거대 플레어 마그네타, MAG + strong = 자기꼬리 행성(BodyClass 강화판 F 표, 무효 = 능력 꺼짐).
 ##   프리팹 Planet_SpriteGiant·Planet_MagnetarFlare·Planet_Magtail.
 @export var strong := false:
 	set(value):
@@ -151,7 +152,7 @@ func is_ice() -> bool:
 	return ability == Ability.ICE
 
 
-## 강화가 지금 걸려 있는가(강화판 + 능력 무효 아님). 능력 무효면 원본 수치로 돈다.
+## 강화가 지금 걸려 있는가(강화판 + 능력 무효 아님). 능력 무효면 능력 자체가 꺼진다.
 func strong_active() -> bool:
 	return strong and ability_on and (ability == Ability.ICE or ability == Ability.FIRE)
 
@@ -208,7 +209,7 @@ func frb_front(f: int) -> float:
 var _frb_last_wave := [-2147483648, -2147483648, -2147483648]
 
 
-## 파면 겹 수(T141b): 반복 FRB(strong)이고 능력이 켜졌으면 FRB_REPEAT, 아니면 1(능력 무효 = 원본 한 겹).
+## 파면 겹 수(T141b): 반복 FRB(strong)이고 능력이 켜졌으면 FRB_REPEAT, 아니면 1(능력 무효면 frb 자체가 꺼짐).
 func frb_reps() -> int:
 	return BodyClass.FRB_REPEAT if (strong and ability_on and ability == Ability.FRB) else 1
 
@@ -217,7 +218,7 @@ func frb_reps() -> int:
 ## 이번 프레임 시작 위치(pos)는 지금 파면 안(경계 포함). 능력이 꺼졌으면 0(반복 FRB는 무효여도 원본 한 겹). 시뮬 sim18·sim37과 같은 식.
 ## 반복 FRB: 겹 i는 FRB_REPEAT_GAP × i 프레임 늦은 같은 파면. 한 프레임에 겹 하나만 민다(겹 0부터).
 func frb_push(prev: Vector2, pos: Vector2, f: int) -> Vector2:
-	if ability != Ability.FRB or not (ability_on or strong):
+	if ability != Ability.FRB or not ability_on:
 		return Vector2.ZERO
 	var d := pos.distance_to(global_position)
 	var dp := prev.distance_to(global_position)
@@ -262,7 +263,7 @@ func jet_age(f: int) -> int:
 	return posmod(f + roundi(jet_phase * 60.0), BodyClass.JET_PERIOD_F)
 
 
-## 강화판 E(T145a)가 걸렸나: 제트 셋 + strong + 능력 켜짐(무효면 원본 수준).
+## 강화판 E(T145a)가 걸렸나: 제트 셋 + strong + 능력 켜짐(무효면 능력 자체가 꺼짐).
 func jet_strong() -> bool:
 	return strong and ability_on and (ability == Ability.BLUE or ability == Ability.GIANT or ability == Ability.TGF)
 
@@ -301,19 +302,19 @@ func in_beam(world_pos: Vector2) -> bool:
 
 ## 블루 제트: 빔 안이면 빔 방향 가속(px/s²), 아니면 0.
 func blue_accel(world_pos: Vector2) -> Vector2:
-	if ability != Ability.BLUE or not (ability_on or strong) or not in_beam(world_pos):
+	if ability != Ability.BLUE or not ability_on or not in_beam(world_pos):
 		return Vector2.ZERO
 	return Vector2.from_angle(deg_to_rad(jet_dir_deg)) * (BodyClass.BLUE_STRONG_ACCEL if jet_strong() else BodyClass.BLUE_ACCEL)
 
 
 ## 자이언트 제트: 프레임 f에 빔이 켜져 있고 우주선 중심이 빔 안이면 true(실패 JET).
 func giant_hits(world_pos: Vector2, f: int) -> bool:
-	return ability == Ability.GIANT and (ability_on or strong) and jet_age(f) < BodyClass.GIANT_ON_F and in_beam(world_pos)
+	return ability == Ability.GIANT and ability_on and jet_age(f) < BodyClass.GIANT_ON_F and in_beam(world_pos)
 
 
 ## TGF: 프레임 f가 섬광이고 우주선 중심이 영역 안이면 true(추진 잠김).
 func tgf_hits(world_pos: Vector2, f: int) -> bool:
-	return ability == Ability.TGF and (ability_on or strong) and jet_age(f) < BodyClass.TGF_FLASH_F \
+	return ability == Ability.TGF and ability_on and jet_age(f) < BodyClass.TGF_FLASH_F \
 		and world_pos.distance_to(global_position) < body_radius + tgf_margin()
 
 
@@ -321,7 +322,7 @@ func is_magnetar() -> bool:
 	return ability == Ability.MAGNETAR
 
 
-## 강화판 F(T145b)가 걸렸나: 요정·마그네타·자기장 + strong + 능력 켜짐(무효면 원본 수준).
+## 강화판 F(T145b)가 걸렸나: 요정·마그네타·자기장 + strong + 능력 켜짐(무효면 능력 자체가 꺼짐).
 func f_strong() -> bool:
 	return strong and ability_on and (ability == Ability.SPRITE or ability == Ability.MAGNETAR or ability == Ability.MAG)
 
@@ -384,7 +385,7 @@ func sgr_radius(k: int) -> float:
 ## SGR 링: 프레임 f에 살아 있는 링이 우주선 중심(끝 위치 pos)에서 SGR_HALF_W 안이거나, 프레임 시작 위치(prev)와 끝 위치 사이에
 ## 링이 우주선을 넘어갔으면 true(실패 SGR). 능력이 꺼졌으면 false. 시뮬 sim20과 같은 식.
 func sgr_hits(prev: Vector2, pos: Vector2, f: int) -> bool:
-	if ability != Ability.MAGNETAR or not (ability_on or strong) or flare_cycle(f):  # T145b: 거대 링 차례엔 작은 링 없음
+	if ability != Ability.MAGNETAR or not ability_on or flare_cycle(f):  # T145b: 거대 링 차례엔 작은 링 없음
 		return false
 	var k := sgr_age(f)
 	var r1 := sgr_radius(k)
@@ -438,7 +439,7 @@ func fan_inner() -> float:
 
 ## 우주선 중심이 능력 영역 안인가. 능력이 꺼졌으면 늘 false.
 func in_zone(world_pos: Vector2) -> bool:
-	if not (ability_on or _keeps_ability()) or (ability >= Ability.FRB and ability != Ability.MAGNETAR):  # FRB·제트 셋은 영역 능력이 아니다(_apply_abilities 밖)
+	if not ability_on or (ability >= Ability.FRB and ability != Ability.MAGNETAR):  # FRB·제트 셋은 영역 능력이 아니다(_apply_abilities 밖)
 		return false
 	var d := world_pos.distance_to(global_position)
 	if ability == Ability.WIND:
@@ -465,11 +466,6 @@ func in_tail(world_pos: Vector2) -> bool:
 	return (rel - d * (t * ls)).length() < r
 
 
-## 능력 무효여도 능력이 남는가(강화판 = 원본으로 내려갈 뿐).
-func _keeps_ability() -> bool:
-	return strong and ability != Ability.WIND  # T145b: 요정·마그네타·자기장 강화판도 원본으로 남음
-
-
 func sim_tick(t: float) -> void:
 	super.sim_tick(t)
 	_t = t
@@ -477,7 +473,7 @@ func sim_tick(t: float) -> void:
 
 
 func _draw() -> void:
-	if not (ability_on or _keeps_ability()):
+	if not ability_on:
 		_mag_rings_hide()
 		return
 	var zr := zone_radius()

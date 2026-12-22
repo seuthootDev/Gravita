@@ -77,7 +77,7 @@ const HEAT_RATE := 0.6
 const HEAT_COOL := 0.3
 ## 강화판 A(T136a): 용암 = 화염 + strong, 액체질소 = 얼음 + strong. 영역 반경 = 원본 반경 × STRONG_ZONE,
 ## 열 오름 = HEAT_RATE × LAVA_HEAT(식힘 같음), 감속 = ICE_DRAG × LN2_DRAG. 겹치면 센 값 하나(프레임당 한 번).
-## 능력 무효면 원본 수치(강화만 빠짐). 시뮬 sim34 상단과 같아야 한다.
+## 능력 무효면 능력 꺼짐(원본에 무효를 쓴 것과 같음 (INBOX 2026-12-22 09:20)). 시뮬 sim34 상단과 같아야 한다.
 const STRONG_ZONE := 1.3
 const LAVA_HEAT := 2.0
 const LN2_DRAG := 2.0
@@ -95,7 +95,7 @@ const SUN := {"body": 80.0, "radius": 340.0, "strength": 16_000_000.0, "min_dist
 const CORONA_CALM := 20.0
 const CORONA_FLARE := 70.0
 const FLARE_RAMP := 12
-## 강화판 B(T136b, 단원 21~). 능력 무효면 원본 수치(강화만 빠짐). 시뮬 sim35 상단과 같아야 한다.
+## 강화판 B(T136b, 단원 21~). 능력 무효: 밀리초 펄서·청색 거성 = 원본 수치, 태양풍 = 바람 없음 (INBOX 2026-12-22 09:20). 시뮬 sim35 상단과 같아야 한다.
 ## 밀리초 펄서: 켜짐·꺼짐 프레임 = 원본 프레임 ÷ MS_PULSAR_DIV(반올림), 위상 프레임 그대로. 세기·영향권 같음.
 const MS_PULSAR_DIV := 2.0
 ## 태양풍 폭풍: 띠 가속 × SOLAR_WIND.
@@ -106,7 +106,7 @@ const GIANT_SCALE := 1.4
 const GIANT_FLARE := 1.5
 const BLUE_GIANT := {"body": 112.0, "radius": 476.0, "strength": 17_500_000.0, "min_dist": 60.0,
 	"color": Color(0.58, 0.5, 1.0, 0.95), "width": 3.0}
-## 강화판 C(T141a, 단원 22~). 능력 무효면 원본 수준. 시뮬 sim36 상단과 같아야 한다.
+## 강화판 C(T141a, 단원 22~). 능력 무효: 혜성·초대질량 = 원본 수준, 암흑 성운 = 숨김 없음 (INBOX 2026-12-22 09:20). 시뮬 sim36 상단과 같아야 한다.
 ## 혜성: 소행성 + 꼬리(중심에서 진행 반대 방향 선분, 우주선 중심 거리 < 반폭이면 COMET).
 const COMET_TAIL_LEN := 140.0
 const COMET_TAIL_HALF := 10.0
@@ -121,7 +121,7 @@ const DISK_PERIOD := 360
 ## 암흑 성운: 숨김 반경 × NEBULA_SCALE, 시작점 ↔ 끝점 왕복 NEBULA_SPEED px/s.
 const NEBULA_SCALE := 1.6
 const NEBULA_SPEED := 12.0
-## 강화판 D(T141b, 단원 23~). 능력 무효면 원본 수준. 시뮬 sim37 상단과 같아야 한다.
+## 강화판 D(T141b, 단원 23~). 능력 무효: 반복 FRB·캐링턴 = 꺼짐, 허리케인 = 원본 폭풍 (INBOX 2026-12-22 09:20). 시뮬 sim37 상단과 같아야 한다.
 ## 반복 FRB: 원본 박자마다 파면 FRB_REPEAT 겹, 겹 i는 FRB_REPEAT_GAP × i 프레임 늦게(세기·속도 같음, 겹마다 한 번 밂).
 const FRB_REPEAT := 3
 const FRB_REPEAT_GAP := 30
@@ -168,7 +168,7 @@ const GIANT_ON_F := 90
 const TGF_MARGIN := 90.0
 const TGF_FLASH_F := 12
 const TGF_LOCK_F := 60
-## 강화판 E(T145a, 단원 24~): AbilityPlanet BLUE/GIANT/TGF + strong. 능력 무효면 원본 수준. 시뮬 sim38 상단과 같아야 한다.
+## 강화판 E(T145a, 단원 24~): AbilityPlanet BLUE/GIANT/TGF + strong. 능력 무효면 꺼짐 (INBOX 2026-12-22 09:20). 시뮬 sim38 상단과 같아야 한다.
 ## 강화 블루: 반폭·끝 배율·가속. 초거대 제트: 반폭·끝 = 영향권 × 배율·예고 프레임(그림만, 켜짐·주기 그대로).
 ## 강화 TGF: 영역 = 몸체 + 여유, 잠김 프레임(잠김은 max로 합침 — 긴 잠김을 짧은 섬광이 줄이지 않음).
 const BLUE_STRONG_HALF_W := 26.0
@@ -179,7 +179,7 @@ const SUPER_JET_REACH := 1.3
 const SUPER_JET_WARN_F := 30
 const TGF_STRONG_MARGIN := 135.0
 const TGF_STRONG_LOCK_F := 120
-## 강화판 F(T145b, 단원 25~): AbilityPlanet SPRITE/MAGNETAR/MAG + strong. 능력 무효면 원본 수준. 시뮬 sim39 상단과 같아야 한다.
+## 강화판 F(T145b, 단원 25~): AbilityPlanet SPRITE/MAGNETAR/MAG + strong. 능력 무효면 꺼짐 (INBOX 2026-12-22 09:20). 시뮬 sim39 상단과 같아야 한다.
 ## 거대 요정: 부채꼴 반각·열 배율(급유 그대로, 겹치면 센 값 하나).
 ## 거대 플레어 마그네타: SGR 차례 c(나이의 몫)가 posmod(c, 3) == 2면 작은 링 대신 거대 링 — 퍼지는 속도·반폭·끝 = 영향권 × 배율,
 ##   예고 FLARE_WARN_F(그림만). 닿으면 실패 FLARE(보호막이 막음).
@@ -237,7 +237,7 @@ const GUN_DOWN := 0.5
 ## T118b 기믹 설치탄(kind DEPLOY): 봉인탄과 같은 탄(우주선에 무해), 사거리 끝(착탄 점)에서 사라진 나이부터 DEPLOY_F 프레임 동안
 ## 자식 Payload(바람 띠·자기장 영역·플라즈마 폭풍)가 켜진다. period ≥ DEPLOY_F. 시뮬 sim31.
 const DEPLOY_F := 240
-## 강화판 H(T151a, 단원 26~): Turret LASER/GRAVGUN/FREEZE + strong. 능력 무효면 원본 수준. 시뮬 sim41 상단과 같아야 한다.
+## 강화판 H(T151a, 단원 26~): Turret LASER/GRAVGUN/FREEZE + strong. 능력 무효면 침묵 (INBOX 2026-12-22 09:20). 시뮬 sim41 상단과 같아야 한다.
 ## 연사 포대: 예고 뒤 RAPID_ON_F 켜짐 × RAPID_SHOTS, 사이 RAPID_GAP_F 꺼짐(반폭·주기 = 레이저).
 ## 역중력건: 목표 행성 중력 × GUN_REVERSE(GUN_F 동안, 아이템 배율과 곱). 능력 무효 = × GUN_DOWN.
 ## 극저온탄: 멈춤 CRYO_FREEZE_F + 맞은 자리에 서리 영역(반지름 CRYO_FROST_R, 맞은 프레임부터 CRYO_FROST_F, 감속 ICE_DRAG — 얼음과 겹치면 센 값 하나).
@@ -250,8 +250,8 @@ const CRYO_FROST_R := 80.0
 const CRYO_FROST_F := 180
 ## 강화판 I(T151b): Turret SHELL/DEPLOY + strong. 시뮬 sim42 상단과 같아야 한다.
 ## 확산 봉인탄: 직접 맞지 않은 탄이 사거리 끝(착탄 나이 = gun_hit_age)부터 BURST_F 동안 터짐, 프레임 시작 위치가 BURST_R 안이면 잠김 BURST_LOCK_F
-## (직접 맞아도 같음, 탄 하나에 한 번, 잠김은 긴 쪽이 남음). period ≥ 착탄 나이 + BURST_F. 능력 무효 = 원본(직접 맞을 때만 SEAL_LOCK_F).
-## 강화 설치탄: 설치물이 태양풍 띠(SOLAR_WIND)·자기꼬리 영역(MAGTAIL_*)·허리케인(HURR_*). 능력 무효 = 원본 설치물. 새 수치 없음.
+## (직접 맞아도 같음, 탄 하나에 한 번, 잠김은 긴 쪽이 남음). period ≥ 착탄 나이 + BURST_F. 능력 무효 = 침묵 (INBOX 2026-12-22 09:20).
+## 강화 설치탄: 설치물이 태양풍 띠(SOLAR_WIND)·자기꼬리 영역(MAGTAIL_*)·허리케인(HURR_*). 능력 무효 = 침묵(설치 없음). 새 수치 없음.
 const BURST_R := 90.0
 const BURST_F := 12
 const BURST_LOCK_F := 90

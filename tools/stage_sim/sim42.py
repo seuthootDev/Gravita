@@ -721,9 +721,25 @@ def _vec(v, n, default=0):
     return np.ascontiguousarray(np.broadcast_to(np.atleast_1d(np.asarray(v)), (n,)).astype(np.float64))
 
 
+# INBOX 2026-12-22 09:20: 강화판 × 능력 무효 = 능력 완전히 꺼짐(원본에 무효를 쓸 때와 같음). 원본이 능력 무효 대상인 강화판
+#  (용암·액체질소·FRB·제트 셋·요정·마그네타·자기장 행성 · 캐링턴 · 태양풍 · 암흑 성운 · 포대 전부)은 strong을 떼고 item='ability_off'를
+#  남겨 원본 무효 규칙(능력 없음·안 쏨·숨김 없음)을 탄다. 원본이 무효 대상이 아닌 것(혜성·초대질량·허리케인·밀리초 펄서·가속 반사판·
+#  청색 거성·불안정 웜홀)은 그대로 = 덧붙인 능력만 빠짐. 엔진 AbilityPlanet·GeoStorm·WindBelt·DarkNebula·Turret과 같음.
+OFF_FULL_AB = ('ice', 'fire', 'mag', 'sprite', 'frb', 'blue', 'giant', 'tgf', 'magnetar')
+def off_full(lay):
+    def _f(o, ok=True):
+        return dict(o, strong=False) if (ok and o.get('strong') and o.get('item') == 'ability_off') else o
+    out = dict(lay)
+    if 'planets' in lay: out['planets'] = [_f(p, p.get('ab') in OFF_FULL_AB) for p in lay['planets']]
+    for k_ in ('geo', 'wind', 'clouds', 'turret'):
+        if k_ in lay: out[k_] = [_f(o) for o in lay[k_]]
+    return out
+
+
 def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag=0, worm_on=True,
         pulsar_on_flag=True, refl_on=True, charger_on=True, ability_on=True, ship_items=(), A3=None, B3=None, rail_on=True, geo_on=True,
         wind_on=True, frb_once=True, jet_on=True, shift=None, threads=None, ally=False):
+    lay = off_full(lay)
     if lag:
         assert not any(o.get('strong') for k_ in ('pulsar', 'wind', 'sun') for o in lay.get(k_, [])), 'sim35: lag 폴백(sim22)에는 강화판 B가 없음'
         assert not (lay.get('comet') or lay.get('smbh') or any(c.get('strong') for c in lay.get('clouds', []))), 'sim36: lag 폴백(sim22)에는 강화판 C가 없음'

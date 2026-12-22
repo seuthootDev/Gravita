@@ -12,7 +12,7 @@ extends Node2D
 ## 설치된 자기장 영역은 steady_spin(±1)으로 방향을 고정한다(남은 초 점 없음, 시뮬 sim31 'mag').
 
 ## T141b 강화판 D: strong = 캐링턴 폭풍 — 반주기 프레임 ÷ CARRINGTON_DIV(반올림, 위상 그대로), 도는 세기 × CARRINGTON_TURN,
-## 커튼 아래가 붉게 물듦(코드 그림). 능력 무효면 원본 지자기 폭풍(박자·세기·색)으로 내려갈 뿐 영역은 남는다. 시뮬 sim37 geo strong.
+## 커튼 아래가 붉게 물듦(코드 그림). 능력 무효면 원본 지자기처럼 꺼진다(휘지 않음 (INBOX 2026-12-22 09:20)). 시뮬 sim37 geo strong.
 
 const GROUP := "geo_storm"
 const ITEM_GROUP := "item_target"
@@ -119,7 +119,7 @@ func frames_to_flip(frame: int) -> int:
 func in_zone(world_pos: Vector2) -> bool:
 	if _dep != null and not _dep.deploy_on(_f):
 		return false
-	return (ability_on or strong) and not decor and world_pos.distance_to(global_position) < radius
+	return ability_on and not decor and world_pos.distance_to(global_position) < radius
 
 
 func sim_tick(t: float) -> void:
@@ -142,7 +142,7 @@ func _draw() -> void:
 	if decor:
 		_draw_decor()
 		return
-	if not (ability_on or strong):
+	if not ability_on:
 		_curtain_circle(C_OFF, 0.35, 0.0)
 		draw_arc(Vector2.ZERO, radius, 0, TAU, 64, Color(C_OFF, 0.35), 1.5, true)
 		return

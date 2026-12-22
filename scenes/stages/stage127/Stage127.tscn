@@ -29,10 +29,10 @@ solution_thrust = PackedInt32Array(469, 493, 719, 728)
 launch_frame = 270
 star_solution_thrust = PackedInt32Array(421, 438, 706, 734)
 star_launch_frame = 200
-item_solution_thrust = PackedInt32Array(768, 795, 1017, 1040)
-item_launch_frame = 570
+item_solution_thrust = PackedInt32Array(453, 478, 746, 780)
+item_launch_frame = 240
 item_solution_items = {
-"FlareMagnetar": "ability_off"
+"SolarWind": "ability_off"
 }
 
 [node name="Magnetar" parent="." instance=ExtResource("mgr")]
