@@ -170,7 +170,7 @@ def score(l, S, cur=0., n=9600):
     wd = wide(l); o['wide'] = wd
     s *= clip(wd['win']/.15)*max(.05, 1 - 5*max(0, wd['win'] - .27))*(.05 + .95*clip((wd['fz'] - .5)/.4))*(1 - .85*wd['d1'])*(1 - .85*wd['d2'])*(.2 if wd['idle'] else 1)
     o['s'] = s; return o
-def wide(l, M=300, seed=3):  # 넓은 표본(t152e_fin.py와 같은 식, M 작게)
+def wide(l, M=300, seed=3):  # 넓은 표본(t152e_wide.py와 같은 식, M 작게)
     r = np.random.default_rng(seed); t = int(round(l['fuel']*60)); n1 = r.integers(2, t + 1, M)
     X = [np.arange(0, 720, 4), r.integers(0, 151, M), n1, r.integers(0, 221, M), np.maximum(0, (r.random(M)*(t - n1 + 1)).astype(int))]
     q = go(l, fl_(X)); w = (q['res'] == 1).reshape(len(X[0]), -1); A = w.any(1)
