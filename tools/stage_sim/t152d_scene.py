@@ -1,7 +1,7 @@
 # T152d: t152d_r3.json(본 맵) + t152d_room.json[0](방, 달 위상 S) + t152d_wr.json(● 0번 · ◆ 4번) → scenes/stages/stage134/Stage134.tscn (테서랙트 일반, 틀 = t147d_scene.py)
 import json, math, os
 o, l, S_ = json.load(open('t152d_r3.json'))[0]; R = json.load(open('t152d_room.json'))[0]; cf = R['cfg']; wr = json.load(open('t152d_wr.json')); WI = wr['0'][0][1]; WO = wr['1'][4][1]
-SOL = [354, 54, 41]; STAR = [2, 9, 43]; SP = (455., 630.)      # t152d_star2·star3 (L, A, N), 본 맵 2 밀기 하나
+SOL = [354, 54, 41]; STAR = [2, 9, 43]; SP = (440., 615.)      # t152d_star2·star3 (L, A, N), 본 맵 2 밀기 하나
 _, TL, TA, TN, CORE, _f, RN, _b = R['b']; RA = 12                # 본 맵 1 (L, A, N) → 코어 frame → 방 밀기 코어 + 12부터 RN (t152d_join)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n = s; return f"PackedInt32Array({L+a}, {L+a+n})"

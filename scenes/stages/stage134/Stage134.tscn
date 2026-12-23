@@ -182,7 +182,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(455.0, 630.0)
+position = Vector2(440.0, 615.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000
