@@ -34,8 +34,8 @@ def st_m0(r, c):  # 원본 마그네타: 출발 직선 곁(영역 100 밖, 링 �
     l['planets'].append(dict(p=rd(p), cls=0, ab='magnetar', spin=int(r.choice([-1, 1])), phase=0.0)); q, T = xy(l, S)
     if not alive(q, S[1] + S[2] + 120): return no('m02')
     c['k0'] = k; return c
-def st_tk(r, c):  # 급유선: 밀기 1 끝 뒤 길을 가로지르는 캡슐(그 frame에 맞게 위상)
-    U = r.uniform; l, S = c['l'], c['S']; b1 = S[1] + S[2]; q, T = xy(l, S); ks = [k for k in range(b1 + 10, min(len(T) - 2, b1 + 130)) if inb(T[k], 70)]
+def st_tk(r, c):  # 급유선: 밀기 1 끝 뒤 길을 가로지르는 캡슐(그 frame에 맞게 위상). TKLATE=1: 밀기 2 바로 앞(a2-40..a2-4)
+    U = r.uniform; l, S = c['l'], c['S']; b1 = S[1] + S[2]; q, T = xy(l, S); kr = range(c['a2'] - 40, c['a2'] - 3) if 'a2' in c else range(b1 + 10, min(len(T) - 2, b1 + 130)); ks = [k for k in kr if 0 < k < len(T) - 2 and inb(T[k], 70)]
     if not ks: return no('tk0')
     rr = np.random.default_rng(int(r.integers(1 << 30))); m = 600; t = tk(l)
     Xc = [rr.integers(0, PER, m), np.clip(S[1] + rr.integers(-25, 26, m), 0, None), np.clip(S[2] + rr.integers(-8, 9, m), 1, t), np.full(m, 600), np.zeros(m, int)]; best = None
@@ -54,7 +54,7 @@ def st_m(r, c):  # 행성 M: 캡슐 뒤 길을 꺾음
     if not ks: return no('m0')
     for _ in range(40):
         k = int(r.choice(ks)); p, _ = side(T, k, r.choice([-1, 1])*U(95, 160))
-        if inb(p, 60) and min(dist(p, x['p']) for x in l['planets']) >= 200 and dist(p, l['turret'][0]['p']) >= 100 and min(dist(p, w['p']) for w in l['worm']) >= 150: break
+        if inb(p, 60) and min(dist(p, x['p']) for x in l['planets']) >= 200 and (not l['turret'] or dist(p, l['turret'][0]['p']) >= 100) and min(dist(p, w['p']) for w in l['worm']) >= 150: break
     else: return no('m1')
     l['planets'].append(dict(p=rd(p), cls=1)); q, T = xy(l, S)
     if not alive(q, k + 150): return no('m2')
@@ -152,7 +152,9 @@ def st_nd(r, c):  # 캡슐이 꼭 필요: 이기는 밀기 1 최소 + 밀기 2 �
     if m1 < t - int(os.environ.get('M1GAP', 6)): return no('nd3')
     if go(g.rm(l, ('turret', 0)), [[s_] for s_ in S])['res'][0] == 1: return no('nd2')
     c['nd'] = (m1, m2, t); return c
+def st_k1(r, c): c['kt'] = c['S'][1] + c['S'][2]; return c
 STG = [(st_w0, 3), (st_m0, 5), (st_tk, 4), (st_m, 6), (st_p2, 5), (st_fl, 8), (st_G, 2), (st_nd, 1), (st_ph, 2)]
+if os.environ.get('TKLATE') == '1': STG = [(st_w0, 3), (st_m0, 5), (st_k1, 1), (st_m, 6), (st_p2, 5), (st_tk, 4), (st_fl, 8), (st_G, 2), (st_nd, 1), (st_ph, 2)]
 DL = TDL = 1e18; TM = {}
 def gen(r, c=None, i=0):
     global TDL
