@@ -378,9 +378,20 @@ var _wrong_fails := true
 
 func _ready() -> void:
 	GameState.replay_mode = true
+	# T152g: 헤드리스 `-- from=N to=M`(스테이지 번호 범위)로 나눠 돌린다(전체 약 6분 > 명령 5분 규칙). 없으면 전부.
+	var lo := 0
+	var hi := 1 << 30
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("from="):
+			lo = int(a.substr(5))
+		elif a.begins_with("to="):
+			hi = int(a.substr(3))
 	for entry in GameState.STAGES:
 		var id: String = entry.id
 		if only_stage != "" and id != only_stage:
+			continue
+		var n := int(id.trim_prefix("stage"))
+		if n < lo or n > hi:
 			continue
 		var a := await _run(entry.path, false)
 		print(_fmt(id, a))
@@ -446,6 +457,8 @@ func _ready() -> void:
 	for t in ITEM_TESTS:
 		if only_stage != "" and t.stage != only_stage:
 			continue
+		if int(t.stage.trim_prefix("stage")) < lo or int(t.stage.trim_prefix("stage")) > hi:
+			continue
 		var path: String = GameState.STAGES[GameState.stage_index(t.stage)].path
 		var base := await _run(path, false, t)
 		var i1 := await _run(path, false, t, t.items)
@@ -457,6 +470,8 @@ func _ready() -> void:
 		_items_effect = _items_effect and bs == t.expect_base and s1 == t.expect_item
 	for t in OBJECT_TESTS:
 		if only_stage != "" and only_stage != "objects":
+			break
+		if lo > 1:  # 범위로 나눠 돌릴 때 오브젝트 테스트는 첫 범위에서만
 			break
 		var probe: Node = load(OBJ_DIR + t.scene).instantiate()
 		var test := {"thrust": t.get("thrust", probe.solution_thrust), "launch_frame": t.get("launch_frame", probe.launch_frame),
