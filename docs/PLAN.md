@@ -985,7 +985,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | T151a | **완료(2026-12-22)** 강화판 H 🔍 — 연사 포대(`Turret_Rapid` 20f × 3)·역중력건(`Turret_GunRev` × −0.8)·극저온탄(`Turret_Cryo` 45f + 서리 r 80 180f)(`sim41` eq fails 0, OBJ 16줄, SVG 3 → ASSETS 대기, [`docs/tasks/T151a-strong-h.md`](tasks/T151a-strong-h.md)) |
 | T151b | **완료(2026-12-22)** 강화판 I 🔍 — 확산 봉인탄(`Turret_Burst` r 90·잠김 90f)·강화 설치탄(`Turret_DeployStrong` 태양풍 띠·자기꼬리 영역·허리케인)·아인슈타인 링(`EinsteinRing` 상 둘, 물리·판정 실제 자리)(`sim42` eq fails 0, OBJ 21줄, SVG 2 → ASSETS 대기, C13에 설치된 자기꼬리, [`docs/tasks/T151b-strong-i.md`](tasks/T151b-strong-i.md)) |
 | T152a~e | Stage 131 세 발을 다 세고(**완료 2026-12-22**, [`docs/stages/stage131.md`](stages/stage131.md)) · 132 밀어낼 때 스친다(**완료 2026-12-22**, [`docs/stages/stage132.md`](stages/stage132.md)) · 133 얼음탄 사이로 출발(**완료 2026-12-22**, 옛 제목 "얼어서 기다린다" — INBOX 14:00 (가) 피하는 판, [`docs/stages/stage133.md`](stages/stage133.md)) · 134 뒤집힌 동안 방으로(테서랙트) · 135 멈췄다가 튕겨 나간다(마무리 + 피날레) |
-| T152f~j | Stage 136 터질 자리 밖에서 민다(**완료 2026-12-23**, [`docs/stages/stage136.md`](stages/stage136.md)) · 137 깔릴 바람을 먼저(**구조 캡슐** — 12 등불가지) · 138 둘 중 하나는 가짜 · 139 잠기기 전에 붉은 문(강화 테서랙트) · 140 진짜 자리에서 떠난다(마무리 + 피날레 → 엔딩) → **`loop/STOP`** |
+| T152f~j | Stage 136 터질 자리 밖에서 민다(**완료 2026-12-23**, [`docs/stages/stage136.md`](stages/stage136.md)) · 137 깔릴 바람을 먼저(**구조 캡슐** — 12 등불가지, 2026-12-23 두 바퀴 막힘 ⏸ 사람 결정 대기 → 캡슐 12는 138로) · 138 둘 중 하나는 가짜 · 139 잠기기 전에 붉은 문(강화 테서랙트) · 140 진짜 자리에서 떠난다(마무리 + 피날레 → 엔딩) → **`loop/STOP`** |
 | T153 | 140 중간 QA 🔍 (재개 뒤) → 다음 = 141~150 아이디어 문서(초강화판 후보 + 추천 3~5개를 사람 결정 대기로) |
 
 ### TC. 엔딩 크레딧 🔍 (2026-12-14 INBOX 사람 결정 여러 줄 — 141~150 구간 표에서 stage150 앞에 번호)
@@ -1026,7 +1026,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | 112 | 22 | 09 빛장막 | ✓ 2026-12-21 | - |
 | 121 | 24 | 10 트라인 | ✓ 2026-12-21 | - |
 | 128 | 25 | 11 검은물결 | ✓ 2026-12-21 | - |
-| 137 | 27 | 12 등불가지 | 그 스테이지 태스크 | 136 |
+| 137 | 27 | 12 등불가지 | 그 스테이지 태스크 | 138(136은 이미 마감 — 137이 ⏸ 사람 결정 대기면 138 바퀴가 넣음, 2026-12-23) |
 
 - **칸마다 할 일:** 씬에 `Rescue_Capsule` → `scenes/core/Rescues.gd`의 그 줄 `stage` 채우기(C21) → 구조 해법을 `scenes/tests/RescueRuns.gd`에(ReplayRunner·FlowRunner·해답 영상이 함께 읽음) → 리플레이 기본·별·방치 그대로, 구조 해법 WIN + 첫 구조 아이템 1개(FlowRunner) → 스크린샷.
 

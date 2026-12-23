@@ -4,7 +4,7 @@
 # python t152g_g.py gen <seed> <secs> | opt <seed> <secs> <in.json..>  → t152g_p_<seed>.json / t152g_o<seed>.json
 import sys, os, json, time, math, copy, numpy as np, t152c_g as g, t152g_fast as F
 from t152c_g import rd, u, inb, no, tk, dist, side, FAIL, V_, alive
-W, H = 1600, 756; MF = 900; PER = F.PER; WD, HU, GN = 0, 1, 2
+GD = tuple(float(x) for x in os.environ.get('GD', '190,320').split(',')); W, H = 1600, 756; MF = 900; PER = F.PER; WD, HU, GN = 0, 1, 2
 M = F.M
 def full(l): return l
 def go(l, X, maxf=MF, **kw): return F.run(l, *X, maxf=maxf, **kw)
@@ -34,12 +34,13 @@ def wb_in(T, c, sz, ang):  # 띠 안 프레임
 def st_wb(r, c):  # 강화 설치탄 → 태양풍 띠: 밀기 1 시작 곁, 옆으로 들어 올림
     U = r.uniform; l, S = c['l'], c['S']; q, T = xy(l, S); a1 = S[1]; ks = [k for k in range(max(6, a1 - 15), min(len(T) - 2, a1 + 40)) if inb(T[k], 110)]
     if not ks: return no('wb0')
-    k = int(r.choice(ks)); h = math.degrees(math.atan2(T[k, 3], T[k, 2])); sz = (int(U(150, 240)), int(U(90, 150))); ang = (h + r.choice([-1, 1])*U(55, 115)) % 360
+    k = int(r.choice(ks)) if not os.environ.get('INB') else int(r.choice([k_ for k_ in ks if k_ >= a1 - 8] or ks)); h = math.degrees(math.atan2(T[k, 3], T[k, 2])); sz = (int(U(150, 240)), int(U(90, 150))); ang = (h + r.choice([-1, 1])*U(55, 115)) % 360
     ang = ang - 360 if ang > 180 else ang; cc = T[k, :2] + U(-20, 20)*u(h) + U(-15, 15)*u(h + 90)
     tu = dep_turret(r, cc, dict(kind='wind', size=list(sz), ang=round(ang, 2), acc=120.0)); tu['strong'] = True
     if not inb(tu['p'], 25) or dist(tu['p'], l['ship']) < 110: return no('wb1')
     ii = wb_in(T, dep_c(tu), sz, ang)
     if len(ii) < 8: return no('wb2')
+    if os.environ.get('INB') and not (ii[0] + 2 <= a1 <= ii[-1] - 6): return no('wbi')  # 2번째 바퀴: 밀기 1을 띠 안에서
     set_on(tu, S[0], max(0, int(ii[0]) - int(U(15, 120)))); l['turret'].append(tu); q, T2 = xy(l, S)
     if not alive(q, k + 120): return no('wb3')
     if not moved(l, g.rm(l, ('turret', WD)), S, k + 110, 30): return no('wb4')
@@ -48,7 +49,7 @@ def st_gi(r, c):  # 청색 거성: 띠 뒤 길 곁 — 원본 띠·띠 없음이
     U = r.uniform; l, S, kw = c['l'], c['S'], c['kw']; q, T = xy(l, S); ks = [k for k in range(kw + 10, min(len(T) - 2, kw + 140)) if inb(T[k], 100)]
     if not ks: return no('gi0')
     for _ in range(6):
-        k = int(r.choice(ks)); p, _ = side(T, k, r.choice([-1, 1])*U(190, 320))
+        k = int(r.choice(ks)); p, _ = side(T, k, r.choice([-1, 1])*U(*GD))
         if not (130 < p[0] < W - 130 and 130 < p[1] < H - 130) or dist(p, l['ship']) < 280: no('gi1'); continue
         l2 = copy.deepcopy(l); l2['sun'] = [dict(p=rd(p), strong=True, phase=round(U(0, 4), 2))]; q, T2 = xy(l2, S)
         if not alive(q, k + 140): no('gi2'); continue
