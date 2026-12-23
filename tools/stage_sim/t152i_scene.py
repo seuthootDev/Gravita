@@ -4,6 +4,7 @@ import json, math, os, sys, numpy as np, t152i_g as g
 o, l, S_ = json.load(open(os.environ.get('C139', 't152i_c4.json')))[0]; R = json.load(open('t152i_room.json'))[0]; cf = R['cfg']; wr = json.load(open('t152i_wr.json')); WI = wr['0'][0][1]; RF = wr['1'][1][1]
 SOL = [50, 45, 46]; STAR = [42, 20, 48]; SP = (705., 330.)          # 둘째 바퀴 손 탐색(t152i_c4) (L, A, N), 본 맵 2 밀기 하나
 _, TL, TA, TN, CORE, _f, RN, _b = R['b']; RA = 12                   # 본 맵 1 (L, A, N) → 코어 frame → 방 밀기 코어 + 12부터 RN (t152i_join)
+TN, CORE, RN = 48, 284, 12  # 마감 바퀴: R['b'] N 43(코어 301)은 곁가지 바늘(엔진 robust N0 2f) → 본 가지 N 44~53 가운데(_t152i_tn.py, 방 길이 10~17)
 NEB = dict(p=(1400.0, 470.0), r=80.0, travel=(0.0, 90.0), phase=0.0)  # 암흑 성운(보기만, 시뮬 결과 없음): 오른쪽 아래 빈 하늘(모든 물체·기본·테서랙트 길에서 260px 넘게)을 오르내림
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n = s; return f"PackedInt32Array({L+a}, {L+a+n})"

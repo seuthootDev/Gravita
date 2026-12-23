@@ -36,7 +36,7 @@ solution_thrust = PackedInt32Array(95, 141)
 launch_frame = 50
 star_solution_thrust = PackedInt32Array(62, 110)
 star_launch_frame = 42
-tess_solution = {"launch_frame": 87, "thrust": [129, 172, 313, 324]}
+tess_solution = {"launch_frame": 87, "thrust": [129, 177, 296, 308]}
 tess_fuel_seconds = 1.09
 tess_answer = 2
 
