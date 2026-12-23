@@ -29,7 +29,7 @@ else:  # 별 자리 + 별 해법
         for py in np.arange(50, 700, 10.):
             if min(math.dist((px, py), p) for p in ob) < float(os.environ.get('OD', 72)) or math.dist((px, py), l['sun'][0]['p']) < 170 or np.hypot(T[:, 0]-px, T[:, 1]-py).min() < float(os.environ.get('BD', 40)): continue
             s = float((np.nanmin(np.hypot(x - px, y - py), 0) < g.F.M.STAR_R).mean())
-            if .15 <= s <= .35: C.append((px, py, s))
+            if float(os.environ.get('SMIN', .15)) <= s <= float(os.environ.get('SMAX', .35)): C.append((px, py, s))
     print('spots', len(C)); out = []; r = np.random.default_rng(0)
     for i in r.permutation(len(C)):
         if time.time() - t0 > secs: break

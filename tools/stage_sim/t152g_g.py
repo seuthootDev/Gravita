@@ -71,6 +71,20 @@ def st_hu(r, c):  # 원본 설치탄 → 허리케인: 밀기 2 뒤 길 위, 지
     U = r.uniform; l, S, a2 = c['l'], c['S'], c['a2']; q, T = xy(l, S); ks = [k for k in range(a2 + 10, min(len(T) - 2, a2 + S[4] + 140)) if inb(T[k], 90)]
     if not ks: return no('hu0')
     k = int(r.choice(ks)); rr = int(U(36, 50)); R = rr*M.HB + M.HULL_R; cc = T[k, :2] + U(-.4, .4)*R*u(math.degrees(math.atan2(T[k, 3], T[k, 2])) + 90)
+    if os.environ.get('HG'):  # 3번째 바퀴: 밀기 2의 문(공간) — 밀기 2 없는 길(T0) 위에 깔린 허리케인, 밀기 2 길(T)은 비껴감
+        S0 = S[:4] + [0]; T0 = xy(l, S0)[1]; kk = [k_ for k_ in range(a2 + S[4] + 5, min(len(T0) - 2, a2 + S[4] + 150)) if inb(T0[k_], 90)
+                                                  and np.hypot(*(T[:, :2] - T0[k_, :2]).T).min() > R + float(os.environ.get('HGM', 18))]
+        if not kk: return no('hg0')
+        k = int(r.choice(kk)); cc = T0[k, :2]
+        if dist(cc, l['sun'][0]['p']) < 200 or dist(cc, l['ship']) < 150: return no('hg4')
+        tu = dep_turret(r, cc, dict(kind='storm', r=rr))
+        if not inb(tu['p'], 25) or dist(tu['p'], l['sun'][0]['p']) < 150 or dist(tu['p'], l['turret'][WD]['p']) < 80: return no('hu2')
+        jj = inside(T0, dep_c(tu), R)
+        if not len(jj): return no('hg1')
+        set_on(tu, S[0], max(0, int(jj[0]) - int(U(80, 160)))); l['turret'].append(tu); q, T2 = xy(l, S)
+        if not alive(q, k + 80): return no('hu4')
+        if alive(xy(l, S0)[0], int(jj[-1]) + 3) or not alive(xy(g.rm(l, ('turret', HU)), S0)[0], int(jj[-1]) + 3): return no('hg3')
+        kt = int(np.argmin(np.hypot(*(T[:, :2] - cc).T))); c['kh'] = kt; c['hc'] = dep_c(tu); return c
     if dist(cc, l['sun'][0]['p']) < 200 or dist(cc, l['ship']) < 150: return no('hu1')
     tu = dep_turret(r, cc, dict(kind='storm', r=rr))
     if not inb(tu['p'], 25) or dist(tu['p'], l['sun'][0]['p']) < 150 or dist(tu['p'], l['turret'][WD]['p']) < 80: return no('hu2')
@@ -95,7 +109,7 @@ def st_s(r, c):  # 행성 S + 중력건(×1.5, 240)
     return None
 def st_G(r, c):  # Goal: 흔든 입력이 모이고, 밀기 하나 뺀 길·원본 띠 길·방치는 안 오는 자리
     l, S, ks = c['l'], c['S'], c['ks']; q, T = xy(l, S); e = len(T) if q['res'][0] == 0 else int(q['fr'][0])
-    js = [j for j in range(ks + 15, min(e - 2, ks + 220), 2) if inb(T[j], 60) and dist(T[j], l['planets'][0]['p']) > 90 and dist(T[j], l['sun'][0]['p']) > 230 and dist(T[j], c['hc']) > 70]
+    js = [j for j in range(ks + 15, min(e - 2, ks + 220), 2) if inb(T[j], 60) and dist(T[j], l['planets'][0]['p']) > 90 and dist(T[j], l['sun'][0]['p']) > 230 and dist(T[j], c['hc']) > 70 and dist(T[j], l['ship']) > float(os.environ.get('GMIN', 0))]
     if not js: return no('G0')
     d_ = np.arange(-9, 10, 3); P = V_([(S[0] + a, S[1] + b, S[2], S[3] - b + gg, S[4]) for a in d_ for b in d_ for gg in np.arange(-12, 13, 4)]).T
     def mind(l_, P):
@@ -106,7 +120,9 @@ def st_G(r, c):  # Goal: 흔든 입력이 모이고, 밀기 하나 뺀 길·원�
     if g0[j] < .05 or bad[j] > .08: return no('Gw')
     l['G'] = rd(T[js[j], :2]); q = go(l, [[s] for s in S])
     if q['res'][0] != 1: return no('G1')
-    if os.environ.get('NPG') and max(nopush(l)) > .02: return no('np')
+    if os.environ.get('NPG'):
+        n1, n2 = nopush(l)
+        if max(n1, n2) > .02: no('np1' if n1 > .02 else 'np'); no('np2' if n2 > .02 else 'np'); return None
     return c
 STG = [(st_wb, 8), (st_gi, 6), (st_p2, 5), (st_hu, 6), (st_s, 5), (st_G, 3)]
 DL = TDL = 1e18
