@@ -18,7 +18,7 @@ const LIST: Array[Dictionary] = [
 	{"name": "CREATURE_09", "tex": "moth", "stage": "stage112", "item": "fuel_boost"},
 	{"name": "CREATURE_10", "tex": "star", "stage": "stage121", "item": "shield"},
 	{"name": "CREATURE_11", "tex": "spiky", "stage": "stage128", "item": "fuel_boost"},
-	{"name": "CREATURE_12", "tex": "longneck", "stage": "", "item": "shield"},
+	{"name": "CREATURE_12", "tex": "longneck", "stage": "stage138", "item": "shield"},
 ]
 
 

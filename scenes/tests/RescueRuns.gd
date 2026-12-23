@@ -14,4 +14,5 @@ const RUNS := {
 	"stage112": {"launch": 48, "thrust": [130, 146, 206, 216]},
 	"stage121": {"launch": 170, "thrust": [196, 220, 390, 420]},
 	"stage128": {"launch": 112, "thrust": [216, 250, 264, 299]},
+	"stage138": {"launch": 1692, "thrust": [1733, 1756, 1801, 1826]},
 }

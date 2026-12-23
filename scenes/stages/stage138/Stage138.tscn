@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnetar.tscn" id="mgt"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_MagnetarFlare.tscn" id="mgf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Ally_Tanker.tscn" id="tanker"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/EinsteinRing.tscn" id="ring"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GravLens.tscn" id="lens"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Rescue_Capsule.tscn" id="cap"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage138" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage138"
+display_name = "S138_NAME"
+fuel_seconds = 0.52
+world_bounds = Rect2(0, 0, 1600, 756)
+max_speed = 451.0
+solution_thrust = PackedInt32Array(213, 231, 283, 323)
+launch_frame = 200
+star_solution_thrust = PackedInt32Array(206, 224, 290, 330)
+star_launch_frame = 200
+item_solution_thrust = PackedInt32Array(979, 1000, 1216, 1244)
+item_launch_frame = 872
+item_solution_items = {
+"PlanetM": "gravity_down"
+}
+
+[node name="Magnetar" parent="." instance=ExtResource("mgt")]
+position = Vector2(423.6, 313.0)
+size_class = 0
+spin = 1
+sgr_phase = 43.937667
+
+[node name="GravityViz" type="Node2D" parent="Magnetar"]
+script = ExtResource("4")
+
+[node name="PlanetM" parent="." instance=ExtResource("rock")]
+position = Vector2(728.2, 238.4)
+size_class = 1
+
+[node name="GravityViz" type="Node2D" parent="PlanetM"]
+script = ExtResource("4")
+
+[node name="FlareMagnetar" parent="." instance=ExtResource("mgf")]
+position = Vector2(274.3, 500.2)
+size_class = 0
+spin = -1
+sgr_phase = 31.609667
+
+[node name="GravityViz" type="Node2D" parent="FlareMagnetar"]
+script = ExtResource("4")
+
+[node name="Tanker" parent="." instance=ExtResource("tanker")]
+position = Vector2(567.4, 378.1)
+aim_deg = 241.8
+reach = 278.0
+period_frames = 300
+phase_seconds = 32.138667
+
+[node name="Unstable" parent="." instance=ExtResource("4w")]
+position = Vector2(1309.6, 652.5)
+partner_path = NodePath("../UnstableExitA")
+arrival_offset = Vector2(29.3, 32.4)
+unstable = true
+partner_b_path = NodePath("../UnstableExitB")
+arrival_offset_b = Vector2(29.3, 32.4)
+swap_phase = 71
+
+[node name="UnstableExitA" parent="." instance=ExtResource("4w")]
+position = Vector2(183.7, 314.5)
+portal_tint = Color(0.36, 0.92, 0.95, 1)
+exit_only = true
+beat_source = NodePath("../Unstable")
+
+[node name="UnstableExitB" parent="." instance=ExtResource("4w")]
+position = Vector2(1198.4, 380.9)
+portal_tint = Color(3.2, 0.5, 0.86, 1)
+exit_only = true
+beat_source = NodePath("../Unstable")
+beat_slot = 1
+
+[node name="Ring" parent="." instance=ExtResource("ring")]
+position = Vector2(250.0, 140.0)
+radii = Vector2(140.0, 140.0)
+shift = Vector2(0.0, -56.0)
+
+[node name="Lens" parent="." instance=ExtResource("lens")]
+position = Vector2(1160.0, 480.0)
+rotation = 0.76
+radii = Vector2(64.0, 44.0)
+shift = Vector2(-16.0, -18.0)
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(86.1, 287.2)
+initial_velocity = Vector2(230.5, -103.2)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1198.4, 102.4)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1036.0, 252.0)
+
+[node name="Capsule" parent="." instance=ExtResource("cap")]
+position = Vector2(817.3, 734.6)
+drift_deg = -133.0
+drift_len = 547.8
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
