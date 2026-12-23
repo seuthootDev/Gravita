@@ -19,8 +19,8 @@ while time.time() - t0 < float(sys.argv[4]):
     for _ in range(r.integers(1, 3)):
         k = int(r.integers(0, 9))
         if k < 2:
-            t = l2['turret'][2 + k]; t['p'] = g.rd(np.array(t['p']) + N(0, 8*sc, 2)); t['aim'] = round(t['aim'] + N(0, 3*sc), 2); t['reach'] = round(t['reach'] + N(0, 10*sc), 1)
-        elif k < 4: t = l2['turret'][k]; t['phase'] = round((t['phase'] + N(0, .06*sc)) % 4, 4)
+            t = l2['turret'][2 + k % (len(l2['turret']) - 2)]; t['p'] = g.rd(np.array(t['p']) + N(0, 8*sc, 2)); t['aim'] = round(t['aim'] + N(0, 3*sc), 2); t['reach'] = round(t['reach'] + N(0, 10*sc), 1)
+        elif k < 4: t = l2['turret'][min(k, len(l2['turret']) - 1)]; t['phase'] = round((t['phase'] + N(0, .06*sc)) % 4, 4)
         elif k == 4: l2['G'] = g.rd(np.array(l2['G']) + N(0, 10*sc, 2))
         elif k == 5: l2['tf'] = round(float(l2['tf'] + N(0, .03*sc)), 2)
         elif k == 6: l2['O_'] = g.rd(np.array(l2['O_']) + N(0, 10*sc, 2))
