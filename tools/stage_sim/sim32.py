@@ -562,7 +562,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         ux = np.cos(r['ang'])*r['len']/2; uy = np.sin(r['ang'])*r['len']/2
         rows.append((r['p'][0]-ux, r['p'][1]-uy, r['p'][0]+ux, r['p'][1]+uy))
     RFf = _arr(rows, 4)
-    CH = lay.get('charger', []) if charger_on else []
+    CH = lay.get('charger', []) if (charger_on and not TS) else []  # INBOX 2026-12-23 23:55: 테서랙트 칸 본 맵 1·방 정거장 = 윤곽만, 급유 없음(본 맵 2는 tess 없이 돌림)
     CHf = _arr([(c[0], c[1]) for c in CH], 2)
     RL = [rail_poly(r['pts']) for r in lay.get('rail', [])] if rail_on else []
     roff = np.zeros(len(RL)+1, np.int64); pts = []; cums = []; info = []
@@ -656,7 +656,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         sp_ = [np.where(o[:, None] > 0, np.array(c_, np.float64)[None, :], far) for c_, _, o in dS]
         stp = np.concatenate([stp.reshape(-1, nf, 2)] + [q[None] for q in sp_]); ST_r = np.concatenate([ST_r, [r2 for _, r2, _ in dS]])
         STdep = np.concatenate([STdep, np.ones(len(dS), np.bool_)])
-    RS = lay.get('rescue', [])
+    RS = [] if TS else lay.get('rescue', [])  # INBOX 2026-12-23 23:55: 테서랙트 칸 본 맵 1·방 구조 캡슐 = 윤곽만, 잡을 수 없음(본 맵 2 frame 0부터 표류)
     rcp = np.zeros((len(RS), nf, 2)); ralive = np.zeros((len(RS), nf), np.bool_)
     for i, r in enumerate(RS):
         a_ = np.radians(r.get('ang', 90.0)); sp = float(r.get('speed', RESCUE_SPEED))
