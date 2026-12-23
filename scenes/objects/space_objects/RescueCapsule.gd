@@ -7,7 +7,7 @@ extends Node2D
 ## 끄는 동안은 follow(ship)로 우주선 뒤 RESCUE_TOW에 매달린다(보이기만). 시뮬 tools/stage_sim/sim30.py와 같은 식.
 ## 창 안 생명체(Body/Creature) = 구조 도감 표(core/Rescues.gd)에서 이 스테이지의 줄 — 표에 없는 씬(테스트)은 첫 줄.
 ## 그림: 몸체 SVG(자식 Body) + _draw(표류 길 점선·끝 ×, "!" 말풍선, 끄는 줄). 충돌·중력·아이템 없음.
-## 테서랙트 칸(사람 2026-12-23, Stage 83·88): 별처럼 본 맵 1·방에서는 시작 자리에 주황 점선 윤곽만(잡을 수 없음),
+## 테서랙트 칸(사람 2026-12-23, Stage 83·88): 별처럼 본 맵 1·방에서는 시작 자리에 주황 점선 윤곽 + 캡슐·"!" 표식만(잡을 수 없음),
 ## 본 맵 2로 넘어가면 "테서랙트가 만든 캡슐"(주황 + 빛 줄 격자 테)이 커지며 나타나 표류를 시작한다(본 맵 2 frame 0부터).
 ## 전에는 본 맵 1에서 끌고 들어가도 본 맵 2에서 풀려 다시 나타났다.
 
@@ -175,6 +175,14 @@ func _draw() -> void:
 		for i in n:
 			if i % 2 == 0:
 				draw_arc(Vector2.ZERO, 14.0, TAU * i / n, TAU * (i + 1) / n, 4, C_TESS, 2.0, true)
+		# 표식(사람 2026-12-23): 캡슐 창(안쪽 원) + 위 손잡이 + 오른쪽 위 "!" 말풍선 윤곽 — 진짜 캡슐 그림과 같은 자리.
+		draw_arc(Vector2.ZERO, 6.5, 0.0, TAU, 20, C_TESS, 1.5, true)
+		draw_line(Vector2(0, -14), Vector2(0, -18), C_TESS, 2.0, true)
+		var bc := Vector2(17, -24)
+		draw_arc(bc, 9.0, 0.0, TAU, 24, C_TESS, 1.5, true)
+		draw_polyline(PackedVector2Array([bc + Vector2(-4, 8), bc + Vector2(-9, 14), bc + Vector2(-1, 8.6)]), C_TESS, 1.5, true)
+		draw_line(bc + Vector2(0, -5), bc + Vector2(0, 1.5), C_TESS, 2.5, true)
+		draw_circle(bc + Vector2(0, 4.8), 1.5, C_TESS)
 		return
 	var d := dir()
 	if towed:
