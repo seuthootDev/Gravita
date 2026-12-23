@@ -28,11 +28,11 @@ display_name = "S140_NAME"
 fuel_seconds = 0.61
 world_bounds = Rect2(0, 0, 2400, 756)
 max_speed = 386.0
-solution_thrust = PackedInt32Array(17, 54, 654, 654)
+solution_thrust = PackedInt32Array(17, 54)
 launch_frame = 8
-star_solution_thrust = PackedInt32Array(145, 179, 779, 779)
+star_solution_thrust = PackedInt32Array(145, 179)
 star_launch_frame = 140
-item_solution_thrust = PackedInt32Array(143, 173, 773, 773)
+item_solution_thrust = PackedInt32Array(143, 173)
 item_launch_frame = 120
 item_solution_items = {
 "RapidLaser": "ability_off"
@@ -108,17 +108,17 @@ shift = Vector2(0.0, -48.0)
 
 [node name="FinRing1" parent="." instance=ExtResource("ring")]
 position = Vector2(1639.6, 622.9)
-radii = Vector2(265.0, 265.0)
+radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -60.0)
 
 [node name="FinRing2" parent="." instance=ExtResource("ring")]
 position = Vector2(1854.4, 132.1)
-radii = Vector2(265.0, 265.0)
+radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -60.0)
 
 [node name="FinRing3" parent="." instance=ExtResource("ring")]
 position = Vector2(2266.9, 503.1)
-radii = Vector2(265.0, 265.0)
+radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -60.0)
 
 [node name="WormIn" parent="." instance=ExtResource("4w")]

@@ -3,11 +3,11 @@
 import os, sys, json, math, numpy as np, sim42, t152j_lay as Y, t152j_g as f
 l0, S, R = Y.load(); l = Y.full(l0, R)
 SOL = json.loads(os.environ.get('SOL', '[8, 9, 37, 600, 0]')); STAR = json.loads(os.environ.get('STAR', '[140, 5, 34, 600, 0]')); SP = tuple(json.loads(os.environ.get('SP', '[850.0, 474.0]')))
-ITEM = json.loads(os.environ.get('ITEM', '[120, 23, 30, 600, 0]')); RR = float(os.environ.get('RR', 265)); PR = float(os.environ.get('PR', 120))
+ITEM = json.loads(os.environ.get('ITEM', '[120, 23, 30, 600, 0]')); RR = float(os.environ.get('RR', 120)); PR = float(os.environ.get('PR', 120))
 def ab(s): L, a, n, gp, m = s; return L, [L+a, L+a+n, L+a+n+gp, L+a+n+gp+m]
 def one(m, s, **kw): L, t = ab(s); q = sim42.run(dict(m, star=SP), [t[0]], [t[1]], A2=[t[2]], B2=[t[3]], L=L, maxf=L + 1500, **kw); return int(q['res'][0]), int(q['fr'][0]), round(float(1 - q['used'][0]), 2), bool(q['got'][0])
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
-def thr(s): return "PackedInt32Array(" + ", ".join(map(str, ab(s)[1])) + ")"
+def thr(s): return "PackedInt32Array(" + ", ".join(map(str, ab(s)[1][:2 if s[4] == 0 else 4])) + ")"  # 밀기 하나 = 두 값
 def nd(n, res, pos, parent='.', **kw): return f'[node name="{n}" parent="{parent}" instance=ExtResource("{res}")]\nposition = {v(pos)}\n' + ''.join(f'{k} = {x}\n' for k, x in kw.items()) + '\n'
 def rel(t): a = math.radians(t['aim']); return (math.cos(a)*t['reach'], math.sin(a)*t['reach'])
 la, bu, wd, gn = l['turret']; P = l['planets']; W = l['worm']; NP = lambda n: f'NodePath("../{n}")'; Z = 'Vector2(0, 0)'
