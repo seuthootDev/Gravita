@@ -107,7 +107,7 @@ def st_L(r, c):  # 행성 L + 역중력건(강화, 240 중 180 뒤집힘): 원�
         c['l'] = l2; c['kL'] = k; return c
     return None
 def st_G(r, c):  # 웜홀 입구 = 임시 Goal: L 뒤 길 위, 도착 속력 >= VG, 밀기 하나 빼면 안 옴
-    l, S = c['l'], c['S']; q, T = xy(l, S); kL = max(c['kL'], c['kw'], c['a2'] + S[4]) if OL or LW else c['kL']; e = len(T) if q['res'][0] == 0 else int(q['fr'][0])
+    l, S = c['l'], c['S']; q, T = xy(l, S); kL = (max(c['kL'], c['kw']) if B1 else max(c['kL'], c['kw'], c['a2'] + S[4])) if OL or LW else c['kL']; e = len(T) if q['res'][0] == 0 else int(q['fr'][0])
     js = [j for j in range(kL + 20, min(e - 2, kL + 180), 2) if inb(T[j], 70) and T[j, 0] > 800 and np.hypot(*T[j, 2:]) >= VG and dist(T[j], l['planets'][LP]['p']) > 150]
     if not js: return no('G0')
     d_ = np.arange(-9, 10, 3); P = V_([(S[0] + a, S[1] + b, S[2], S[3] - b + gg, S[4]) for a in d_ for b in d_ for gg in np.arange(-12, 13, 4)]).T; P[0] %= PER
@@ -115,7 +115,7 @@ def st_G(r, c):  # 웜홀 입구 = 임시 Goal: L 뒤 길 위, 도착 속력 >= 
         qq = go(l_, list(P), trace=True); x = V_([t_[0] for t_ in qq['tr']]); y = V_([t_[1] for t_ in qq['tr']]); fr = np.arange(len(x))[:, None]; x = np.where(fr < np.where(qq['res'] > 0, qq['fr'], 9999)[None], x, 1e9)
         return V_([(np.hypot(x - T[j, 0], y - T[j, 1]).min(0) < 26).mean() for j in js])
     P0 = P.copy(); P0[4] = 0; P1 = P.copy(); P1[2] = 0; Pi = P.copy(); Pi[2] = 0; Pi[4] = 0; Pi[0] = (np.arange(Pi.shape[1])*3) % PER
-    g0 = mind(l, P); bad = np.max(([] if LW else [mind(l, P0)]) + [mind(l, P1), mind(l, Pi), mind(g.off(l, ('turret', GN)), P)], 0); v = g0 - 3*bad; o = np.argsort(-v)
+    g0 = mind(l, P); bad = np.max(([] if LW or B1 else [mind(l, P0)]) + [mind(l, P1), mind(l, Pi), mind(g.off(l, ('turret', GN)), P)], 0); v = g0 - 3*bad; o = np.argsort(-v)
     if g0[o[0]] < .05: return no('Gw0')
     if bad[o[0]] > .08: return no('Gwb' + str(int(np.argmax([mind(l, P0)[o[0]], mind(l, P1)[o[0]], mind(l, Pi)[o[0]], mind(g.off(l, ('turret', GN)), P)[o[0]]]))))
     for j in [js[i] for i in o[:4] if bad[i] <= .08]:
@@ -123,15 +123,15 @@ def st_G(r, c):  # 웜홀 입구 = 임시 Goal: L 뒤 길 위, 도착 속력 >= 
         if go(l, [[x] for x in S])['res'][0] != 1: no('G1'); continue
         S1 = list(S); S1[2] = 0; S1[3] += S[2]; S2 = list(S); S2[4] = 0
         if wv(l, S1): no('Gp1'); continue
-        if wv(l, S2): no('Gp2'); continue
-        if LW and not wv(l, S): no('Gv'); continue
+        if not B1 and wv(l, S2): no('Gp2'); continue
+        if (LW or B1) and not wv(l, S): no('Gv'); continue
         if go(g.off(l, ('turret', GN)), [[x] for x in S])['res'][0] == 1: no('Ggn'); continue
-        if one(l, S) > float(os.environ.get('ONE', .2)): no('Gone'); continue
-        if LW:  # 넓은 표본(작게): 밀기 하나 빼기·방치 승리
+        if not B1 and one(l, S) > float(os.environ.get('ONE', .2)): no('Gone'); continue
+        if LW or B1:  # 넓은 표본(작게): 밀기 하나 빼기·방치 승리
             X = X_(l, 150); w = Wn(l, X)[0]; n = max(1, int(w.sum()))
             if Wn(l, [np.arange(PER)] + [np.zeros(1, int)]*4)[0].any(): no('Gidl'); continue
             if Wn(l, g.z(X, 2))[0].sum()/n > .15: no('Gnp1'); continue
-            if Wn(l, g.z(X, 4))[0].sum()/n > .15: no('Gnp2'); continue
+            if not B1 and Wn(l, g.z(X, 4))[0].sum()/n > .15: no('Gnp2'); continue
         return c
     return None
 def one(l, S, m=240, seed=4):  # 밀기 하나(아무 때·아무 길이)로 이기는 수 ÷ 밀기 둘(기본 근처)로 이기는 수
@@ -143,20 +143,22 @@ def one(l, S, m=240, seed=4):  # 밀기 하나(아무 때·아무 길이)로 이
     w1 = nw([Ls, rr.integers(0, 220, m), rr.integers(1, T + 1, m), np.zeros(m, int), np.zeros(m, int)])
     w2 = nw([Ls, rr.integers(max(0, S[1] - 30), S[1] + 30, m), rr.integers(1, T + 1, m), rr.integers(max(0, S[3] - 40), S[3] + 40, m), rr.integers(1, T + 1, m)])
     return w1/max(1, w2)
-OL = os.environ.get('ORD') == 'L'  # 셋째 바퀴 (가): 행성 L을 밀기 2 앞으로
+B1 = os.environ.get('ORD') == 'B'  # 넷째 바퀴 (B) INBOX 03:35: 밀기 하나 판 — 링 = 밀기 1 시작 자리(확산 뒤), 승리 = Goal + 도착 >= VG
+OL = os.environ.get('ORD') == 'L' or B1  # 셋째 바퀴 (가): 행성 L을 밀기 2 앞으로
 LW = os.environ.get('ORD') == 'LW'  # 셋째 바퀴 (다): L → 맞바람 띠 → 띠 안 밀기 2, vmax ≈ VG라 밀기 1로 속력을 쌓아 둘 수 없음, 승리 = Goal + 도착 속력 >= VG
 def vk(l, S, k):  # 기본 길 k 프레임 속력
     T = xy(l, S)[1]; k = min(k, len(T) - 1); return float(np.hypot(*T[k, 2:]))
 def wv(l, S):  # 한 입력: Goal + 도착 속력 >= VG
-    q, T = xy(l, S); return q['res'][0] == 1 and float(np.hypot(*T[-1, 2:])) >= VG - (0 if LW else 1e9)
+    q, T = xy(l, S); return q['res'][0] == 1 and float(np.hypot(*T[-1, 2:])) >= VG - (0 if LW or B1 else 1e9)
 def spd(l, P, w):  # 이긴 입력만 trace로 다시 → Goal 도착 속력
     i = np.where(w)[0]; v = np.zeros(len(w))
     for c0 in range(0, len(i), 4000):
         j = i[c0:c0 + 4000]; q = go(l, [np.asarray(p)[j] for p in P], trace=True); x = np.array([t[2] for t in q['tr']]); y = np.array([t[3] for t in q['tr']])
         f = np.clip(q['fr'], 1, len(x)) - 1; n = np.arange(len(j)); v[j] = np.hypot(x[f, n], y[f, n])
     return v
-STG = [(st_la, 6), (st_bu, 4)] + ([(st_L, 6), (st_wb, 8), (st_p2, 4)] if LW else [(st_wb, 8)] + ([(st_L, 6), (st_p2, 4)] if OL else [(st_p2, 4), (st_L, 6)])) + [(st_G, 3)]
+STG = [(st_la, 6), (st_bu, 4), (st_wb, 8), (st_L, 6), (st_G, 3)] if B1 else [(st_la, 6), (st_bu, 4)] + ([(st_L, 6), (st_wb, 8), (st_p2, 4)] if LW else [(st_wb, 8)] + ([(st_L, 6), (st_p2, 4)] if OL else [(st_p2, 4), (st_L, 6)])) + [(st_G, 3)]
 DL = TDL = 1e18
+FULL = bool(os.environ.get('FULL')); FR = json.load(open('t152j_fin_c.json'))[0] if FULL else None
 def gen(r, c=None, i=0):
     global TDL
     if c is None: c = st0(r, None); TDL = time.time() + 30
@@ -169,10 +171,12 @@ def gen(r, c=None, i=0):
             y = gen(r, x, i + 1)
             if y: return y
 def X_(l, m=int(os.environ.get("XM", 700)), seed=11):
-    rr = np.random.default_rng(seed); T = tk(l); I = lambda a, b: rr.integers(a, b, m); return [np.arange(0, PER, 4), I(0, 150), I(1, T + 1), I(0, 300), I(1, T + 1)]
+    rr = np.random.default_rng(seed); T = tk(l); I = lambda a, b: rr.integers(a, b, m); return [np.arange(0, PER, 4), I(0, 150), I(1, T + 1), np.full(m, 600), np.zeros(m, int)] if B1 else [np.arange(0, PER, 4), I(0, 150), I(1, T + 1), I(0, 300), I(1, T + 1)]
 def Wn(l, X):
+    if FULL and 'worm' not in l:  # 넷째 바퀴: 전체 배치(퍼즐 + 웜홀 + 피날레)로 잼, 속력 거름 없음(피날레가 가름)
+        import t152j_lay as Y; P = g.fl_(X); q = Y.go(Y.full(l, FR), P, 1500); return (q['res'] == 1).reshape(len(X[0]), -1), q
     P = g.fl_(X); q = go(l, P); w = q['res'] == 1
-    if LW: w &= spd(l, P, w) >= VG
+    if LW or B1: w &= spd(l, P, w) >= VG
     return w.reshape(len(X[0]), -1), q
 def orig(l, j): l = copy.deepcopy(l); l['turret'][j].pop('strong', None); return l
 def ch(l2, X, w, n): v = Wn(l2, X)[0]; return float(((w & ~v).sum() + (v & ~w).sum())/n), float(v.any(1).mean())
@@ -181,13 +185,13 @@ def ev(l, full_=False):
     X = X_(l); w, q = Wn(l, X); n = int(w.sum())
     if n < 10: return -1, dict(n=n)
     Lw = float(w.any(1).mean()); kk = X[2] <= tk(l) - 4
-    np1 = float(Wn(l, g.z(X, 2))[0].sum()/n); np2 = float((Wn(l, g.z(X, 4))[0] & kk[None]).sum()/max(1, (w & kk[None]).sum()))
+    np1 = float(Wn(l, g.z(X, 2))[0].sum()/n); np2 = 0. if B1 else float((Wn(l, g.z(X, 4))[0] & kk[None]).sum()/max(1, (w & kk[None]).sum()))
     la, laL = ch(g.off(l, ('turret', LS)), X, w, n); bu, buL = ch(g.off(l, ('turret', BU)), X, w, n); og, _ = ch(orig(l, BU), X, w, n); ow, _ = ch(orig(l, WD), X, w, n)
     gn, _ = ch(g.off(l, ('turret', GN)), X, w, n); wd, _ = ch(g.rm(l, ('turret', WD)), X, w, n)
-    E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-10*max(0, Lw - .27))*E(-4*max(0, np1 - .03))*E(-float(os.environ.get("NP2W", 6))*max(0, np2 - .03)) \
+    E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-float(os.environ.get('LWK', 10))*max(0, Lw - float(os.environ.get('LWH', .27))))*E(-4*max(0, np1 - .03))*E(-float(os.environ.get("NP2W", 6))*max(0, np2 - .03)) \
         *E(-3*max(0, .3 - og))*E(-3*max(0, .3 - ow))*E(-3*max(0, .3 - la))*E(-3*max(0, .3 - gn))*E(-2*max(0, .3 - wd))*E(-2*max(0, 1.2 - max(laL, buL)/Lw))*min(1, n/150)**.3
     idl = g.idle(l, 3); s *= E(-.5*idl)
-    V = g.wins(X, w); V = V[np.random.default_rng(5).permutation(len(V))[:30]]; B = [g.bands(l, v.tolist()) for v in V]; bb = max((min(b), b) for b in B)
+    V = g.wins(X, w); V = V[np.random.default_rng(5).permutation(len(V))[:30]]; B = [g.bands(l, v.tolist()) for v in V]; bb = max((min(b[:3] if B1 else b), b) for b in B)
     s *= .1 + .9*min(1, max(0, (bb[0] - 2)/6))**1.5; sol = V[B.index(bb[1])].tolist(); v_ = vG(l, sol); s *= .2 + .8*min(1, max(0, (v_ - VG + 20)/20))
     return s, dict(bd=bb[1], sol=sol, vG=round(v_), idl=idl, n=n, Lw=round(Lw, 3), np1=round(np1, 2), np2=round(np2, 2), la=round(la, 2), laL=round(laL/Lw, 2), bu=round(bu, 2), buL=round(buL/Lw, 2),
                    og=round(og, 2), ow=round(ow, 2), gn=round(gn, 2), wd=round(wd, 2))
