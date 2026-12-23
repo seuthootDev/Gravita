@@ -1,5 +1,6 @@
 # T152h Stage 138 "둘 중 하나는 가짜": 출발(원본 마그네타 링이 출발 직선을 쓸음) → 밀기 1 → 급유선 캡슐 → 행성 M → 링 안 밀기 2
 #  → 거대 플레어 마그네타가 꺾음 → 불안정 웜홀 입구(출구 A/B) → A 뒤 Goal. 아인슈타인 링·중력 렌즈는 보기만(씬에서 놓음).
+# NTKW=0 (INBOX 2026-12-23 20:05 (A)): 넓은 표본 ntk 벌점 끔, 대신 band 최고 해법이 급유선 없이 이기면(nd2) ×0.05.
 # planets = [마그네타, M, 거대 플레어], turret = [급유선], worm = [입구, A, B]. S = [L, a1, N1, g, N2].
 # python t152h_g.py gen <seed> <secs> | opt <seed> <secs> <in.json..>  → t152h_p_<seed>.json / t152h_o<seed>.json
 import sys, os, json, time, math, copy, numpy as np, t152c_g as g, t152h_fast as F
@@ -181,13 +182,14 @@ def ev(l, full_=False):
     ntk = float(Wn(g.rm(l, ('turret', 0)), X)[0].sum()/n); nw = float(Wn(nowm(l), X)[0].sum()/n)
     fo, foL = ch(g.off(l, ('planets', FL)), X, w, n); og, _ = ch(orig(l), X, w, n); m0, _ = ch(g.off(l, ('planets', MG0)), X, w, n)
     pm, _ = ch(g.rm(l, ('planets', PM)), X, w, n); wf, wfL = ch(wfix(l), X, w, n); pmw, pmwL = ch(g.off(l, ('planets', PM), 'gravity_down'), X, w, n)
-    E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-10*max(0, Lw - .27))*E(-4*max(0, np1 - .05))*E(-6*max(0, np2 - .05))*E(-6*max(0, ntk - .03))*E(-6*max(0, nw - .03)) \
+    E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-10*max(0, Lw - .27))*E(-4*max(0, np1 - .05))*E(-6*max(0, np2 - .05))*E(-float(os.environ.get('NTKW', 6))*max(0, ntk - .03))*E(-6*max(0, nw - .03)) \
         *E(-3*max(0, .3 - og))*E(-3*max(0, .3 - fo))*E(-2*max(0, .2 - m0))*E(-1*max(0, .3 - pm))*E(-3*max(0, .2 - wf)) \
         *E(-2*max(0, 1.25 - max(foL, pmwL)/Lw))*min(1, n/150)**.3
     idl = g.idle(l, 6); s *= E(-.5*idl)
     V = g.wins(X, w); V = V[np.random.default_rng(5).permutation(len(V))[:30]]; B = [g.bands(l, v.tolist()) for v in V]; bb = max((min(b[:4] + [b[4] + 4]), b) for b in B)
     s *= .1 + .9*min(1, max(0, (bb[0] - 2)/6))**1.5
-    return s, dict(bd=bb[1], sol=V[B.index(bb[1])].tolist() if full_ else None, idl=idl, n=n, Lw=round(Lw, 3), np1=round(np1, 2), np2=round(np2, 2), ntk=round(ntk, 2), nw=round(nw, 2),
+    sv = V[B.index(bb[1])].tolist(); nd2 = int(go(g.rm(l, ('turret', 0)), [[x_] for x_ in sv])['res'][0] == 1); s *= .05 if nd2 and os.environ.get('NTKW', '6') == '0' else 1  # INBOX 20:05 (A): 기본 해법은 캡슐 없이 져야
+    return s, dict(bd=bb[1], nd2=nd2, sol=sv if full_ else None, idl=idl, n=n, Lw=round(Lw, 3), np1=round(np1, 2), np2=round(np2, 2), ntk=round(ntk, 2), nw=round(nw, 2),
                    fo=round(fo, 2), foL=round(foL/Lw, 2), og=round(og, 2), m0=round(m0, 2), pm=round(pm, 2), wf=round(wf, 2), wfL=round(wfL/Lw, 2), pmwL=round(pmwL/Lw, 2))
 def ok(l):
     P = [q['p'] for q in l['planets']]; T = [t['p'] for t in l['turret']]; Wp = [w['p'] for w in l['worm']]; G = l.get('G')
