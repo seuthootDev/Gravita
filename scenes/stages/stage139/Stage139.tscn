@@ -34,8 +34,8 @@ world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 479.0
 solution_thrust = PackedInt32Array(95, 141)
 launch_frame = 50
-star_solution_thrust = PackedInt32Array(54, 102)
-star_launch_frame = 30
+star_solution_thrust = PackedInt32Array(62, 110)
+star_launch_frame = 42
 tess_solution = {"launch_frame": 87, "thrust": [129, 172, 313, 324]}
 tess_fuel_seconds = 1.09
 tess_answer = 2
@@ -64,20 +64,20 @@ period_frames = 240
 phase_seconds = 2.7392
 
 [node name="DeployStrong" parent="." instance=ExtResource("deps")]
-position = Vector2(1258.5, 296.3)
-aim_deg = 153.57
-reach = 248.2
+position = Vector2(1447.1, 36.8)
+aim_deg = 142.1
+reach = 197.9
 period_frames = 480
-phase_seconds = 7.0833
+phase_seconds = 5.0833
 
 [node name="Payload" parent="DeployStrong" instance=ExtResource("magz")]
-position = Vector2(-222.26, 110.47)
-radius = 60.0
-steady_spin = -1
-tail_dir_deg = -35.0
+position = Vector2(-156.16, 121.57)
+radius = 52.0
+steady_spin = 1
+tail_dir_deg = -43.2
 
 [node name="DarkNebula" parent="." instance=ExtResource("neb")]
-position = Vector2(560.0, 160.0)
+position = Vector2(1400.0, 470.0)
 radius = 80.0
 travel = Vector2(0.0, 90.0)
 drift_phase = 0.0
@@ -172,7 +172,7 @@ position = Vector2(95.3, 272.9)
 initial_velocity = Vector2(230.4, 22.0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(994.3, 262.5)
+position = Vector2(1516.9, 88.1)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

@@ -176,7 +176,9 @@ def score(l, cur=0.):
     Lw = float(w.any(1).mean()); o = dict(n=m, Lw=round(Lw, 3))
     R0 = grid(l, 0)[3]; R1 = grid(l, 1)[3]; g0 = int((R0 == 1).sum()); g1 = int((R1 == 1).sum()); c1 = R1 == 17; Lc = float(c1.any(1).mean()); i2 = idle(l, 2); i1 = idle(l, 1)
     o.update(g0=g0, g1=g1, Lc=round(Lc, 3), i2=i2, i1=i1)
-    E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-20*max(0, Lw - .27))*min(1, m/200)**.3/(1 + g0/3)/(1 + g1/3)*E(-25*max(0, .15 - Lc))*E(-10*max(0, Lc - .35))/(1 + i2)/(1 + i1)
+    E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-20*max(0, Lw - .27))*min(1, m/200)**.3/(1 + g0/3)/(1 + g1/3)*E(-25*max(0, .15 - Lc))*E(-float(os.environ.get('LCK', 10))*max(0, Lc - float(os.environ.get('LCH', .35))))/(1 + i2)/(1 + i1)
+    HDT = float(os.environ.get('HDT', 0))
+    if HDT and l['storm']: hd_ = dist(l['storm'][0]['p'], dep_c(l['turret'][DP])) - l['storm'][0]['r']*M.HURR_RING - l['turret'][DP]['dep']['r']; o['gap'] = round(hd_); s *= E(-4*max(0, HDT - hd_)/100)  # 허리케인 고리와 설치 영역 틈(HDT px 목표)
     if s < cur: return dict(o, s=0)
     ch = {}
     for nm, l2 in (('la', orig(l, LA)), ('se', orig(l, SE)), ('dp', orig(l, DP)), ('hu', off(l, ('storm', 0)))):
@@ -209,7 +211,7 @@ def mut(l, r, sc):
     return l
 if __name__ == '__main__':
     md, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); r = np.random.default_rng(seed); t0 = time.time(); K = int(os.environ.get('TOP', 6)); ng = it = 0
-    KEYS = ('n', 'Lw', 'g0', 'g1', 'Lc', 'i2', 'i1', 'ch', 'band')
+    KEYS = ('gap', 'n', 'Lw', 'g0', 'g1', 'Lc', 'i2', 'i1', 'ch', 'band')
     if md == 'gen':
         C = []
         while time.time() - t0 < secs:
