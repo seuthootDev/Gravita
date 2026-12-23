@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Ln2.tscn" id="ln2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magtail.tscn" id="tail"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector_Boost.tscn" id="boost"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Burst.tscn" id="burst"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Shell.tscn" id="shell"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Comet.tscn" id="comet"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage136" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage136"
+display_name = "S136_NAME"
+fuel_seconds = 0.57
+world_bounds = Rect2(0, 0, 1600, 756)
+max_speed = 460.0
+solution_thrust = PackedInt32Array(289, 308, 332, 345)
+launch_frame = 236
+star_solution_thrust = PackedInt32Array(272, 289, 323, 357)
+star_launch_frame = 228
+item_solution_thrust = PackedInt32Array(93, 115, 138, 150)
+item_launch_frame = 36
+item_solution_items = {
+"TurretBurst": "ability_off"
+}
+
+[node name="Ln2Planet" parent="." instance=ExtResource("ln2")]
+position = Vector2(384.1, 638.5)
+size_class = 0
+
+[node name="GravityViz" type="Node2D" parent="Ln2Planet"]
+script = ExtResource("4")
+
+[node name="PlanetM" parent="." instance=ExtResource("rock")]
+position = Vector2(496.7, 419.9)
+size_class = 1
+
+[node name="GravityViz" type="Node2D" parent="PlanetM"]
+script = ExtResource("4")
+
+[node name="Magtail" parent="." instance=ExtResource("tail")]
+position = Vector2(728.3, 495.8)
+size_class = 0
+spin = -1
+tail_dir_deg = 210.3
+
+[node name="GravityViz" type="Node2D" parent="Magtail"]
+script = ExtResource("4")
+
+[node name="ReflectorBoost" parent="." instance=ExtResource("boost")]
+position = Vector2(264.3, 457.9)
+rotation = 2.9874
+length = 127.2
+
+[node name="TurretBurst" parent="." instance=ExtResource("burst")]
+position = Vector2(494.0, 678.0)
+aim_deg = 206.3
+reach = 252.0
+period_frames = 240
+phase_seconds = 3.9551
+
+[node name="TurretShell" parent="." instance=ExtResource("shell")]
+position = Vector2(503.7, 282.8)
+aim_deg = 129.63
+reach = 430.8
+period_frames = 240
+phase_seconds = 1.47
+
+[node name="Comet1" parent="." instance=ExtResource("comet")]
+position = Vector2(181.09, 928.0)
+drift_velocity = Vector2(4.002, -91.667)
+drift_period = 12.0
+drift_phase = 2.05
+
+[node name="Comet2" parent="." instance=ExtResource("comet")]
+position = Vector2(181.09, 928.0)
+drift_velocity = Vector2(4.002, -91.667)
+drift_period = 12.0
+drift_phase = 6.05
+
+[node name="Comet3" parent="." instance=ExtResource("comet")]
+position = Vector2(181.09, 928.0)
+drift_velocity = Vector2(4.002, -91.667)
+drift_period = 12.0
+drift_phase = 10.05
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(102.8, 579.6)
+initial_velocity = Vector2(250.3, -70.0)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(122.9, 241.5)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(460.0, 470.0)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
