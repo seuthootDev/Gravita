@@ -3,12 +3,18 @@ extends Node2D
 ## 충전 정거장(T23): 우주선이 지나가면(중심 거리 < CHARGER_RADIUS + 우주선 Reach) 연료를 지급량 × CHARGER_RATIO만큼
 ## 채운다(상한 지급량). 한 판에 한 번. 은하수 길을 타는 중에도 준다(T96w, 시뮬 sim27). StageBase가 출발 뒤 매 프레임 ship.sim_step 바로 다음에 ship_contact()를 부른다
 ## (Area 지연 없음, 시뮬 sim11과 같은 식). 쓰고 나면 빈 그림(charger_empty.svg)으로 바뀐다.
+## 테서랙트 칸(사람 2026-12-23, Stage 85): 본 맵 2는 본 맵 1과 독립이라 StageBase._start_main2가 used를 되돌린다.
+## 그림도 맞춘다 — 본 맵 2로 넘어가면 "테서랙트가 만든 정거장"(주황 + 빛 줄 격자 테, 별과 같은 그림)이 커지며 나타난다. 물리 그대로.
+
+const APPEAR_S := 0.4  # StarPickup.APPEAR_S와 같음
 
 @export var empty_texture: Texture2D
 
 var used := false
 @onready var _sprite: Sprite2D = get_node_or_null("Sprite2D")
 var _base_scale := Vector2.ONE
+var _full_texture: Texture2D
+var _appearing := false
 
 
 func _ready() -> void:
@@ -17,6 +23,45 @@ func _ready() -> void:
 	add_to_group("sim_mover")
 	if _sprite:
 		_base_scale = _sprite.scale
+		_full_texture = _sprite.texture
+	_hook_tesseract.call_deferred()
+
+
+## 스테이지 _ready 뒤에 본다(StarPickup과 같은 방식).
+func _hook_tesseract() -> void:
+	var stage := get_tree().get_first_node_in_group("stage")
+	if stage == null or not stage.has_method("has_tesseract") or not stage.has_tesseract():
+		return
+	if stage.tess_phase == stage.Tess.MAIN2:  # 포인트 강제로 바로 본 맵 2: 나타남 연출 없이 주황 정거장
+		_orange_look()
+		return
+	stage.tess_phase_changed.connect(_on_tess_phase)
+
+
+func _on_tess_phase(phase: int) -> void:
+	var stage := get_tree().get_first_node_in_group("stage")
+	if stage == null or phase != stage.Tess.MAIN2 or _sprite == null:
+		return
+	_sprite.texture = _full_texture
+	_appearing = true
+	_sprite.scale = Vector2.ZERO
+	_orange_look()
+
+
+## StarPickup._orange_look과 같은 그림(StageBase._orangeify의 주황 modulate + orange_veil).
+func _orange_look() -> void:
+	if _sprite == null or _sprite.has_node("OrangeVeil"):
+		return
+	modulate = Color(1.0, 0.72, 0.42)
+	var r := 20.0
+	if _sprite.texture:
+		r = maxf(_sprite.texture.get_width() * _base_scale.x, _sprite.texture.get_height() * _base_scale.y) * 0.5
+	var veil := Sprite2D.new()
+	veil.name = "OrangeVeil"
+	veil.texture = preload("res://assets/svg/effects/orange_veil.svg")
+	veil.scale = Vector2.ONE * ((r + 10.0) / 56.0) / maxf(_base_scale.x, 0.001)
+	veil.z_index = 1
+	_sprite.add_child(veil)
 
 
 func ship_contact(ship: Node2D, _frame: int) -> void:
@@ -33,4 +78,10 @@ func ship_contact(ship: Node2D, _frame: int) -> void:
 func sim_tick(t: float) -> void:
 	if _sprite:
 		# 찬 상태는 천천히 맥동, 빈 상태는 멈춤.
-		_sprite.scale = _base_scale * (1.0 + (0.0 if used else 0.05 * sin(t * 3.0)))
+		var sc := _base_scale * (1.0 + (0.0 if used else 0.05 * sin(t * 3.0)))
+		if _appearing:
+			var k := clampf(t / APPEAR_S, 0.0, 1.0)
+			if k >= 1.0:
+				_appearing = false
+			sc *= 1.0 - pow(1.0 - k, 3.0)  # ease-out
+		_sprite.scale = sc

@@ -7,11 +7,16 @@ extends Node2D
 ## 끄는 동안은 follow(ship)로 우주선 뒤 RESCUE_TOW에 매달린다(보이기만). 시뮬 tools/stage_sim/sim30.py와 같은 식.
 ## 창 안 생명체(Body/Creature) = 구조 도감 표(core/Rescues.gd)에서 이 스테이지의 줄 — 표에 없는 씬(테스트)은 첫 줄.
 ## 그림: 몸체 SVG(자식 Body) + _draw(표류 길 점선·끝 ×, "!" 말풍선, 끄는 줄). 충돌·중력·아이템 없음.
+## 테서랙트 칸(사람 2026-12-23, Stage 83·88): 별처럼 본 맵 1·방에서는 시작 자리에 주황 점선 윤곽만(잡을 수 없음),
+## 본 맵 2로 넘어가면 "테서랙트가 만든 캡슐"(주황 + 빛 줄 격자 테)이 커지며 나타나 표류를 시작한다(본 맵 2 frame 0부터).
+## 전에는 본 맵 1에서 끌고 들어가도 본 맵 2에서 풀려 다시 나타났다.
 
 const Rescues := preload("res://scenes/core/Rescues.gd")
 const GROUP := "rescue_capsule"
 const C_LINE := Color(0.55, 1.0, 0.7)
 const C_BUBBLE := Color(1.0, 0.95, 0.75)
+const C_TESS := Color(1.0, 0.66, 0.30, 0.8)  # StarPickup.C_TESS와 같은 색
+const APPEAR_S := 0.4  # StarPickup.APPEAR_S와 같음
 
 @export var drift_deg := 90.0:
 	set(value):
@@ -28,6 +33,8 @@ var _origin := Vector2.ZERO
 var _frame := 0
 var _ship: Node2D = null
 var _lost_frame := -1
+var _tess_wait := false  # true = 테서랙트 칸의 본 맵 1·방: 윤곽만, 잡을 수 없음
+var _appearing := false
 
 
 func _ready() -> void:
@@ -40,6 +47,55 @@ func _ready() -> void:
 		return
 	add_to_group(GROUP)
 	add_to_group("sim_mover")
+	_hook_tesseract.call_deferred()
+
+
+## 스테이지 _ready 뒤에 본다(StarPickup과 같은 방식).
+func _hook_tesseract() -> void:
+	var stage := get_tree().get_first_node_in_group("stage")
+	if stage == null or not stage.has_method("has_tesseract") or not stage.has_tesseract():
+		return
+	if stage.tess_phase == stage.Tess.MAIN2:  # 포인트 강제로 바로 본 맵 2: 나타남 연출 없이
+		_orange_look()
+		return
+	_tess_wait = true
+	_set_body_visible(false)
+	queue_redraw()
+	stage.tess_phase_changed.connect(_on_tess_phase)
+
+
+func _on_tess_phase(phase: int) -> void:
+	var stage := get_tree().get_first_node_in_group("stage")
+	if stage == null or phase != stage.Tess.MAIN2 or not _tess_wait:
+		return
+	_tess_wait = false
+	_appearing = true
+	_lost_frame = -1
+	_set_body_visible(true)
+	_orange_look()
+	queue_redraw()
+
+
+func _set_body_visible(v: bool) -> void:
+	var b := get_node_or_null("Body") as Node2D
+	if b:
+		b.visible = v
+		if not v:
+			b.scale = Vector2.ZERO
+
+
+## StarPickup._orange_look과 같은 그림(주황 modulate + orange_veil).
+func _orange_look() -> void:
+	var b := get_node_or_null("Body") as Node2D
+	if b == null or b.has_node("OrangeVeil"):
+		return
+	modulate = Color(1.0, 0.72, 0.42)
+	var veil := Sprite2D.new()
+	veil.name = "OrangeVeil"
+	veil.texture = preload("res://assets/svg/effects/orange_veil.svg")
+	veil.scale = Vector2.ONE * ((BodyClass.RESCUE_HIT + 6.0) / 56.0)
+	veil.z_index = 1
+	b.add_child(veil)
 
 
 func dir() -> Vector2:
@@ -52,7 +108,7 @@ func drift_at(f: int) -> float:
 
 ## 프레임 f에 아직 표류 중인가(잃지 않았고 끌려가지 않음).
 func alive(f: int) -> bool:
-	return not towed and drift_at(f) < drift_len
+	return not _tess_wait and not towed and drift_at(f) < drift_len
 
 
 ## 프레임 f의 자리(부모 좌표 = 스테이지 좌표, 스테이지 직속 자식으로 둔다).
@@ -84,9 +140,22 @@ func sim_tick(t: float) -> void:
 	_frame = roundi(t * 60.0)
 	if towed:
 		return
+	if _tess_wait:
+		position = _origin
+		queue_redraw()
+		return
 	if drift_at(_frame) < drift_len:
 		position = pos_at(_frame)
 		visible = true
+		var bb := get_node_or_null("Body") as Node2D
+		if bb:
+			if _appearing:
+				var k := clampf(t / APPEAR_S, 0.0, 1.0)
+				if k >= 1.0:
+					_appearing = false
+				bb.scale = Vector2.ONE * (1.0 - pow(1.0 - k, 3.0))  # ease-out
+			else:
+				bb.scale = Vector2.ONE
 	else:
 		if _lost_frame < 0:
 			_lost_frame = _frame
@@ -99,6 +168,14 @@ func sim_tick(t: float) -> void:
 
 
 func _draw() -> void:
+	if _tess_wait:
+		# "여기에 캡슐이 생긴다": 시작 자리에 주황 점선 원 + 옅은 채움(StarPickup 윤곽과 같은 색).
+		draw_circle(Vector2.ZERO, 14.0, Color(C_TESS, 0.10))
+		var n := 20
+		for i in n:
+			if i % 2 == 0:
+				draw_arc(Vector2.ZERO, 14.0, TAU * i / n, TAU * (i + 1) / n, 4, C_TESS, 2.0, true)
+		return
 	var d := dir()
 	if towed:
 		if _ship != null:  # 끄는 줄: 캡슐 → 우주선 꼬리
