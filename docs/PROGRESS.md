@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T156a Stage 141 — 김 속에서만 민다 (스펙 `docs/superpowers/specs/2026-12-25-stage141-150-ideas.md` 2절 141 줄·PLAN "141~149 구간 태스크 표" — 그 뒤 T156b~e → T157 이중 테서랙트 엔진 → T158a~d Stage 146~149 → 149 마감 끝 `loop/STOP`)
+**다음 태스크:** T156a Stage 141 — 김 속에서만 민다 (스펙 `docs/superpowers/specs/2026-12-25-stage141-150-ideas.md` 2절 141 줄·PLAN "141~149 구간 태스크 표" — 그 뒤 T156b~e → T157 이중 테서랙트 엔진 → T158a~d Stage 146~149 → T159 150 초강화판 후보 → T160 150칸 → T161 붕괴 블랙홀 + 초강화판 → T162 Stage 150 → TC 엔딩 크레딧 → TC 마감 끝 `loop/STOP`, INBOX 2026-12-25 12:30)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -297,19 +297,25 @@
 - [ ] T158a. Stage 146 — 첫 방이 둘째 문을 연다 (이중: 일반 2 직렬)
 - [ ] T158b. Stage 147 — 어느 문을 먼저 (이중: 일반 2 병렬)
 - [ ] T158c. Stage 148 — 붉은 문 다음 주황 문 (이중: 강화 1 + 일반 1)
-- [ ] T158d. Stage 149 — 두 붉은 방, 순서 하나 (이중: 강화 2) → `loop/STOP`
+- [ ] T158d. Stage 149 — 두 붉은 방, 순서 하나 (이중: 강화 2) (STOP 없음 — INBOX 2026-12-25 12:30)
+- [ ] T159. 150 초강화판 후보 절 (아이디어 문서 덧붙임, 사람 결정 대기에 올리고 추천으로 진행)
+- [ ] T160. 150칸 + 선택 화면 🔍
+- [ ] T161. 붕괴 블랙홀 + 초강화판 구현 🔍
+- [ ] T162. Stage 150 — 붕괴하는 우주 (설계 `docs/superpowers/specs/2026-12-25-stage150-collapse-design.md`)
+- [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴) → `loop/STOP`
+- [x] INBOX 2026-12-25 12:30 일정 등록 (149 STOP → TC 마감 STOP, PLAN 141~149 표에 T159~T162·TC) — 2026-12-25
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
 - [ ] TL. 언어 전환 🔍 (1~140 글자 영어 키 + 13개 언어 + 옵션 언어 선택 + 글꼴, TR 뒤·10차 마감 QA 앞 — PLAN 10차 TL)
 - [ ] TS. 수집품 시스템 + 우주선 스킨 🔍 (10차 마감 QA 뒤 — PLAN TS)
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-25 넷째):** T155 149칸 + 선택 화면 DONE — [`docs/tasks/T155-units2829.md`](tasks/T155-units2829.md). 단원 영어 이름은 목록 "0/5"와 겹쳐 en **March of Might**·de Machtmarsch·es Marcha titánica로 줄임(스펙 0절도 고침). 별자리 29 = 납작한 마름모 네 점(150이 다섯째 점).
+- **이번(2026-12-25 다섯째):** INBOX 12:30 일정 등록만(PLAN 141~149 표에 T159~T162·TC, 체크리스트, 스펙 8절). 그 전(넷째): T155 149칸 + 선택 화면 DONE — [`docs/tasks/T155-units2829.md`](tasks/T155-units2829.md). 단원 영어 이름은 목록 "0/5"와 겹쳐 en **March of Might**·de Machtmarsch·es Marcha titánica로 줄임(스펙 0절도 고침). 별자리 29 = 납작한 마름모 네 점(150이 다섯째 점).
 - **다음 = T156a Stage 141 "김 속에서만 민다"**(스펙 2절 141 줄, 단원 28 첫 칸 — 새 무대 없이 강화판 8개: 용암·액체질소 김 · 밀리초 펄서 × 혜성 박자 · 거대 요정 급유² · 캐링턴 · 가속 반사판 · 행성 M, 1600×756). 지름길 = 용암 무효(→ 액체질소 약화). 141~ 기준(RULES 141~ 줄): 기믹 하한 8 · 판단 4~5 · 창 15~22%(단원 첫 칸 ≤ 27%) · 기본 연료 ≤ 90% · 별/WIN 0.15~0.35 · 우회로 ≤ 2% — 탐색 첫 단계 점수에. 앞 스테이지 문서 = `docs/stages/stage140.md` "구현 결과"만.
 - **T156a에서 함께:** `FlowRunner`에 `_check_mid_unit_clear("stage140")` 한 줄(141이 STAGES 끝이 되면 돎). `SLOT_NAMES` 141은 이미 `S141_NAME`(제목을 바꾸면 strings.csv 13언어 + subset + `filesystem_manage` reimport 뒤 아무 `write_text`로 스캔을 일으켜야 `.translation`이 다시 만들어짐 — reimport 하나로는 안 바뀜, T155).
 - **이중 테서랙트 엔진 = T157**(145 뒤, 146 전): `StageBase` `Tess` 3층은 방 하나만 앎 — 방 둘로 일반화하되 방 하나인 81~90·134·139·142·144가 한 줄도 다르게 돌면 안 됨(리플레이 1~145 회귀). 스펙 7절.
 - **보상:** Stage 145 마감 바퀴가 141~145 지름길로 `stage140` 줄, 146~149 지름길로 `stage145` 줄(`docs/tasks/INBOX-unit-rewards.md`, FlowRunner `_check_unit_rewards`도).
-- **일정:** Stage 149 마감 바퀴 끝 `loop/STOP`(내용 `human 2026-12-25 10:00: stop after Stage 149 (user schedule)`). INBOX 10:00 항목은 그때 "처리됨"으로.
+- **일정(INBOX 12:30이 10:00을 바꿈, 이번 바퀴가 PLAN·PROGRESS에 등록):** 149에서 멈추지 않음. 149 → T159 150 초강화판 후보(INBOX 12:00) → T160 150칸 → T161 붕괴 블랙홀 + 초강화판 → T162 Stage 150 → TC → **TC 마감 바퀴 끝 `loop/STOP`**(내용 `human 2026-12-25 12:30: stop after Stage 150 + TC (user schedule)`). INBOX 10:00·12:00·12:30 세 줄은 그 바퀴에서 "처리됨"으로.
 - **도구(공통):** checks = `bash loop/checks.sh`(2분 넘음). 리플레이 = 헤드리스 `ReplayRunner.tscn -- from=N to=M` — **1~60·61~90·91~110·111~125·126~140**(둘씩 동시, 각 5분 안, 141~는 새 구간). FlowRunner = `bash _tmp/flow.sh`(분리 `APPDATA`, 약 4분). 선택 화면 = `_tmp/t155_sel.tscn`(같은 `APPDATA`).
 - **작업 트리:** 사람 세션 파일이 섞일 수 있음 — 커밋은 경로 지정. 반복 FRB 색(`AbilityPlanet.C_FRB_STRONG`)은 사람이 바꿈, 되돌리지 말 것. 에디터 로그 `turret_burst.svg`·`turret_deploy_strong.svg` "Failed loading"·Turret/RescueCapsule placeholder 줄은 이전부터 있음.
 - **🧑 사람 할 일:** 141~150 스펙 확인 · 150 브레인스토밍 · T153 확인 목록(131~140) · 새 보상표 확인 · 단원 28·29 이름·별자리(T155 스크린샷) · ASSETS "사람 선택 대기(나중에)".
