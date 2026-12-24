@@ -986,7 +986,7 @@ CLAUDE.md, loop/(PROMPT·loop.ps1·env.ps1·checks.sh), PLAN, PROGRESS, INBOX, A
 | T151b | **완료(2026-12-22)** 강화판 I 🔍 — 확산 봉인탄(`Turret_Burst` r 90·잠김 90f)·강화 설치탄(`Turret_DeployStrong` 태양풍 띠·자기꼬리 영역·허리케인)·아인슈타인 링(`EinsteinRing` 상 둘, 물리·판정 실제 자리)(`sim42` eq fails 0, OBJ 21줄, SVG 2 → ASSETS 대기, C13에 설치된 자기꼬리, [`docs/tasks/T151b-strong-i.md`](tasks/T151b-strong-i.md)) |
 | T152a~e | Stage 131 세 발을 다 세고(**완료 2026-12-22**, [`docs/stages/stage131.md`](stages/stage131.md)) · 132 밀어낼 때 스친다(**완료 2026-12-22**, [`docs/stages/stage132.md`](stages/stage132.md)) · 133 얼음탄 사이로 출발(**완료 2026-12-22**, 옛 제목 "얼어서 기다린다" — INBOX 14:00 (가) 피하는 판, [`docs/stages/stage133.md`](stages/stage133.md)) · 134 뒤집힌 동안 방으로(테서랙트) · 135 멈췄다가 튕겨 나간다(마무리 + 피날레) |
 | T152f~j | Stage 136 터질 자리 밖에서 민다(**완료 2026-12-23**, [`docs/stages/stage136.md`](stages/stage136.md)) · 137 깔릴 바람을 먼저(**구조 캡슐** — 12 등불가지, 2026-12-23 두 바퀴 막힘 ⏸ 사람 결정 대기 → 캡슐 12는 138로) · 138 둘 중 하나는 가짜 · 139 잠기기 전에 붉은 문(강화 테서랙트) · 140 진짜 자리에서 떠난다(마무리 + 피날레 → 엔딩) → **`loop/STOP`** |
-| T153 | 140 중간 QA 🔍 (재개 뒤) → 다음 = 141~150 아이디어 문서(초강화판 후보 + 추천 3~5개를 사람 결정 대기로) |
+| T153 | 140 중간 QA 🔍 (재개 뒤) → 다음 = 141~150 아이디어 문서(초강화판 후보 + 추천 3~5개를 사람 결정 대기로). **보상(2026-12-25):** 141~150 단원 보상도 `docs/tasks/INBOX-unit-rewards.md` 규칙 — `stage140` 줄은 시작안(무효 2·약화 1·역중력 1), Stage 145 마감 바퀴가 141~145 지름길로 140 줄을 다시 맞추고 `stage145` 줄을 넣음(FlowRunner 표도) |
 
 ### TC. 엔딩 크레딧 🔍 (2026-12-14 INBOX 사람 결정 여러 줄 — 141~150 구간 표에서 stage150 앞에 번호)
 - **글:** `docs/feedback/credits-draft-2026-12-14.md`(사람 승인, 영어판 = 원문). 새로 짓지 않고 실제 기믹 이름·순서에 맞는 몇 단어만 다듬어 `CREDITS_*` 키(en 원문 + 13개 언어)로. 장 제목은 화면에 안 냄. 지구로 돌아간다는 말은 글로 미리 하지 않는다.
