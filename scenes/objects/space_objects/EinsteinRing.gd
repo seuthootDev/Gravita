@@ -6,12 +6,16 @@ extends "res://scenes/objects/space_objects/GravLens.gd"
 ## StageBase._update_lens가 ghost_shift로 둘째 상을 옮긴다(Ship_Player.set_ghost). 시뮬에 없음(보기만).
 ## 능력 무효 아이템이면 원본 렌즈(상 하나, +shift, 유리 그림).
 
-const C_GOLD := Color(0.78, 0.52, 0.16)
-const C_GOLD_HI := Color(1.0, 0.86, 0.5)
+## 그림(2026-12-24 사람 결정, 금색 띠 → 소용돌이): 원본 유리를 보랏빛으로 + 셰이더 소용돌이(중심일수록 세게, 천천히 돎).
+const C_VIOLET := Color(0.74, 0.70, 1.0)
+const C_VIOLET_GLASS := Color(0.55, 0.55, 1.0)
+const SWIRL := 3.0 ## 소용돌이 비틀림(rad, 중심 기준)
+const SPIN_SPEED := 0.6 ## 회전(rad/s, 게임 시간)
 
 var ability_on := true:
 	set(value):
 		ability_on = value
+		_apply_swirl()
 		queue_redraw()
 ## ItemMark·HUD 클릭 크기.
 var body_radius: float:
@@ -21,6 +25,7 @@ var body_radius: float:
 
 func _ready() -> void:
 	super._ready()
+	_apply_swirl()
 	if not Engine.is_editor_hint():
 		add_to_group("item_target")
 
@@ -39,23 +44,26 @@ func ghost_shift() -> Vector2:
 	return -shift if ability_on else shift
 
 
+func sim_tick(t: float) -> void:
+	super.sim_tick(t)
+	_apply_swirl()
+
+
+## 셰이더 소용돌이 값(능력 무효 = 0 → 원본 렌즈).
+func _apply_swirl() -> void:
+	if _glass == null:
+		return
+	_glass.material.set_shader_parameter("swirl", SWIRL if ability_on else 0.0)
+	_glass.material.set_shader_parameter("spin", _t * SPIN_SPEED if ability_on else 0.0)
+
+
 func _draw() -> void:
 	if not ability_on:
 		super._draw()
 		return
-	var ring := _ellipse(1.0)
-	draw_colored_polygon(ring, Color(C_GOLD, 0.045))
-	# 닫힌 어두운 금빛 띠: 판정 경계에서 안쪽 EDGE까지(= 두 상이 모이는 띠).
-	var mid := 1.0 - EDGE * 0.5 / body_radius
-	draw_polyline(_ellipse(mid), Color(C_GOLD, 0.3), EDGE, true)
-	draw_polyline(_ellipse(1.0 - EDGE / body_radius), Color(C_GOLD, 0.75), 1.5, true)
-	draw_polyline(ring, Color(C_GOLD, 0.16), 9.0, true)
-	draw_polyline(ring, Color(C_GOLD_HI, 0.95), 2.5, true)
-	# 띠 위를 서로 반대로 도는 밝은 호 두 쌍(늘어난 두 상처럼).
-	for i in 2:
-		for s: float in [1.0, -1.0]:
-			var a := i * PI + s * _t * 0.35 + (0.0 if s > 0.0 else PI * 0.5)
-			_arc(mid, a - 0.32, a + 0.32, 5.0, Color(C_GOLD_HI, 0.6))
+	_draw_glass(C_VIOLET, C_VIOLET_GLASS)
+	# 두 상이 모이는 가장자리 EDGE 띠의 안쪽 선.
+	draw_polyline(_ellipse(1.0 - EDGE / body_radius), Color(C_VIOLET, 0.35), 1.5, true)
 	var sl := shift.rotated(-global_rotation)
 	if preview and _prep:
 		_draw_preview(sl, _side_dir(sl))

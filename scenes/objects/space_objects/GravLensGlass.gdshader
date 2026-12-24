@@ -8,6 +8,9 @@ uniform vec2 radii = vec2(130.0, 90.0);
 uniform float einstein = 0.62;
 // 월드 px → 화면 px 배율(카메라 줌).
 uniform float px_scale = 1.0;
+// 소용돌이(아인슈타인 링 강화판, 2026-12-24): 원천 자리를 (swirl + spin)·fade만큼 돌린다. 0이면 원본 렌즈 그대로.
+uniform float swirl = 0.0;
+uniform float spin = 0.0;
 
 // 렌즈 뒤 먼 별(렌즈 자리 기준, 결정적). 휨이 눈에 보이게 하는 재료 — 배경 별만으로는 렌즈 안이 비어 보인다.
 uniform float star_cell = 20.0;
@@ -49,6 +52,8 @@ void fragment() {
 	float beta = r - einstein * einstein / r * fade;
 	beta = clamp(beta, -1.6, 1.6);
 	vec2 src = q / r * beta * radii;
+	float ang = (swirl + spin) * fade;
+	src = mat2(vec2(cos(ang), sin(ang)), vec2(-sin(ang), cos(ang))) * src;
 	vec2 disp = (src - local_pos) * px_scale;
 	vec2 px = SCREEN_PIXEL_SIZE;
 	float ca = 0.04 * fade;

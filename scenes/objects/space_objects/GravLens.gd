@@ -104,24 +104,29 @@ func _on_ring(d: Vector2) -> Vector2:
 
 func _draw() -> void:
 	# 유리 볼록 렌즈(사람 피드백 2026-12-10): 확대 굴절(_glass 셰이더, 부모 그림 뒤) + 가장자리 유리 띠 + 하이라이트.
+	_draw_glass(C_RING, C_GLASS)
+	var s := shift.rotated(-global_rotation)
+	if preview and _prep:
+		_draw_preview(s, _side_dir(s))
+
+
+## 유리 그림(테두리 색 ring_col, 유리 색 glass_col). 아인슈타인 링이 보라빛 색으로 다시 쓴다.
+func _draw_glass(ring_col: Color, glass_col: Color) -> void:
 	var ring := _ellipse(1.0)
-	draw_colored_polygon(ring, Color(C_GLASS, 0.035))
+	draw_colored_polygon(ring, Color(glass_col, 0.035))
 	# 가장자리 유리 두께 띠: 안쪽으로 옅어지는 겹 타원.
 	for i in 6:
 		var k := 1.0 - i * 0.035
-		draw_polyline(_ellipse(k), Color(C_GLASS, 0.16 * (1.0 - i / 6.0)), 3.0, true)
+		draw_polyline(_ellipse(k), Color(glass_col, 0.16 * (1.0 - i / 6.0)), 3.0, true)
 	# 테두리: 바깥 글로우 + 얇은 밝은 선.
-	draw_polyline(ring, Color(C_GLASS, 0.08), 8.0, true)
-	draw_polyline(ring, Color(C_RING, 0.85), 1.5, true)
+	draw_polyline(ring, Color(glass_col, 0.08), 8.0, true)
+	draw_polyline(ring, Color(ring_col, 0.85), 1.5, true)
 	# 하이라이트: 왼쪽 위 반사 두 줄 + 작은 점, 오른쪽 아래 옅은 반사.
 	_arc(0.84, 3.55, 4.45, 5.0, Color(1, 1, 1, 0.42))
 	_arc(0.72, 3.75, 4.25, 2.5, Color(1, 1, 1, 0.22))
 	var spot := Vector2(cos(4.0) * radii.x, sin(4.0) * radii.y) * 0.55
 	draw_circle(spot, 3.0, Color(1, 1, 1, 0.35))
-	_arc(0.86, 0.35, 1.25, 2.5, Color(C_RING, 0.18))
-	var s := shift.rotated(-global_rotation)
-	if preview and _prep:
-		_draw_preview(s, _side_dir(s))
+	_arc(0.86, 0.35, 1.25, 2.5, Color(ring_col, 0.18))
 
 
 ## 타원 위 호(각 a0~a1, 반축 배율 k).
