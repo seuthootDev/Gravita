@@ -18,6 +18,7 @@ def num(c):
 D={};F={};FIN=set();BIG=set();REFUEL=set()
 for l in rows:
     c=[x.strip() for x in l.strip().strip('|').split('|')]
+    if not c[5].isdigit(): continue  # T156b: 아직 안 만든 칸 자리 행(141 '없음 — 아직 안 만듦')은 곡선에서 뺌
     n=int(c[0]); fb,_,fs=c[4].partition('/')
     D[n]=(num(c[1]),num(c[2]),None,int(c[5]),int(re.match(r'\d+',c[9]).group()),None,None,None,not c[7].startswith('없음') and '방치 WIN' in re.sub(r'방치 WIN(\([^)]*\))?(이라 \S+| 아\S*)','',c[7]))  # T133: 96·97·100 '방치 WIN…이라 뺌/아님'은 ◆ 아님 · T138: '없음 —'으로 시작하는 칸·'이라 버림'·'아니나'도 ◆ 아님(101·107·109)
     F[n]={'B':int(re.match(r'\d+',fb).group())}
@@ -26,7 +27,7 @@ for l in rows:
     if '🎆' in c[8]: FIN.add(n)
     w,h=[int(v) for v in re.findall(r'\d+',c[8])[:2]]
     if w>1152 or h>648: BIG.add(n)
-NS=len(D)
+NS=max(D)  # T156b: 빈 칸(141)이 있어도 x축은 끝 번호까지
 X0,DX=70,15; Wd=X0+NS*DX+30
 def x(n): return X0+(n-0.5)*DX
 o=[]; a=o.append
@@ -51,7 +52,7 @@ y,h=40,170
 for n in D:
     g=D[n][4]; bh=h*g/GMAX
     a(f'<rect x="{x(n)-5:.1f}" y="{y+h-bh:.1f}" width="10" height="{bh:.1f}" fill="#8fb3e6"/>')
-pts=' '.join(f'{x(n):.1f},{y+h-h*D[n][3]/GMAX:.1f}' for n in range(1,NS+1))
+pts=' '.join(f'{x(n):.1f},{y+h-h*D[n][3]/GMAX:.1f}' for n in sorted(D))
 a(f'<polyline points="{pts}" fill="none" stroke="#d2691e" stroke-width="2"/>')
 for n in D:
     if D[n][8]: a(f'<polygon points="{x(n):.1f},{y+6} {x(n)+5:.1f},{y+12} {x(n):.1f},{y+18} {x(n)-5:.1f},{y+12}" fill="#d62728"/>')
@@ -69,14 +70,14 @@ for n in D:
 # panel 3
 y,h=420,150
 def fy(v): return y+h-h*max(0,min(v,100))/100
-pts=' '.join(f'{x(n):.1f},{fy(F[n]["B"]):.1f}' for n in range(1,NS+1))
+pts=' '.join(f'{x(n):.1f},{fy(F[n]["B"]):.1f}' for n in sorted(D))
 a(f'<polyline points="{pts}" fill="none" stroke="#2ca02c" stroke-width="2"/>')
-for n in range(1,NS+1):
+for n in sorted(D):
     s=F[n].get('S')
     if s is not None and (n>=9): a(f'<circle cx="{x(n):.1f}" cy="{fy(s):.1f}" r="3" fill="#ff7f0e"/>')
     if n in REFUEL: a(f'<rect x="{x(n)-4:.1f}" y="{fy(F[n]["B"])-4:.1f}" width="8" height="8" fill="none" stroke="#2ca02c"/>')
 # x labels
-for n in range(1,NS+1):
+for n in sorted(D):
     if n%5==0 or n==1: a(f'<text x="{x(n):.1f}" y="{y+h+16}" text-anchor="middle" fill="#333">{n}</text>')
 units=[(1,10,'단원1'),(11,15,'2'),(16,20,'3'),(21,25,'4'),(26,30,'5 큰맵'),(31,35,'6'),(36,40,'7'),(41,45,'8'),(46,50,'9'),(51,55,'10'),(56,60,'11'),(61,65,'12'),(66,70,'13'),(71,75,'14'),(76,80,'15'),(81,85,'16'),(86,90,'17'),(91,95,'18'),(96,100,'19'),(101,105,'20'),(106,110,'21'),(111,115,'22'),(116,120,'23'),(121,125,'24'),(126,130,'25'),(131,135,'26'),(136,140,'27')]
 for s,e,t in units: a(f'<text x="{(x(s)+x(e))/2:.1f}" y="{y+h+32}" text-anchor="middle" fill="#666">{t}</text>')

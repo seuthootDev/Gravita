@@ -50,7 +50,17 @@
 - **그림:** ![](../screenshots/T156b-stage142.png) — 포대 둘 다 띠 사각 밖. 연사 카운트다운 점이 FRB 행성 바깥 초록 고리에 살짝 닿음(몸체 겹침 아님, 받아들임).
 
 ## 해법
+- **기본**(씬 `tess_solution` + 본 맵 2): 본 맵 1 L 170 · A 38 · N 9 → 코어 335f → 방 밀기 347부터 26f → ◆ 태양풍 → 본 맵 2 `[152,33,21]`(성운 안에서 밀기) → 띠가 코로나 위로 → 행성 L 감아 Goal. 리플레이 WIN 313f · 남은 연료 0.15.
+- **별:** 본 맵 2 `[166,0,24]` = 출발과 함께 끝까지 → 행성 L 위 별 (1035,435). STAR WIN 326f · 남은 0.02.
 
 ## 리뷰와 추천
+- 띠·포대 겹침: 검토한 대안 = (가) opt 점수에 띠 ↔ 포대 벌점 넣고 다시 opt(방·별·틀린 요소·씬 다시, 바퀴 하나 더) · (나) 포대만 st_cr/st_la로 다시 놓기(판단 ①④가 바뀜) · (다) 포대를 빔 줄 뒤로 밀기 → **(다)** — 시뮬 격자가 한 칸도 안 바뀌어 다시 할 것이 없고, 띠 틈 30px 넘음.
+- 같은 겹침이 139에 이어 두 번째라 규칙으로 올림: PROMPT ③-22 · `checks.sh` C23(`tools/turret_clear.py`, 만들 때 1~142 위반 0) · RULES 한 줄.
 
 ## 구현 결과
+- 씬 `scenes/stages/stage142/Stage142.tscn`(생성 `t156b_scene.py`, 본 맵 `t156b_c3.json`) · `GameState.STAGES` 등록(141 없이, slot = 번호 − 1).
+- 리플레이: 142 all_win · deterministic · idle FAIL(CORONA) · WRONG0 FAIL(CORONA) · WRONG1 FAIL(PLANET_COLLISION) · 별 WIN. 회귀 1~140 모두 `all_win=true`. FlowRunner `ok=true`. checks PASS.
+- robust `check stage142` rc 0(6f 미만 0): 본 맵 2 L 17 · A0 14 · N0 빈 탱크 · tess L 16 · A0/A1 17 · N0 10 · N1 13 · 별 L 11 · N0 빈 탱크.
+- 넓은 확인: 혜성 흐름을 빼면 이긴 칸 431 → 1002(L 16.7 → 30.6%, 잃음 0) = 판단에 관여. 암흑 성운은 시뮬 결과 없음(보기만, 139와 같음).
+- difficulty 행 142 · 스크린샷 [`T156b-stage142.png`](../screenshots/T156b-stage142.png).
+- 다음 스테이지에 남길 것: 강화 테서랙트 둘째 칸. 144(강화 테서랙트)는 `t156b_*` 사본으로 시작하고, 포대를 둘 때 C23(띠 ↔ 포대 30px)을 생성기 `ok()`에 넣을 것.
