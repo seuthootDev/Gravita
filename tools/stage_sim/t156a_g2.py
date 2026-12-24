@@ -32,7 +32,7 @@ def gen2(r):
     def mk_pu():
         k = at(T, 230, 360)
         if k is None: return None
-        l2 = copy.deepcopy(l); l2['pulsar'] = [dict(p=g.rd(g.side(T, k, sg()*U(130, 240))[0]), on=1.0, off=1.0, phase=round(U(0, 1), 2), strong=True)]; return l2, list(S)
+        l2 = copy.deepcopy(l); l2['pulsar'] = [dict(p=g.rd(g.side(T, k, sg()*U(float(os.environ.get('PUL', 130)), float(os.environ.get('PUH', 240))))[0]), on=1.0, off=1.0, phase=round(U(0, 1), 2), strong=True)]; return l2, list(S)
     B = best(mk_pu, 420, 0, .2, .6)
     if not B: return g.no('pu')
     _, l, S = B; info = [round(B[0], 2)]; q, T = g.xy(dict(l, cs=None), S)
