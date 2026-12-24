@@ -56,18 +56,18 @@ size_class = 2
 script = ExtResource("4")
 
 [node name="RapidLaser" parent="." instance=ExtResource("rapid")]
-position = Vector2(488.7, 556.0)
+position = Vector2(526.5, 565.6)
 aim_deg = 194.31
-reach = 273.9
+reach = 312.9
 period_frames = 240
 phase_seconds = 0.1904
 
 [node name="Cryo" parent="." instance=ExtResource("cryo")]
-position = Vector2(382.9, 587.5)
+position = Vector2(472.2, 604.9)
 aim_deg = 191.03
-reach = 234.1
+reach = 325.1
 period_frames = 240
-phase_seconds = 2.8252
+phase_seconds = 3.1752
 
 [node name="BlueGiant" parent="." instance=ExtResource("giant")]
 position = Vector2(677.3, 258.8)

@@ -1,7 +1,7 @@
-# T156b: t156b_c2.json(본 맵) + t156b_room.json[0](방, 달 위상 S) + t156b_wr.json(● 가속 반사판 4번 · ▲ 자기꼬리 행성 4번) → scenes/stages/stage142/Stage142.tscn
+# T156b: t156b_c3.json(본 맵, c2 포대를 빔 줄 뒤로 민 것) + t156b_room.json[0](방, 달 위상 S) + t156b_wr.json(● 가속 반사판 4번 · ▲ 자기꼬리 행성 4번) → scenes/stages/stage142/Stage142.tscn
 # (강화 테서랙트, 틀 = t152i_scene.py). python t156b_scene.py [write] [chk]
 import json, math, os, sys, numpy as np, t156b_g as g
-o, l, S_ = json.load(open(os.environ.get('C142', 't156b_c2.json')))[0]; R = json.load(open('t156b_room.json'))[0]; cf = R['cfg']; wr = json.load(open('t156b_wr.json')); RF = wr['0'][4][1]; MT = wr['1'][4][1]
+o, l, S_ = json.load(open(os.environ.get('C142', 't156b_c3.json')))[0]; R = json.load(open('t156b_room.json'))[0]; cf = R['cfg']; wr = json.load(open('t156b_wr.json')); RF = wr['0'][4][1]; MT = wr['1'][4][1]
 SOL = [152, 33, 21]; STAR = [166, 0, 24]; SP = (1035., 435.)          # 첫 바퀴(t156b_star · 넓은 기본 탐색) (L, A, N), 본 맵 2 밀기 하나, 둘 다 L ≤ 300
 _, TL, TA, TN, CORE, _f, RN, _b = R['b']; RA = 12                   # 본 맵 1 (L, A, N) → 코어 frame → 방 밀기 코어 + 12부터 RN (t156b_join, 달 위상 S 120)
 NEB = l['neb']; WI = l['W_']                                         # 암흑 성운(보기만, 이긴 밀기 시작 79%가 안) · 답 태양풍 띠

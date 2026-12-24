@@ -330,5 +330,14 @@ if [ -n "$lw" ]; then
   bad "base solution launches after 360f (6 s): $lw" "find base inputs that launch <= 300f (else <= 360f) without moving the layout (INBOX 2026-12-22 11:00, docs/tasks/INBOX-launch-6s.md)"
 else pass "base solutions launch within 6 s (exempt 9/77/78/95)"; fi
 
+# C23 — (T156b) a wind belt outline (root WindBelt*, rotated rect) stays >= 30px clear of every root turret body (r 18).
+# why: twice (139 hurricane ring x strong deploy turret, 142 solar-wind belt x cryo/rapid) the belt drew over the
+# turrets when it switched on, failing "graphics are clean". Fix by sliding the turret back along its own beam line
+# (tools/stage_sim/t156b_slide.py: reach +d, shells phase +d/260 s -> identical sim results).
+tc=$(python tools/turret_clear.py 2>&1)
+if [ -n "$tc" ]; then
+  bad "wind belt outline too close to a turret: $tc" "slide the turret back along its beam (t156b_slide.py) or move the belt"
+else pass "wind belts clear of turret bodies (>= 30px)"; fi
+
 [ $fail -eq 0 ] && echo "[checks] PASS" || echo "[checks] FAIL"
 exit $fail
