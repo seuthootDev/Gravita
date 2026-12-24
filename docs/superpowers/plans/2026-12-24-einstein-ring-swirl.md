@@ -52,3 +52,11 @@
   ```bash
   git commit -m "human: Einstein ring look - swirl interior, violet glass rim (no gold)" -- scenes/objects/space_objects/GravLensGlass.gdshader scenes/objects/space_objects/GravLens.gd scenes/objects/space_objects/EinsteinRing.gd docs/GIMMICKS.md docs/gimmicks/space_einstein_ring.png
   ```
+
+### Task 2: 두 상이 같은 각도로 꺾여 날아감 (스펙 2절)
+
+**Files:** Modify `EinsteinRing.gd`(export `turn_deg := 40.0`, `images(world_pos: Vector2) -> Array` = `[[off1: Vector2, off2: Vector2, turn: float]]`처럼 off1·off2·turn 반환), `StageBase.gd:_update_lens`(링은 `images` 사용, 회전 합산), `Ship_Player.gd`(`set_lens_offset(world_off, turn := 0.0)`·`set_ghost(on, world_off, turn := 0.0)` — 그림 노드 rotation = turn, 불꽃 자리 = BOOSTER_POS.rotated(turn) + local), `Stage138.tscn`·`Stage140.tscn`(turn_deg 배치). Test `_tmp/ring_turn_check.gd`.
+- [ ] 확인 스크립트(RED): turn_deg 40, shift (0,−60), 링 중심 기준 local (50,0)(w = 1) → off1 = rot((50,0),40°) − (50,0) + rot((0,−60),40°), off2 = 같은 식 − rot(shift), turn = 40°(rad); 링 밖 → 0·0·0; ability_on false → off1 = shift·w, off2 = shift·w, turn 0.
+- [ ] 구현 → GREEN. Ship 회전이 렌즈 밖에서 0으로 돌아오는지 포함.
+- [ ] 140 영상으로 시각 확인, checks.sh, 리플레이 56·138·140 DONE true.
+- [ ] GIMMICKS 28·97행 규칙 문구("+어긋남·−어긋남" → 꺾임), 커밋.
