@@ -264,46 +264,31 @@ const UNIT_REWARDS := {
 	"stage10": {"fuel_boost": 2},
 	"stage20": {"shield": 2},
 	"stage30": {"gravity_up": 1, "gravity_down": 1, "gravity_off": 1, "gravity_invert": 1, "ability_off": 1},
-	# T63: 33 지름길이 쓴 강화 보충 + 38~40 지름길 예산(아이디어 문서 0절 약화 2·무효 1). docs/stages/stage35.md
-	"stage35": {"gravity_up": 1, "gravity_down": 2, "ability_off": 1},
-	# T70: 단원 7 지름길이 쓴 종류 보충(39 블랙홀 강화, 40 행성 역중력) + 제거 1(아이디어 문서 0절). docs/stages/stage40.md
-	"stage40": {"gravity_up": 1, "gravity_invert": 1, "gravity_off": 1},
-	# T79: 단원 9(46~50) 지름길이 쓸 종류 — 48 능력 무효 · 49 중력 강화 · 50 제거(탐색으로 확정). docs/stages/stage45.md
-	"stage45": {"ability_off": 1, "gravity_up": 1, "gravity_off": 1},
-	# T86: 51~ 지름길용 = 46~50 지름길이 쓴 종류 보충(48·50 능력 무효, 49 강화) + 제거 1(45 보상 몫을 50이 안 씀). docs/stages/stage50.md
-	"stage50": {"ability_off": 2, "gravity_up": 1, "gravity_off": 1},
-	# T96: 56~60 지름길용(아이디어 문서 0절 약화 2·강화 1·무효 1 — 58 마그네타 무효, 59 약화). docs/stages/stage55.md
-	"stage55": {"gravity_down": 2, "gravity_up": 1, "ability_off": 1},
-	# T102: 61~ 지름길용 시작안 = 56~60 지름길이 쓴 종류 보충(58 제거, 59·60 약화) + 무효 1. docs/stages/stage60.md
-	"stage60": {"gravity_down": 2, "gravity_off": 1, "ability_off": 1},
-	# T115: 66~70 지름길용 시작안(스펙 0절 무효 1·약화 1·강화 1 — 63·65 포대 무효, 64 약화가 60 보상을 씀). docs/stages/stage65.md
-	"stage65": {"ability_off": 1, "gravity_down": 1, "gravity_up": 1},
-	# T116e: 71~75 지름길용 시작안(스펙 0절 무효 1·약화 1·제거 1). docs/stages/stage70.md
-	"stage70": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1},
-	# T119e: 76~80 지름길용 시작안(스펙 0절 무효 2·약화 1 — 75 지름길이 70 보상 제거를 씀). docs/stages/stage75.md
-	"stage75": {"ability_off": 2, "gravity_down": 1},
-	# T125: 81~85 지름길용 시작안(81~90 스펙 0절 무효 1·약화 1·제거 1). docs/tasks/T125-units1617.md
-	"stage80": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1},
-	# T127e: 86~90 지름길용 시작안(81~90 스펙 0절 무효 1·약화 1·강화 1 — 85 지름길이 80 보상 약화를 씀). docs/stages/stage85.md
-	"stage85": {"ability_off": 1, "gravity_down": 1, "gravity_up": 1},
-	# T131: 91~95 지름길용 시작안(91~100 스펙 0절 무효 1·약화 1·제거 1). docs/tasks/T131-units1819.md
-	"stage90": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1},
-	# T132e: 96~100 지름길용 시작안(91~100 스펙 0절 무효 2·약화 1). docs/stages/stage95.md
-	"stage95": {"ability_off": 2, "gravity_down": 1},
-	# T135: 101~105 지름길용 시작안(101~110 스펙 0절 무효 2·제거 1). docs/tasks/T135-units2021.md
-	"stage100": {"ability_off": 2, "gravity_off": 1},
-	# T137e: 106~110 지름길용 시작안(101~110 스펙 0절 무효 1·약화 1·보호막 1). docs/stages/stage105.md
-	"stage105": {"ability_off": 1, "gravity_down": 1, "shield": 1},
-	# T140: 111~115 지름길용 시작안(111~120 스펙 0절 무효 2·약화 1). docs/tasks/T140-units2223.md
-	"stage110": {"ability_off": 2, "gravity_down": 1},
-	# T142e: 116~120 지름길용(111~120 스펙 4절 무효 2·약화 1). docs/stages/stage115.md
-	"stage115": {"ability_off": 2, "gravity_down": 1},
-	# T146: 121~125·126~130 지름길용 시작안(121~130 스펙 0절 무효 2·약화 1). docs/tasks/T146-units2425.md
-	"stage120": {"ability_off": 2, "gravity_down": 1},
-	"stage125": {"ability_off": 2, "gravity_down": 1},
-	# T150: 131~135·136~140 지름길용 시작안(131~140 스펙 4절 무효 2·약화 1). docs/tasks/T150-units2627.md
-	"stage130": {"ability_off": 2, "gravity_down": 1},
-	"stage135": {"ability_off": 2, "gravity_down": 1},
+	# INBOX 2026-12-22 18:15 보상표(35~140): 다음 다섯 칸 지름길이 쓰는 아이템(개수만큼) + 그 구간이 안 쓰는 곁들임 1~2
+	# + 가끔 연료·보호막 보너스. 표와 근거: docs/tasks/INBOX-unit-rewards.md. 새 단원 끝 칸도 같은 규칙.
+	"stage35": {"gravity_up": 1, "gravity_invert": 1, "gravity_down": 1},
+	"stage40": {"ability_off": 1, "gravity_off": 1, "gravity_down": 1, "gravity_up": 1, "fuel_boost": 1},
+	"stage45": {"ability_off": 2, "gravity_up": 1, "gravity_invert": 1, "gravity_down": 1},
+	"stage50": {"gravity_down": 1, "gravity_off": 1, "ability_off": 1},
+	"stage55": {"gravity_off": 1, "gravity_down": 2, "gravity_up": 1, "shield": 1},
+	"stage60": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1},
+	"stage65": {"ability_off": 1, "gravity_down": 2, "gravity_off": 1, "gravity_up": 1},
+	"stage70": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1, "gravity_invert": 1, "fuel_boost": 1},
+	"stage75": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1},
+	"stage80": {"gravity_up": 1, "gravity_down": 1, "ability_off": 1, "gravity_off": 1},
+	"stage85": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1, "shield": 1},
+	"stage90": {"gravity_off": 1, "gravity_down": 1, "ability_off": 1, "gravity_up": 1},
+	"stage95": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1},
+	"stage100": {"ability_off": 3, "gravity_off": 1, "gravity_invert": 1, "fuel_boost": 1},
+	"stage105": {"ability_off": 2, "gravity_down": 1, "gravity_up": 1, "shield": 1},
+	"stage110": {"ability_off": 3, "gravity_off": 1, "gravity_down": 1},
+	"stage115": {"ability_off": 4, "gravity_invert": 1, "gravity_off": 1, "fuel_boost": 1},
+	"stage120": {"ability_off": 4, "gravity_down": 1, "gravity_up": 1},
+	"stage125": {"ability_off": 3, "gravity_down": 1, "gravity_off": 1, "shield": 1},
+	"stage130": {"ability_off": 3, "gravity_down": 1, "gravity_invert": 1},
+	"stage135": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1, "gravity_off": 1, "fuel_boost": 1},
+	# 141~145 몫 시작안 — 141~145가 지름길을 정하면 145 바퀴가 이 줄을 다시 맞추고 stage145 줄을 넣는다.
+	"stage140": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1},
 }
 const INVENTORY_SECTION := "inventory"
 
@@ -319,7 +304,7 @@ var cleared_this_visit := ""
 var select_focus_slot := -1
 ## 마지막 record_clear가 준 단원 보상 {아이템 id: 개수}(없으면 빈 사전).
 var last_reward := {}
-## 이번 클리어의 구조 {index: Rescues.LIST 줄 번호, item: 처음 구조에 받은 아이템 id("" = 이미 구한 칸)}. 구조 없으면 빈 사전(HUD 클리어 패널).
+## 이번 클리어의 구조 {index: Rescues.LIST 줄 번호, item·bonus: 처음 구조에 받은 우주선·행성 아이템 id("" = 이미 구한 칸)}. 구조 없으면 빈 사전(HUD 클리어 패널).
 var last_rescue := {}
 
 ## 지금 은하 id(GALAXIES). 저장 섹션 접두사와 테마를 정한다.
@@ -518,7 +503,7 @@ func rescue_count() -> int:
 
 
 ## 구조한 채 클리어(StageBase.win, record_clear 전에 부른다). 리플레이 모드·테스트 씬은 기록하지 않는다.
-## 그 칸을 **처음** 구조하면 표의 아이템 1개(INBOX 2026-12-21 10:55). 다시 구조하면 주지 않는다.
+## 그 칸을 **처음** 구조하면 표의 우주선 아이템 1개(INBOX 2026-12-21 10:55) + 행성 아이템 1개(bonus, INBOX 2026-12-22 18:15). 다시 구조하면 주지 않는다.
 func record_rescue(id: String) -> void:
 	if replay_mode or stage_index(id) < 0:
 		return
@@ -527,10 +512,13 @@ func record_rescue(id: String) -> void:
 		push_error("GameState: Rescues.LIST에 없는 구조 칸: %s" % id)
 		return
 	var item := ""
+	var bonus := ""
 	if not is_rescued(id):
 		item = Rescues.LIST[i].item
+		bonus = Rescues.LIST[i].bonus
 		_cfg.set_value(sec(INVENTORY_SECTION), item, item_count(item) + 1)
-	last_rescue = {"index": i, "item": item}
+		_cfg.set_value(sec(INVENTORY_SECTION), bonus, item_count(bonus) + 1)
+	last_rescue = {"index": i, "item": item, "bonus": bonus}
 	_cfg.set_value(sec(id), "rescued", true)
 	_cfg.save(SAVE_PATH)
 

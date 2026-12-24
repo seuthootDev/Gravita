@@ -66,18 +66,18 @@ func _ready() -> void:
 	_check("after clear: slot2 unlocked", GameState.is_slot_unlocked(1))
 
 	await _check_mid_unit_clear("stage65")  # T117: 단원 마무리(마지막 칸 아님) 클리어 → 보상 → 다음 단원 첫 칸
-	await _check_mid_unit_clear("stage75")  # T121: 단원 14 마무리 → 보상(무효 2·약화 1) → 단원 15 첫 칸(76)
-	await _check_mid_unit_clear("stage80")  # T129: 단원 15 마무리 → 보상(무효·약화·제거 1) → 단원 16 첫 칸(81)
-	await _check_mid_unit_clear("stage85")  # T129: 단원 16 마무리(테서랙트 + 피날레) → 보상(무효·약화·강화 1) → 단원 17 첫 칸(86)
-	await _check_mid_unit_clear("stage90")  # T133: 단원 17 마무리(테서랙트 + 피날레) → 보상(무효·약화·제거 1) → 단원 18 첫 칸(91)
-	await _check_mid_unit_clear("stage95")  # T133: 단원 18 마무리(피날레) → 보상(무효 2·약화 1) → 단원 19 첫 칸(96)
-	await _check_mid_unit_clear("stage100")  # T137a: 단원 19 마무리(피날레) → 보상(무효 2·제거 1) → 단원 20 첫 칸(101)
-	await _check_mid_unit_clear("stage105")  # T137j: 단원 20 마무리(피날레) → 보상(무효·약화·보호막 1) → 단원 21 첫 칸(106)
-	await _check_mid_unit_clear("stage110")  # T142a: 단원 21 마무리(피날레) → 보상(무효 2·약화 1) → 단원 22 첫 칸(111)
-	await _check_mid_unit_clear("stage115")  # T146(BACKLOG T143): 단원 22 마무리(피날레) → 보상(무효 2·약화 1) → 단원 23 첫 칸(116)
-	await _check_mid_unit_clear("stage120")  # T147a: 단원 23 마무리(피날레) → 보상(무효 2·약화 1) → 단원 24 첫 칸(121)
+	await _check_mid_unit_clear("stage75")  # T121: 단원 14 마무리 → 보상 → 단원 15 첫 칸(76)
+	await _check_mid_unit_clear("stage80")  # T129: 단원 15 마무리 → 보상 → 단원 16 첫 칸(81)
+	await _check_mid_unit_clear("stage85")  # T129: 단원 16 마무리(테서랙트 + 피날레) → 보상 → 단원 17 첫 칸(86)
+	await _check_mid_unit_clear("stage90")  # T133: 단원 17 마무리(테서랙트 + 피날레) → 보상 → 단원 18 첫 칸(91)
+	await _check_mid_unit_clear("stage95")  # T133: 단원 18 마무리(피날레) → 보상 → 단원 19 첫 칸(96)
+	await _check_mid_unit_clear("stage100")  # T137a: 단원 19 마무리(피날레) → 보상 → 단원 20 첫 칸(101)
+	await _check_mid_unit_clear("stage105")  # T137j: 단원 20 마무리(피날레) → 보상 → 단원 21 첫 칸(106)
+	await _check_mid_unit_clear("stage110")  # T142a: 단원 21 마무리(피날레) → 보상 → 단원 22 첫 칸(111)
+	await _check_mid_unit_clear("stage115")  # T146(BACKLOG T143): 단원 22 마무리(피날레) → 보상 → 단원 23 첫 칸(116)
+	await _check_mid_unit_clear("stage120")  # T147a: 단원 23 마무리(피날레) → 보상 → 단원 24 첫 칸(121)
 	await _check_mid_unit_clear("stage125")  # T147f: 단원 24 마무리(피날레) → 보상 → 단원 25 첫 칸(126)
-	await _check_mid_unit_clear("stage130")  # T152a: 단원 25 마무리(피날레) → 보상(무효 2·약화 1) → 단원 26 첫 칸(131)
+	await _check_mid_unit_clear("stage130")  # T152a: 단원 25 마무리(피날레) → 보상 → 단원 26 첫 칸(131)
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -153,32 +153,35 @@ func _check_unit_rewards() -> void:
 	_check("rewards: stage20 shield 2", GameState.unit_reward("stage20") == {"shield": 2})
 	_check("rewards: stage30 = 5 old kinds x1", GameState.unit_reward("stage30") == {"gravity_up": 1, "gravity_down": 1,
 		"gravity_off": 1, "gravity_invert": 1, "ability_off": 1})
-	_check("rewards: stage35 up1 down2 ability_off1 (T63)", GameState.unit_reward("stage35") == {"gravity_up": 1, "gravity_down": 2,
-		"ability_off": 1})
-	_check("rewards: stage40 up1 invert1 off1 (T70)", GameState.unit_reward("stage40") == {"gravity_up": 1, "gravity_invert": 1,
-		"gravity_off": 1})
-	_check("rewards: stage45 ability_off1 up1 off1 (T79)", GameState.unit_reward("stage45") == {"ability_off": 1, "gravity_up": 1,
-		"gravity_off": 1})
-	_check("rewards: stage50 ability_off2 up1 off1 (T86)", GameState.unit_reward("stage50") == {"ability_off": 2, "gravity_up": 1,
-		"gravity_off": 1})
-	_check("rewards: stage55 down2 up1 ability_off1 (T96)", GameState.unit_reward("stage55") == {"gravity_down": 2, "gravity_up": 1,
-		"ability_off": 1})
-	_check("rewards: stage60/65/70 (T102·T115·T116e)", GameState.unit_reward("stage60") == {"gravity_down": 2, "gravity_off": 1, "ability_off": 1}
-		and GameState.unit_reward("stage65") == {"ability_off": 1, "gravity_down": 1, "gravity_up": 1}
-		and GameState.unit_reward("stage70") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
-	_check("rewards: stage75 ability_off2 down1 · stage80 off1 down1 gravoff1 (T119e·T125)", GameState.unit_reward("stage75") == {"ability_off": 2,
-		"gravity_down": 1} and GameState.unit_reward("stage80") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
-	_check("rewards: stage85 off1 down1 up1 · stage90 off1 down1 gravoff1 (T127e·T131)", GameState.unit_reward("stage85") == {"ability_off": 1,
-		"gravity_down": 1, "gravity_up": 1} and GameState.unit_reward("stage90") == {"ability_off": 1, "gravity_down": 1, "gravity_off": 1})
-	_check("rewards: stage95 ability_off2 down1 (T132e) · stage100 ability_off2 gravoff1 (T135) · stage105 off1 down1 shield1 (T137e) · stage110 off2 down1 (T140)", GameState.unit_reward("stage95") == {"ability_off": 2, "gravity_down": 1}
-		and GameState.unit_reward("stage100") == {"ability_off": 2, "gravity_off": 1}
-		and GameState.unit_reward("stage105") == {"ability_off": 1, "gravity_down": 1, "shield": 1}
-		and GameState.unit_reward("stage110") == {"ability_off": 2, "gravity_down": 1})
-	_check("rewards: stage115 · 120 · 125 · 130 · 135 off2 down1 (T142e·T146·T150)", GameState.unit_reward("stage115") == {"ability_off": 2, "gravity_down": 1}
-		and GameState.unit_reward("stage120") == {"ability_off": 2, "gravity_down": 1}
-		and GameState.unit_reward("stage125") == {"ability_off": 2, "gravity_down": 1}
-		and GameState.unit_reward("stage130") == {"ability_off": 2, "gravity_down": 1}
-		and GameState.unit_reward("stage135") == {"ability_off": 2, "gravity_down": 1})
+	# INBOX 2026-12-22 18:15 보상표(docs/tasks/INBOX-unit-rewards.md): 다음 다섯 칸 지름길 + 곁들임 1~2 + 가끔 연료·보호막.
+	var want := {
+		"stage35": {"gravity_up": 1, "gravity_invert": 1, "gravity_down": 1},
+		"stage40": {"ability_off": 1, "gravity_off": 1, "gravity_down": 1, "gravity_up": 1, "fuel_boost": 1},
+		"stage45": {"ability_off": 2, "gravity_up": 1, "gravity_invert": 1, "gravity_down": 1},
+		"stage50": {"gravity_down": 1, "gravity_off": 1, "ability_off": 1},
+		"stage55": {"gravity_off": 1, "gravity_down": 2, "gravity_up": 1, "shield": 1},
+		"stage60": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1},
+		"stage65": {"ability_off": 1, "gravity_down": 2, "gravity_off": 1, "gravity_up": 1},
+		"stage70": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1, "gravity_invert": 1, "fuel_boost": 1},
+		"stage75": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1},
+		"stage80": {"gravity_up": 1, "gravity_down": 1, "ability_off": 1, "gravity_off": 1},
+		"stage85": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1, "shield": 1},
+		"stage90": {"gravity_off": 1, "gravity_down": 1, "ability_off": 1, "gravity_up": 1},
+		"stage95": {"ability_off": 1, "gravity_down": 1, "gravity_off": 1},
+		"stage100": {"ability_off": 3, "gravity_off": 1, "gravity_invert": 1, "fuel_boost": 1},
+		"stage105": {"ability_off": 2, "gravity_down": 1, "gravity_up": 1, "shield": 1},
+		"stage110": {"ability_off": 3, "gravity_off": 1, "gravity_down": 1},
+		"stage115": {"ability_off": 4, "gravity_invert": 1, "gravity_off": 1, "fuel_boost": 1},
+		"stage120": {"ability_off": 4, "gravity_down": 1, "gravity_up": 1},
+		"stage125": {"ability_off": 3, "gravity_down": 1, "gravity_off": 1, "shield": 1},
+		"stage130": {"ability_off": 3, "gravity_down": 1, "gravity_invert": 1},
+		"stage135": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1, "gravity_off": 1, "fuel_boost": 1},
+		"stage140": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1},
+	}
+	var same := true
+	for id in want:
+		same = same and GameState.unit_reward(id) == want[id]
+	_check("rewards: stage35~140 = INBOX 18:15 table (%d rows)" % want.size(), same and want.size() == 22)
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 
@@ -866,16 +869,19 @@ func _first_button(n: Node) -> Button:
 	return null
 
 
-## 구조 보상(INBOX 2026-12-21 10:55): 표(Rescues.LIST)의 구조 칸마다 처음 구조 = 표의 아이템 1개 + 클리어 패널 줄,
+## 구조 보상(INBOX 2026-12-21 10:55 · 2026-12-22 18:15): 표(Rescues.LIST)의 구조 칸마다 처음 구조 = 표의 우주선 아이템 1개
+## + 행성 아이템(bonus) 1개 + 클리어 패널 줄(아이템 이름 둘),
 ## 같은 칸을 다시 구조하면 아이템 없음, 도감 화면이 구한 만큼 열리고 나머지는 실루엣.
 func _check_rescue() -> void:
 	var inv := GameState.sec(GameState.INVENTORY_SECTION)
 	var keep := {}
-	for item in ["fuel_boost", "shield"]:
+	for item in GameState.ITEMS:
 		if GameState._cfg.has_section_key(inv, item):
 			keep[item] = GameState.item_count(item)
 			GameState._cfg.erase_section_key(inv, item)
-	var want := {"fuel_boost": 0, "shield": 0}
+	var want := {}
+	for item in GameState.ITEMS:
+		want[item] = 0
 	var n := 0
 	for r in GameState.Rescues.LIST:
 		if r.stage == "":
@@ -884,14 +890,19 @@ func _check_rescue() -> void:
 			_check("rescue: %s has a rescue run in FlowRunner" % r.stage, false)
 			continue
 		want[r.item] += 1
+		want[r.bonus] += 1
 		n += 1
 		var st := await _rescue_run(r.stage)
-		_check("rescue: %s first rescue gives %s x1 (count %d)" % [r.stage, r.item, want[r.item]], st.rescued
-			and GameState.last_rescue.get("item", "") == r.item and GameState.item_count(r.item) == want[r.item]
-			and GameState.rescue_count() == n and _has_label(st.get_node("HUD"), tr("UI_RESCUED") % tr(r.name)))
+		var hud: Node = st.get_node("HUD")
+		_check("rescue: %s first rescue gives %s + %s x1 (counts %d, %d)" % [r.stage, r.item, r.bonus, want[r.item], want[r.bonus]],
+			st.rescued and GameState.last_rescue.get("item", "") == r.item and GameState.last_rescue.get("bonus", "") == r.bonus
+			and GameState.item_count(r.item) == want[r.item] and GameState.item_count(r.bonus) == want[r.bonus]
+			and GameState.rescue_count() == n and _has_label(hud, tr("UI_RESCUED") % tr(r.name))
+			and _has_label(hud, tr("UI_RESCUE_ITEM") % tr(GameState.ITEMS[r.bonus].name)))
 	var again := await _rescue_run("stage71")
-	_check("rescue: second rescue of stage71 gives nothing", again.rescued and GameState.last_rescue == {"index": 0, "item": ""}
-		and GameState.item_count("fuel_boost") == want.fuel_boost and _has_label(again.get_node("HUD"), tr("UI_RESCUE_AGAIN")))
+	_check("rescue: second rescue of stage71 gives nothing", again.rescued
+		and GameState.last_rescue == {"index": 0, "item": "", "bonus": ""}
+		and GameState.item_count("fuel_boost") == want.fuel_boost and GameState.item_count("gravity_down") == want.gravity_down and _has_label(again.get_node("HUD"), tr("UI_RESCUE_AGAIN")))
 	GameState.goto_rescue_book()
 	var book := await _wait_scene("RescueBook")
 	var shades := 0
