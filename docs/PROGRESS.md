@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T155 149칸 + 선택 화면 🔍 (T154 스펙 8절·PLAN "141~149 구간 태스크 표" — 그 뒤 T156a~e Stage 141~145 → T157 이중 테서랙트 엔진 → T158a~d Stage 146~149 → 149 마감 끝 `loop/STOP`)
+**다음 태스크:** T156a Stage 141 — 김 속에서만 민다 (스펙 `docs/superpowers/specs/2026-12-25-stage141-150-ideas.md` 2절 141 줄·PLAN "141~149 구간 태스크 표" — 그 뒤 T156b~e → T157 이중 테서랙트 엔진 → T158a~d Stage 146~149 → 149 마감 끝 `loop/STOP`)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -287,7 +287,7 @@
 - [x] INBOX 2026-12-22 18:15 아이템 보상표 다시 짜기 (단원 보상 35~135 = 다음 다섯 칸 지름길 + 곁들임 1~2 + 연료·보호막 보너스 9, stage140 시작안, 구조 첫 보상 + 행성 아이템, FlowRunner ok=true, [`docs/tasks/INBOX-unit-rewards.md`](tasks/INBOX-unit-rewards.md)) — 2026-12-25
 - [x] T153. 140 중간 QA 🔍 (리플레이 1~140 + objects 다섯 구간 모두 true · FlowRunner ok=true PASS 176 · `curve.py` 단원 26·27 + 기믹 칸·"밀기 하나" 읽기 고침 · difficulty 131~140 튀는 목록 · 사람 확인 목록 [`docs/tasks/T153-qa.md`](tasks/T153-qa.md), STOP 없음) — 2026-12-25
 - [x] T154. 141~150 아이디어 문서 (단원 28 "센 것들의 행진" 141~145(142·144 강화 테서랙트, 145 마무리 + 가장 긴 피날레) · 29 "두 개의 문" 146~149(이중 테서랙트 일반 2 직렬·일반 2 병렬·강화 1 + 일반 1·강화 2), 141~ 기믹 하한 8·창 15~22%·연료 ≤ 90%, 150 = 사람과 별도 논의, [스펙](superpowers/specs/2026-12-25-stage141-150-ideas.md)) — 2026-12-25
-- [ ] T155. 149칸 + 선택 화면 🔍 (단원 28·29, 엔딩 = 149 뒤, robust MAX_STAGE 149)
+- [x] T155. 149칸 + 선택 화면 🔍 (SLOT_COUNT 149 · 단원 28 "센 것들의 행진"(en March of Might)·29 "두 개의 문"(네 칸) · 별자리 28 발자국·29 납작한 마름모 · S141~S149·UNIT28/29 13언어 + 글꼴 · FlowRunner 149/29 final stage149 ok=true · robust MAX_STAGE 149 · 리플레이 1~140 true, [문서](tasks/T155-units2829.md)) — 2026-12-25
 - [ ] T156a. Stage 141 — 김 속에서만 민다
 - [ ] T156b. Stage 142 — 거성을 넘는 바람을 고른다 (강화 테서랙트)
 - [ ] T156c. Stage 143 — 큰 링 전에 원반 틈으로
@@ -304,15 +304,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-25 셋째):** T154 141~150 아이디어 문서 DONE(문서만) — [`docs/superpowers/specs/2026-12-25-stage141-150-ideas.md`](superpowers/specs/2026-12-25-stage141-150-ideas.md). PLAN "141~149 구간 태스크 표" · RULES 141~ 한 줄 · GIMMICKS 이중 테서랙트 배치 줄. 150 칸 = "사람과 별도 논의 예정"(초강화 후보 안 냄, 사람 결정 대기에 안 올림).
-- **다음 = T155 149칸 + 선택 화면 🔍**(T150 방식, `docs/tasks/T150-units2627.md`가 틀): `SLOT_COUNT` 149 · 단원 28 "센 것들의 행진"(March of the Mighty)·29 "두 개의 문"(Two Doors) · `S141~S149_NAME` 13언어 + 글꼴 서브셋 · `UNIT_SHAPES` 단원 29는 네 점(150이 다섯째) · 엔딩 = 149 뒤 · robust `MAX_STAGE` 149. 칸 수 149인 이유 = 스펙 리뷰(빈 150칸 화면을 새로 만들지 않음).
-- **141~ 기준(RULES 새 줄):** 기믹 하한 8 · 판단 4~5 · 창 15~22%(첫 칸 ≤ 27%) · 기본 해법 연료 ≤ 90% · 별/WIN 0.15~0.35 · 우회로 ≤ 2% — 탐색 첫 단계 점수에. 테서랙트 정답 모양 142 ◆ · 144 ▲.
-- **이중 테서랙트 엔진 = T157**(145 뒤, 146 전): 지금 `StageBase` `Tess` 3층은 방 하나(`tess_room` 자식 하나)만 앎 — 방 둘로 일반화하되 방 하나인 81~90·134·139·142·144가 한 줄도 다르게 돌면 안 됨(리플레이 1~145 회귀). 스펙 7절.
-- **보상:** Stage 145 마감 바퀴가 141~145 지름길로 `stage140` 줄, 146~149 지름길로 `stage145` 줄(`docs/tasks/INBOX-unit-rewards.md`, FlowRunner `_check_unit_rewards`도). 146~149 지름길은 마지막 본 맵에서만.
+- **이번(2026-12-25 넷째):** T155 149칸 + 선택 화면 DONE — [`docs/tasks/T155-units2829.md`](tasks/T155-units2829.md). 단원 영어 이름은 목록 "0/5"와 겹쳐 en **March of Might**·de Machtmarsch·es Marcha titánica로 줄임(스펙 0절도 고침). 별자리 29 = 납작한 마름모 네 점(150이 다섯째 점).
+- **다음 = T156a Stage 141 "김 속에서만 민다"**(스펙 2절 141 줄, 단원 28 첫 칸 — 새 무대 없이 강화판 8개: 용암·액체질소 김 · 밀리초 펄서 × 혜성 박자 · 거대 요정 급유² · 캐링턴 · 가속 반사판 · 행성 M, 1600×756). 지름길 = 용암 무효(→ 액체질소 약화). 141~ 기준(RULES 141~ 줄): 기믹 하한 8 · 판단 4~5 · 창 15~22%(단원 첫 칸 ≤ 27%) · 기본 연료 ≤ 90% · 별/WIN 0.15~0.35 · 우회로 ≤ 2% — 탐색 첫 단계 점수에. 앞 스테이지 문서 = `docs/stages/stage140.md` "구현 결과"만.
+- **T156a에서 함께:** `FlowRunner`에 `_check_mid_unit_clear("stage140")` 한 줄(141이 STAGES 끝이 되면 돎). `SLOT_NAMES` 141은 이미 `S141_NAME`(제목을 바꾸면 strings.csv 13언어 + subset + `filesystem_manage` reimport 뒤 아무 `write_text`로 스캔을 일으켜야 `.translation`이 다시 만들어짐 — reimport 하나로는 안 바뀜, T155).
+- **이중 테서랙트 엔진 = T157**(145 뒤, 146 전): `StageBase` `Tess` 3층은 방 하나만 앎 — 방 둘로 일반화하되 방 하나인 81~90·134·139·142·144가 한 줄도 다르게 돌면 안 됨(리플레이 1~145 회귀). 스펙 7절.
+- **보상:** Stage 145 마감 바퀴가 141~145 지름길로 `stage140` 줄, 146~149 지름길로 `stage145` 줄(`docs/tasks/INBOX-unit-rewards.md`, FlowRunner `_check_unit_rewards`도).
 - **일정:** Stage 149 마감 바퀴 끝 `loop/STOP`(내용 `human 2026-12-25 10:00: stop after Stage 149 (user schedule)`). INBOX 10:00 항목은 그때 "처리됨"으로.
-- **도구(공통):** checks = `bash loop/checks.sh`(2분 넘음). 리플레이 = 헤드리스 `ReplayRunner.tscn -- from=N to=M` — **1~60·61~90·91~110·111~125·126~140**로 나눠(둘씩 동시) 각 5분 안. FlowRunner = `bash _tmp/flow.sh`(분리 `APPDATA`, 약 6분, 백그라운드). 선택 화면 = `_tmp/t153_sel.tscn`(같은 `APPDATA`).
+- **도구(공통):** checks = `bash loop/checks.sh`(2분 넘음). 리플레이 = 헤드리스 `ReplayRunner.tscn -- from=N to=M` — **1~60·61~90·91~110·111~125·126~140**(둘씩 동시, 각 5분 안, 141~는 새 구간). FlowRunner = `bash _tmp/flow.sh`(분리 `APPDATA`, 약 4분). 선택 화면 = `_tmp/t155_sel.tscn`(같은 `APPDATA`).
 - **작업 트리:** 사람 세션 파일이 섞일 수 있음 — 커밋은 경로 지정. 반복 FRB 색(`AbilityPlanet.C_FRB_STRONG`)은 사람이 바꿈, 되돌리지 말 것. 에디터 로그 `turret_burst.svg`·`turret_deploy_strong.svg` "Failed loading"·Turret/RescueCapsule placeholder 줄은 이전부터 있음.
-- **🧑 사람 할 일:** 141~150 스펙 확인(단원 이름·테서랙트 칸·146~149 단계 나누기·칸 149) · 150 브레인스토밍 · T153 확인 목록(131~140) · 새 보상표 확인 · 140 확인 · ASSETS "사람 선택 대기(나중에)".
+- **🧑 사람 할 일:** 141~150 스펙 확인 · 150 브레인스토밍 · T153 확인 목록(131~140) · 새 보상표 확인 · 단원 28·29 이름·별자리(T155 스크린샷) · ASSETS "사람 선택 대기(나중에)".
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - ~~[T152j] Stage 140 밀기 2가 길에 필요 없음(세 바퀴, 순서 셋 다 밀기 하나로 대신됨 — 밀기가 진행 방향으로만 나가서) — (A) 140만 "밀기 하나만 빼도 0"을 풀어 밀기 2 없이 이기는 비율 ≤ 30% 허용(앞선 후보 `t152j_lead.json` 창 28% 그대로, 도착 속력 ≥ 352 넣으면 약 10%라 다시 맞춤) · (B) **밀기 하나 판**: 판단 ③ "링 안 밀기 2"를 버리고 링을 밀기 1 시작 자리(확산 폭발 뒤)로 — 판단 셋·기믹 7, 1~2바퀴 · (C) 밀기 사이에 방향을 바꾸는 기믹(반사판 등)을 더해 다시 생성, 2바퀴 이상·되는지 모름 · **추천 (B)**(판단이 정직하고 피날레는 그대로, (A)는 밀기 2가 장식) — `docs/stages/stage140.md` 둘째·셋째 바퀴~~ → 답 (B) INBOX 2026-12-24 03:35(139 마감 뒤 처리)
