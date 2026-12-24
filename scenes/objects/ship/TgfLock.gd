@@ -22,7 +22,7 @@ func set_state(frames_left: int, f: int) -> void:
 func _draw() -> void:
 	var u := clampf(float(left) / total, 0.0, 1.0)
 	# 남은 시간 호(굵고 옅은 + 가는 밝은). 회전하는 우주선 안에서도 화면 위에서 시작하게 부모 회전을 되돌린다.
-	var a0: float = -PI / 2.0 - (get_parent() as Node2D).rotation
+	var a0: float = -PI / 2.0 - (get_parent() as Node2D).rotation - rotation  # 렌즈 머리 회전(rotation)도 빼서 화면 기준 유지
 	draw_arc(Vector2.ZERO, R, a0, a0 + TAU * u, 48, Color(C_LOCK, 0.25), 6.0, true)
 	draw_arc(Vector2.ZERO, R, a0, a0 + TAU * u, 48, Color(C_LOCK, 0.9), 2.0, true)
 	# 끊긴 바깥 고리(깜빡임) = "엔진이 막혔다".

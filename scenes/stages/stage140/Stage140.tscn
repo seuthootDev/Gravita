@@ -105,21 +105,25 @@ target = NodePath("../PlanetL")
 position = Vector2(153.62, 459.65)
 radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -48.0)
+turn_deg = -15.0
 
 [node name="FinRing1" parent="." instance=ExtResource("ring")]
 position = Vector2(1639.6, 622.9)
 radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -60.0)
+turn_deg = 40.0
 
 [node name="FinRing2" parent="." instance=ExtResource("ring")]
 position = Vector2(1854.4, 132.1)
 radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -60.0)
+turn_deg = -15.0
 
 [node name="FinRing3" parent="." instance=ExtResource("ring")]
 position = Vector2(2266.9, 503.1)
 radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -60.0)
+turn_deg = 40.0
 
 [node name="WormIn" parent="." instance=ExtResource("4w")]
 position = Vector2(1027.1, 245.1)

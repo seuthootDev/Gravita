@@ -580,19 +580,23 @@ func _update_lens(count: bool) -> void:
 	var pos := ship.global_position
 	var off := Vector2.ZERO
 	var off2 := Vector2.ZERO  # T151b 둘째 상: 보통 렌즈는 같은 어긋남, 링은 반대
+	var turn := 0.0  # 아인슈타인 링: 두 상의 머리 회전(2026-12-24)
 	var two := false
 	var w := 0.0
 	for l in _lenses:
 		var lw: float = l.weight(pos)
-		off += l.shift * lw
 		w = maxf(w, lw)
-		if l.has_method("ghost_shift"):
-			off2 += l.ghost_shift() * lw
+		if l.has_method("images"):
+			var im: Array = l.images(pos)
+			off += im[0]
+			off2 += im[1]
+			turn += im[2]
 			two = two or (lw > 0.0 and l.doubles())
 		else:
+			off += l.shift * lw
 			off2 += l.shift * lw
-	ship.set_lens_offset(off)
-	ship.set_ghost(two, off2)
+	ship.set_lens_offset(off, turn)
+	ship.set_ghost(two, off2, turn)
 	if count:
 		if w > 0.0:
 			lens_frames += 1

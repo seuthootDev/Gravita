@@ -33,6 +33,6 @@ func _draw() -> void:
 	draw_line(Vector2(8, 13), Vector2(4, 5), Color(C_RIM, a), 1.0, true)
 	draw_line(Vector2(17, -6), Vector2(11, -2), Color(C_RIM, a), 1.0, true)
 	# 남은 멈춤 호. 회전하는 우주선 안에서도 화면 위에서 시작하게 부모 회전을 되돌린다.
-	var a0: float = -PI / 2.0 - (get_parent() as Node2D).rotation
+	var a0: float = -PI / 2.0 - (get_parent() as Node2D).rotation - rotation  # 렌즈 머리 회전(rotation)도 빼서 화면 기준 유지
 	draw_arc(Vector2.ZERO, R + 6.0, a0, a0 + TAU * u, 48, Color(C_ICE, 0.25), 6.0, true)
 	draw_arc(Vector2.ZERO, R + 6.0, a0, a0 + TAU * u, 48, Color(C_ICE, 0.95), 2.0, true)

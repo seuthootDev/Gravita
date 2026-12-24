@@ -241,16 +241,24 @@ var lens_offset := Vector2.ZERO
 const BOOSTER_POS := Vector2(-31, 0)
 
 
-func set_lens_offset(world_off: Vector2) -> void:
-	if world_off == Vector2.ZERO and lens_offset == Vector2.ZERO:
+## turn = 그림 머리 회전(rad, 아인슈타인 링 2026-12-24 — 그림만 돌고 실제 진행 방향·판정은 그대로).
+var lens_turn := 0.0
+
+
+func set_lens_offset(world_off: Vector2, turn := 0.0) -> void:
+	if world_off == Vector2.ZERO and lens_offset == Vector2.ZERO and turn == 0.0 and lens_turn == 0.0:
 		return
 	lens_offset = world_off
+	lens_turn = turn
 	var local := world_off.rotated(-rotation)
 	$ShipSprite.position = local
-	booster_sprite.position = BOOSTER_POS + local
+	$ShipSprite.rotation = turn
+	booster_sprite.position = BOOSTER_POS.rotated(turn) + local
+	booster_sprite.rotation = turn
 	for n in [_sparks, _lock, _ice, _shield]:
 		if n:
 			n.position = local
+			n.rotation = turn
 
 
 ## 아인슈타인 링(T151b) 둘째 상: on이면 우주선 그림 전체(선체·불꽃·전기 불꽃·잠김·얼음·보호막)를 같은 상태로 world_off 자리에 하나 더 그린다.
@@ -259,7 +267,7 @@ func set_lens_offset(world_off: Vector2) -> void:
 var _ghosts := {}
 
 
-func set_ghost(on: bool, world_off: Vector2) -> void:
+func set_ghost(on: bool, world_off: Vector2, _turn := 0.0) -> void:
 	if not on:
 		for g in _ghosts.values():
 			g.visible = false
@@ -280,6 +288,7 @@ func set_ghost(on: bool, world_off: Vector2) -> void:
 		g.modulate = src.modulate
 		g.scale = src.scale
 		g.position = src.position + d
+		g.rotation = src.rotation
 		g.queue_redraw()
 
 
