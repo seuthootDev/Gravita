@@ -141,11 +141,12 @@ def score(l, S, cur=0., n=int(os.environ.get("NS", 9600))):
     if s < cur: return dict(o, s=0)
     r_ = np.random.default_rng(3); I = lambda a, b: r_.integers(a, b, 320); t = int(round(l['fuel']*60)); Y = [np.arange(4, PER, 8), I(0, 200), I(3, t + 1), I(0, 300), I(3, t + 1)]; m_ = max(20, int((res(l, Y) == 1).sum()))
     dr = [float((res(l, z(Y, i)) == 1).sum()/m_) for i in (2, 4)] + [float((res(rm(l, key(l, 'spr')), Y) == 1).sum()/m_)]; o['drop'] = [m_] + [round(x, 3) for x in dr]
-    for x in dr: s *= 1/(1 + 15*x)
+    for i_, x in enumerate(dr):
+        if not (i_ == 1 and os.environ.get('NO2')): s *= 1/(1 + 15*x)  # NO2 = 밀기 2 빼기 기준 뺌(INBOX 2026-12-26 00:00 ①)
     if s < cur: return dict(o, s=0)
     V = wins(X, w); V = V[np.random.default_rng(1).permutation(len(V))]; sf, gf = steamfrac(l, V); o['steam'] = (round(sf, 2), round(gf, 2)); s *= (.2 + .8*clip(sf/.8))*(.5 + .5*clip(gf/.7))
     if s < cur: return dict(o, s=0)
-    il = idle(l); h = hold(l); o['idle'] = il; o['hold'] = round(h, 2); s *= 1/(1 + il/2)/(1 + 6*h)
+    il = idle(l); h = hold(l); o['idle'] = il; o['hold'] = round(h, 2); s *= 1/(1 + il/2*(8 if os.environ.get('NO2') else 1))/(1 + 6*h)
     if s < cur: return dict(o, s=0)
     us = q['used'].reshape(w.shape); w2 = w & (us <= .9)
     if w2.sum() < 8: s *= .4; w2 = w
