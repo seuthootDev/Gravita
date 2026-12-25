@@ -274,7 +274,7 @@ def st_fl(r, c):  # 거대 플레어를 맨 끝에: 기본 길에서 215px 넘�
         for i, ph in enumerate(phis):
             if Hb[(ph + dB) % 900].any(): continue
             kf = H[i].mean(); og = kf/max(1e-9, 1 - kf); Lw = len(np.unique(Ls[~H[i]]))/len(np.arange(0, PER, 12))
-            if not (.3 <= og <= 1.2 and Lw >= .15): continue
+            if not (.3 <= og <= float(os.environ.get('FLOG', 1.2)) and Lw >= .15 and Lw <= float(os.environ.get('FLLW', 1))): continue  # FLLW: 마감 바퀴 창 상한(.22)
             near = Hb[(ph + np.r_[-60:-10, 11:61]) % 900].mean()  # 기본 L 곁이 끊기면 더 좋음
             sc = -abs(og - .45) + .5*near
             if best is None or sc > best[0]: best = (sc, p, ph, og, Lw, near)
