@@ -101,7 +101,7 @@ def pushin(l, X, Y, A, N):  # 궤적별: 밀기 프레임 절반 이상이 꼬�
     fr = np.arange(X.shape[0])[:, None]; pk = (fr >= np.asarray(A)[None]) & (fr < (np.asarray(A) + np.asarray(N))[None])
     with np.errstate(invalid='ignore'): it = intail(l, X, Y)
     return (it & pk).sum(0) >= .5*np.asarray(N)
-def hole(r, l, m, key, sel, okp, lo=.15, hi=.22, ntry=80):
+def hole(r, l, m, key, sel, okp, lo=.15, hi=.22, ntry=80, avoid=None):
     """층 m 블랙홀(key)을 갈래 sel 길 위 점에 — 창(L 비율) lo~hi에 가장 가까운 자리."""
     l = copy.deepcopy(l); l.pop(key, None); qs = sweep(l, m, 500, trace=True); tr = qs['tr']; idx = np.nonzero(sel)[0]; kg = l['_i']['kg']
     if len(idx) < 5: return no(key + '0')
@@ -113,8 +113,9 @@ def hole(r, l, m, key, sel, okp, lo=.15, hi=.22, ntry=80):
         if inb(p, 60) and okp(p): cand.append(p)
     best = None
     for p in cand:
-        l2 = dict(l, **{key: rd(p)}); s = float((sweep(l2, m, MF)['res'] == 17).mean())
+        l2 = dict(l, **{key: rd(p)}); wv = sweep(l2, m, MF)['res'] == 17; s = float(wv.mean())
         d = 0 if lo <= s <= hi else min(abs(s - lo), abs(s - hi))
+        if avoid is not None: d += max(0., float((avoid & wv).sum()/max(1, min(avoid.sum(), wv.sum()))) - .2)  # 셋째 바퀴: 층 1 이긴 L과 겹침 ≤ 20%
         if best is None or d < best[0]: best = (d, l2, s)
         if d == 0: break
     if best is None: return no(key + 'c')

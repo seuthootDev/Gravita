@@ -125,10 +125,13 @@ def st_holes(r, l):
     q1, up, dn = branch(pl(l), 1); al = alive_to(q1, l['_i']['kg'] + 30)
     x = hole(r, pl(l), 1, 'HA', up if up.sum() >= 8 else al, lambda p: dist(p, l['planets'][PL]['p']) > 150 and dist(p, l['ship']) > 250 and dist(p, l['G']) > 120)
     if not x: return None
-    l2, w1 = x; l['HA'] = l2['HA']
+    l2, w1 = x; l['HA'] = l2['HA']; a1 = sweep(pl(l), 1)['res'] == 17
     q2, up2, dn2 = branch(pl(l), 2); al2 = alive_to(q2, l['_i']['kg'] + 30)
-    x = hole(r, pl(l), 2, 'HB', dn2 if dn2.sum() >= 8 else al2, lambda p: dist(p, l['HA']) > 300 and dist(p, l['ship']) > 250 and dist(p, l['G']) > 120)
+    if dn2.sum() < 8: return no('hB0')  # 셋째 바퀴: 층 2는 아래 갈래여야(위 갈래면 층 1과 같은 L)
+    x = hole(r, pl(l), 2, 'HB', dn2, lambda p: dist(p, l['HA']) > 300 and dist(p, l['ship']) > 250 and dist(p, l['G']) > 120, avoid=a1)
     if not x: return None
+    b2 = sweep(dict(pl(l), HB=x[0]['HB']), 2)['res'] == 17
+    if (a1 & b2).sum()/max(1, min(a1.sum(), b2.sum())) > .3: return no('hBov')
     l2, w2 = x; l['HB'] = l2['HB']; l['_i']['w'] = [w1, w2]; return True
 def L3win(l, A, N):  # 층 3: L 전체 x 밀기 격자 -> 이긴 배열 (nL, nP)
     LL = np.repeat(LS, len(A)); AA = np.tile(A, len(LS)); NN = np.tile(N, len(LS)); q = go(pl(l), [LL, AA, NN], 3)

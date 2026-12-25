@@ -1,5 +1,5 @@
 # T158b Stage 147 점수·다듬기. python t158b_opt.py <seed> <secs> <in.json ...> -> t158b_o_<seed>.json  [o, l, sol3]
-#  점수(둘째 바퀴 + 밀기가 자기꼬리 안 비율 tf ≥ 60%, NA=30 권장 — 1600x900에선 꼬리가 출발 130f 넘어서) = 층 1·2 창(L 비율) 15~22% · 층 3 창 15~22% · 층 3 방치·◆ 없이·● 없이 ≤ 2% · 강화 → 원본 30% 이상(캐링턴·FRB = 층 1, 역중력건 = 층 2, 자기꼬리 = 층 3).
+#  셋째 바퀴: + 층 3 꼬리 안 해법 띠 bw(≥ 8f 목표, band3). 점수(둘째 바퀴 + 밀기가 자기꼬리 안 비율 tf ≥ 60%, NA=30 권장 — 1600x900에선 꼬리가 출발 130f 넘어서) = 층 1·2 창(L 비율) 15~22% · 층 3 창 15~22% · 층 3 방치·◆ 없이·● 없이 ≤ 2% · 강화 → 원본 30% 이상(캐링턴·FRB = 층 1, 역중력건 = 층 2, 자기꼬리 = 층 3).
 import sys, json, time, math, copy, os, numpy as np
 from t158b_gen import *
 E = math.exp
@@ -15,6 +15,23 @@ def chg(a, b):
 def tailfrac(l, w, A, N):  # 층 3 이긴 칸 중 밀기 프레임 절반 이상이 강화 자기꼬리 안인 비율 (T158b 둘째 바퀴, 판단 ⑤)
     i, j = np.where(w)
     return float(pushin(l, *traces(pl(l), LS[i], A[j], N[j])[1:], A[j], N[j]).mean()) if len(i) else 0.
+def band3(l, w, A, N, k=6):  # 셋째 바퀴: 층 3 꼬리 안 해법 띠 — 이긴 칸(꼬리 안) 중 이웃이 많은 k개의 L·A·N ±9 최소 띠, 그 최댓값과 해법
+    i, j = np.where(w)
+    if not len(i): return 0, None
+    kk = pushin(l, *traces(pl(l), LS[i], A[j], N[j])[1:], A[j], N[j]); i, j = i[kk], j[kk]
+    if not len(i): return 0, None
+    nb = np.array([w[max(0, a - 2):a + 3, :].sum() for a in i]); best = (0, None)
+    for t in np.argsort(-nb)[:k]:
+        L0, a0, n0 = int(LS[i[t]]), int(A[j[t]]), int(N[j[t]]); P = []
+        for d in range(-9, 10): P += [(L0 + d, a0, n0), (L0, max(0, a0 + d), n0), (L0, a0, max(1, n0 + d))]
+        P = V_(P).T; P[0] %= PER; h3 = (go(pl(l), list(P), 3)['res'] == 1).reshape(19, 3).T; bw = []
+        for h in h3:
+            a_ = b_ = 9
+            while a_ > 0 and h[a_-1]: a_ -= 1
+            while b_ < 18 and h[b_+1]: b_ += 1
+            bw.append(int(b_ - a_ + 1) if h[9] else 0)
+        if min(bw) > best[0]: best = (min(bw), (L0, a0, n0, bw))
+    return best
 def score(l, cur=0.):
     a, b = w12(l); o = dict(w1=round(float(a.mean()), 3), w2=round(float(b.mean()), 3)); s = band(o['w1'])*band(o['w2'])
     ov = float((a & b).sum()/max(1, min(a.sum(), b.sum()))); o['ov'] = round(ov, 2); s *= E(-6*max(0, ov - .2))  # 둘째 바퀴: 층 1·2 출발 L이 겹치면 판단 ③이 ①과 같음 -> 겹침 ≤ 20%
@@ -25,6 +42,8 @@ def score(l, cur=0.):
     e3 = int(w[LS < 360].sum()); o['e3'] = e3
     s *= 1/(1 + i3)/(1 + nA/2)/(1 + nB/2)*min(1, e3/40)
     tf = tailfrac(l, w, A, N); o['tf'] = round(tf, 2); s *= .1 + .9*min(1, tf/.6)
+    if s < cur: o['s'] = 0; return o
+    bw, sol = band3(l, w, A, N); o['bw'] = bw; o['sol'] = sol; s *= min(1, (bw + 1)/9)**2
     if s < cur: o['s'] = 0; return o
     ch = {}
     a2 = sweep(pl(orig(l, 'geo', 0)), 1)['res'] == 17; ch['geo'] = round(chg(a, a2), 2)
@@ -63,7 +82,7 @@ def mut(l, r, sc):
             if k == 16: q['p'] = rd(V_(pp['p']) + r.uniform(140, 260)*u(r.uniform(0, 360)))
             q['aim'] = round(math.degrees(math.atan2(pp['p'][1] - q['p'][1], pp['p'][0] - q['p'][0])), 2); q['reach'] = round(dist(q['p'], pp['p']) - 66, 1); q['phase'] = round(float(r.uniform(0, 4)), 3)
     return l
-KEYS = ('w1', 'w2', 'ov', 'n', 'Lw', 'e3', 'i3', 'nA', 'nB', 'tf', 'ch')
+KEYS = ('w1', 'w2', 'ov', 'n', 'Lw', 'e3', 'i3', 'nA', 'nB', 'tf', 'bw', 'ch')
 if __name__ == '__main__':
     seed, secs = int(sys.argv[1]), float(sys.argv[2]); r = np.random.default_rng(seed); t0 = time.time(); K = int(os.environ.get('TOP', 6)); it = 0
     pool = sorted([(score(l), l) for f in sys.argv[3:] for o, l, S in json.load(open(f))[:K]], key=lambda x: -x[0]['s'])[:K]
