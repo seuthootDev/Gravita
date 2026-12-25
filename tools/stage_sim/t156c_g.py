@@ -60,6 +60,7 @@ def st_bu(r, c):  # 확산 봉인탄: 기본 밀기 1이 끝날 무렵 길 앞 1
         if q2['seal_n'][0] or not alive(q2, b1 + 100): no('bu3'); continue
         E = [S[0], max(0, S[1] - 12), S[2] + 8, S[3] + 4, S[4]]  # 더 일찍·길게
         if not go(l2, [[x] for x in E])['seal_n'][0]: no('bu4'); continue
+        if os.environ.get('BU5', '1') == '1' and go(orig(l2, ('turret', len(l2['turret']) - 1)), [[x] for x in E])['seal_n'][0]: no('bu5'); continue  # 원본 탄(직접 맞을 때만)은 E를 안 잠가야
         c['l'] = l2; c['tb'] = tb; c['bc'] = cc; return c
     return None
 def st_tk(r, c):  # 급유선: 밀기 1 끝 뒤 길을 가로지르는 캡슐
@@ -189,6 +190,22 @@ def st_G(r, c):  # Goal = 통과 지도 칸: 이웃 조작은 오고 밀기 하�
     for w_ in l['worm']: far &= np.hypot(C[..., 0] - w_['p'][0], C[..., 1] - w_['p'][1]) > 150
     far &= (C[..., 0] > 60) & (C[..., 0] < W - 60) & (C[..., 1] > 60) & (C[..., 1] < H - 60)
     GPN = float(os.environ.get('GPN', .3)); okc = far & (bad <= .03) & (pn <= GPN*np.maximum(pf, .003)); v = np.where(okc, g0, -9); i_, j_ = np.unravel_index(int(np.argmax(v)), v.shape)
+    if os.environ.get('GTOP'):  # 위 칸 GTOP개를 실제로 잼: 웜홀 없이·밀기 2 없이 이기는 비율이 가장 낮은 칸(작은 표본)
+        Xs = X_(l, m=int(os.environ.get('GTM', 500)), step=24); kk = Xs[2] <= t - 4; best = None
+        for f_ in np.argsort(-v.ravel())[:int(os.environ['GTOP'])]:
+            a_, b_ = np.unravel_index(int(f_), v.shape)
+            if v[a_, b_] < .05: break
+            l['G'] = rd(C[a_, b_]); q = go(l, S1(c)); Sg = list(c['S'])
+            if not (q['res'][0] == 1 and q['warped'][0] == 1):
+                qq = go(l, list(Pm)); wi = np.where((qq['res'] == 1) & (qq['warped'] == 1))[0]
+                if not len(wi): continue
+                Sg = [int(x) for x in Pm[:, wi[len(wi)//2]]]
+            w_ = Wn(l, Xs)[0]; n_ = int(w_.sum())
+            if n_ < 8: continue
+            nw_ = Wn(nowm(l), Xs)[0].sum()/n_; np2_ = (Wn(l, g.z(Xs, 4))[0] & kk[None]).sum()/max(1, (w_ & kk[None]).sum()); sc_ = nw_ + np2_
+            if best is None or sc_ < best[0]: best = (sc_, a_, b_, round(float(nw_), 3), round(float(np2_), 3), Sg)
+        if best is None: return no('Gtop')
+        i_, j_ = best[1], best[2]; c['gt'] = best[3:5]; c['S'] = best[5]
     if g0[i_, j_] < .05: return no('Gw_g0')
     if not okc[i_, j_]: return no('Gw_bad')
     l['G'] = rd(C[i_, j_]); q = go(l, S1(c))
@@ -214,7 +231,44 @@ def st_nd(r, c):  # 기본 해법은 캡슐 없이 짐(nd2, 138 INBOX (A))
     l, S = c['l'], c['S']
     if go(g.rm(l, ('turret', TK)), S1(c))['res'][0] == 1: return no('nd2')
     return c
-STG = [(st_fm, 6), (st_bu, 3), (st_tk, 4), (st_m, 5), (st_p2, 5), (st_tg, 2), (st_sm, 6), (st_w, 4), (st_bd, 1), (st_G, 2), (st_nd, 1)]
+def st_fm0(r, c):  # FMLATE: 거대 플레어 자리 잡이(맵 밖, 영향 없음) — 맨 끝 st_fl이 옮김
+    c['l']['planets'].append(dict(p=(-5000.0, -5000.0), cls=0, ab='magnetar', strong=True, spin=int(r.choice([-1, 1])), phase=0.0)); return c
+def fl_hits(x, y, end, Ls, p, phis):  # 거대 링 해석 판정(sim42 T145b 식): 셀마다 phis 각각에 맞는지 (len(phis), n) — 길은 영향권 밖이라 플레어가 길을 안 바꿈
+    D = np.hypot(x - p[0], y - p[1]); Dp = np.vstack([D[:1], D[:-1]]); fr = np.arange(len(D))[:, None]
+    zf, zc = np.where((D < M.PLANET[0][1]*M.FLARE_REACH + 30) & (fr < end[None]) & (fr >= 1)); out = np.zeros((len(phis), D.shape[1]), bool)
+    if not len(zf): return out
+    d, dp = D[zf, zc], Dp[zf, zc]
+    for i, ph in enumerate(phis):
+        n_ = zf + ph + Ls[zc]; k = n_ % M.SGR_PERIOD; fl = (n_ // M.SGR_PERIOD) % M.FLARE_EVERY == M.FLARE_EVERY - 1; R2 = M.PLANET[0][0] + k*M.FLARE_STEP; s2 = d - R2
+        h = fl & (R2 < M.PLANET[0][1]*M.FLARE_REACH) & ((np.abs(s2) <= M.FLARE_HALF_W) | ((k >= 1) & ((dp - (R2 - M.FLARE_STEP))*s2 < 0)))
+        np.logical_or.at(out[i], zc[h], True)
+    return out
+def st_fl(r, c):  # 거대 플레어를 맨 끝에: 기본 길에서 215px 넘게(작은 링·중력·꺾임 안 닿음) — 거대 링만 L 박자로 이긴 칸을 끊음
+    U = r.uniform; l, S = c['l'], c['S']; q, T = xy(l, S); X = X_(l); w, _ = Wn(l, X); V = g.wins(X, w); n0 = len(V)
+    if os.environ.get('FLDUMP'): json.dump(json.load(open('_t156c_fl.json')) + [[l, S]] if os.path.exists('_t156c_fl.json') else [[l, S]], open('_t156c_fl.json', 'w'))
+    if n0 < 12: return no('fl0')
+    qq = go(l, list(V.T), trace=True); x = V_([t_[0] for t_ in qq['tr']]); y = V_([t_[1] for t_ in qq['tr']]); end = np.where(qq['res'] > 0, qq['fr'], 10**6); Ls = V[:, 0] % PER
+    Lu = np.unique(Ls); phis = np.arange(0, 900, 3); dB = np.arange(-9, 10); best = None
+    P = [z['p'] for z in l['planets'][1:]]; Z = l['smbh'][0]['p']; e = len(T) if q['res'][0] == 0 else int(q['fr'][0]) + 1
+    ks = [k for k in range(5, min(e - 2, S[1] + S[2] + 90)) if inb(T[k], 40)]
+    for _ in range(int(os.environ.get('FLN', 40))):
+        k = int(r.choice(ks)); p, _ = side(T, k, r.choice([-1, 1])*U(float(os.environ.get('FLA', 220)), float(os.environ.get('FLB', 300))))
+        if not inb(p, 55) or np.hypot(*(T[:e, :2] - p).T).min() < 215 or dist(p, l['ship']) < 140 or min(dist(p, z) for z in P) < 200 or dist(p, Z) < 260 \
+           or min(dist(p, t['p']) for t in l['turret']) < 90 or min(dist(p, w_['p']) for w_ in l['worm']) < 100 or dist(p, l['G']) < 100: no('fl1'); continue
+        H = fl_hits(x, y, end, Ls, p, phis); Hb = fl_hits(T[:e, :1], T[:e, 1:2], np.array([e]), np.array([S[0] % PER]), p, np.arange(0, 900))[:, 0]
+        for i, ph in enumerate(phis):
+            if Hb[(ph + dB) % 900].any(): continue
+            kf = H[i].mean(); og = kf/max(1e-9, 1 - kf); Lw = len(np.unique(Ls[~H[i]]))/len(np.arange(0, PER, 12))
+            if not (.3 <= og <= 1.2 and Lw >= .15): continue
+            near = Hb[(ph + np.r_[-60:-10, 11:61]) % 900].mean()  # 기본 L 곁이 끊기면 더 좋음
+            sc = -abs(og - .45) + .5*near
+            if best is None or sc > best[0]: best = (sc, p, ph, og, Lw, near)
+    if best is None: return no('fl2')
+    l2 = copy.deepcopy(l); l2['planets'][FM]['p'] = rd(best[1]); l2['planets'][FM]['phase'] = round(best[2]/60, 4)
+    if go(l2, S1(c))['res'][0] != 1: return no('fl3')
+    c['l'] = l2; c['fl'] = tuple(round(float(v), 3) for v in best[2:]); return c
+FMLATE = os.environ.get('FMLATE', '1') == '1'
+STG = [(st_fm0 if FMLATE else st_fm, 1 if FMLATE else 6), (st_bu, 3), (st_tk, 4), (st_m, 5), (st_p2, 5), (st_tg, 2), (st_sm, 6), (st_w, 4), (st_bd, 1), (st_G, 2), (st_nd, 1)] + ([(st_fl, 1)] if FMLATE else [])
 DL = TDL = 1e18; TM = {}
 def gen(r, c=None, i=0):
     global TDL
@@ -236,7 +290,7 @@ def wfix(l): l = copy.deepcopy(l); l['worm'][0]['item'] = 'ability_off'; return 
 def ch(l2, X, w, n): v = Wn(l2, X)[0]; return float(((w & ~v).sum() + (v & ~w).sum())/n), float(v.any(1).mean())
 def fuel_use(l, S): t = tk(l); return (S[2] + S[4])/(t + .25*t)
 def ev(l, full_=False):
-    X = X_(l); w, q = Wn(l, X); n = int(w.sum())
+    X = X_(l, m=int(os.environ.get('EVM', 500))); w, q = Wn(l, X); n = int(w.sum())
     if n < 10: return -1, dict(n=n)
     Lw = float(w.any(1).mean())
     np1 = float(Wn(l, g.z(X, 2))[0].sum()/n); kk = X[2] <= tk(l) - 4; np2 = float((Wn(l, g.z(X, 4))[0] & kk[None]).sum()/max(1, (w & kk[None]).sum()))
@@ -258,7 +312,7 @@ def ok(l):
     P = [q['p'] for q in l['planets']]; T = [t['p'] for t in l['turret']]; Wp = [w['p'] for w in l['worm']]; G = l.get('G'); Z = l['smbh'][0]['p']
     return all(inb(p, 55) for p in P) and all(inb(t, 25) for t in T) and all(inb(w, 60) for w in Wp) and inb(Z, 70) and all(dist(P[i], P[j]) > 200 for i in range(len(P)) for j in range(i)) \
         and all(dist(t, p) > 90 for t in T for p in P + [l['ship']]) and all(dist(T[i], T[j]) > 80 for i in range(len(T)) for j in range(i)) and all(dist(w, p) > 100 for w in Wp for p in P) \
-        and all(dist(Wp[i], Wp[j]) > 150 for i in range(3) for j in range(i)) and all(dist(Z, p) > 260 for p in P) and all(dist(Z, t) > 200 for t in T) and all(dist(Z, w) > 200 for w in Wp) \
+        and all(dist(Wp[i], Wp[j]) > 150 for i in range(3) for j in range(i)) and all(dist(Z, p) > 260 for p in P) and all(dist(Z, t) > 200 for t in T) and all(dist(Z, w) > 200 for w in Wp[1:]) and dist(Z, Wp[0]) > 120 \
         and .3 <= l['fuel'] <= .7 and 320 <= l['vmax'] <= 480 and (G is None or (inb(G, 55) and all(dist(G, p) > 100 for p in P) and all(dist(G, w) > 60 for w in Wp) and dist(G, Z) > 200))
 def mut(l, r, sc, S=None):
     l = copy.deepcopy(l); N = r.normal
