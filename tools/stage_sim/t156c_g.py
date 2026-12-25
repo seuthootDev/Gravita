@@ -156,6 +156,13 @@ def st_w(r, c):  # 불안정 웜홀: 원반 뒤 길 위 입구 · 출구 A(이�
     ks = [k for k in range(c['ks'] + 5, min(len(T) - 2, c['ks'] + 110)) if inb(T[k], 90) and min(dist(T[k], z) for z in P) > 110 and min(dist(T[k], t['p']) for t in l['turret']) > 70]
     if not ks: return no('w0')
     k = int(r.choice(ks)); e = T[k, :2]; h = hd(T, k)
+    WAD = float(os.environ.get('WAD', 250))  # 셋째 바퀴 ①: 출구 A 뒤 길을 웜홀 없는 길 다발(기본 + 이웃 조작)에서 WAD px 넘게
+    if WAD > 0:
+        NB = []
+        for d in [(0, 0, 0, 0, 0), (12, 0, 0, 0, 0), (-12, 0, 0, 0, 0), (0, 5, 0, 0, 0), (0, -5, 0, 0, 0), (0, 0, 5, 0, 0), (0, 0, -5, 0, 0), (0, 0, 0, 8, 0), (0, 0, 0, -8, 0), (0, 0, 0, 0, 5), (0, 0, 0, 0, -5)]:
+            S_ = [max(1 if i in (2, 4) else 0, S[i] + d[i]) for i in range(5)]; S_[0] %= PER; Tn = xy(nowm(l), S_)[1]
+            if len(Tn) > k: NB.append(Tn[k:, :2])
+        NB = np.concatenate(NB) if NB else np.zeros((0, 2))
     for _ in range(25):
         A = V_((U(150, W - 150), U(110, H - 110))); B = V_((U(150, W - 150), U(110, H - 110)))
         if not all(inb(A + u(h)*d_, 70) for d_ in (150, 300, 420)): no('w1a'); continue
@@ -164,6 +171,14 @@ def st_w(r, c):  # 불안정 웜홀: 원반 뒤 길 위 입구 · 출구 A(이�
         l2 = copy.deepcopy(l); l2['worm'] = [dict(p=rd(e), partner=1, alt=2, ph=ph, off=a_, off_b=a_), dict(p=rd(A), partner=-1, exit=True), dict(p=rd(B), partner=-1, exit=True)]
         q2, T2 = xy(l2, S)
         if q2['warped'][0] != 1 or not alive(q2, k + 100): no('w2'); continue
+        if WAD > 0 and len(NB):
+            j = next((j for j in range(max(1, k - 5), len(T2)) if dist(T2[j, :2], T2[j - 1, :2]) > 60), None)
+            if j is None: no('w3'); continue
+            dd = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(T2[j:, :2], axis=0).T))]); EX = T2[j:, :2][dd <= 300]
+            if np.sqrt(((EX[:, None, :] - NB[None]) ** 2).sum(-1)).min() < WAD: no('wad'); continue
+        if os.environ.get('WNP', '1') == '1':  # 셋째 바퀴: 밀기 1 없는·밀기 2 없는(또는 1/3) 길은 웜홀에 안 들어가야
+            V = [S[:2] + [0] + S[3:], S[:4] + [0], S[:4] + [max(1, S[4]//3)]]
+            if any(go(l2, [[x] for x in v])['warped'][0] == 1 for v in V): no('wnp'); continue
         c['l'] = l2; c['kw'] = k; return c
     return None
 CS = 20; NX, NY = W//CS, H//CS
