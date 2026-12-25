@@ -187,6 +187,7 @@ var tess_rooms: Array = []  # T157: room_id 순 방 전부(단일 = 하나)
 var tess_phase := Tess.MAIN2
 ## T157 층 번호: 단일 0 MAIN1 · 1 방 · 2 MAIN2, 이중 0 MAIN1 · 1 방 A · 2 MAIN2 · 3 방 B · 4 MAIN3. 이중의 MAIN2는 tess_phase = MAIN1(문 열린 본 맵).
 var tess_layer := 0
+const TESS_LATER_ALPHA := 0.4
 ## 닿은 포인트 번호(-1 = 아직). 이중이면 tess_point = 방 A, tess_point_b = 방 B.
 var tess_point := -1
 var tess_point_b := -1
@@ -266,6 +267,8 @@ func _setup_tesseract() -> void:
 					var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
 					if room.strong:
 						o.modulate = BodyClass.TESS_STRONG_TINT  # T145c 강화 테서랙트
+					if room != tess_room:
+						o.modulate.a = TESS_LATER_ALPHA  # T157: 방 B 후보는 문이 열릴 때(MAIN2)까지 흐리게
 					add_child(o)
 					outs.append(o)
 			by_point[p.index] = pairs
@@ -388,6 +391,8 @@ func _start_mid(k: int) -> void:
 	_open_tess_element(k)
 	tess_room.visible = false
 	tess_room = tess_rooms[1]
+	for o in _tess_outlines.get(tess_room.room_id, []):
+		o.modulate.a = 1.0
 	for h in get_tree().get_nodes_in_group("orange_hole"):
 		if h.room_id == tess_room.room_id:
 			h.open()

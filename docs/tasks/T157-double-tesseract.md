@@ -20,7 +20,19 @@
 - **검증:** checks PASS · `t157.py obj`(sim43 = 엔진 OBJ 줄) · 헤드리스 ReplayRunner objects + 테서랙트 칸(81~90·134·139·142) + 1~144 구간 회귀 · 테스트 씬 다섯 층 스크린샷.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (마감 때)
+- 스크린샷: [본 맵 1 준비](../screenshots/T157-double-tesseract.png) · [본 맵 2 준비](../screenshots/T157-main2.png) · [방 B](../screenshots/T157-roomB.png) · [본 맵 3 비행](../screenshots/T157-main3.png).
+- 본 맵 1: 층 줄 다섯 칸(첫 칸 주황), 방 A 문(700,324) 열림 + 방 B 문(560,70) 흐린 몸체 + 점선 고리, 후보 윤곽 여섯. 처음엔 방 A·B 윤곽이 같은 밝기·같은 기호라 어느 방 것인지 안 보였다 → 방 B 윤곽 알파 0.4로 고침(본 맵 2에서 1.0).
+- 방 A·B: 테스트라 같은 방(번호만 돌림). 위쪽 포인트(y 30)가 층 줄과 겹침 — T126a 때와 같은 테스트 배치 문제, 스테이지 방은 포인트 y ≥ 80(T127 메모 그대로).
+- 본 맵 2: 반사판 a0이 주황 + 격자 테로 생김, 방 A 문 흐린 고리(닫힘), 방 B 문 열림(주황 링), 준비 패널·아이템 바 다시, 층 줄 셋째 칸. 본 맵 3: 반사판 둘(a0·b2) + 두 문 흐림, 우주선이 위 → 오른쪽 Goal.
+- **검토한 대안 → 추천안 → 이유:**
+  - 층 표현: enum에 MAIN2_MID·ROOM_B를 더함 vs **enum 그대로 + `tess_layer`** → 후자. `tess_phase == MAIN2`를 "마지막 본 맵"으로 읽는 곳이 StageBase·HUD·ChargeStation·RescueCapsule·StarPickup·FlowRunner 여럿이라 enum을 바꾸면 옛 칸을 건드림. 중간 본 맵은 "문 열린 본 맵" = MAIN1과 규칙이 같다.
+  - 방 B 문 숨기기: 중력 그룹에서 빼기 vs **그룹에 두고 가속 0** → 후자. 다시 넣으면 그룹 끝으로 가 합산 순서가 바뀜(시뮬과 비트 어긋날 수 있음). 0을 더하면 값이 같다.
+  - 입력 형식: 스펙의 `tess_solution` 배열 vs **export 셋 더함(`_b`)** → 후자. `tess_solution`은 Dictionary로 추론된 export라 타입을 바꾸면 옛 테서랙트 씬 전부를 고쳐야 함.
+  - sim43: 커널에 층 셋을 넣기 vs **층마다 단일 커널 run** → 후자. 엔진이 층마다 frame 0 새 시작이라 같은 결과, 엔진 OBJ 15줄과 프레임까지 일치.
 
 ## 구현 결과 (마감 시 작성)
-- (마감 때)
+- **만든 것·바꾼 것:** 설계대로. `StageBase`(`tess_rooms`·`tess_layer`·`tess_point_b`·export `_b` 셋·`_start_mid`·`_open_tess_element`·`_reset_layer`·`is_double_tess`·`tess_layer_count`·`tess_combo*`·`TESS_LATER_ALPHA`), `OrangeHole`(`room_id`·`make_dormant`·`open`·점선 고리 `_draw`), `TesseractRoom.room_id`, `HUD`(다섯 칸·층 번호), `StageAudio`(방에서 나오면 `tess_out`), `FlowRunner`(중간 층 입력), `ReplayRunner`(조합·`tess_b`·OBJ 15줄), `sim43.py`·`t157.py`, 테스트 씬 `T157_Tess2.tscn`.
+- **테스트 수치(sim43 = 엔진):** MAIN1 코어 254 → 방 A [255,345] = a0 → MAIN2 출발 0, 반사판 a0이 위로 → 방 B 문 코어 265 → 방 B [266,356] = b2(번호 돌림: [265,275] = b0, [265,310] = b1) → MAIN3 [0,60] WIN 300. force 0~8: 답 2만 WIN, 나머지 MAP_OUT 285·282·371·313·313·354·350·350. 방 B 방치 TIMEOUT 7200(point −1).
+- **회귀:** 헤드리스 ReplayRunner 1~60(+objects)·61~105·106~125·126~149 모두 DONE true(81~90·129·134·139·142 `WRONGk` 포함), `t157.py eq` 2,300 runs fails 0, checks PASS, 편집기 실행 게임 로그 에러 0.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(OBJ) · 회귀 ✓
+- **알려진 한계:** 정거장·구조 캡슐·별이 방 A 요소면 본 맵 2에서 아직 `_tess_wait`(본 맵 3에서 나타남) — 146~149에서 방 A 요소로 쓰려면 그 칸에서 `tess_layer`로 깨우기. 방 A·B 그림이 같음(방 이름 글자 없음) — 스테이지에서 방 안 천체가 달라 구별됨, 필요하면 146 리뷰에서.
