@@ -93,7 +93,7 @@ def st_pu(r, l, S):  # 밀리초 펄서: 출발 길 곁 — 켜진 박자에 따
     for _ in range(6):
         k = int(r.choice(ks)); p, _ = side(T, k, r.choice([-1, 1])*r.uniform(110, 230))
         if not inb(p, 40) or dist(p, l['ship']) < 110 or any(dist(p, q_['p']) < M.PLANET[q_['cls']][0] + 80 for q_ in l['planets']): no('pu1'); continue
-        l['pulsar'] = [dict(p=rd(p), on=1.0, off=1.0, phase=round(r.uniform(0, 1), 2), strong=True)]
+        PO = float(os.environ.get('PUON', 2.0)); l['pulsar'] = [dict(p=rd(p), on=PO, off=PO, phase=round(r.uniform(0, 2*PO), 2), strong=True)]  # 둘째 바퀴: 1.0(강화 30f)은 본 맵 1 L 바늘 → 2.0(강화 60f)
         q1 = sweepL(l, S, 1, 4, S[1] + S[2] + 120); a1 = np.isin(q1['res'], (0, 1, 17)).mean()
         if not (.25 <= a1 <= .85) or not stay(*xy(l, S), S[1] + S[2] + 60): l['pulsar'] = []; no('pu2'); continue
         return True
@@ -243,7 +243,7 @@ def score(l, cur=0.):
     Ls, a, n, R2 = grid(l, 2); w = R2 == 1; m = int(w.sum())
     if m < 10: return dict(s=m*1e-6, n=m)
     Lw = float(w.any(1).mean()); o = dict(n=m, Lw=round(Lw, 3))
-    R0 = grid(l, 0)[3]; R1 = grid(l, 1)[3]; g0 = int((R0 == 1).sum()); g1 = int((R1 == 1).sum()); c1 = R1 == 17; Lc = float(c1.any(1).mean()); i2 = idle(l, 2); i1 = idle(l, 1)
+    R0 = grid(l, 0)[3]; _, a1_, n1_, R1 = grid(l, 1); g0 = int((R0 == 1).sum()); g1 = int((R1 == 1).sum()); c1 = R1 == 17; Lc = float(c1.any(1).mean()); i2 = idle(l, 2); i1 = idle(l, 1)
     gw = int((grid(worig(l), 2)[3] == 1).sum()); o.update(g0=g0, g1=g1, gw=gw, Lc=round(Lc, 3), i2=i2, i1=i1)
     E = math.exp; s = E(-8*max(0, .15 - Lw)/.15)*E(-20*max(0, Lw - .22))*min(1, m/200)**.3/(1 + g0/3)/(1 + g1/3)/(1 + gw/3)*E(-25*max(0, .12 - Lc))*E(-10*max(0, Lc - .35))/(1 + i2)/(1 + i1)
     if s < cur: return dict(o, s=0)
@@ -251,16 +251,24 @@ def score(l, cur=0.):
     for nm, l2, md in (('pu', orig(l, ('pulsar', 0)), 1), ('dp', orig(l, ('turret', DP)), 2), ('bl', orig(l, ('planets', BL)), 2), ('mp', orig(l, ('planets', MP)), 2), ('lv', orig(l, ('planets', LV)), 2)):
         if md == 1: w2 = grid(l2, 1)[3] == 17; lost = float((c1 & ~w2).sum()/m1); new = float((w2 & ~c1).sum()/m1)
         else: w2 = grid(l2, 2)[3] == 1; lost = float((w & ~w2).sum()/m); new = float((w2 & ~w).sum()/m)
-        ch[nm] = (round(lost, 2), round(new, 2)); s *= .3 + .7*min(1, (lost + new)/.3)
+        ch[nm] = (round(lost, 2), round(new, 2)); s *= (.3 + .7*min(1, (lost + new)/.3)) if nm != 'lv' else 1
+    lx = copy.deepcopy(l); lx['planets'].pop(LV); w2 = grid(lx, 2)[3] == 1; vx = float(((w & ~w2).sum() + (w2 & ~w).sum())/m); ch['lvx'] = round(vx, 2); s *= .3 + .7*min(1, max(vx, sum(ch['lv']))/.3)  # 용암을 빼면 바뀌는 칸(둘째 바퀴)
     lr = copy.deepcopy(l); lr['pulsar'] = []; c0 = grid(lr, 1)[3] == 17; ch['pu0'] = round(float(((c0 & ~c1).sum() + (c1 & ~c0).sum())/m1), 2); s *= .2 + .8*min(1, ch['pu0']/.4)  # 펄서가 바꾸는 코어 칸(판단 ①)
     o['ch'] = ch
+    if os.environ.get('A1M'):  # 본 맵 1 코어 밀기 시작 가운데값(링을 우주선 밖에 두려면 늦게 시작해야 함)
+        am = float(np.median(np.repeat(a1_[None], len(Ls), 0)[c1])) if c1.any() else 0.; o['a1m'] = am; s *= math.exp(-max(0, float(os.environ['A1M']) - am)/15)
     if l.get('ring'):
-        X = fl_((Ls, a, n, a*0, a*0)); fin = ring_in(l, X, np.where(c1.ravel())[0]); o['ring'] = round(fin, 2); s *= math.exp(-6*max(0, .8 - fin))
+        X = fl_((Ls, a1_, n1_, a1_*0, a1_*0)); fin = ring_in(l, X, np.where(c1.ravel())[0]); o['ring'] = round(fin, 2); s *= math.exp(-6*max(0, .8 - fin))
         sg = dist(l['ring']['p'], l['ship']) - l['ring']['r'] - 15; o['rgap'] = round(sg); s *= math.exp(-3*max(0, -sg)/100)  # 출발 우주선이 링 밖
     if s < cur: return dict(o, s=0)
     i, j = np.where(w); V = np.stack([Ls[i], a[j], n[j], 0*i, 0*i], 1); V = V[np.random.default_rng(5).permutation(len(V))[:25]]
     bb = max((min(min(b), 10), -v[2], b, v.tolist()) for v in V for b in [bands(l, v.tolist())])[2:]; bb = (min(bb[0]),) + tuple(bb); o['band'] = bb[1]; o['sol'] = [int(x) for x in bb[2]]; o['fuel'] = round(bb[2][2]/tk(l), 2)
-    s *= (.1 + .9*min(1, max(0, (bb[0] - 2)/6))**1.5)*math.exp(-10*max(0, o['fuel'] - .88)); o['s'] = s; return o
+    s *= (.1 + .9*min(1, max(0, (bb[0] - 2)/6))**1.5)*math.exp(-10*max(0, o['fuel'] - .88))
+    if os.environ.get('M1B') and c1.any():  # 본 맵 1 코어 띠(L·a1·N1, 코드 17) — 둘째 바퀴: 펄서 때문에 L 바늘이 흔함
+        i1_, j1_ = np.where(c1); V1 = np.stack([Ls[i1_], a1_[j1_], n1_[j1_], 0*i1_, 0*i1_], 1); V1 = V1[np.random.default_rng(6).permutation(len(V1))[:40]]
+        b1 = max((min(b), b, v.tolist()) for v in V1 for b in [bands(l, v.tolist(), 1, 17)]); o['band1'] = b1[1]; o['S1c'] = [int(x) for x in b1[2]]
+        s *= (.05 + .95*min(1, max(0, (b1[0] - 2)/6))**1.5)
+    o['s'] = s; return o
 def ok(l):
     t = l['turret'][DP]; G = l.get('G'); P = l['planets']; ge = l['GE_']; pu = l['pulsar'][0]['p']; dc = dep_c(t); dr = t['dep']['r']*M.MAGTAIL_TURN if False else t['dep']['r']
     return inb(t['p'], 25) and dist(t['p'], l['ship']) > 120 and dist(t['p'], ge['p']) > ge['r'] + 30 + M.TU_BODY and dist(dc, ge['p']) > ge['r'] + dr + 20 \
@@ -286,13 +294,13 @@ def mut(l, r, sc):
         elif k == 7: l['v0'] = rd(V_(l['v0']) + N(0, 4*sc, 2))
         elif k in (8, 9): l['G'] = rd(V_(l['G']) + N(0, 12*sc, 2))
         elif k == 10: q = l['GE_']; q['p'] = rd(V_(q['p']) + N(0, 6*sc, 2)); q['phase'] = round((q['phase'] + N(0, .1*sc)) % 4, 2); q['r'] = round(float(np.clip(q['r'] + N(0, 4*sc), 60, 130)), 1)
-        elif k == 11: q = l['pulsar'][0]; q['p'] = rd(V_(q['p']) + N(0, 8*sc, 2)); q['phase'] = round((q['phase'] + N(0, .1*sc)) % 1, 2)
+        elif k == 11: q = l['pulsar'][0]; q['p'] = rd(V_(q['p']) + N(0, 8*sc, 2)); q['phase'] = round((q['phase'] + N(0, .1*sc)) % (q['on'] + q['off']), 2)
         elif k == 12 and l.get('ring'): q = l['ring']; q['p'] = rd(V_(q['p']) + N(0, 8*sc, 2)); q['r'] = round(float(np.clip(q['r'] + N(0, 4*sc), 90, 150)), 1)
         else: l['ship'] = rd(V_(l['ship']) + N(0, 4*sc, 2))
     return l
 if __name__ == '__main__':
     md, seed, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); r = np.random.default_rng(seed); t0 = time.time(); K = int(os.environ.get('TOP', 6)); ng = it = 0
-    KEYS = ('ring', 'rgap', 'n', 'Lw', 'g0', 'g1', 'gw', 'Lc', 'i2', 'i1', 'ch', 'band', 'fuel')
+    KEYS = ('band1', 'ring', 'rgap', 'a1m', 'n', 'Lw', 'g0', 'g1', 'gw', 'Lc', 'i2', 'i1', 'ch', 'band', 'fuel')
     if md == 'gen':
         C = []
         while time.time() - t0 < secs:
