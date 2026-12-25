@@ -1,5 +1,5 @@
 # T158b Stage 147 점수·다듬기. python t158b_opt.py <seed> <secs> <in.json ...> -> t158b_o_<seed>.json  [o, l, sol3]
-#  점수 = 층 1·2 창(L 비율) 15~22% · 층 3 창 15~22% · 층 3 방치·◆ 없이·● 없이 ≤ 2% · 강화 → 원본 30% 이상(캐링턴·FRB = 층 1, 역중력건 = 층 2, 자기꼬리 = 층 3).
+#  점수(둘째 바퀴 + 밀기가 자기꼬리 안 비율 tf ≥ 60%, NA=30 권장 — 1600x900에선 꼬리가 출발 130f 넘어서) = 층 1·2 창(L 비율) 15~22% · 층 3 창 15~22% · 층 3 방치·◆ 없이·● 없이 ≤ 2% · 강화 → 원본 30% 이상(캐링턴·FRB = 층 1, 역중력건 = 층 2, 자기꼬리 = 층 3).
 import sys, json, time, math, copy, os, numpy as np
 from t158b_gen import *
 E = math.exp
@@ -12,14 +12,19 @@ def orig(l, key, i):
     l = copy.deepcopy(l); l[key][i] = dict(l[key][i]); l[key][i].pop('strong', None); return l
 def chg(a, b):
     m = max(1, int(a.sum())); return float(((a & ~b).sum() + (b & ~a).sum())/m)
+def tailfrac(l, w, A, N):  # 층 3 이긴 칸 중 밀기 프레임 절반 이상이 강화 자기꼬리 안인 비율 (T158b 둘째 바퀴, 판단 ⑤)
+    i, j = np.where(w)
+    return float(pushin(l, *traces(pl(l), LS[i], A[j], N[j])[1:], A[j], N[j]).mean()) if len(i) else 0.
 def score(l, cur=0.):
     a, b = w12(l); o = dict(w1=round(float(a.mean()), 3), w2=round(float(b.mean()), 3)); s = band(o['w1'])*band(o['w2'])
+    ov = float((a & b).sum()/max(1, min(a.sum(), b.sum()))); o['ov'] = round(ov, 2); s *= E(-6*max(0, ov - .2))  # 둘째 바퀴: 층 1·2 출발 L이 겹치면 판단 ③이 ①과 같음 -> 겹침 ≤ 20%
     w, A, N = l3(l); n = int(w.sum()); o['n'] = n
     if n < 10: o['s'] = s*n*1e-4; return o
     Lw = float(w.any(1).mean()); o['Lw'] = round(Lw, 3); s *= band(Lw)*min(1, n/150)**.3
     i3 = int((go(pl(l), [LS, 0, 0], 3)['res'] == 1).sum()); nA = int(l3(l, elA=None)[0].sum()); nB = int(l3(l, elB=None)[0].sum()); o.update(i3=i3, nA=nA, nB=nB)
     e3 = int(w[LS < 360].sum()); o['e3'] = e3
     s *= 1/(1 + i3)/(1 + nA/2)/(1 + nB/2)*min(1, e3/40)
+    tf = tailfrac(l, w, A, N); o['tf'] = round(tf, 2); s *= .1 + .9*min(1, tf/.6)
     if s < cur: o['s'] = 0; return o
     ch = {}
     a2 = sweep(pl(orig(l, 'geo', 0)), 1)['res'] == 17; ch['geo'] = round(chg(a, a2), 2)
@@ -36,7 +41,7 @@ def ok(l):
 def mut(l, r, sc):
     l = copy.deepcopy(l); N_ = r.normal
     for _ in range(r.integers(1, 4)):
-        k = int(r.integers(0, 15))
+        k = int(r.integers(0, 17))
         if k == 0: l['HA'] = rd(V_(l['HA']) + N_(0, 10*sc, 2))
         elif k == 1: l['HB'] = rd(V_(l['HB']) + N_(0, 10*sc, 2))
         elif k == 2: l['G'] = rd(V_(l['G']) + N_(0, 10*sc, 2))
@@ -53,8 +58,12 @@ def mut(l, r, sc):
         elif k == 13 and l.get('cs'): c = l['cs']; c['ph'] = round((c['ph'] + N_(0, .1*sc)) % 12, 2); c['x'] = round(c['x'] + N_(0, 8*sc), 1)
         elif k == 12: q = l['turret'][0]; q['p'] = rd(V_(q['p']) + N_(0, 8*sc, 2)); tg = l['planets'][PL]['p']; q['aim'] = round(math.degrees(math.atan2(tg[1] - q['p'][1], tg[0] - q['p'][0])), 2); q['reach'] = round(dist(q['p'], tg) - 66, 1)
         elif k == 14: q = l['geo'][0]; q['p'] = rd(V_(q['p']) + N_(0, 6*sc, 2))
+        elif k in (15, 16):  # 둘째 바퀴: 행성 L을 크게 옮기고 역중력건을 다시 겨눔(건이 층 2 길에 관여하도록)
+            pp = l['planets'][PL]; pp['p'] = rd(V_(pp['p']) + N_(0, 30*sc, 2)); q = l['turret'][0]
+            if k == 16: q['p'] = rd(V_(pp['p']) + r.uniform(140, 260)*u(r.uniform(0, 360)))
+            q['aim'] = round(math.degrees(math.atan2(pp['p'][1] - q['p'][1], pp['p'][0] - q['p'][0])), 2); q['reach'] = round(dist(q['p'], pp['p']) - 66, 1); q['phase'] = round(float(r.uniform(0, 4)), 3)
     return l
-KEYS = ('w1', 'w2', 'n', 'Lw', 'e3', 'i3', 'nA', 'nB', 'ch')
+KEYS = ('w1', 'w2', 'ov', 'n', 'Lw', 'e3', 'i3', 'nA', 'nB', 'tf', 'ch')
 if __name__ == '__main__':
     seed, secs = int(sys.argv[1]), float(sys.argv[2]); r = np.random.default_rng(seed); t0 = time.time(); K = int(os.environ.get('TOP', 6)); it = 0
     pool = sorted([(score(l), l) for f in sys.argv[3:] for o, l, S in json.load(open(f))[:K]], key=lambda x: -x[0]['s'])[:K]

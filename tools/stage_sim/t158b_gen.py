@@ -4,7 +4,7 @@
 import sys, json, time, math, copy, os, numpy as np
 from t158b_g import *
 import t158b_g as G0
-NA = int(os.environ.get('NA', 20))
+NA = int(os.environ.get('NA', 30))  # 1600x900: 꼬리가 출발 130f 넘어 있어 A 0..174
 def pgrid(l, L, m=3, sA=6, sN=3, **kw):  # 한 L에서 밀기 격자(A 0..114, N 3..탱크)
     t = tk(l, m); A, N = [x.ravel() for x in np.meshgrid(np.arange(0, NA*sA, sA), np.arange(3, t + 1, sN), indexing='ij')]
     return A, N
@@ -12,6 +12,8 @@ def traces(l, L, A, N, m=3, maxf=MF, **kw):
     q = go(l, [np.full(len(A), L), A, N], m, maxf, trace=True, **kw); tr = q['tr']
     X = V_([a[0] for a in tr]); Y = V_([a[1] for a in tr]); end = np.where(q['res'] > 0, q['fr'], len(tr))
     fr = np.arange(len(tr))[:, None]; X = np.where(fr < end[None], X, np.nan); Y = np.where(fr < end[None], Y, np.nan); return q, X, Y
+def tracesT(l, L, A, N, **kw):  # 둘째 바퀴: 꼬리 안에서 민 궤적만 남김(나머지 열 NaN·warped 0) — 웜홀·◆·S·Goal은 이 길로 놓음
+    q, X, Y = traces(l, L, A, N, **kw); k = pushin(l, X, Y, A, N); X[:, ~k] = np.nan; Y[:, ~k] = np.nan; q = dict(q); q['warped'] = np.where(k, q['warped'], 0); return q, X, Y
 def broad(l, n=2500, seed=7, **kw):  # 넓은 다발(L 전체 x 밀기 격자 무작위) 자취, 2프레임마다
     rr = np.random.default_rng(seed); t = tk(l, 3); X = [rr.integers(0, PER, n), rr.integers(0, NA*6, n), rr.integers(3, t + 1, n)]
     X[1][:n//10] = 0; X[2][:n//10] = 0
@@ -30,8 +32,8 @@ def st_mt(r, l):  # 자기꼬리 행성: 어느 갈래 길 곁, 꼬리가 길을
         if not inb(p, R + 30) or min(dist(p, q['p']) for q in l['planets'][:2]) < 170 or dist(p, l['geo'][0]['p']) < 160 or dist(p, l['turret'][0]['p']) < R + 50: no('m2'); continue
         l['planets'] = l['planets'][:2] + [dict(p=rd(p), cls=cls, ab='mag', strong=True, spin=int(r.choice([-1, 1])), tail=round((h + 180 + r.uniform(-40, 40)) % 360, 1))]
         A, N = pgrid(l, L); q, X, Y = traces(dict(l, planets=[p_ for p_ in l['planets'] if p_]), L, A, N)
-        f = min(k + 120, X.shape[0] - 1); ok2 = ~np.isnan(X[f])
-        if ok2.mean() < .3: no('m3'); continue
+        f = min(k + 120, X.shape[0] - 1); ok2 = ~np.isnan(X[f]) & pushin(l, X, Y, A, N)  # 둘째 바퀴: 꼬리 안에서 민 궤적끼리 퍼져야
+        if ok2.sum() < 8: no('m3'); continue
         spread = np.nanstd(X[f][ok2]) + np.nanstd(Y[f][ok2])
         if spread < 60: no('m4'); continue
         _, up, dn = branch(pl(l), 1)
@@ -40,7 +42,7 @@ def st_mt(r, l):  # 자기꼬리 행성: 어느 갈래 길 곁, 꼬리가 길을
     l['planets'] = l['planets'][:2]; return no('m5')
 def pl(l): l = dict(l); l['planets'] = [p for p in l['planets'] if p]; return l
 def st_worm(r, l):  # ● 웜홀: 입구 = 자기꼬리 뒤 밀린 길이 몰리는 칸(방치 길은 비킴), 출구 = 어떤 길도 안 가는 빈 곳
-    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = traces(pl(l), L, A, N); km = l['_i']['km']; BX, BY = broad(l, elA=None, elB=None)
+    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = tracesT(pl(l), L, A, N); km = l['_i']['km']; BX, BY = broad(l, elA=None, elB=None)
     IX, IY = broad(l, n=180, elA=None, elB=None, seed=9) if False else (None, None)
     qi = go(pl(l), [LS, 0, 0], 3, MF, trace=True, elA=None, elB=None); tri = qi['tr'][::2]; end = np.where(qi['res'] > 0, qi['fr'], 99999)//2
     XI = V_([a_[0] for a_ in tri]); YI = V_([a_[1] for a_ in tri]); fr = np.arange(len(tri))[:, None]; XI = np.where(fr < end[None], XI, np.nan); YI = np.where(fr < end[None], YI, np.nan)
@@ -65,7 +67,7 @@ def st_worm(r, l):  # ● 웜홀: 입구 = 자기꼬리 뒤 밀린 길이 몰리
         return True
     l.pop('EB', None); return no('w1')
 def st_dia(r, l):  # ◆ 자기장(원본 mag, 방 A 답): 웜홀 출구 뒤 길 곁 — 길을 꺾어 줌
-    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = traces(pl(l), L, A, N, elA=None); wp = np.nonzero(q['warped'] > 0)[0]; e = l['EB']['worm'][1]['p']
+    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = tracesT(pl(l), L, A, N, elA=None); wp = np.nonzero(q['warped'] > 0)[0]; e = l['EB']['worm'][1]['p']
     if len(wp) < 4: return no('d0')
     for _ in range(10):
         j = int(r.choice(wp)); col = np.hypot(X[:, j] - e[0], Y[:, j] - e[1]); f0 = int(np.nanargmin(col)); f = f0 + int(r.integers(8, 60))
@@ -73,7 +75,7 @@ def st_dia(r, l):  # ◆ 자기장(원본 mag, 방 A 답): 웜홀 출구 뒤 길
         h = math.degrees(math.atan2(Y[f + 3, j] - Y[f, j], X[f + 3, j] - X[f, j])); cls = int(r.integers(0, 2)); R = M.PLANET[cls][0]
         p = V_([X[f, j], Y[f, j]]) + r.choice([-1, 1])*r.uniform(R + 40, R + 110)*u(h + 90)
         if not inb(p, R + 25) or min(dist(p, q_['p']) for q_ in pl(l)['planets']) < 150 or dist(p, e) < R + 50: no('d2'); continue
-        l['EA'] = dict(planets=[dict(p=rd(p), cls=cls, ab='mag', spin=int(r.choice([-1, 1])))]); q2, X2, Y2 = traces(pl(l), L, A, N)
+        l['EA'] = dict(planets=[dict(p=rd(p), cls=cls, ab='mag', spin=int(r.choice([-1, 1])))]); q2, X2, Y2 = tracesT(pl(l), L, A, N)
         g = min(f + 60, X.shape[0] - 1, X2.shape[0] - 1); a_, b_ = ~np.isnan(X[g]), ~np.isnan(X2[g]); ab = a_ & b_
         ab[[i for i in range(len(A)) if i not in set(wp.tolist())]] = False
         if ab.sum() < 3 or np.median(np.hypot(X[g] - X2[g], Y[g] - Y2[g])[ab]) < 50: no('d3'); l.pop('EA'); continue
@@ -82,7 +84,7 @@ def st_dia(r, l):  # ◆ 자기장(원본 mag, 방 A 답): 웜홀 출구 뒤 길
         return True
     return no('d4')
 def st_goal(r, l):  # Goal: ◆가 꺾은 웜홀 뒤 길 위, ◆ 없이·● 없이는 안 오는 자리
-    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = traces(pl(l), L, A, N); wp = q['warped'] > 0
+    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = tracesT(pl(l), L, A, N); wp = q['warped'] > 0
     if wp.sum() < 3: return no('G0')
     B0 = broad(l, elB=None); B1 = broad(l, elA=None); best = None
     for _ in range(60):
@@ -95,7 +97,7 @@ def st_goal(r, l):  # Goal: ◆가 꺾은 웜홀 뒤 길 위, ◆ 없이·● �
     if best is None or best[0] < 2: return no('G1')
     l['G'] = rd(best[1]); return True
 def st_ps(r, l):  # 행성 S: 웜홀 출구 뒤 길 곁(◆와 함께 길을 Goal 쪽으로)
-    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = traces(pl(l), L, A, N); wp = np.nonzero(q['warped'] > 0)[0]; e = l['EB']['worm'][1]['p']
+    L = l['_i']['L3']; A, N = pgrid(l, L); q, X, Y = tracesT(pl(l), L, A, N); wp = np.nonzero(q['warped'] > 0)[0]; e = l['EB']['worm'][1]['p']
     if len(wp) < 3: return no('s0')
     for _ in range(8):
         j = int(r.choice(wp)); f0 = int(np.nanargmin(np.hypot(X[:, j] - e[0], Y[:, j] - e[1]))); f = f0 + int(r.integers(10, 80))
@@ -150,7 +152,8 @@ def quick(l):  # 층 3 창·방치·답 없이
     A, N = pgrid(l, 0); w = L3win(l, A, N); Lw = float(w.any(1).mean()); i3 = int((go(pl(l), [LS, 0, 0], 3)['res'] == 1).sum())
     q0 = go(pl(l), [np.repeat(LS, len(A)), np.tile(A, len(LS)), np.tile(N, len(LS))], 3, elA=None)['res'] == 1
     q1 = go(pl(l), [np.repeat(LS, len(A)), np.tile(A, len(LS)), np.tile(N, len(LS))], 3, elB=None)['res'] == 1
-    return dict(Lw=round(Lw, 3), n=int(w.sum()), i3=i3, noA=int(q0.sum()), noB=int(q1.sum()), w12=[round(x, 3) for x in l['_i']['w']])
+    i, j = np.where(w); tf = float(pushin(l, *traces(pl(l), LS[i], A[j], N[j])[1:], A[j], N[j]).mean()) if len(i) else 0.
+    return dict(Lw=round(Lw, 3), n=int(w.sum()), tf=round(tf, 2), i3=i3, noA=int(q0.sum()), noB=int(q1.sum()), w12=[round(x, 3) for x in l['_i']['w']])
 if __name__ == '__main__':
     seed, secs = int(sys.argv[1]), float(sys.argv[2]); r = np.random.default_rng(seed); t0 = time.time(); C = []; n = 0
     while time.time() - t0 < secs:

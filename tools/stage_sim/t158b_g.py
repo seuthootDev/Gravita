@@ -1,4 +1,4 @@
-# T158b Stage 147 본 맵 생성기(이중 테서랙트 일반 2 병렬, 1024x576, 세 층 같은 지도·같은 출발).
+# T158b Stage 147 본 맵 생성기(이중 테서랙트 일반 2 병렬, 세 층 같은 지도·같은 출발). 지도 env W147·H147(기본 1600x900, INBOX 2026-12-26 00:00; 첫 바퀴는 1024x576), MF147(기본 900).
 #  [층 1] 캐링턴 반주기 = 출발 박자(밀기 없음) -> 위 갈래 -> 블랙홀 A        (아래 갈래는 잠든 문 B를 지나 죽음)
 #  [층 2] + ◆ 자기장(방 A 답) · 역중력건 박자 출발(밀기 없음) -> 아래 갈래 -> 뒤집힌 행성 L 곁 -> 블랙홀 B
 #  [층 3] + ◆ + ● 웜홀(방 B 답) -> 출발 -> 자기꼬리 안 밀기 -> ◆가 꺾어 웜홀 -> 출구 -> 혜성 사이 -> Goal
@@ -6,7 +6,7 @@
 # 층 1·2 해법 = 출발 L만(밀기 없음, 방에서 밂 -> 처음부터 끝까지 방치는 방 A에서 TIMEOUT). 층 3 = [L, A, N].
 # python t158b_g.py <seed> <secs> -> t158b_p_<seed>.json
 import sys, json, time, math, copy, os, numpy as np, t158b_fast as F
-W, H = 1024, 576; MF = 700; FAIL = {}; PER = F.PER; V_ = np.array; M = F.M
+W, H = int(os.environ.get('W147', 1600)), int(os.environ.get('H147', 900)); MF = int(os.environ.get('MF147', 900)); FAIL = {}; PER = F.PER; V_ = np.array; M = F.M
 FR, PL, PS, MT = 0, 1, 2, 3
 def rd(p): return (round(float(p[0]), 1), round(float(p[1]), 1))
 def u(d): return V_([math.cos(math.radians(d)), math.sin(math.radians(d))])
@@ -47,7 +47,7 @@ def sweep(l, m, maxf=MF, trace=False, **kw): return go(l, [LS, 0, 0], m, maxf, t
 def alive_to(q, f): return (q['res'] == 0) | (q['fr'] > f)
 def st0(r):
     U = r.uniform
-    return dict(ship=rd((U(60, 110), U(200, 376))), v0=rd(U(150, 240)*u(U(-12, 12))), wb=(0, 0, W, H), margin=140., vmax=float(round(U(360, 460))),
+    return dict(ship=rd((U(60, 110)*W/1024, U(200, 376)*H/576)), v0=rd(U(150, 240)*u(U(-12, 12))), wb=(0, 0, W, H), margin=140., vmax=float(round(U(360, 460))),
                 planets=[], turret=[], geo=[], fu=[0.0, 0.0, round(U(.5, .9), 2)])
 def branch(l, m=1, maxf=500):  # 갈래 나누기: 캐링턴 뒤 110f의 y로 위/아래
     qs = sweep(l, m, maxf, trace=True); tr = qs['tr']; kg = l['_i']['kg']; j = min(len(tr) - 1, kg + 110); gy = l['geo'][0]['p'][1]
@@ -93,6 +93,14 @@ def st_L(r, l):  # 행성 L + 역중력건: 아래 갈래 곁. 건이 맞히는 
                             period=240, phase=round(float(r.uniform(0, 4)), 3), target=PL, up=False, strong=True)]
         return True
     return no('L4')
+def intail(l, X, Y):  # 프레임 x 궤적 bool: 강화 자기꼬리(원 b+MAG_MARGIN + 물방울) 안 (sim42 in_tail 그대로)
+    p = [q for q in l['planets'] if q and q.get('ab') == 'mag' and q.get('strong')][0]; b = M.PLANET[p['cls']][0]; a = math.radians(p['tail']); ux, uy = math.cos(a), math.sin(a)
+    tx, ty = X - p['p'][0], Y - p['p'][1]; tR = b + M.MAG_MARGIN; tL = tR + M.MAGTAIL_LEN - M.MAGTAIL_END; tq = np.clip((tx*ux + ty*uy)/tL, 0, 1)
+    return (np.hypot(tx, ty) < tR) | (np.hypot(tx - ux*tq*tL, ty - uy*tq*tL) < tR + (M.MAGTAIL_END - tR)*tq)
+def pushin(l, X, Y, A, N):  # 궤적별: 밀기 프레임 절반 이상이 꼬리 안
+    fr = np.arange(X.shape[0])[:, None]; pk = (fr >= np.asarray(A)[None]) & (fr < (np.asarray(A) + np.asarray(N))[None])
+    with np.errstate(invalid='ignore'): it = intail(l, X, Y)
+    return (it & pk).sum(0) >= .5*np.asarray(N)
 def hole(r, l, m, key, sel, okp, lo=.15, hi=.22, ntry=80):
     """층 m 블랙홀(key)을 갈래 sel 길 위 점에 — 창(L 비율) lo~hi에 가장 가까운 자리."""
     l = copy.deepcopy(l); l.pop(key, None); qs = sweep(l, m, 500, trace=True); tr = qs['tr']; idx = np.nonzero(sel)[0]; kg = l['_i']['kg']
