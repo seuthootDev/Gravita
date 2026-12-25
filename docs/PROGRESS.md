@@ -294,7 +294,7 @@
 - [ ] T156d. Stage 144 — 뒤집히는 바람의 문 (강화 테서랙트, 2026-12-25 세 바퀴: 벽 먼저로 본 맵 2 기준 다 넘는 후보 `t156d_p_r2.json`[0], 막힘 = 강화 밀리초 펄서 30f 때문에 본 맵 1 L 띠 ≤ 5f, 60f 바탕은 벽 실패 — [문서](stages/stage144.md)) ⏸ 사람 결정 대기
 - [ ] T156e. Stage 145 — 세 박자를 다 넘겨야 (단원 28 마무리 + 피날레, 보상 stage140·145 줄 — 2026-12-25 두 바퀴: 피날레 `t156e_fin_7.json`[0] · 퍼즐 앞선 후보 `t156e_lead.json`[0] 창 17.5%·밀기 빼기 0은 도착 ≥ 435 거름 덕, 밀기 2 없이도 임시 Goal(332~431) — 140·141·143과 같은 막힘 — [문서](stages/stage145.md)) ⏸ 사람 결정 대기
 - [x] T157. 이중 테서랙트 엔진 + sim43 🔍 (층 MAIN1 → 방 A → MAIN2 → 방 B → MAIN3, enum 그대로 + `tess_layer`, 방 B 문 `make_dormant`(그룹에 남겨 가속 0), export `tess_solution_b`·`tess_answer_b`·`tess_fuel_seconds_b`, 조합 `force_point`·`WRONGk`, HUD 다섯 칸 · `sim43` = sim42 커널 + 층 도우미(eq fails 0) · 테스트 `T157_Tess2` OBJ 15줄 엔진 = 시뮬 · 리플레이 1~149 + objects true — [문서](tasks/T157-double-tesseract.md)) — 2026-12-25
-- [ ] T158a. Stage 146 — 첫 방이 둘째 문을 연다 (이중: 일반 2 직렬)
+- [ ] T158a. Stage 146 — 첫 방이 둘째 문을 연다 (이중: 일반 2 직렬 — 2026-12-25 첫 바퀴: 세 층 생성기 `t158a_g.py`·`t158a_fast.py`, 후보 아직 0 — [문서](stages/stage146.md))
 - [ ] T158b. Stage 147 — 어느 문을 먼저 (이중: 일반 2 병렬)
 - [ ] T158c. Stage 148 — 붉은 문 다음 주황 문 (이중: 강화 1 + 일반 1)
 - [ ] T158d. Stage 149 — 두 붉은 방, 순서 하나 (이중: 강화 2) (STOP 없음 — INBOX 2026-12-25 12:30)
@@ -310,15 +310,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-25 열여덟째):** T157 이중 테서랙트 엔진 + sim43 완료. 리플레이 1~149 + objects 모두 true, checks PASS.
-- **엔진 요약:** `TesseractRoom.room_id`·`OrangeHole.room_id` 0·1. MAIN2(중간) = `tess_phase` MAIN1 + `tess_room` = 방 B, `tess_layer` 0~4. 입력 `tess_solution`(MAIN1+방 A) · `tess_solution_b`(MAIN2+방 B, frame = MAIN2부터) · `solution_thrust`(MAIN3), 답 `tess_answer`·`tess_answer_b`, 연료 `tess_fuel_seconds`·`_b`·`fuel_seconds`. `force_point` = 조합(a × nB + b). ARCHITECTURE "이중 테서랙트" 줄.
-- **시뮬:** `sim43`의 `D` 사전 → `main1/main2/main3`·`run_double`(예: `tools/stage_sim/t157.py`). 틀린 조합 격자는 `t126.wrong_grid(sim43.main3(D, a, b), …, mod=sim43)`.
-- **다음 = T158a Stage 146 (일반 2 직렬):** 스펙 3절 · 141~ 판단 세는 법(스펙 1절). 방 A 요소가 MAIN2에서 방 B 문으로 가는 길을 여는 판. 정거장·캡슐·별을 방 A 요소로 쓰면 MAIN2에서 아직 잠김(T157 한계) — 쓰려면 그 칸에서 깨우기.
-- **145 답이 오면:** (A) 피날레를 속력 문으로 다시 찾기(`t156e_fin.py`에 "도착 < 425 → Goal 0" 조건) 뒤 앞선 후보 `FULL`로 · (B) 밀기 하나 판 · (C) 앞선 후보로 잇기·씬. 시도표는 stage145.md 둘째 바퀴.
-- **145 보상:** Stage 145 마감 바퀴가 141~145 지름길로 `stage140` 줄, 146~149로 `stage145` 줄(`docs/tasks/INBOX-unit-rewards.md`). 142 지름길 = 거성 무효. 143 후보 = 거대 플레어 무효. 144 후보 = 강화 블루 무효(대안 용암 무효). 145 후보 = 연사 무효(대안 거성 약화).
+- **이번(2026-12-25 열아홉째):** T158a Stage 146 첫 바퀴 = PARTIAL. 설계(`docs/stages/stage146.md`) + 세 층 생성기. 세 층이 다 선 후보는 아직 0 — 씬·방·리플레이 없음. checks PASS.
+- **설계 요지:** 한 지도(1024×576)를 세 번 남. 층 1 펄서×혜성 박자 → 블랙홀 A · 층 2 웜홀(방 A ●) → 출구 → 용암 열 곁 밀기 → 블랙홀 B · 층 3 웜홀 + 바람 띠(방 B ▲) → 액체질소 위 → 반사판 앞 밀기 → Goal. 층마다 밀기 하나("밀기 2 필요 없음" 막힘 없음).
+- **도구:** `tools/stage_sim/t158a_g.py <seed> <secs>`(실패 표 `FAIL`), `t158a_fast.py`(PER 240), 디버그 `DUMP=1` + `_t158a_plot.py` → `_tmp/t158a_dbg.png`.
+- **다음 = T158a 둘째 바퀴:** stage146.md "다음 바퀴 추천" ①~④ — 블랙홀 A까지 선 배치에 용암·블랙홀 B·층 3을 여러 번 시도(지금은 한 번 실패하면 처음부터, 층 3 도달이 280초에 1번), 층 3도 용암 열 방식으로. 둘째 바퀴에도 후보 0이면 ③-9(사람 결정 대기)로 넘기고 T158b.
+- **엔진(T157):** `sim43`의 `D` 사전 → `main1/main2/main3`·`run_double`(예 `t157.py`). 방 A 요소가 정거장·캡슐·별이면 MAIN2에서 잠김(T157 한계).
+- **145 답이 오면:** (A) 피날레를 속력 문으로(`t156e_fin.py`에 "도착 < 425 → Goal 0") 뒤 앞선 후보 `FULL` · (B) 밀기 하나 판 · (C) 앞선 후보로 잇기·씬. 보상: 145 마감 바퀴가 `stage140`·`stage145` 줄(`docs/tasks/INBOX-unit-rewards.md`).
 - **141·143·144 답이 오면:** 하던 칸을 끝낸 뒤 그 칸으로. 방법은 stage141.md 둘째·stage143.md 셋째·stage144.md 셋째 바퀴 끝. 141 등록 바퀴에 FlowRunner `_check_mid_unit_clear("stage140")` 한 줄.
 - **일정:** 146~149 → T159 → T160 → T161 → T162 → TC → **TC 마감 바퀴 끝 `loop/STOP`**(`human 2026-12-25 12:30: stop after Stage 150 + TC (user schedule)`), INBOX 10:00·12:00·12:30 세 줄은 그 바퀴에서 처리됨으로. 막힌 칸(141·143·144·145)은 ③-9대로 남기고 마감 NOTES·HANDOFF에 적음.
-- **도구(공통):** checks = `bash loop/checks.sh`(2분 넘음). 리플레이 = `bash _tmp/rrseg.sh FROM TO`(헤드리스, DONE 뒤 pid만 끔, 1~60·61~105·106~125·126~149로 나눠 각 5분 안, 첫 구간에 objects). FlowRunner = `bash _tmp/flow.sh`. 시뮬 `timeout 290`, 프로세스 하나씩. 층 스크린샷 예 = `_tmp/s157.gd`.
+- **도구(공통):** checks = `bash loop/checks.sh`(2분 넘음). 리플레이 = `bash _tmp/rrseg.sh FROM TO`(1~60·61~105·106~125·126~149로 나눠 각 5분 안, 첫 구간에 objects). FlowRunner = `bash _tmp/flow.sh`. 시뮬 `timeout 290`, 프로세스 하나씩.
 - **작업 트리:** 사람 세션 파일이 섞일 수 있음 — 커밋은 경로 지정. Python으로 문서를 쓸 땐 `newline`을 지켜 CRLF로 바뀌지 않게.
 - **🧑 사람 할 일:** **141 결정** · **143 결정** · **144 결정 (A)/(B)/(C)** · **145 결정 (A)/(B)/(C)** · 141~150 스펙 확인 · T153 확인 목록 · 새 보상표 · 단원 28·29 이름·별자리 · ASSETS "사람 선택 대기(나중에)".
 
