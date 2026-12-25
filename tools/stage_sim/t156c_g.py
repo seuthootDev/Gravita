@@ -28,7 +28,7 @@ def st0(r, c):
     U = r.uniform
     l = dict(ship=rd((U(80, 130), U(180, 580))), v0=rd(U(200, 270)*u(U(-25, 25))), wb=(0, 0, W, H), fuel=round(U(.5, .65), 2), margin=160., vmax=float(round(U(420, 480))),
              planets=[], turret=[], smbh=[], worm=[]); t = tk(l)
-    return dict(l=l, S=[int(U(0, PER)), int(U(10, 45)), int(U(.6, .85)*t), 600, 0])
+    return dict(l=l, S=[int(U(0, PER)), int(U(10, 45)), int(U(*[float(x) for x in os.environ.get('N1R', '.85,1.0').split(',')])*t), 600, 0])
 def st_fm(r, c):  # 거대 플레어 마그네타: 출발 직선 곁(영역 밖, 링이 쓸음) — 기본 L은 거대 링 안 맞는 무리 가운데
     U = r.uniform; l, S = c['l'], c['S']; q, T = xy(l, S); ks = [k for k in range(8, min(len(T) - 2, S[1] + S[2] + 20)) if inb(T[k], 60)]
     if not ks: return no('fm0')
@@ -95,6 +95,7 @@ def st_m(r, c):  # 행성 M + 역중력건: 뒤집힌 M이 캡슐 뒤 길을 바
         if n < 5: no('gun2'); continue
         gn['phase'] = round(4*cc/60, 4); q2 = go(l2, S1(c))
         if not alive(q2, k + 100): no('gun3'); continue
+        if not moved(l2, orig(l2, ('turret', GN)), S, k + 90, 30): no('gun4'); continue  # 원본 중력건(× 0.5)이면 길이 30px 넘게 달라져야
         c['l'] = l2; c['km'] = k; return c
     return None
 def st_p2(r, c):  # 밀기 2: M 뒤(남은 탱크 + 캡슐 25%)
@@ -102,7 +103,7 @@ def st_p2(r, c):  # 밀기 2: M 뒤(남은 탱크 + 캡슐 25%)
     if rest < 6: return no('p20')
     q, T = xy(l, S[:4] + [0]); ks = [k for k in range(c['km'] - 10, min(len(T) - 2, c['km'] + 90)) if k > S[1] + S[2] + 10 and inb(T[k], 130)]
     if not ks: return no('p21')
-    a2 = int(r.choice(ks)); S[3] = a2 - S[1] - S[2]; S[4] = rest - int(r.integers(0, 3))
+    a2 = int(r.choice(ks)); S[3] = a2 - S[1] - S[2]; S[4] = rest - int(math.ceil(float(os.environ.get('FUL', .1))*1.25*t)) - int(r.integers(0, 3))  # 기본 해법 연료 ≤ 90%
     if S[4] <= t - S[2]: return no('p2f')
     q, T = xy(l, S)
     if not alive(q, a2 + S[4] + 80): return no('p22')
@@ -196,11 +197,24 @@ def st_G(r, c):  # Goal = 통과 지도 칸: 이웃 조작은 오고 밀기 하�
         if not len(wi): return no('G1')
         c['S'] = [int(x) for x in Pm[:, wi[len(wi)//2]]]
     c['gs'] = (round(float(g0[i_, j_]), 3), round(float(bad[i_, j_]), 3), round(float(pn[i_, j_]), 4), round(float(pf[i_, j_]), 4)); return c
+def wband(l, S, kw):  # 웜홀 출구 A로 들어가 kw + 60까지 사는 a1·N1 띠(뒤 조작 절대 frame 고정)
+    out = []
+    for ax in (1, 2):
+        P = np.tile(V_(S, int), (19, 1)); d = np.arange(-9, 10); P[:, ax] += d; P[:, 3] -= d; P[:, 1:] = np.maximum(P[:, 1:], 0)
+        q = go(l, P.T, maxf=kw + 80); h = (q['warped'] == 1) & ((q['res'] == 0) | (q['fr'] > kw + 60)); a = b = 9
+        if not h[9]: out.append(0); continue
+        while a > 0 and h[a-1]: a -= 1
+        while b < 18 and h[b+1]: b += 1
+        out.append(b - a + 1)
+    return out
+def st_bd(r, c):
+    b = wband(c['l'], c['S'], c['kw']); no('bd%d' % min(b))
+    return c if min(b) >= int(os.environ.get('BDMIN', 5)) else None
 def st_nd(r, c):  # 기본 해법은 캡슐 없이 짐(nd2, 138 INBOX (A))
     l, S = c['l'], c['S']
     if go(g.rm(l, ('turret', TK)), S1(c))['res'][0] == 1: return no('nd2')
     return c
-STG = [(st_fm, 6), (st_bu, 3), (st_tk, 4), (st_m, 5), (st_p2, 5), (st_tg, 2), (st_sm, 6), (st_w, 4), (st_G, 2), (st_nd, 1)]
+STG = [(st_fm, 6), (st_bu, 3), (st_tk, 4), (st_m, 5), (st_p2, 5), (st_tg, 2), (st_sm, 6), (st_w, 4), (st_bd, 1), (st_G, 2), (st_nd, 1)]
 DL = TDL = 1e18; TM = {}
 def gen(r, c=None, i=0):
     global TDL
