@@ -1,7 +1,7 @@
 # T156a: t156a_c.json → scenes/stages/stage141/Stage141.tscn + 마감 확인(해법 셋 · 방치 · 아이템 하나 방치). python t156a_scene.py [chk]
 import os, sys, json, math, numpy as np, sim42, t156a_g as g
 _, l0, _ = json.load(open('t156a_c.json'))[0]; l = g.full(l0)
-SOL = [96, 114, 11, 37, 22]; STAR = [94, 138, 25, 98, 23]; SP = (860.0, 320.0); ITEM = [90, 30, 23, 187, 4]; IT_NODE, IT = 'Ln2Planet', 'gravity_down'   # t156a_star.py
+SOL = [88, 110, 6, 47, 24]; STAR = [94, 138, 25, 98, 23]; SP = (860.0, 320.0); ITEM = [90, 30, 23, 187, 4]; IT_NODE, IT = 'Ln2Planet', 'gravity_down'   # t156a_star.py
 def ab(s): L, a, n, gp, m = s; return L, [L+a, L+a+n, L+a+n+gp, L+a+n+gp+m]
 def one(l, s, **kw): L, t = ab(s); q = sim42.run(dict(l, star=SP), [t[0]], [t[1]], A2=[t[2]], B2=[t[3]], L=L, maxf=L + 1400, **kw); return int(q['res'][0]), int(q['fr'][0]), round(float(1 - q['used'][0]), 2), bool(q['got'][0])
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
