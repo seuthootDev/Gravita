@@ -1,6 +1,6 @@
 import sys, json, numpy as np
 from t158b_opt import *
-o, l, _ = json.load(open(sys.argv[1]))[0]
+o, l, _ = json.load(open(sys.argv[1]))[int(sys.argv[2]) if len(sys.argv)>2 else 0]
 pa = l['EA']['planets'][0]['p']; pw = l['EB']['worm'][0]['p']
 EA = [l['EA'], dict(refl=[dict(p=pa, ang=0.785398, len=110.0)]), dict(wind=[dict(p=pa, size=(150, 90), ang=90.0)])]
 EB = [l['EB'], dict(refl=[dict(p=pw, ang=-0.785398, len=110.0)]), dict(planets=[dict(p=pw, cls=0)])]

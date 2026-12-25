@@ -209,6 +209,12 @@ func frb_front(f: int) -> float:
 var _frb_last_wave := [-2147483648, -2147483648, -2147483648]
 
 
+## 테서랙트 층을 다시 시작할 때(StageBase._reset_layer) 민 파면 기록을 지운다 — 층마다 새 run(시뮬)과 같게
+## (T158b: 층 2가 민 파면 번호를 층 3이 같은 번호라 건너뛰었다).
+func reset_frb() -> void:
+	_frb_last_wave = [-2147483648, -2147483648, -2147483648]
+
+
 ## 파면 겹 수(T141b): 반복 FRB(strong)이고 능력이 켜졌으면 FRB_REPEAT, 아니면 1(능력 무효면 frb 자체가 꺼짐).
 func frb_reps() -> int:
 	return BodyClass.FRB_REPEAT if (strong and ability_on and ability == Ability.FRB) else 1

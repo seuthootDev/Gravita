@@ -458,6 +458,9 @@ func _reset_layer(final: bool) -> void:
 		c.queue_free()
 	star_collected = false
 	ship.riding = null
+	for p in get_tree().get_nodes_in_group(Gravity.GROUP):  # T158b: FRB 민 파면 기록도 층마다 새로(시뮬 = 층마다 새 run)
+		if p.has_method("reset_frb"):
+			p.reset_frb()
 	# T127c: 본 맵 2는 본 맵 1과 독립 — 한 판 한 번 상태(길 탑승·정거장 급유·캡슐 끌기)를 되돌린다(시뮬 = 새 run).
 	for n in get_tree().get_nodes_in_group(CONTACT_GROUP):
 		if "used" in n:
