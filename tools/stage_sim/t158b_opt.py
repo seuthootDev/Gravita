@@ -32,6 +32,8 @@ def band3(l, w, A, N, k=6):  # 셋째 바퀴: 층 3 꼬리 안 해법 띠 — �
             bw.append(int(b_ - a_ + 1) if h[9] else 0)
         if min(bw) > best[0]: best = (min(bw), (L0, a0, n0, bw))
     return best
+FINE = int(os.environ.get('FINE', 0))
+def FX(l): rr = np.random.default_rng(11); return [rr.integers(0, PER, FINE), rr.integers(0, 175, FINE), rr.integers(3, tk(l, 3) + 1, FINE)]
 def score(l, cur=0.):
     a, b = w12(l); o = dict(w1=round(float(a.mean()), 3), w2=round(float(b.mean()), 3)); s = band(o['w1'])*band(o['w2'])
     ov = float((a & b).sum()/max(1, min(a.sum(), b.sum()))); o['ov'] = round(ov, 2); s *= E(-6*max(0, ov - .2))  # 둘째 바퀴: 층 1·2 출발 L이 겹치면 판단 ③이 ①과 같음 -> 겹침 ≤ 20%
@@ -40,11 +42,14 @@ def score(l, cur=0.):
     Lw = float(w.any(1).mean()); o['Lw'] = round(Lw, 3); s *= band(Lw)*min(1, n/150)**.3
     i3 = int((go(pl(l), [LS, 0, 0], 3)['res'] == 1).sum()); nA = int(l3(l, elA=None)[0].sum()); nB = int(l3(l, elB=None)[0].sum()); o.update(i3=i3, nA=nA, nB=nB)
     e3 = int(w[LS < 360].sum()); o['e3'] = e3
-    s *= 1/(1 + i3)/(1 + nA/2)/(1 + nB/2)*min(1, e3/40)
+    s *= 1/(1 + i3)/(1 + 2*nA)/(1 + 2*nB)*min(1, e3/40)  # 셋째 바퀴: ◆ 없이·● 없이 0을 엄격히(1칸 = 1/3)
     tf = tailfrac(l, w, A, N); o['tf'] = round(tf, 2); s *= .1 + .9*min(1, tf/.6)
     if s < cur: o['s'] = 0; return o
     bw, sol = band3(l, w, A, N); o['bw'] = bw; o['sol'] = sol; s *= min(1, (bw + 1)/9)**2
     if s < cur: o['s'] = 0; return o
+    if FINE:  # 셋째 바퀴: 촘촘한 무작위 표본(L·A·N 연속값 FINE개)에서 ◆ 없이·● 없이 이긴 칸 — 거친 격자 사이 낱점 바늘
+        nf = int(go(pl(l), FX(l), 3, elA=None)['res'].__eq__(1).sum() + go(pl(l), FX(l), 3, elB=None)['res'].__eq__(1).sum()); o['nf'] = nf; s *= 1/(1 + nf/2)
+        if s < cur: o['s'] = 0; return o
     ch = {}
     a2 = sweep(pl(orig(l, 'geo', 0)), 1)['res'] == 17; ch['geo'] = round(chg(a, a2), 2)
     a3 = sweep(pl(orig(l, 'planets', FR)), 1)['res'] == 17; ch['frb'] = round(chg(a, a3), 2)
@@ -82,7 +87,7 @@ def mut(l, r, sc):
             if k == 16: q['p'] = rd(V_(pp['p']) + r.uniform(140, 260)*u(r.uniform(0, 360)))
             q['aim'] = round(math.degrees(math.atan2(pp['p'][1] - q['p'][1], pp['p'][0] - q['p'][0])), 2); q['reach'] = round(dist(q['p'], pp['p']) - 66, 1); q['phase'] = round(float(r.uniform(0, 4)), 3)
     return l
-KEYS = ('w1', 'w2', 'ov', 'n', 'Lw', 'e3', 'i3', 'nA', 'nB', 'tf', 'bw', 'ch')
+KEYS = ('w1', 'w2', 'ov', 'n', 'Lw', 'e3', 'i3', 'nA', 'nB', 'tf', 'bw', 'nf', 'ch')
 if __name__ == '__main__':
     seed, secs = int(sys.argv[1]), float(sys.argv[2]); r = np.random.default_rng(seed); t0 = time.time(); K = int(os.environ.get('TOP', 6)); it = 0
     pool = sorted([(score(l), l) for f in sys.argv[3:] for o, l, S in json.load(open(f))[:K]], key=lambda x: -x[0]['s'])[:K]
