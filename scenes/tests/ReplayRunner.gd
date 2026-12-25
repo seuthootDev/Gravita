@@ -356,6 +356,24 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "tess_force_p1", "scene": "T126a_Tess.tscn", "force_point": 1, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 1},
 	{"name": "tess_force_p2", "scene": "T126a_Tess.tscn", "force_point": 2, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 2},
 	{"name": "tess_room_idle", "scene": "T126a_Tess.tscn", "tess": {"launch_frame": 0, "thrust": []}, "expect": "FAIL(TIMEOUT)", "frames": 7200, "point": -1},
+	# T157 이중 테서랙트(sim43 t157.py obj와 같은 값): MAIN1 코어 254 → 방 A(T126a 방) 밀기 90f = a0 반사판 → MAIN2 반사판이 위로 꺾어
+	# 방 B 문(코어 265) → 방 B(번호 돌림: 밀기 90f = b2 반사판, 10f = b0, 45f = b1) → MAIN3 [0,60] 반사판 둘로 Goal. point = 조합(a×3+b).
+	# force_point = 조합 번호(9개 중 답 2만 WIN = ReplayRunner WRONGk와 같은 길).
+	{"name": "tess2_answer", "scene": "T157_Tess2.tscn", "expect": "WIN", "frames": 300, "point": 2},
+	{"name": "tess2_a0_b1", "scene": "T157_Tess2.tscn", "tess_b": {"launch_frame": 0, "thrust": [265, 310]}, "expect": "FAIL(MAP_OUT)", "frames": 282, "point": 1},
+	{"name": "tess2_a0_b0", "scene": "T157_Tess2.tscn", "tess_b": {"launch_frame": 0, "thrust": [265, 275]}, "expect": "FAIL(MAP_OUT)", "frames": 285, "point": 0},
+	{"name": "tess2_a1_b2", "scene": "T157_Tess2.tscn", "tess": {"launch_frame": 0, "thrust": [254, 264]}, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 5},
+	{"name": "tess2_a2_b2", "scene": "T157_Tess2.tscn", "tess": {"launch_frame": 0, "thrust": [254, 299]}, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 8},
+	{"name": "tess2_room_b_idle", "scene": "T157_Tess2.tscn", "tess_b": {"launch_frame": 0, "thrust": []}, "expect": "FAIL(TIMEOUT)", "frames": 7200, "point": -1},
+	{"name": "tess2_force_0", "scene": "T157_Tess2.tscn", "force_point": 0, "expect": "FAIL(MAP_OUT)", "frames": 285, "point": 0},
+	{"name": "tess2_force_1", "scene": "T157_Tess2.tscn", "force_point": 1, "expect": "FAIL(MAP_OUT)", "frames": 282, "point": 1},
+	{"name": "tess2_force_2", "scene": "T157_Tess2.tscn", "force_point": 2, "expect": "WIN", "frames": 300, "point": 2},
+	{"name": "tess2_force_3", "scene": "T157_Tess2.tscn", "force_point": 3, "expect": "FAIL(MAP_OUT)", "frames": 371, "point": 3},
+	{"name": "tess2_force_4", "scene": "T157_Tess2.tscn", "force_point": 4, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 4},
+	{"name": "tess2_force_5", "scene": "T157_Tess2.tscn", "force_point": 5, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 5},
+	{"name": "tess2_force_6", "scene": "T157_Tess2.tscn", "force_point": 6, "expect": "FAIL(MAP_OUT)", "frames": 354, "point": 6},
+	{"name": "tess2_force_7", "scene": "T157_Tess2.tscn", "force_point": 7, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 7},
+	{"name": "tess2_force_8", "scene": "T157_Tess2.tscn", "force_point": 8, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 8},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -479,6 +497,8 @@ func _ready() -> void:
 			"force_point": t.get("force_point", -1)}
 		if t.has("tess"):
 			test["tess"] = t.tess
+		if t.has("tess_b"):
+			test["tess_b"] = t.tess_b
 		if t.has("items"):
 			test["items"] = true
 		probe.free()
@@ -529,6 +549,9 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		stage.solution_thrust = PackedInt32Array()
 		if not tess_sol.is_empty():  # T126a: 방치 = 본 맵 1·방도 안 민다
 			stage.tess_solution = {"launch_frame": tess_sol.get("launch_frame", 0), "thrust": []}
+		var tess_b: Dictionary = stage.get("tess_solution_b")
+		if not tess_b.is_empty():  # T157: 이중 MAIN2·방 B도 안 민다
+			stage.tess_solution_b = {"launch_frame": tess_b.get("launch_frame", 0), "thrust": []}
 	if not test.is_empty():
 		stage.solution_thrust = PackedInt32Array(test.thrust)
 		stage.launch_frame = test.launch_frame
@@ -538,6 +561,8 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 			stage.force_point = int(test.force_point)
 		if test.has("tess"):
 			stage.tess_solution = test.tess
+		if test.has("tess_b"):
+			stage.tess_solution_b = test.tess_b
 		var rm = test.get("remove", "")
 		if rm is String:
 			rm = [] if rm == "" else [rm]
@@ -586,10 +611,10 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.rescued = stage.get("rescued")
 	# T126a: 테서랙트 스테이지는 답 포인트를 지나야 WIN으로 센다(force_point 실행은 그 포인트 그대로).
 	if stage.get("tess_room") != null:
-		result.tess_n = stage.tess_room.points().size()
-		result.tess_answer = stage.tess_answer
-		result.point = stage.tess_point
-		if result.win and stage.force_point < 0 and stage.tess_point != stage.tess_answer:
+		result.tess_n = stage.tess_combo_count()  # T157: 이중은 조합 수(방 A × 방 B), point = 조합 번호
+		result.tess_answer = stage.tess_answer_combo()
+		result.point = stage.tess_combo()
+		if result.win and stage.force_point < 0 and result.point != result.tess_answer:
 			result.win = false
 			result.reason = "WRONG_POINT"
 	for i in hold_frames:

@@ -241,11 +241,13 @@ func _build_layer_row() -> void:
 	add_child(row)
 	_layer_box = row
 	var names := ["본 맵", "테서랙트", "본 맵"]
+	if _stage.has_method("tess_layer_count") and _stage.tess_layer_count() == 5:  # T157 이중 테서랙트: 본 맵 셋에 1/3·2/3·3/3
+		names = ["본 맵 1/3", "테서랙트", "본 맵 2/3", "테서랙트", "본 맵 3/3"]
 	for i in names.size():
 		if i > 0:
 			var arrow := _hud_label("›", 15, UiKit.C_MUTED)
 			row.add_child(arrow)
-		var l := _hud_label(("●  " if i == 0 else ("■  " if i == 1 else "●  ")) + names[i], 14, UiKit.C_MUTED)
+		var l := _hud_label(("■  " if i % 2 == 1 else "●  ") + names[i], 14, UiKit.C_MUTED)
 		row.add_child(l)
 		_layer_labels.append(l)
 	_show_layer(0)
@@ -266,8 +268,9 @@ func _build_items_main1() -> void:
 
 ## 층이 바뀜: 방이면 표시만, 본 맵 2면 준비 단계를 다시 만든다(출발 버튼 + 아이템 바 + 큰 맵 둘러보기 안내).
 func _on_tess_phase(ph: int) -> void:
-	_show_layer(ph)
-	if ph != 2:
+	var layer: int = int(_stage.get("tess_layer"))  # T157: 층 번호(단일 0~2 = phase와 같음, 이중 0~4)
+	_show_layer(layer)
+	if ph == 1 or layer == 0:  # 방이면 표시만. 본 맵 층(단일 MAIN2, 이중 MAIN2·MAIN3)이면 준비 단계를 다시
 		return
 	if _prep:
 		_prep.free()

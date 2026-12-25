@@ -18,6 +18,8 @@ const CELL := 72.0
 @export var entry_vel := Vector2(160, 0)
 ## T145c 강화 테서랙트: 붉은 주황 칠(블랙홀·윤곽·방·포인트·오렌지 요소). 규칙·판정은 원본 그대로.
 @export var strong := false
+## T157 이중 테서랙트: 방 번호(0 = 방 A, 1 = 방 B). 짝 주황 블랙홀의 room_id와 같게. 단일은 0.
+@export var room_id := 0
 
 
 func _ready() -> void:

@@ -80,7 +80,12 @@ enum Shield { NONE, READY, BROKEN, SPENT }
 ## 맞는 포인트 번호(ReplayRunner가 해법이 이 포인트에 닿는지 본다).
 @export var tess_answer := 0
 ## 0 이상이면 _ready에서 바로 본 맵 2(그 포인트)로(ReplayRunner `WRONGk`·테스트). 게임 플레이는 -1.
+## T157 이중 테서랙트는 조합 번호(a × 방 B 포인트 수 + b) — MAIN2(a) → MAIN3(b)로 바로.
 @export var force_point := -1
+## T157 이중 테서랙트(TesseractRoom 둘, room_id 0·1): MAIN2(중간 본 맵) + 방 B 입력(frame = MAIN2 시작부터)·맞는 방 B 포인트·탱크 2 연료(−1 = 탱크 1과 같음).
+@export var tess_solution_b := {}
+@export var tess_answer_b := 0
+@export var tess_fuel_seconds_b := -1.0
 
 @onready var ship: CharacterBody2D = $Ship
 @onready var goal: Area2D = $Goal
@@ -177,12 +182,16 @@ var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 ## T126a 테서랙트 층. tess_room == null이면 늘 MAIN2 취급(옛 스테이지는 한 줄도 다르게 돌지 않는다).
 enum Tess { MAIN1, ROOM, MAIN2 }
 signal tess_phase_changed(phase: int)
-var tess_room: Node2D = null
+var tess_room: Node2D = null  # 지금 문이 열린 방(T157 이중: MAIN1·방 A = 방 A, MAIN2·방 B·MAIN3 = 방 B)
+var tess_rooms: Array = []  # T157: room_id 순 방 전부(단일 = 하나)
 var tess_phase := Tess.MAIN2
-## 닿은 포인트 번호(-1 = 아직).
+## T157 층 번호: 단일 0 MAIN1 · 1 방 · 2 MAIN2, 이중 0 MAIN1 · 1 방 A · 2 MAIN2 · 3 방 B · 4 MAIN3. 이중의 MAIN2는 tess_phase = MAIN1(문 열린 본 맵).
+var tess_layer := 0
+## 닿은 포인트 번호(-1 = 아직). 이중이면 tess_point = 방 A, tess_point_b = 방 B.
 var tess_point := -1
-var _tess_elements := {}  # 포인트 번호 -> [[요소 노드, 원래 부모], …] (T127e: 노드 여럿)
-var _tess_outlines: Array = []
+var tess_point_b := -1
+var _tess_elements := {}  # room_id -> {포인트 번호 -> [[요소 노드, 원래 부모], …]} (T127e: 노드 여럿, T157: 방마다)
+var _tess_outlines := {}  # room_id -> [윤곽 노드]
 var _tess_items := {}  # 리플레이만: 본 맵 1·방 동안 맡아 둔 건 아이템(본 맵 2 준비 단계에 돌려줌)
 ## INBOX 2026-12-17: 본 맵 1 출발 때 걸려 있던 아이템(경로 -> id). 본 맵 2에서 풀거나 바꿀 수 없다(본 맵 1에서 쓴 것은 클리어 때 소모).
 var _tess_locked := {}
@@ -213,7 +222,10 @@ func _ready() -> void:
 		if c.is_in_group("finale_zone"):
 			finale = c
 		if c.has_method("is_tesseract_room"):
-			tess_room = c
+			tess_rooms.append(c)
+	if not tess_rooms.is_empty():
+		tess_rooms.sort_custom(func(a, b): return a.room_id < b.room_id)
+		tess_room = tess_rooms[0]
 	_ship_start_pos = ship.global_position
 	_ship_start_rot = ship.rotation
 	if tess_room != null:
@@ -224,7 +236,12 @@ func _ready() -> void:
 	_fit_goal_sprite()
 	_setup_camera_limits()
 	if tess_room != null and force_point >= 0:
-		_start_main2(force_point)
+		if is_double_tess():
+			var nb: int = tess_rooms[1].points().size()
+			_start_mid(force_point / nb)
+			_start_main2(force_point % nb)
+		else:
+			_start_main2(force_point)
 
 
 # --- 테서랙트(T126a) ---------------------------------------------------------
@@ -233,26 +250,35 @@ func _ready() -> void:
 ## 아이템(INBOX 2026-12-17): 사람 플레이는 본 맵 1부터 건다. 리플레이는 저장 해법대로 본 맵 2부터(맡아 둠).
 func _setup_tesseract() -> void:
 	tess_phase = Tess.MAIN1
-	for p in tess_room.points():
-		var pairs := []
-		for path in p.element_paths():
-			var el := p.get_node(path) as Node2D
-			var parent := el.get_parent()
-			pairs.append([el, parent])
-			parent.remove_child(el)
-			# 웜홀 연결 점선(a_path)처럼 몸 없는 장식은 윤곽을 그리지 않는다(T127e).
-			if el.get("a_path") == null:
-				var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
-				if tess_room.strong:
-					o.modulate = BodyClass.TESS_STRONG_TINT  # T145c 강화 테서랙트
-				add_child(o)
-				_tess_outlines.append(o)
-		_tess_elements[p.index] = pairs
-	# 달의 그림자(사람 2026-12-17): 방 안 달을 주황 블랙홀 둘레에 같은 각도로 비춘다(그림만).
+	tess_layer = 0
+	for room in tess_rooms:
+		var by_point := {}
+		var outs := []
+		for p in room.points():
+			var pairs := []
+			for path in p.element_paths():
+				var el := p.get_node(path) as Node2D
+				var parent := el.get_parent()
+				pairs.append([el, parent])
+				parent.remove_child(el)
+				# 웜홀 연결 점선(a_path)처럼 몸 없는 장식은 윤곽을 그리지 않는다(T127e).
+				if el.get("a_path") == null:
+					var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
+					if room.strong:
+						o.modulate = BodyClass.TESS_STRONG_TINT  # T145c 강화 테서랙트
+					add_child(o)
+					outs.append(o)
+			by_point[p.index] = pairs
+		_tess_elements[room.room_id] = by_point
+		_tess_outlines[room.room_id] = outs
+	# 달의 그림자(사람 2026-12-17): 방 안 달을 주황 블랙홀 둘레에 같은 각도로 비춘다(그림만). T157: 블랙홀마다 짝 방(room_id).
 	for h in get_tree().get_nodes_in_group("orange_hole"):
-		preload("res://scenes/objects/space_objects/MoonEcho.gd").attach(h, tess_room.rect(), self)
-		if tess_room.strong:
+		var room := _tess_room_by_id(h.room_id)
+		preload("res://scenes/objects/space_objects/MoonEcho.gd").attach(h, room.rect(), self)
+		if room.strong:
 			h.make_strong()
+		if room != tess_room:
+			h.make_dormant()  # T157: 방 B 문은 MAIN2부터(MAIN1 = 점선 고리, 가속 0)
 	if GameState.replay_mode:
 		_tess_items = items
 		items = {}
@@ -260,6 +286,49 @@ func _setup_tesseract() -> void:
 	_apply_ship_items()  # 본 맵 1 탱크 = tess_fuel_seconds(연료 1.5배도 그 기준)
 	if GameState.replay_mode:
 		input = ThrustInput.replay(PackedInt32Array(tess_solution.get("thrust", [])), int(tess_solution.get("launch_frame", 0)))
+
+
+## T157 이중 테서랙트인가(방 둘).
+func is_double_tess() -> bool:
+	return tess_rooms.size() > 1
+
+
+func _tess_room_by_id(id: int) -> Node2D:
+	for r in tess_rooms:
+		if r.room_id == id:
+			return r
+	return tess_room
+
+
+## T157 층 수(HUD): 단일 3, 이중 5. 스테이지 _ready 전에도 자식을 센다.
+func tess_layer_count() -> int:
+	var n := 0
+	for c in get_children():
+		if c.has_method("is_tesseract_room"):
+			n += 1
+	return 3 if n <= 1 else 5
+
+
+## T157 조합 번호(ReplayRunner): 단일 = 포인트 번호, 이중 = a × 방 B 포인트 수 + b.
+func tess_combo_count() -> int:
+	if is_double_tess():
+		return tess_rooms[0].points().size() * tess_rooms[1].points().size()
+	return tess_rooms[0].points().size() if not tess_rooms.is_empty() else 0
+
+
+func tess_answer_combo() -> int:
+	if is_double_tess():
+		return tess_answer * tess_rooms[1].points().size() + tess_answer_b
+	return tess_answer
+
+
+## 닿은 조합(-1 = 다 못 닿음).
+func tess_combo() -> int:
+	if is_double_tess():
+		if tess_point < 0 or tess_point_b < 0:
+			return -1
+		return tess_point * tess_rooms[1].points().size() + tess_point_b
+	return tess_point
 
 
 ## 테서랙트 스테이지인가(HUD가 스테이지 _ready 전에 부르므로 자식을 본다).
@@ -286,7 +355,10 @@ func _tess_step() -> bool:
 	elif tess_phase == Tess.ROOM:
 		for p in tess_room.points():
 			if p.hits(pos):
-				_start_main2(p.index)
+				if is_double_tess() and tess_layer == 1:
+					_start_mid(p.index)
+				else:
+					_start_main2(p.index)
 				return true
 	return false
 
@@ -294,6 +366,7 @@ func _tess_step() -> bool:
 ## 방 진입: 고정 자리·속도(들어간 상태와 무관), frame·입력·연료 탱크 1 이어짐.
 func _enter_room() -> void:
 	tess_phase = Tess.ROOM
+	tess_layer += 1
 	ship.riding = null
 	ship.global_position = tess_room.global_position + tess_room.entry_pos
 	ship.velocity = tess_room.entry_vel
@@ -306,26 +379,64 @@ func _enter_room() -> void:
 	tess_phase_changed.emit(tess_phase)
 
 
-## 본 맵 2: 고른 포인트의 요소를 넣고(주황), 윤곽·주황 블랙홀을 닫고, frame 0 준비 단계로 다시(연료 = fuel_seconds, 아이템 돌려줌).
-func _start_main2(k: int) -> void:
+## T157 이중 테서랙트 MAIN2(중간 본 맵): 방 A 포인트 a의 요소를 넣고(주황), 방 A 문을 닫고 방 B 문을 연 뒤 frame 0 준비 단계로
+## (tess_phase = MAIN1 — 문 열린 본 맵, 연료 = 탱크 2, 입력 = tess_solution_b, 리플레이 아이템은 아직 맡아 둠).
+func _start_mid(k: int) -> void:
 	tess_point = k
+	tess_phase = Tess.MAIN1
+	tess_layer = 2
+	_open_tess_element(k)
+	tess_room.visible = false
+	tess_room = tess_rooms[1]
+	for h in get_tree().get_nodes_in_group("orange_hole"):
+		if h.room_id == tess_room.room_id:
+			h.open()
+	_reset_layer(false)
+	_set_layer_view(world_bounds, true)
+	tess_phase_changed.emit(tess_phase)
+
+
+## 본 맵 2(이중은 MAIN3): 고른 포인트의 요소를 넣고(주황), 윤곽·주황 블랙홀을 닫고, frame 0 준비 단계로 다시(연료 = fuel_seconds, 아이템 돌려줌).
+func _start_main2(k: int) -> void:
+	if is_double_tess():
+		tess_point_b = k
+		tess_layer = 4
+	else:
+		tess_point = k
+		tess_layer = 2
 	tess_phase = Tess.MAIN2
-	if _tess_elements.has(k):
-		for pair in _tess_elements[k]:
+	_open_tess_element(k)
+	tess_room.visible = false
+	_reset_layer(true)
+	_set_layer_view(world_bounds, true)
+	tess_phase_changed.emit(tess_phase)
+
+
+## 지금 방(tess_room)의 포인트 k 요소를 트리에 넣고(주황), 그 방의 다른 요소·윤곽을 지우고, 그 방 문(주황 블랙홀)을 닫는다.
+func _open_tess_element(k: int) -> void:
+	var rid: int = tess_room.room_id
+	var by_point: Dictionary = _tess_elements.get(rid, {})
+	if by_point.has(k):
+		for pair in by_point[k]:
 			pair[1].add_child(pair[0])
 			_orangeify(pair[0])
 	# 고르지 않은 요소는 트리 밖이라 따로 지운다(T127e: 나갈 때 Area2D 누수).
-	for j in _tess_elements:
+	for j in by_point:
 		if j != k:
-			for pair in _tess_elements[j]:
+			for pair in by_point[j]:
 				pair[0].free()
-	_tess_elements = {}
-	for o in _tess_outlines:
+	_tess_elements.erase(rid)
+	for o in _tess_outlines.get(rid, []):
 		o.queue_free()
-	_tess_outlines = []
+	_tess_outlines.erase(rid)
 	for h in get_tree().get_nodes_in_group("orange_hole"):
-		h.close()
-	tess_room.visible = false
+		if h.room_id == rid:
+			h.close()
+
+
+## 본 맵 층 다시 시작(frame 0 준비 단계). final = 마지막 본 맵(연료 fuel_seconds·리플레이 아이템 돌려줌·solution_thrust),
+## 아니면 T157 MAIN2(탱크 2·tess_solution_b).
+func _reset_layer(final: bool) -> void:
 	frame = 0
 	sim_time = 0.0
 	launched = false
@@ -358,19 +469,20 @@ func _start_main2(k: int) -> void:
 	ship.hold()
 	ship.show_lock(0, 0)
 	ship.show_freeze(0, 0)
-	if GameState.replay_mode:
+	if GameState.replay_mode and final:
 		items = _tess_items
 		_tess_items = {}
 	_rebuild_item_mult()
 	_apply_ship_items()
 	_heat_on = has_heat_planet()
 	if GameState.replay_mode:
-		input = ThrustInput.replay(solution_thrust, launch_frame)
+		if final:
+			input = ThrustInput.replay(solution_thrust, launch_frame)
+		else:
+			input = ThrustInput.replay(PackedInt32Array(tess_solution_b.get("thrust", [])), int(tess_solution_b.get("launch_frame", 0)))
 	for t in get_tree().get_nodes_in_group(TURRET_GROUP):
 		if t.is_gun() and not _guns.has(t):
 			_guns.append(t)
-	_set_layer_view(world_bounds, true)
-	tess_phase_changed.emit(tess_phase)
 
 
 ## 오렌지 요소 외형: 원본 그림 + 주황 modulate + 빛 줄 격자 테(orange_veil). 물리는 원본 그대로.
@@ -549,7 +661,7 @@ func _physics_process(_delta: float) -> void:
 				c.ship_contact(ship, frame)
 		# T126a 테서랙트: 주황 블랙홀 코어 → 방, 방 포인트 → 본 맵 2(frame 0 준비 단계로 다시, frame++ 없음).
 		if tess_room != null and tess_phase != Tess.MAIN2 and _tess_step():
-			if tess_phase == Tess.MAIN2:
+			if not launched:  # 본 맵 층으로 넘어감(frame 0 준비 단계): frame++ 없음. 방 진입이면 이어서 센다.
 				return
 			flight_trail.append(ship.global_position)
 			flight_burn.append(0)
@@ -884,7 +996,7 @@ func launch() -> void:
 	launched = true
 	launched_at_frame = frame
 	_frb_prev = ship.global_position
-	if tess_room == null or tess_phase == Tess.MAIN1:  # T126a: 본 맵 2 출발은 같은 시도
+	if tess_room == null or (tess_phase == Tess.MAIN1 and tess_layer == 0):  # T126a: 본 맵 2 출발은 같은 시도(T157: MAIN2·MAIN3도)
 		GameState.record_launch(stage_id)
 	if tess_room != null and tess_phase == Tess.MAIN1:
 		_tess_locked = items.duplicate()
@@ -947,7 +1059,7 @@ func has_ship_item(item: String) -> bool:
 
 ## 본 맵 1에서 출발할 때 걸려 있던 아이템인가(본 맵 2에서 풀기·바꾸기 불가, INBOX 2026-12-17).
 func is_item_locked(path: String) -> bool:
-	return tess_phase == Tess.MAIN2 and _tess_locked.has(path)
+	return tess_layer > 0 and tess_phase != Tess.ROOM and _tess_locked.has(path)  # T157: 이중 MAIN2·MAIN3도
 
 
 func disarm_item(path: String) -> void:
@@ -962,8 +1074,10 @@ func disarm_item(path: String) -> void:
 ## 아이템을 걸 수 있는 노드인가: 중력원 또는 item_target(가스 구름, T42). 종류별 규칙은 GameState.item_fits.
 func _is_item_target(path: String) -> bool:
 	var n := get_node_or_null(path)
-	if n != null and tess_room != null and tess_room.is_ancestor_of(n):
-		return false  # 테서랙트 방 안 천체: 방에는 준비 단계가 없다(INBOX 2026-12-17)
+	if n != null:
+		for r in tess_rooms:
+			if r.is_ancestor_of(n):
+				return false  # 테서랙트 방 안 천체: 방에는 준비 단계가 없다(INBOX 2026-12-17)
 	return n != null and (n.is_in_group(Gravity.GROUP) or n.is_in_group(ITEM_TARGET_GROUP))
 
 
@@ -989,6 +1103,8 @@ func _rebuild_item_mult() -> void:
 ## 우주선 아이템을 반영한다(준비 단계에서만 바뀐다): 연료 탱크와 보호막 상태.
 func _apply_ship_items() -> void:
 	var base := tess_fuel_seconds if tess_room != null and tess_phase == Tess.MAIN1 else fuel_seconds
+	if tess_room != null and tess_phase == Tess.MAIN1 and tess_layer == 2 and tess_fuel_seconds_b >= 0.0:
+		base = tess_fuel_seconds_b  # T157 이중 MAIN2 = 탱크 2
 	ship.set_fuel(base * (FUEL_BOOST if has_ship_item("fuel_boost") else 1.0))
 	shield_state = Shield.READY if has_ship_item("shield") else Shield.NONE
 	ship.show_shield(shield_state, frame, shield_break_frame)

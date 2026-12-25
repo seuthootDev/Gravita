@@ -376,9 +376,12 @@ func _on_node_added(n: Node) -> void:
 			# 본 맵 2(frame 0부터) = 위 해법(StageBase가 replay_mode에서만 하던 일, 키보드 모드라 여기서 한다).
 			n.input = ThrustInput.replay(PackedInt32Array(tess.get("thrust", [])), int(tess.get("launch_frame", 0)))
 			var lf: int = n.launch_frame
+			var tess_b: Dictionary = n.tess_solution_b
 			n.tess_phase_changed.connect(func(phase: int) -> void:
 				if phase == 2:  # StageBase.Tess.MAIN2
-					n.input = ThrustInput.replay(sol, lf))
+					n.input = ThrustInput.replay(sol, lf)
+				elif phase == 0 and int(n.tess_layer) == 2:  # T157 이중 MAIN2 = tess_solution_b
+					n.input = ThrustInput.replay(PackedInt32Array(tess_b.get("thrust", [])), int(tess_b.get("launch_frame", 0))))
 		_injected_at = n.frame
 		get_tree().node_added.disconnect(_on_node_added)
 

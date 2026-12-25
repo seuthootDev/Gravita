@@ -14,6 +14,10 @@ var gravity_min_dist: float = BodyClass.BLACK_HOLE["min_dist"]
 ## ItemMark·HUD 클릭 크기(열려 있는 동안은 아이템을 못 거니 쓰이지 않지만 다른 중력원과 같은 자리).
 var body_radius: float = BodyClass.BLACK_HOLE["body"]
 var closed := false
+## T157 이중 테서랙트: 짝 방(TesseractRoom.room_id). 단일은 0.
+@export var room_id := 0
+var _dormant := false
+var _strong := false
 
 
 func _ready() -> void:
@@ -34,6 +38,7 @@ func is_orange_hole() -> bool:
 
 ## T145c 강화 테서랙트: 붉은 주황 그림(규칙 그대로). StageBase._setup_tesseract가 TesseractRoom.strong일 때 부른다.
 func make_strong() -> void:
+	_strong = true
 	var sp := get_node_or_null("Sprite2D") as Sprite2D
 	if sp:
 		sp.texture = preload("res://assets/svg/space/blackhole_redorange.svg")
@@ -58,9 +63,56 @@ func get_gravity_accel(world_pos: Vector2) -> Vector2:
 	return Gravity.accel(global_position, world_pos, gravity_strength, gravity_radius, gravity_min_dist)
 
 
+## T157 이중 테서랙트 MAIN1의 방 B 문: 아직 안 열림(가속 0·코어 없음). 중력 그룹에는 남겨 합산 순서를 지킨다(0을 더함).
+## 그림 = 흐린 몸체 + 주황 점선 고리(코어 판정 반경).
+func make_dormant() -> void:
+	closed = true
+	_dormant = true
+	var viz := get_node_or_null("GravityViz") as CanvasItem
+	if viz:
+		viz.visible = false
+	var sp := get_node_or_null("Sprite2D") as CanvasItem
+	if sp:
+		sp.modulate = Color(1, 1, 1, 0.35)
+	var echo := get_node_or_null("MoonEcho") as CanvasItem
+	if echo:
+		echo.visible = false
+	queue_redraw()
+
+
+## T157 MAIN2: 방 B 문이 열림(중력·코어·그림 원래대로).
+func open() -> void:
+	closed = false
+	_dormant = false
+	var viz := get_node_or_null("GravityViz") as CanvasItem
+	if viz:
+		viz.visible = true
+	var sp := get_node_or_null("Sprite2D") as CanvasItem
+	if sp:
+		sp.modulate = Color(1, 1, 1, 1)
+	var echo := get_node_or_null("MoonEcho") as CanvasItem
+	if echo:
+		echo.visible = true
+	queue_redraw()
+
+
+func _draw() -> void:
+	if not _dormant:
+		return
+	var r := BodyClass.hitbox(body_radius) + 10.0
+	var col := TESS_FIELD * BodyClass.TESS_STRONG_TINT if _strong else TESS_FIELD
+	col.a = 0.8
+	var n := 24
+	for i in n:
+		var a0 := TAU * i / n
+		draw_arc(Vector2.ZERO, r, a0, a0 + TAU / n * 0.55, 6, col, 2.0, true)
+
+
 ## 본 맵 2: 닫힘(중력·코어 없음). 그림은 흐린 주황 고리만.
 func close() -> void:
 	closed = true
+	_dormant = false
+	queue_redraw()
 	remove_from_group(Gravity.GROUP)
 	var viz := get_node_or_null("GravityViz") as CanvasItem
 	if viz:
