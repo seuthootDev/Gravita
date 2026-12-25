@@ -4,7 +4,7 @@
 # 층마다 밀기 하나: S = [[L, A, N] x 3]. mode 1·2·3 = 층, 키 'nw'(웜홀 없음)·'nb'(띠 없음)는 우회로 검사.
 # python t158a_g.py <seed> <secs> -> t158a_p_<seed>.json   env: KT(후보 수) NE(다발) V0L V0H
 import sys, json, time, math, copy, os, numpy as np, t158a_fast as F, sim42 as S42
-W, H = 1024, 576; MF = 700; FAIL = {}; PER = 240; V_ = np.array; K = int(os.environ.get('KT', 6)); NE = int(os.environ.get('NE', 900))
+W, H = 1024, 576; MF = 700; FAIL = {}; PER = 240; V_ = np.array; K = int(os.environ.get('KT', 6)); NB = int(os.environ.get('NB', 4)); NC = int(os.environ.get('NC', 4)); NE = int(os.environ.get('NE', 900)); LVI = float(os.environ.get('LVI', 1.0)); LVR = int(os.environ.get('LVR', 110)); LVN = int(os.environ.get('LVN', 14)); DWM = int(os.environ.get('DWM', 2)); BYP = float(os.environ.get('BYP', 0)); LVS0 = float(os.environ.get('LVS0', .2))
 def rd(p): return (round(float(p[0]), 1), round(float(p[1]), 1))
 def u(d): return V_([math.cos(math.radians(d)), math.sin(math.radians(d))])
 def inb(p, m=50): return m < p[0] < W - m and m < p[1] < H - m
@@ -136,96 +136,113 @@ def gen(r):
         if all(inb(p, 40) for p in pts): E = cc; break
     if E is None: return no('wa1')
     l['WA'] = [rd(Ue), rd(E)]
-    # 3b) 용암: 출구 뒤 곧은 길이 열 영역을 지나게(느린 방치 배는 HEAT, 민 배만 지나감 — 판단 ③)
-    Lw_ = [L for L in range(0, PER, 8)]; qq = go(dict(l, cs=None), [V_(Lw_), 0, 0], 2); Lw_ = [L for L, w in zip(Lw_, qq['warped']) if w > 0]
-    if not Lw_: return no('lv0')
-    ok_ = None
-    for _ in range(14):
-        cl = int(r.choice([0, 1])); R_ = S42.PLANET[cl][0]; c0 = E + d*U(110, 330); sd = float(r.choice([-1, 1])); nv = V_([-d[1], d[0]])*sd
-        if not inb(c0 + nv*(R_ + 60), R_ + 30): continue
-        for off in np.arange(R_ + 18, R_ + 110, 4):
-            pl = c0 + nv*off
-            if dist(pl, Ue) < 160 or any(dist(pl, q['p']) < 150 for q in l['planets']) or dist(pl, pu) < 150 or dist(pl, l['geo'][0]['p']) < 100: break
-            l2 = dict(l, planets=l['planets'] + [dict(p=rd(pl), cls=cl, ab='fire', strong=True)])
-            qi = go(dict(l2, cs=None), [V_(Lw_[:6]), 0, 0], 2, 1000)
-            if not (qi['res'] == 8).all(): continue
-            t2 = tk(l2, 2); qp = go(dict(l2, cs=None), [V_(Lw_[:6]), 0, t2], 2, 1000)
-            if ((qp['res'] == 8) | (qp['res'] == 2)).mean() > .34: continue
-            ok_ = pl; break
-        if ok_ is not None: break
-    if ok_ is None: return no('lv1')
-    pl = ok_
-    l['planets'].append(dict(p=rd(pl), cls=cl, ab='fire', strong=True))
-    # 4) 블랙홀 A(층 1)
-    best = place(r, l, 1, 'HA', lambda p: p[0] > Ue[0] + 60 and p[1] > 160 and dist(p, Ue) > 140 and min(dist(p, q['p']) for q in l['planets']) > 110)
-    if not best: return no('ha4')
-    info['ha'] = round(best[0], 2); l = best[1]; S = [best[2]]
-    # 5) 블랙홀 B(층 2, 위쪽): 웜홀 없이는 0
-    q2 = go(dict(l, cs=None), [np.arange(0, PER, 4), 0, 0], 2, trace=True); w2 = q2['warped'] > 0
-    if w2.mean() < .3: return no('ex0')
-    kws = [next((f for f in range(len(q2['tr'])) if math.hypot(q2['tr'][f][0][i] - E[0], q2['tr'][f][1][i] - E[1]) < 30), None) for i in np.nonzero(w2)[0][:20]]
-    kws = [x for x in kws if x is not None]
-    if not kws: return no('ex2')
-    k0 = int(np.median(kws))
-    if os.environ.get('DUMP'): json.dump(l, open('_t158a_dump.json', 'w')); json.dump(dict(k0=k0, S=S, E=list(map(float, E)), pl=list(map(float, pl))), open('_t158a_dump2.json', 'w'))
-    X2 = pens(r, l, 2, 500, a0=max(0, k0 - 15), a1=k0 + 45); Dp, c = density(dict(l, cs=None), 2, X2, f0=k0 + 5); Xn = pens(r, l, 2, 400); best = None
-    Dw, _ = density(dict(l, cs=None), 2, Xn, nw=True)
-    for _ in range(0): E_ = Dw.copy(); E_[1:] += Dw[:-1]; E_[:-1] += Dw[1:]; E_[:, 1:] += Dw[:, :-1]; E_[:, :-1] += Dw[:, 1:]; Dw = E_
-    for i in range(Dp.shape[0]):
-        for j in range(Dp.shape[1]):
-            p = (i*c + c/2, j*c + c/2)
-            if Dw[i, j] > 2: continue
-            if dist(p, E) < dist(pl, E) + 120 or dist(p, pl) < 240 or dist(p, l['ship']) < 260: continue
-            if Dp[i, j] < 3 or not inb(p, 55) or dist(p, l['HA']) < 200 or dist(p, Ue) < 180 or dist(p, E) < 120 or min(dist(p, q['p']) for q in l['planets']) < 110: continue
-            l2 = dict(l, HB=rd(p))
-            q = go(l2, X2, 2); w = q['res'] == 17; s_ = float(w.mean())
-            if s_ < .02 or (best and s_ <= best[0]): continue
-            if idle(l2, 2) > 0: no('HBi'); continue
-            if (go(l2, Xn, 2, nw=True)['res'] == 17).any() or idle(l2, 2, nw=True) > 0: no('hb5'); continue
-            k = int(np.nonzero(w)[0][0]); best = (s_, l2, [int(X2[0][k]), int(X2[1][k]), int(X2[2][k])])
-    if not best: return no('hb3')
-    s_, l, s2 = best
-    info['hb'] = round(s_, 2); S.append(s2)
-    # 5) 층 3: 출구 뒤 바람 띠(용암 열을 비켜 감) -> 액체질소 서리 곁 -> 반사판 앞 밀기 -> 가속 반사판 -> Goal(격자 탐색)
-    T3 = xy(dict(l, cs=None), [S[1][0], 0, 0], 3)[1]; ke = next((f for f in range(len(T3)) if dist(T3[f], E) < 30), None)
-    if ke is None: return no('wb0')
-    best = None
-    for _ in range(K):
-        h = math.degrees(math.atan2(d[1], d[0])); cen = E + d*U(50, 150); ang = h + float(r.choice([-1, 1]))*U(50, 110)
-        wb = dict(p=rd(cen), size=[int(U(130, 200)), int(U(80, 120))], ang=round(((ang + 180) % 360) - 180, 1), acc=120.0)
-        if not inb(cen, 70) or dist(cen, pl) < S42.PLANET[cl][0] + 90: no('wb1'); continue
-        l2 = copy.deepcopy(l); l2['WB_'] = wb; Tw = xy(dict(l2, cs=None), [S[1][0], 0, 0], 3)[1]; Tn = xy(dict(l2, cs=None), [S[1][0], 0, 0], 3, nb=True)[1]
-        jn = min(ke + 90, len(Tw)-1, len(Tn)-1)
-        if jn < ke + 40 or dist(Tw[jn], Tn[jn]) < 70: no('wb2'); continue
-        ks = [j for j in range(ke + 30, min(len(Tw)-2, ke + 200)) if inb(Tw[j], 70)]
-        if len(ks) < 10: no('ln0'); continue
-        jj = int(r.choice(ks)); c2 = int(r.choice([0, 1])); R2 = S42.PLANET[c2][0]; IZ_ = (R2 + S42.FROST_MARGIN)*S42.STRONG_ZONE
-        ln = dict(p=rd(side(Tw, jj, float(r.choice([-1, 1]))*U(R2 + 40, max(R2 + 45, IZ_ + 10)))[0]), cls=c2, ab='ice', strong=True)
-        if not inb(ln['p'], R2 + 25) or min(dist(ln['p'], q['p']) for q in l2['planets']) < 140 or dist(ln['p'], l['HB']) < 100 or dist(ln['p'], pu) < 140: no('ln1'); continue
-        l2['planets'] = l2['planets'] + [ln]
-        X3 = pens(r, l2, 3, 500, a0=ke, a1=ke + 90); q = go(dict(l2, cs=None), X3, 3, trace=True)
-        al = (q['res'] == 0) | (q['fr'] > ke + 120)
-        if al.mean() < .1: no('ln2'); continue
-        i0 = int(r.choice(np.nonzero(al)[0])); Tp = trc(q, i0); e0 = X3[1][i0] + X3[2][i0]
-        ks = [j for j in range(e0 + 10, len(Tp)-2) if inb(Tp[j], 70) and dist(Tp[j], ln['p']) > R2 + 50]
-        if not ks: no('rf0'); continue
-        j = int(r.choice(ks)); hh = math.atan2(Tp[j, 3], Tp[j, 2]); aa = hh + math.pi/2 + float(r.choice([-1, 1]))*math.radians(U(25, 60))
-        l2['refl'] = [dict(p=rd(Tp[j, :2] + 8*V_([math.cos(hh), math.sin(hh)])), ang=round(aa, 3), len=float(round(U(90, 140))), boost=True)]
-        q = go(dict(l2, cs=None), X3, 3, trace=True)
-        if (q['bounces'] > 0).mean() < .05: no('rf1'); continue
-        Dp, c = density(dict(l2, cs=None), 3, X3, f0=ke + 5); Xn = pens(r, l2, 3, 400, a0=0, a1=ke + 90)
+    def stageB(l, info):
+        # 3b) 용암: 출구 뒤 곧은 길이 열 영역을 지나게(느린 방치 배는 HEAT, 민 배만 지나감 — 판단 ③)
+        Lw_ = [L for L in range(0, PER, 8)]; qq = go(dict(l, cs=None), [V_(Lw_), 0, 0], 2); Lw_ = [L for L, w in zip(Lw_, qq['warped']) if w > 0]
+        if not Lw_: return no('lv0')
+        q0 = go(dict(l, cs=None), [V_(Lw_[:20]), 0, 0], 2, trace=True)
+        kw0 = [next((f for f in range(len(q0['tr'])) if math.hypot(q0['tr'][f][0][i] - E[0], q0['tr'][f][1][i] - E[1]) < 30), None) for i in range(len(Lw_[:20]))]
+        kw0 = [x for x in kw0 if x is not None]
+        if not kw0: return no('lvk')
+        kL = int(np.median(kw0)); XL = pens(r, l, 2, 300, a0=max(0, kL - 15), a1=kL + 45)  # 판단 ③ 다발 = 출구 곁 밀기(블랙홀 B 단계 X2와 같은 틀)
+        ok_ = None
+        for _ in range(LVN):
+            cl = int(r.choice([0, 1])); R_ = S42.PLANET[cl][0]; c0 = E + d*U(110, 330); sd = float(r.choice([-1, 1])); nv = V_([-d[1], d[0]])*sd
+            if not inb(c0 + nv*(R_ + 60), R_ + 30): continue
+            for off in np.arange(R_ + 18, R_ + LVR, 4):
+                pl = c0 + nv*off
+                if dist(pl, Ue) < 160 or any(dist(pl, q['p']) < 150 for q in l['planets']) or dist(pl, pu) < 150 or dist(pl, l['geo'][0]['p']) < 100: break
+                l2 = dict(l, planets=l['planets'] + [dict(p=rd(pl), cls=cl, ab='fire', strong=True)])
+                qi = go(dict(l2, cs=None), [V_(Lw_[:6]), 0, 0], 2, 1000)
+                if (qi['res'] == 8).mean() < LVI: continue
+                qp = go(dict(l2, cs=None), XL, 2, 1000); sv = float(((qp['res'] != 8) & (qp['res'] != 2)).mean())
+                if not (LVS0 <= sv <= .8): no('lvs'); continue
+                ok_ = pl; break
+            if ok_ is not None: break
+        if ok_ is None: return no('lv1')
+        pl = ok_
+        l['planets'].append(dict(p=rd(pl), cls=cl, ab='fire', strong=True))
+        # 4) 블랙홀 A(층 1)
+        best = place(r, l, 1, 'HA', lambda p: p[0] > Ue[0] + 60 and p[1] > 160 and dist(p, Ue) > 140 and min(dist(p, q['p']) for q in l['planets']) > 110)
+        if not best: return no('ha4')
+        info['ha'] = round(best[0], 2); l = best[1]; S = [best[2]]
+        # 5) 블랙홀 B(층 2, 위쪽): 웜홀 없이는 0
+        q2 = go(dict(l, cs=None), [np.arange(0, PER, 4), 0, 0], 2, trace=True); w2 = q2['warped'] > 0
+        if w2.mean() < .3: return no('ex0')
+        kws = [next((f for f in range(len(q2['tr'])) if math.hypot(q2['tr'][f][0][i] - E[0], q2['tr'][f][1][i] - E[1]) < 30), None) for i in np.nonzero(w2)[0][:20]]
+        kws = [x for x in kws if x is not None]
+        if not kws: return no('ex2')
+        k0 = int(np.median(kws))
+        if os.environ.get('DUMP'): json.dump(l, open('_t158a_dump.json', 'w')); json.dump(dict(k0=k0, S=S, E=list(map(float, E)), pl=list(map(float, pl))), open('_t158a_dump2.json', 'w'))
+        X2 = pens(r, l, 2, 500, a0=max(0, k0 - 15), a1=k0 + 45); Dp, c = density(dict(l, cs=None), 2, X2, f0=k0 + 5); Xn = pens(r, l, 2, 400); best = None
+        Dw, _ = density(dict(l, cs=None), 2, Xn, nw=True)
+        for _ in range(0): E_ = Dw.copy(); E_[1:] += Dw[:-1]; E_[:-1] += Dw[1:]; E_[:, 1:] += Dw[:, :-1]; E_[:, :-1] += Dw[:, 1:]; Dw = E_
         for i in range(Dp.shape[0]):
-            for j2 in range(Dp.shape[1]):
-                p = (i*c + c/2, j2*c + c/2)
-                if Dp[i, j2] < 3 or not inb(p, 55) or dist(p, l2['refl'][0]['p']) < 80 or min(dist(p, q_['p']) for q_ in l2['planets']) < 95 or dist(p, l['HB']) < 80 or dist(p, Ue) < 150 or dist(p, E) < 100 or dist(p, l['ship']) < 260: continue
-                l3 = dict(l2, G=rd(p)); q = go(l3, X3, 3); w = (q['res'] == 1) & (q['bounces'] > 0); s_ = float(w.mean())
+            for j in range(Dp.shape[1]):
+                p = (i*c + c/2, j*c + c/2)
+                if Dw[i, j] > DWM: continue
+                if dist(p, E) < dist(pl, E) + 120 or dist(p, pl) < 240 or dist(p, l['ship']) < 260: continue
+                if Dp[i, j] < 3 or not inb(p, 55) or dist(p, l['HA']) < 200 or dist(p, Ue) < 180 or dist(p, E) < 120 or min(dist(p, q['p']) for q in l['planets']) < 110: continue
+                l2 = dict(l, HB=rd(p))
+                q = go(l2, X2, 2); w = q['res'] == 17; s_ = float(w.mean())
                 if s_ < .02 or (best and s_ <= best[0]): continue
-                if idle(l3, 3) > 0: no('gi'); continue
-                if (go(l3, Xn, 3, nb=True)['res'] == 1).any() or (go(l3, Xn, 3, nw=True)['res'] == 1).any() or idle(l3, 3, nb=True) > 0: no('gb'); continue
-                if (go(l3, pens(r, l3, 1, 300), 1)['res'] == 1).any() or (go(l3, pens(r, l3, 2, 300, a0=0, a1=ke + 60), 2)['res'] == 1).any(): no('g12'); continue
-                k = int(np.nonzero(w)[0][0]); best = (s_, l3, [int(X3[0][k]), int(X3[1][k]), int(X3[2][k])])
-    if not best: return no('g4')
-    info['g'] = round(best[0], 2); l = best[1]; S.append(best[2]); l['_info'] = info; l['S'] = S; return l
+                if idle(l2, 2) > 0: no('HBi'); continue
+                if (go(l2, Xn, 2, nw=True)['res'] == 17).mean() > BYP or idle(l2, 2, nw=True) > 0: no('hb5'); continue
+                k = int(np.nonzero(w)[0][0]); best = (s_, l2, [int(X2[0][k]), int(X2[1][k]), int(X2[2][k])])
+        if not best: return no('hb3')
+        s_, l, s2 = best
+        info['hb'] = round(s_, 2); S.append(s2)
+        return l, S, pl, cl
+    def stageC(l, S, info, pl, cl):
+        # 5) 층 3: 출구 뒤 바람 띠(용암 열을 비켜 감) -> 액체질소 서리 곁 -> 반사판 앞 밀기 -> 가속 반사판 -> Goal(격자 탐색)
+        T3 = xy(dict(l, cs=None), [S[1][0], 0, 0], 3)[1]; ke = next((f for f in range(len(T3)) if dist(T3[f], E) < 30), None)
+        if ke is None: return no('wb0')
+        best = None
+        for _ in range(K):
+            h = math.degrees(math.atan2(d[1], d[0])); cen = E + d*U(50, 150); ang = h + float(r.choice([-1, 1]))*U(50, 110)
+            wb = dict(p=rd(cen), size=[int(U(130, 200)), int(U(80, 120))], ang=round(((ang + 180) % 360) - 180, 1), acc=120.0)
+            if not inb(cen, 70) or dist(cen, pl) < S42.PLANET[cl][0] + 90: no('wb1'); continue
+            l2 = copy.deepcopy(l); l2['WB_'] = wb; Tw = xy(dict(l2, cs=None), [S[1][0], 0, 0], 3)[1]; Tn = xy(dict(l2, cs=None), [S[1][0], 0, 0], 3, nb=True)[1]
+            jn = min(ke + 90, len(Tw)-1, len(Tn)-1)
+            if jn < ke + 40 or dist(Tw[jn], Tn[jn]) < 70: no('wb2'); continue
+            ks = [j for j in range(ke + 30, min(len(Tw)-2, ke + 200)) if inb(Tw[j], 70)]
+            if len(ks) < 10: no('ln0'); continue
+            jj = int(r.choice(ks)); c2 = int(r.choice([0, 1])); R2 = S42.PLANET[c2][0]; IZ_ = (R2 + S42.FROST_MARGIN)*S42.STRONG_ZONE
+            ln = dict(p=rd(side(Tw, jj, float(r.choice([-1, 1]))*U(R2 + 40, max(R2 + 45, IZ_ + 10)))[0]), cls=c2, ab='ice', strong=True)
+            if not inb(ln['p'], R2 + 25) or min(dist(ln['p'], q['p']) for q in l2['planets']) < 140 or dist(ln['p'], l['HB']) < 100 or dist(ln['p'], pu) < 140: no('ln1'); continue
+            l2['planets'] = l2['planets'] + [ln]
+            X3 = pens(r, l2, 3, 500, a0=ke, a1=ke + 90); q = go(dict(l2, cs=None), X3, 3, trace=True)
+            al = (q['res'] == 0) | (q['fr'] > ke + 120)
+            if al.mean() < .1: no('ln2'); continue
+            i0 = int(r.choice(np.nonzero(al)[0])); Tp = trc(q, i0); e0 = X3[1][i0] + X3[2][i0]
+            ks = [j for j in range(e0 + 10, len(Tp)-2) if inb(Tp[j], 70) and dist(Tp[j], ln['p']) > R2 + 50]
+            if not ks: no('rf0'); continue
+            j = int(r.choice(ks)); hh = math.atan2(Tp[j, 3], Tp[j, 2]); aa = hh + math.pi/2 + float(r.choice([-1, 1]))*math.radians(U(25, 60))
+            l2['refl'] = [dict(p=rd(Tp[j, :2] + 8*V_([math.cos(hh), math.sin(hh)])), ang=round(aa, 3), len=float(round(U(90, 140))), boost=True)]
+            q = go(dict(l2, cs=None), X3, 3, trace=True)
+            if (q['bounces'] > 0).mean() < .05: no('rf1'); continue
+            Dp, c = density(dict(l2, cs=None), 3, X3, f0=ke + 5); Xn = pens(r, l2, 3, 400, a0=0, a1=ke + 90)
+            for i in range(Dp.shape[0]):
+                for j2 in range(Dp.shape[1]):
+                    p = (i*c + c/2, j2*c + c/2)
+                    if Dp[i, j2] < 3 or not inb(p, 55) or dist(p, l2['refl'][0]['p']) < 80 or min(dist(p, q_['p']) for q_ in l2['planets']) < 95 or dist(p, l['HB']) < 80 or dist(p, Ue) < 150 or dist(p, E) < 100 or dist(p, l['ship']) < 260: continue
+                    l3 = dict(l2, G=rd(p)); q = go(l3, X3, 3); w = (q['res'] == 1) & (q['bounces'] > 0); s_ = float(w.mean())
+                    if s_ < .02 or (best and s_ <= best[0]): continue
+                    if idle(l3, 3) > 0: no('gi'); continue
+                    if (go(l3, Xn, 3, nb=True)['res'] == 1).any() or (go(l3, Xn, 3, nw=True)['res'] == 1).any() or idle(l3, 3, nb=True) > 0: no('gb'); continue
+                    if (go(l3, pens(r, l3, 1, 300), 1)['res'] == 1).any() or (go(l3, pens(r, l3, 2, 300, a0=0, a1=ke + 60), 2)['res'] == 1).any(): no('g12'); continue
+                    k = int(np.nonzero(w)[0][0]); best = (s_, l3, [int(X3[0][k]), int(X3[1][k]), int(X3[2][k])])
+        if not best: return no('g4')
+        info['g'] = round(best[0], 2); l = best[1]; S.append(best[2]); l['_info'] = info; l['S'] = S; return l
+    lA = copy.deepcopy(l); iA = dict(info)  # 라운드 2: 앞 단계가 선 배치를 버리지 않고 뒤 단계를 여러 번
+    for _b in range(NB):
+        info = dict(iA); rB = stageB(copy.deepcopy(lA), info)
+        if rB is None: continue
+        FAIL["B_ok"] = FAIL.get("B_ok", 0) + 1
+        for _c in range(NC):
+            out = stageC(copy.deepcopy(rB[0]), list(rB[1]), dict(info), rB[2], rB[3])
+            if out is not None: return out
+    return None
 def score(l):
     o = {}; ws = []
     for m in (1, 2, 3):
