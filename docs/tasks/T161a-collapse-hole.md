@@ -19,7 +19,17 @@
 - **검증:** checks PASS · eq fails 0 · OBJ 엔진 = 시뮬 · 리플레이 1~149 + objects true · 스크린샷(작을 때·다 자랄 때·삼키는 중).
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (마감 때)
+- 스크린샷: [작을 때 — 행성 M·영향권·다 자랄 자리 점선](../screenshots/T161a-collapse-early.png) · [다 자람 — 행성 삼켜짐](../screenshots/T161a-collapse-full.png) (진열 씬 `_tmp/show_collapse.tscn` = 테스트 씬 + 제한 40초, 커밋 안 함). 테두리·헤일로 없음, `<filter>` 없음, 게임 로그 에러 0.
+- **남은 시간 보이기:** 대안 A 숫자/막대 HUD → 설계 문서가 "숫자 대신 크기"로 정함 / **B 다 자랄 지평선 자리에 옅은 짧은 점선 원(적용)**. 영향권 점선(밝고 긴 점선)과 같은 주황이라 겹쳐 보일 수 있어 투명도 0.45·두께 2로 낮춤. 150 실제 맵에서 헷갈리면 T162가 색을 흰빛으로 바꿀 것.
+- **능력 무효:** 대안 A 초대질량 수준으로 내림(자람 멈춤) → 제한 시간이 통째로 사라져 판이 무너짐 / B 원본(블랙홀) 수준 → 같은 문제 / **C 아이템 대상 아님(적용)** — 150의 시계라서. 설계 문서 "능력 끄기 = 원본 모습"은 다른 초강화판(T161b)에 그대로 적용.
+- **피날레 뒤 성장:** 대안 A 진입 순간 크기에서 이어 자람 → 진입이 늦으면 뒤 구간이 달라져 출발 ±6f에 느려짐이 다름 / **B 진입 다음 프레임부터 나이 = `finale_u` + 진입 뒤 프레임(적용)** — 설계 문서 "진입 순간 기준". 진입 때 크기가 한 번 살짝 튈 수 있음(진입 나이 ≠ `finale_u`일 때) — T162가 `finale_u`를 해법 진입 나이에 맞춘다.
+- **삼킴 기준:** 중심 거리 − 몸체 ≤ 지평선(닿는 순간). 그림은 20f 동안 블랙홀 쪽 60%까지 끌려가며 작아짐(판정은 닿은 프레임에 바로 꺼짐).
 
 ## 구현 결과 (마감 시 작성)
-- (마감 때)
+- **만든 것·바꾼 것:** `CollapseHole.gd/.tscn`(아이템 대상 아님, 그룹 `gravity_source`·`collapse`), `BodyClass.COLLAPSE` 표·`COLLAPSE_SWALLOW_F`·`COLLAPSE_ACC`, `StageBase._apply_collapse`·`_swallow`·`_apply_hazards` 끝 두 판정, `collapse_body()`(PlanetGravity·NaturalSatellite·BlackHole), `scenes/ui/Whiteout.gd`, `GameState` `COLLAPSE → FAIL_COLLAPSE`(13언어 + 글꼴 서브셋), SVG + GIMMICKS PNG, `sim44.py`·`t161a.py`, 테스트 씬 `T161a_Collapse`, ReplayRunner OBJ 5줄 + `swf` 칸.
+- **엔진 = 시뮬(OBJ 5줄, 처음 한 번에 같음):** `collapse_planet` PLANET_COLLISION 89 · `collapse_swallowed` WIN 442 swf 362 · `collapse_timeout` COLLAPSE 600 swf 362 · `collapse_horizon` BLACK_HOLE 503 · `collapse_no_planet` WIN 211. 프레임 규약: 지평선·COLLAPSE = fr − 1(DISK와 같음).
+- **sim44 = sim42:** `t161a.py eq 0 6` 71,622 run fails 0.
+- **회귀:** 리플레이 1~149 네 구간 모두 all_win·objects_ok true. checks PASS(191).
+- **튜닝 값:** 테스트 씬 = 영향권 200 → 520, 세기 100만 → 300만, 제한 10초(기본 표보다 약하게 — 기본 2,700만이면 1152×648에서 바로 빨려 듦). 150 수치는 T162.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 ✓
+- **알려진 한계:** ① 피날레 진입 기준 성장·흰 번짐은 OBJ로 재지 않음(테스트 씬에 피날레 없음) — T162가 150 리플레이 + 엔진 화면으로 처음 잰다. ② 테서랙트 층이 바뀌면 frame이 0으로 돌아가 블랙홀도 다시 작아짐 — 150 설계(층마다 이어 자람?)는 T162가 정함(필요하면 나이 오프셋 export). ③ 출발 전에 삼킨 천체는 시뮬이 출발 frame에 삼킴으로 셈(결과 같음, `swf`만 다름). ④ 능력 행성·태양·포대 등은 아직 안 삼킴(시뮬 능력 행성 assert) — T161b. ⑤ 지평선·COLLAPSE와 맵 밖·Goal이 같은 프레임이면 엔진·시뮬 판정 순서가 다를 수 있음(테스트에선 안 겹침).
