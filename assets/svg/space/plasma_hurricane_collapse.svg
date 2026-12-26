@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<!-- gravita: plasma_hurricane_collapse (T161h, 150 장식 = 플라즈마 허리케인 초강화 테마), 128x128, 원점=중심, 위험 원 R_svg=48(scale = 위험 반경/48). plasma_hurricane 실루엣을 검은 몸 + 주황 ACC #FFA550로: 팔 다섯 = 주황 외곽선 + 검은 심, 밝은 흰-주황 눈(붕괴 블랙홀의 검은 구멍과 반대), 둥근 열린 나선(기울어진 닫힌 원반과 다름). 회전 고리·회전은 코드. filter 없음 -->
+<defs>
+<radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.35" stop-color="#FFE2C0" stop-opacity="0.95"/>
+<stop offset="0.7" stop-color="#FFA550" stop-opacity="0.6"/>
+<stop offset="1" stop-color="#FFA550" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<circle cx="64" cy="64" r="52" fill="#FFA550" opacity="0.07"/>
+<circle cx="64" cy="64" r="46" fill="#0A0503" opacity="0.55"/>
+<g fill="none" stroke-linecap="round">
+<path d="M 64 64 C 66 42 86 30 108 38 L 104 46" stroke="#FFA550" stroke-width="8"/>
+<path d="M 64 64 C 84 66 98 86 88 106 L 82 100" stroke="#FFA550" stroke-width="8"/>
+<path d="M 64 64 C 70 84 56 104 34 104 L 38 96" stroke="#FFA550" stroke-width="8"/>
+<path d="M 64 64 C 44 76 22 68 18 46 L 26 48" stroke="#FFA550" stroke-width="8"/>
+<path d="M 64 64 C 46 50 46 26 66 16 L 66 25" stroke="#FFA550" stroke-width="8"/>
+<path d="M 64 64 C 66 42 86 30 108 38 L 104 46" stroke="#050200" stroke-width="3.5"/>
+<path d="M 64 64 C 84 66 98 86 88 106 L 82 100" stroke="#050200" stroke-width="3.5"/>
+<path d="M 64 64 C 70 84 56 104 34 104 L 38 96" stroke="#050200" stroke-width="3.5"/>
+<path d="M 64 64 C 44 76 22 68 18 46 L 26 48" stroke="#050200" stroke-width="3.5"/>
+<path d="M 64 64 C 46 50 46 26 66 16 L 66 25" stroke="#050200" stroke-width="3.5"/>
+<path d="M 64 64 C 76 54 92 58 96 70" stroke="#FF8A2A" stroke-width="3" opacity="0.7"/>
+<path d="M 64 64 C 56 78 40 80 32 70" stroke="#FF8A2A" stroke-width="3" opacity="0.7"/>
+</g>
+<circle cx="64" cy="64" r="22" fill="url(#core)"/>
+<circle cx="64" cy="64" r="7" fill="#FFFFFF"/>
+<circle cx="64" cy="64" r="47" fill="none" stroke="#FFA550" stroke-width="2" opacity="0.75"/>
+</svg>

@@ -143,6 +143,8 @@ const C_SPRITE_GIANT_BOLT := Color(1.0, 0.68, 0.12)  # 거대 요정: 주황·�
 const C_SGR_S := Color(0.92, 0.08, 0.72)  # 거대 플레어 마그네타: 짙은 자홍
 const C_MAG_S := Color(0.15, 0.95, 0.85)  # 자기꼬리 행성: 청록 자기장선
 const C_MGR_S := Color(1.0, 0.55, 0.92)  # 거대 플레어 마그네타 자기력선: 자홍빛
+const C_JET_BLACK := Color(0.03, 0.015, 0.01)  # T161h 장식 제트: 검은 기둥(가장자리·번개 외곽 = COLLAPSE_ACC)
+const C_JET_HOT_C := Color(1.0, 0.89, 0.75)  # T161h 장식 제트 심·예고 뿌리: 연주황
 const C_SGR_C := Color(0.95, 0.42, 0.1)  # T161b 붕괴 마그네타 SGR 링·거대 링 바깥 겹: 짙은 주황(거대 링 심은 COLLAPSE_ACC)
 const BOLTS := 7
 const CRYSTALS := 8
@@ -590,8 +592,10 @@ func _draw_giant() -> void:
 	var k := jet_age(f)
 	var w := jet_half_w()
 	var st := jet_strong()
-	var cg: Color = C_GIANT_S if st else C_GIANT
-	var cgh: Color = C_GIANT_HOT_S if st else C_GIANT_HOT
+	var hy := hyper and st  # T161h 150 장식: 초강화 테마(검은 기둥 + 주황 가장자리), 동작은 초거대 그대로
+	var cg: Color = (C_JET_BLACK if hy else C_GIANT_S) if st else C_GIANT
+	var cgh: Color = (C_JET_HOT_C if hy else C_GIANT_HOT_S) if st else C_GIANT_HOT
+	var csu: Color = BodyClass.COLLAPSE_ACC if hy else C_SUPER
 	var a0 := body_radius
 	var a1 := beam_end()
 	var d := Vector2.from_angle(deg_to_rad(jet_dir_deg))
@@ -599,24 +603,28 @@ func _draw_giant() -> void:
 	var on := k < BodyClass.GIANT_ON_F
 	if on:
 		var flick := 0.85 + 0.15 * sin(f * 1.9)
-		draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(cg, 0.3 * flick))
-		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.3), Color(cg, 0.45 * flick))
+		draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(cg, (0.55 if hy else 0.3) * flick))
+		draw_colored_polygon(_beam_poly(a0, a1, w * 0.45, w * 0.3), Color(cg, (0.7 if hy else 0.45) * flick))
 		draw_line(d * a0, d * a1, Color(cgh, 0.9), 3.0, true)
 		for e: float in [-1.0, 1.0]:
-			draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(cg, 0.85), 2.0, true)
+			draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(csu if hy else cg, 0.85), 2.0, true)
 		var step := f / 4
 		var pts := PackedVector2Array()
 		for i in 9:
 			var zig := (w * 0.6) * (1.0 if (i + step) % 2 == 0 else -1.0)
 			pts.append(d * lerpf(a0, a1, i / 8.0) + n * zig * (0.4 + 0.6 * absf(sin(i * 1.7 + step))))
-		draw_polyline(pts, Color(cgh, 0.75), 1.5, true)
+		if hy:  # 주황 외곽선 + 검은 심 번개(검은 요정과 같은 결)
+			draw_polyline(pts, Color(csu, 0.85), 4.0, true)
+			draw_polyline(pts, Color(cg, 0.95), 1.5, true)
+		else:
+			draw_polyline(pts, Color(cgh, 0.75), 1.5, true)
 		draw_circle(d * a0, 12.0, Color(cgh, 0.7))
 		if st:  # T145a 초거대: 바깥 진홍 겹(기둥 두 겹) + 굵은 테두리
-			draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(C_SUPER, 0.18 * flick))
+			draw_colored_polygon(_beam_poly(a0, a1, w, w), Color(csu, (0.08 if hy else 0.18) * flick))
 			for e: float in [-1.0, 1.0]:
-				draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(C_SUPER, 0.95), 3.0, true)
-				draw_line(d * a0 + n * w * 0.55 * e, d * a1 + n * w * 0.55 * e, Color(cg, 0.6), 1.5, true)
-			draw_circle(d * a0, 18.0, Color(C_SUPER, 0.35))
+				draw_line(d * a0 + n * w * e, d * a1 + n * w * e, Color(csu, 0.95), 3.0, true)
+				draw_line(d * a0 + n * w * 0.55 * e, d * a1 + n * w * 0.55 * e, Color(csu if hy else cg, 0.6), 1.5, true)
+			draw_circle(d * a0, 18.0, Color(csu, 0.35))
 		return
 	# 꺼짐: 점선 테두리(켜질 자리).
 	var dash := 12.0
@@ -624,17 +632,17 @@ func _draw_giant() -> void:
 	while a < a1:
 		var b := minf(a + dash, a1)
 		for e: float in [-1.0, 1.0]:
-			draw_line(d * a + n * w * e, d * b + n * w * e, Color(C_SUPER if st else cg, 0.5 if st else 0.4), 1.5, true)
+			draw_line(d * a + n * w * e, d * b + n * w * e, Color(csu if st else cg, 0.5 if st else 0.4), 1.5, true)
 		a += dash * 2.0
-	draw_line(d * a1 + n * w, d * a1 - n * w, Color(C_SUPER if st else cg, 0.5 if st else 0.4), 1.5, true)
+	draw_line(d * a1 + n * w, d * a1 - n * w, Color(csu if st else cg, 0.5 if st else 0.4), 1.5, true)
 	var warn_f := BodyClass.SUPER_JET_WARN_F if st else BodyClass.JET_WARN_F  # T145a 초거대 = 짧은 예고
 	var warn_k := BodyClass.JET_PERIOD_F - warn_f
 	if k >= warn_k:
 		var u := float(k - warn_k) / warn_f  # 0 → 1
-		draw_circle(d * a0, 4.0 + 10.0 * u, Color(cg, 0.25 + 0.35 * u))
+		draw_circle(d * a0, 4.0 + 10.0 * u, Color(csu if hy else cg, 0.25 + 0.35 * u))
 		draw_circle(d * a0, 2.0 + 5.0 * u, Color(cgh, 0.4 + 0.5 * u))
 		if u > 0.05:  # 길이 0인 다각형은 그리지 않는다
-			draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * u, w, w), Color(cg, 0.06 + 0.06 * u))
+			draw_colored_polygon(_beam_poly(a0, a0 + (a1 - a0) * u, w, w), Color(cg, (0.2 + 0.2 * u) if hy else (0.06 + 0.06 * u)))
 
 
 ## TGF: 영역 테두리(옅은 흰 링) / 예고 = 섬광 JET_WARN_F 전부터 영역 바깥 링이 위에서 시계로 하얗게 차오름 /

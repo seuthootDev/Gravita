@@ -10,10 +10,18 @@ const GROUP := "hurricane"
 ## 짙은 자홍·보라(2026-12-20 사람: 원본 분홍 폭풍과 한눈에 구분). 무효면 원본 분홍 점선.
 const C_HURR := Color(0.78, 0.1, 1.0)
 const C_RING_HOT := Color(1.0, 0.55, 0.95)
+const C_RING_HOT_C := Color(1.0, 0.89, 0.75)  # T161h 초강화 테마 화살촉: 연주황
 const ARMS := 8
 
 ## 고리 방향: −1 = 반시계(소용돌이 그림과 같은 방향, 기본), +1 = 시계.
 @export var spin := -1
+
+## T161h: 150 장식 = 초강화 테마 칠만(검은 몸 + 주황 ACC, 몸 SVG plasma_hurricane_collapse — 프리팹 PlasmaHurricane_Collapse).
+## 동작·수치는 강화판 그대로. 무효면 원본 분홍 점선(강화판과 같음).
+@export var hyper := false:
+	set(value):
+		hyper = value
+		queue_redraw()
 
 var ability_on := true:
 	set(value):
@@ -93,26 +101,28 @@ func sim_tick(t: float) -> void:
 func _draw() -> void:
 	var hr := hazard_radius()
 	var n := 16
+	var ch: Color = BodyClass.COLLAPSE_ACC if hyper else C_HURR  # T161h 초강화 테마: 주황
+	var chot: Color = C_RING_HOT_C if hyper else C_RING_HOT
 	for i in n:
 		var a := i * TAU / n + _t * 0.6
-		draw_arc(Vector2.ZERO, hr * 1.05, a, a + TAU / n * 0.55, 6, Color(C_HURR if ability_on else C_RING, 0.55 + 0.15 * sin(_t * 3.0)), 2.0 if ability_on else 1.5, true)
+		draw_arc(Vector2.ZERO, hr * 1.05, a, a + TAU / n * 0.55, 6, Color(ch if ability_on else C_RING, 0.55 + 0.15 * sin(_t * 3.0)), 2.0 if ability_on else 1.5, true)
 	if not ability_on or not _ring_allowed():
 		return
 	var rr := ring_radius()
 	var s := float(signi(spin) if spin != 0 else -1)
-	draw_arc(Vector2.ZERO, (rr + hr * 1.05) * 0.5, 0.0, TAU, 96, Color(C_HURR, 0.11), rr - hr * 1.05, true)
-	draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(C_HURR, 0.75), 2.5, true)
-	draw_arc(Vector2.ZERO, rr + 4.0, 0.0, TAU, 96, Color(C_HURR, 0.12), 6.0, true)
+	draw_arc(Vector2.ZERO, (rr + hr * 1.05) * 0.5, 0.0, TAU, 96, Color(ch, 0.07 if hyper else 0.11), rr - hr * 1.05, true)
+	draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(ch, 0.75), 2.5, true)
+	draw_arc(Vector2.ZERO, rr + 4.0, 0.0, TAU, 96, Color(ch, 0.12), 6.0, true)
 	var mid := (rr + hr * 1.05) * 0.5
 	for i in ARMS:
 		var a0 := i * TAU / ARMS + s * _t * 1.4
 		var span := TAU / ARMS * 0.55
 		# 호가 도는 방향 쪽 끝에 화살촉(진행 방향 = 우주선이 꺾이는 방향).
 		var a1 := a0 + s * span
-		draw_arc(Vector2.ZERO, mid, minf(a0, a1), maxf(a0, a1), 10, Color(C_HURR, 0.7), 3.0, true)
+		draw_arc(Vector2.ZERO, mid, minf(a0, a1), maxf(a0, a1), 10, Color(ch, 0.7), 3.0, true)
 		var p := Vector2.RIGHT.rotated(a1) * mid
 		var tdir := Vector2.DOWN.rotated(a1) * s
 		var nrm := p.normalized()
 		var tip := p + tdir * 5.0
 		draw_polyline(PackedVector2Array([tip - tdir * 8.0 + nrm * 5.0, tip, tip - tdir * 8.0 - nrm * 5.0]),
-			Color(C_RING_HOT, 0.85), 2.0, true)
+			Color(chot, 0.85), 2.0, true)
