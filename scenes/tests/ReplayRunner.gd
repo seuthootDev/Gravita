@@ -396,6 +396,17 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "swallow_pass", "scene": "T161b_Swallow.tscn", "expect": "WIN", "frames": 807, "swf": 331},
 	{"name": "swallow_no_hole", "scene": "T161b_Swallow.tscn", "remove": "CollapseHole", "expect": "FAIL(MAP_OUT)", "frames": 872, "swf": -1},
 	{"name": "swallow_no_refl", "scene": "T161b_Swallow.tscn", "launch_frame": 300, "remove": "Reflector", "expect": "WIN", "frames": 511, "swf": 331},
+	# T161c 붕괴 웜홀(tools/stage_sim/t161c.py obj, sim44). 출구 A·B·C가 80f씩 돌아감: A = Goal · B = 맵 밖 · C = 붕괴 블랙홀 곁(BLACK_HOLE). C는 710f에 삼켜짐 → 그 칸은 워프 없음. 워프한 줄은 엔진 = 시뮬 − 1f(T145c와 같은 규약).
+	{"name": "cworm_a", "scene": "T161c_Wormhole.tscn", "expect": "WIN", "frames": 132, "swf": -1},
+	{"name": "cworm_b", "scene": "T161c_Wormhole.tscn", "launch_frame": 40, "expect": "FAIL(MAP_OUT)", "frames": 284, "swf": -1},
+	{"name": "cworm_c", "scene": "T161c_Wormhole.tscn", "launch_frame": 120, "expect": "FAIL(BLACK_HOLE)", "frames": 207, "swf": -1},
+	{"name": "cworm_edge_a", "scene": "T161c_Wormhole.tscn", "launch_frame": 4, "expect": "WIN", "frames": 136, "swf": -1},
+	{"name": "cworm_edge_b", "scene": "T161c_Wormhole.tscn", "launch_frame": 5, "expect": "FAIL(MAP_OUT)", "frames": 249, "swf": -1},
+	{"name": "cworm_edge_b2", "scene": "T161c_Wormhole.tscn", "launch_frame": 84, "expect": "FAIL(MAP_OUT)", "frames": 328, "swf": -1},
+	{"name": "cworm_edge_c", "scene": "T161c_Wormhole.tscn", "launch_frame": 85, "expect": "FAIL(BLACK_HOLE)", "frames": 174, "swf": -1},
+	{"name": "cworm_ability_off", "scene": "T161c_Wormhole.tscn", "launch_frame": 120, "items": {"In": "ability_off"}, "expect": "WIN", "frames": 252, "swf": -1},
+	{"name": "cworm_swallowed", "scene": "T161c_Wormhole.tscn", "launch_frame": 640, "expect": "FAIL(MAP_OUT)", "frames": 1000, "swf": 710},
+	{"name": "cworm_no_hole", "scene": "T161c_Wormhole.tscn", "launch_frame": 640, "remove": "CollapseHole", "expect": "FAIL(MAP_OUT)", "frames": 854, "swf": -1},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -421,8 +432,11 @@ func _ready() -> void:
 	# T152g: 헤드리스 `-- from=N to=M`(스테이지 번호 범위)로 나눠 돌린다(전체 약 6분 > 명령 5분 규칙). 없으면 전부.
 	var lo := 0
 	var hi := 1 << 30
+	var obj_pre := ""  # T161c: `obj=접두` = 이름이 그 접두로 시작하는 OBJ 줄만(새 기믹 줄만 빨리 잴 때)
 	for a in OS.get_cmdline_user_args():
-		if a.begins_with("from="):
+		if a.begins_with("obj="):
+			obj_pre = a.substr(4)
+		elif a.begins_with("from="):
 			lo = int(a.substr(5))
 		elif a.begins_with("to="):
 			hi = int(a.substr(3))
@@ -513,6 +527,8 @@ func _ready() -> void:
 			break
 		if lo > 1:  # 범위로 나눠 돌릴 때 오브젝트 테스트는 첫 범위에서만
 			break
+		if obj_pre != "" and not String(t.name).begins_with(obj_pre):
+			continue
 		var probe: Node = load(OBJ_DIR + t.scene).instantiate()
 		var test := {"thrust": t.get("thrust", probe.solution_thrust), "launch_frame": t.get("launch_frame", probe.launch_frame),
 			"remove": t.get("remove", ""), "ability_off": t.get("ability_off", ""), "props": t.get("props", {}),

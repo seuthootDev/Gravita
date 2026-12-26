@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="1"]
+
+[node name="WormholeCollapse" instance=ExtResource("1")]
+hyper = true

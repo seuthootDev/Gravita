@@ -24,6 +24,10 @@ const TESS_STRONG_TINT := Color(1.0, 0.64, 0.70)
 ## T145c 불안정 웜홀: 출구 A/B가 swap_period마다 swap_open씩 번갈아 열린다(입구 export 기본값).
 const WORM_SWAP_PERIOD := 240
 const WORM_SWAP_OPEN := 120
+## T161c 붕괴 웜홀(150 초강화판): 출구 A·B·C가 이 길이씩 돌아가며 열린다(주기 240 = 80 × 3, 박자 × 2/3).
+const WORM_HYPER_OPEN := 80
+## T161c 붕괴 웜홀 끝점이 붕괴 블랙홀에 삼켜지는 몸 반지름(= 판정 반경 22).
+const WORM_HYPER_BODY := 22.0
 
 # body: 충돌·시각 반경, radius: 영향권, strength, min_dist, color/width: 링
 const PLANET := {

@@ -22,6 +22,9 @@
 #  (f + WSEL + ph) % per < open이면 출구 A(partner·off, 원본 식), 아니면 B(alt·off_b), 짝 쿨다운 78 = 원본. item='ability_off'(또는 전역 ability_on=False) = A 고정.
 #  exit=True = 출구 전용(워프 없음, partner −1 가능). 강화 테서랙트(엔진 TesseractRoom.strong)는 칠만 다르므로 시뮬 바뀜 없음.
 #  Wf 18칸(8 불안정 켬, 9·10 B 자리, 11·12 off_b, 13 alt, 14 ph, 15 per, 16 open, 17 exit). 새 키가 없으면 sim39와 비트까지 같다(t145c.py eq).
+# T161c 붕괴 웜홀(엔진 WormholeEndpoint hyper): worm 항목 hyper=True + alt(B)·alt2(C)·off_c, open 기본 80 → 칸 = min(g // open, 2) = A·B·C.
+#  Wf 25칸(18 hyper, 19·20 C 자리, 21·22 off_c, 23 alt2, 24 삼킴 대상 = hyper 끝점). 붕괴 블록: 중심 거리 − 22 ≤ 지평선이면 wdead.
+#  삼킨 입구 = 워프 없음, 열린 칸 출구가 삼켜졌으면 워프 없음(엔진은 들어갈 때 한 번만 보므로 입구 안에 있는 동안 wblk로 다시 안 봄).
 #  아래는 sim39 머리말.
 # T145b sim39 = sim38 + 강화판 F(엔진 AbilityPlanet SPRITE/MAGNETAR/MAG + strong). planets 항목 strong=True:
 #  ab 'sprite' = 거대 요정: 부채꼴 반각 GIANT_SPRITE_HALF, 열 × GIANT_SPRITE_HEAT(겹치면 센 값 하나, 급유 그대로).
@@ -259,6 +262,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
         tph = 0 if has_tess else 2; cof = -1; ptk = -1; ptf = -1
         cdead = np.zeros(nBB, np.bool_); swf = -1; ch = 0.0; cr = 0.0; cs = 0.0  # T161a 붕괴
         rdead = np.zeros(nRF, np.bool_)  # T161b 삼킨 초가속 반사판
+        wdead = np.zeros(nW, np.bool_); wblk = np.zeros(nW, np.bool_)  # T161c 삼킨 붕괴 웜홀 끝점 · 죽은 출구 칸에 들어가 막힌 입구
         wx0 = wb[0]; wy0 = wb[1]; ww = wb[2]; wh = wb[3]
         for f in range(start, maxf):
             if f == start:
@@ -278,6 +282,10 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 for j in range(nRF):  # T161b 초가속 반사판(엔진 collapse_prey): 판 가운데 거리 − 반길이 ≤ 지평선
                     if (not rdead[j]) and RFf[j, 7] == 1.0 and math.hypot(0.5*(RFf[j, 0]+RFf[j, 2])-COLf[0], 0.5*(RFf[j, 1]+RFf[j, 3])-COLf[1]) - RFf[j, 6] <= ch:
                         rdead[j] = True
+                        if swf < 0: swf = f
+                for j in range(nW):  # T161c 붕괴 웜홀 끝점(엔진 collapse_prey, collapse_body 22)
+                    if (not wdead[j]) and Wf[j, 24] == 1.0 and math.hypot(Wf[j, 0]-COLf[0], Wf[j, 1]-COLf[1]) - 22.0 <= ch:
+                        wdead[j] = True
                         if swf < 0: swf = f
                 if grav:
                     dx = COLf[0] - x; dy = COLf[1] - y; raw = math.hypot(dx, dy)
@@ -692,10 +700,27 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 fina = f - fine
             if r_ == 0:
                 for j in range(nW):
-                    if Wf[j, 17] > 0.5:
+                    if Wf[j, 17] > 0.5 or wdead[j]:
                         continue
+                    if wblk[j]:
+                        if math.hypot(x-Wf[j, 0], y-Wf[j, 1]) < Wf[j, 7]+REACH:
+                            continue
+                        wblk[j] = False
                     if cool[j] <= 0 and (math.hypot(x-Wf[j, 0], y-Wf[j, 1]) < Wf[j, 7]+REACH):
-                        if Wf[j, 8] > 0.5 and ((f + WSEL + int(Wf[j, 14])) % int(Wf[j, 15])) >= int(Wf[j, 16]):
+                        if Wf[j, 8] > 0.5 and Wf[j, 18] > 0.5:  # T161c 붕괴 웜홀: 출구 셋
+                            sl = min(((f + WSEL + int(Wf[j, 14])) % int(Wf[j, 15])) // int(Wf[j, 16]), 2)
+                            tk = int(Wf[j, 2]) if sl == 0 else (int(Wf[j, 13]) if sl == 1 else int(Wf[j, 23]))
+                            if wdead[tk]:
+                                wblk[j] = True
+                            else:
+                                cool[tk] = 78; wp += 1
+                                if sl == 0:
+                                    x = Wf[j, 5]+Wf[j, 3]; y = Wf[j, 6]+Wf[j, 4]
+                                elif sl == 1:
+                                    x = Wf[j, 9]+Wf[j, 11]; y = Wf[j, 10]+Wf[j, 12]
+                                else:
+                                    x = Wf[j, 19]+Wf[j, 21]; y = Wf[j, 20]+Wf[j, 22]
+                        elif Wf[j, 8] > 0.5 and ((f + WSEL + int(Wf[j, 14])) % int(Wf[j, 15])) >= int(Wf[j, 16]):
                             cool[int(Wf[j, 13])] = 78; wp += 1
                             x = Wf[j, 9]+Wf[j, 11]; y = Wf[j, 10]+Wf[j, 12]
                         else:
@@ -744,11 +769,17 @@ def _wrow(w, W, ability_on):  # T145c: 원본 8칸 + 불안정 10칸
     pa = W[w['partner']]['p'] if (not ex and w.get('partner', -1) >= 0) else (0.0, 0.0)
     off = w.get('off', (0.0, 0.0))
     base = (w['p'][0], w['p'][1], max(0, w.get('partner', 0)), off[0], off[1], pa[0], pa[1], float(w.get('r', WH_R)))
+    prey = 1.0 if w.get('hyper') else 0.0  # T161c 붕괴 웜홀 끝점 = 삼킴 대상
     if 'alt' not in w:
-        return base + (0.0,)*9 + (1.0 if ex else 0.0,)
+        return base + (0.0,)*9 + (1.0 if ex else 0.0,) + (0.0,)*6 + (prey,)
     on = 1.0 if _act(dict(w, strong=True), ability_on) else 0.0
+    hy = bool(w.get('hyper'))
     per = int(w.get('per', 240)); pb = W[w['alt']]['p']; ob = w.get('off_b', off)
-    return base + (on, pb[0], pb[1], ob[0], ob[1], w['alt'], int(w.get('ph', 0)) % per, per, int(w.get('open', 120)), 1.0 if ex else 0.0)
+    tail = (0.0,)*6
+    if hy:
+        pc = W[w['alt2']]['p']; oc = w.get('off_c', off)
+        tail = (1.0, pc[0], pc[1], oc[0], oc[1], w['alt2'])
+    return base + (on, pb[0], pb[1], ob[0], ob[1], w['alt'], int(w.get('ph', 0)) % per, per, int(w.get('open', 80 if hy else 120)), 1.0 if ex else 0.0) + tail + (prey,)
 
 
 def _arr(rows, k):
@@ -846,7 +877,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     ST_r = np.array([(s_['r']*HURR_SCALE if _act(s_, ability_on) else s_['r'])*HB + HULL_R for s_ in ST], np.float64)
     HUf = _arr([(j, s_['r']*HURR_RING, (1.0 if s_.get('spin', -1) > 0 else -1.0)*HURR_MULT, 0.0) for j, s_ in enumerate(ST) if _act(s_, ability_on)], 4)
     W = lay.get('worm', []) if worm_on else []
-    Wf = _arr([_wrow(w, W, ability_on) for w in W], 18)
+    Wf = _arr([_wrow(w, W, ability_on) for w in W], 25)
     PU = lay.get('pulsar', [])
     PUf = _arr([(pu['p'][0], pu['p'][1], MULT[pu.get('item')]) for pu in PU], 3)
     pon = np.array([[bool(pulsar_on35(pu, f, _act(pu, ability_on)) if pu.get('strong') else pulsar_on(pu, f)) for f in range(nf)] for pu in PU],
