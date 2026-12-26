@@ -117,6 +117,9 @@ const BLUE_GIANT := {"body": 112.0, "radius": 476.0, "strength": 17_500_000.0, "
 ## 혜성: 소행성 + 꼬리(중심에서 진행 반대 방향 선분, 우주선 중심 거리 < 반폭이면 COMET).
 const COMET_TAIL_LEN := 140.0
 const COMET_TAIL_HALF := 10.0
+## T161e 빨려 드는 혜성(초강화판): 꼬리 × 1.5, 몸 반지름(r − 몸 ≤ 붕괴 지평선이면 그 주기 삼킴). 시뮬 sim44 COMET_HYPER_TAIL·COMET_BODY.
+const COMET_HYPER_TAIL := 1.5
+const COMET_HYPER_BODY := 14.0
 ## 초대질량 블랙홀: 코어 그대로, 영향권 × 1.3, 세기 × 1.5 + 강착원반 고리(반경·띠 반폭·마주 본 틈 2개 각도·한 바퀴 프레임).
 ## 고리 반경 180: 2,700만에서 원궤도 속력 410이 되는 r ≈ 160 밖(안쪽 고리는 틈을 지나도 상한 때문에 코어로 빨려 들어 판단이 안 됨).
 const SMBH := {"body": 24.0, "radius": 390.0, "strength": 27_000_000.0, "min_dist": 40.0,

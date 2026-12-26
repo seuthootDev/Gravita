@@ -1357,6 +1357,9 @@ func _apply_collapse() -> void:
 			var gp: Vector2 = g.global_position
 			if gp.distance_to(h.global_position) - g.collapse_body() <= h.horizon:
 				_swallow(g, h)
+		for c in get_tree().get_nodes_in_group(COMET_GROUP):  # T161e 빨려 드는 혜성: 이번 프레임 지평선으로 그 주기 삼킴
+			if c.has_method("collapse_update"):
+				c.collapse_update(h)
 	for n in _swallowed.keys():
 		var rec: Array = _swallowed[n]
 		var t := clampf(float(frame - int(rec[0])) / BodyClass.COLLAPSE_SWALLOW_F, 0.0, 1.0)

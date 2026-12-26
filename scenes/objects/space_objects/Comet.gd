@@ -4,8 +4,17 @@ extends "res://scenes/objects/space_objects/DriftObstacle.gd"
 ## 선분 BodyClass.COMET_TAIL_LEN, 우주선 중심 거리 < COMET_TAIL_HALF면 StageBase._apply_hazards가 COMET.
 ## 꼬리 방향 = 이 프레임 속도(직선 표류 = drift_velocity, 궤도 = 접선)의 반대. 능력 무효 아이템이면 꼬리 없음(= 소행성).
 ## 시뮬 sim36 `comet` 항목과 같은 식.
+## T161e 빨려 드는 혜성(hyper, 150 초강화판): 붕괴 블랙홀(hole_path) 중심 C로 휘는 나선. 씬 위치 = 출발점, u = (t + drift_phase) % drift_period / drift_period,
+## r = r0(1 − u), θ = θ0 − spin·ln(1 − u). 꼬리 × COMET_HYPER_TAIL. r − 몸 ≤ 지평선이면 그 주기 동안 삼켜짐(StageBase._apply_collapse → collapse_update,
+## 몸은 C에 숨김, 꼬리 없음). 블랙홀이 없으면 원본 혜성. 시뮬 sim44 comet hyper=True(comet_hyper).
 
 const GROUP := "comet"
+
+## T161e 빨려 드는 혜성.
+@export var hyper := false
+@export var hole_path: NodePath
+## 나선 감김(+ = 각이 줄어드는 쪽, 화면에서 반시계). 반지름 속력과 접선 속력의 비.
+@export var spin := 1.0
 
 var ability_on := true:
 	set(value):
@@ -30,6 +39,8 @@ func is_ability_object() -> bool:
 
 ## 꼬리 방향(단위 벡터, 진행 반대).
 func tail_dir() -> Vector2:
+	if _hyper_live:
+		return _hyper_tail
 	var v := drift_velocity
 	if use_orbit:
 		var a := phase_rad + orbit_speed * _t
@@ -40,19 +51,63 @@ func tail_dir() -> Vector2:
 var _t := 0.0
 
 
+var _hyper_live := false
+var _hyper_tail := Vector2.LEFT
+## 이번 프레임 r − 몸(삼킴 판정, StageBase가 지평선과 비교).
+var hyper_reach := 1e18
+var _dead := false
+
+
+func _hole() -> Node2D:
+	return get_node_or_null(hole_path) as Node2D if hyper and not hole_path.is_empty() else null
+
+
 func sim_tick(t: float) -> void:
 	_t = t
-	super.sim_tick(t)
+	var h := _hole()
+	if h == null or drift_period <= 0.0:
+		_hyper_live = false
+		super.sim_tick(t)
+		queue_redraw()
+		return
+	_hyper_live = true
+	var c := h.global_position
+	var rel := _base_pos - c
+	var r0 := rel.length()
+	var th0 := atan2(rel.y, rel.x)
+	var u := fposmod(t + drift_phase, drift_period) / drift_period
+	var r := r0 * (1.0 - u)
+	var th := th0 - spin * log(1.0 - u)
+	var ca := cos(th)
+	var sa := sin(th)
+	global_position = c + Vector2(ca, sa) * r
+	var v := Vector2(-ca - spin * sa, -sa + spin * ca)
+	_hyper_tail = -v.normalized()
+	hyper_reach = r - BodyClass.COMET_HYPER_BODY
 	queue_redraw()
+
+
+## T161e: _apply_collapse가 update_state 뒤에 부름 — 이번 프레임 지평선 안이면 이 주기 동안 삼켜짐(몸은 중심에 숨김).
+func collapse_update(h: Node) -> void:
+	if not _hyper_live:
+		return
+	_dead = hyper_reach <= h.horizon
+	if _dead:
+		global_position = h.global_position
+	visible = not _dead
+
+
+func tail_len() -> float:
+	return BodyClass.COMET_TAIL_LEN * (BodyClass.COMET_HYPER_TAIL if hyper else 1.0)
 
 
 ## 우주선 중심이 꼬리 띠 안인가.
 func tail_hits(pos: Vector2) -> bool:
-	if not ability_on:
+	if not ability_on or _dead:
 		return false
 	var d := tail_dir()
 	var rel := pos - global_position
-	var along := clampf(rel.dot(d), 0.0, BodyClass.COMET_TAIL_LEN)
+	var along := clampf(rel.dot(d), 0.0, tail_len())
 	return rel.distance_to(d * along) < BodyClass.COMET_TAIL_HALF
 
 
@@ -80,13 +135,24 @@ static func _h(x: float) -> float:
 	return fposmod(sin(x * 12.9898 + 78.233) * 43758.5453, 1.0)
 
 
+## T161e 빨려 드는 혜성 꼬리: 흰 주황 → 주황(ACC) → 적갈 → 검붉음.
+const H_HOT := Color(1.0, 0.93, 0.8)
+const H_TEAL := Color(1.0, 0.647, 0.314)
+const H_COOL := Color(0.75, 0.28, 0.1)
+const H_VIOLET := Color(0.4, 0.1, 0.06)
+
+
 ## 머리(0) → 끝(1) 식어 가는 색.
-static func _cool(k: float) -> Color:
+func _cool(k: float) -> Color:
+	var a := H_HOT if hyper else C_HOT
+	var b := H_TEAL if hyper else C_TEAL
+	var c := H_COOL if hyper else C_COOL
+	var d := H_VIOLET if hyper else C_VIOLET
 	if k < 0.35:
-		return C_HOT.lerp(C_TEAL, k / 0.35)
+		return a.lerp(b, k / 0.35)
 	if k < 0.75:
-		return C_TEAL.lerp(C_COOL, (k - 0.35) / 0.4)
-	return C_COOL.lerp(C_VIOLET, (k - 0.75) / 0.25)
+		return b.lerp(c, (k - 0.35) / 0.4)
+	return c.lerp(d, (k - 0.75) / 0.25)
 
 
 ## 이번 프레임 꼬리 전체(띠 넷 + 끝 캡 + 불티)를 모으는 버퍼 → canvas_item_add_triangle_array 한 번(2026-12-20 성능:
@@ -155,7 +221,7 @@ func _on_screen() -> bool:
 	if vp == null:
 		return true
 	var view := vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
-	var r := BodyClass.COMET_TAIL_LEN + 40.0
+	var r := tail_len() + 40.0
 	return view.grow(r).has_point(global_position)
 
 
@@ -169,7 +235,7 @@ func _draw() -> void:
 		return
 	var d := tail_dir()
 	var nrm := Vector2(-d.y, d.x)
-	var L := BodyClass.COMET_TAIL_LEN
+	var L := tail_len()
 	var H := BodyClass.COMET_TAIL_HALF
 	var t := _fx_t
 	_pts.clear()
@@ -208,6 +274,7 @@ func _draw() -> void:
 	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _idx, _pts, _cols)
 	# 코마: 머리 빛무리 일렁임
 	var br := 1.0 + 0.08 * sin(t * 4.1) + 0.05 * sin(t * 9.7)
-	draw_circle(d * 3.0, 26.0 * br, Color(C_TEAL, 0.07))
-	draw_circle(d * 2.0, 19.0 * br, Color(C_TEAL, 0.12))
-	draw_circle(Vector2.ZERO, 14.0 * (2.0 - br), Color(C_HOT, 0.16))
+	var cm := H_TEAL if hyper else C_TEAL
+	draw_circle(d * 3.0, 26.0 * br, Color(cm, 0.07))
+	draw_circle(d * 2.0, 19.0 * br, Color(cm, 0.12))
+	draw_circle(Vector2.ZERO, 14.0 * (2.0 - br), Color(H_HOT if hyper else C_HOT, 0.16))

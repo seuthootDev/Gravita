@@ -26,6 +26,9 @@
 #  Wf 25칸(18 hyper, 19·20 C 자리, 21·22 off_c, 23 alt2, 24 삼킴 대상 = hyper 끝점). 붕괴 블록: 중심 거리 − 22 ≤ 지평선이면 wdead.
 #  삼킨 입구 = 워프 없음, 열린 칸 출구가 삼켜졌으면 워프 없음(엔진은 들어갈 때 한 번만 보므로 입구 안에 있는 동안 wblk로 다시 안 봄).
 #  아래는 sim39 머리말.
+# T161e 빨려 드는 혜성(엔진 Comet hyper): comet 항목 hyper=True(+ period·phase·spin, lay['collapse'] 필요) = 붕괴 블랙홀 중심 C로 휘는 나선
+#  s = (f·DT + phase) % period, u = s/period, r = r0(1 − u), θ = θ0 − spin·ln(1 − u), 꼬리 = −(−r̂ + spin·θ̂) 방향 × COMET_HYPER_TAIL.
+#  r − COMET_BODY ≤ 지평선(ch)인 프레임은 몸·꼬리 없음(그 주기 삼킴, 상태 없음). astp 3칸(2 = r − 몸), CTP 6칸(4 = r − 몸, 5 = 꼬리 길이).
 # T145b sim39 = sim38 + 강화판 F(엔진 AbilityPlanet SPRITE/MAGNETAR/MAG + strong). planets 항목 strong=True:
 #  ab 'sprite' = 거대 요정: 부채꼴 반각 GIANT_SPRITE_HALF, 열 × GIANT_SPRITE_HEAT(겹치면 센 값 하나, 급유 그대로).
 #  ab 'magnetar' = 거대 플레어: SGR 차례 c = (f + 위상 + SH) // SGR_PERIOD가 c % FLARE_EVERY == FLARE_EVERY − 1이면 작은 링 대신
@@ -169,7 +172,7 @@ R_FIRE = HEAT_RATE*DT; R_SPR = HEAT_RATE*SPRITE_HEAT*DT; R_COOL = -HEAT_COOL*DT
 SPR_FUEL = SPRITE_FUEL*DT
 STRONG_ZONE = 1.3; LAVA_HEAT = 2.0; LN2_DRAG = 2.0; REF_BOOST = 1.2  # T136a = BodyClass 강화판 표
 REF_HYPER = 1.4; REF_HYPER_LEN = 1.25; FLARE_HYPER_EVERY = 2; FLARE_HYPER_STEP = 13.0  # T161b = BodyClass 초강화판(초가속 반사판·붕괴 마그네타)
-COMET_TAIL_LEN = 140.0; COMET_TAIL_HALF = 10.0; SMBH = (24.0, 390.0, 27.0e6, 40.0); DISK_RADIUS = 180.0; DISK_HALF_W = 6.0
+COMET_TAIL_LEN = 140.0; COMET_TAIL_HALF = 10.0; COMET_HYPER_TAIL = 1.5; COMET_BODY = 14.0; SMBH = (24.0, 390.0, 27.0e6, 40.0); DISK_RADIUS = 180.0; DISK_HALF_W = 6.0
 DISK_GAP_DEG = 60.0; DISK_PERIOD = 360; NEBULA_SCALE = 1.6; NEBULA_SPEED = 12.0  # T141a = BodyClass 강화판 C 표
 BLUE_STRONG_HALF_W = 26.0; BLUE_STRONG_REACH = 0.9; BLUE_STRONG_ACCEL = 450.0; SUPER_JET_HALF_W = 32.0; SUPER_JET_REACH = 1.3
 TGF_STRONG_MARGIN = 135.0; TGF_STRONG_LOCK = 120  # T145a = BodyClass 강화판 E 표
@@ -180,6 +183,16 @@ MS_DIV = 2.0; SOLAR_WIND = 2.0; GIANT_SCALE = 1.4; GIANT_FLARE = 1.5; GIANT = (1
 
 
 from sim22 import CORONA_CALM, CORONA_FLARE, FLARE_RAMP
+
+
+def comet_hyper(c, C, f):
+    # T161e 빨려 드는 혜성(엔진 Comet.hyper_pos·tail_dir): (x, y, 꼬리 dx, dy, r − 몸)
+    x0 = c['p'][0] - C[0]; y0 = c['p'][1] - C[1]; r0 = math.hypot(x0, y0); th0 = math.atan2(y0, x0)
+    P = c['period']; s_ = (f*DT + c.get('phase', 0.0)) % P; u = s_/P; sp = c.get('spin', 1.0)
+    r = r0*(1.0 - u); th = th0 - sp*math.log(1.0 - u)
+    ca = math.cos(th); sa = math.sin(th)
+    vx_ = -ca - sp*sa; vy_ = -sa + sp*ca; vl = math.hypot(vx_, vy_)
+    return C[0] + r*ca, C[1] + r*sa, -vx_/vl, -vy_/vl, r - COMET_BODY
 
 
 def _act(o, ability_on):  # T136b: 강화가 걸렸나(강화판 + 무효 아님 + 전역 능력 켬)
@@ -655,8 +668,8 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                     cv[ci] = on_ and (al >= TU_BODY) and (al < TUf[j, 4]) and (abs(sd_) < LASER_HALF_W); ci += 1
             for j in range(nCT):  # T141a 혜성 꼬리(엔진 Comet.tail_hits, 우주선 중심)
                 rx = x - CTP[j, f, 0]; ry = y - CTP[j, f, 1]; dx = CTP[j, f, 2]; dy = CTP[j, f, 3]
-                al = min(max(rx*dx + ry*dy, 0.0), COMET_TAIL_LEN)
-                cv[ci] = math.hypot(rx - dx*al, ry - dy*al) < COMET_TAIL_HALF; ci += 1
+                al = min(max(rx*dx + ry*dy, 0.0), CTP[j, f, 5])
+                cv[ci] = (not (has_col and CTP[j, f, 4] <= ch)) and math.hypot(rx - dx*al, ry - dy*al) < COMET_TAIL_HALF; ci += 1
             for j in range(nDK):  # T141a 강착원반 고리(엔진 BlackHoleSm.disk_hits, 프레임 시작 자리 prx·pry)
                 px = DKf[j, 0]; py = DKf[j, 1]
                 s1 = math.hypot(x-px, y-py) - DISK_RADIUS
@@ -668,7 +681,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
             for j in range(nPU):
                 cv[ci] = _seg(x, y, cx, cy, PUf[j, 0], PUf[j, 1]) < PULSAR[0]*HB + HULL_R; ci += 1
             for j in range(nAS):
-                cv[ci] = _seg(x, y, cx, cy, astp[j, f, 0], astp[j, f, 1]) < AST_R + HULL_R; ci += 1
+                cv[ci] = (not (has_col and astp[j, f, 2] <= ch)) and _seg(x, y, cx, cy, astp[j, f, 0], astp[j, f, 1]) < AST_R + HULL_R; ci += 1
             for j in range(nST):
                 cv[ci] = (not (STdep[j] and infin0)) and _seg(x, y, cx, cy, stp[j, f, 0], stp[j, f, 1]) < ST_r[j]; ci += 1
             if has_goal:
@@ -972,8 +985,13 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     CM = lay.get('comet', [])
     AS = lay.get('ast', []) + CM  # T141a 혜성 몸통 = 소행성 줄
     CMa = [c for c in CM if _act(dict(c, strong=True), ability_on)]
-    CTP = np.zeros((len(CMa), nf, 4))
+    CTP = np.zeros((len(CMa), nf, 6))
     for i, c in enumerate(CMa):  # 꼬리 = 중심 + 진행 반대 방향(엔진 Comet.tail_dir)
+        if c.get('hyper'):  # T161e 빨려 드는 혜성
+            for f in range(nf):
+                cx_, cy_, dx_, dy_, rr_ = comet_hyper(c, lay['collapse']['p'], f)
+                CTP[i, f] = (cx_, cy_, dx_, dy_, rr_, COMET_TAIL_LEN*COMET_HYPER_TAIL)
+            continue
         for f in range(nf):
             cx_, cy_ = ast_xy(c, f)
             if 'orbit' in c:
@@ -983,8 +1001,13 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                 vx_, vy_ = c['v']
             vl = math.hypot(vx_, vy_)
             dx_, dy_ = (-vx_/vl, -vy_/vl) if vl > 1e-6 else (-1.0, 0.0)
-            CTP[i, f] = (cx_, cy_, dx_, dy_)
-    astp = np.array([[ast_xy(a, f) for f in range(nf)] for a in AS], np.float64).reshape(len(AS), nf, 2)
+            CTP[i, f] = (cx_, cy_, dx_, dy_, 1e18, COMET_TAIL_LEN)
+    assert not any(c.get('hyper') for c in CM) or lay.get('collapse'), 'sim44: 빨려 드는 혜성은 붕괴 블랙홀이 있어야 함'
+    def _axy(a, f):
+        if a.get('hyper'):
+            h_ = comet_hyper(a, lay['collapse']['p'], f); return (h_[0], h_[1], h_[4])
+        x_, y_ = ast_xy(a, f); return (x_, y_, 1e18)
+    astp = np.array([[_axy(a, f) for f in range(nf)] for a in AS], np.float64).reshape(len(AS), nf, 3)
     FIN = lay.get('fin')
     FINf = np.array([FIN['p'][0], FIN['p'][1], FIN['r'], 0.0, 0.0, FIN.get('vmax', 900.0), FIN.get('maxf', 600)], np.float64) \
         if FIN else np.zeros(7)

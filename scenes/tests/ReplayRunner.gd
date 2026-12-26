@@ -407,6 +407,20 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "cworm_ability_off", "scene": "T161c_Wormhole.tscn", "launch_frame": 120, "items": {"In": "ability_off"}, "expect": "WIN", "frames": 252, "swf": -1},
 	{"name": "cworm_swallowed", "scene": "T161c_Wormhole.tscn", "launch_frame": 640, "expect": "FAIL(MAP_OUT)", "frames": 1000, "swf": 710},
 	{"name": "cworm_no_hole", "scene": "T161c_Wormhole.tscn", "launch_frame": 640, "remove": "CollapseHole", "expect": "FAIL(MAP_OUT)", "frames": 854, "swf": -1},
+	# T161e 빨려 드는 혜성(tools/stage_sim/t161e.py obj, sim44). 붕괴 블랙홀 중심으로 휘는 나선·꼬리 × 1.5. 지평선이 자라면 머리가 먼저 삼켜져 흐름이 짧아짐(1037~ 꼬리가 길에 못 닿음).
+	{"name": "ccomet_body", "scene": "T161e_Comet.tscn", "launch_frame": 0, "expect": "FAIL(HAZARD)", "frames": 222, "swf": -1},
+	{"name": "ccomet_head_edge", "scene": "T161e_Comet.tscn", "launch_frame": 10, "expect": "FAIL(HAZARD)", "frames": 235, "swf": -1},
+	{"name": "ccomet_tail_edge0", "scene": "T161e_Comet.tscn", "launch_frame": 12, "expect": "FAIL(COMET)", "frames": 237, "swf": -1},
+	{"name": "ccomet_tail", "scene": "T161e_Comet.tscn", "launch_frame": 100, "expect": "FAIL(COMET)", "frames": 329, "swf": -1},
+	{"name": "ccomet_tail_edge1", "scene": "T161e_Comet.tscn", "launch_frame": 144, "expect": "FAIL(COMET)", "frames": 380, "swf": -1},
+	{"name": "ccomet_gap", "scene": "T161e_Comet.tscn", "launch_frame": 145, "expect": "WIN", "frames": 417, "swf": -1},
+	{"name": "ccomet_open", "scene": "T161e_Comet.tscn", "launch_frame": 300, "expect": "WIN", "frames": 572, "swf": -1},
+	{"name": "ccomet_ability_off", "scene": "T161e_Comet.tscn", "launch_frame": 100, "items": {"Comet": "ability_off"}, "expect": "WIN", "frames": 372, "swf": -1},
+	{"name": "ccomet_swallow_edge0", "scene": "T161e_Comet.tscn", "launch_frame": 1036, "expect": "FAIL(COMET)", "frames": 1263, "swf": -1},
+	{"name": "ccomet_swallow_edge1", "scene": "T161e_Comet.tscn", "launch_frame": 1037, "expect": "WIN", "frames": 1309, "swf": -1},
+	{"name": "ccomet_swallowed", "scene": "T161e_Comet.tscn", "launch_frame": 1100, "expect": "WIN", "frames": 1372, "swf": -1},
+	{"name": "ccomet_no_grow", "scene": "T161e_Comet.tscn", "launch_frame": 1100, "props": {"CollapseHole": {"body1": 24.0}}, "expect": "FAIL(COMET)", "frames": 1335, "swf": -1},
+	{"name": "ccomet_no_hole", "scene": "T161e_Comet.tscn", "launch_frame": 100, "remove": "CollapseHole", "expect": "WIN", "frames": 372, "swf": -1},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
