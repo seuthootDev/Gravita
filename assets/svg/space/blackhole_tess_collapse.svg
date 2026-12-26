@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: blackhole_tess_collapse (T161d 초강화 이중 테서랙트 문, 150), 256x256, 원점=중심, 코어 반경 R=40 = blackhole_orange와 같은 기하. 검은 몸 + 붕괴 주황 ACC #FFA550(목업 A). 붕괴 블랙홀(기운 납작 타원 원반)과 갈리게 원반 대신 기운 정사각 두 겹(테서랙트 입방체 윤곽) + 모서리 잇는 줄. 글로우 = 반투명 원 겹침(filter 없음). 중력 링은 코드 -->
+<circle cx="128" cy="128" r="70" fill="#FFA550" fill-opacity="0.06"/>
+<circle cx="128" cy="128" r="56" fill="#FFA550" fill-opacity="0.10"/>
+<g transform="rotate(12 128 128)">
+<rect x="58" y="58" width="140" height="140" fill="none" stroke="#7A3A10" stroke-opacity="0.7" stroke-width="10"/>
+<rect x="58" y="58" width="140" height="140" fill="none" stroke="#FFA550" stroke-opacity="0.9" stroke-width="4"/>
+<rect x="86" y="86" width="84" height="84" fill="none" stroke="#FFD2A0" stroke-opacity="0.55" stroke-width="2.5"/>
+<line x1="58" y1="58" x2="86" y2="86" stroke="#FFA550" stroke-opacity="0.7" stroke-width="2.5"/>
+<line x1="198" y1="58" x2="170" y2="86" stroke="#FFA550" stroke-opacity="0.7" stroke-width="2.5"/>
+<line x1="58" y1="198" x2="86" y2="170" stroke="#FFA550" stroke-opacity="0.7" stroke-width="2.5"/>
+<line x1="198" y1="198" x2="170" y2="170" stroke="#FFA550" stroke-opacity="0.7" stroke-width="2.5"/>
+<circle cx="58" cy="58" r="5" fill="#FFE2C0"/>
+<circle cx="198" cy="58" r="5" fill="#FFE2C0"/>
+<circle cx="58" cy="198" r="5" fill="#FFE2C0"/>
+<circle cx="198" cy="198" r="5" fill="#FFE2C0"/>
+</g>
+<circle cx="128" cy="128" r="46" fill="#000000" fill-opacity="0.55"/>
+<circle cx="128" cy="128" r="40" fill="#000000" stroke="#FFA550" stroke-width="4"/>
+<circle cx="128" cy="128" r="32" fill="none" stroke="#FFA550" stroke-opacity="0.35" stroke-width="1.5"/>
+</svg>

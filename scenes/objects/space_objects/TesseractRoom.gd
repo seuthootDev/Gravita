@@ -20,12 +20,20 @@ const CELL := 72.0
 @export var strong := false
 ## T157 이중 테서랙트: 방 번호(0 = 방 A, 1 = 방 B). 짝 주황 블랙홀의 room_id와 같게. 단일은 0.
 @export var room_id := 0
+## T161d 초강화 이중 테서랙트(150): 검은 몸 + 붕괴 주황 칠(문·방·포인트·요소 베일), 그리고 이 방 문(room_id 1 = 문 B)이
+## 문이 열린 층(본 맵 2) frame 0부터 붕괴 블랙홀 쪽으로 끌려가 지평선에 닿으면 삼켜진다(OrangeHole.start_pull). 붕괴 블랙홀이 없으면 칠만.
+@export var hyper := false
+## 끌려가는 시간(초): s = min(f / pull_f, 1)², 문 자리 = p0 + (블랙홀 중심 − p0)·s.
+@export var pull_seconds: float = BodyClass.TESS_HYPER_PULL_S
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	z_index = -2
-	if strong:
+	if hyper:
+		for p in points():
+			p.set("hyper", true)
+	elif strong:
 		self_modulate = BodyClass.TESS_STRONG_TINT
 		for p in points():
 			(p as CanvasItem).self_modulate = BodyClass.TESS_STRONG_TINT
@@ -51,27 +59,37 @@ func points() -> Array:
 
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, room_size)
-	draw_rect(r, Color(0.06, 0.03, 0.02, 0.55), true)
+	var c_line := C_LINE
+	var c_string := C_STRING
+	var c_frame := C_FRAME
+	var c_mark := Color(1.0, 0.7, 0.35, 0.6)
+	if hyper:  # T161d: 검은 바탕 + 붕괴 주황 ACC
+		var acc := BodyClass.COLLAPSE_ACC
+		c_line = Color(acc, 0.12)
+		c_string = Color(acc, 0.34)
+		c_frame = Color(acc, 0.8)
+		c_mark = Color(acc, 0.75)
+	draw_rect(r, Color(0.0, 0.0, 0.0, 0.8) if hyper else Color(0.06, 0.03, 0.02, 0.55), true)
 	var x := CELL
 	while x < room_size.x:
-		draw_line(Vector2(x, 0), Vector2(x, room_size.y), C_LINE, 1.0)
+		draw_line(Vector2(x, 0), Vector2(x, room_size.y), c_line, 1.0)
 		x += CELL
 	var y := CELL
 	while y < room_size.y:
-		draw_line(Vector2(0, y), Vector2(room_size.x, y), C_LINE, 1.0)
+		draw_line(Vector2(0, y), Vector2(room_size.x, y), c_line, 1.0)
 		y += CELL
 	# 빛 줄(굵은 줄 몇 개) — 격자 4칸마다.
 	x = CELL * 4
 	while x < room_size.x:
-		draw_line(Vector2(x, 0), Vector2(x, room_size.y), C_STRING, 2.0)
+		draw_line(Vector2(x, 0), Vector2(x, room_size.y), c_string, 2.0)
 		x += CELL * 4
 	y = CELL * 3
 	while y < room_size.y:
-		draw_line(Vector2(0, y), Vector2(room_size.x, y), C_STRING, 2.0)
+		draw_line(Vector2(0, y), Vector2(room_size.x, y), c_string, 2.0)
 		y += CELL * 3
-	draw_rect(r.grow(-2), C_FRAME, false, 3.0)
+	draw_rect(r.grow(-2), c_frame, false, 3.0)
 	# 진입 표시: 들어오는 자리 작은 주황 고리 + 진행 방향 화살촉.
 	var d := entry_vel.normalized() if entry_vel.length_squared() > 0.0 else Vector2.RIGHT
-	draw_arc(entry_pos, 14, 0, TAU, 32, Color(1.0, 0.7, 0.35, 0.6), 2.0, true)
+	draw_arc(entry_pos, 14, 0, TAU, 32, c_mark, 2.0, true)
 	var tip := entry_pos + d * 30
-	draw_colored_polygon(PackedVector2Array([tip, tip - d * 10 + d.orthogonal() * 6, tip - d * 10 - d.orthogonal() * 6]), Color(1.0, 0.7, 0.35, 0.6))
+	draw_colored_polygon(PackedVector2Array([tip, tip - d * 10 + d.orthogonal() * 6, tip - d * 10 - d.orthogonal() * 6]), c_mark)

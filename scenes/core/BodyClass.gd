@@ -21,6 +21,8 @@ const REACH_LAYER := 4
 const TESS_POINT_R := 26.0
 ## T145c 강화 테서랙트: 주황 그림 전부에 곱하는 붉은 주황 색조(주황 (1, .66, .30) → (1, .42, .21)). 규칙은 원본 그대로.
 const TESS_STRONG_TINT := Color(1.0, 0.64, 0.70)
+## T161d 초강화 이중 테서랙트: 문 B가 층 2 frame 0부터 붕괴 블랙홀 중심으로 끌려가는 시간(초, s = min(f/pull_f, 1)²). 시뮬 sim44 tess['pull'].
+const TESS_HYPER_PULL_S := 8.0
 ## T145c 불안정 웜홀: 출구 A/B가 swap_period마다 swap_open씩 번갈아 열린다(입구 export 기본값).
 const WORM_SWAP_PERIOD := 240
 const WORM_SWAP_OPEN := 120

@@ -445,6 +445,12 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "bsprite_no_hole", "scene": "T161g_BlackSprite.tscn", "remove": "CollapseHole", "expect": "FAIL(HEAT)", "frames": 149, "swf": -1},
 	{"name": "bsprite_swallowed", "scene": "T161g_BlackSprite.tscn", "thrust": [],
 		"props": {"Ship": {"position": Vector2(576, 420), "initial_velocity": Vector2(135, 0)}, "CollapseHole": {"position": Vector2(576, -400), "body0": 700.0, "body1": 700.0}}, "expect": "FAIL(MAP_OUT)", "frames": 327, "swf": 0},
+	# T161d 초강화 이중 테서랙트 = T157_Tess2 + 두 방 hyper + 붕괴 블랙홀(왼쪽 위, 영향권 60). 문 B가 층 2 frame 0부터 블랙홀로 끌림(8초, s²) → 452에 삼킴.
+	# 답 = 끌린 문에 232에 닿음 · 늦은 출발(460) = 문이 이미 삼켜짐 · 고정 문이면 닿는 밀기 [0,100]이 빗나감 · 블랙홀 없음 = 문 그대로(T157 답, t161d.py obj).
+	{"name": "htess_answer", "scene": "T161d_HyperTess.tscn", "expect": "WIN", "frames": 300, "point": 2, "swf": -1},
+	{"name": "htess_late", "scene": "T161d_HyperTess.tscn", "tess_b": {"launch_frame": 460, "thrust": []}, "expect": "FAIL(MAP_OUT)", "frames": 1153, "point": -1, "swf": 452},
+	{"name": "htess_miss", "scene": "T161d_HyperTess.tscn", "tess_b": {"launch_frame": 0, "thrust": [0, 100]}, "expect": "FAIL(MAP_OUT)", "frames": 204, "point": -1, "swf": -1},
+	{"name": "htess_no_hole", "scene": "T161d_HyperTess.tscn", "remove": "CollapseHole", "tess_b": {"launch_frame": 0, "thrust": [266, 356]}, "expect": "WIN", "frames": 300, "point": 2, "swf": -1},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

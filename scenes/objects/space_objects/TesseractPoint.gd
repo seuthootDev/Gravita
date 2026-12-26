@@ -13,6 +13,8 @@ const C_POINT := Color(1.0, 0.72, 0.38)
 @export var elements: Array[NodePath] = []
 ## 방에 적는 요소 이름(예: "반사판").
 @export var label := ""
+## T161d 초강화 이중 테서랙트: 검은 원 + 붕괴 주황 ACC 고리(TesseractRoom.hyper가 켬, 판정 그대로).
+var hyper := false
 
 
 func is_tesseract_point() -> bool:
@@ -46,12 +48,15 @@ static func draw_symbol(ci: CanvasItem, c: Vector2, idx: int, s: float, col: Col
 
 func _draw() -> void:
 	var r := BodyClass.TESS_POINT_R
-	draw_circle(Vector2.ZERO, r + 14, Color(C_POINT, 0.08))
-	draw_circle(Vector2.ZERO, r + 6, Color(C_POINT, 0.12))
-	draw_arc(Vector2.ZERO, r, 0, TAU, 48, Color(C_POINT, 0.9), 2.5, true)
+	var cp: Color = BodyClass.COLLAPSE_ACC if hyper else C_POINT
+	draw_circle(Vector2.ZERO, r + 14, Color(cp, 0.08))
+	draw_circle(Vector2.ZERO, r + 6, Color(cp, 0.12))
+	if hyper:
+		draw_circle(Vector2.ZERO, r, Color(0, 0, 0, 0.85))
+	draw_arc(Vector2.ZERO, r, 0, TAU, 48, Color(cp, 0.9), 3.5 if hyper else 2.5, true)
 	draw_symbol(self, Vector2.ZERO, index, 10.0, Color(1, 0.93, 0.82))
 	if label != "":
 		var txt := tr(label)  # T132d: 91~ 칸은 번역 키(TESS_LBL_*), 옛 칸은 글자 그대로(키가 없으면 tr이 그대로 돌려줌)
 		var f := ThemeDB.fallback_font
 		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		draw_string(f, Vector2(-w * 0.5, r + 22), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(C_POINT, 0.85))
+		draw_string(f, Vector2(-w * 0.5, r + 22), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(cp, 0.85))

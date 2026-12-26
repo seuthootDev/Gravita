@@ -4,6 +4,8 @@
 #  → 중력 첫 항(min_dist 40). 검사 끝(r_ == 0일 때): 우주선 중심 거리 < 지평선 → 5 BLACK_HOLE, 피날레 전 f ≥ limit_f → 21 COLLAPSE(보호막 못 막음).
 #  T161a는 BB 줄만 삼킴(엔진도 collapse_body() 있는 것만 — 태양·포대 등은 양쪽 다 남음), 능력 행성과 함께면 assert(T161b). collapse가 없으면 sim42와 비트까지 같다(t161a.py eq).
 #  아래는 sim42 머리말.
+# T161d 초강화 이중 테서랙트(엔진 TesseractRoom.hyper + OrangeHole 끌림): lay['tess'] 선택 키 pull = 초(collapse 필요). 층 frame f → s = min(f/pull_f, 1)²,
+#  문 자리 = p0 + (c − p0)·s(BBP 종류 12 줄) · 삼킴 줄에 종류 12(중심 거리 − 몸체 ≤ 지평선) · 코어 판정 = BBP[f] 자리 + 삼킴 마스크. pull 없으면 그대로(TROOM[10] = 0).
 # T151b sim42 = sim41 + 강화판 I(엔진 Turret SHELL/DEPLOY + strong). turret 항목 strong=True:
 #  'shell' = 확산 봉인탄: 직접 맞으면 그 자리에서, 아니면 사거리 끝에서 터짐 — 착탄 나이 h(중력건 식)부터 BURST_F 프레임 동안 프레임 시작 위치가
 #   p + 방향*reach에서 거리 < BURST_R면 잠김 BURST_LOCK(탄 하나에 한 번, 보호막 READY면 대신 깨짐, 피날레 뒤 없음). period >= h + BURST_F.
@@ -332,7 +334,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 ch = COLf[2] + (COLf[3]-COLf[2])*kk; cr = COLf[4] + (COLf[5]-COLf[4])*kk; cs = COLf[9] + (COLf[10]-COLf[9])*kk
                 for j in range(nBB):
                     tq = BBf[j, 6]
-                    if (not cdead[j]) and (tq == 2 or tq == 3 or tq == 5) and math.hypot(BBP[j, f, 0]-COLf[0], BBP[j, f, 1]-COLf[1]) - BBf[j, 2] <= ch:
+                    if (not cdead[j]) and (tq == 2 or tq == 3 or tq == 5 or (tq == 12 and TROOM[10] == 1.0)) and math.hypot(BBP[j, f, 0]-COLf[0], BBP[j, f, 1]-COLf[1]) - BBf[j, 2] <= ch:
                         cdead[j] = True
                         if swf < 0: swf = f
                 for j in range(nRF):  # T161b 초가속 반사판(엔진 collapse_prey): 판 가운데 거리 − 반길이 ≤ 지평선
@@ -565,7 +567,11 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 if has_tess and tph < 2:  # T126b 테서랙트(엔진 _tess_step: 접촉 뒤·능력 앞, 넘어간 프레임은 능력·검사 없음)
                     if tph == 0:
                         for j in range(nTC):
-                            if math.hypot(x-TCf[j, 0], y-TCf[j, 1]) < TROOM[8]:
+                            if TROOM[10] == 1.0:  # T161d 끌리는 문: 이 프레임 자리(BBP) · 삼킨 문은 코어 없음
+                                jb = int(TROOM[11]) + j
+                                if cdead[jb] or math.hypot(x-BBP[jb, f, 0], y-BBP[jb, f, 1]) >= TROOM[8]: continue
+                            elif math.hypot(x-TCf[j, 0], y-TCf[j, 1]) >= TROOM[8]: continue
+                            if True:
                                 tj = True; cof = f
                                 if has_room:
                                     tph = 1; ride = -1
@@ -934,7 +940,9 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     DKf = _arr([(h['p'][0], h['p'][1], DISK_RADIUS) for h in DK], 3)
     DKg = np.array([[math.radians(h.get('phase', 0.0)) + 2*math.pi*f/DISK_PERIOD for f in range(nf)] for h in DK], np.float64).reshape(len(DK), nf)
     TS = lay.get('tess')  # T126b: 주황 블랙홀 = BH 중력(종류 12, 몸체 검사 없음)
+    tsi0 = len(BB)  # T161d 첫 주황 블랙홀 줄
     if TS:
+        assert not TS.get('pull') or CO, 'sim44(T161d): 끌리는 문은 붕괴 블랙홀이 있어야 함'
         for h in TS.get('hole', []):
             b, r, s, md = BH; BB.append((h[0], h[1], b, r, s, md, 12, MULT[TS.get('hole_item')], b*HB + HULL_R))
         star = None  # 별은 본 맵 2만(엔진 collect_star)
@@ -1154,11 +1162,11 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     has_goal = goal is not None
     TCf = _arr([tuple(h) for h in TS.get('hole', [])], 2) if TS else np.zeros((0, 2))
     TPf = _arr([tuple(p_) for p_ in TS.get('points', [])], 2) if (TS and TS.get('room')) else np.zeros((0, 2))
-    TROOM = np.zeros(10)
+    TROOM = np.zeros(12)
     if TS:
         rm = TS.get('room') or {}
         rp = rm.get('p', (0, 0)); rsz = rm.get('size', (1152, 648)); ren = rm.get('entry', (120, 324)); rv = rm.get('vel', (160, 0))
-        TROOM = np.array([rp[0], rp[1], rsz[0], rsz[1], ren[0], ren[1], rv[0], rv[1], BH[0]*HB, TESS_POINT_R + REACH], np.float64)
+        TROOM = np.array([rp[0], rp[1], rsz[0], rsz[1], ren[0], ren[1], rv[0], rv[1], BH[0]*HB, TESS_POINT_R + REACH, 1.0 if TS.get('pull') else 0.0, float(tsi0)], np.float64)
     core_f = np.zeros(n, int) - 1; pt = np.zeros(n, int) - 1; pt_f = np.zeros(n, int) - 1
     goal_a = np.asarray(goal if goal is not None else (0, 0), np.float64); goal_r = float(lay.get('GR', 26+REACH))
     star_a = np.asarray(star if star is not None else (0, 0), np.float64)
@@ -1175,6 +1183,11 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         c_ = dict(COLLAPSE, **CO); lf = round(c_['limit']*60); fu = round((c_['fin_u'] if c_.get('fin_u', 0) > 0 else c_['limit']*0.9)*60)
         COLf = np.array([CO['p'][0], CO['p'][1], c_['body0'], c_['body1'], c_['r0'], c_['r1'], lf, fu, c_['kmax'], c_['s0'], c_['s1'], 40.0], np.float64)
     sw_f = I() - 1
+    BBP = _bbp(BB, lay.get('moons', []), nf)
+    if TS and TS.get('pull'):  # T161d 끌리는 문(엔진 OrangeHole.pull_update): s = min(f/pull_f, 1)²
+        pf = max(round(TS['pull']*60), 1); s_ = np.minimum(np.arange(nf)/pf, 1.0)**2
+        for j_, h in enumerate(TS.get('hole', [])):
+            BBP[tsi0+j_, :, 0] = h[0] + (CO['p'][0]-h[0])*s_; BBP[tsi0+j_, :, 1] = h[1] + (CO['p'][1]-h[1])*s_
     res, fr, warped, bounces, frost_f, mag_f, cloud_f, sprite_f, geo_f, wind_f, frb_n, jet_f, lock_f, mgr_f, steam_f, seal_n, frz_n, frz_f, cap_n, gun_f, done = (I() for _ in range(21))
     tow_f = I() - 1; resc = np.zeros(n, bool)
     charge_f, bounce_f, shield_f, board_f, exit_f, frb_f, fin_f, fin_age = (I() - 1 for _ in range(8))
@@ -1184,7 +1197,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     if n:
         _kern(Af, Bf, A2f, B2f, A3f, B3f, hasA3, SH, L, maxf, bool(trace),
               np.asarray(lay['ship'], np.float64), np.asarray(lay['v0'], np.float64), rot0, fuel0, vmax, wb, mg,
-              _arr([b_[:9] for b_ in BB], 9), _bbp(BB, lay.get('moons', []), nf), PUf, pon, WBf, VENf, JETf, FRBf, MGRf, ABf, GEOf, CLf, RFf, CHf, Wf, SUf, crad, astp, ST_r, stp,
+              _arr([b_[:9] for b_ in BB], 9), BBP, PUf, pon, WBf, VENf, JETf, FRBf, MGRf, ABf, GEOf, CLf, RFf, CHf, Wf, SUf, crad, astp, ST_r, stp,
               rpts, roff, rcum, rinfo, star_a, star is not None, goal_a, goal_r, has_goal, FINf, bool(FIN), TUf,
               GM, has_gun, rcp, ralive, bool(ally), WBon, GEOon, STdep,
               has_fire, 'shield' in ship_items, bool(frb_once), bool(grav), bool(pulsar_on_flag), chk_code, chk_sh, K, KI,

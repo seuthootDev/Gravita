@@ -274,8 +274,8 @@ func _setup_tesseract() -> void:
 				# 웜홀 연결 점선(a_path)처럼 몸 없는 장식은 윤곽을 그리지 않는다(T127e).
 				if el.get("a_path") == null:
 					var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
-					if room.strong:
-						o.modulate = BodyClass.TESS_STRONG_TINT  # T145c 강화 테서랙트
+					if room.strong and not room.hyper:
+						o.modulate = BodyClass.TESS_STRONG_TINT  # T145c 강화 테서랙트(T161d 초강화는 주황 그대로)
 					if room != tess_room:
 						o.modulate.a = TESS_LATER_ALPHA  # T157: 방 B 후보는 문이 열릴 때(MAIN2)까지 흐리게
 					add_child(o)
@@ -287,7 +287,9 @@ func _setup_tesseract() -> void:
 	for h in get_tree().get_nodes_in_group("orange_hole"):
 		var room := _tess_room_by_id(h.room_id)
 		preload("res://scenes/objects/space_objects/MoonEcho.gd").attach(h, room.rect(), self)
-		if room.strong:
+		if room.hyper:
+			h.make_hyper()  # T161d 초강화 이중 테서랙트
+		elif room.strong:
 			h.make_strong()
 		if room != tess_room:
 			h.make_dormant()  # T157: 방 B 문은 MAIN2부터(MAIN1 = 점선 고리, 가속 0)
@@ -405,6 +407,9 @@ func _start_mid(k: int) -> void:
 	for h in get_tree().get_nodes_in_group("orange_hole"):
 		if h.room_id == tess_room.room_id:
 			h.open()
+			var ch := get_tree().get_nodes_in_group(COLLAPSE_GROUP)
+			if tess_room.hyper and not ch.is_empty():
+				h.start_pull((ch[0] as Node2D).global_position, tess_room.pull_seconds)  # T161d 문 B 끌림(층 2 frame 0부터)
 	_reset_layer(false)
 	_set_layer_view(world_bounds, true)
 	tess_phase_changed.emit(tess_phase)
@@ -504,10 +509,11 @@ func _reset_layer(final: bool) -> void:
 
 ## 오렌지 요소 외형: 원본 그림 + 주황 modulate + 빛 줄 격자 테(orange_veil). 물리는 원본 그대로.
 func _orangeify(el: Node2D) -> void:
-	el.modulate = Color(1.0, 0.72, 0.42)
-	if tess_room != null and tess_room.strong:
+	var hy: bool = tess_room != null and tess_room.hyper
+	el.modulate = Color.WHITE if hy else Color(1.0, 0.72, 0.42)  # T161d 초강화: 요소 자체 칠(검은 몸 + 주황)을 그대로
+	if tess_room != null and tess_room.strong and not hy:
 		el.modulate *= BodyClass.TESS_STRONG_TINT  # T145c: 붉은 주황(중력장 링 meta 색은 나눠 둔 값이라 같이 붉어짐)
-	_orange_fields(el)
+	_orange_fields(el, hy)
 	if el.get("a_path") != null:
 		return  # 웜홀 연결 점선(T127e): 색만
 	var veil := Sprite2D.new()
@@ -526,16 +532,16 @@ func _orangeify(el: Node2D) -> void:
 
 ## 오렌지 요소의 중력장 링(dash_color가 있는 자식)을 주황 점선으로(사람 2026-12-17). 요소 modulate(1, 0.72, 0.42)를 곱한 뒤
 ## TessOutline 주황(1, 0.66, 0.30)이 되도록 나눠 둔다. 알파·반경·굵기는 등급 그대로.
-func _orange_fields(n: Node) -> void:
+func _orange_fields(n: Node, hy := false) -> void:
 	for c in n.get_children():
 		if c.get("dash_color") is Color:
 			var a: float = (c.get("dash_color") as Color).a
-			var tc := Color(1.0, 0.66 / 0.72, 0.30 / 0.42)
+			var tc := BodyClass.COLLAPSE_ACC if hy else Color(1.0, 0.66 / 0.72, 0.30 / 0.42)
 			c.set_meta("tess_field", tc)
 			c.set("dash_color", Color(tc, a))
 			if c is CanvasItem:
 				(c as CanvasItem).queue_redraw()
-		_orange_fields(c)
+		_orange_fields(c, hy)
 
 
 ## 층 카메라: 작은 맵 = 우주선 카메라 limit, 큰 맵 = StageCamera 범위. 방에서는 Goal 화살표를 숨긴다(보이기만).
@@ -1351,6 +1357,9 @@ func _apply_collapse() -> void:
 	var holes := get_tree().get_nodes_in_group(COLLAPSE_GROUP)
 	if holes.is_empty():
 		return
+	for o in get_tree().get_nodes_in_group("orange_hole"):  # T161d 끌리는 문 B: 이 프레임 자리(삼킴·중력·코어 판정 전)
+		if o.has_method("is_pulled") and o.is_pulled():
+			o.pull_update(frame)
 	for h in holes:
 		h.update_state(frame, finale_active and finale != null and finale.ride, _finale_enter_frame)
 		for g in get_tree().get_nodes_in_group(Gravity.GROUP) + get_tree().get_nodes_in_group(COLLAPSE_PREY_GROUP):

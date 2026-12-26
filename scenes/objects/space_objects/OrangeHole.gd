@@ -18,6 +18,11 @@ var closed := false
 @export var room_id := 0
 var _dormant := false
 var _strong := false
+## T161d 초강화 이중 테서랙트: 검은 몸 + 붕괴 주황 칠 · 끌림(_pull_f > 0이면 끌리는 중: 층 frame 0의 자리 _pull_p0 → 블랙홀 중심 _pull_c).
+var _hyper := false
+var _pull_f := 0
+var _pull_p0 := Vector2.ZERO
+var _pull_c := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -50,6 +55,45 @@ func make_strong() -> void:
 	var echo := get_node_or_null("MoonEcho") as CanvasItem
 	if echo:
 		echo.modulate = BodyClass.TESS_STRONG_TINT
+
+
+## T161d 초강화 이중 테서랙트 그림(규칙 그대로): 검은 몸 + 기운 정사각 두 겹(테서랙트 입방체) + 붕괴 주황 ACC. 중력 링·흐린 고리 = ACC.
+func make_hyper() -> void:
+	_hyper = true
+	var sp := get_node_or_null("Sprite2D") as Sprite2D
+	if sp:
+		sp.texture = preload("res://assets/svg/space/blackhole_tess_collapse.svg")
+	var viz := get_node_or_null("GravityViz")
+	if viz:
+		var c: Color = BodyClass.BLACK_HOLE["color"]
+		viz.set("dash_color", Color(BodyClass.COLLAPSE_ACC, c.a))
+		viz.queue_redraw()
+	var echo := get_node_or_null("MoonEcho") as CanvasItem
+	if echo:
+		echo.modulate = BodyClass.COLLAPSE_ACC
+
+
+## T161d: 문이 열린 층 frame 0에 부름(StageBase._start_mid). c = 붕괴 블랙홀 중심, seconds = TesseractRoom.pull_seconds.
+func start_pull(c: Vector2, seconds: float) -> void:
+	_pull_f = maxi(roundi(seconds * 60.0), 1)
+	_pull_p0 = global_position
+	_pull_c = c
+
+
+func is_pulled() -> bool:
+	return _pull_f > 0 and not closed
+
+
+## 층 frame f의 자리(StageBase._apply_collapse, 중력 합산 전). 시뮬 sim44 tess['pull'].
+func pull_update(f: int) -> void:
+	var t := minf(float(f) / float(_pull_f), 1.0)
+	global_position = _pull_p0 + (_pull_c - _pull_p0) * (t * t)
+	queue_redraw()
+
+
+## 끌리는 동안만 삼킴 대상(블랙홀 등급 몸체). 아니면 아주 작은 값 = 안 삼킴(흐린 문 B·문 A·옛 칸).
+func collapse_body() -> float:
+	return body_radius if is_pulled() else -1.0e9
 
 
 ## 코어에 닿았나: 우주선 중심 거리 < 코어 판정 반경(그림 반경 × HITBOX_SCALE). 시뮬 sim32와 같은 식(T126b).
@@ -97,10 +141,19 @@ func open() -> void:
 
 
 func _draw() -> void:
+	if is_pulled():  # T161d: 블랙홀 쪽 짧은 주황 점선 꼬리(끌려간다, 그림만)
+		var d := _pull_c - global_position
+		if d.length() > 1.0:
+			var u := d.normalized()
+			for i in 4:
+				var a := u * (34.0 + 18.0 * i)
+				draw_line(a, a + u * 10.0, Color(BodyClass.COLLAPSE_ACC, 0.75 - 0.15 * i), 3.0, true)
 	if not _dormant:
 		return
 	var r := BodyClass.hitbox(body_radius) + 10.0
 	var col := TESS_FIELD * BodyClass.TESS_STRONG_TINT if _strong else TESS_FIELD
+	if _hyper:
+		col = BodyClass.COLLAPSE_ACC
 	col.a = 0.8
 	var n := 24
 	for i in n:
