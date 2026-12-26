@@ -16,7 +16,7 @@ def no(t): FAIL[t] = FAIL.get(t, 0) + 1; return None
 def dist(a, b): return math.hypot(a[0]-b[0], a[1]-b[1])
 def full(l, mode=3, elA='ans', elB='ans', off=()):
     """mode 1·2·3 = 층. elA/elB = 'ans' | None | 틀린 요소 dict. off = 능력 무효로 볼 (키, 번호) 목록(관여 검사)."""
-    l = copy.deepcopy(l); ha = l.pop('HA', None); hb = l.pop('HB', None); hu = l.pop('HU', None); wo = l.pop('WO', None); fu = l.pop('fu', [.6, .6, .6])
+    l = copy.deepcopy(l); ha = l.pop('HA', None); hb = l.pop('HB', None); hu = l.pop('HU', None); wo = l.pop('WO', None); wr = l.pop('WR', None); fu = l.pop('fu', [.6, .6, .6])
     for k in ('_i', 'RING', 'S'): l.pop(k, None)
     for k in ('planets', 'turret', 'storm', 'worm', 'clouds'): l[k] = [x for x in l.get(k, []) if x]
     def add(el):
@@ -25,7 +25,7 @@ def full(l, mode=3, elA='ans', elB='ans', off=()):
         if elA == 'ans' and hu: l['storm'] += [copy.deepcopy(hu)]
         elif isinstance(elA, dict): add(elA)
     if mode == 3:
-        if elB == 'ans' and wo: l['worm'] += [dict(p=tuple(wo[0]), partner=1, off=(0., 0.)), dict(p=tuple(wo[1]), partner=-1, exit=True, off=(0., 0.))]
+        if elB == 'ans' and wo: l['worm'] += [dict(p=tuple(wo[0]), partner=1, off=(0., 0.), **({'r': wr} if wr else {})), dict(p=tuple(wo[1]), partner=-1, exit=True, off=(0., 0.))]
         elif isinstance(elB, dict): add(elB)
     if mode == 1 and ha: l['tess'] = dict(hole=[tuple(ha)], room=None, points=[])
     if mode == 2 and hb: l['tess'] = dict(hole=[tuple(hb)], room=None, points=[])
