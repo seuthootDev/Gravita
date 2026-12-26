@@ -257,7 +257,7 @@ def st_hu2(r, l):  # 밀기 판 허리케인: 행성 M 둘레 공전, 반지름 
         l2 = dict(l, HU=hu); q = go(l2, X, 2, 700, trace=True)
         D = dens_(q); D0 = dil(dens_(q0), int(os.environ.get('HDIL2', 2))); S_ = D - 3*D0
         cand = [(S_[a, b], ((a + .5)*40, (b + .5)*40)) for a in range(D.shape[0]) for b in range(D.shape[1]) if S_[a, b] > .001 and inb(((a + .5)*40, (b + .5)*40), 70)]
-        cand = [x for x in cand if dist(x[1], l['ship']) > 320 and dist(x[1], l['HA']) > 250 and all(dist(x[1], p['p']) > M.PLANET[p['cls']][0] + 80 for p in l['planets'])]
+        cand = [x for x in cand if dist(x[1], l['ship']) > 320 and (not l.get('HA') or dist(x[1], l['HA']) > 250) and all(dist(x[1], p['p']) > M.PLANET[p['cls']][0] + 80 for p in l['planets'])]
         if not cand: no('h2c'); continue
         cand.sort(key=lambda x: -x[0]); best = None
         for _, p in cand[:NHA]:
