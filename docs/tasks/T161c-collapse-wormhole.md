@@ -23,5 +23,6 @@
 - **만든 것·바꾼 것:** `BodyClass` `WORM_HYPER_OPEN`·`WORM_HYPER_BODY` · `WormholeEndpoint.hyper`(출구 C·`slot_span()`·`collapse_body()`·`is_swallowed()`·삼킨 출구 = 워프 없음·회색 테·출구 글자 C) · 프리팹 `WormholeEndpoint_Collapse` · SVG `space/wormhole_collapse.svg` + GIMMICKS PNG · `sim44`(Wf 25칸·`wdead`·`wblk`) · `t161c.py` · 테스트 씬 `tests/objects/T161c_Wormhole` · ReplayRunner OBJ 10줄 + `-- obj=접두` 거름.
 - **엔진 = 시뮬(OBJ 10줄):** cworm_a WIN 132 · b MAP_OUT 284 · c BLACK_HOLE 207 · 경계 L 4 = A / 5 = B · 84 = B / 85 = C(엔진·시뮬 같은 L) · 무효 WIN 252 · 삼킨 뒤 C 칸 MAP_OUT 1000 swf 710(워프 0) · 블랙홀 없음 MAP_OUT 854. 워프한 줄은 엔진 = 시뮬 − 1f(T145c 규약 그대로, 로직 차이 아님).
 - **sim44 = sim42:** `t161a.py eq 0 6` 71,622 run fails 0.
-- **회귀:** 리플레이 = HANDOFF 참고(이번 바퀴 결과). checks = 아래.
+- **회귀:** 리플레이 1~149 네 구간(`rrseg.sh` 1~60·61~105·106~125·126~149) 모두 all_win·objects_ok true(OBJ 전부 포함). checks PASS.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 ✓
 - **알려진 한계:** ① 출구 C가 "블랙홀 곁"인 것은 배치 약속(T162가 지킴). ② 입구 안에 머무는 동안 칸이 바뀌어도 다시 안 봄(엔진은 들어갈 때 한 번 — 시뮬 `wblk`로 맞춤, 쿨다운 중 재진입은 옛 웜홀과 같음). ③ 출발 전 삼킴은 시뮬 `sw_f`가 출발 frame(T161a 한계 ③).
