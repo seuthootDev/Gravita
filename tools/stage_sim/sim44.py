@@ -33,6 +33,9 @@
 #  T = S + û·R·m(û = 붕괴 중심 쪽, m = TIDAL_TIP0 + TIDAL_TIP1·min(k, 1))의 볼록 껍질(_tear). 능력 무효면 원. 중력은 원 그대로.
 #  삼킴: 청색 거성(strong) 전부, 중심 거리 − 몸 112 ≤ 지평선이면 sdead(코로나 없음) + 그 BB 줄 cdead(중력 없음).
 #  SUf 5칸(2 = 물방울 켬, 3 = BB 줄 번호, 4 = 삼킴 대상).
+# T161f 강착류 띠(엔진 WindBelt hyper): wind 항목 hyper=True(+ bend 기본 360) = 가속 × ACCRETION_WIND, lay['collapse']가 있으면
+#  곡률 중심 C = 로컬 (0, s·bend)(s = 블랙홀이 로컬 y 어느 쪽), q = 로컬 − C, φ = atan2(q.x, −s·q.y): 안 = |q| − bend < 반폭 · |φ|·bend < 반길이,
+#  가속 = 접선(로컬 (cos φ, s·sin φ)). 능력 무효 = 바람 없음. 삼킴: 중심 거리 − 반길이 ≤ 지평선이면 wbdead. WBf 9칸(7 = s·bend, 0 = 곧음, 8 = 삼킴 대상).
 # T145b sim39 = sim38 + 강화판 F(엔진 AbilityPlanet SPRITE/MAGNETAR/MAG + strong). planets 항목 strong=True:
 #  ab 'sprite' = 거대 요정: 부채꼴 반각 GIANT_SPRITE_HALF, 열 × GIANT_SPRITE_HEAT(겹치면 센 값 하나, 급유 그대로).
 #  ab 'magnetar' = 거대 플레어: SGR 차례 c = (f + 위상 + SH) // SGR_PERIOD가 c % FLARE_EVERY == FLARE_EVERY − 1이면 작은 링 대신
@@ -185,6 +188,7 @@ MAGTAIL_LEN = 260.0; MAGTAIL_END = 30.0; MAGTAIL_TURN = 1.25  # T145b = BodyClas
 FRB_REPEAT = 3; FRB_REPEAT_GAP = 30; CARRINGTON_DIV = 2.0; CARRINGTON_TURN = 1.5; HURR_SCALE = 1.3; HURR_RING = 2.2; HURR_MULT = 2.0  # T141b = BodyClass 강화판 D 표
 MS_DIV = 2.0; SOLAR_WIND = 2.0; GIANT_SCALE = 1.4; GIANT_FLARE = 1.5; GIANT = (112.0, 476.0, 17.5e6, 60)  # T136b = BodyClass 강화판 B 표
 TIDAL_TIP0 = 1.5; TIDAL_TIP1 = 0.5  # T161i = BodyClass 조석 거성 꼬리
+ACCRETION_WIND = 3.0; ACCRETION_BEND = 360.0  # T161f = BodyClass 강착류 띠 가속 배율 · WindBelt.bend_r 기본
 
 
 from sim22 import CORONA_CALM, CORONA_FLARE, FLARE_RAMP
@@ -310,6 +314,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
         tph = 0 if has_tess else 2; cof = -1; ptk = -1; ptf = -1
         cdead = np.zeros(nBB, np.bool_); swf = -1; ch = 0.0; cr = 0.0; cs = 0.0; kk = 0.0  # T161a 붕괴
         sdead = np.zeros(nSU, np.bool_)  # T161i 삼킨 청색 거성
+        wbdead = np.zeros(nWB, np.bool_)  # T161f 삼킨 강착류 띠
         rdead = np.zeros(nRF, np.bool_)  # T161b 삼킨 초가속 반사판
         wdead = np.zeros(nW, np.bool_); wblk = np.zeros(nW, np.bool_)  # T161c 삼킨 붕괴 웜홀 끝점 · 죽은 출구 칸에 들어가 막힌 입구
         wx0 = wb[0]; wy0 = wb[1]; ww = wb[2]; wh = wb[3]
@@ -335,6 +340,10 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 for j in range(nW):  # T161c 붕괴 웜홀 끝점(엔진 collapse_prey, collapse_body 22)
                     if (not wdead[j]) and Wf[j, 24] == 1.0 and math.hypot(Wf[j, 0]-COLf[0], Wf[j, 1]-COLf[1]) - 22.0 <= ch:
                         wdead[j] = True
+                        if swf < 0: swf = f
+                for j in range(nWB):  # T161f 강착류 띠(엔진 collapse_prey, collapse_body = 반길이)
+                    if (not wbdead[j]) and WBf[j, 8] == 1.0 and math.hypot(WBf[j, 0]-COLf[0], WBf[j, 1]-COLf[1]) - WBf[j, 5] <= ch:
+                        wbdead[j] = True
                         if swf < 0: swf = f
                 for j in range(nSU):  # T161i 청색 거성(엔진 Gravity 그룹 collapse_body = 몸 112)
                     if (not sdead[j]) and SUf[j, 4] == 1.0 and math.hypot(SUf[j, 0]-COLf[0], SUf[j, 1]-COLf[1]) - BBf[int(SUf[j, 3]), 2] <= ch:
@@ -372,7 +381,15 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 for j in range(nWB):
                     ca = WBf[j, 2]; sa = WBf[j, 3]; acc = WBf[j, 4]
                     rx = x - WBf[j, 0]; ry = y - WBf[j, 1]; lx = rx*ca + ry*sa; ly = -rx*sa + ry*ca
-                    if (WBon[j, f] == 1 or (WBon[j, f] == 2 and not infin)) and (abs(lx) < WBf[j, 5]) and (abs(ly) < WBf[j, 6]):
+                    if WBf[j, 7] != 0.0:  # T161f 호 띠
+                        if wbdead[j] or not (WBon[j, f] == 1 or (WBon[j, f] == 2 and not infin)): continue
+                        rb = abs(WBf[j, 7]); sg = 1.0 if WBf[j, 7] > 0 else -1.0
+                        qx = lx; qy = ly - WBf[j, 7]
+                        ph = math.atan2(qx, -sg*qy)
+                        if abs(math.hypot(qx, qy) - rb) < WBf[j, 6] and abs(ph)*rb < WBf[j, 5]:
+                            tx = math.cos(ph); ty = sg*math.sin(ph)
+                            ax += (ca*tx - sa*ty)*acc; ay += (sa*tx + ca*ty)*acc; hit = True
+                    elif (not wbdead[j]) and (WBon[j, f] == 1 or (WBon[j, f] == 2 and not infin)) and (abs(lx) < WBf[j, 5]) and (abs(ly) < WBf[j, 6]):
                         ax += ca*acc; ay += sa*acc; hit = True
                 for j in range(nVEN):
                     rx = x - VENf[j, 0]; ry = y - VENf[j, 1]; d = math.hypot(rx, ry)
@@ -993,13 +1010,17 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         return max(1, int(round(h_ / CARRINGTON_DIV)) if _act(g, ability_on) else h_)
     GEOf = _arr([(g['p'][0], g['p'][1], g['r'], _half(g), int(round(g.get('phase', 0.0)*60)),
                   CARRINGTON_TURN if _act(g, ability_on) else 1.0, 0.0, 0.0, 0.0) for g in GEO], 9)
-    WB = [w for w in lay.get('wind', []) if (w.get('item') != 'ability_off' or w.get('strong'))] if (ability_on and wind_on) else []
+    WB = [w for w in lay.get('wind', []) if (w.get('item') != 'ability_off' or (w.get('strong') and not w.get('hyper')))] if (ability_on and wind_on) else []
     rows = []
-    for w in WB:  # T136b 태양풍: acc × SOLAR_WIND, 무효면 원본 acc로 남김
-        a_ = np.radians(w.get('ang', 0.0)); rows.append((w['p'][0], w['p'][1], np.cos(a_), np.sin(a_),
-                                                         w.get('acc', WIND_ACCEL)*(SOLAR_WIND if _act(w, ability_on) else 1.0),
-                                                         w['size'][0]/2, w['size'][1]/2))
-    WBf = _arr(rows, 7)
+    for w in WB:  # T136b 태양풍: acc × SOLAR_WIND, 무효면 원본 acc로 남김 · T161f 강착류 띠: × ACCRETION_WIND + 호(무효 = 뺌)
+        a_ = np.radians(w.get('ang', 0.0)); hy_ = bool(w.get('hyper')); bd_ = 0.0
+        if hy_ and CO:
+            ly_ = -(CO['p'][0]-w['p'][0])*np.sin(a_) + (CO['p'][1]-w['p'][1])*np.cos(a_)
+            bd_ = (1.0 if ly_ >= 0 else -1.0)*float(w.get('bend', ACCRETION_BEND))
+        rows.append((w['p'][0], w['p'][1], np.cos(a_), np.sin(a_),
+                     w.get('acc', WIND_ACCEL)*(ACCRETION_WIND if hy_ else (SOLAR_WIND if _act(w, ability_on) else 1.0)),
+                     w['size'][0]/2, w['size'][1]/2, bd_, 1.0 if hy_ else 0.0))
+    WBf = _arr(rows, 9)
     VENf = _arr([(p['p'][0], p['p'][1], PLANET[p['cls']][0], PLANET[p['cls']][1], p.get('spin', 1)) for p in planets
                  if p.get('ab') == 'wind' and p.get('item') != 'ability_off'] if (ability_on and wind_on) else [], 5)
     FRBf = _arr([(p['p'][0], p['p'][1], PLANET[p['cls']][0], PLANET[p['cls']][1], int(round(p.get('phase', 0.0)*60)),
@@ -1103,7 +1124,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         cx_ = t_['p'][0] + r_[2]*float(t_['reach']); cy_ = t_['p'][1] + r_[3]*float(t_['reach']); d_ = t_['dep']; sg_ = r_[11] == 1.0  # T151b 강화 설치탄
         if d_['kind'] == 'wind':
             a2 = np.radians(d_.get('ang', 0.0))
-            dW.append(((cx_, cy_, np.cos(a2), np.sin(a2), d_.get('acc', WIND_ACCEL)*(SOLAR_WIND if sg_ else 1.0), d_['size'][0]/2, d_['size'][1]/2), on))
+            dW.append(((cx_, cy_, np.cos(a2), np.sin(a2), d_.get('acc', WIND_ACCEL)*(SOLAR_WIND if sg_ else 1.0), d_['size'][0]/2, d_['size'][1]/2, 0.0, 0.0), on))
         elif d_['kind'] == 'mag':
             hh = 10**8; dG.append(((cx_, cy_, float(d_['r']), hh, 0 if d_.get('spin', 1) > 0 else hh, MAGTAIL_TURN if sg_ else 1.0,
                                       1.0 if sg_ else 0.0, np.cos(np.radians(d_.get('tail', 0.0))), np.sin(np.radians(d_.get('tail', 0.0)))), on))
@@ -1111,7 +1132,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
             if sg_: dH.append((len(ST) + len(dS), d_['r']*HURR_RING, (1.0 if d_.get('spin', -1) > 0 else -1.0)*HURR_MULT, 1.0))
             dS.append(((cx_, cy_), float(d_['r'])*(HURR_SCALE if sg_ else 1.0)*HB + HULL_R, on))
     if dW:
-        WBf = np.vstack([WBf.reshape(-1, 7)] + [np.array([w], np.float64) for w, _ in dW]); WBon = np.vstack([WBon] + [o[None] for _, o in dW])
+        WBf = np.vstack([WBf.reshape(-1, 9)] + [np.array([w], np.float64) for w, _ in dW]); WBon = np.vstack([WBon] + [o[None] for _, o in dW])
     if dG:
         GEOf = np.vstack([GEOf.reshape(-1, 9)] + [np.array([g_], np.float64) for g_, _ in dG]); GEOon = np.vstack([GEOon] + [o[None] for _, o in dG])
     if dH: HUf = np.vstack([HUf.reshape(-1, 4), np.array(dH, np.float64)])

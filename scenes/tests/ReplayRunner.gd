@@ -431,6 +431,12 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "tgiant_no_hole", "scene": "T161i_TidalGiant.tscn", "launch_frame": 1400, "remove": "CollapseHole", "expect": "WIN", "frames": 1550, "swf": -1},
 	{"name": "tgiant_swallowed", "scene": "T161i_TidalGiant.tscn", "launch_frame": 0, "props": {"Ship": {"position": Vector2(100, 260), "initial_velocity": Vector2(300, 0)}, "CollapseHole": {"position": Vector2(500, -600), "body0": 750.0, "body1": 750.0}}, "expect": "FAIL(MAP_OUT)", "frames": 242, "swf": 0},
 	{"name": "tgiant_not_swallowed", "scene": "T161i_TidalGiant.tscn", "launch_frame": 0, "props": {"Ship": {"position": Vector2(100, 260), "initial_velocity": Vector2(300, 0)}, "CollapseHole": {"position": Vector2(500, -600)}}, "expect": "FAIL(CORONA)", "frames": 41, "swf": -1},
+	{"name": "accband_bend", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "expect": "WIN", "frames": 130, "swf": -1},
+	{"name": "accband_late", "scene": "T161f_AccretionBand.tscn", "launch_frame": 300, "expect": "WIN", "frames": 430, "swf": -1},
+	{"name": "accband_ability_off", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "items": {"WindBelt": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 304, "swf": -1},
+	{"name": "accband_no_hole", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "remove": "CollapseHole", "expect": "FAIL(MAP_OUT)", "frames": 227, "swf": -1},
+	{"name": "accband_up", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "props": {"CollapseHole": {"position": Vector2(420, -560)}}, "expect": "FAIL(MAP_OUT)", "frames": 237, "swf": -1},
+	{"name": "accband_swallowed", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "props": {"CollapseHole": {"position": Vector2(420, -560), "body0": 700.0, "body1": 700.0}}, "expect": "FAIL(BLACK_HOLE)", "frames": 169, "swf": 0},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

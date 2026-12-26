@@ -107,6 +107,8 @@ const FLARE_RAMP := 12
 const MS_PULSAR_DIV := 2.0
 ## 태양풍 폭풍: 띠 가속 × SOLAR_WIND.
 const SOLAR_WIND := 2.0
+## T161f 강착류 띠(초강화판): 띠 가속 × ACCRETION_WIND, 붕괴 블랙홀 쪽으로 휜 호 띠. 시뮬 sim44 ACCRETION_WIND.
+const ACCRETION_WIND := 3.0
 ## 청색 거성: 몸체·영향권·코로나 여유 × GIANT_SCALE, 세기 1,750만, 플레어 켜짐 프레임 × GIANT_FLARE(주기 그대로).
 ## 능력 무효 = 태양 수치(SUN 세기·영향권, CORONA_CALM·FLARE, 플레어 원본 길이) — 몸체 크기는 그대로.
 const GIANT_SCALE := 1.4
