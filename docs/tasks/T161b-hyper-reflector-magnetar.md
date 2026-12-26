@@ -25,6 +25,6 @@
 - **만든 것·바꾼 것:** `BodyClass` `REFLECTOR_HYPER`·`REFLECTOR_HYPER_LEN`·`FLARE_HYPER_*` · `Reflector.eff_length()`(endpoints·섬광이 씀) · `ReflectorBoost.hyper`(배율·길이·그림·`collapse_prey`·`collapse_body`) · `AbilityPlanet.hyper`(`flare_every/step/warn_f`, 주황 그림) · `StageBase.COLLAPSE_PREY_GROUP`(`_apply_collapse`가 함께 돎) · 프리팹 `Reflector_Hyper`·`Planet_MagnetarCollapse` · SVG 둘 + GIMMICKS PNG · `sim44`(RFf 8칸·MGRf 9칸·ABf 15칸, 삼킴, magnetar assert 풂) · `t161b.py` · 테스트 씬 `T161b_Reflector`·`T161b_Swallow` · ReplayRunner OBJ 14줄(마그네타 넷은 `T145b_Flare` + props hyper).
 - **엔진 = 시뮬(OBJ 14줄):** hyper_bounce WIN 161 · boost 비교 167 · 무효 183 · 판 끝 161 / 무효면 MAP_OUT 302 · cmag_l0 WIN 150(강화판은 FLARE 25) · cmag_flare FLARE 310(강화판 WIN) · 보호막·무효 WIN 350 · swallow_flare FLARE 317 · swallow_bounce MAP_OUT 571 swf 331 · swallow_pass WIN 807 · no_hole MAP_OUT 872 · no_refl WIN 511. 첫 실행에서 `hyper_edge_off`만 1f 달랐음 — 자유 비행이 맵 밖 경계에 303.0f 딱 맞는 float 동점(엔진 float32) → 출발 x 103으로 옮겨 해결(로직 차이 아님).
 - **sim44 = sim42:** `t161a.py eq 0 6` 71,622 run fails 0.
-- **회귀:** 리플레이 1~149 + objects — HANDOFF·PROGRESS에 결과.
-- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀(아래 PROGRESS)
+- **회귀:** 리플레이 1~149 네 구간 모두 all_win·objects_ok true(objects 단독 실행도 true). checks PASS.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 ✓
 - **알려진 한계:** ① 붕괴와 함께 쓰는 능력 행성은 마그네타만(sim44 assert) — 조석 거성(태양 줄)·혜성·웜홀은 T161c가 삼킴 줄을 더함. ② 반사판 삼킴은 둥근 근사(판 방향 무시). ③ 출발 전 삼킴은 시뮬 `sw_f`가 출발 frame(T161a 한계 ③ 그대로) — 결과는 같음. ④ 거대 링 바깥 겹·SGR 링이 붕괴 블랙홀 영향권 점선과 같은 주황 계열(리뷰 절).
