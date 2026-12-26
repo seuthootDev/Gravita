@@ -1,10 +1,10 @@
-# T158a Stage 146 본 맵 생성기(이중 테서랙트 일반 2 직렬, 1024x576, 세 층 같은 지도).
+# T158a Stage 146 본 맵 생성기(이중 테서랙트 일반 2 직렬, 세 층 같은 지도). 지도 env W146·H146(기본 1600x900, INBOX 2026-12-26 00:00 ③ (A); 첫·둘째 바퀴 1024x576), MF146(기본 900). 좌표 범위는 SX·SY로 늘리고 거리 기준은 그대로.
 #  [층 1] 밀리초 펄서 x 혜성 박자 출발 -> 밀기 -> 블랙홀 A   [층 2] + 웜홀(방 A 답) -> 출구 -> 용암 곁 밀기 -> 캐링턴 -> 블랙홀 B
 #  [층 3] + 웜홀 + 바람 띠(방 B 답) -> 액체질소 위로 -> 반사판 앞 밀기 -> 가속 반사판 -> Goal.
 # 층마다 밀기 하나: S = [[L, A, N] x 3]. mode 1·2·3 = 층, 키 'nw'(웜홀 없음)·'nb'(띠 없음)는 우회로 검사.
 # python t158a_g.py <seed> <secs> -> t158a_p_<seed>.json   env: KT(후보 수) NE(다발) V0L V0H
 import sys, json, time, math, copy, os, numpy as np, t158a_fast as F, sim42 as S42
-W, H = 1024, 576; MF = 700; FAIL = {}; PER = 240; V_ = np.array; K = int(os.environ.get('KT', 6)); NB = int(os.environ.get('NB', 4)); NC = int(os.environ.get('NC', 4)); NE = int(os.environ.get('NE', 900)); LVI = float(os.environ.get('LVI', 1.0)); LVR = int(os.environ.get('LVR', 110)); LVN = int(os.environ.get('LVN', 14)); DWM = int(os.environ.get('DWM', 2)); BYP = float(os.environ.get('BYP', 0)); LVS0 = float(os.environ.get('LVS0', .2))
+W, H = int(os.environ.get('W146', 1600)), int(os.environ.get('H146', 900)); MF = int(os.environ.get('MF146', 900)); SX, SY = W/1024, H/576; FAIL = {}; PER = 240; V_ = np.array; K = int(os.environ.get('KT', 6)); NB = int(os.environ.get('NB', 4)); NC = int(os.environ.get('NC', 4)); NH = int(os.environ.get('NH', 3)); NE = int(os.environ.get('NE', 900)); LVI = float(os.environ.get('LVI', 1.0)); LVR = int(os.environ.get('LVR', 110)); LVN = int(os.environ.get('LVN', 14)); DWM = int(os.environ.get('DWM', 2)); BYP = float(os.environ.get('BYP', 0)); LVS0 = float(os.environ.get('LVS0', .2))
 def rd(p): return (round(float(p[0]), 1), round(float(p[1]), 1))
 def u(d): return V_([math.cos(math.radians(d)), math.sin(math.radians(d))])
 def inb(p, m=50): return m < p[0] < W - m and m < p[1] < H - m
@@ -79,9 +79,9 @@ def place(r, l, m, key, okp, ntry=8, lo=.02, a0=0, a1=60, dil=3):
     return best
 def st0(r):
     U = r.uniform
-    l = dict(ship=rd((U(60, 100), U(380, 520))), v0=rd(U(float(os.environ.get('V0L', 220)), float(os.environ.get('V0H', 290)))*u(U(-20, 5))), wb=(0, 0, W, H), margin=140.,
+    l = dict(ship=rd((U(60, 100)*SX, U(380, 520)*SY)), v0=rd(U(float(os.environ.get('V0L', 220)), float(os.environ.get('V0H', 290)))*u(U(-20, 5))), wb=(0, 0, W, H), margin=140.,
              vmax=float(round(U(360, 460))), planets=[], pulsar=[], geo=[], refl=[], wind=[], worm=[], fu=[round(U(.4, .8), 2), round(U(.6, .95), 2), round(U(.4, .8), 2)],
-             cs=dict(x=round(U(170, 260), 1), tilt=round(U(-14, 14), 1), up=int(r.choice([-1, 1])), ph=round(U(0, 4), 2)))
+             cs=dict(x=round(U(170, 260)*SX, 1), tilt=round(U(-14, 14), 1), up=int(r.choice([-1, 1])), ph=round(U(0, 4), 2)))
     return l
 def gen(r):
     U = r.uniform; sg = lambda: float(r.choice([-1, 1])); l = st0(r); info = {}
@@ -91,11 +91,11 @@ def gen(r):
     # 1) 밀리초 펄서: 출발 길 곁(박자 출발 문)
     best = None
     for _ in range(K):
-        k = at(T, 190, 330)
+        k = at(T, 190*SX, 330*SX)
         if k is None: continue
         l2 = copy.deepcopy(l); l2['pulsar'] = [dict(p=rd(side(T, k, sg()*U(150, 220))[0]), on=float(r.choice([.5, 1.])), off=1.0, phase=round(U(0, 1), 2), strong=True)]
         if not inb(l2['pulsar'][0]['p'], 40): continue
-        X = ens(r, l2, 3, [0, 0, 0]); X[1] *= 0; X[2] *= 0; q = go(l2, X, 3, trace=True); e = endpos(q); s = float(((e[:, 0] > 420) | (q['res'] == 0)).mean())
+        X = ens(r, l2, 3, [0, 0, 0]); X[1] *= 0; X[2] *= 0; q = go(l2, X, 3, trace=True); e = endpos(q); s = float(((e[:, 0] > 420*SX) | (q['res'] == 0)).mean())
         if .25 <= s <= .8 and (best is None or s > best[0]): best = (s, l2)
     if not best: return no('pu')
     info['pu'] = round(best[0], 2); l = best[1]; T = xy(dict(l, cs=None), [0, 0, 0], 3)[1]
@@ -106,13 +106,13 @@ def gen(r):
     for _att in range(8):
         l['planets'] = list(base_pl)
         for _ in range(20):
-            pm = (U(520, 820), U(260, 470))
+            pm = (U(520, 820)*SX, U(260, 470)*SY)
             if far(pm, 170): break
         else: continue
         l['planets'].append(dict(p=rd(pm), cls=1))
         pl = (-999, -999)
         for _ in range(20):
-            pg = (U(560, 920), U(80, 250))
+            pg = (U(560, 920)*SX, U(80, 250)*SY)
             if dist(pg, pl) > 150 and dist(pg, pm) > 160: break
         else: continue
         l['geo'] = [dict(p=rd(pg), r=round(U(60, 95), 1), flip=float(r.choice([2.0, 4.0])), phase=round(U(0, 4), 2), strong=True)]
@@ -122,14 +122,14 @@ def gen(r):
     else: return None
     # 3) 웜홀 입구: 층 2 다발(웜홀 없음)이 많이 지나는 가운데 칸 + 출구(위 왼쪽, 지나는 방향 그대로 맵 안 450px)
     Dn, c = density(dict(l, cs=None), 3, X, nw=True, nb=True)
-    cand = [(Dn[i, j], (i*c + c/2, j*c + c/2)) for i in range(Dn.shape[0]) for j in range(Dn.shape[1]) if 360 < i*c + c/2 < 660 and 220 < j*c + c/2 < 520]
+    cand = [(Dn[i, j], (i*c + c/2, j*c + c/2)) for i in range(Dn.shape[0]) for j in range(Dn.shape[1]) if 360*SX < i*c + c/2 < 660*SX and 220*SY < j*c + c/2 < 520*SY]
     cand = [x for x in cand if x[0] > .1*len(X[0]) and all(dist(x[1], p['p']) > S42.PLANET[p['cls']][0] + 60 for p in l['planets'])]
     if not cand: return no('wa0')
     cand.sort(key=lambda x: -x[0]); Ue = V_(cand[int(r.integers(0, min(4, len(cand))))][1])
     T = trc(q, int(np.argmin([min(np.hypot(q['tr'][f][0][i] - Ue[0], q['tr'][f][1][i] - Ue[1]) for f in range(0, len(q['tr']), 2)) for i in range(60)])))
     kk = int(np.argmin(np.hypot(*(T[:, :2] - Ue).T))); d = T[kk, 2:4]/max(1e-6, np.hypot(*T[kk, 2:4])); E = None
     for _ in range(40):
-        cc = V_([U(280, 720), U(60, 516)])
+        cc = V_([U(280, 720)*SX, U(60, 516)*SY])
         if cc[0] < l['cs']['x'] + 110 + abs(math.tan(math.radians(l['cs']['tilt'])))*300: continue
         if dist(Ue, cc) < 220 or dist(cc, pu) < 120 or dist(cc, l['geo'][0]['p']) < l['geo'][0]['r'] + 40 or not all(dist(cc, p['p']) > S42.PLANET[p['cls']][0] + 70 for p in l['planets']): continue
         pts = cc[None] + d[None]*np.arange(0, 350, 20)[:, None]
@@ -162,10 +162,13 @@ def gen(r):
         if ok_ is None: return no('lv1')
         pl = ok_
         l['planets'].append(dict(p=rd(pl), cls=cl, ab='fire', strong=True))
+        return l, [], pl, cl, Lw_[0]
+    def holes(l, info, pl):
+        S = []
         # 4) 블랙홀 A(층 1)
-        best = place(r, l, 1, 'HA', lambda p: p[0] > Ue[0] + 60 and p[1] > 160 and dist(p, Ue) > 140 and min(dist(p, q['p']) for q in l['planets']) > 110)
+        best = place(r, l, 1, 'HA', lambda p: dist(p, l['G']) > 150 and all(dist(p, f_['p']) > 90 for f_ in l['refl']) and p[0] > Ue[0] + 60 and p[1] > 160*SY and dist(p, Ue) > 140 and min(dist(p, q['p']) for q in l['planets']) > 110, ntry=int(os.environ.get('HAT', 16)), a1=int(os.environ.get('HAA', 100)))
         if not best: return no('ha4')
-        info['ha'] = round(best[0], 2); l = best[1]; S = [best[2]]
+        info['ha'] = round(best[0], 2); l = best[1]; S.append(best[2])
         # 5) 블랙홀 B(층 2, 위쪽): 웜홀 없이는 0
         q2 = go(dict(l, cs=None), [np.arange(0, PER, 4), 0, 0], 2, trace=True); w2 = q2['warped'] > 0
         if w2.mean() < .3: return no('ex0')
@@ -182,7 +185,7 @@ def gen(r):
                 p = (i*c + c/2, j*c + c/2)
                 if Dw[i, j] > DWM: continue
                 if dist(p, E) < dist(pl, E) + 120 or dist(p, pl) < 240 or dist(p, l['ship']) < 260: continue
-                if Dp[i, j] < 3 or not inb(p, 55) or dist(p, l['HA']) < 200 or dist(p, Ue) < 180 or dist(p, E) < 120 or min(dist(p, q['p']) for q in l['planets']) < 110: continue
+                if Dp[i, j] < 3 or not inb(p, 55) or dist(p, l['HA']) < 200 or dist(p, l['G']) < 150 or any(dist(p, f_['p']) < 90 for f_ in l['refl']) or dist(p, Ue) < 180 or dist(p, E) < 120 or min(dist(p, q['p']) for q in l['planets']) < 110: continue
                 l2 = dict(l, HB=rd(p))
                 q = go(l2, X2, 2); w = q['res'] == 17; s_ = float(w.mean())
                 if s_ < .02 or (best and s_ <= best[0]): continue
@@ -192,8 +195,10 @@ def gen(r):
         if not best: return no('hb3')
         s_, l, s2 = best
         info['hb'] = round(s_, 2); S.append(s2)
-        return l, S, pl, cl
-    def stageC(l, S, info, pl, cl):
+        if 'G' in l and ((go(l, pens(r, l, 1, 300), 1)['res'] == 1).any() or (go(l, X2, 2)['res'] == 1).any()): return no('hg12')
+        return l, S
+    def stageC(l, info, pl, cl, Lw0):
+        S = [None, [Lw0]]
         # 5) 층 3: 출구 뒤 바람 띠(용암 열을 비켜 감) -> 액체질소 서리 곁 -> 반사판 앞 밀기 -> 가속 반사판 -> Goal(격자 탐색)
         T3 = xy(dict(l, cs=None), [S[1][0], 0, 0], 3)[1]; ke = next((f for f in range(len(T3)) if dist(T3[f], E) < 30), None)
         if ke is None: return no('wb0')
@@ -209,7 +214,7 @@ def gen(r):
             if len(ks) < 10: no('ln0'); continue
             jj = int(r.choice(ks)); c2 = int(r.choice([0, 1])); R2 = S42.PLANET[c2][0]; IZ_ = (R2 + S42.FROST_MARGIN)*S42.STRONG_ZONE
             ln = dict(p=rd(side(Tw, jj, float(r.choice([-1, 1]))*U(R2 + 40, max(R2 + 45, IZ_ + 10)))[0]), cls=c2, ab='ice', strong=True)
-            if not inb(ln['p'], R2 + 25) or min(dist(ln['p'], q['p']) for q in l2['planets']) < 140 or dist(ln['p'], l['HB']) < 100 or dist(ln['p'], pu) < 140: no('ln1'); continue
+            if not inb(ln['p'], R2 + 25) or min(dist(ln['p'], q['p']) for q in l2['planets']) < 140 or dist(ln['p'], pu) < 140: no('ln1'); continue
             l2['planets'] = l2['planets'] + [ln]
             X3 = pens(r, l2, 3, 500, a0=ke, a1=ke + 90); q = go(dict(l2, cs=None), X3, 3, trace=True)
             al = (q['res'] == 0) | (q['fr'] > ke + 120)
@@ -225,7 +230,7 @@ def gen(r):
             for i in range(Dp.shape[0]):
                 for j2 in range(Dp.shape[1]):
                     p = (i*c + c/2, j2*c + c/2)
-                    if Dp[i, j2] < 3 or not inb(p, 55) or dist(p, l2['refl'][0]['p']) < 80 or min(dist(p, q_['p']) for q_ in l2['planets']) < 95 or dist(p, l['HB']) < 80 or dist(p, Ue) < 150 or dist(p, E) < 100 or dist(p, l['ship']) < 260: continue
+                    if Dp[i, j2] < 3 or not inb(p, 55) or dist(p, l2['refl'][0]['p']) < 80 or min(dist(p, q_['p']) for q_ in l2['planets']) < 95 or dist(p, Ue) < 150 or dist(p, E) < 100 or dist(p, l['ship']) < 260: continue
                     l3 = dict(l2, G=rd(p)); q = go(l3, X3, 3); w = (q['res'] == 1) & (q['bounces'] > 0); s_ = float(w.mean())
                     if s_ < .02 or (best and s_ <= best[0]): continue
                     if idle(l3, 3) > 0: no('gi'); continue
@@ -233,28 +238,45 @@ def gen(r):
                     if (go(l3, pens(r, l3, 1, 300), 1)['res'] == 1).any() or (go(l3, pens(r, l3, 2, 300, a0=0, a1=ke + 60), 2)['res'] == 1).any(): no('g12'); continue
                     k = int(np.nonzero(w)[0][0]); best = (s_, l3, [int(X3[0][k]), int(X3[1][k]), int(X3[2][k])])
         if not best: return no('g4')
-        info['g'] = round(best[0], 2); l = best[1]; S.append(best[2]); l['_info'] = info; l['S'] = S; return l
-    lA = copy.deepcopy(l); iA = dict(info)  # 라운드 2: 앞 단계가 선 배치를 버리지 않고 뒤 단계를 여러 번
+        info['g'] = round(best[0], 2); return best[1], best[2]
+    lA = copy.deepcopy(l); iA = dict(info)  # 셋째 바퀴 순서: 용암 -> 층 3(띠·액체질소·반사판·Goal) -> 블랙홀 A·B(층 3 요소가 층 1·2 길도 휘므로 마지막)
     for _b in range(NB):
         info = dict(iA); rB = stageB(copy.deepcopy(lA), info)
         if rB is None: continue
-        FAIL["B_ok"] = FAIL.get("B_ok", 0) + 1
+        FAIL['B_ok'] = FAIL.get('B_ok', 0) + 1
         for _c in range(NC):
-            out = stageC(copy.deepcopy(rB[0]), list(rB[1]), dict(info), rB[2], rB[3])
-            if out is not None: return out
+            iC = dict(info); rC = stageC(copy.deepcopy(rB[0]), iC, rB[2], rB[3], rB[4])
+            if rC is None: continue
+            FAIL['C_ok'] = FAIL.get('C_ok', 0) + 1
+            for _h in range(NH):
+                iH = dict(iC); rH = holes(copy.deepcopy(rC[0]), iH, rB[2])
+                if rH is None: continue
+                l, S = rH; S.append(rC[1]); l['_info'] = iH; l['S'] = S; return l
     return None
+NAm = {1: 20, 2: 36, 3: 36}; FS = float(os.environ.get('FS', .5))  # 셋째 바퀴: 층 2·3 해법 A는 웜홀 출구 뒤(100~170f)라 격자 A를 0..210까지
 def score(l):
     o = {}; ws = []
     for m in (1, 2, 3):
-        w, _ = grid(l, m); Lw = float(w.any((1, 2)).mean()); dens = float(w.mean()); o[f'L{m}'] = round(Lw, 3); o[f'd{m}'] = round(dens, 4); ws.append(w)
-    o['g12'] = [int(grid(l, 1)[0].sum() if 'G' not in l else (grid(l, 1)[1]['res'] == 1).sum()), int((grid(l, 2)[1]['res'] == 1).sum())]
-    o['nw'] = [int(grid(l, 2, nw=True)[0].sum()), int(grid(l, 3, nw=True)[0].sum())]; o['nb'] = int(grid(l, 3, nb=True)[0].sum())
+        w, _ = grid(l, m, nA=NAm[m]); Lw = float(w.any((1, 2)).mean()); dens = float(w.mean()); o[f'L{m}'] = round(Lw, 3); o[f'd{m}'] = round(dens, 4); ws.append(w)
+    o['g12'] = [int(grid(l, 1, nA=NAm[1])[0].sum() if 'G' not in l else (grid(l, 1, nA=NAm[1])[1]['res'] == 1).sum()), int((grid(l, 2, nA=NAm[2])[1]['res'] == 1).sum())]
+    o['nw'] = [int(grid(l, 2, nw=True, nA=NAm[2])[0].sum()), int(grid(l, 3, nw=True, nA=NAm[3])[0].sum())]; o['nb'] = int(grid(l, 3, nb=True, nA=NAm[3])[0].sum())
     o['idle'] = [idle(l, m) for m in (1, 2, 3)]
-    fit = lambda x, lo, hi: 1.0 if lo <= x <= hi else max(0., 1 - abs(x - (lo if x < lo else hi))/.1)
+    fit = lambda x, lo, hi: 1.0 if lo <= x <= hi else max(0.02, 1 - abs(x - (lo if x < lo else hi))/FS)
     s = 1.0
     for m in (1, 2, 3): s *= fit(o[f'L{m}'], .15, .27)*min(1, o[f'd{m}']/.03)
     tot3 = max(1, ws[2].sum()); s *= 1/(1 + 20*(o['nb'] + o['nw'][1])/tot3)*1/(1 + 20*o['nw'][0]/max(1, ws[1].sum()))*(.2 if sum(o['idle']) else 1)*(.2 if sum(o['g12']) else 1)
+    if INV:  # 셋째 바퀴: 강화 -> 원본(반사판은 가속 끔) 이긴 칸 변화 >= 0.3(층별, 관여)
+        def chg(f, m):
+            l2 = copy.deepcopy(l); f(l2); w2 = grid(l2, m, nA=NAm[m])[0]; return float((w2 ^ ws[m-1]).sum()/max(1, ws[m-1].sum()))
+        o['ch'] = [round(chg(f, m), 2) for f, m in INVF]
+        for c_ in o['ch']: s *= min(1., .1 + c_/.3)
     o['s'] = round(s, 4); return o
+def _ns(k):
+    def f(l):
+        for p in l['planets']:
+            if p.get('ab') == k: p['strong'] = False
+    return f
+INV = int(os.environ.get('INV', 0)); INVF = [(lambda l: l['pulsar'][0].__setitem__('strong', False), 1), (_ns('fire'), 2), (lambda l: l['geo'][0].__setitem__('strong', False), 2), (_ns('ice'), 3), (lambda l: l['refl'][0].__setitem__('boost', False), 3)]
 if __name__ == '__main__':
     seed, secs = int(sys.argv[1]), float(sys.argv[2]); r = np.random.default_rng(seed); t0 = time.time(); C = []; ng = 0
     while time.time() - t0 < secs:
