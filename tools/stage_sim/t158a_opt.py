@@ -4,8 +4,8 @@ import sys, json, time, copy, math, numpy as np, t158a_g as g
 seed, secs = int(sys.argv[1]), float(sys.argv[2]); r = np.random.default_rng(seed); U = r.uniform
 def load(a):
     f, _, i = a.partition(':'); C = json.load(open(f)); return [C[int(i)]] if i else C
-def jit(l):
-    l = copy.deepcopy(l); k = int(r.integers(0, 15 if g.INV else 12)); sc = U(.3, 1)
+def jit(l, k=None):
+    l = copy.deepcopy(l); k = int(r.integers(0, 15 if g.INV else 12)) if k is None else k; sc = U(.3, 1)
     mv = lambda p, d: g.rd((p[0] + U(-d, d)*sc, p[1] + U(-d, d)*sc))
     if k == 0: p = l['pulsar'][0]; p['phase'] = round(float((p['phase'] + U(-.3, .3)) % 1), 2); p['on'] = float(r.choice([.5, 1.])) if U() < .3 else p['on']
     elif k == 1: c = l['cs']; c['ph'] = round(float((c['ph'] + U(-.6, .6)) % 4), 2); c['x'] = round(c['x'] + U(-30, 30)*sc, 1); c['tilt'] = round(float(np.clip(c['tilt'] + U(-4, 4), -14, 14)), 1)
