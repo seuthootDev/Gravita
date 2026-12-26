@@ -218,6 +218,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage142", "icon": "sun", "name": "S142_NAME", "path": "res://scenes/stages/stage142/Stage142.tscn"},
 	{"id": "stage143", "icon": "magnetar", "name": "S143_NAME", "path": "res://scenes/stages/stage143/Stage143.tscn"},
 	{"id": "stage144", "icon": "magnet", "name": "S144_NAME", "path": "res://scenes/stages/stage144/Stage144.tscn"},
+	{"id": "stage145", "icon": "sun", "name": "S145_NAME", "path": "res://scenes/stages/stage145/Stage145.tscn"},
 	{"id": "stage147", "icon": "magnet", "name": "S147_NAME", "path": "res://scenes/stages/stage147/Stage147.tscn"},
 ]
 
@@ -295,8 +296,10 @@ const UNIT_REWARDS := {
 	"stage125": {"ability_off": 3, "gravity_down": 1, "gravity_off": 1, "shield": 1},
 	"stage130": {"ability_off": 3, "gravity_down": 1, "gravity_invert": 1},
 	"stage135": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1, "gravity_off": 1, "fuel_boost": 1},
-	# 141~145 몫 시작안 — 141~145가 지름길을 정하면 145 바퀴가 이 줄을 다시 맞추고 stage145 줄을 넣는다.
-	"stage140": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1},
+	# 141~145 지름길(141 약화 · 142·143·144·145 무효) + 곁들임 역중력 + 보너스 보호막 (T156e).
+	"stage140": {"ability_off": 4, "gravity_down": 1, "gravity_invert": 1, "shield": 1},
+	# 146~150 몫 시작안(147 약화만 정해짐) — 150 바퀴(T162)가 146·148·149·150 지름길로 다시 맞춘다.
+	"stage145": {"ability_off": 2, "gravity_down": 1, "gravity_up": 1},
 }
 const INVENTORY_SECTION := "inventory"
 

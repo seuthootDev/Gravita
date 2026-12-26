@@ -79,6 +79,7 @@ func _ready() -> void:
 	await _check_mid_unit_clear("stage125")  # T147f: 단원 24 마무리(피날레) → 보상 → 단원 25 첫 칸(126)
 	await _check_mid_unit_clear("stage130")  # T152a: 단원 25 마무리(피날레) → 보상 → 단원 26 첫 칸(131)
 	await _check_mid_unit_clear("stage140")  # T156a: 단원 27 마무리(피날레) → 보상 → 단원 28 첫 칸(141)
+	await _check_mid_unit_clear("stage145")  # T156e: 단원 28 마무리(피날레) → 보상 → 다음 칸(146 없으면 147)
 	# 마지막으로 만든 스테이지(STAGES 끝) → 엔딩. 10칸이 다 차기 전에는 "스테이지 선택" 버튼이다.
 	var last_id: String = GameState.STAGES[-1].id
 	var last_name: String = String(GameState.STAGES[-1].path).get_file().get_basename()
@@ -177,12 +178,13 @@ func _check_unit_rewards() -> void:
 		"stage125": {"ability_off": 3, "gravity_down": 1, "gravity_off": 1, "shield": 1},
 		"stage130": {"ability_off": 3, "gravity_down": 1, "gravity_invert": 1},
 		"stage135": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1, "gravity_off": 1, "fuel_boost": 1},
-		"stage140": {"ability_off": 2, "gravity_down": 1, "gravity_invert": 1},
+		"stage140": {"ability_off": 4, "gravity_down": 1, "gravity_invert": 1, "shield": 1},
+		"stage145": {"ability_off": 2, "gravity_down": 1, "gravity_up": 1},
 	}
 	var same := true
 	for id in want:
 		same = same and GameState.unit_reward(id) == want[id]
-	_check("rewards: stage35~140 = INBOX 18:15 table (%d rows)" % want.size(), same and want.size() == 22)
+	_check("rewards: stage35~145 = INBOX 18:15 table (%d rows)" % want.size(), same and want.size() == 23)
 	_check("rewards: stage15/25/21 none", GameState.unit_reward("stage15").is_empty() and GameState.unit_reward("stage25").is_empty()
 		and GameState.unit_reward("stage21").is_empty())
 
