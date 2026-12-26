@@ -26,5 +26,5 @@
 - **만든 것·바꾼 것:** `BodyClass.ACCRETION_WIND` · `WindBelt.hyper`·`bend_r`(`bend_side`·`collapse_body`·`_bend_pt`·`_bline`, 판정·접선 가속·호 그림) · 프리팹 `WindBelt_Accretion` · `sim44`(ACCRETION_WIND·WBf 9칸·wbdead·호 판정) · `t161f.py` · 테스트 씬 `tests/objects/T161f_AccretionBand` · ReplayRunner OBJ 6줄 · GIMMICKS 3절 PNG `gimmicks/accretion_band.png` · 글꼴 다시 자름(테스트 씬 이름 "류" 글자).
 - **엔진 = 시뮬(OBJ 6줄):** 휨 WIN 130 · 늦게 WIN 430 · 무효 MAP_OUT 304 · 블랙홀 없음(곧음) MAP_OUT 227 · 위로 휨 MAP_OUT 237 · 삼킴(swf 0) BLACK_HOLE 169 모두 프레임까지 같음.
 - **sim44 = sim42:** `t161a.py eq 0 6` 71,622 run fails 0.
-- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 ✓(eq)
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 ✓(eq + 리플레이 1~149 + objects true — 1~75 · 76~145 · 145~149 나눠 돌림)
 - **알려진 한계:** ① 휨 방향은 첫 블랙홀 하나 기준·처음 한 번(150은 하나, 고정). ② 노드 scale ≠ 1은 판정이 안 맞음(원본 띠와 같음). ③ 띠 길이 > π·bend_r면 호가 겹침 — 배치에서 피함.
