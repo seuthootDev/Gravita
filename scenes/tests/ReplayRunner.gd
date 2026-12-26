@@ -421,6 +421,16 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "ccomet_swallowed", "scene": "T161e_Comet.tscn", "launch_frame": 1100, "expect": "WIN", "frames": 1372, "swf": -1},
 	{"name": "ccomet_no_grow", "scene": "T161e_Comet.tscn", "launch_frame": 1100, "props": {"CollapseHole": {"body1": 24.0}}, "expect": "FAIL(COMET)", "frames": 1335, "swf": -1},
 	{"name": "ccomet_no_hole", "scene": "T161e_Comet.tscn", "launch_frame": 100, "remove": "CollapseHole", "expect": "WIN", "frames": 372, "swf": -1},
+	# T161i 조석 거성(tools/stage_sim/t161i.py obj, sim44). 코로나 = 원 + 붕괴 블랙홀 쪽 끝점 R × (1.5 + 0.5 min(k, 1))의 볼록 껍질. 1293~ 길어진 꼬리가 길에 닿음.
+	{"name": "tgiant_early", "scene": "T161i_TidalGiant.tscn", "launch_frame": 0, "expect": "WIN", "frames": 150, "swf": -1},
+	{"name": "tgiant_mid", "scene": "T161i_TidalGiant.tscn", "launch_frame": 600, "expect": "WIN", "frames": 750, "swf": -1},
+	{"name": "tgiant_edge0", "scene": "T161i_TidalGiant.tscn", "launch_frame": 1292, "expect": "WIN", "frames": 1442, "swf": -1},
+	{"name": "tgiant_edge1", "scene": "T161i_TidalGiant.tscn", "launch_frame": 1293, "expect": "FAIL(CORONA)", "frames": 1359, "swf": -1},
+	{"name": "tgiant_tail", "scene": "T161i_TidalGiant.tscn", "launch_frame": 1400, "expect": "FAIL(CORONA)", "frames": 1464, "swf": -1},
+	{"name": "tgiant_ability_off", "scene": "T161i_TidalGiant.tscn", "launch_frame": 1400, "items": {"Giant": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 1647, "swf": -1},
+	{"name": "tgiant_no_hole", "scene": "T161i_TidalGiant.tscn", "launch_frame": 1400, "remove": "CollapseHole", "expect": "WIN", "frames": 1550, "swf": -1},
+	{"name": "tgiant_swallowed", "scene": "T161i_TidalGiant.tscn", "launch_frame": 0, "props": {"Ship": {"position": Vector2(100, 260), "initial_velocity": Vector2(300, 0)}, "CollapseHole": {"position": Vector2(500, -600), "body0": 750.0, "body1": 750.0}}, "expect": "FAIL(MAP_OUT)", "frames": 242, "swf": 0},
+	{"name": "tgiant_not_swallowed", "scene": "T161i_TidalGiant.tscn", "launch_frame": 0, "props": {"Ship": {"position": Vector2(100, 260), "initial_velocity": Vector2(300, 0)}, "CollapseHole": {"position": Vector2(500, -600)}}, "expect": "FAIL(CORONA)", "frames": 41, "swf": -1},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

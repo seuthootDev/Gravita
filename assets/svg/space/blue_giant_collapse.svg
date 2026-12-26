@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- gravita: blue_giant_collapse (조석 거성, T161i, 청색 거성 초강화판), 256x256, 원점=중심, 몸체 R_svg=112(= 게임 112, scale 1). blue_giant.svg 실루엣 그대로 검은 몸 + 주황 ACC(255,165,80) 테·반점(filter 없음). 물방울 코로나는 코드(BlueGiant.gd) -->
+<defs>
+<radialGradient id="body" cx="0.42" cy="0.4" r="0.62">
+<stop offset="0" stop-color="#3A2416"/>
+<stop offset="0.45" stop-color="#1A100A"/>
+<stop offset="1" stop-color="#050302"/>
+</radialGradient>
+</defs>
+<circle cx="128" cy="128" r="112" fill="url(#body)"/>
+<g fill="#FFA550" opacity="0.28">
+<circle cx="92" cy="150" r="18"/>
+<circle cx="160" cy="96" r="14"/>
+<circle cx="170" cy="170" r="20"/>
+<circle cx="118" cy="200" r="12"/>
+<circle cx="70" cy="104" r="11"/>
+</g>
+<g fill="#FFD2A0" opacity="0.5">
+<circle cx="150" cy="150" r="7"/>
+<circle cx="160" cy="146" r="4"/>
+<circle cx="88" cy="118" r="5"/>
+</g>
+<path d="M 60 92 A 84 84 0 0 1 120 46" fill="none" stroke="#FFD2A0" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+<circle cx="128" cy="128" r="109" fill="none" stroke="#FFA550" stroke-width="5"/>
+<circle cx="128" cy="128" r="101" fill="none" stroke="#FFA550" stroke-width="1.5" opacity="0.4"/>
+</svg>

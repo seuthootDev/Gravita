@@ -1357,7 +1357,8 @@ func _apply_collapse() -> void:
 			var gp: Vector2 = g.global_position
 			if gp.distance_to(h.global_position) - g.collapse_body() <= h.horizon:
 				_swallow(g, h)
-		for c in get_tree().get_nodes_in_group(COMET_GROUP):  # T161e 빨려 드는 혜성: 이번 프레임 지평선으로 그 주기 삼킴
+		# T161e 빨려 드는 혜성: 이번 프레임 지평선으로 그 주기 삼킴 · T161i 조석 거성: 물방울 꼬리 방향·길이
+		for c in get_tree().get_nodes_in_group(COMET_GROUP) + get_tree().get_nodes_in_group(SUN_GROUP):
 			if c.has_method("collapse_update"):
 				c.collapse_update(h)
 	for n in _swallowed.keys():

@@ -120,6 +120,9 @@ const COMET_TAIL_HALF := 10.0
 ## T161e 빨려 드는 혜성(초강화판): 꼬리 × 1.5, 몸 반지름(r − 몸 ≤ 붕괴 지평선이면 그 주기 삼킴). 시뮬 sim44 COMET_HYPER_TAIL·COMET_BODY.
 const COMET_HYPER_TAIL := 1.5
 const COMET_HYPER_BODY := 14.0
+## T161i 조석 거성(초강화판): 코로나 = 원 + 붕괴 블랙홀 쪽 끝점(중심에서 R × (TIP0 + TIP1 × min(k, 1)))의 볼록 껍질. 시뮬 sim44 TIDAL_TIP0·1.
+const TIDAL_TIP0 := 1.5
+const TIDAL_TIP1 := 0.5
 ## 초대질량 블랙홀: 코어 그대로, 영향권 × 1.3, 세기 × 1.5 + 강착원반 고리(반경·띠 반폭·마주 본 틈 2개 각도·한 바퀴 프레임).
 ## 고리 반경 180: 2,700만에서 원궤도 속력 410이 되는 r ≈ 160 밖(안쪽 고리는 틈을 지나도 상한 때문에 코어로 빨려 들어 판단이 안 됨).
 const SMBH := {"body": 24.0, "radius": 390.0, "strength": 27_000_000.0, "min_dist": 40.0,

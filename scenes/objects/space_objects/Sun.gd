@@ -116,15 +116,7 @@ func get_gravity_radius() -> float:
 func _draw() -> void:
 	var r := corona_radius
 	var b := body_radius
-	# 얇은 반투명 원을 촘촘히 겹쳐 가장자리로 옅어지는 빛(띠가 보이지 않게 단계를 잘게).
-	for i in 16:
-		var rr := lerpf(r, b, i / 16.0)
-		draw_circle(Vector2.ZERO, rr, Color(col_corona, 0.035 + 0.02 * flare))
-	# 바깥 옅은 빛(장식, 판정 밖).
-	draw_arc(Vector2.ZERO, r + 5.0, 0.0, TAU, 96, Color(col_corona, 0.1), 6.0, true)
-	# 경계 링 = 닿으면 실패하는 곳. 플레어 때 주황으로 굵어진다.
-	var edge := col_corona.lerp(col_edge, flare)
-	draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(edge, 0.7 + 0.25 * flare), 2.0 + 1.5 * flare, true)
+	_draw_corona(r, b)
 	_draw_extra(r)
 	if flare <= 0.0:
 		return
@@ -145,3 +137,16 @@ func _draw() -> void:
 ## 강화판 표시 자리(BlueGiant가 덮어씀). 원본은 없음.
 func _draw_extra(_r: float) -> void:
 	pass
+
+
+## 코로나 빛 + 경계 링(조석 거성 BlueGiant가 물방울로 덮어씀).
+func _draw_corona(r: float, b: float) -> void:
+	# 얇은 반투명 원을 촘촘히 겹쳐 가장자리로 옅어지는 빛(띠가 보이지 않게 단계를 잘게).
+	for i in 16:
+		var rr := lerpf(r, b, i / 16.0)
+		draw_circle(Vector2.ZERO, rr, Color(col_corona, 0.035 + 0.02 * flare))
+	# 바깥 옅은 빛(장식, 판정 밖).
+	draw_arc(Vector2.ZERO, r + 5.0, 0.0, TAU, 96, Color(col_corona, 0.1), 6.0, true)
+	# 경계 링 = 닿으면 실패하는 곳. 플레어 때 주황으로 굵어진다.
+	var edge := col_corona.lerp(col_edge, flare)
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(edge, 0.7 + 0.25 * flare), 2.0 + 1.5 * flare, true)

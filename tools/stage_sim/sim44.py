@@ -29,6 +29,10 @@
 # T161e 빨려 드는 혜성(엔진 Comet hyper): comet 항목 hyper=True(+ period·phase·spin, lay['collapse'] 필요) = 붕괴 블랙홀 중심 C로 휘는 나선
 #  s = (f·DT + phase) % period, u = s/period, r = r0(1 − u), θ = θ0 − spin·ln(1 − u), 꼬리 = −(−r̂ + spin·θ̂) 방향 × COMET_HYPER_TAIL.
 #  r − COMET_BODY ≤ 지평선(ch)인 프레임은 몸·꼬리 없음(그 주기 삼킴, 상태 없음). astp 3칸(2 = r − 몸), CTP 6칸(4 = r − 몸, 5 = 꼬리 길이).
+# T161i 조석 거성(엔진 BlueGiant hyper): sun 항목 hyper=True(+ strong, lay['collapse'] 필요) = 코로나가 원(S, R = crad) → 원과 끝점
+#  T = S + û·R·m(û = 붕괴 중심 쪽, m = TIDAL_TIP0 + TIDAL_TIP1·min(k, 1))의 볼록 껍질(_tear). 능력 무효면 원. 중력은 원 그대로.
+#  삼킴: 청색 거성(strong) 전부, 중심 거리 − 몸 112 ≤ 지평선이면 sdead(코로나 없음) + 그 BB 줄 cdead(중력 없음).
+#  SUf 5칸(2 = 물방울 켬, 3 = BB 줄 번호, 4 = 삼킴 대상).
 # T145b sim39 = sim38 + 강화판 F(엔진 AbilityPlanet SPRITE/MAGNETAR/MAG + strong). planets 항목 strong=True:
 #  ab 'sprite' = 거대 요정: 부채꼴 반각 GIANT_SPRITE_HALF, 열 × GIANT_SPRITE_HEAT(겹치면 센 값 하나, 급유 그대로).
 #  ab 'magnetar' = 거대 플레어: SGR 차례 c = (f + 위상 + SH) // SGR_PERIOD가 c % FLARE_EVERY == FLARE_EVERY − 1이면 작은 링 대신
@@ -180,6 +184,7 @@ GIANT_SPRITE_HALF = np.radians(60.0); GIANT_SPRITE_HEAT = 2.0; FLARE_EVERY = 3; 
 MAGTAIL_LEN = 260.0; MAGTAIL_END = 30.0; MAGTAIL_TURN = 1.25  # T145b = BodyClass 강화판 F 표
 FRB_REPEAT = 3; FRB_REPEAT_GAP = 30; CARRINGTON_DIV = 2.0; CARRINGTON_TURN = 1.5; HURR_SCALE = 1.3; HURR_RING = 2.2; HURR_MULT = 2.0  # T141b = BodyClass 강화판 D 표
 MS_DIV = 2.0; SOLAR_WIND = 2.0; GIANT_SCALE = 1.4; GIANT_FLARE = 1.5; GIANT = (112.0, 476.0, 17.5e6, 60)  # T136b = BodyClass 강화판 B 표
+TIDAL_TIP0 = 1.5; TIDAL_TIP1 = 0.5  # T161i = BodyClass 조석 거성 꼬리
 
 
 from sim22 import CORONA_CALM, CORONA_FLARE, FLARE_RAMP
@@ -232,6 +237,36 @@ def _seg(x, y, cx, cy, px, py):
     return math.hypot(px-(ox+cx*t), py-(oy+cy*t))
 
 
+@njit(cache=True, inline='always')
+def _cross(ax, ay, bx, by, px, py):
+    return (bx-ax)*(py-ay) - (by-ay)*(px-ax)
+
+
+@njit(cache=True, inline='always')
+def _xseg(ax, ay, bx, by, px, py, qx, qy):  # 선분 AB와 PQ가 엇갈리는가(끝점 접촉은 안 셈)
+    d1 = _cross(ax, ay, bx, by, px, py); d2 = _cross(ax, ay, bx, by, qx, qy)
+    d3 = _cross(px, py, qx, qy, ax, ay); d4 = _cross(px, py, qx, qy, bx, by)
+    return d1*d2 < 0.0 and d3*d4 < 0.0
+
+
+@njit(cache=True, inline='always')
+def _tear(x, y, cx, cy, sx, sy, R, hx, hy, m):
+    # T161i 조석 거성(엔진 BlueGiant.tear_hits): 선체 축 선분이 원(S, R)과 끝점 T의 볼록 껍질에 닿는가
+    if _seg(x, y, cx, cy, sx, sy) < R: return True
+    ux = hx - sx; uy = hy - sy; ul = math.hypot(ux, uy)
+    if ul <= 1e-9 or m <= 1.0: return False
+    ux /= ul; uy /= ul
+    tx = sx + ux*R*m; ty = sy + uy*R*m
+    ca = 1.0/m; sa = math.sqrt(1.0 - ca*ca)
+    p1x = sx + R*(ux*ca - uy*sa); p1y = sy + R*(uy*ca + ux*sa)
+    p2x = sx + R*(ux*ca + uy*sa); p2y = sy + R*(uy*ca - ux*sa)
+    ox = x + cx*HULL_OFF; oy = y + cy*HULL_OFF
+    ax = ox - cx*HULL_HALF; ay = oy - cy*HULL_HALF; bx = ox + cx*HULL_HALF; by = oy + cy*HULL_HALF
+    e1 = _cross(tx, ty, p1x, p1y, ax, ay); e2 = _cross(p1x, p1y, p2x, p2y, ax, ay); e3 = _cross(p2x, p2y, tx, ty, ax, ay)
+    if (e1 > 0.0 and e2 > 0.0 and e3 > 0.0) or (e1 < 0.0 and e2 < 0.0 and e3 < 0.0): return True
+    return _xseg(ax, ay, bx, by, tx, ty, p1x, p1y) or _xseg(ax, ay, bx, by, tx, ty, p2x, p2y)
+
+
 @njit(cache=True, parallel=True)
 def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
           ship, v0, rot0, fuel0, vmax, wb, mg,
@@ -273,7 +308,8 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
         last_in = -10**9
         dn = maxf - 1
         tph = 0 if has_tess else 2; cof = -1; ptk = -1; ptf = -1
-        cdead = np.zeros(nBB, np.bool_); swf = -1; ch = 0.0; cr = 0.0; cs = 0.0  # T161a 붕괴
+        cdead = np.zeros(nBB, np.bool_); swf = -1; ch = 0.0; cr = 0.0; cs = 0.0; kk = 0.0  # T161a 붕괴
+        sdead = np.zeros(nSU, np.bool_)  # T161i 삼킨 청색 거성
         rdead = np.zeros(nRF, np.bool_)  # T161b 삼킨 초가속 반사판
         wdead = np.zeros(nW, np.bool_); wblk = np.zeros(nW, np.bool_)  # T161c 삼킨 붕괴 웜홀 끝점 · 죽은 출구 칸에 들어가 막힌 입구
         wx0 = wb[0]; wy0 = wb[1]; ww = wb[2]; wh = wb[3]
@@ -299,6 +335,10 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 for j in range(nW):  # T161c 붕괴 웜홀 끝점(엔진 collapse_prey, collapse_body 22)
                     if (not wdead[j]) and Wf[j, 24] == 1.0 and math.hypot(Wf[j, 0]-COLf[0], Wf[j, 1]-COLf[1]) - 22.0 <= ch:
                         wdead[j] = True
+                        if swf < 0: swf = f
+                for j in range(nSU):  # T161i 청색 거성(엔진 Gravity 그룹 collapse_body = 몸 112)
+                    if (not sdead[j]) and SUf[j, 4] == 1.0 and math.hypot(SUf[j, 0]-COLf[0], SUf[j, 1]-COLf[1]) - BBf[int(SUf[j, 3]), 2] <= ch:
+                        sdead[j] = True; cdead[int(SUf[j, 3])] = True
                         if swf < 0: swf = f
                 if grav:
                     dx = COLf[0] - x; dy = COLf[1] - y; raw = math.hypot(dx, dy)
@@ -630,7 +670,13 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
             ci = 0
             cv[ci] = ht >= 1.0; ci += 1
             for j in range(nSU):
-                cv[ci] = _seg(x, y, cx, cy, SUf[j, 0], SUf[j, 1]) < crad[j, f]; ci += 1
+                if sdead[j]:
+                    cv[ci] = False
+                elif has_col and SUf[j, 2] == 1.0:
+                    cv[ci] = _tear(x, y, cx, cy, SUf[j, 0], SUf[j, 1], crad[j, f], COLf[0], COLf[1], TIDAL_TIP0 + TIDAL_TIP1*min(kk, 1.0))
+                else:
+                    cv[ci] = _seg(x, y, cx, cy, SUf[j, 0], SUf[j, 1]) < crad[j, f]
+                ci += 1
             for j in range(nBB):
                 if BBf[j, 6] != 10 and BBf[j, 6] != 12:
                     cv[ci] = (not cdead[j]) and _seg(x, y, cx, cy, BBP[j, f, 0], BBP[j, f, 1]) < BBf[j, 8]; ci += 1
@@ -876,13 +922,17 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     for m_ in lay.get('moons', []):  # T128a 공전 달
         b, r, s_, md = MOON[m_['cls']]; BB.append((m_['c'][0], m_['c'][1], b, r, s_, md, 3, 1.0, b*HB + HULL_R))
     SU = lay.get('sun', [])
+    assert not any(s_.get('hyper') for s_ in SU) or (CO and all(s_.get('strong') for s_ in SU if s_.get('hyper'))), 'sim44: 조석 거성은 strong + 붕괴 블랙홀'
+    SUbb = []
     for s_ in SU:
+        SUbb.append(len(BB))
         b, r, s, md = SUN
         if s_.get('strong'):  # T136b 청색 거성(무효면 태양 세기·영향권, 몸체 112)
             b = GIANT[0]
             if _act(s_, ability_on): r, s, md = GIANT[1], GIANT[2], GIANT[3]
         BB.append((s_['p'][0], s_['p'][1], b, r, s, md, 10, MULT[s_.get('item')], b*HB + HULL_R))
-    SUf = _arr([(s_['p'][0], s_['p'][1]) for s_ in SU], 2)
+    SUf = _arr([(s_['p'][0], s_['p'][1], 1.0 if (s_.get('hyper') and _act(s_, ability_on)) else 0.0, SUbb[i_],
+                 1.0 if (CO and s_.get('strong')) else 0.0) for i_, s_ in enumerate(SU)], 5)
     crad = np.array([[(corona_r35(s_, f, _act(s_, ability_on)) if s_.get('strong') else corona_r(s_, f)) for f in range(nf)] for s_ in SU],
                     np.float64).reshape(len(SU), nf)
     ST = lay.get('storm', [])

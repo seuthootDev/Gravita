@@ -182,7 +182,7 @@ Stage 150에만 나오는 **강화판보다 한 단계 더 센 판**. **후보 �
 | 초대질량 블랙홀 | 붕괴 블랙홀 ✅ T161a 구현(1절) | 점점 커지며 몸체·영향권·세기가 함께 자라고 닿은 기믹을 삼킴, 시간 초과 = 실패(`COLLAPSE`) | ![space_blackhole_sm](gimmicks/space_blackhole_sm.png) → ![space_blackhole_collapse](gimmicks/space_blackhole_collapse.png) |
 | 불안정 웜홀 | 붕괴 웜홀 ✅ T161c 구현 | 출구 2 → **3곳(A 청록·B 자홍·C 주황) 80f씩 돌아가며**(주기 240, 박자 ×2/3), C는 배치에서 블랙홀 곁, 끝점이 붕괴 지평선에 닿으면 삼켜짐(`collapse_prey`) — 삼킨 입구·열린 칸의 삼킨 출구 = 워프 없음(입구 테두리 회색), 무효 = 원본(출구 A 고정) · `WormholeEndpoint.hyper` · 프리팹 `WormholeEndpoint_Collapse` | ![space_wormhole_unstable](gimmicks/space_wormhole_unstable.png) → ![space_wormhole_collapse](gimmicks/space_wormhole_collapse.png) |
 | 혜성 | 빨려 드는 혜성 ✅ T161e 구현 | 붕괴 블랙홀 중심으로 **휘어 드는 나선**(씬 자리 = 출발점, 주기마다 다시 나옴, `spin` = 감김, 프리팹 기본 1.0), 꼬리 ×1.5(210), 머리가 지평선에 닿으면 그 주기 동안 삼켜짐 → 블랙홀이 클수록 흐름이 짧아짐, 무효 = 꼬리 없음(나선 그대로) · `Comet.hyper` · 프리팹 `Obstacle_CometCollapse` | ![space_comet](gimmicks/space_comet.png) → ![comet_collapse](gimmicks/comet_collapse.png) |
-| 청색 거성 | 조석 거성 🅰 T159 (T161i) | 코로나·영향권이 블랙홀 쪽 물방울(×1.5~2), 블랙홀이 자랄수록 길어짐 | (아직) |
+| 청색 거성 | 조석 거성 ✅ T161i 구현 | 코로나가 붕괴 블랙홀 쪽 **물방울**(원 + 끝점 R × (1.5 + 0.5·min(k, 1))의 볼록 껍질 = 꼬리 ×1.5 → ×2, 블랙홀이 자랄수록 길어짐), 중력 영향권은 원 그대로(단순안), 무효 = 원 코로나(+ 원본 무효 = 태양 수치), 청색 거성은 붕괴 지평선에 닿으면 삼켜짐(몸 112) · `BlueGiant.hyper` · 프리팹 `TidalGiant` | ![space_blue_giant](gimmicks/space_blue_giant.png) → ![blue_giant_collapse](gimmicks/blue_giant_collapse.png) |
 | 가속 반사판 | 초가속 반사판 ✅ T161b 구현 | 튕김 ×1.2 → ×1.4, 판 길이 ×1.25, 검은 판 + 주황 테두리, 붕괴 지평선에 닿으면 삼켜짐(`collapse_prey` 그룹), 무효 = 원본 반사판(×0.9·길이 ×1) · `ReflectorBoost.hyper` · 프리팹 `Reflector_Hyper` | ![space_reflector_boost](gimmicks/space_reflector_boost.png) → ![space_reflector_hyper](gimmicks/space_reflector_hyper.png) |
 | 거대 플레어 마그네타 | 붕괴 마그네타 ✅ T161b 구현 | 거대 링 세 번에 한 번 → **두 번에 한 번**, 퍼지는 속도 10 → 13(×1.3), 예고 90f → 60f(×2/3 — T159 "45 → 30"은 옛 수치 착오), 링·자기력선 주황, 붕괴 지평선에 닿으면 행성째 삼켜져 링·영역 꺼짐, 무효 = 능력 꺼짐(강화판과 같음) · `AbilityPlanet.hyper` · 프리팹 `Planet_MagnetarCollapse` | ![planets_magnetar_flare](gimmicks/planets_magnetar_flare.png) → ![planets_magnetar_collapse](gimmicks/planets_magnetar_collapse.png) |
 
@@ -197,6 +197,8 @@ Stage 150에만 나오는 **강화판보다 한 단계 더 센 판**. **후보 �
 ![T161c 붕괴 웜홀 — 입구·출구 A·B·C(C는 블랙홀 곁)](screenshots/T161c-collapse-wormhole.png)
 ![T161e 빨려 드는 혜성 — 흐름 셋이 블랙홀로 휘어 듦(원본 혜성은 위 1절 그림)](screenshots/T161e-infalling-comet.png)
 ![T161e 블랙홀이 자란 뒤 — 흐름이 짧아짐](screenshots/T161e-infalling-comet-short.png)
+![T161i 조석 거성 — 물방울 코로나가 붕괴 블랙홀 쪽으로(원본 청색 거성은 위 1절·T136b 그림)](screenshots/T161i-tidal-giant.png)
+![T161i 블랙홀이 자란 뒤 — 꼬리가 ×2 쪽으로 길어짐](screenshots/T161i-tidal-giant-long.png)
 ![T161b 둘 다 삼켜진 뒤](screenshots/T161b-hyper-swallowed.png)
 
 강화 없음: 충전 정거장·은하수 길·아군 급유선·구조 캡슐(돕는 기믹이라 강화 = 쉬워짐).
