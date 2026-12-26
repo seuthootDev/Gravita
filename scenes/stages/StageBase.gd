@@ -42,6 +42,8 @@ const COMET_GROUP := "comet"
 const SMBH_GROUP := "smbh"
 ## 붕괴 블랙홀(T161a, CollapseHole.gd): sim_tick 뒤 _apply_collapse가 상태·삼킴, _apply_hazards 끝이 지평선(BLACK_HOLE)·시간 초과(COLLAPSE).
 const COLLAPSE_GROUP := "collapse"
+## T161b: 중력원이 아닌 초강화판(초가속 반사판 등)도 삼킴 — 이 그룹 + collapse_body()가 있으면 _apply_collapse가 Gravity 그룹과 함께 본다.
+const COLLAPSE_PREY_GROUP := "collapse_prey"
 const WHITEOUT_SCRIPT := preload("res://scenes/ui/Whiteout.gd")
 ## 적 포대 그룹(T110a, Turret.gd): 봉인탄 = _apply_shells(프레임 시작 위치), 레이저·몸체 = _apply_hazards.
 const TURRET_GROUP := "turret"
@@ -1349,7 +1351,7 @@ func _apply_collapse() -> void:
 		return
 	for h in holes:
 		h.update_state(frame, finale_active and finale != null and finale.ride, _finale_enter_frame)
-		for g in get_tree().get_nodes_in_group(Gravity.GROUP):
+		for g in get_tree().get_nodes_in_group(Gravity.GROUP) + get_tree().get_nodes_in_group(COLLAPSE_PREY_GROUP):
 			if g == h or not g.has_method("collapse_body") or _swallowed.has(g):
 				continue
 			var gp: Vector2 = g.global_position

@@ -26,8 +26,13 @@ func _ready() -> void:
 		sprite.scale = Vector2(length / SVG_LENGTH, 1.0)
 
 
+## 판정·그림에 쓰는 판 길이(원본 = length, 초가속 반사판 T161b가 덮어씀).
+func eff_length() -> float:
+	return length
+
+
 func endpoints() -> PackedVector2Array:
-	var axis := global_transform.x.normalized() * (length * 0.5)
+	var axis := global_transform.x.normalized() * (eff_length() * 0.5)
 	return PackedVector2Array([global_position - axis, global_position + axis])
 
 
@@ -92,7 +97,7 @@ func _draw() -> void:
 	if _flash <= 0.0:
 		return
 	# 섬광: 판 전체를 밝게 덧칠하고 맞은 점에 반투명 원을 겹친다(필터 없이). 그림(Sprite2D)은 show_behind_parent라 섬광이 위에 그려진다.
-	var half := length * 0.5
+	var half := eff_length() * 0.5
 	draw_line(Vector2(-half, 0), Vector2(half, 0), Color(0.85, 0.97, 1.0, 0.7 * _flash), 6.0, true)
 	for i in 3:
 		draw_circle(_hit_local, (8.0 + 9.0 * i) * (1.3 - 0.5 * _flash), Color(0.8, 0.96, 1.0, 0.6 * _flash / (i + 1)))

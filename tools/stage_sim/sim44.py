@@ -165,6 +165,7 @@ ICE_K = 1 - ICE_DRAG*DT
 R_FIRE = HEAT_RATE*DT; R_SPR = HEAT_RATE*SPRITE_HEAT*DT; R_COOL = -HEAT_COOL*DT
 SPR_FUEL = SPRITE_FUEL*DT
 STRONG_ZONE = 1.3; LAVA_HEAT = 2.0; LN2_DRAG = 2.0; REF_BOOST = 1.2  # T136a = BodyClass 강화판 표
+REF_HYPER = 1.4; REF_HYPER_LEN = 1.25; FLARE_HYPER_EVERY = 2; FLARE_HYPER_STEP = 13.0  # T161b = BodyClass 초강화판(초가속 반사판·붕괴 마그네타)
 COMET_TAIL_LEN = 140.0; COMET_TAIL_HALF = 10.0; SMBH = (24.0, 390.0, 27.0e6, 40.0); DISK_RADIUS = 180.0; DISK_HALF_W = 6.0
 DISK_GAP_DEG = 60.0; DISK_PERIOD = 360; NEBULA_SCALE = 1.6; NEBULA_SPEED = 12.0  # T141a = BodyClass 강화판 C 표
 BLUE_STRONG_HALF_W = 26.0; BLUE_STRONG_REACH = 0.9; BLUE_STRONG_ACCEL = 450.0; SUPER_JET_HALF_W = 32.0; SUPER_JET_REACH = 1.3
@@ -257,6 +258,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
         dn = maxf - 1
         tph = 0 if has_tess else 2; cof = -1; ptk = -1; ptf = -1
         cdead = np.zeros(nBB, np.bool_); swf = -1; ch = 0.0; cr = 0.0; cs = 0.0  # T161a 붕괴
+        rdead = np.zeros(nRF, np.bool_)  # T161b 삼킨 초가속 반사판
         wx0 = wb[0]; wy0 = wb[1]; ww = wb[2]; wh = wb[3]
         for f in range(start, maxf):
             if f == start:
@@ -272,6 +274,10 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                     tq = BBf[j, 6]
                     if (not cdead[j]) and (tq == 2 or tq == 3 or tq == 5) and math.hypot(BBP[j, f, 0]-COLf[0], BBP[j, f, 1]-COLf[1]) - BBf[j, 2] <= ch:
                         cdead[j] = True
+                        if swf < 0: swf = f
+                for j in range(nRF):  # T161b 초가속 반사판(엔진 collapse_prey): 판 가운데 거리 − 반길이 ≤ 지평선
+                    if (not rdead[j]) and RFf[j, 7] == 1.0 and math.hypot(0.5*(RFf[j, 0]+RFf[j, 2])-COLf[0], 0.5*(RFf[j, 1]+RFf[j, 3])-COLf[1]) - RFf[j, 6] <= ch:
+                        rdead[j] = True
                         if swf < 0: swf = f
                 if grav:
                     dx = COLf[0] - x; dy = COLf[1] - y; raw = math.hypot(dx, dy)
@@ -431,6 +437,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                         infin = True; finf = f+1; fine = f
                 nact = not wr
                 for j in range(nRF):
+                    if rdead[j]: continue
                     cx = math.cos(rot); cy = math.sin(rot); ox = x + cx*HULL_OFF; oy = y + cy*HULL_OFF
                     h0x = ox - cx*HULL_HALF; h0y = oy - cy*HULL_HALF; h1x = ox + cx*HULL_HALF; h1y = oy + cy*HULL_HALF
                     q0x = RFf[j, 0]; q0y = RFf[j, 1]; q1x = RFf[j, 2]; q1y = RFf[j, 3]
@@ -502,6 +509,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                         inF = False; inM = False; turn = 0.0; mturn = 0.0; inH = False; dmx = 1.0
                         inS = False
                         for j in range(nAB):
+                            if cdead[int(ABf[j, 14])]: continue  # T161b 삼킨 능력 행성(엔진 그룹에서 빠짐)
                             tp = int(ABf[j, 0]); px = ABf[j, 1]; py = ABf[j, 2]; b = ABf[j, 3]; spin = ABf[j, 4]
                             d = math.hypot(x-px, y-py)
                             if tp == AB_ICE:
@@ -615,15 +623,16 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 px = MGRf[j, 0]; py = MGRf[j, 1]
                 n_ = f + int(MGRf[j, 4]) + SH[e]
                 k = n_ % k_sgr_period; R1 = MGRf[j, 2] + k*k_sgr_step
-                fl = (MGRf[j, 5] == 1.0) and ((n_ // k_sgr_period) % FLARE_EVERY == FLARE_EVERY - 1)
+                ev_ = int(MGRf[j, 7]); stp_ = MGRf[j, 8]; dd_ = cdead[int(MGRf[j, 6])]  # T161b 붕괴 마그네타 간격·속도, 삼킴
+                fl = (MGRf[j, 5] == 1.0) and ((n_ // k_sgr_period) % ev_ == ev_ - 1)
                 s1 = math.hypot(x-px, y-py) - R1
                 hit = abs(s1) <= k_sgr_half_w
                 hit = hit or ((k >= 1) and ((math.hypot(prx-px, pry-py) - (R1 - k_sgr_step))*s1 < 0))
-                cv[ci] = hit and (R1 < MGRf[j, 3]) and not fl; ci += 1
+                cv[ci] = hit and (R1 < MGRf[j, 3]) and not fl and not dd_; ci += 1
                 if MGRf[j, 5] == 1.0:  # T145b 거대 링(엔진 flare_hits)
-                    R2 = MGRf[j, 2] + k*FLARE_STEP; s2 = math.hypot(x-px, y-py) - R2
-                    h2 = (abs(s2) <= FLARE_HALF_W) or ((k >= 1) and ((math.hypot(prx-px, pry-py) - (R2 - FLARE_STEP))*s2 < 0))
-                    cv[ci] = fl and h2 and (R2 < MGRf[j, 3]*FLARE_REACH); ci += 1
+                    R2 = MGRf[j, 2] + k*stp_; s2 = math.hypot(x-px, y-py) - R2
+                    h2 = (abs(s2) <= FLARE_HALF_W) or ((k >= 1) and ((math.hypot(prx-px, pry-py) - (R2 - stp_))*s2 < 0))
+                    cv[ci] = fl and h2 and (R2 < MGRf[j, 3]*FLARE_REACH) and not dd_; ci += 1
             for j in range(nTU):  # T110a 포대 몸체(6) + 레이저 빔(15). T110b 급유선은 몸체 검사 없음. T118a 중력건 = 몸체만
                 if TUf[j, 7] != 3.0:
                     cv[ci] = _seg(x, y, cx, cy, TUf[j, 0], TUf[j, 1]) < TU_BODY*HB + HULL_R; ci += 1
@@ -773,7 +782,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     CO = lay.get('collapse')
     if CO:
         # 엔진도 collapse_body()가 있는 것(행성·위성·블랙홀)만 삼킨다 — 나머지 기믹은 양쪽 다 남음. 능력 행성은 엔진이 능력 영역까지 끄므로 T161b 전엔 막음.
-        assert not any(p.get('ab') for p in lay.get('planets', [])), 'sim44(T161a): 능력 행성 삼킴은 T161b'
+        assert not any(p.get('ab') and p.get('ab') != 'magnetar' for p in lay.get('planets', [])), 'sim44(T161b): 능력 행성 삼킴은 마그네타만(나머지 T161c~)'
     if lag:
         assert not CO, 'sim44: lag 폴백에는 붕괴 블랙홀이 없음'
         assert not any(o.get('strong') for k_ in ('pulsar', 'wind', 'sun') for o in lay.get(k_, [])), 'sim35: lag 폴백(sim22)에는 강화판 B가 없음'
@@ -845,10 +854,13 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     RF = lay.get('refl', []) if refl_on else []
     rows = []
     for r in RF:
-        ux = np.cos(r['ang'])*r['len']/2; uy = np.sin(r['ang'])*r['len']/2
-        bst = bool(r.get('boost')) and r.get('item') != 'ability_off' and ability_on  # T136a: 무효면 원본 반사판
-        rows.append((r['p'][0]-ux, r['p'][1]-uy, r['p'][0]+ux, r['p'][1]+uy, REF_BOOST if bst else REF_DAMP, 1.0 if bst else 0.0))
-    RFf = _arr(rows, 6)
+        bst = bool(r.get('boost') or r.get('hyper')) and r.get('item') != 'ability_off' and ability_on  # T136a: 무효면 원본 반사판
+        hy = bst and bool(r.get('hyper'))  # T161b 초가속: × REF_HYPER, 길이 × REF_HYPER_LEN(무효면 원본)
+        ln = r['len']*(REF_HYPER_LEN if hy else 1.0)
+        ux = np.cos(r['ang'])*ln/2; uy = np.sin(r['ang'])*ln/2
+        rows.append((r['p'][0]-ux, r['p'][1]-uy, r['p'][0]+ux, r['p'][1]+uy, (REF_HYPER if hy else REF_BOOST) if bst else REF_DAMP, 1.0 if bst else 0.0,
+                     ln/2, 1.0 if r.get('hyper') else 0.0))
+    RFf = _arr(rows, 8)
     CH = lay.get('charger', []) if (charger_on and not TS) else []  # INBOX 2026-12-23 23:55: 테서랙트 칸 본 맵 1·방 정거장 = 윤곽만, 급유 없음(본 맵 2는 tess 없이 돌림)
     CHf = _arr([(c[0], c[1]) for c in CH], 2)
     RL = [rail_poly(r['pts']) for r in lay.get('rail', [])] if rail_on else []
@@ -878,9 +890,9 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     tcode = {'ice': AB_ICE, 'fire': AB_FIRE, 'wind': AB_SKIP, 'frb': AB_SKIP, 'blue': AB_SKIP, 'giant': AB_SKIP, 'tgf': AB_SKIP,
              'magnetar': AB_MGR, 'sprite': AB_SPRITE}
     AB = [(p['p'][0], p['p'][1], PLANET[p['cls']][0], p['ab'], p.get('spin', 1), PLANET[p['cls']][1], np.radians(p.get('fan', 90)),
-           STRONG_ZONE if _st(p) else 1.0, (LN2_DRAG if p['ab'] == 'ice' else LAVA_HEAT) if _st(p) else 1.0) + _fx(p) for p in planets
+           STRONG_ZONE if _st(p) else 1.0, (LN2_DRAG if p['ab'] == 'ice' else LAVA_HEAT) if _st(p) else 1.0) + _fx(p) + (i_,) for i_, p in enumerate(planets)
           if p.get('ab') and (p.get('item') != 'ability_off' or (p.get('strong') and p.get('ab') not in ('wind', 'frb', 'blue', 'giant', 'tgf')))] if ability_on else []
-    ABf = _arr([(tcode.get(ab, AB_MAG), px, py, b, spin, gr, fan, zm, sm) + tuple(fx) for (px, py, b, ab, spin, gr, fan, zm, sm, *fx) in AB], 14)
+    ABf = _arr([(tcode.get(ab, AB_MAG), px, py, b, spin, gr, fan, zm, sm) + tuple(fx) for (px, py, b, ab, spin, gr, fan, zm, sm, *fx) in AB], 15)
     GEO = [g for g in lay.get('geo', []) if (g.get('item') != 'ability_off' or g.get('strong'))] if (ability_on and geo_on) else []
     def _half(g):  # T141b 캐링턴: 반주기 ÷ CARRINGTON_DIV(엔진 GeoStorm.half_frames)
         h_ = int(round(g.get('flip', 3.0)*60))
@@ -911,8 +923,9 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
                   np.sin(np.radians(p.get('dir', 0.0))), int(round(p.get('phase', 0.0)*60))) + _jx(p) for p in planets
                  if p.get('ab') in ('blue', 'giant', 'tgf') and (p.get('item') != 'ability_off' or p.get('strong'))] if (ability_on and jet_on) else [], 13)
     MGRf = _arr([(p['p'][0], p['p'][1], PLANET[p['cls']][0], PLANET[p['cls']][1], int(round(p.get('phase', 0.0)*60)),
-                  1.0 if _act(p, ability_on) else 0.0) for p in planets
-                 if p.get('ab') == 'magnetar' and (p.get('item') != 'ability_off' or p.get('strong'))] if ability_on else [], 6)
+                  1.0 if _act(p, ability_on) else 0.0, i_,
+                  FLARE_HYPER_EVERY if p.get('hyper') else FLARE_EVERY, FLARE_HYPER_STEP if p.get('hyper') else FLARE_STEP) for i_, p in enumerate(planets)
+                 if p.get('ab') == 'magnetar' and (p.get('item') != 'ability_off' or p.get('strong'))] if ability_on else [], 9)
     CL = [c for c in lay.get('clouds', []) if (c.get('item') != 'ability_off' or c.get('strong'))] if ability_on else []
     CLf = _arr([(c['p'][0], c['p'][1], c['r']*(NEBULA_SCALE if _act(c, ability_on) else 1.0)) for c in CL], 3)
     CLP = np.zeros((len(CL), nf, 2))

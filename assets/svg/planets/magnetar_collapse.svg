@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- gravita: collapse magnetar (붕괴 마그네타, 거대 플레어 마그네타의 150 초강화판, T161b), 256x256, 원점=중심, 몸체 R=112. magnetar_flare 실루엣을 검은 몸 + 주황 ACC(255,165,80)로: 주황 자기력선·극 빛·흰-주황 핵·주황 테두리. 영역·링·예고는 코드(AbilityPlanet hyper) -->
+  <defs>
+    <radialGradient id="body" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#2A1A12"/>
+      <stop offset="0.6" stop-color="#0E0806"/>
+      <stop offset="1" stop-color="#020101"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#FFE6C8"/>
+      <stop offset="1" stop-color="#FFA550"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(128 128)">
+    <circle r="112" fill="url(#body)"/>
+    <g fill="none" stroke="#FFA550" stroke-linecap="round">
+      <path d="M 0 -34 C 38 -74 38 74 0 34" stroke-width="3.5" opacity="0.95"/>
+      <path d="M 0 -34 C -38 -74 -38 74 0 34" stroke-width="3.5" opacity="0.95"/>
+      <path d="M 0 -34 C 66 -100 66 100 0 34" stroke-width="3" opacity="0.7"/>
+      <path d="M 0 -34 C -66 -100 -66 100 0 34" stroke-width="3" opacity="0.7"/>
+      <path d="M 0 -34 C 92 -120 92 120 0 34" stroke-width="2" opacity="0.45"/>
+      <path d="M 0 -34 C -92 -120 -92 120 0 34" stroke-width="2" opacity="0.45"/>
+    </g>
+    <path d="M -11 -34 L 0 -104 L 11 -34 Z" fill="#FF8A2A" opacity="0.6"/>
+    <path d="M -11 34 L 0 104 L 11 34 Z" fill="#FF8A2A" opacity="0.6"/>
+    <path d="M -5 -34 L 0 -86 L 5 -34 Z" fill="#FFD2A0" opacity="0.9"/>
+    <path d="M -5 34 L 0 86 L 5 34 Z" fill="#FFD2A0" opacity="0.9"/>
+    <circle r="54" fill="#FFA550" opacity="0.12"/>
+    <circle r="44" fill="#FFA550" opacity="0.2"/>
+    <circle r="34" fill="url(#core)"/>
+    <circle r="16" fill="#FFFFFF"/>
+    <circle r="72" fill="none" stroke="#FFA550" stroke-width="6" opacity="0.5"/>
+    <circle r="72" fill="none" stroke="#FF8A2A" stroke-width="12" opacity="0.16"/>
+    <circle r="110" fill="none" stroke="#FFA550" stroke-width="3.5" opacity="0.95"/>
+  </g>
+</svg>

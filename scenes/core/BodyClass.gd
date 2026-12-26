@@ -57,6 +57,9 @@ const REFLECTOR_DAMP := 0.9
 ## 가속 반사판(T136a, 강화판): 튕긴 뒤 속도 × REFLECTOR_BOOST(원본 REFLECTOR_DAMP 대신), 그 뒤 우주선 max_speed로 자름.
 ## 능력 무효면 원본(× REFLECTOR_DAMP). 시뮬 sim34 상단과 같아야 한다.
 const REFLECTOR_BOOST := 1.2
+## 초가속 반사판(T161b, 150 초강화판): ReflectorBoost.hyper — 튕긴 뒤 × REFLECTOR_HYPER, 판 길이 × REFLECTOR_HYPER_LEN. 무효면 원본 반사판.
+const REFLECTOR_HYPER := 1.4
+const REFLECTOR_HYPER_LEN := 1.25
 ## 충전 정거장: 판정 반경(우주선 Reach와 더함), 채우는 양 = 지급량 × 비율(상한 지급량), 한 판 한 번.
 const CHARGER_RADIUS := 20.0
 const CHARGER_RATIO := 0.3
@@ -200,6 +203,10 @@ const FLARE_STEP := 10.0
 const FLARE_HALF_W := 16.0
 const FLARE_REACH := 1.6
 const FLARE_WARN_F := 90
+## 붕괴 마그네타(T161b, 150 초강화판): MAGNETAR + strong + hyper — 거대 링이 2번에 1번, 퍼지는 속도 × 1.3, 예고 × 2/3. 반폭·끝 그대로.
+const FLARE_HYPER_EVERY := 2
+const FLARE_HYPER_STEP := 13.0
+const FLARE_HYPER_WARN_F := 60
 const MAGTAIL_LEN := 260.0
 const MAGTAIL_END := 30.0
 const MAGTAIL_TURN := 1.25

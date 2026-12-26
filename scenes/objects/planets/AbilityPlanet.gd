@@ -91,6 +91,13 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 		strong = value
 		queue_redraw()
 
+## T161b: MAGNETAR + strong + hyper = 붕괴 마그네타(150 초강화판, BodyClass FLARE_HYPER_*). 프리팹 Planet_MagnetarCollapse.
+## 거대 링 = 주황 ACC. 무효 = 강화판과 같이 능력 꺼짐. 붕괴 블랙홀에 닿으면 행성 삼킴(collapse_body)으로 링·영역이 함께 꺼짐.
+@export var hyper := false:
+	set(value):
+		hyper = value
+		queue_redraw()
+
 var ability_on := true:
 	set(value):
 		ability_on = value
@@ -135,6 +142,7 @@ const C_SPRITE_GIANT_BOLT := Color(1.0, 0.68, 0.12)  # 거대 요정: 주황·�
 const C_SGR_S := Color(0.92, 0.08, 0.72)  # 거대 플레어 마그네타: 짙은 자홍
 const C_MAG_S := Color(0.15, 0.95, 0.85)  # 자기꼬리 행성: 청록 자기장선
 const C_MGR_S := Color(1.0, 0.55, 0.92)  # 거대 플레어 마그네타 자기력선: 자홍빛
+const C_SGR_C := Color(0.95, 0.42, 0.1)  # T161b 붕괴 마그네타 SGR 링·거대 링 바깥 겹: 짙은 주황(거대 링 심은 COLLAPSE_ACC)
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -356,12 +364,26 @@ func flare_cycle(f: int) -> bool:
 		return false
 	var n := f + roundi(sgr_phase * 60.0)
 	var c := (n - posmod(n, BodyClass.SGR_PERIOD_F)) / BodyClass.SGR_PERIOD_F
-	return posmod(c, BodyClass.FLARE_EVERY) == BodyClass.FLARE_EVERY - 1
+	var ev := flare_every()
+	return posmod(c, ev) == ev - 1
+
+
+## T161b 붕괴 마그네타(hyper)면 초강화 수치. 거대 링 차례 간격·퍼지는 속도·예고 길이.
+func flare_every() -> int:
+	return BodyClass.FLARE_HYPER_EVERY if hyper else BodyClass.FLARE_EVERY
+
+
+func flare_step() -> float:
+	return BodyClass.FLARE_HYPER_STEP if hyper else BodyClass.FLARE_STEP
+
+
+func flare_warn_f() -> int:
+	return BodyClass.FLARE_HYPER_WARN_F if hyper else BodyClass.FLARE_WARN_F
 
 
 ## 거대 링 반경(나이 k).
 func flare_radius(k: int) -> float:
-	return body_radius + k * BodyClass.FLARE_STEP
+	return body_radius + k * flare_step()
 
 
 ## 거대 링(T145b): sgr_hits와 같은 식에 속도·반폭·끝(영향권 × FLARE_REACH)만 다름. 시뮬 sim39와 같은 식.
@@ -375,7 +397,7 @@ func flare_hits(prev: Vector2, pos: Vector2, f: int) -> bool:
 	var s1 := pos.distance_to(global_position) - r1
 	if absf(s1) <= BodyClass.FLARE_HALF_W:
 		return true
-	return k >= 1 and (prev.distance_to(global_position) - (r1 - BodyClass.FLARE_STEP)) * s1 < 0.0
+	return k >= 1 and (prev.distance_to(global_position) - (r1 - flare_step())) * s1 < 0.0
 
 
 ## 프레임 f의 SGR 링 나이(0 ~ SGR_PERIOD_F − 1).
@@ -633,7 +655,7 @@ func _draw_tgf(zr: float) -> void:
 func _draw_magnetar(zr: float) -> void:
 	var rb := body_radius
 	var s := float(spin)
-	var cm: Color = C_MGR_S if f_strong() else C_MGR
+	var cm: Color = (BodyClass.COLLAPSE_ACC if hyper else C_MGR_S) if f_strong() else C_MGR  # T161b 붕괴 마그네타: 주황
 	var span := zr - rb
 	var specs := []
 	for ring in 3:
@@ -681,7 +703,7 @@ func _draw_magnetar_front(ci: CanvasItem) -> void:
 	var f := roundi(_t * 60.0)
 	var k := sgr_age(f)
 	var rb := body_radius
-	var csg: Color = C_SGR_S if f_strong() else C_SGR
+	var csg: Color = (C_SGR_C if hyper else C_SGR_S) if f_strong() else C_SGR  # T161b 붕괴 마그네타: 짙은 주황
 	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.SGR_WARN_F
 	if k >= warn_k:
 		var u := float(k - warn_k) / BodyClass.SGR_WARN_F  # 0 → 1
@@ -706,17 +728,19 @@ func _draw_magnetar_front(ci: CanvasItem) -> void:
 ## 거대 플레어 마그네타(T145b) 그림: 거대 링 끝 점선, 다음 차례가 거대 링이면 FLARE_WARN_F 프레임 전부터 부푸는 몸체 + 번쩍임,
 ## 거대 링 차례면 흰 굵은 링(반폭 FLARE_HALF_W). 프레임은 sim_time에서(그림만).
 func _draw_flare(f: int, k: int, rb: float, ci: CanvasItem) -> void:
+	var cfl: Color = BodyClass.COLLAPSE_ACC if hyper else C_FLARE  # T161b 붕괴 마그네타: 주황 거대 링
 	var reach := gravity_radius * BodyClass.FLARE_REACH
 	for i in 48:
 		var a0 := i * TAU / 48.0
-		ci.draw_arc(Vector2.ZERO, reach, a0, a0 + TAU / 96.0, 4, Color(C_FLARE, 0.28), 1.5, true)
-	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.FLARE_WARN_F
+		ci.draw_arc(Vector2.ZERO, reach, a0, a0 + TAU / 96.0, 4, Color(cfl, 0.28), 1.5, true)
+	var wf := flare_warn_f()
+	var warn_k := BodyClass.SGR_PERIOD_F - wf
 	if k >= warn_k and flare_cycle(f + BodyClass.SGR_PERIOD_F - k):
-		var u := float(k - warn_k) / BodyClass.FLARE_WARN_F  # 0 → 1
+		var u := float(k - warn_k) / wf  # 0 → 1
 		var blink := 0.5 + 0.5 * sin(u * 30.0)
-		ci.draw_circle(Vector2.ZERO, rb + 6.0 + 18.0 * u, Color(C_SGR_S, 0.1 + 0.25 * u))
-		ci.draw_circle(Vector2.ZERO, rb + 3.0 + 8.0 * u, Color(C_FLARE, (0.15 + 0.4 * u) * (0.6 + 0.4 * blink)))
-		ci.draw_arc(Vector2.ZERO, rb + 6.0 + 18.0 * u, 0.0, TAU, 64, Color(C_FLARE, 0.5 + 0.45 * u), 2.5 + 2.5 * u, true)
+		ci.draw_circle(Vector2.ZERO, rb + 6.0 + 18.0 * u, Color(C_SGR_C if hyper else C_SGR_S, 0.1 + 0.25 * u))
+		ci.draw_circle(Vector2.ZERO, rb + 3.0 + 8.0 * u, Color(cfl, (0.15 + 0.4 * u) * (0.6 + 0.4 * blink)))
+		ci.draw_arc(Vector2.ZERO, rb + 6.0 + 18.0 * u, 0.0, TAU, 64, Color(cfl, 0.5 + 0.45 * u), 2.5 + 2.5 * u, true)
 	if not flare_cycle(f):
 		return
 	var r := flare_radius(k)
@@ -724,11 +748,11 @@ func _draw_flare(f: int, k: int, rb: float, ci: CanvasItem) -> void:
 		return
 	var fade := 1.0 - (r - rb) / (reach - rb)
 	if k < 8:
-		ci.draw_circle(Vector2.ZERO, rb + 20.0, Color(C_FLARE, 0.6 * (1.0 - k / 8.0)))
+		ci.draw_circle(Vector2.ZERO, rb + 20.0, Color(cfl, 0.6 * (1.0 - k / 8.0)))
 	var w := BodyClass.FLARE_HALF_W
-	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR_S, 0.2 + 0.15 * fade), w * 2.0, true)
-	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.35 + 0.35 * fade), w, true)
-	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_FLARE, 0.7 + 0.3 * fade), 4.0, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR_C if hyper else C_SGR_S, 0.2 + 0.15 * fade), w * 2.0, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(cfl, 0.35 + 0.35 * fade), w, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(cfl, 0.7 + 0.3 * fade), 4.0, true)
 
 
 ## 전파 돌풍: 예고(터지기 FRB_WARN_F 프레임 전부터 몸체 둘레 호가 위에서 시계로 한 바퀴 차오르며 밝아짐) +

@@ -380,6 +380,22 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "collapse_timeout", "scene": "T161a_Collapse.tscn", "launch_frame": 340, "expect": "FAIL(COLLAPSE)", "frames": 600, "swf": 362},
 	{"name": "collapse_horizon", "scene": "T161a_Collapse.tscn", "launch_frame": 400, "expect": "FAIL(BLACK_HOLE)", "frames": 503},
 	{"name": "collapse_no_planet", "scene": "T161a_Collapse.tscn", "launch_frame": 0, "remove": "Planet", "expect": "WIN", "frames": 211},
+	# T161b 초가속 반사판·붕괴 마그네타(tools/stage_sim/t161b.py obj, sim44). 반사판 = 튕긴 뒤 × 1.4·길이 × 1.25, 마그네타 = 거대 링 2번에 1번·속도 × 1.3.
+	{"name": "hyper_bounce", "scene": "T161b_Reflector.tscn", "expect": "WIN", "frames": 161},
+	{"name": "hyper_boost_compare", "scene": "T161b_Reflector.tscn", "props": {"Reflector": {"hyper": false}}, "expect": "WIN", "frames": 167},
+	{"name": "hyper_ability_off", "scene": "T161b_Reflector.tscn", "items": {"Reflector": "ability_off"}, "expect": "WIN", "frames": 183},
+	{"name": "hyper_edge", "scene": "T161b_Reflector.tscn", "props": {"Reflector": {"position": Vector2(600, 328)}}, "expect": "WIN", "frames": 161},
+	{"name": "hyper_edge_off", "scene": "T161b_Reflector.tscn", "props": {"Reflector": {"position": Vector2(600, 328)}, "Ship": {"position": Vector2(103, 150)}}, "items": {"Reflector": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 302},
+	{"name": "cmag_l0", "scene": "T145b_Flare.tscn", "props": {"Planet": {"hyper": true}}, "expect": "WIN", "frames": 150},
+	{"name": "cmag_flare", "scene": "T145b_Flare.tscn", "launch_frame": 200, "props": {"Planet": {"hyper": true}}, "expect": "FAIL(FLARE)", "frames": 310},
+	{"name": "cmag_shield", "scene": "T145b_Flare.tscn", "launch_frame": 200, "props": {"Planet": {"hyper": true}}, "items": {"@shield": "shield"}, "expect": "WIN", "frames": 350},
+	{"name": "cmag_ability_off", "scene": "T145b_Flare.tscn", "launch_frame": 200, "props": {"Planet": {"hyper": true}}, "items": {"Planet": "ability_off"}, "expect": "WIN", "frames": 350},
+	# T161b_Swallow: 붕괴 블랙홀(제한 20초)이 붕괴 마그네타를 331f, 초가속 반사판을 그 뒤에 삼킴 — 600 출발 = 반사판 자리를 지나 WIN.
+	{"name": "swallow_flare", "scene": "T161b_Swallow.tscn", "launch_frame": 200, "expect": "FAIL(FLARE)", "frames": 317, "swf": -1},
+	{"name": "swallow_bounce", "scene": "T161b_Swallow.tscn", "launch_frame": 300, "expect": "FAIL(MAP_OUT)", "frames": 571, "swf": 331},
+	{"name": "swallow_pass", "scene": "T161b_Swallow.tscn", "expect": "WIN", "frames": 807, "swf": 331},
+	{"name": "swallow_no_hole", "scene": "T161b_Swallow.tscn", "remove": "CollapseHole", "expect": "FAIL(MAP_OUT)", "frames": 872, "swf": -1},
+	{"name": "swallow_no_refl", "scene": "T161b_Swallow.tscn", "launch_frame": 300, "remove": "Reflector", "expect": "WIN", "frames": 511, "swf": 331},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
