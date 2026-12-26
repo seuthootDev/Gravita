@@ -3,7 +3,7 @@
 #  [층 2] + ● 가속 반사판(방 A 답) -> 출발 L + 밀기 -> 초대질량 원반 틈 -> 블랙홀 B        (다음 바퀴)
 #  [층 3] + ● + ▲ 태양풍 띠(방 B 답) -> 불안정 웜홀 출구 박자 -> 청색 거성 코로나 위 -> TGF 비켜 -> Goal (다음 바퀴)
 # planets = [행성 M(cls 1)], turret = [극저온탄(freeze strong, per 240), 강화 설치탄(deploy wind strong, per 360 = 240 켜짐 + 120 꺼짐)], smbh = [초대질량].
-# 키: HA·HB 블랙홀 · EA(● dict(refl=[..])) · EB(▲ dict(wind=[..])) · L3(층 3에만 더할 dict) · G · fu [층 1, 2, 3] 탱크(초).
+# 키: HA·HB 블랙홀 · EA(● dict(refl=[..])) · EB(▲ dict(wind=[..])) · L3(층 3 요소 dict — 모든 층에 더함) · G · fu [층 1, 2, 3] 탱크(초).
 # python t158d_g.py <seed> <secs> -> t158d_l1_<seed>.json (층 1 통과본)   env: SV0 SM0 SM1 HLO HHI
 import sys, json, time, math, copy, os, numpy as np, t158d_fast as F
 W, H = int(os.environ.get('W149', 1600)), int(os.environ.get('H149', 900)); MF = int(os.environ.get('MF149', 900)); FAIL = {}; PER = F.PER; V_ = np.array; M = F.M
@@ -20,10 +20,10 @@ def full(l, mode=3, elA='ans', elB='ans', off=()):
     for k in ('_i', 'S'): l.pop(k, None)
     def add(el):
         for k, v in (el or {}).items(): l[k] = list(l.get(k, [])) + copy.deepcopy(list(v))
+    add(l3)  # 층 3 요소(웜홀·청색 거성·TGF)와 Goal은 세 층 같은 지도라 모든 층에 있음(셋째 바퀴, 148과 같음)
+    if g: l['G'] = g
     if mode >= 2: add(ea if elA == 'ans' else elA)
-    if mode == 3:
-        add(eb if elB == 'ans' else elB); add(l3)
-        if g: l['G'] = g
+    if mode == 3: add(eb if elB == 'ans' else elB)
     if mode == 1 and ha: l['tess'] = dict(hole=[tuple(ha)], room=None, points=[])
     if mode == 2 and hb: l['tess'] = dict(hole=[tuple(hb)], room=None, points=[])
     for k, i in off: l[k][i] = dict(l[k][i], item='ability_off')
@@ -87,7 +87,7 @@ def st_smbh(r, l):  # 초대질량: 층 1 살아남은 길에서 SM0~SM1 떨어�
     for x in range(240, W - 239, 80):  # 원반(180)이 맵 안에 다 보이게 가장자리 240
         for y in range(240, H - 239, 80):
             d = float(np.nanmin(np.hypot(X - x, Y - y)))
-            if float(os.environ.get('SM0', 400)) <= d <= float(os.environ.get('SM1', 560)) and dist((x, y), l['ship']) > 500 and dist((x, y), l['planets'][0]['p']) > 330: best.append((x, y))
+            if float(os.environ.get('SM0', 400)) <= d <= float(os.environ.get('SM1', 560)) and dist((x, y), l['ship']) > 500 and dist((x, y), l['planets'][0]['p']) > 330 and all(dist((x, y), s_['p']) > float(os.environ.get('SMG', 650)) for s_ in l.get('sun', [])): best.append((x, y))
     if not best: return no('s0')
     for i in r.permutation(len(best))[:6]:
         l['smbh'] = [dict(p=(float(best[i][0]), float(best[i][1])), phase=round(float(r.uniform(0, 180)), 1))]
@@ -95,6 +95,18 @@ def st_smbh(r, l):  # 초대질량: 층 1 살아남은 길에서 SM0~SM1 떨어�
         if sv >= float(os.environ.get('SV0', .3)): return True
         no('s1')
     l['smbh'] = []; return None
+def st_giant(r, l):  # 셋째 바퀴: 청색 거성(영향권 476)은 1600x900에서 층 1·2 길을 늘 건드려 바탕에 넣음(env GIANT=1) — 살아남은 길에서 GR0~GR1, 넣은 뒤 살아남음 >= SV0
+    q = sweep(l, trace=True); X, Y = paths(q); best = []
+    for x in range(160, W - 159, 60):
+        for y in range(160, H - 159, 60):
+            d = float(np.nanmin(np.hypot(X - x, Y - y)))
+            if float(os.environ.get('GR0', 300)) <= d <= float(os.environ.get('GR1', 460)) and dist((x, y), l['ship']) > 450 and dist((x, y), l['planets'][0]['p']) > 350 and min([dist((x, y), t_['p']) for t_ in l['turret']] + [1e9]) > 200: best.append((x, y))
+    if not best: return no('g0')
+    for i in r.permutation(len(best))[:6]:
+        l['sun'] = [dict(p=(float(best[i][0]), float(best[i][1])), strong=True, phase=round(float(r.uniform(0, 4)), 2))]
+        if np.isin(sweep(l)['res'], (0, 4)).mean() >= float(os.environ.get('SV0', .3)): return True
+        no('g1')
+    l.pop('sun', None); return None
 def window(w): return float(np.asarray(w).mean())
 def wd(w): return 0 if HLO <= w <= HHI else min(abs(w - HLO), abs(w - HHI))
 def bands(w):  # 이긴 L 묶음 길이(1f 격자, 고리) — 짧은 것부터
@@ -112,11 +124,12 @@ def st_holeA(r, l):  # 블랙홀 A: 살아남은 길 위 점 -> 고운 창(1f) H
     for _ in range(int(os.environ.get('NHA', 60))):
         i = int(r.choice(ok)); col = X[:, i]; e = int(np.sum(~np.isnan(col))) - 2
         if e < 150: continue
-        f = int(r.integers(120, e)); p = (X[f, i], Y[f, i])
+        f = int(r.integers(int(os.environ.get('HAF0', 120)), e)) if e > int(os.environ.get('HAF0', 120)) else 120; p = (X[f, i], Y[f, i])
         if inb(p, 70) and dist(p, l['ship']) > 350 and dist(p, l['planets'][0]['p']) > M.PLANET[1][0] + 80 and dist(p, l['smbh'][0]['p']) > 300: cand.append(p)
     best = None
     for p in cand:
         l2 = dict(l, HA=rd(p)); w = sweep(l2)['res'] == 17; s = window(w); d = wd(s)
+        if os.environ.get('DBGA'): print('ha w', round(s, 3), flush=True)
         if d > .03: continue
         wf = sweep(l2, Ls=L1)['res'] == 17; s = window(wf); bb = bands(wf); d = wd(s) + (0 if bb and bb[0] >= 6 else .05)
         if best is None or d < best[0]: best = (d, l2, s, bb)
@@ -135,8 +148,10 @@ def gen(seed, secs):
         l = st0(r)
         if not st_planet(r, l): continue
         st['base'] += 1
+        if os.environ.get('GIANT') == '2' and not st_giant(r, l): continue  # 거성 먼저(포대가 휜 길 위에)
         if not st_turrets(r, l): continue
         st['tu'] += 1
+        if os.environ.get('GIANT') == '1' and not st_giant(r, l): continue
         if not st_smbh(r, l): continue
         st['sm'] += 1
         res = st_holeA(r, l)
