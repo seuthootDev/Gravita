@@ -219,6 +219,7 @@ const STAGES: Array[Dictionary] = [
 	{"id": "stage143", "icon": "magnetar", "name": "S143_NAME", "path": "res://scenes/stages/stage143/Stage143.tscn"},
 	{"id": "stage144", "icon": "magnet", "name": "S144_NAME", "path": "res://scenes/stages/stage144/Stage144.tscn"},
 	{"id": "stage145", "icon": "sun", "name": "S145_NAME", "path": "res://scenes/stages/stage145/Stage145.tscn"},
+	{"id": "stage146", "icon": "pulsar", "name": "S146_NAME", "path": "res://scenes/stages/stage146/Stage146.tscn"},
 	{"id": "stage147", "icon": "magnet", "name": "S147_NAME", "path": "res://scenes/stages/stage147/Stage147.tscn"},
 ]
 
