@@ -40,6 +40,9 @@ const SHIELD_BLOCKS := ["PLANET_COLLISION", "MOON_COLLISION", "HAZARD", "PULSAR_
 ## 강화판 C 그룹(T141a): 혜성 꼬리·초대질량 강착원반 고리 = _apply_hazards(적분 뒤, 포대 다음).
 const COMET_GROUP := "comet"
 const SMBH_GROUP := "smbh"
+## 붕괴 블랙홀(T161a, CollapseHole.gd): sim_tick 뒤 _apply_collapse가 상태·삼킴, _apply_hazards 끝이 지평선(BLACK_HOLE)·시간 초과(COLLAPSE).
+const COLLAPSE_GROUP := "collapse"
+const WHITEOUT_SCRIPT := preload("res://scenes/ui/Whiteout.gd")
 ## 적 포대 그룹(T110a, Turret.gd): 봉인탄 = _apply_shells(프레임 시작 위치), 레이저·몸체 = _apply_hazards.
 const TURRET_GROUP := "turret"
 ## 극저온 서리 영역 그룹(T151a, CryoFrost.gd): 맞은 순간 _apply_shells가 만들고 _apply_abilities가 얼음처럼 감속한다.
@@ -178,6 +181,10 @@ var _done_age_mark := 0
 ## 진짜 물리 피날레(ride): 진입 프레임, Goal 도착 여부(테스트용). 도착 = 평소 Goal 판정(Reach Area).
 var _finale_enter_frame := -1
 var finale_arrived := false
+## T161a 붕괴: 삼켜진 노드 → [삼킨 frame, 처음 자리, 처음 scale, 블랙홀 자리]. 첫 삼킴 frame(테스트 OBJ), 흰 번짐 층.
+var _swallowed := {}
+var collapse_swallow_frame := -1
+var _whiteout: CanvasLayer = null
 var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 ## T126a 테서랙트 층. tess_room == null이면 늘 MAIN2 취급(옛 스테이지는 한 줄도 다르게 돌지 않는다).
 enum Tess { MAIN1, ROOM, MAIN2 }
@@ -597,6 +604,7 @@ func _physics_process(_delta: float) -> void:
 	var thrust := launched and input.is_thrusting(frame)
 	for m in get_tree().get_nodes_in_group("sim_mover"):
 		m.sim_tick(sim_time)
+	_apply_collapse()
 	if launched:
 		# T64 은하수 길: 탄 동안은 중력·접촉 오브젝트·능력 영역을 모두 건너뛰고 길을 따라간다(위험물·코로나·맵 밖은 그대로).
 		var was_riding := ship.riding != null
@@ -987,6 +995,13 @@ func _apply_hazards() -> void:
 		if h.disk_hits(_frame_pos, ship.global_position, frame):
 			game_over("DISK")
 			return
+	for h in get_tree().get_nodes_in_group(COLLAPSE_GROUP):  # T161a 지평선(우주선 중심) → 시간 초과(피날레 전)
+		if h.swallows_point(ship.global_position):
+			game_over("BLACK_HOLE")
+			return
+		if not finale_active and frame >= h.limit_frames():
+			game_over("COLLAPSE")
+			return
 
 
 ## 열을 올리는 능력 행성(화염·붉은 요정)이 있는가(열 게이지를 보일지). HUD가 스테이지 _ready 전에 부르므로 그룹이 아니라 자식을 훑는다.
@@ -1198,6 +1213,8 @@ func game_over(reason: String) -> void:
 		return
 	_mark_finale_end(false)
 	_finish()
+	if _whiteout:
+		_whiteout.target = 0.0  # T161a: 실패하면 번짐을 되돌림
 	stage_failed.emit(reason)
 
 
@@ -1206,6 +1223,8 @@ func win() -> void:
 		return
 	_mark_finale_end(true)
 	_finish()
+	if _whiteout:
+		_whiteout.target = 1.0  # T161a: Goal에서 다 하얘짐(TC가 크레딧으로)
 	_record_rescue()
 	var ratio := fuel_ratio()
 	GameState.add_play_seconds(stage_id, _take_stay_seconds(), false)
@@ -1319,3 +1338,47 @@ func _fit_goal_sprite() -> void:
 func _on_goal_area_entered(area: Area2D) -> void:
 	if area == ship.reach:
 		win()
+
+
+## T161a 붕괴 블랙홀(sim_tick 뒤, 출발 전에도): 이 프레임 상태(피날레 진입 다음 프레임부터 진입 기준) →
+## 지평선에 닿은 중력 천체(collapse_body()가 있는 것)를 삼킴: 그 프레임부터 모든 그룹에서 빠지고 Area 꺼짐. 그림은 COLLAPSE_SWALLOW_F 동안 끌려가며 작아짐.
+## 피날레 중 흰 번짐 = Goal 거리. 시뮬 sim44 lay['collapse'](중력 첫 항 · BB 줄 삼킴 · 지평선 5 · 시간 초과 21).
+func _apply_collapse() -> void:
+	var holes := get_tree().get_nodes_in_group(COLLAPSE_GROUP)
+	if holes.is_empty():
+		return
+	for h in holes:
+		h.update_state(frame, finale_active and finale != null and finale.ride, _finale_enter_frame)
+		for g in get_tree().get_nodes_in_group(Gravity.GROUP):
+			if g == h or not g.has_method("collapse_body") or _swallowed.has(g):
+				continue
+			var gp: Vector2 = g.global_position
+			if gp.distance_to(h.global_position) - g.collapse_body() <= h.horizon:
+				_swallow(g, h)
+	for n in _swallowed.keys():
+		var rec: Array = _swallowed[n]
+		var t := clampf(float(frame - int(rec[0])) / BodyClass.COLLAPSE_SWALLOW_F, 0.0, 1.0)
+		n.global_position = (rec[1] as Vector2).lerp(rec[3], t * 0.6)
+		n.scale = (rec[2] as Vector2) * (1.0 - t)
+		n.visible = t < 1.0
+	if _whiteout == null:
+		_whiteout = WHITEOUT_SCRIPT.new()
+		add_child(_whiteout)
+	if finale_active and not finished and goal != null:
+		var h0: Node = holes[0]
+		var gr := 26.0 + BodyClass.SHIP_REACH_RADIUS
+		var d := ship.global_position.distance_to(goal.global_position)
+		_whiteout.target = clampf(1.0 - (d - gr) / maxf(float(h0.whiteout_distance) - gr, 1.0), 0.0, 1.0)
+
+
+func _swallow(g: Node, h: Node) -> void:
+	_swallowed[g] = [frame, g.global_position, g.scale, h.global_position]
+	if collapse_swallow_frame < 0:
+		collapse_swallow_frame = frame
+	for grp in g.get_groups():
+		if not String(grp).begins_with("_"):
+			g.remove_from_group(grp)
+	for a in [g] + g.find_children("*", "Area2D", true, false):
+		if a is Area2D:
+			a.set_deferred("monitoring", false)
+			a.set_deferred("monitorable", false)

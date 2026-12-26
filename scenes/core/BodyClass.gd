@@ -118,6 +118,14 @@ const DISK_RADIUS := 180.0
 const DISK_HALF_W := 6.0
 const DISK_GAP_DEG := 60.0
 const DISK_PERIOD := 360
+## 붕괴 블랙홀(T161a, 150 중심 초강화판 — 초대질량의 초강화판). 나이 u → k = u / 제한 프레임, 지평선·영향권·세기를 k로 선형(아래 시작값 → 끝값).
+## 피날레 전 k ≤ 1, 진입 다음 프레임부터 u = finale_u + (frame − 진입), k ≤ grow_max. 스테이지 export가 바꿈. 시뮬 sim44 상단과 같아야 한다.
+const COLLAPSE := {"body0": 24.0, "body1": 150.0, "radius0": 390.0, "radius1": 1100.0, "strength0": 27_000_000.0, "strength1": 90_000_000.0,
+	"min_dist": 40.0, "limit_seconds": 60.0, "grow_max": 1.6}
+## 삼켜지는 그림 길이(프레임, 그림만 — 물리는 닿은 프레임에 바로 꺼짐).
+const COLLAPSE_SWALLOW_F := 20
+## 붕괴·150 초강화판 테마색(설계 문서 끝 절, 목업 A ACC).
+const COLLAPSE_ACC := Color(1.0, 0.647, 0.314)
 ## 암흑 성운: 숨김 반경 × NEBULA_SCALE, 시작점 ↔ 끝점 왕복 NEBULA_SPEED px/s.
 const NEBULA_SCALE := 1.6
 const NEBULA_SPEED := 12.0

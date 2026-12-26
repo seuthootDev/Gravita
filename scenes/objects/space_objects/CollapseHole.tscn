@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/space_objects/CollapseHole.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/svg/space/blackhole_collapse.svg" id="2"]
+[ext_resource type="Script" uid="uid://c78u8y1pkb87g" path="res://scenes/stages/stage1/GravityViz.gd" id="4_viz"]
+
+[node name="CollapseHole" type="Node2D"]
+script = ExtResource("1")
+
+[node name="GravityViz" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("4_viz")
+radius = 390.0
+dash_color = Color(1, 0.647, 0.314, 0.8)
+dash_len = 14.0
+gap_len = 9.0
+width = 2.5
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("2")

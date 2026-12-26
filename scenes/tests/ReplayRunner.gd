@@ -374,6 +374,12 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "tess2_force_6", "scene": "T157_Tess2.tscn", "force_point": 6, "expect": "FAIL(MAP_OUT)", "frames": 354, "point": 6},
 	{"name": "tess2_force_7", "scene": "T157_Tess2.tscn", "force_point": 7, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 7},
 	{"name": "tess2_force_8", "scene": "T157_Tess2.tscn", "force_point": 8, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 8},
+	# T161a 붕괴 블랙홀(tools/stage_sim/t161a.py obj, sim44). 행성 M이 길 위, 그 아래 붕괴 블랙홀(제한 10초) — 280 출발 = 지나는 동안 행성이 삼켜져 WIN.
+	{"name": "collapse_planet", "scene": "T161a_Collapse.tscn", "launch_frame": 0, "expect": "FAIL(PLANET_COLLISION)", "frames": 89, "swf": -1},
+	{"name": "collapse_swallowed", "scene": "T161a_Collapse.tscn", "expect": "WIN", "frames": 442, "swf": 362},
+	{"name": "collapse_timeout", "scene": "T161a_Collapse.tscn", "launch_frame": 340, "expect": "FAIL(COLLAPSE)", "frames": 600, "swf": 362},
+	{"name": "collapse_horizon", "scene": "T161a_Collapse.tscn", "launch_frame": 400, "expect": "FAIL(BLACK_HOLE)", "frames": 503},
+	{"name": "collapse_no_planet", "scene": "T161a_Collapse.tscn", "launch_frame": 0, "remove": "Planet", "expect": "WIN", "frames": 211},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
@@ -518,7 +524,7 @@ func _ready() -> void:
 		if t.has("star"):  # T85: 별 판정은 피날레 진입 전까지만
 			hid += " star=%s expect_star=%s" % [r1.star, t.star]
 			_objects_ok = _objects_ok and r1.star == t.star and r2.star == t.star
-		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["ringf", "ring"], ["steamf", "steam"], ["seals", "seals"], ["freezes", "freezes"], ["frozen", "frozen"], ["caps", "caps"], ["towf", "towf"], ["gunf", "gunf"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
+		for key in [["jetf", "jet"], ["locked", "locked"], ["mgrf", "mgr"], ["finage", "finage"], ["lensf", "lens"], ["lensfull", "lensfull"], ["ringf", "ring"], ["steamf", "steam"], ["seals", "seals"], ["freezes", "freezes"], ["frozen", "frozen"], ["caps", "caps"], ["towf", "towf"], ["gunf", "gunf"], ["swf", "swf"]]:  # T96c finage = 피날레 끝 나이(시뮬 fin_age)  # T80: 블루 빔 프레임·TGF 잠김 프레임
 			if t.has(key[0]):
 				hid += " %s=%d expect_%s=%d" % [key[0], r1[key[1]], key[0], t[key[0]]]
 				_objects_ok = _objects_ok and r1[key[1]] == t[key[0]] and r2[key[1]] == t[key[0]]
@@ -574,7 +580,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 		for node_path in props:
 			for prop in props[node_path]:
 				stage.get_node(node_path).set(prop, props[node_path][prop])
-	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "ring": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0, "towf": -1, "gunf": 0, "rescued": false, "point": -1, "tess_n": 0, "tess_answer": -1}
+	var result := {"win": false, "reason": "TIMEOUT", "frames": 0, "fuel": 0.0, "star": false, "hidden": 0, "pushes": 0, "jet": 0, "locked": 0, "mgr": 0, "arrived": false, "finage": -1, "lens": 0, "lensfull": 0, "ring": 0, "steam": 0, "seals": 0, "freezes": 0, "frozen": 0, "caps": 0, "towf": -1, "gunf": 0, "rescued": false, "point": -1, "tess_n": 0, "tess_answer": -1, "swf": -1}
 	var done := [false]
 	stage.stage_cleared.connect(func(star: bool, fuel: float) -> void:
 		result.win = true
@@ -608,6 +614,7 @@ func _run(path: String, idle: bool, test := {}, items := {}) -> Dictionary:
 	result.caps = stage.get("capsule_hits")
 	result.towf = stage.get("tow_frame")
 	result.gunf = stage.get("gun_frames")
+	result.swf = stage.get("collapse_swallow_frame")  # T161a 첫 삼킴 frame(시뮬 sw_f)
 	result.rescued = stage.get("rescued")
 	# T126a: 테서랙트 스테이지는 답 포인트를 지나야 WIN으로 센다(force_point 실행은 그 포인트 그대로).
 	if stage.get("tess_room") != null:

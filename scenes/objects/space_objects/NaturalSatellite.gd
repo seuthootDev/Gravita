@@ -47,5 +47,10 @@ func sim_tick(t: float) -> void:
 	global_position = center_node.global_position + Vector2(cos(angle), sin(angle)) * orbit_radius
 
 
+## T161a 붕괴 블랙홀이 삼키는 기준.
+func collapse_body() -> float:
+	return body_radius
+
+
 func get_gravity_accel(world_pos: Vector2) -> Vector2:
 	return Gravity.accel(global_position, world_pos, gravity_strength, gravity_radius, gravity_min_dist)

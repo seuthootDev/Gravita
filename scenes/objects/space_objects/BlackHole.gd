@@ -25,6 +25,11 @@ func _ready() -> void:
 		sp.material = mat
 
 
+## T161a 붕괴 블랙홀이 삼키는 기준(코어 그림 반경).
+func collapse_body() -> float:
+	return BodyClass.BLACK_HOLE["body"]
+
+
 const SWIRL := preload("res://scenes/objects/space_objects/blackhole_swirl.gdshader")
 
 

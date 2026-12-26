@@ -239,6 +239,7 @@ const FAIL_TEXT := {
 	"LASER": "레이저 포대에 맞았습니다",
 	"COMET": "FAIL_COMET",  # T141a: 새 사유는 번역 키(fail_text가 tr)
 	"DISK": "FAIL_DISK",
+	"COLLAPSE": "FAIL_COLLAPSE",  # T161a 붕괴 블랙홀 시간 초과
 	"FLARE": "FAIL_FLARE",  # T145b 거대 플레어 마그네타 거대 링
 }
 

@@ -36,6 +36,11 @@ func _ready() -> void:
 	PlanetLife.apply(get_node_or_null("Sprite") as Sprite2D, absf(sin(global_position.x * 0.013 + global_position.y * 0.029)) * 0.999)
 
 
+## T161a 붕괴 블랙홀이 삼키는 기준(중심 거리 − 이 값 ≤ 지평선).
+func collapse_body() -> float:
+	return body_radius
+
+
 func _apply_class() -> void:
 	var spec := BodyClass.planet(size_class)
 	gravity_strength = spec["strength"]
