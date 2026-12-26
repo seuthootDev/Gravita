@@ -26,6 +26,6 @@
 - **만든 것·바꾼 것:** `BodyClass` `COMET_HYPER_TAIL`·`COMET_HYPER_BODY` · `Comet.hyper`·`hole_path`·`spin`(나선 sim_tick·`tail_len()`·`collapse_update()`·주황 꼬리) · `StageBase._apply_collapse`가 `comet` 그룹 `collapse_update(h)` · 프리팹 `Obstacle_CometCollapse` · SVG `space/comet_collapse.svg` + GIMMICKS PNG · `sim44`(`comet_hyper`, astp 3칸·CTP 6칸) · `t161e.py` · 테스트 씬 `tests/objects/T161e_Comet` · ReplayRunner OBJ 13줄.
 - **엔진 = 시뮬(OBJ 13줄):** 꼬리·틈·무효·삼킴 경계(1036 COMET / 1037 WIN)·안 자람·블랙홀 없음 11줄은 프레임까지 같음. **몸(HAZARD) 두 줄만 엔진이 시뮬보다 1f 이름**(body 222 vs 223, 머리/꼬리 경계 L 10/11 vs 시뮬 11/12) — 시뮬 몸 판정은 우주선을 원(HULL_R)으로 근사(소행성 공통), 위에서 떨어지는 머리가 실제 선체 모양에 먼저 닿음. 로직 차이 아님 → OBJ 기대값은 엔진 값.
 - **sim44 = sim42:** `t161a.py eq 0 6` 71,622 run fails 0.
-- **회귀:** REGRESSION_PENDING
-- **DoD:** 검사 CHECKS_PENDING · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 REG_PENDING
+- **회귀:** 리플레이 1~149 네 구간(`rrseg.sh` 1~60·61~105·106~125·126~149) 모두 all_win·objects_ok true(OBJ 전부 포함). checks PASS.
+- **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 ✓
 - **알려진 한계:** ① 몸 판정 ±1f(시뮬 원 근사, 위). ② 나선은 정해진 길(중력으로 움직이지 않음) — 블랙홀이 커져도 길은 같고 짧아지기만 함. ③ 블랙홀 없는 hyper 혜성은 원본 직선 표류(프리팹 drift_velocity 0이면 멈춤).
