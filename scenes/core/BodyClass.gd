@@ -210,6 +210,9 @@ const TGF_STRONG_LOCK_F := 120
 ##   판정 = 가늘어지는 캡슐(AbilityPlanet.in_zone). 회전 = spin × MAGTAIL_TURN × MAG_TURN.
 const GIANT_SPRITE_HALF_ANGLE := 60.0
 const GIANT_SPRITE_HEAT := 2.0
+## 검은 요정(T161g, 150 초강화판): SPRITE + strong + hyper — 반각은 거대 요정 그대로, 급유 × BLACK_SPRITE_FUEL, 열 = 원본 × BLACK_SPRITE_HEAT(거대 요정 × 2 대신). 시뮬 sim44.
+const BLACK_SPRITE_FUEL := 4.0
+const BLACK_SPRITE_HEAT := 5.0
 const FLARE_EVERY := 3
 const FLARE_STEP := 10.0
 const FLARE_HALF_W := 16.0

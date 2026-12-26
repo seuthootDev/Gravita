@@ -773,6 +773,7 @@ func _apply_abilities() -> void:
 	var drag := 0.0  # T136a: 서리 감속(센 값 하나 — 액체질소 × LN2_DRAG)
 	var hot_rate := 0.0  # T136a: 열 오름(센 값 하나 — 용암 × LAVA_HEAT)
 	var spark_rate := 0.0  # T145b: 요정 열 오름(센 값 하나 — 거대 요정 × GIANT_SPRITE_HEAT)
+	var spark_fuel := 0.0  # T161g: 요정 급유(센 값 하나 — 검은 요정 × BLACK_SPRITE_FUEL, 원본 = SPRITE_FUEL)
 	for p in planets:
 		if p.in_zone(pos):
 			if p.is_ice():
@@ -784,6 +785,7 @@ func _apply_abilities() -> void:
 			elif p.is_sprite():
 				spark = true
 				spark_rate = maxf(spark_rate, p.sprite_heat())
+				spark_fuel = maxf(spark_fuel, p.sprite_fuel())
 			elif p.is_wind():
 				pass  # T74: 바람은 _wind_accel()이 중력과 같은 자리에서 더한다
 			elif p.is_magnetar():
@@ -819,7 +821,7 @@ func _apply_abilities() -> void:
 	# T58 붉은 요정: 연료가 차고(상한 = 탱크) 열이 화염의 SPRITE_HEAT배로 오른다(화염 영역도 안이면 화염 값).
 	if spark:
 		sprite_frames += 1
-		ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + BodyClass.SPRITE_FUEL * DT)
+		ship.fuel_remaining = minf(ship.fuel_max, ship.fuel_remaining + spark_fuel * DT)
 	if _heat_on:
 		var rate := -BodyClass.HEAT_COOL
 		if steam:

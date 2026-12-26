@@ -91,6 +91,7 @@ enum Ability { ICE, FIRE, MAG, SPRITE, WIND, FRB, BLUE, GIANT, TGF, MAGNETAR }
 		strong = value
 		queue_redraw()
 
+## T161g: SPRITE + strong + hyper = 검은 요정(급유 × BLACK_SPRITE_FUEL, 열 × BLACK_SPRITE_HEAT, 검은 번개 + 주황 외곽선). 프리팹 Planet_SpriteBlack.
 ## T161b: MAGNETAR + strong + hyper = 붕괴 마그네타(150 초강화판, BodyClass FLARE_HYPER_*). 프리팹 Planet_MagnetarCollapse.
 ## 거대 링 = 주황 ACC. 무효 = 강화판과 같이 능력 꺼짐. 붕괴 블랙홀에 닿으면 행성 삼킴(collapse_body)으로 링·영역이 함께 꺼짐.
 @export var hyper := false:
@@ -349,8 +350,20 @@ func sprite_half_deg() -> float:
 ## 붉은 요정 열 오름(초당). 거대 요정 = × GIANT_SPRITE_HEAT. 원본은 옛 식(HEAT_RATE × SPRITE_HEAT) 그대로.
 func sprite_heat() -> float:
 	if f_strong():
-		return BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT * BodyClass.GIANT_SPRITE_HEAT
+		return BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT * (BodyClass.BLACK_SPRITE_HEAT if hyper else BodyClass.GIANT_SPRITE_HEAT)
 	return BodyClass.HEAT_RATE * BodyClass.SPRITE_HEAT
+
+
+## 붉은 요정 급유(초/초). T161g 검은 요정(hyper, 능력 켜짐) = × BLACK_SPRITE_FUEL, 나머지는 SPRITE_FUEL 그대로.
+func sprite_fuel() -> float:
+	if hyper and f_strong():
+		return BodyClass.SPRITE_FUEL * BodyClass.BLACK_SPRITE_FUEL
+	return BodyClass.SPRITE_FUEL
+
+
+## T161g 검은 요정이 걸렸나(그림): SPRITE + strong + hyper + 능력 켜짐.
+func black_sprite() -> bool:
+	return hyper and f_strong() and ability == Ability.SPRITE
 
 
 ## 자기장 회전 배율(자기꼬리 = MAGTAIL_TURN, 원본 1).
@@ -1163,7 +1176,8 @@ func _draw_sprite(zr: float) -> void:
 	var half := deg_to_rad(sprite_half_deg())
 	var r0 := fan_inner()
 	var giant := f_strong()  # T145b 거대 요정: 진홍 + 번개 가닥 두 배 + 바깥 테두리 두 겹
-	var cs := C_SPRITE_GIANT if giant else C_SPRITE
+	var black := black_sprite()  # T161g 검은 요정: 검은 부채꼴 면 + 주황 ACC 경계, 번개 = 주황 외곽선 + 검은 심
+	var cs: Color = BodyClass.COLLAPSE_ACC if black else (C_SPRITE_GIANT if giant else C_SPRITE)
 	var nb := BOLTS * 2 if giant else BOLTS
 	# 헤일로: 부채꼴 반대쪽(위)에 반투명 호 두 겹.
 	draw_arc(Vector2.ZERO, body_radius + 10.0, c + PI - 1.1, c + PI + 1.1, 32, Color(cs, 0.22), 6.0, true)
@@ -1174,10 +1188,14 @@ func _draw_sprite(zr: float) -> void:
 		poly.append(Vector2.from_angle(c - half + 2.0 * half * i / 24.0) * zr)
 	for i in 25:
 		poly.append(Vector2.from_angle(c + half - 2.0 * half * i / 24.0) * r0)
+	if black:
+		draw_colored_polygon(poly, Color(0.0, 0.0, 0.0, 0.42))
 	draw_colored_polygon(poly, Color(cs, 0.08))
 	draw_arc(Vector2.ZERO, zr, c - half, c + half, 32, Color(cs, 0.55), 2.0, true)
 	draw_arc(Vector2.ZERO, r0, c - half, c + half, 16, Color(cs, 0.35), 1.5, true)
-	if giant:
+	if black:
+		draw_arc(Vector2.ZERO, zr + 6.0, c - half, c + half, 48, Color(cs, 0.85), 2.5, true)
+	elif giant:
 		draw_arc(Vector2.ZERO, zr + 6.0, c - half, c + half, 48, Color(C_SPRITE_GIANT_BOLT, 0.6), 2.0, true)
 	for e: float in [-1.0, 1.0]:
 		var a: float = c + e * half
@@ -1198,5 +1216,9 @@ func _draw_sprite(zr: float) -> void:
 			var rr := lerpf(body_radius + 4.0, zr * (0.75 + 0.2 * absf(sin(i * 1.3 + tick * 0.3))), float(k) / steps)
 			pts.append(Vector2.from_angle(a) * rr)
 		var alpha := 0.45 + 0.4 * flick
+		if black:
+			draw_polyline(pts, Color(cs, 0.55 + 0.4 * flick), 5.0, true)
+			draw_polyline(pts, Color(0.02, 0.01, 0.0, 0.95), 2.5, true)
+			continue
 		draw_polyline(pts, Color(cs, alpha * 0.45), 4.0, true)
 		draw_polyline(pts, Color(C_SPRITE_GIANT_BOLT if giant else C_SPRITE_HOT, alpha), 1.5, true)

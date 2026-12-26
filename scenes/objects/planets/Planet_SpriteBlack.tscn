@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/planets/AbilityPlanet.gd" id="pg_script"]
+[ext_resource type="Texture2D" path="res://assets/svg/planets/sprite_black.svg" id="tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 46.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2"]
+radius = 260.0
+
+[node name="PlanetSpriteBlack" type="Area2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("pg_script")
+ability = 3
+strong = true
+hyper = true
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.4107, 0.4107)
+texture = ExtResource("tex")
+
+[node name="BodyCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="GravityField" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="GravityShape" type="CollisionShape2D" parent="GravityField"]
+shape = SubResource("CircleShape2D_2")

@@ -437,6 +437,14 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "accband_no_hole", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "remove": "CollapseHole", "expect": "FAIL(MAP_OUT)", "frames": 227, "swf": -1},
 	{"name": "accband_up", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "props": {"CollapseHole": {"position": Vector2(420, -560)}}, "expect": "FAIL(MAP_OUT)", "frames": 237, "swf": -1},
 	{"name": "accband_swallowed", "scene": "T161f_AccretionBand.tscn", "launch_frame": 0, "props": {"CollapseHole": {"position": Vector2(420, -560), "body0": 700.0, "body1": 700.0}}, "expect": "FAIL(BLACK_HOLE)", "frames": 169, "swf": 0},
+	# T161g 검은 요정 = T145b_SpriteGiant 배치 + hyper + 붕괴 블랙홀(맵 밖). 급유 → 거대 요정(187)보다 이른 HEAT, 머묾 24(거대 62), 무효 = 능력 꺼짐, 블랙홀 없음 = 같음, 삼킴 = 부채꼴 없음(t161g.py obj).
+	{"name": "bsprite_refuel", "scene": "T161g_BlackSprite.tscn", "expect": "FAIL(HEAT)", "frames": 149, "swf": -1},
+	{"name": "bsprite_linger", "scene": "T161g_BlackSprite.tscn", "thrust": [],
+		"props": {"Ship": {"position": Vector2(576, 420), "initial_velocity": Vector2(135, 0)}}, "expect": "FAIL(HEAT)", "frames": 24, "swf": -1},
+	{"name": "bsprite_ability_off", "scene": "T161g_BlackSprite.tscn", "items": {"Planet": "ability_off"}, "expect": "FAIL(MAP_OUT)", "frames": 524, "swf": -1},
+	{"name": "bsprite_no_hole", "scene": "T161g_BlackSprite.tscn", "remove": "CollapseHole", "expect": "FAIL(HEAT)", "frames": 149, "swf": -1},
+	{"name": "bsprite_swallowed", "scene": "T161g_BlackSprite.tscn", "thrust": [],
+		"props": {"Ship": {"position": Vector2(576, 420), "initial_velocity": Vector2(135, 0)}, "CollapseHole": {"position": Vector2(576, -400), "body0": 700.0, "body1": 700.0}}, "expect": "FAIL(MAP_OUT)", "frames": 327, "swf": 0},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).

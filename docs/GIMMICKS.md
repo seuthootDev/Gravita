@@ -187,7 +187,7 @@ Stage 150에만 나오는 **강화판보다 한 단계 더 센 판**. **후보 �
 | 거대 플레어 마그네타 | 붕괴 마그네타 ✅ T161b 구현 | 거대 링 세 번에 한 번 → **두 번에 한 번**, 퍼지는 속도 10 → 13(×1.3), 예고 90f → 60f(×2/3 — T159 "45 → 30"은 옛 수치 착오), 링·자기력선 주황, 붕괴 지평선에 닿으면 행성째 삼켜져 링·영역 꺼짐, 무효 = 능력 꺼짐(강화판과 같음) · `AbilityPlanet.hyper` · 프리팹 `Planet_MagnetarCollapse` | ![planets_magnetar_flare](gimmicks/planets_magnetar_flare.png) → ![planets_magnetar_collapse](gimmicks/planets_magnetar_collapse.png) |
 
 | 태양풍 폭풍 | 강착류 띠 ✅ T161f 구현 | 가속 ×2 → **×3**, 띠가 붕괴 블랙홀 쪽으로 **휜 호 띠**(곡률 `bend_r` 360, 호 길이 = 길이, 가속 = 그 자리 접선 → 따라가면 블랙홀 쪽으로 휘어 듦), 블랙홀 없음 = 곧은 띠 ×3, 무효 = 바람 없음(태양풍과 같음), 노드 중심 거리 − 반길이 ≤ 지평선이면 삼켜짐(`collapse_prey`) · 검은 띠 + 주황 테 · `WindBelt.hyper` · 프리팹 `WindBelt_Accretion` | ![space_wind_solar](gimmicks/space_wind_solar.png) → ![accretion_band](gimmicks/accretion_band.png) |
-| 거대 요정 | 검은 요정(Black Sprite) 🅰 사람 2026-12-27 (T161g) | 부채꼴에서 연료를 아주 빠르게 주지만 열이 훨씬 빨리 쌓여 조금만 머물러도 HEAT — 사실상 피할 장애물, 정석 루트는 지나지 않음. 붕괴 웜홀 출구 하나가 이쪽으로 내보내는 실패길(INBOX 01:00·01:30) | 번개 가닥이 검고 가닥마다 주황 테두리, 검은 몸 + 주황 테두리 · (아직) |
+| 거대 요정 | 검은 요정(Black Sprite) ✅ T161g 구현 | 부채꼴(반각 60° 거대 요정 그대로)에서 급유 × **4**(0.25 → 1.0 초/초)·열 = 원본 × **5**(거대 요정 × 2 → 2.4/s, 0에서 HEAT까지 약 25f) — 스치면 연료를 크게 받지만 반 초 머물면 HEAT, 사실상 피할 장애물. 무효 = 능력 꺼짐(거대 요정과 같음), 행성이라 지평선에 몸체가 닿으면 삼켜짐. 붕괴 웜홀 출구 하나가 이쪽으로 내보내는 실패길(T162, INBOX 01:00·01:30) · `AbilityPlanet.hyper`(SPRITE + strong) · 프리팹 `Planet_SpriteBlack` · 이름 키 `TESS_LBL_SPRITE_BLACK` | ![planets_sprite_giant](gimmicks/planets_sprite_giant.png) → ![sprite_black](gimmicks/sprite_black.png) |
 | 플라즈마 허리케인 | (장식) 초강화 테마 허리케인 (T161h) | 동작은 강화판 그대로, 정석 루트에 관여 안 해도 됨(150만 "관여 0 = 장식 금지"·기믹 수 셈 예외, INBOX 00:50 ④) — 주황 나선이 붕괴 강착원반과 헷갈리지 않게 크기·자리·모양을 다르게 | (아직) |
 | 자이언트 제트 | (장식) 초강화 테마 자이언트 제트 (T161h) | 위와 같음(장식 예외, 진짜 물리·위험은 그대로, 정석 루트를 막지 않는 자리) | (아직) |
 
@@ -200,6 +200,7 @@ Stage 150에만 나오는 **강화판보다 한 단계 더 센 판**. **후보 �
 ![T161i 조석 거성 — 물방울 코로나가 붕괴 블랙홀 쪽으로(원본 청색 거성은 위 1절·T136b 그림)](screenshots/T161i-tidal-giant.png)
 ![T161i 블랙홀이 자란 뒤 — 꼬리가 ×2 쪽으로 길어짐](screenshots/T161i-tidal-giant-long.png)
 ![T161f 강착류 띠 — 붕괴 블랙홀 쪽으로 휜 호 띠(오른쪽 = 원본 태양풍 폭풍)](screenshots/T161f-accretion-band.png)
+![T161g 검은 요정 — 검은 번개 + 주황 외곽선, 검은 부채꼴(오른쪽 = 원본 거대 요정)](screenshots/T161g-black-sprite.png)
 ![T161b 둘 다 삼켜진 뒤](screenshots/T161b-hyper-swallowed.png)
 
 강화 없음: 충전 정거장·은하수 길·아군 급유선·구조 캡슐(돕는 기믹이라 강화 = 쉬워짐).

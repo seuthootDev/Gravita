@@ -36,6 +36,8 @@
 # T161f 강착류 띠(엔진 WindBelt hyper): wind 항목 hyper=True(+ bend 기본 360) = 가속 × ACCRETION_WIND, lay['collapse']가 있으면
 #  곡률 중심 C = 로컬 (0, s·bend)(s = 블랙홀이 로컬 y 어느 쪽), q = 로컬 − C, φ = atan2(q.x, −s·q.y): 안 = |q| − bend < 반폭 · |φ|·bend < 반길이,
 #  가속 = 접선(로컬 (cos φ, s·sin φ)). 능력 무효 = 바람 없음. 삼킴: 중심 거리 − 반길이 ≤ 지평선이면 wbdead. WBf 9칸(7 = s·bend, 0 = 곧음, 8 = 삼킴 대상).
+# T161g 검은 요정(엔진 AbilityPlanet SPRITE + strong + hyper): planets 항목 ab 'sprite' strong=True hyper=True = 반각 거대 요정 그대로, 열 × BLACK_SPRITE_HEAT,
+#  급유 × BLACK_SPRITE_FUEL(ABf 16칸, 15 = 프레임당 급유, 0 = 원본 k_spr_fuel, 겹치면 센 값 하나). 능력 무효 = 거대 요정과 같음. 삼킴 = 행성(cdead).
 # T145b sim39 = sim38 + 강화판 F(엔진 AbilityPlanet SPRITE/MAGNETAR/MAG + strong). planets 항목 strong=True:
 #  ab 'sprite' = 거대 요정: 부채꼴 반각 GIANT_SPRITE_HALF, 열 × GIANT_SPRITE_HEAT(겹치면 센 값 하나, 급유 그대로).
 #  ab 'magnetar' = 거대 플레어: SGR 차례 c = (f + 위상 + SH) // SGR_PERIOD가 c % FLARE_EVERY == FLARE_EVERY − 1이면 작은 링 대신
@@ -183,7 +185,7 @@ COMET_TAIL_LEN = 140.0; COMET_TAIL_HALF = 10.0; COMET_HYPER_TAIL = 1.5; COMET_BO
 DISK_GAP_DEG = 60.0; DISK_PERIOD = 360; NEBULA_SCALE = 1.6; NEBULA_SPEED = 12.0  # T141a = BodyClass 강화판 C 표
 BLUE_STRONG_HALF_W = 26.0; BLUE_STRONG_REACH = 0.9; BLUE_STRONG_ACCEL = 450.0; SUPER_JET_HALF_W = 32.0; SUPER_JET_REACH = 1.3
 TGF_STRONG_MARGIN = 135.0; TGF_STRONG_LOCK = 120  # T145a = BodyClass 강화판 E 표
-GIANT_SPRITE_HALF = np.radians(60.0); GIANT_SPRITE_HEAT = 2.0; FLARE_EVERY = 3; FLARE_STEP = 10.0; FLARE_HALF_W = 16.0; FLARE_REACH = 1.6
+GIANT_SPRITE_HALF = np.radians(60.0); GIANT_SPRITE_HEAT = 2.0; BLACK_SPRITE_FUEL = 4.0; BLACK_SPRITE_HEAT = 5.0; FLARE_EVERY = 3; FLARE_STEP = 10.0; FLARE_HALF_W = 16.0; FLARE_REACH = 1.6
 MAGTAIL_LEN = 260.0; MAGTAIL_END = 30.0; MAGTAIL_TURN = 1.25  # T145b = BodyClass 강화판 F 표
 FRB_REPEAT = 3; FRB_REPEAT_GAP = 30; CARRINGTON_DIV = 2.0; CARRINGTON_TURN = 1.5; HURR_SCALE = 1.3; HURR_RING = 2.2; HURR_MULT = 2.0  # T141b = BodyClass 강화판 D 표
 MS_DIV = 2.0; SOLAR_WIND = 2.0; GIANT_SCALE = 1.4; GIANT_FLARE = 1.5; GIANT = (112.0, 476.0, 17.5e6, 60)  # T136b = BodyClass 강화판 B 표
@@ -582,7 +584,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 if not tj:
                     act2 = ride < 0
                     mv = ride < 0
-                    stm = False; smx = 1.0
+                    stm = False; smx = 1.0; sfm = 0.0
                     if nAB > 0 or nG > 0 or nH > 0 or has_cryo:
                         inF = False; inM = False; turn = 0.0; mturn = 0.0; inH = False; dmx = 1.0
                         inS = False
@@ -607,6 +609,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                                 if (d >= b + k_sprite_margin) and (d < ABf[j, 5]) and (da <= shf_):
                                     inS = True
                                     if ABf[j, 10] > smx: smx = ABf[j, 10]
+                                    if ABf[j, 15] > sfm: sfm = ABf[j, 15]  # T161g 검은 요정 급유(프레임당)
                             else:
                                 inT = d < b + k_mag_margin
                                 if (not inT) and ABf[j, 11] == 1.0:  # T145b 자기꼬리 물방울(엔진 in_tail)
@@ -653,7 +656,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                             if vx*vx+vy*vy > 1: rot = math.atan2(vy, vx)
                         inSm = inS and mv; inS = inS and act2
                         if inS: spf += 1
-                        if inSm: fuel = min(fuel0, fuel + k_spr_fuel)
+                        if inSm: fuel = min(fuel0, fuel + (k_spr_fuel if sfm == 0.0 else sfm))
                     if has_fire:
                         inH2 = False; hmx = 1.0
                         for j in range(nAB):
@@ -889,7 +892,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     CO = lay.get('collapse')
     if CO:
         # 엔진도 collapse_body()가 있는 것(행성·위성·블랙홀)만 삼킨다 — 나머지 기믹은 양쪽 다 남음. 능력 행성은 엔진이 능력 영역까지 끄므로 T161b 전엔 막음.
-        assert not any(p.get('ab') and p.get('ab') != 'magnetar' for p in lay.get('planets', [])), 'sim44(T161b): 능력 행성 삼킴은 마그네타만(나머지 T161c~)'
+        assert not any(p.get('ab') and p.get('ab') not in ('magnetar', 'sprite') for p in lay.get('planets', [])), 'sim44(T161g): 능력 행성 삼킴은 마그네타·요정만'
     if lag:
         assert not CO, 'sim44: lag 폴백에는 붕괴 블랙홀이 없음'
         assert not any(o.get('strong') for k_ in ('pulsar', 'wind', 'sun') for o in lay.get(k_, [])), 'sim35: lag 폴백(sim22)에는 강화판 B가 없음'
@@ -993,7 +996,7 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
         if not (_act(p, ability_on) and p['ab'] in ('sprite', 'magnetar') or (_act(p, ability_on) and p['ab'] not in tcode)):
             return (0.0, 1.0, 0.0, 0.0, 0.0)
         if p['ab'] == 'sprite':
-            return (GIANT_SPRITE_HALF, GIANT_SPRITE_HEAT, 0.0, 0.0, 0.0)
+            return (GIANT_SPRITE_HALF, BLACK_SPRITE_HEAT if p.get('hyper') else GIANT_SPRITE_HEAT, 0.0, 0.0, 0.0)
         if p['ab'] == 'magnetar':
             return (0.0, 1.0, 0.0, 0.0, 0.0)
         a_ = np.radians(p.get('tail', 0.0))
@@ -1001,9 +1004,9 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     tcode = {'ice': AB_ICE, 'fire': AB_FIRE, 'wind': AB_SKIP, 'frb': AB_SKIP, 'blue': AB_SKIP, 'giant': AB_SKIP, 'tgf': AB_SKIP,
              'magnetar': AB_MGR, 'sprite': AB_SPRITE}
     AB = [(p['p'][0], p['p'][1], PLANET[p['cls']][0], p['ab'], p.get('spin', 1), PLANET[p['cls']][1], np.radians(p.get('fan', 90)),
-           STRONG_ZONE if _st(p) else 1.0, (LN2_DRAG if p['ab'] == 'ice' else LAVA_HEAT) if _st(p) else 1.0) + _fx(p) + (i_,) for i_, p in enumerate(planets)
+           STRONG_ZONE if _st(p) else 1.0, (LN2_DRAG if p['ab'] == 'ice' else LAVA_HEAT) if _st(p) else 1.0) + _fx(p) + (i_, (SPRITE_FUEL*BLACK_SPRITE_FUEL)*DT if (p['ab'] == 'sprite' and p.get('hyper') and _act(p, ability_on)) else 0.0) for i_, p in enumerate(planets)
           if p.get('ab') and (p.get('item') != 'ability_off' or (p.get('strong') and p.get('ab') not in ('wind', 'frb', 'blue', 'giant', 'tgf')))] if ability_on else []
-    ABf = _arr([(tcode.get(ab, AB_MAG), px, py, b, spin, gr, fan, zm, sm) + tuple(fx) for (px, py, b, ab, spin, gr, fan, zm, sm, *fx) in AB], 15)
+    ABf = _arr([(tcode.get(ab, AB_MAG), px, py, b, spin, gr, fan, zm, sm) + tuple(fx) for (px, py, b, ab, spin, gr, fan, zm, sm, *fx) in AB], 16)  # T161g 15 = 검은 요정 급유
     GEO = [g for g in lay.get('geo', []) if (g.get('item') != 'ability_off' or g.get('strong'))] if (ability_on and geo_on) else []
     def _half(g):  # T141b 캐링턴: 반주기 ÷ CARRINGTON_DIV(엔진 GeoStorm.half_frames)
         h_ = int(round(g.get('flip', 3.0)*60))
