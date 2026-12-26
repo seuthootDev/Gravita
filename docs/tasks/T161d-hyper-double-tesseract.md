@@ -27,6 +27,6 @@
 - **만든 것·바꾼 것:** `TesseractRoom.hyper`·`pull_seconds` + ACC 그림 · `TesseractPoint.hyper` 그림 · `OrangeHole.make_hyper`·`start_pull`·`is_pulled`·`pull_update`·`collapse_body`·꼬리 그림 · `StageBase`(`_setup_tesseract` hyper 칠, `_start_mid` 끌림 시작, `_apply_collapse` 맨 앞 `pull_update`, `_orangeify`·`_orange_fields` hyper) · `BodyClass.TESS_HYPER_PULL_S` · SVG `space/blackhole_tess_collapse.svg` + GIMMICKS PNG · `sim44.py` `tess['pull']` · `t161d.py` · 테스트 씬 `tests/objects/T161d_HyperTess` · ReplayRunner OBJ 4줄 · 글꼴 다시 자름(테스트 씬 제목).
 - **엔진 = 시뮬(OBJ 4줄, 처음 한 번에 같음):** `htess_answer` WIN 300(본 맵 2 idle이 끌린 문에 232에 닿음 → 방 B 밀기 [233,323] = b2) · `htess_late` 본 맵 2 출발 460 → 문 452에 삼킴 → MAP_OUT 1153 · `htess_miss` 밀기 [0,100](고정 문이면 155에 닿음) → MAP_OUT 204 · `htess_no_hole` 블랙홀 뺌 = 문 그대로(T157 답 265) WIN 300.
 - **sim44 pull 없음 = 그대로:** `t161a.py eq 0 6` 71,622 run fails 0.
-- **회귀:** REGRESSION
+- **회귀:** 헤드리스 ReplayRunner 1~60(+objects)·61~105·106~125·126~149 모두 DONE all_win·objects_ok·wrong_fails true(옛 테서랙트 칸 81~90·129·134·139·142·144·146~149 포함), checks PASS, 편집기 실행 게임 로그 에러 0(편집기 로그 에러는 옛 `_tmp/t157_mid.gd`뿐).
 - **DoD:** 검사 ✓ · 실행 ✓ · 스크린샷 ✓ · 리플레이 ✓(테스트 씬 OBJ) · 회귀 ✓
 - **알려진 한계(T162):** ① 끌림은 층 2 frame 기준이고 붕괴 블랙홀은 층마다 frame 0으로 작아짐(T161a ②) — 150에서 층마다 이어 자라게 하면 문 삼킴 때도 다시 잼. ② 시뮬은 출발 전 삼킴을 출발 frame으로 셈(`swf`만 다름, T161a ③ — late 줄 엔진 452 / 시뮬 460). ③ 문 B 삼킴 뒤 본 맵 3 흐린 문은 없음(삼킨 자리 그림 꺼짐). ④ 방 A 문(층 1)은 끌리지 않음(설계 시작안 그대로 — 원하면 T162에서 문 A도).
