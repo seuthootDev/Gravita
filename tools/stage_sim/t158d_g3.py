@@ -5,7 +5,7 @@
 #  (닿는 때 = 출구 A/B, 출발 L이 고름) -> 출구 A -> 청색 거성 곁 -> 강화 TGF 곁 -> Goal = 온전한 다발만 가는 칸(● 없이·▲ 없이·웜홀 없이·출구 B·방치가 안 감).
 # python t158d_g3.py <in.json> <idx> <seed> <secs> -> t158d_l3_<seed>.json   env: DBG AM3
 import sys, json, time, copy, os, math, numpy as np, t158d_g as g
-V_ = np.array; FAIL = g.FAIL; LW = np.arange(0, g.PER, 4); no = g.no; dist = g.dist; inb = g.inb; rd = g.rd
+NMS = []; V_ = np.array; FAIL = g.FAIL; LW = np.arange(0, g.PER, 4); no = g.no; dist = g.dist; inb = g.inb; rd = g.rd
 def mask_win12(l, dl=1):  # 층 1·2 이긴 길이 가는 칸(번짐 1) — 입구·출구·거성·TGF·Goal을 여기 두지 않음
     w1 = np.nonzero(g.sweep(l, Ls=g.L1)['res'] == 17)[0]; q1 = g.go(l, [w1, 0, 0], 1, trace=True); X1, Y1 = g.paths(q1)
     G = g.grid2(l, sL=8, sA=8, sN=4); idx = np.argwhere(G); idx = idx[np.random.default_rng(0).permutation(len(idx))[:400]]
@@ -96,21 +96,36 @@ def st3(r, l, Mk, Mk0):
         # Goal: 온전한 다발만 가는 칸
         qp = g.go(l5, X, 3, 1100, trace=True); Xp, Yp = g.paths(qp); _, kB = runs_near(Xp, Yp, ExB, 26); okB = kB > 10**5
         okA, _ = runs_near(Xp, Yp, ExA, 26); okA &= okB  # Goal 칸 = 출구 A로 나온 길만 가는 칸(웜홀 없이 0이 되게)
-        BT = float(os.environ.get('BT', .002)); Dp = g.dens(Xp[:, okA], Yp[:, okA]).mean(0); Bad = g.dens(Xp[:, ~okA], Yp[:, ~okA]).any(0)
-        for kw in (dict(elA=None), dict(elB=None)): Bad |= g.dens(*g.paths(g.go(l5, X, 3, 1100, trace=True, **kw))).mean(0) > BT
-        Bad |= g.dens(*g.paths(g.go(nowo(l5), X, 3, 1100, trace=True))).mean(0) > BT
+        BT = float(os.environ.get('BT', .002)); Dp = g.dens(Xp[:, okA], Yp[:, okA]).mean(0); Dp0 = Dp.copy(); Bad = g.dens(Xp[:, ~okA], Yp[:, ~okA]).any(0)
+        Dn = g.dens(*g.paths(g.go(l5, X, 3, 1100, trace=True, elA=None))).mean(0)  # ● 없는 다발 밀도
+        Dnb = g.dens(*g.paths(g.go(l5, X, 3, 1100, trace=True, elB=None))).mean(0); Dnw = g.dens(*g.paths(g.go(nowo(l5), X, 3, 1100, trace=True))).mean(0)
+        if os.environ.get('GRAT'): Dp = Dp/(g.dil(Dn + Dnb + Dnw, int(os.environ.get('GDL', 0))) + float(os.environ.get('GRAT')))  # 넷째 바퀴: ●·▲·웜홀 없는 다발이 덜 가는 칸 먼저(비율 점수)
+        else: Bad |= Dn > BT
+        Bad |= (Dnb > BT) | (Dnw > BT)
         Bad |= g.dens(*g.paths(g.go(l5, [LW, 0, 0], 3, 1100, trace=True))).any(0)  # 거름 BT 넘는 칸만 — '● 없이·▲ 없이 0'은 격자로 끝에 다시 잼
         cs = [(Dp[a, b], ((a + .5)*40, (b + .5)*40)) for a in range(Dp.shape[0]) for b in range(Dp.shape[1])
-              if Dp[a, b] > .002 and not Bad[a, b] and not Mk[a, b] and inb(((a + .5)*40, (b + .5)*40), 70)]
+              if Dp0[a, b] > .002 and not Bad[a, b] and not Mk[a, b] and inb(((a + .5)*40, (b + .5)*40), 70)]
         cs = [z for z in cs if min(dist(z[1], ExA), dist(z[1], ExB), dist(z[1], Ein)) > 140 and dist(z[1], sp) > 200 and dist(z[1], tp) > 120 and dist(z[1], sm) > 300]
         if DBG: print('goal cells', len(cs), flush=True)
         if not cs: no('3g0'); continue
         cs.sort(key=lambda z: -z[0]); best = None
-        for _, G in cs[:8]:
+        for _, G in cs[:int(os.environ.get('NG', 8))]:
             l6 = dict(copy.deepcopy(l5), G=rd(G)); Gw = grid3(l6, Am); w = float(Gw.any(axis=(1, 2)).mean())
             if g.wd(w) <= .03:
                 n_a = int(grid3(l6, Am, elA=None).sum()); n_b = int(grid3(l6, Am, elB=None).sum()); n_w = int(grid3(nowo(l6), Am).sum())
                 if DBG: print('w3', round(w, 3), 'noA', n_a, 'noB', n_b, 'noW', n_w, flush=True)
+                if os.environ.get('NM') and n_a + n_b + n_w <= 60:  # 넷째 바퀴: 거의 선 후보 저장(뒤에 손으로 다듬기)
+                    NMS.append(dict(copy.deepcopy(l6), _nm=[round(w, 3), n_a, n_b, n_w, Am])); json.dump(NMS, open(os.path.join(g.DIR, os.environ['NM']), 'w'), indent=0)
+                if (n_a or n_b or n_w) and n_a + n_b + n_w <= int(os.environ.get('NUD', 0)):  # 넷째 바퀴: 거의 선 후보는 Goal을 10px 걸음으로 흔듦
+                    bb = None
+                    for dx in range(-30, 31, 10):
+                        for dy in range(-30, 31, 10):
+                            l7 = dict(copy.deepcopy(l5), G=rd((G[0] + dx, G[1] + dy))); w7 = float(grid3(l7, Am).any(axis=(1, 2)).mean())
+                            if g.wd(w7) > .03: continue
+                            m7 = int(grid3(l7, Am, elA=None).sum()) + int(grid3(l7, Am, elB=None).sum()) + int(grid3(nowo(l7), Am).sum())
+                            if m7 == 0 and (bb is None or g.wd(w7) < bb[0]): bb = (g.wd(w7), l7, w7)
+                    if DBG: print('nudge', None if bb is None else (round(bb[2], 3), bb[1]['G']), flush=True)
+                    if bb: l6, w, n_a, n_b, n_w = bb[1], bb[2], 0, 0, 0
                 if n_a or n_b or n_w: no('3g9'); continue
             if DBG: print('w3', round(w, 3), G, flush=True)
             d = g.wd(w)
