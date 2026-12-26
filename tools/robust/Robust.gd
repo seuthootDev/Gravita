@@ -165,6 +165,9 @@ func _try(ctx: Dictionary, lsol: Dictionary) -> Dictionary:
 		test.thrust = _flat(lsol)
 		test.launch_frame = lsol.L
 	max_frames = 7200 if _base_frames == 0 else _base_frames + 400
+	# T156d: 테서랙트는 MAIN1·방 동안 stage.frame이 이어 세어짐(MAIN2에서 0) — 본 맵 1 비행이 길면(144: 코어 735f) 기본 MAIN2 frames + 400으로는 MAIN2 전에 TIMEOUT
+	if _base_frames > 0 and not ctx.tess.is_empty():
+		max_frames = maxi(max_frames, 1800)
 	_burned = {}
 	_prev_sum = 0
 	var r := await _run(ctx.path, false, test)
