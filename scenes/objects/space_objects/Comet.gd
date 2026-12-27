@@ -94,7 +94,7 @@ func collapse_update(h: Node) -> void:
 	_dead = hyper_reach <= h.horizon
 	if _dead:
 		global_position = h.global_position
-	visible = not _dead
+	visible = not _dead and not (h.has_method("shown_body") and hyper_reach <= h.shown_body())  # INBOX 12-28 02:40: 커진 몸 안이면 숨김(그림만, 판정은 지평선)
 
 
 func tail_len() -> float:

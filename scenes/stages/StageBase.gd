@@ -199,6 +199,10 @@ const PULL_REACH := 1.25  # 블랙홀 중력 반경 × 이 값이 천체에 닿�
 const PULL_SHIP_CLEAR := 60.0  # 우주선 ↔ 천체 영향 범위 여유
 const PULL_LINE_CLEAR := 160.0  # 우주선 ↔ 천체→블랙홀 직선 여유(떨어지는 길이 우주선을 덮지 않게)
 const PULL_TOUCH := 140.0  # 우주선이 이 거리 안에 들면 그 피날레 요소에 "닿음"
+## INBOX 2026-12-28 02:40 피날레 끝 몸체 급격히 커짐(그림만): 커지기 시작한 frame(-1 = 아직), 우주선·Goal과 남길 여유.
+var _surge_start := -1
+const SURGE_SHIP_GAP := 120.0  # 보이는 그림(원반 포함) 끝 ↔ 우주선 중심
+const SURGE_GOAL_GAP := 60.0  # 보이는 그림 끝 ↔ Goal 중심
 var _whiteout: CanvasLayer = null
 var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 ## T126a 테서랙트 층. tess_room == null이면 늘 MAIN2 취급(옛 스테이지는 한 줄도 다르게 돌지 않는다).
@@ -1248,6 +1252,10 @@ func game_over(reason: String) -> void:
 	_finish()
 	if _whiteout:
 		_whiteout.target = 0.0  # T161a: 실패하면 번짐을 되돌림
+	for h in get_tree().get_nodes_in_group(COLLAPSE_GROUP):  # INBOX 12-28 02:40: 실패하면 몸체도 원래 크기
+		if h.has_method("set_surge"):
+			h.set_surge(0.0)
+	_surge_start = -1
 	stage_failed.emit(reason)
 
 
@@ -1397,6 +1405,7 @@ func _apply_collapse() -> void:
 				c.collapse_update(h)
 	if collapse_pull_on and finale_active and finale != null and finale.ride and not finished:
 		_collapse_pull(holes[0])
+	_collapse_surge(holes[0])
 	for n in _swallowed.keys():
 		var rec: Array = _swallowed[n]
 		var t := clampf(float(frame - int(rec[0])) / BodyClass.COLLAPSE_SWALLOW_F, 0.0, 1.0)
@@ -1520,9 +1529,49 @@ func _collapse_pull(h: Node) -> void:
 		else:
 			n.rotation = float(pr[6]) + 0.004 * t * t / maxf(dur, 1.0)
 		var body: float = n.collapse_body() if n.has_method("collapse_body") else 20.0
-		if n.global_position.distance_to(hp) - body <= float(h.horizon) or e2 >= 1.0:
+		if n.global_position.distance_to(hp) - body <= float(h.shown_body()) or e2 >= 1.0:  # 02:40: 커진 몸에 닿아도 삼킴 그림
 			_swallowed[n] = [frame, n.global_position, pr[2], hp, pr[3], pr[4], p0, pr[6]]
 			_pulled.erase(n)
+
+
+## INBOX 2026-12-28 02:40 피날레 끝 몸체 급격히 커짐(그림만, 150 설계 줄): 피날레 경과 ≥ surge_after_seconds부터 surge_seconds 동안
+## 1 − (1 − t)³으로 지평선 → 상한. 상한 = 우주선·Goal 쪽 그림 끝이 여유 밖 · 아직 물리에 남은 끌림 후보를 덮지 않음. 줄지 않음.
+## 피날레 밖(층 바뀜·준비)이면 0, Goal 뒤(finished)는 그대로 둠(흰 번짐 → 크레딧), 실패는 game_over가 0으로.
+func _collapse_surge(h: Node) -> void:
+	if not h.has_method("set_surge"):
+		return
+	var riding: bool = finale_active and finale != null and finale.ride
+	if finished:
+		return
+	var after: float = h.surge_after_seconds
+	if not riding or after <= 0.0:
+		if h.surge != 0.0:
+			h.set_surge(0.0)
+		_surge_start = -1
+		return
+	var age := frame - _finale_enter_frame
+	if age < roundi(after * 60.0):
+		return
+	if _surge_start < 0:
+		_surge_start = frame
+	var hp: Vector2 = h.global_position
+	var cap := INF
+	var sp := ship.global_position
+	cap = minf(cap, (sp.distance_to(hp) - SURGE_SHIP_GAP) / h.extent_factor(sp - hp))
+	if goal != null:
+		var gp := goal.global_position
+		cap = minf(cap, (gp.distance_to(hp) - SURGE_GOAL_GAP) / h.extent_factor(gp - hp))
+	for c in _pull_cands:
+		var n: Node2D = c[0]
+		if not is_instance_valid(n) or _pulled.has(n) or _swallowed.has(n):
+			continue
+		var body: float = n.collapse_body() if n.has_method("collapse_body") else 20.0
+		cap = minf(cap, n.global_position.distance_to(hp) - body)
+	var t := clampf(float(frame - _surge_start) / maxf(float(h.surge_seconds) * 60.0, 1.0), 0.0, 1.0)
+	var s := 1.0 - pow(1.0 - t, 3.0)
+	var hz: float = h.horizon
+	var target := hz + (maxf(cap, hz) - hz) * s
+	h.set_surge(minf(maxf(target, float(h.surge)), maxf(cap, hz)))
 
 
 ## 끌림 후보: 지금 보이는 천체(삼킬 수 있는 몸체 · 조석 거성 · 허리케인 · 지나온 문). 혜성(스스로 빨려 듦)·Goal·붕괴 블랙홀은 뺌.
