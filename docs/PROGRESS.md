@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T162b Stage 150 층 1·방 A 생성(설계 [`docs/stages/stage150.md`](stages/stage150.md), T162a 위 — HANDOFF) · 그 뒤 T162c~e → TC → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30)
+**다음 태스크:** T162c Stage 150 층 2 + 방 B(끌리는 문 B, 설계 [`docs/stages/stage150.md`](stages/stage150.md), 입력 `tools/stage_sim/t162b_L1.json` — HANDOFF) · 그 뒤 T162d~e → TC → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -312,7 +312,7 @@
 - [x] T161d. 초강화 이중 테서랙트 🔍 (`TesseractRoom.hyper`·`pull_seconds`: 검은 문(기운 정사각 두 겹, SVG `blackhole_tess_collapse`) + ACC 방·포인트, 요소는 자체 칠 + 주황 베일 · 문 B가 층 2 frame 0부터 붕괴 블랙홀로 끌림 s = min(f/8초, 1)² → 지평선에 닿으면 삼킴(`collapse_body` 끌리는 동안만) · sim44 `tess['pull']`, eq fails 0 · OBJ 4줄 엔진 = 시뮬 — [문서](tasks/T161d-hyper-double-tesseract.md)) — 2026-12-27
 - [ ] T162. Stage 150 — 붕괴하는 우주 (설계 `docs/superpowers/specs/2026-12-25-stage150-collapse-design.md`) — T162a~e로 나눔([문서](stages/stage150.md))
 - [x] T162a. 150 설계 + 층마다 이어 자라는 붕괴 블랙홀 (`CollapseHole.layer_age_seconds` 본 맵 1·2·3 시작 나이 · `_reset_layer`가 앞 층 삼킨 것 되돌림(문 빼고) · sim44 `collapse['age0']` · OBJ `lage_*` 4줄 엔진 = 시뮬 · OBJ 334줄 objects_ok · 리플레이 146~149 true) — 2026-12-27
-- [ ] T162b. 150 층 1 + 방 A 생성 (출발 박자·스윙바이 → 문 A, 방 A ● 초가속 반사판)
+- [x] T162b. 150 층 1 + 방 A 생성 (`t162b_g.py` seed 6 → `t162b_L1.json`: 출발이 붕괴 영향권 가장자리 밖이라 L ≥ 291은 모두 지평선 = 기다리면 늦음 · 혜성 둘(4·6초) 틈 · 행성 M 스윙바이 → 문 A · 고운 창 17.5%·띠 36/90f·혜성 관여 0.39/0.55 · 방 A `t158b_room_491`[2] 이긴 L 126개 모두 포인트 0 · 층 1은 x < 1100, 오른쪽은 층 3 몫) — 2026-12-27
 - [ ] T162c. 150 층 2 + 방 B (끌리는 문 B 따라잡기, 방 B ▲ 강착류 띠)
 - [ ] T162d. 150 층 3 + 피날레 + 씬·리플레이·robust (붕괴 웜홀 A/B/C·조석 거성·마그네타 → 가장 긴 피날레 → 느려지며 Goal·흰 번짐, ③-21 한 줄)
 - [ ] T162e. 150 마감 (그림 리뷰·스크린샷·보상 146~150 지름길·difficulty 행·문서)
@@ -326,17 +326,15 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-27 서른넷째): T162a.** T162(Stage 150)를 T162a~e로 나눔(PROGRESS 체크리스트·`docs/stages/stage150.md` 설계 절). T162a = 설계 + 층마다 이어 자라는 붕괴 블랙홀.
-- **엔진:** `CollapseHole.layer_age_seconds`(본 맵 1·2·3 시작 나이, 초) · `age0`·`set_layer`·`timed_out` · `StageBase._unswallow_layer`(`_reset_layer` 안: 나이 바꾸고 앞 층에서 삼킨 것 되돌림, 주황 블랙홀 문은 숨긴 채) · `_swallow` 기록에 그룹·Area 상태.
-- **시뮬:** sim44 `lay['collapse']['age0']`(초, COLf[12]) — 층마다 run에 그 층 나이. 없으면 옛 그대로. 수정 뒤 첫 호출은 numba 다시 컴파일(약 6분 — 배경으로).
-- **시험:** `tools/stage_sim/t162a.py obj` = OBJ `lage_zero`·`lage_late2`·`lage_timeout`·`lage_restore`(엔진 = 시뮬, late2 swf 437은 출발 전 삼킴 한계). 되돌림 없으면 restore가 층 2 MAP_OUT(시뮬로 확인).
-- **프레임 규약 주의:** t157/t110a `ef`는 코드 5·21을 모름 → 지평선·COLLAPSE는 fr − 1(t162a.py `ef`).
-- **결과:** OBJ 334줄 objects_ok true · 리플레이 146~149 true · checks 결과는 마감 커밋 메시지.
-- **다음 = T162b 층 1 + 방 A.** 설계 시작안: 맵 2800×1000, 붕괴 블랙홀 왼쪽 끝·Goal 오른쪽 끝, 나이 [0, 18, 36]초·limit 60초(생성이 고침), 149 틀(`t158d_*`, `sim43` 층 도우미 → sim44 `sys.modules`) 위에. 혜성 나선 출발 박자 · 장식 둘 자리.
-- **아직 정할 것(T162b~d):** 흰 번짐 실측·`finale_u` = 해법 진입 나이 · T161b 리뷰 ④ · 붕괴 웜홀 C = 검은 요정 실패길 · 혜성 흐름 2~3개 출발점 화면 밖 · 끌리는 문 꼬리 길게(T161d 리뷰) · 허리케인 삼킴(BACKLOG).
+- **이번(2026-12-27 서른다섯째): T162b.** Stage 150 층 1 + 방 A. 생성기 `tools/stage_sim/t162b_g.py`(sim44 직접, L마다 run 하나 ≈ 12ms — 붕괴·혜성은 shift를 모름), 확인·저장 `t162b_l1.py save` → **`t162b_L1.json`**(l1 배치·roomA·pointsA·방 행성·fuel1 0.3·sol1 [179, 132, 5]·core_f 349).
+- **핵심 발견:** 층 1은 밀기가 없어 이긴 길이 모두 같음 → 창 = 살아남은 몫. 출발을 붕괴 영향권 가장자리 밖(중심에서 420~540)에 두자 늦은 L은 자란 영향권에 끌려 지평선(L ≥ 291 전부) — 이 "시계"가 창을 만들고 혜성이 앞쪽을 자름. 층 2·3도 같은 수법이 먹힐 것(나이 18·36초면 영향권 518·646).
+- **배치:** 붕괴 (250, 544) · 출발 (596, 836) · 행성 M (939, 654) · 문 A (1083, 799) · 혜성 둘 지도 밖 아래 오른쪽에서. 층 1은 x < 1100, **오른쪽 1700~2800은 층 3·피날레 몫으로 비움**(149에서 층 3 요소가 층 1을 깬 일 — 층 3 요소를 넣으면 층 1 창을 다시 잴 것: `t162b_g.py chk`).
+- **방 A** = `t158b_room_491`[2](F=14), 포인트 0 = ● 초가속 반사판(답), 1·2 = 틀린 둘(강착류 띠·붕괴 웜홀, T162c가 층 2 빈자리에서 고름 — 149 `t158d_dbl.py` EA 방식).
+- **다음 = T162c 층 2 + 방 B:** `lay['tess']['pull']` = 8초(T161d)로 문 B가 frame 0부터 붕괴로 끌림, 층 2 age0 18초 · ●(hyper 반사판) 자리 + 밀기 판 → 끌리는 문 B를 따라잡기 · ● 없이 0 · 방치 0 · 방 B 틀(491 [1] 또는 [4]) · 149 `t158d_g.py` `st_l2`·`grid2` 틀을 sim44 per-L 루프로(L 격자는 거칠게 — 밀기 격자 × L이 커짐, 5분 넘으면 나눠 돌림).
+- **아직 정할 것(T162c~d):** 흰 번짐 실측·`finale_u` · T161b 리뷰 ④ · 붕괴 웜홀 C = 검은 요정 실패길 · 끌리는 문 꼬리 · 허리케인 삼킴(BACKLOG) · 장식 둘 자리.
 - **보상:** T162e가 146·148·149·150 지름길로 `stage145` 줄 다시 맞춤(FlowRunner 표도).
 - **작업 트리:** 사람 세션 파일이 섞일 수 있음 — 커밋은 경로 지정. INBOX·sim44.py·StageBase.gd·ReplayRunner.gd 등은 CRLF(파이썬 `newline=''`).
-- **도구:** 리플레이 한 칸 `timeout 298 bash _tmp/rrseg.sh 146 146` · OBJ만 `bash _tmp/rrobj.sh <접두>`(from=0 to=0) · 전부 OBJ `_tmp/rrobj_all.sh` · checks = 배경 `bash loop/checks.sh > log`.
+- **도구:** 리플레이 한 칸 `timeout 298 bash _tmp/rrseg.sh 146 146` · OBJ만 `bash _tmp/rrobj.sh <접두>` · checks = 배경 `bash loop/checks.sh > log` · 생성기는 `timeout 290`이 Windows에서 안 끊길 때가 있음 → secs를 200 이하로.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - [T159] **(사람이 구성을 고침 INBOX 2026-12-27 00:50·01:00 — 강착류 띠·검은 요정 넣음, 5연사 포대·은하수 길 뺌, 장식 둘; 나머지 추천은 그대로 진행)** Stage 150 초강화판 고르기(기다리지 않고 추천으로 T161 진행 중, INBOX 2026-12-25 12:00) — 후보 전부·판정 = 아이디어 문서 9절 표 · **추천(🅰): 초강화 이중 테서랙트(확정) + 붕괴 웜홀(출구 3곳)·빨려 드는 혜성(블랙홀로 휘는 나선)·조석 거성(블랙홀 쪽 물방울 코로나)·초가속 반사판(×1.4)·붕괴 마그네타(거대 링 2번에 1번)** · 대안 = 붕괴 렌즈·강착류 띠·5연사 포대 · 뺌 = 허리케인(강착원반과 헷갈림)·용암(이미 검은 지각+주황)·암흑 성운(검은 바탕에 안 보임) 등 · 이유: 박자·움직임·범위·속력이 고르게 갈리고 셋이 블랙홀 쪽으로 끌리는 모양이라 "무너짐"이 그림에서 읽힘 — `docs/superpowers/specs/2026-12-25-stage141-150-ideas.md` 9절
