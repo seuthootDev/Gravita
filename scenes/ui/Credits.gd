@@ -3,7 +3,7 @@ extends Node2D
 ## TC 엔딩 크레딧(docs/tasks/TC-credits.md, PLAN TC 절): 150 Goal 흰 번짐 → (흰 화면이 걷히며 줌인) → 시 스크롤 →
 ## 크레딧 카드 (가) → 카메라가 물러나며 지구 → "And now, / home." → 우주선이 지구로 → 흰 빛 → 메뉴.
 ## 모든 움직임은 자체 프레임 시계 _f(_physics_process, 빨리 감기면 한 물리 프레임에 FAST_STEP) — 실제 시간을 쓰지 않는다.
-## TCb가 회상 비행 기믹을 world 뒤 레이어(_parade)에 놓는다(장 시작 줄 = CHAPTER_FIRST, 장 글이 가운데를 지나는 프레임 = chapter_center_frame).
+## 회상 비행(TCb) = world 안 우주선 뒤 _parade(CreditParade.gd, 기믹 표·지나가는 프레임 기준점은 거기). 장 글이 가운데를 지나는 프레임 = chapter_center_frame.
 
 const SHIP_TEX := preload("res://assets/svg/ship/ship.svg")
 const FLAME_TEX := preload("res://assets/svg/ship/flame.svg")
@@ -41,6 +41,7 @@ const APPROACH_F := 420        # 카메라가 멈춘 뒤 우주선이 지구에 
 const WHITE_OUT_F := 90        # 마지막 흰 빛
 const EARTH_SCREEN_X := 0.72
 const EARTH_SCALE := 0.8
+const PARADE_TINT := Color(0.72, 0.72, 0.8, 1.0)  # 회상 기믹은 살짝 어둡게(글·우주선이 앞)
 
 var ship_texture: Texture2D = SHIP_TEX  # TS(우주선 스킨)가 여기에 고른 스킨을 넣는다
 var speed_mult := 1                     # 테스트(FlowRunner)가 크게 줘서 빨리 감음
@@ -55,7 +56,7 @@ var _arrive_f := -1
 var _done := false
 
 var _world: Node2D
-var _parade: Node2D             # TCb: 회상 비행 기믹(우주선 뒤)
+var _parade: CreditParade      # TCb: 회상 비행 기믹(우주선 뒤, CreditParade.gd)
 var _ship: Node2D
 var _ship_sprite: Sprite2D
 var _flame: Sprite2D
@@ -88,9 +89,11 @@ func _ready() -> void:
 
 	_world = Node2D.new()
 	add_child(_world)
-	_parade = Node2D.new()
+	_parade = CreditParade.new()
 	_parade.name = "Parade"
+	_parade.modulate = PARADE_TINT
 	_world.add_child(_parade)
+	_parade.build(_view().x, SHIP_SPEED, SHIP_SCREEN_X, ZOOM_FLY)
 	_earth = Sprite2D.new()
 	_earth.texture = EARTH_TEX
 	_earth.scale = Vector2.ONE * EARTH_SCALE
@@ -283,6 +286,7 @@ func _apply() -> void:
 	_flame.scale = Vector2(0.6 * (1.0 + 0.10 * sin(_f * 0.9)), 0.6 * (1.0 + 0.06 * sin(_f * 1.7)))
 	_cam.zoom = Vector2.ONE * z
 	_cam.position = Vector2(cam_x, 0.0)
+	_parade.tick(_f, cam_x)
 	_earth.visible = _end_f >= 0
 	_earth.position = Vector2(_earth_x, 0.0)
 	_earth.rotation = 0.0 if _end_f < 0 else 0.0004 * (_f - _end_f)

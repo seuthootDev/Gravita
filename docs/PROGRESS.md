@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** TCb 회상 비행 → TCc 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30). (TCa 크레딧 뼈대 2026-12-28)
+**다음 태스크:** TCc 카드 (나)·메뉴 크레딧/라이선스 화면·TC 마감 → 끝에 `loop/STOP`(INBOX 2026-12-25 12:30). (TCb 회상 비행 2026-12-28)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -321,7 +321,7 @@
 - [x] INBOX 2026-12-27 150 구성 등록 (00:50 외계 문명 없음·강착류 띠·은하수 길 뺌·장식 둘 · 01:00~01:30 검은 요정(최종 이름): T161f·g·h 칸 · PLAN T161·T162 줄 · GIMMICKS 3절 · 아이디어 문서 9절 · RULES 한 줄, 문서만) — 2026-12-27
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴) — TCa·b·c로 나눔([문서](tasks/TC-credits.md)) → TCc 끝 `loop/STOP`
 - [x] TCa. 크레딧 뼈대 🔍 (150 WIN 흰 번짐 → `ui/Credits`: 흰 걷힘 + 줌인 1 → 2.4 · 추진 불꽃 · 시 `CREDITS_LINE_01..29` 13언어 스크롤(시 열 0.62·우주선 0.26) · 카드 (가) 12초 · 지구로 물러남 · "And now, / home." · 흰 빛 → 메뉴 · Space 4배·Esc 건너뛰기(`credits_seen`) · 옛 Ending 지움 · 크레딧 곡 자리 · earth.svg · FlowRunner 150 → 크레딧 → 메뉴 ok — [문서](tasks/TC-credits.md)) — 2026-12-28
-- [ ] TCb. 회상 비행 🔍 (1~150 기믹 처음 나온 순서, 실제 씬·제 동작, 우주선 뒤 레이어 `_parade`, 장 글 ↔ 기믹 구간 맞춤)
+- [x] TCb. 회상 비행 🔍 (`ui/CreditParade.gd` 표 74줄 = 실제 프리팹 처음 나온 순서·제 동작·우주선 뒤 0.35배 어둡게, 기준점 260·750·1050·2900·3650·5700·7050으로 장 글 ↔ 기믹 구간, 초강화판은 카드 동안 — [문서](tasks/TC-credits.md)) — 2026-12-28
 - [ ] TCc. 카드 (나)·메뉴 크레딧/라이선스 화면·스크린샷 넷·TC 마감 🔍 → `loop/STOP` + INBOX 12-25 세 줄 처리됨
 - [x] INBOX 2026-12-26 세 줄 등록 (00:00 141·143·144·145·146 답 · 00:30 150 초강화판 그림 통일 · 00:45 초강화판 동작 한 단계 더: PLAN·RULES 세 줄·GIMMICKS 150 예외·아이디어 문서 1024×576 → 1600×900, 문서만) — 2026-12-26
 - [x] INBOX 2026-12-25 12:30 일정 등록 (149 STOP → TC 마감 STOP, PLAN 141~149 표에 T159~T162·TC) — 2026-12-25
@@ -331,12 +331,11 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-28 마흔여덟째): TCa 크레딧 뼈대, DONE.** TC를 TCa·b·c로 나눔 — [문서](tasks/TC-credits.md) · ![](screenshots/TCa-credits.png)
-- **만든 것:** `scenes/ui/Credits.gd`(Node2D, 자체 프레임 시계 `_f`, 모든 시점 상수는 머리에) · `GameState.goto_credits`(Ending 지움) · HUD 마지막 칸 = 패널 없이 0.8초 뒤 크레딧(현재 씬일 때만) · `CREDITS_*` 36키 13언어 · earth.svg · `Audio.MUSIC["credits"]`.
-- **다음 = TCb 회상 비행 🔍:** 기믹을 `Credits._parade`(world 안, 우주선 뒤)에 실제 프리팹으로, 처음 나온 순서(PLAN TC 괄호 목록 · GIMMICKS 1·3절), 이름표 없음, 조금 작게·살짝 어둡게. 우주선은 y=0 직선 +X 1.5px/f — 기믹은 위아래 띠(y ±150~260 세계, 줌 2.4라 화면 ±360~620 → 줌을 고려해 화면 안에 들도록 배치 거리 정함). 장 첫 줄이 가운데 오는 프레임 980·2036·3306·4257·5100(`chapter_center_frame`)에 1장 화염·얼음·블랙홀·웜홀 / 2장 폭풍·포대·구조·급유(초안 메모와 PLAN 다름 — PLAN TC 글 흐름 줄 우선) / 3장 테서랙트 / 4장 강화판 / 5장 이중·초강화판, 카드 동안 강화판·후반. 기믹 스크립트는 StageBase `sim_time` 의존 — 부모가 스테이지가 아니어도 도는지 먼저 확인(필요하면 작은 가짜 시계/`sim_tick` 호출).
-- **TCc:** 카드 (나)(카드 뒤 라이선스 원문 스크롤, 기본은 (가)) · 메뉴 "크레딧/라이선스" 화면(`assets/audio/CREDITS.md`·`docs/RELEASE.md` 빠짐없이) · 스크린샷 넷(줌인 직후·회상 중간·카드 (가)(나)·지구) · 마감 끝 `loop/STOP`(내용 `human 2026-12-25 12:30: stop after Stage 150 + TC (user schedule)`) + INBOX 미처리 세 줄(12-25 10:00·12:00·12:30) 처리됨으로.
-- **도구:** `_tmp/cr_jump.tscn`(Credits를 `jump_to(f)`로 감아 `_tmp/cr_<f>.png` 저장 — editor_screenshot은 늦어서 이걸로) · FlowRunner는 창 모드 `--fixed-fps 60`(콘솔 exe, 약 5분 — Bash 제한 넘으면 배경으로 넘어가도 끝남).
-- **에디터 함정:** strings.csv·글꼴은 아무 파일 `write_text`로 스캔을 일으켜야 `.translation`이 새로 나옴. 연 씬을 MCP로 저장하지 않음. project_run 첫 호출이 5초 시간 초과로 실패할 수 있음 → 다시 부르면 됨.
+- **이번(2026-12-28 마흔아홉째): TCb 회상 비행, DONE.** — [문서](tasks/TC-credits.md) · ![](screenshots/TCb-parade.png)
+- **만든 것:** `scenes/ui/CreditParade.gd`(class_name, 표 `LIST` 한 줄 = 프리팹·기준 프레임 `k`·배율·export·딸림) · `Credits`가 `_parade.build(...)`·`_apply`에서 `tick(_f, cam_x)` · `PARADE_TINT` 0.72. 기믹 스크립트는 안 고침(스테이지 없으면 null로 넘어감).
+- **다음 = TCc 🔍:** 카드 (나)(카드 뒤 라이선스 원문 아래→위 스크롤, 기본은 (가) — `Credits`에 판 고르는 상수 하나) · 메뉴 "크레딧/라이선스" 화면(`assets/audio/CREDITS.md`·`docs/RELEASE.md` 빠짐없이, The Cynic Project는 카드와 같은 형태, 새 글자 키 13언어 → `tools/fonts/subset.py`) · 스크린샷 넷(줌인 직후 f100·회상 중간 f3600·카드 (가)(나)·지구 f7720) · FlowRunner 150 → 크레딧 → 메뉴 다시 · 마감 끝 `loop/STOP`(내용 `human 2026-12-25 12:30: stop after Stage 150 + TC (user schedule)`) + INBOX 미처리 세 줄(12-25 10:00·12:00·12:30) 처리됨으로.
+- **도구:** `_tmp/cr_jump.tscn`(FRAMES 지점마다 `_tmp/cr_<f>.png`, 지금 회상 18지점) — `project_run(custom, autosave=false)` 약 40초. FlowRunner는 창 모드 `--fixed-fps 60`(약 5분).
+- **에디터 함정:** 새 class_name 파일·strings.csv는 아무 파일 `write_text`로 스캔을 일으켜야 잡힘. 연 씬을 MCP로 저장하지 않음. project_run 첫 호출 5초 시간 초과면 다시.
 - **작업 트리:** 커밋은 경로 지정. INBOX·HUD.gd·ASSETS는 CRLF. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
