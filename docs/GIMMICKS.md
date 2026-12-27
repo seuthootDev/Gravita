@@ -193,6 +193,8 @@ Stage 150에만 나오는 **강화판보다 한 단계 더 센 판**. **후보 �
 
 **150 구성 바꿈(사람 결정 2026-12-27 INBOX 00:50):** 외계 문명 기믹(포대·탄·중력건·설치탄·급유선·구조 캡슐)은 150에 넣지 않음(5연사 포대 뺌) · 은하수 길 뺌(피날레는 레일 없이 진짜 물리) · 결과 구성 = 붕괴 블랙홀 · 초강화 이중 테서랙트 · 붕괴 웜홀 · 빨려 드는 혜성 · 조석 거성 · 초가속 반사판 · 붕괴 마그네타 · 강착류 띠 · 검은 요정 + 장식 둘, 대안 = 붕괴 렌즈. 자세히 설계 문서 `docs/superpowers/specs/2026-12-25-stage150-collapse-design.md` 끝 두 절.
 
+**Stage 150 완성(T162e, 2026-12-28):** 위 구성 그대로 한 판에 씀 — 방 이름표는 초강화판 이름(`TESS_LBL_REFLECTOR_HYPER`·`TESS_LBL_ACCRETION`·`TESS_LBL_WORMHOLE_COLLAPSE`). ![T162e Stage 150 — 준비 · 방 A · 피날레 · 흰 번짐](screenshots/T162e-stage150-close.png)
+
 ![T161b 붕괴 마그네타·초가속 반사판 — 붕괴 블랙홀 곁](screenshots/T161b-hyper-before.png)
 ![T161c 붕괴 웜홀 — 입구·출구 A·B·C(C는 블랙홀 곁)](screenshots/T161c-collapse-wormhole.png)
 ![T161e 빨려 드는 혜성 — 흐름 셋이 블랙홀로 휘어 듦(원본 혜성은 위 1절 그림)](screenshots/T161e-infalling-comet.png)

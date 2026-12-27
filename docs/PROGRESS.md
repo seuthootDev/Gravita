@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** T162e 150 마감 → TC → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30). (150 robust 다시·회귀 1~146 2026-12-28 끝남)
+**다음 태스크:** TC 엔딩 크레딧 → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30). (Stage 150 마감 2026-12-28)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -310,12 +310,12 @@
 - [x] T161g. 검은 요정 Black Sprite 🔍 (`AbilityPlanet` SPRITE + strong + `hyper`: 급유 × 4 · 열 = 원본 × 5(머묾 24f에 HEAT, 거대 62f) · 반각 60° 그대로 · 무효 = 능력 꺼짐 · 행성 삼킴 · 검은 부채꼴 + 검은 번개 주황 외곽선 · `TESS_LBL_SPRITE_BLACK` 13언어 · sim44 ABf 16칸, eq fails 0 · OBJ 5줄 엔진 = 시뮬 · 리플레이 1~149 + objects true) — 2026-12-27
 - [x] T161h. 장식 그림 🔍 (`PlasmaHurricane.hyper` = 밝은 흰-주황 눈 + 둥근 열린 나선 팔(주황 외곽선 + 검은 심) — 붕괴 블랙홀의 검은 구멍·기운 원반과 갈림 · `AbilityPlanet` GIANT + strong + `hyper` = 검은 기둥 + 주황 가장자리 + 검은 번개 · 동작 그대로(OBJ hurricane·super 8줄 같음, 리플레이 118~149 true) · 프리팹 `PlasmaHurricane_Collapse`·`Planet_JetCollapse` — [문서](tasks/T161h-decor-art.md)) — 2026-12-27
 - [x] T161d. 초강화 이중 테서랙트 🔍 (`TesseractRoom.hyper`·`pull_seconds`: 검은 문(기운 정사각 두 겹, SVG `blackhole_tess_collapse`) + ACC 방·포인트, 요소는 자체 칠 + 주황 베일 · 문 B가 층 2 frame 0부터 붕괴 블랙홀로 끌림 s = min(f/8초, 1)² → 지평선에 닿으면 삼킴(`collapse_body` 끌리는 동안만) · sim44 `tess['pull']`, eq fails 0 · OBJ 4줄 엔진 = 시뮬 — [문서](tasks/T161d-hyper-double-tesseract.md)) — 2026-12-27
-- [ ] T162. Stage 150 — 붕괴하는 우주 (설계 `docs/superpowers/specs/2026-12-25-stage150-collapse-design.md`) — T162a~e로 나눔([문서](stages/stage150.md))
+- [x] T162. Stage 150 — 붕괴하는 우주 (설계 `docs/superpowers/specs/2026-12-25-stage150-collapse-design.md`) — T162a~e로 나눔([문서](stages/stage150.md))
 - [x] T162a. 150 설계 + 층마다 이어 자라는 붕괴 블랙홀 (`CollapseHole.layer_age_seconds` 본 맵 1·2·3 시작 나이 · `_reset_layer`가 앞 층 삼킨 것 되돌림(문 빼고) · sim44 `collapse['age0']` · OBJ `lage_*` 4줄 엔진 = 시뮬 · OBJ 334줄 objects_ok · 리플레이 146~149 true) — 2026-12-27
 - [x] T162b. 150 층 1 + 방 A 생성 (`t162b_g.py` seed 6 → `t162b_L1.json`: 출발이 붕괴 영향권 가장자리 밖이라 L ≥ 291은 모두 지평선 = 기다리면 늦음 · 혜성 둘(4·6초) 틈 · 행성 M 스윙바이 → 문 A · 고운 창 17.5%·띠 36/90f·혜성 관여 0.39/0.55 · 방 A `t158b_room_491`[2] 이긴 L 126개 모두 포인트 0 · 층 1은 x < 1100, 오른쪽은 층 3 몫) — 2026-12-27
 - [x] T162c. 150 층 2 + 방 B (`t162c_g.py` seed 6 → `t162c_L2.json`: age0 10초·문 B pull 6초 · ● 초가속 반사판이 지평선으로 떨어지는 길을 튕겨 내 끌리는 문 B를 따라잡음 · 고운 창 17.1%(이긴 L 0~125)·방치 0·● 관여 1.02 · 기본 L 45 A 16 N 20 띠 97/43/25f · 방 B `t158b_room_491`[10] 가운데 밀기 81칸 포인트 0 · 방 A 틀린 둘 잠정 자리 · "● 없이 0"은 22:45대로 참고 3.5%) — 2026-12-27
 - [x] T162d. 150 층 3 + 피날레 + 씬·리플레이·robust (붕괴 웜홀 A/B/C·조석 거성·마그네타 → 가장 긴 피날레 → 느려지며 Goal·흰 번짐, ③-21 한 줄) — 첫 바퀴 2026-12-27 PARTIAL: 피날레만(`t162d_fin.py` → `t162d_fin_7.json`[0] ●5+▲4 고리 804f·Goal 속력 101~109·넓은 묶음 91% · 새 export `CollapseHole.finale_rate` 12) · 둘째 바퀴 2026-12-27 PARTIAL: 층 3(`t162d_g3b.py` 판 b → `t162d_L3.json`, 해법 L 51·A 58·N 31 띠 47/34/17f, 창 17.6%, ▲ 없이 0, 층 2 17.2%, **층 1 23.6% — 사람 결정 대기 (A) 추천으로 진행**, `finale_u` 25.5) · 마그네타·씬은 셋째 바퀴 · 넷째 바퀴 2026-12-28: 반대 순서 판정(층 1 문 B 0.34% × 반대 층 2 21.7% ≈ 0.07% vs 정석 2.2% = 지름길 아님, 그대로) · ReplayRunner 150 정식 줄 DONE 전부 true · 회귀 147·148·149 DONE 전부 true — 2026-12-28 (robust GRID `?`·회귀 1~146은 INBOX 01:20 물리 변경 뒤 한 번에)
-- [ ] T162e. 150 마감 (그림 리뷰·스크린샷·보상 146~150 지름길·difficulty 행·문서)
+- [x] T162e. 150 마감 (그림 리뷰 창 모드 해법 재생 — 방 이름표를 초강화판 이름 키 셋 13언어로 · `stage145` 보상 = 무효 2·약화 2 + 강화 1(FlowRunner 같은 표) · 150 지름길 없음(리뷰) · difficulty 150 행 · ③-21 확정 · 리플레이 150 DONE 전부 true — [문서](stages/stage150.md)) — 2026-12-28
 - [x] INBOX 2026-12-28 02:40 150 피날레 끝 몸체 급격히 커짐(그림만: `CollapseHole.surge`·`StageBase._collapse_surge`, 피날레 나이 600부터 지평선 329 → 899 → 우주선 뒤 1097, 궤적 끔/켬 diff 0 — [문서](stages/stage150.md)) — 2026-12-28
 - [x] INBOX 2026-12-27 15:22 이중 테서랙트 방 순서 자유 (엔진만: 층 1부터 두 문 열림·먼저 들어간 방 = 첫 방·포인트는 방 번호 칸 · sim43.main1 두 문 중력 · OBJ `tess2_rev*` · 지름길 검사 146~150 없음(147 거울) — [문서](tasks/INBOX-tess-order-free.md)) — 2026-12-27
 - [x] INBOX 2026-12-27 150 구성 등록 (00:50 외계 문명 없음·강착류 띠·은하수 길 뺌·장식 둘 · 01:00~01:30 검은 요정(최종 이름): T161f·g·h 칸 · PLAN T161·T162 줄 · GIMMICKS 3절 · 아이디어 문서 9절 · RULES 한 줄, 문서만) — 2026-12-27
@@ -328,13 +328,14 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-28 마흔여섯째): 150 robust 다시 + 회귀 1~146, DONE.** [문서](stages/stage150.md) 끝 줄.
-- **robust:** `redo stage150` → `check` 6f 미만 0(띠 전과 같음). GRID 둘은 단위 한도 200초 넘어 `?` 그대로(142~149와 같은 결 — 1015f × 169칸은 5분 규칙 안에 못 잼, 판정은 띠). `table` 바뀐 줄 없음.
-- **회귀:** 새 `tools/replay_chunk.sh FROM TO`(ReplayRunner `obj=zzz` 구간, DONE 줄이 나오면 godot를 끔 — 종료 걸림 피함, 로그 `_tmp/reg_FROM_TO.log`). 1~146을 여섯 구간(각 77~150초, 1~50만 약 290초)으로 DONE 전부 true · 146스테이지 모두 WIN.
-- **다음 = T162e 150 마감:** 그림 리뷰(창 화면 준비·피날레·흰 번짐) · 스크린샷 `docs/screenshots/T162e-*.png` · 보상 146~150 지름길 · `docs/stages/difficulty.md` 150 행 · GIMMICKS·PLAN 체크 · 그 뒤 TC.
-- **도구:** `t162d_scene.py`(씬 생성기) · `_tmp/tr150.tscn`(엔진 궤적) · `_tmp/cam150s.tscn`(커짐 창 화면) · `_tmp/wd150.tscn`(흰 번짐) · ReplayRunner 150만은 `from=150 to=150`(약 5분 — `replay_chunk.sh 150 150`은 285초에서 끊으니 시간 넘으면 직접 배경).
-- **에디터 함정:** 씬과 스크립트를 같이 고치면 loop_sync가 옛 스크립트로 씬을 읽음 → `.gd` reimport 뒤 씬 `touch`, `node_get_properties`로 확인. 연 씬을 MCP로 저장하지 않음.
-- **작업 트리:** 커밋은 경로 지정. INBOX·sim44.py·ReplayRunner.gd·Comet.gd는 CRLF. 파이썬으로 md 고칠 땐 `newline=''`. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경.
+- **이번(2026-12-28 마흔일곱째): T162e Stage 150 마감, DONE.** [문서](stages/stage150.md) 끝 줄 · ![](screenshots/T162e-stage150-close.png)
+- **바꾼 것:** 150 방 이름표 = 새 키 `TESS_LBL_REFLECTOR_HYPER`·`TESS_LBL_ACCRETION`·`TESS_LBL_WORMHOLE_COLLAPSE`(13언어, `tools/fonts/subset.py` 다시, `t162d_scene.py`도) · `GameState.UNIT_REWARDS["stage145"]` = 무효 2·약화 2·강화 1(FlowRunner 표 같이) · difficulty 150 행.
+- **판단:** 150은 아이템 지름길 없음(보상 칸이 뒤에 없고 붕괴 블랙홀은 아이템 대상 아님 — stage150 리뷰 절).
+- **확인:** checks PASS · ReplayRunner `from=150 to=150` DONE 전부 true(WIN f1015 ×2 별) · FlowRunner stage145 보상 줄 PASS· FlowRunner는 **창 모드로** 돌릴 것(`--fixed-fps 60`, 헤드리스는 큰 맵 카메라·Goal 화살표 검사가 FAIL) → 창 모드 `DONE ok=true` · 에디터 실행 게임 로그 에러 0.
+- **다음 = TC 엔딩 크레딧 🔍:** 150 Goal(흰 번짐 0.97) → 크레딧 → 메뉴. PLAN TC 줄·설계 문서 끝 절을 읽고 태스크 문서 `docs/tasks/TC-*.md`부터. **TC 마감 바퀴 끝에 `loop/STOP`**(내용 `human 2026-12-25 12:30: stop after Stage 150 + TC (user schedule)`) + INBOX 미처리 세 줄(12-25 10:00·12:00·12:30)을 처리됨으로.
+- **도구:** `_tmp/rv150.tscn`(창 모드 해법 재생, 150프레임마다·피날레 나이 몇 곳 화면 저장 — 크레딧 이음 확인에 씀) · ReplayRunner 150만은 `from=150 to=150`.
+- **에디터 함정:** strings.csv·글꼴은 `filesystem_manage(reimport)`만으로 안 바뀜 → 아무 파일 `write_text`로 스캔을 일으키면 `.translation`·`.fontdata`가 새로 나옴(시각 확인). 연 씬을 MCP로 저장하지 않음.
+- **작업 트리:** 커밋은 경로 지정. INBOX·sim44.py·ReplayRunner.gd·Comet.gd·GIMMICKS는 CRLF. 파이썬으로 md 고칠 땐 `newline=''`. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - ~~[T162d] **Stage 150 층 1 창 23.6%(15~22% 넘음)** — 층 3 조석 거성 (1044.8,149.2)이 빗나간 층 1 길을 문 A로 되돌림(거성 없으면 17.5%, 띠 6·29·58f는 ≥ 6f). 거성을 옮기면(20자리·박자 8) 층 1은 들어오나 층 3 창이 0~11%로 무너지고, 생성기에 층 1 거름을 넣고 다시 찾은 후보는 ▲ 없이 99·창 25%로 더 나쁨 — (A) **그대로**(추천, 진행함: 층 1 띠·방치·혜성 관여 기준은 그대로, 창만 1.6%p 넘음 — T156c 143 26%와 같은 결) · (B) 셋째 바퀴 마그네타를 문 A 곁에 놓아 층 1을 다시 15~22%로(1바퀴, 되는지 모름 — 한 자리에서 19.4%·띠 2f) · (C) 층 3을 다른 거성 자리로 다시 생성(2바퀴 이상) — `docs/stages/stage150.md` T162d 둘째 바퀴~~ → 닫음: 셋째 바퀴 마그네타 (1250.1,839.1)로 20.8%((B)가 됨)
