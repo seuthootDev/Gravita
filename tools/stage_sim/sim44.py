@@ -6,6 +6,7 @@
 #  아래는 sim42 머리말.
 # T162a 층마다 이어 자람(엔진 CollapseHole.layer_age_seconds): lay['collapse'] 선택 키 age0 = 이 층 시작 나이(초) → 피날레 전 u = age0_f + f,
 #  시간 초과 = age0_f + f ≥ limit_f(COLf[12]). 없으면 0 = 그대로. 층 하나 = run 하나(③-23).
+# T162d 피날레 성장 속도(엔진 CollapseHole.finale_rate): lay['collapse'] 선택 키 rate(기본 1) → 진입 뒤 u = fin_u_f + (f − fine)·rate(COLf[13]). 1이면 그대로.
 # T161d 초강화 이중 테서랙트(엔진 TesseractRoom.hyper + OrangeHole 끌림): lay['tess'] 선택 키 pull = 초(collapse 필요). 층 frame f → s = min(f/pull_f, 1)²,
 #  문 자리 = p0 + (c − p0)·s(BBP 종류 12 줄) · 삼킴 줄에 종류 12(중심 거리 − 몸체 ≤ 지평선) · 코어 판정 = BBP[f] 자리 + 삼킴 마스크. pull 없으면 그대로(TROOM[10] = 0).
 # T151b sim42 = sim41 + 강화판 I(엔진 Turret SHELL/DEPLOY + strong). turret 항목 strong=True:
@@ -330,7 +331,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
             ax = 0.0; ay = 0.0
             if has_col:  # T161a 붕괴 블랙홀: 상태 → 삼킴 → 중력 첫 항
                 if infin:
-                    kk = min((COLf[7] + f - fine)/COLf[6], COLf[8])
+                    kk = min((COLf[7] + (f - fine)*COLf[13])/COLf[6], COLf[8])
                 else:
                     kk = min((f + COLf[12])/COLf[6], 1.0)
                 ch = COLf[2] + (COLf[3]-COLf[2])*kk; cr = COLf[4] + (COLf[5]-COLf[4])*kk; cs = COLf[9] + (COLf[10]-COLf[9])*kk
@@ -1180,10 +1181,10 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
              SPR_FUEL=g['SPRITE_FUEL']*DT)
     K = np.array([g[k] for k in KF], np.float64); KI = np.array([g[k] for k in KN], np.int64)
     I = lambda: np.zeros(n, int)
-    COLf = np.zeros(13)
+    COLf = np.zeros(14)
     if CO:
         c_ = dict(COLLAPSE, **CO); lf = round(c_['limit']*60); fu = round((c_['fin_u'] if c_.get('fin_u', 0) > 0 else c_['limit']*0.9)*60)
-        COLf = np.array([CO['p'][0], CO['p'][1], c_['body0'], c_['body1'], c_['r0'], c_['r1'], lf, fu, c_['kmax'], c_['s0'], c_['s1'], 40.0, round(c_.get('age0', 0.0)*60)], np.float64)
+        COLf = np.array([CO['p'][0], CO['p'][1], c_['body0'], c_['body1'], c_['r0'], c_['r1'], lf, fu, c_['kmax'], c_['s0'], c_['s1'], 40.0, round(c_.get('age0', 0.0)*60), float(c_.get('rate', 1.0))], np.float64)
     sw_f = I() - 1
     BBP = _bbp(BB, lay.get('moons', []), nf)
     if TS and TS.get('pull'):  # T161d 끌리는 문(엔진 OrangeHole.pull_update): s = min(f/pull_f, 1)²

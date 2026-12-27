@@ -20,6 +20,8 @@ const SVG_BODY := 100.0  # blackhole_collapse.svg 몸 반지름
 ## 피날레 진입 프레임에 둘 나이(초, 설계한 진입 때). 0 이하 = limit_seconds × 0.9.
 @export var finale_u_seconds := 0.0
 @export var grow_max: float = BodyClass.COLLAPSE["grow_max"]
+## 피날레 진입 뒤 나이가 실제 시간의 몇 배로 흐르나(T162d, 150 = 블랙홀이 피날레 동안 빠르게 자라 Goal 쪽까지 끌어당김). 1 = 그대로.
+@export var finale_rate := 1.0
 ## 흰 번짐(그림만): 피날레 중 Goal 거리가 이 안이면 번지기 시작해 Goal에서 100%.
 @export var whiteout_distance := 420.0
 ## T162a 층마다 이어 자람: 이중 테서랙트 본 맵 1·2·3(층 0·1·2)의 시작 나이(초). 피날레 전 나이 = 시작 나이 + 층 frame.
@@ -67,7 +69,7 @@ func finale_u() -> int:
 func update_state(frame: int, fin: bool, fe: int) -> void:
 	var lf := maxf(float(limit_frames()), 1.0)
 	if fin:
-		k = minf(float(finale_u() + frame - fe) / lf, grow_max)
+		k = minf((float(finale_u()) + float(frame - fe) * finale_rate) / lf, grow_max)
 	else:
 		k = minf(float(frame + age0) / lf, 1.0)
 	horizon = body0 + (body1 - body0) * k
