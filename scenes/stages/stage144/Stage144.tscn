@@ -35,8 +35,6 @@ world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 397.0
 solution_thrust = PackedInt32Array(208, 237)
 launch_frame = 58
-star_solution_thrust = PackedInt32Array(616, 652)
-star_launch_frame = 475
 tess_solution = {"launch_frame": 174, "thrust": [228, 236, 747, 773]}
 tess_fuel_seconds = 1.28
 tess_answer = 1
@@ -203,7 +201,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1050.0, 250.0)
+position = Vector2(781.0, 313.2)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

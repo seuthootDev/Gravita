@@ -3,7 +3,7 @@
 # python t156d_scene.py [write] [chk]
 import json, math, os, sys, copy, numpy as np, t156d_mv, t156d_g as g
 o, l, S_ = json.load(open('t156d_m4.json'))[0]; R = json.load(open('t156d_room.json'))[0]; cf = R['cfg']; wr = json.load(open('t156d_wr.json')); HU = wr['0'][4][1]; SPR = wr['1'][3][1]
-SOL = [58, 150, 29]; STAR = [475, 141, 36]; SP = (1050.0, 250.0)      # 넷째 바퀴 _t156d_sol · t156d_star5 (L, A, N), 본 맵 2 밀기 하나(설치 꼬리 +15° 뒤)
+SOL = [58, 150, 29]; STAR = None; SP = (781.0, 313.2)      # 넷째 바퀴 _t156d_sol (L, A, N) · 다섯째 바퀴 별 = 기본 길 위(t156d_star8, INBOX 12-26 22:30 ②: 기본 해법 = 별 해법 → 별 해법 export 없음, ReplayRunner가 기본 해법의 별을 잼)
 _, TL, TA, TN, CORE, _f, RN, _b = R['b']; RA = 12                   # 본 맵 1 (L, A, N) → 코어 frame → 방 밀기 코어 + 12부터 RN (t156d_join, 달 위상 S)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n = s; return f"PackedInt32Array({L+a}, {L+a+n})"
@@ -62,9 +62,7 @@ world_bounds = Rect2(0, 0, {l['wb'][2]}, {l['wb'][3]})
 max_speed = {l['vmax']}
 solution_thrust = {thr(SOL)}
 launch_frame = {SOL[0]}
-star_solution_thrust = {thr(STAR)}
-star_launch_frame = {STAR[0]}
-tess_solution = {{"launch_frame": {TL}, "thrust": [{TL+TA}, {TL+TA+TN}, {CORE+RA}, {CORE+RA+RN}]}}
+{'' if STAR is None else f'star_solution_thrust = {thr(STAR)}' + chr(10) + f'star_launch_frame = {STAR[0]}' + chr(10)}tess_solution = {{"launch_frame": {TL}, "thrust": [{TL+TA}, {TL+TA+TN}, {CORE+RA}, {CORE+RA+RN}]}}
 tess_fuel_seconds = {l['tf']}
 tess_answer = 1
 
@@ -83,7 +81,7 @@ mouse_filter = 2
 [node name="HUD" parent="." instance=ExtResource("hud")]
 '''
 if 'chk' in sys.argv:  # 시뮬로 기본·별·방치·틀린 포인트 확인
-    for nm, s_ in (('base', SOL), ('star', STAR)):
+    for nm, s_ in (('base', SOL),) + ((('star', STAR),) if STAR else ()):
         q = g.go(dict(l, star=SP), [[s_[0]], [s_[1]], [s_[2]], [0], [0]], 2, 1400); print(nm, int(q['res'][0]), int(q['fr'][0]), 'fuel used %.3f' % q['used'][0], 'star', bool(q['got'][0]))
     q = g.go(l, [[TL], [TA], [TN], [0], [0]], 1, 1400); print('tess map1', int(q['res'][0]), 'core_f', int(q['core_f'][0]) + TL, 'expected', CORE, 'fuel left f', round(float(q['fuel'][0])*60, 1))
     print('idle2', g.idle(l, 2, 1), 'idle1', g.idle(l, 1, 1))
