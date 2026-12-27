@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Magnet.tscn" id="magnet"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_Cryo.tscn" id="cryo"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Turret_DeployStrong.tscn" id="deps"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WindBelt_Solar.tscn" id="solar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlueGiant.tscn" id="giant"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Sm.tscn" id="smbh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Reflector_Boost.tscn" id="boost"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Orange.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/WormholeEndpoint.tscn" id="4w"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
+[ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractPoint.gd" id="pt"]
+[ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
+[ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 26.0
+
+[node name="Stage149" type="Node2D"]
+script = ExtResource("1")
+stage_id = "stage149"
+display_name = "S149_NAME"
+fuel_seconds = 0.42
+world_bounds = Rect2(0, 0, 1600, 900)
+max_speed = 418.0
+solution_thrust = PackedInt32Array(285, 303)
+launch_frame = 20
+item_solution_thrust = PackedInt32Array(146, 151)
+item_launch_frame = 56
+item_solution_items = {
+"BlueGiant": "gravity_down"
+}
+tess_solution = {"launch_frame": 275, "thrust": [809, 813]}
+tess_fuel_seconds = 0.3
+tess_answer = 0
+tess_solution_b = {"launch_frame": 300, "thrust": [372, 378, 783, 789]}
+tess_answer_b = 0
+tess_fuel_seconds_b = 0.59
+
+[node name="PlanetM" parent="." instance=ExtResource("rock")]
+position = Vector2(750.9, 490.2)
+size_class = 1
+
+[node name="GravityViz" type="Node2D" parent="PlanetM"]
+script = ExtResource("4")
+
+[node name="Cryo" parent="." instance=ExtResource("cryo")]
+position = Vector2(704.9, 757.6)
+aim_deg = 198.91
+reach = 359.5
+period_frames = 240
+phase_seconds = 3.397
+
+[node name="DeployStrong" parent="." instance=ExtResource("deps")]
+position = Vector2(1048.6, 751.7)
+aim_deg = 256.83
+reach = 221.7
+period_frames = 360
+phase_seconds = 5.953
+
+[node name="Payload" parent="DeployStrong" instance=ExtResource("solar")]
+position = Vector2(-50.51, -215.87)
+rotation = 0.23911
+size = Vector2(229.0, 117.0)
+
+[node name="BlueGiant" parent="." instance=ExtResource("giant")]
+position = Vector2(1300.0, 700.0)
+phase_seconds = 1.16
+
+[node name="BlackHoleSm" parent="." instance=ExtResource("smbh")]
+position = Vector2(480.0, 240.0)
+disk_phase_deg = 127.3
+
+[node name="Unstable" parent="." instance=ExtResource("4w")]
+position = Vector2(815.0, 285.0)
+partner_path = NodePath("../UnstableExitA")
+arrival_offset = Vector2(0.0, 0.0)
+unstable = true
+partner_b_path = NodePath("../UnstableExitB")
+arrival_offset_b = Vector2(0.0, 0.0)
+swap_phase = 13
+
+[node name="UnstableExitA" parent="." instance=ExtResource("4w")]
+position = Vector2(1316.1, 502.7)
+portal_tint = Color(0.36, 0.92, 0.95, 1)
+exit_only = true
+beat_source = NodePath("../Unstable")
+
+[node name="UnstableExitB" parent="." instance=ExtResource("4w")]
+position = Vector2(905.6, 765.9)
+portal_tint = Color(3.2, 0.5, 0.86, 1)
+exit_only = true
+beat_source = NodePath("../Unstable")
+beat_slot = 1
+
+[node name="RedHole" parent="." instance=ExtResource("hole")]
+position = Vector2(1499.6, 181.4)
+
+[node name="RedHoleB" parent="." instance=ExtResource("hole")]
+position = Vector2(500.0, 300.0)
+room_id = 1
+
+[node name="RedBoost" parent="." instance=ExtResource("boost")]
+position = Vector2(902.5, 587.7)
+rotation = -1.3507
+length = 148.0
+
+[node name="RedSolarA" parent="." instance=ExtResource("solar")]
+position = Vector2(1280.0, 120.0)
+rotation = -1.350885
+size = Vector2(171.0, 123.0)
+
+[node name="RedMagnet" parent="." instance=ExtResource("magnet")]
+position = Vector2(120.0, 480.0)
+size_class = 0
+spin = 1
+
+[node name="GravityViz" type="Node2D" parent="RedMagnet"]
+script = ExtResource("4")
+
+[node name="RedSolar" parent="." instance=ExtResource("solar")]
+position = Vector2(852.9, 411.7)
+rotation = -0.581195
+size = Vector2(171.0, 123.0)
+
+[node name="RedBoostB" parent="." instance=ExtResource("boost")]
+position = Vector2(1000.0, 280.0)
+rotation = -0.5811946409141117
+length = 130.0
+
+[node name="RedMagnetB" parent="." instance=ExtResource("magnet")]
+position = Vector2(240.0, 760.0)
+size_class = 0
+spin = -1
+
+[node name="GravityViz" type="Node2D" parent="RedMagnetB"]
+script = ExtResource("4")
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(4000.0, 0.0)
+script = ExtResource("room")
+strong = true
+entry_pos = Vector2(94.88, 225.15)
+entry_vel = Vector2(163.77, 105.98)
+
+[node name="RoomPlanet" parent="Room" instance=ExtResource("rock")]
+position = Vector2(515.23, 234.45)
+size_class = 1
+
+[node name="GravityViz" type="Node2D" parent="Room/RoomPlanet"]
+script = ExtResource("4")
+
+[node name="P0" type="Node2D" parent="Room"]
+position = Vector2(852.0, 108.0)
+script = ExtResource("pt")
+index = 0
+element = NodePath("../../RedBoost")
+label = "TESS_LBL_REFLECTOR_BOOST"
+
+[node name="P1" type="Node2D" parent="Room"]
+position = Vector2(684.0, 420.0)
+script = ExtResource("pt")
+index = 1
+element = NodePath("../../RedSolarA")
+label = "TESS_LBL_SOLAR_WIND"
+
+[node name="P2" type="Node2D" parent="Room"]
+position = Vector2(468.0, 468.0)
+script = ExtResource("pt")
+index = 2
+element = NodePath("../../RedMagnet")
+label = "TESS_LBL_MAGNET"
+
+[node name="RoomB" type="Node2D" parent="."]
+position = Vector2(4000.0, 2000.0)
+script = ExtResource("room")
+strong = true
+entry_pos = Vector2(91.25, 406.58)
+entry_vel = Vector2(185.86, 32.07)
+room_id = 1
+
+[node name="RoomPlanet" parent="RoomB" instance=ExtResource("rock")]
+position = Vector2(670.53, 367.12)
+size_class = 1
+
+[node name="GravityViz" type="Node2D" parent="RoomB/RoomPlanet"]
+script = ExtResource("4")
+
+[node name="P0" type="Node2D" parent="RoomB"]
+position = Vector2(516.0, 276.0)
+script = ExtResource("pt")
+index = 0
+element = NodePath("../../RedSolar")
+label = "TESS_LBL_SOLAR_WIND"
+
+[node name="P1" type="Node2D" parent="RoomB"]
+position = Vector2(732.0, 228.0)
+script = ExtResource("pt")
+index = 1
+element = NodePath("../../RedBoostB")
+label = "TESS_LBL_REFLECTOR_BOOST"
+
+[node name="P2" type="Node2D" parent="RoomB"]
+position = Vector2(612.0, 516.0)
+script = ExtResource("pt")
+index = 2
+element = NodePath("../../RedMagnetB")
+label = "TESS_LBL_MAGNET"
+
+[node name="Ship" parent="." instance=ExtResource("2")]
+position = Vector2(84.2, 636.3)
+initial_velocity = Vector2(240.2, 21.4)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(1020.0, 100.0)
+collision_layer = 0
+
+[node name="Sprite" type="Sprite2D" parent="Goal"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("5")
+
+[node name="GoalShape" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="StarPickup" parent="." instance=ExtResource("star")]
+position = Vector2(1195.7, 287.7)
+
+[node name="BG" type="CanvasLayer" parent="."]
+layer = -1000
+
+[node name="Background" type="ColorRect" parent="BG"]
+material = ExtResource("6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

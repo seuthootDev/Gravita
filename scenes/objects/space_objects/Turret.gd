@@ -94,6 +94,15 @@ var _hit_shell := -1000000
 var _hit_frame := -1000000
 var _hit_pos := Vector2.ZERO
 var _burst_shell := -1000000
+
+
+## T158d: 테서랙트 층 다시 시작(StageBase._reset_layer)에서 맞은 탄 기억을 지운다(시뮬 = 층마다 새 run).
+## 안 지우면 frame 0으로 돌아간 다음 층에서 같은 번호 탄이 이미 맞은 것으로 남아 빙결·봉인이 안 걸린다.
+func reset_hits() -> void:
+	_hit_shell = -1000000
+	_hit_frame = -1000000
+	_hit_pos = Vector2.ZERO
+	_burst_shell = -1000000
 ## 중력건: 탄이 사라지는(행성에 닿는) 주기 안 나이, 목표 노드.
 var _gun_hit_age := 0
 var _target: Node2D = null

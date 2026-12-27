@@ -9,7 +9,7 @@ def band(ok, c):
     b = c
     while b < len(ok) - 1 and ok[b+1]: b += 1
     return b - a + 1
-idx = np.argwhere(G); idx = idx[idx[:, 0]*2 < 360]; rng = np.random.default_rng(0); idx = idx[rng.permutation(len(idx))[:400]]; out = []
+idx = np.argwhere(G); import os; idx = idx[idx[:, 0]*2 < int(os.environ.get("LMAX", 360))]; rng = np.random.default_rng(0); idx = idx[rng.permutation(len(idx))[:400]]; out = []
 for iL, iA, iN in idx:
     L, A, N = int(iL*2), int(iA*6), int(3 + iN*3); r = np.arange(-40, 41)
     bL = band(run1(L + r, np.full(81, A), np.full(81, N)), 40); bA = band(run1(np.full(81, L), np.clip(A + r, 0, None), np.full(81, N)), 40)

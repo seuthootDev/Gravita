@@ -5,7 +5,7 @@
 #  (닿는 때 = 출구 A/B, 출발 L이 고름) -> 출구 A -> 청색 거성 곁 -> 강화 TGF 곁 -> Goal = 온전한 다발만 가는 칸(● 없이·▲ 없이·웜홀 없이·출구 B·방치가 안 감).
 # python t158d_g3.py <in.json> <idx> <seed> <secs> -> t158d_l3_<seed>.json   env: DBG AM3
 import sys, json, time, copy, os, math, numpy as np, t158d_g as g
-NMS = []; V_ = np.array; FAIL = g.FAIL; LW = np.arange(0, g.PER, 4); no = g.no; dist = g.dist; inb = g.inb; rd = g.rd
+NMS = []; KP = []; V_ = np.array; FAIL = g.FAIL; LW = np.arange(0, g.PER, 4); no = g.no; dist = g.dist; inb = g.inb; rd = g.rd
 def mask_win12(l, dl=1):  # 층 1·2 이긴 길이 가는 칸(번짐 1) — 입구·출구·거성·TGF·Goal을 여기 두지 않음
     w1 = np.nonzero(g.sweep(l, Ls=g.L1)['res'] == 17)[0]; q1 = g.go(l, [w1, 0, 0], 1, trace=True); X1, Y1 = g.paths(q1)
     G = g.grid2(l, sL=8, sA=8, sN=4); idx = np.argwhere(G); idx = idx[np.random.default_rng(0).permutation(len(idx))[:400]]
@@ -89,16 +89,21 @@ def st3(r, l, Mk, Mk0):
         if l4 is None: continue
         qs = g.go(l4, XA, 3, 1100, trace=True); Xs, Ys = g.paths(qs); js = int(np.argmax(np.sum(~np.isnan(Xs), 0))); es = int(np.sum(~np.isnan(Xs[:, js]))) - 2
         ks4 = [k for k in range(k3 + 10, min(es, k3 + 160)) if inb((Xs[k, js], Ys[k, js]), 110)]
-        if not ks4: no('3t0'); continue
+        if not ks4 and not os.environ.get('NOTGF'): no('3t0'); continue
+        if os.environ.get('NOTGF'): ks4 = ks4 or [k3]  # 다섯째 바퀴(INBOX 22:45 (C)): 강화 TGF 뺌
         k4 = int(r.choice(ks4)); hh = math.atan2(Ys[k4, js] - Ys[k4 - 2, js], Xs[k4, js] - Xs[k4 - 2, js]); tp = V_([Xs[k4, js], Ys[k4, js]]) + r.choice([-1, 1])*r.uniform(70, 130)*V_([-math.sin(hh), math.cos(hh)])
-        if not inb(tp, 80) or dist(tp, sp) < 260 or dist(tp, cc) < 150 or dist(tp, RP) < 150 or dist(tp, sm) < 300 or dist(tp, pm) < 250 or min(dist(tp, ExA), dist(tp, ExB), dist(tp, Ein)) < 120 or not free(Mk, tp): no('3t1'); continue
-        l5 = copy.deepcopy(l4); l5['L3']['planets'] = [dict(p=rd(tp), cls=0, ab='tgf', strong=True, phase=round(float(r.uniform(0, 4)), 3))]
+        if not os.environ.get('NOTGF') and (not inb(tp, 80) or dist(tp, sp) < 260 or dist(tp, cc) < 150 or dist(tp, RP) < 150 or dist(tp, sm) < 300 or dist(tp, pm) < 250 or min(dist(tp, ExA), dist(tp, ExB), dist(tp, Ein)) < 120 or not free(Mk, tp)): no('3t1'); continue
+        if os.environ.get('NOTGF'): tp = V_([-9999., -9999.])
+        l5 = copy.deepcopy(l4); l5['L3']['planets'] = [] if os.environ.get('NOTGF') else [dict(p=rd(tp), cls=0, ab='tgf', strong=True, phase=round(float(r.uniform(0, 4)), 3))]
         # Goal: 온전한 다발만 가는 칸
         qp = g.go(l5, X, 3, 1100, trace=True); Xp, Yp = g.paths(qp); _, kB = runs_near(Xp, Yp, ExB, 26); okB = kB > 10**5
         okA, _ = runs_near(Xp, Yp, ExA, 26); okA &= okB  # Goal 칸 = 출구 A로 나온 길만 가는 칸(웜홀 없이 0이 되게)
         BT = float(os.environ.get('BT', .002)); Dp = g.dens(Xp[:, okA], Yp[:, okA]).mean(0); Dp0 = Dp.copy(); Bad = g.dens(Xp[:, ~okA], Yp[:, ~okA]).any(0)
-        Dn = g.dens(*g.paths(g.go(l5, X, 3, 1100, trace=True, elA=None))).mean(0)  # ● 없는 다발 밀도
-        Dnb = g.dens(*g.paths(g.go(l5, X, 3, 1100, trace=True, elB=None))).mean(0); Dnw = g.dens(*g.paths(g.go(nowo(l5), X, 3, 1100, trace=True))).mean(0)
+        NONEC = os.environ.get('NONEC')  # 다섯째 바퀴(22:45): 필요성 거름은 참고만 — Goal 칸·격자에서 안 거름
+        if NONEC: Dn = Dnb = Dnw = np.zeros_like(Dp)
+        else:
+            Dn = g.dens(*g.paths(g.go(l5, X, 3, 1100, trace=True, elA=None))).mean(0)  # ● 없는 다발 밀도
+            Dnb = g.dens(*g.paths(g.go(l5, X, 3, 1100, trace=True, elB=None))).mean(0); Dnw = g.dens(*g.paths(g.go(nowo(l5), X, 3, 1100, trace=True))).mean(0)
         if os.environ.get('GRAT'): Dp = Dp/(g.dil(Dn + Dnb + Dnw, int(os.environ.get('GDL', 0))) + float(os.environ.get('GRAT')))  # 넷째 바퀴: ●·▲·웜홀 없는 다발이 덜 가는 칸 먼저(비율 점수)
         else: Bad |= Dn > BT
         Bad |= (Dnb > BT) | (Dnw > BT)
@@ -111,7 +116,7 @@ def st3(r, l, Mk, Mk0):
         cs.sort(key=lambda z: -z[0]); best = None
         for _, G in cs[:int(os.environ.get('NG', 8))]:
             l6 = dict(copy.deepcopy(l5), G=rd(G)); Gw = grid3(l6, Am); w = float(Gw.any(axis=(1, 2)).mean())
-            if g.wd(w) <= .03:
+            if g.wd(w) <= .03 and not os.environ.get('NONEC'):
                 n_a = int(grid3(l6, Am, elA=None).sum()); n_b = int(grid3(l6, Am, elB=None).sum()); n_w = int(grid3(nowo(l6), Am).sum())
                 if DBG: print('w3', round(w, 3), 'noA', n_a, 'noB', n_b, 'noW', n_w, flush=True)
                 if os.environ.get('NM') and n_a + n_b + n_w <= 60:  # 넷째 바퀴: 거의 선 후보 저장(뒤에 손으로 다듬기)
@@ -147,7 +152,8 @@ if __name__ == '__main__':
         if not res: continue
         l6, w, Am = res; rc = recheck12(l6)
         print('L3 cand', round(w, 3), 'recheck', rc, flush=True)
-        if not (g.HLO - .01 <= rc[0] <= g.HHI + .01 and rc[1] and rc[1][0] >= 6 and g.wd(rc[2]) <= .03 and rc[3] == 0 and rc[4] == 0): no('3rc'); continue
+        if os.environ.get('KEEP'): KP.append(dict(l6, _i=dict(l.get('_i', {}), w3=round(w, 3), Am=Am, rc=rc))); json.dump(KP, open(os.path.join(g.DIR, os.environ['KEEP']), 'w'), indent=0)
+        if not (g.HLO - .01 <= rc[0] <= g.HHI + .01 and rc[1] and rc[1][0] >= 6 and g.wd(rc[2]) <= .03 and (rc[3] == 0 or os.environ.get('NONEC')) and rc[4] == 0): no('3rc'); continue
         l6['_i'] = dict(l.get('_i', {}), w3=round(w, 3), Am=Am, rc=rc); out.append(l6); print('L3 ok', round(w, 3), 'G', l6['G'], 'L3', l6['L3'], 'EB', l6['EB'], flush=True)
         json.dump(out, open(os.path.join(g.DIR, f't158d_l3_{seed}.json'), 'w'), indent=0)
     print('found', len(out), 'FAIL', {k: v for k, v in sorted(FAIL.items(), key=lambda x: -x[1]) if k.startswith('3')})
