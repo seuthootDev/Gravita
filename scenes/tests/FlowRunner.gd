@@ -180,7 +180,7 @@ func _check_unit_rewards() -> void:
 		"stage130": {"ability_off": 3, "gravity_down": 1, "gravity_invert": 1},
 		"stage135": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1, "gravity_off": 1, "fuel_boost": 1},
 		"stage140": {"ability_off": 4, "gravity_down": 1, "gravity_invert": 1, "shield": 1},
-		"stage145": {"ability_off": 2, "gravity_down": 1, "gravity_up": 1},
+		"stage145": {"ability_off": 2, "gravity_down": 2, "gravity_up": 1},
 	}
 	var same := true
 	for id in want:

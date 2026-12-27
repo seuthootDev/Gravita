@@ -303,8 +303,8 @@ const UNIT_REWARDS := {
 	"stage135": {"ability_off": 3, "gravity_down": 1, "gravity_up": 1, "gravity_off": 1, "fuel_boost": 1},
 	# 141~145 지름길(141 약화 · 142·143·144·145 무효) + 곁들임 역중력 + 보너스 보호막 (T156e).
 	"stage140": {"ability_off": 4, "gravity_down": 1, "gravity_invert": 1, "shield": 1},
-	# 146~150 몫 시작안(147 약화만 정해짐) — 150 바퀴(T162)가 146·148·149·150 지름길로 다시 맞춘다.
-	"stage145": {"ability_off": 2, "gravity_down": 1, "gravity_up": 1},
+	# 146~150 지름길(146·148 무효 · 147·149 약화, 150은 지름길 없음 — T162e) + 곁들임 강화 (T162e).
+	"stage145": {"ability_off": 2, "gravity_down": 2, "gravity_up": 1},
 }
 const INVENTORY_SECTION := "inventory"
 

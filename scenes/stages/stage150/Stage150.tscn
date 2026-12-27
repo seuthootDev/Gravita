@@ -300,21 +300,21 @@ position = Vector2(1044.0, 156.0)
 script = ExtResource("pt")
 index = 0
 element = NodePath("../../OrangeBoost")
-label = "TESS_LBL_REFLECTOR_BOOST"
+label = "TESS_LBL_REFLECTOR_HYPER"
 
 [node name="P1" type="Node2D" parent="Room"]
 position = Vector2(900.0, 348.0)
 script = ExtResource("pt")
 index = 1
 element = NodePath("../../OrangeAccA")
-label = "TESS_LBL_WIND"
+label = "TESS_LBL_ACCRETION"
 
 [node name="P2" type="Node2D" parent="Room"]
 position = Vector2(684.0, 468.0)
 script = ExtResource("pt")
 index = 2
 element = NodePath("../../OrangeWormA")
-label = "TESS_LBL_WORMHOLE"
+label = "TESS_LBL_WORMHOLE_COLLAPSE"
 
 [node name="RoomB" type="Node2D" parent="."]
 position = Vector2(4000.0, 2000.0)
@@ -337,21 +337,21 @@ position = Vector2(612.0, 108.0)
 script = ExtResource("pt")
 index = 0
 element = NodePath("../../OrangeAcc")
-label = "TESS_LBL_WIND"
+label = "TESS_LBL_ACCRETION"
 
 [node name="P1" type="Node2D" parent="RoomB"]
 position = Vector2(636.0, 348.0)
 script = ExtResource("pt")
 index = 1
 element = NodePath("../../OrangeBoostB")
-label = "TESS_LBL_REFLECTOR_BOOST"
+label = "TESS_LBL_REFLECTOR_HYPER"
 
 [node name="P2" type="Node2D" parent="RoomB"]
 position = Vector2(300.0, 468.0)
 script = ExtResource("pt")
 index = 2
 element = NodePath("../../OrangeWormB")
-label = "TESS_LBL_WORMHOLE"
+label = "TESS_LBL_WORMHOLE_COLLAPSE"
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(595.9, 835.7)

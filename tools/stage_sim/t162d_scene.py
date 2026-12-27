@@ -44,8 +44,8 @@ def room(name, rid, R, pc, pts, els):
     for i, (p, (el, lb)) in enumerate(zip(pts, els)):
         s += f'[node name="P{i}" type="Node2D" parent="{name}"]\nposition = {v((p[0] - o_[0], p[1] - o_[1]))}\nscript = ExtResource("pt")\nindex = {i}\nelement = NodePath("../../{el}")\nlabel = "{lb}"\n\n'
     return s
-b += room('Room', 0, J['roomA'], J['roomA_planet'], J['pointsA'], [('OrangeBoost', 'TESS_LBL_REFLECTOR_BOOST'), ('OrangeAccA', 'TESS_LBL_WIND'), ('OrangeWormA', 'TESS_LBL_WORMHOLE')])
-b += room('RoomB', 1, J['roomB'], J['roomB_planet'], J['pointsB'], [('OrangeAcc', 'TESS_LBL_WIND'), ('OrangeBoostB', 'TESS_LBL_REFLECTOR_BOOST'), ('OrangeWormB', 'TESS_LBL_WORMHOLE')])
+b += room('Room', 0, J['roomA'], J['roomA_planet'], J['pointsA'], [('OrangeBoost', 'TESS_LBL_REFLECTOR_HYPER'), ('OrangeAccA', 'TESS_LBL_ACCRETION'), ('OrangeWormA', 'TESS_LBL_WORMHOLE_COLLAPSE')])
+b += room('RoomB', 1, J['roomB'], J['roomB_planet'], J['pointsB'], [('OrangeAcc', 'TESS_LBL_ACCRETION'), ('OrangeBoostB', 'TESS_LBL_REFLECTOR_HYPER'), ('OrangeWormB', 'TESS_LBL_WORMHOLE_COLLAPSE')])
 SP = tuple(json.loads(os.environ['STAR150'])) if os.environ.get('STAR150') else tuple(J.get('star150', (1300.0, 600.0)))
 b += nd('Ship', '2', l1['ship'], initial_velocity=v(l1['v0'])) + f'''[node name="Goal" type="Area2D" parent="."]
 position = {v(FIN['_g']['G'])}
