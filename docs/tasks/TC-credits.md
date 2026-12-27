@@ -66,5 +66,5 @@
 - **TCb 만든 것(2026-12-28):** `scenes/ui/CreditParade.gd`(표 `LIST` 74줄 = 행성 6·위성·인공위성 → 소행성·잔해 → 블랙홀·웜홀 둘 → 단원 2~11 → 포대·급유선·중력건·구조 캡슐·설치탄 → 주황 블랙홀 → 강화판 A~I(강화 테서랙트는 주황 블랙홀로 대신) → 이중(주황 둘) → 초강화판 9 → 붕괴 블랙홀) · `Credits`가 `build`·매 프레임 `tick(_f, cam_x)` · `PARADE_TINT`. 기믹 스크립트 고침 없음. 빠진 것: 테서랙트 방 안·피날레 구간·별(스테이지 상태에 묶임).
 - **확인(TCb):** 게임 로그 경고·에러 0(18지점 스크린샷 실행) · checks PASS · FlowRunner 창 모드 `DONE ok=true`(150 WIN → 크레딧(회상 포함) → 메뉴).
 - **TCc 만든 것(2026-12-28):** `scenes/ui/LicenseText.gd`(글 한 곳) · `scenes/ui/Licenses.tscn/.gd`(메뉴 화면) · `GameState.LICENSES_SCENE`·`goto_licenses` · 홈 메뉴 "크레딧 · 라이선스" 줄 · `Credits.CARD_STYLE`/`card_style`·`_make_license`·`_card_lift`(카드 (나), `LICENSE_SPEED` 2px/f) · `strings.csv` `UI_LICENSES_TITLE`·`CREDITS_FONTS` 13언어 · 글꼴 서브셋 다시 · export include_filter에 `Tallbeard_LICENSE.txt` · FlowRunner "menu -> licenses"·"licenses -> menu".
-- **확인(TCc):** 실행 중 읽는 라이선스 글 94,823자 글리프 빠짐 0 · 게임 로그 경고·에러 0 · checks PASS · FlowRunner 창 모드 결과는 아래 줄.
+- **확인(TCc):** 실행 중 읽는 라이선스 글 94,823자 글리프 빠짐 0 · 게임 로그 경고·에러 0 · checks PASS · FlowRunner 창 모드 `DONE ok=true`(150 WIN → 크레딧 → 메뉴 → 라이선스 → 메뉴). 편집기 로그의 `LicenseText not declared`는 새 class_name 스캔 전 한 번뿐(스캔 뒤 실행 정상).
 - **남은 것(사람):** 카드 판 고르기(기본 (가)) · 크레딧 곡 · 지구 그림(ASSETS 대기). 개발 PC 진행도에 `credits_seen`이 켜져 있음. 개발 PC 진행도에 `credits_seen`이 켜짐(첫 실행 시험 때) — Esc 안내가 바로 보임, 문제 없음.

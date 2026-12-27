@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** TCc 카드 (나)·메뉴 크레딧/라이선스 화면·TC 마감 → 끝에 `loop/STOP`(INBOX 2026-12-25 12:30). (TCb 회상 비행 2026-12-28)
+**다음 태스크:** 없음 — 일정 STOP(INBOX 2026-12-25 12:30, `loop/STOP`). 사람이 다음 일정을 정함(후보: TR 클리어 기록 · TL 언어 전환 · 10차 마감 QA — PLAN 141~150 표 뒤). (TCc 2026-12-28 = TC 마감)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -253,7 +253,7 @@
 - [x] T147c. Stage 123 — 섬광 밖에서 다 민다 (설치탄 폭풍 틈에 출발 → 강화 TGF 영역 안에서 섬광 전에 밀기 1 → 원본 TGF 곁 → 반사판에 튕긴 뒤 밀기 2 → 태양풍 띠 → 초대질량 원반 틈 → 고리 안 Goal, 창 26.7%(일찍 출발 = 강화 섬광), 지름길 = 설치탄 무효(창 100%), 별 = 띠 위쪽, 기믹 7, 판단 4, robust 6f 미만 0, [`docs/stages/stage123.md`](stages/stage123.md)) — 2026-12-21
 - [x] T147d. Stage 124 — 번개 사이로 방에 (테서랙트: 어긋난 초거대 기둥 둘 사이로 출발(창 27.5%) → 강화 블루 빔 → 주황 블랙홀 → 방(강화 TGF 섬광 잠김이 방까지 이어짐) → ◆ 오렌지 반사판 → 강화 TGF·밀리초 펄서 → 암흑 성운 속 Goal(창 26.7%). 연료 52/60%, 별 (1080,418) 0.33, 틀린 ●·▲ WIN 0, 본 맵 1 Goal 0, 방치 실패, robust 0 below 6f, 리플레이 1~124 true, `docs/stages/stage124.md`) — 2026-12-21
 - [x] T147e. Stage 125 — 세 번개를 갈아탄다 (단원 24 마무리: 반복 FRB × 초거대 기둥 박자에 출발(창 19.4%) → 강화 블루 빔 → 강화 TGF 위를 돌아 밀기 2 → 캐링턴 → 허리케인 → 웜홀 → **피날레 "번개 사다리"**(은하수 길 문 → 반사판 + 강화 블루 짝 넷의 지그재그, 하나만 빼도 Goal 0%), 지름길 = 초거대 제트 무효, 별/WIN 0.31, 기믹 8, 판단 4, robust 6f 미만 0, 리플레이 1~125 true, [`docs/stages/stage125.md`](stages/stage125.md)) — 2026-12-21
-- [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC)
+- [x] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, 141~150 구간 표에서 stage150 앞에 번호 — PLAN 10차 TC) — 2026-12-28 (아래 TCa·b·c 줄)
 - [x] INBOX 글꼴 (2026-12-14 사람 결정: Noto Sans·Mono·KR·JP·SC·TC OFL 서브셋 `assets/fonts/` · 시스템 대체 끔 · `UiKit` 사슬 + 언어별 한중일 순서 · `tools/fonts/subset.py` · checks C17 · RELEASE 라이선스·체크리스트 · `docs/tasks/INBOX-fonts.md`, 스크린샷 `docs/screenshots/INBOX-fonts-13lang.png`) — 2026-12-14
 - [x] INBOX 내보내기 (2026-12-14 사람 결정: `export_presets.cfg` Windows Desktop(exe + pck → `build/windows/`, 테스트·도구·에디터 애드온 빼고 번역·OFL·음악 크레딧 넣음) · pck만 내보내 엔진 `--main-pack`으로 스모크(FlowRunner ok·13언어·음악·저장 경로 같음) · checks C18 · RELEASE 4절 빌드 단계 · **템플릿 미설치 = 사람 할 일** · `docs/tasks/INBOX-export.md`, 스크린샷 `docs/screenshots/INBOX-export-pck.png`) — 2026-12-14
 - [x] INBOX 개발 도구 빼기 (2026-12-14 사람 결정: `addons/release_strip` EditorExportPlugin — 내보낼 때만 autoload `_mcp_game_helper` 숨김·godot_ai·loop_sync·release_strip 파일 skip, 프리셋 exclude 세 애드온 전부, `project.godot` autoload 그대로 · 복사본 pck 개발 애드온 0개·부팅 오류 0·FlowRunner ok · C18 뒤집음 · RELEASE 4절 · `docs/tasks/INBOX-release-strip.md`) — 2026-12-14
@@ -319,10 +319,10 @@
 - [x] INBOX 2026-12-28 02:40 150 피날레 끝 몸체 급격히 커짐(그림만: `CollapseHole.surge`·`StageBase._collapse_surge`, 피날레 나이 600부터 지평선 329 → 899 → 우주선 뒤 1097, 궤적 끔/켬 diff 0 — [문서](stages/stage150.md)) — 2026-12-28
 - [x] INBOX 2026-12-27 15:22 이중 테서랙트 방 순서 자유 (엔진만: 층 1부터 두 문 열림·먼저 들어간 방 = 첫 방·포인트는 방 번호 칸 · sim43.main1 두 문 중력 · OBJ `tess2_rev*` · 지름길 검사 146~150 없음(147 거울) — [문서](tasks/INBOX-tess-order-free.md)) — 2026-12-27
 - [x] INBOX 2026-12-27 150 구성 등록 (00:50 외계 문명 없음·강착류 띠·은하수 길 뺌·장식 둘 · 01:00~01:30 검은 요정(최종 이름): T161f·g·h 칸 · PLAN T161·T162 줄 · GIMMICKS 3절 · 아이디어 문서 9절 · RULES 한 줄, 문서만) — 2026-12-27
-- [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴) — TCa·b·c로 나눔([문서](tasks/TC-credits.md)) → TCc 끝 `loop/STOP`
+- [x] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴, TCa·b·c — [문서](tasks/TC-credits.md)) — 2026-12-28
 - [x] TCa. 크레딧 뼈대 🔍 (150 WIN 흰 번짐 → `ui/Credits`: 흰 걷힘 + 줌인 1 → 2.4 · 추진 불꽃 · 시 `CREDITS_LINE_01..29` 13언어 스크롤(시 열 0.62·우주선 0.26) · 카드 (가) 12초 · 지구로 물러남 · "And now, / home." · 흰 빛 → 메뉴 · Space 4배·Esc 건너뛰기(`credits_seen`) · 옛 Ending 지움 · 크레딧 곡 자리 · earth.svg · FlowRunner 150 → 크레딧 → 메뉴 ok — [문서](tasks/TC-credits.md)) — 2026-12-28
 - [x] TCb. 회상 비행 🔍 (`ui/CreditParade.gd` 표 74줄 = 실제 프리팹 처음 나온 순서·제 동작·우주선 뒤 0.35배 어둡게, 기준점 260·750·1050·2900·3650·5700·7050으로 장 글 ↔ 기믹 구간, 초강화판은 카드 동안 — [문서](tasks/TC-credits.md)) — 2026-12-28
-- [ ] TCc. 카드 (나)·메뉴 크레딧/라이선스 화면·스크린샷 넷·TC 마감 🔍 → `loop/STOP` + INBOX 12-25 세 줄 처리됨
+- [x] TCc. 카드 (나)·메뉴 크레딧/라이선스 🔍 (`ui/LicenseText.gd` 글 한 곳 · `ui/Licenses` 메뉴 화면 · `Credits.CARD_STYLE` a/b(기본 (가)) · `UI_LICENSES_TITLE`·`CREDITS_FONTS` 13언어 · 스크린샷 여섯 · FlowRunner 라이선스 단계 · `loop/STOP` + INBOX 12-25 세 줄 처리됨 — [문서](tasks/TC-credits.md) · ![](screenshots/TCc-credits.png)) — 2026-12-28
 - [x] INBOX 2026-12-26 세 줄 등록 (00:00 141·143·144·145·146 답 · 00:30 150 초강화판 그림 통일 · 00:45 초강화판 동작 한 단계 더: PLAN·RULES 세 줄·GIMMICKS 150 예외·아이디어 문서 1024×576 → 1600×900, 문서만) — 2026-12-26
 - [x] INBOX 2026-12-25 12:30 일정 등록 (149 STOP → TC 마감 STOP, PLAN 141~149 표에 T159~T162·TC) — 2026-12-25
 - [ ] TR. 클리어 기록 저장·다시 보기·내보내기 🔍 (stage150 뒤·TL 앞 — PLAN 10차 TR)
@@ -331,11 +331,12 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-28 마흔아홉째): TCb 회상 비행, DONE.** — [문서](tasks/TC-credits.md) · ![](screenshots/TCb-parade.png)
-- **만든 것:** `scenes/ui/CreditParade.gd`(class_name, 표 `LIST` 한 줄 = 프리팹·기준 프레임 `k`·배율·export·딸림) · `Credits`가 `_parade.build(...)`·`_apply`에서 `tick(_f, cam_x)` · `PARADE_TINT` 0.72. 기믹 스크립트는 안 고침(스테이지 없으면 null로 넘어감).
-- **다음 = TCc 🔍:** 카드 (나)(카드 뒤 라이선스 원문 아래→위 스크롤, 기본은 (가) — `Credits`에 판 고르는 상수 하나) · 메뉴 "크레딧/라이선스" 화면(`assets/audio/CREDITS.md`·`docs/RELEASE.md` 빠짐없이, The Cynic Project는 카드와 같은 형태, 새 글자 키 13언어 → `tools/fonts/subset.py`) · 스크린샷 넷(줌인 직후 f100·회상 중간 f3600·카드 (가)(나)·지구 f7720) · FlowRunner 150 → 크레딧 → 메뉴 다시 · 마감 끝 `loop/STOP`(내용 `human 2026-12-25 12:30: stop after Stage 150 + TC (user schedule)`) + INBOX 미처리 세 줄(12-25 10:00·12:00·12:30) 처리됨으로.
-- **도구:** `_tmp/cr_jump.tscn`(FRAMES 지점마다 `_tmp/cr_<f>.png`, 지금 회상 18지점) — `project_run(custom, autosave=false)` 약 40초. FlowRunner는 창 모드 `--fixed-fps 60`(약 5분).
-- **에디터 함정:** 새 class_name 파일·strings.csv는 아무 파일 `write_text`로 스캔을 일으켜야 잡힘. 연 씬을 MCP로 저장하지 않음. project_run 첫 호출 5초 시간 초과면 다시.
+- **이번(2026-12-28 쉰째): TCc 카드 (나)·메뉴 크레딧/라이선스, DONE → TC 마감 → 일정 STOP(`loop/STOP`, INBOX 2026-12-25 12:30).** — [문서](tasks/TC-credits.md) · ![](screenshots/TCc-credits.png)
+- **만든 것:** `scenes/ui/LicenseText.gd`(저작권·라이선스 글 한 곳, `sections(full)`) · `scenes/ui/Licenses.tscn/.gd`(홈 "크레딧 · 라이선스" → 스크롤 화면, Esc 메뉴) · `GameState.goto_licenses` · `Credits.CARD_STYLE`("a" 기본 / "b" = 카드 뒤 라이선스가 시 열 자리로 스크롤).
+- **사람이 고를 것:** 카드 판 (가)/(나)(`Credits.CARD_STYLE` 한 줄) · 크레딧 곡(`Audio.MUSIC["credits"]`) · 지구 그림(ASSETS 대기) · 다음 일정(TR·TL·10차 마감 QA).
+- **곡·효과음이 바뀌면** `assets/audio/CREDITS.md`와 `LicenseText.gd` 둘 다 고친다(메뉴 화면·카드 (나)가 같은 글).
+- **도구:** `_tmp/tcc_shots.tscn`(크레딧 (가)(나)·라이선스 화면 PNG + 실행 중 읽는 글 글리프 검사) · `_tmp/cr_jump.tscn`(회상 18지점). FlowRunner = 콘솔 exe `--fixed-fps 60 --path . res://scenes/tests/FlowRunner.tscn`(창 모드, 약 5분).
+- **에디터 함정:** 글꼴 서브셋 뒤 `reimport`는 게임이 멈춘 상태에서만 먹음. 새 class_name·tscn은 아무 파일 `write_text`로 스캔을 일으켜야 잡힘. project_run은 autosave=false.
 - **작업 트리:** 커밋은 경로 지정. INBOX·HUD.gd·ASSETS는 CRLF. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
