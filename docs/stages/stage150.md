@@ -115,3 +115,6 @@
   - **물리 그대로:** `_tmp/trp150.tscn`(헤드리스, 인자 `off` = 끌림 끔) 피날레 매 프레임 우주선 자리(소수 4자리) 끔/켬 diff 0, WIN f 1015. 첫 판은 고리라 Fin8 곁을 먼저 지나 Fin7을 미리 떼 f 673에서 갈라짐(→ COMET 실패) → 피날레 요소 "닿음"을 finale_path 순서대로만 셈 + 시작 사이 10f.
   - ReplayRunner `from=150 to=150` 전과 같음(WIN f1015 ×2 별, IDLE·WRONG 실패, DONE 전부 true).
   - ![](../screenshots/INBOX-1228-stage150-pull.png)(위→아래 = 피날레 120f·240f·480f: 행성·거성 사라짐 → 검은 요정·웜홀 떨어지는 중 → 고리 왼쪽이 비고 지나온 피날레 요소가 떨어짐)
+- **INBOX 12-28 02:40 (2026-12-28, 피날레 끝 몸체 급격히 커짐 — 그림만):** `CollapseHole.surge`·`StageBase._collapse_surge`(설계 줄 그대로, 150 `surge_after_seconds` 10). 해법(`_tmp/sg150.tscn`): 피날레 나이 600 지평선 329 → 보이는 몸 605: 397 · 620: 594 · 640: 774 · 665: 899(흰 번짐 0.01 시작) → 그 뒤 우주선을 쫓아 1097(Goal f 1015, 지평선 413) — 원반 끝이 우주선 뒤 120px에서 멈춤, Fin9(마지막 반사판)가 물리에 남은 동안은 그 앞까지만. 끌리던 천체는 커진 몸에 닿는 순간 삼킴 그림.
+  - **물리 그대로:** 같은 스크립트 `-- nosurge` 끔/켬 피날레 803프레임 우주선 자리(소수 4자리) diff 0, WIN f 1015 · ReplayRunner `from=150 to=150` 전과 같음(WIN f1015 ×2 별, IDLE MAP_OUT@768, WRONG1·2 MAP_OUT@336, WRONG3~8 BLACK_HOLE@162, DONE 전부 true) · checks PASS.
+  - ![](../screenshots/INBOX-1228-stage150-surge.png)(위→아래 = 피날레 나이 560 커지기 전 · 640 커지는 중 · 665 흰 번짐 직전, 창 화면 `_tmp/cam150s.tscn`)

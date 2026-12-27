@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** INBOX 2026-12-28 02:40 — Stage 150 피날레 끝 블랙홀 몸체가 급격히 커짐(그림만) → 그 뒤 150 robust GRID·회귀 1~146 한 번 → T162e → TC → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30). (01:20 줄 ①~④ 세 바퀴로 처리됨)
+**다음 태스크:** 150 robust GRID `?` 둘 + 회귀 1~146 한 번(INBOX 12-28 01:20·02:40 피날레 그림 바꿈 뒤) → T162e 150 마감 → TC → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30). (01:20 줄 세 바퀴·02:40 줄 한 바퀴로 처리됨)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -316,6 +316,7 @@
 - [x] T162c. 150 층 2 + 방 B (`t162c_g.py` seed 6 → `t162c_L2.json`: age0 10초·문 B pull 6초 · ● 초가속 반사판이 지평선으로 떨어지는 길을 튕겨 내 끌리는 문 B를 따라잡음 · 고운 창 17.1%(이긴 L 0~125)·방치 0·● 관여 1.02 · 기본 L 45 A 16 N 20 띠 97/43/25f · 방 B `t158b_room_491`[10] 가운데 밀기 81칸 포인트 0 · 방 A 틀린 둘 잠정 자리 · "● 없이 0"은 22:45대로 참고 3.5%) — 2026-12-27
 - [x] T162d. 150 층 3 + 피날레 + 씬·리플레이·robust (붕괴 웜홀 A/B/C·조석 거성·마그네타 → 가장 긴 피날레 → 느려지며 Goal·흰 번짐, ③-21 한 줄) — 첫 바퀴 2026-12-27 PARTIAL: 피날레만(`t162d_fin.py` → `t162d_fin_7.json`[0] ●5+▲4 고리 804f·Goal 속력 101~109·넓은 묶음 91% · 새 export `CollapseHole.finale_rate` 12) · 둘째 바퀴 2026-12-27 PARTIAL: 층 3(`t162d_g3b.py` 판 b → `t162d_L3.json`, 해법 L 51·A 58·N 31 띠 47/34/17f, 창 17.6%, ▲ 없이 0, 층 2 17.2%, **층 1 23.6% — 사람 결정 대기 (A) 추천으로 진행**, `finale_u` 25.5) · 마그네타·씬은 셋째 바퀴 · 넷째 바퀴 2026-12-28: 반대 순서 판정(층 1 문 B 0.34% × 반대 층 2 21.7% ≈ 0.07% vs 정석 2.2% = 지름길 아님, 그대로) · ReplayRunner 150 정식 줄 DONE 전부 true · 회귀 147·148·149 DONE 전부 true — 2026-12-28 (robust GRID `?`·회귀 1~146은 INBOX 01:20 물리 변경 뒤 한 번에)
 - [ ] T162e. 150 마감 (그림 리뷰·스크린샷·보상 146~150 지름길·difficulty 행·문서)
+- [x] INBOX 2026-12-28 02:40 150 피날레 끝 몸체 급격히 커짐(그림만: `CollapseHole.surge`·`StageBase._collapse_surge`, 피날레 나이 600부터 지평선 329 → 899 → 우주선 뒤 1097, 궤적 끔/켬 diff 0 — [문서](stages/stage150.md)) — 2026-12-28
 - [x] INBOX 2026-12-27 15:22 이중 테서랙트 방 순서 자유 (엔진만: 층 1부터 두 문 열림·먼저 들어간 방 = 첫 방·포인트는 방 번호 칸 · sim43.main1 두 문 중력 · OBJ `tess2_rev*` · 지름길 검사 146~150 없음(147 거울) — [문서](tasks/INBOX-tess-order-free.md)) — 2026-12-27
 - [x] INBOX 2026-12-27 150 구성 등록 (00:50 외계 문명 없음·강착류 띠·은하수 길 뺌·장식 둘 · 01:00~01:30 검은 요정(최종 이름): T161f·g·h 칸 · PLAN T161·T162 줄 · GIMMICKS 3절 · 아이디어 문서 9절 · RULES 한 줄, 문서만) — 2026-12-27
 - [ ] TC. 엔딩 크레딧 🔍 (150 Goal → 크레딧 → 메뉴) → `loop/STOP`
@@ -327,14 +328,13 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-28 마흔넷째): INBOX 12-28 01:20 셋째 바퀴 — ① 다른 천체 끌림, DONE → 01:20 줄 처리됨으로 옮김.** [문서](stages/stage150.md) 끝 줄.
-- **한 것:** `StageBase._collapse_pull`(+ `_collect_pull_cands`·`_pull_reach`·`_detach`·`_show_viz`) — 피날레 중 보이는 천체가 가까운 것부터 블랙홀로 가속 낙하 → 지평선에서 평소 삼킴 그림. 시작 순간 물리에서 떼되 우주선이 영향 밖·낙하 직선 160px 밖·피날레 요소는 finale_path 순서로 지나간 뒤에만 → 우주선 길 그대로.
-- **증거:** `_tmp/trp150.tscn`(헤드리스 `-- off` = 끌림 끔) 피날레 매 프레임 자리 diff 0 · ReplayRunner `from=150 to=150` 전과 같음(WIN f1015 ×2 별, DONE 전부 true) · checks PASS · 화면 `_tmp/cam150.tscn`.
-- **다음 = INBOX 02:40 몸체 급격히 커짐(그림만):** 흰 번짐 f 880 시작·Goal f 1015 → 그 전에 눈에 보이게 커지기 시작. `CollapseHole.update_state`의 Sprite 크기만(지평선·중력·삼킴 그대로) 마지막 구간에 키움. 우주선·Goal을 덮지 않게(바로 뒤까지) — 우주선 거리로 상한. 커진 몸체에 덮일 천체는 이미 `_collapse_pull`로 떨어지는 중이어야 함(허리케인 562·Fin9 704 시작, 끝까지 남는 것 없음 — 몸체가 빨리 덮으면 그 천체를 덮는 순간 삼킴 그림으로 넘기기). 실패·재시작·층 바뀜 때 원래 크기(`set_layer`·씬 다시 읽음). 확인 = 커지기 전 → 커지는 중 → 흰 번짐 직전 연속 스크린샷(`_tmp/cam150.gd`의 저장 간격을 피날레 나이 600~800에서 촘촘히), 리플레이 WIN f 1015.
-- **그 뒤:** 150 robust GRID `?` 둘 + 회귀 1~146 → T162e.
-- **도구:** `t162d_scene.py`(씬 생성기) · `_tmp/tr150.tscn`(엔진 궤적) · `_tmp/trp150.tscn`(끌림 켬/끔 비교) · `_tmp/pf150w.tscn`(렉) · `_tmp/wd150.tscn`(흰 번짐) · `_tmp/cam150.tscn`(창 화면).
-- **에디터 함정:** 새 export를 넣은 스크립트는 `filesystem_manage reimport`(.gd) 뒤에야 에디터가 읽음. 연 씬을 MCP로 저장하면 파일 전체가 다시 쓰임 → 손으로 고친 파일로 되돌림.
-- **작업 트리:** 커밋은 경로 지정. INBOX·sim44.py·ReplayRunner.gd는 CRLF(StageBase.gd는 LF). 파이썬으로 md 고칠 땐 `newline=''`. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경·timeout 넉넉히. ReplayRunner 150은 약 5분, DONE 뒤 종료가 걸려 timeout으로 끝남(결과는 `_tmp/rr150d.log`의 DONE 줄로 봄 — Bash 배경 제한 320초면 grep 전에 끊기니 로그 파일을 따로 읽음).
+- **이번(2026-12-28 마흔다섯째): INBOX 12-28 02:40 피날레 끝 몸체 급격히 커짐(그림만), DONE → 처리됨으로 옮김.** [문서](stages/stage150.md) 끝 줄.
+- **한 것:** `CollapseHole.surge`/`shown_body()`/`extent_factor()`(Sprite 크기만) + export `surge_after_seconds`(150 = 10초)·`surge_seconds` 1.5 · `StageBase._collapse_surge`(상한 = 우주선·Goal 쪽 그림 끝 여유, 물리에 남은 끌림 후보 앞까지, 줄지 않음) · 끌림 삼킴 그림·혜성 숨김은 `shown_body()` · `game_over`가 0으로. 판정은 모두 `horizon` 그대로.
+- **증거:** `_tmp/sg150.tscn`(헤드리스, `-- nosurge` = 끔) 피날레 803프레임 자리 diff 0, WIN f1015 · 창 화면 `_tmp/cam150s.tscn`(나이 560·610·640·665·700·760) · checks PASS · ReplayRunner `from=150 to=150` 전과 같음(WIN f1015 ×2 별, IDLE·WRONG 실패, DONE 전부 true).
+- **다음 = 150 robust GRID `?` 둘 + 회귀 1~146:** `python tools/robust/robust.py redo stage150` → `check` → `table`(③-20) · ReplayRunner `from=1 to=146`은 5분 넘음 → 구간을 나눠 배경(`from=N to=M`, 로그 파일로 DONE 줄 확인). 그 뒤 T162e(그림 리뷰·보상 146~150 지름길·difficulty 행·문서).
+- **도구:** `t162d_scene.py`(씬 생성기, surge 포함) · `_tmp/tr150.tscn`(엔진 궤적) · `_tmp/trp150.tscn`(끌림 켬/끔) · `_tmp/sg150.tscn`(커짐 수치·끔/켬) · `_tmp/cam150s.tscn`(커짐 창 화면) · `_tmp/pf150w.tscn`(렉) · `_tmp/wd150.tscn`(흰 번짐).
+- **에디터 함정:** 씬과 스크립트를 같이 고치면 loop_sync가 옛 스크립트로 씬을 다시 읽어 새 export가 0으로 남음 → `.gd` reimport 뒤 씬 파일을 `touch`해 다시 읽게 하고 `node_get_properties`로 값 확인. 연 씬을 MCP로 저장하지 않음.
+- **작업 트리:** 커밋은 경로 지정. INBOX·sim44.py·ReplayRunner.gd·Comet.gd는 CRLF(StageBase.gd·CollapseHole.gd는 LF). 파이썬으로 md 고칠 땐 `newline=''`. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경. ReplayRunner 150은 약 5분, DONE 뒤 종료가 걸림 → 로그 파일 DONE 줄로 봄.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - ~~[T162d] **Stage 150 층 1 창 23.6%(15~22% 넘음)** — 층 3 조석 거성 (1044.8,149.2)이 빗나간 층 1 길을 문 A로 되돌림(거성 없으면 17.5%, 띠 6·29·58f는 ≥ 6f). 거성을 옮기면(20자리·박자 8) 층 1은 들어오나 층 3 창이 0~11%로 무너지고, 생성기에 층 1 거름을 넣고 다시 찾은 후보는 ▲ 없이 99·창 25%로 더 나쁨 — (A) **그대로**(추천, 진행함: 층 1 띠·방치·혜성 관여 기준은 그대로, 창만 1.6%p 넘음 — T156c 143 26%와 같은 결) · (B) 셋째 바퀴 마그네타를 문 A 곁에 놓아 층 1을 다시 15~22%로(1바퀴, 되는지 모름 — 한 자리에서 19.4%·띠 2f) · (C) 층 3을 다른 거성 자리로 다시 생성(2바퀴 이상) — `docs/stages/stage150.md` T162d 둘째 바퀴~~ → 닫음: 셋째 바퀴 마그네타 (1250.1,839.1)로 20.8%((B)가 됨)
