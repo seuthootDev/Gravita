@@ -1,0 +1,338 @@
+extends Node2D
+
+## TC 엔딩 크레딧(docs/tasks/TC-credits.md, PLAN TC 절): 150 Goal 흰 번짐 → (흰 화면이 걷히며 줌인) → 시 스크롤 →
+## 크레딧 카드 (가) → 카메라가 물러나며 지구 → "And now, / home." → 우주선이 지구로 → 흰 빛 → 메뉴.
+## 모든 움직임은 자체 프레임 시계 _f(_physics_process, 빨리 감기면 한 물리 프레임에 FAST_STEP) — 실제 시간을 쓰지 않는다.
+## TCb가 회상 비행 기믹을 world 뒤 레이어(_parade)에 놓는다(장 시작 줄 = CHAPTER_FIRST, 장 글이 가운데를 지나는 프레임 = chapter_center_frame).
+
+const SHIP_TEX := preload("res://assets/svg/ship/ship.svg")
+const FLAME_TEX := preload("res://assets/svg/ship/flame.svg")
+const EARTH_TEX := preload("res://assets/svg/planets/earth.svg")
+
+## 시 줄 키(초안 영어판 원문 = en). "" = 연 사이 빈 줄, "|" = 장 사이(빈 줄 둘). 장 제목은 화면에 안 낸다(사람 결정 2026-12-14).
+const POEM: Array[String] = [
+	"CREDITS_LINE_01", "", "CREDITS_LINE_02", "CREDITS_LINE_03", "", "CREDITS_LINE_04", "CREDITS_LINE_05", "CREDITS_LINE_06", "|",
+	"CREDITS_LINE_07", "CREDITS_LINE_08", "", "CREDITS_LINE_09", "CREDITS_LINE_10", "",
+	"CREDITS_LINE_11", "CREDITS_LINE_12", "CREDITS_LINE_13", "CREDITS_LINE_14", "|",
+	"CREDITS_LINE_15", "CREDITS_LINE_16", "", "CREDITS_LINE_17", "CREDITS_LINE_18", "CREDITS_LINE_19", "CREDITS_LINE_20", "|",
+	"CREDITS_LINE_21", "CREDITS_LINE_22", "", "CREDITS_LINE_23", "CREDITS_LINE_24", "CREDITS_LINE_25", "|",
+	"CREDITS_LINE_26", "CREDITS_LINE_27", "", "CREDITS_LINE_28", "CREDITS_LINE_29",
+]
+const CHAPTER_FIRST: Array[String] = ["CREDITS_LINE_01", "CREDITS_LINE_07", "CREDITS_LINE_15", "CREDITS_LINE_21", "CREDITS_LINE_26"]
+
+const FAST_STEP := 4           # Space/Enter 누르는 동안 한 물리 프레임에 4프레임
+const WHITE_IN_F := 72         # 시작 흰 화면이 걷히는 길이
+const ZOOM_IN_F := 108         # 줌인 길이(ease in-out)
+const ZOOM_START := 1.0
+const ZOOM_FLY := 2.4          # 회상 비행 중 배율
+const ZOOM_END := 1.3          # 지구 장면 배율
+const SHIP_SCREEN_X := 0.26    # 우주선 화면 x(가운데보다 뒤쪽 — 앞이 트이게, 글 열과 안 겹치게)
+const POEM_CENTER_X := 0.62    # 시 열 가운데(우주선 앞쪽 — 글이 우주선 위를 지나지 않게)
+const SHIP_SPEED := 1.5        # 세계 px/프레임(+X)
+const SCROLL_START_F := 150
+const SCROLL_FRAMES := 6300    # 시가 화면 아래에서 들어와 위로 다 빠지는 길이(105초)
+const LINE_SIZE := 24
+const CARD_FADE_F := 60
+const CARD_HOLD_F := 720       # 카드 12초(PLAN 기본)
+const END_ZOOM_F := 180        # 카드 끝 → 물러나는 줌
+const CARD_OUT_AT := 90        # 물러나기 시작 + 이 프레임에 카드 페이드 아웃 시작
+const HOME_AT := 180           # 물러나기 시작 + 이 프레임에 "And now, home."
+const APPROACH_F := 420        # 카메라가 멈춘 뒤 우주선이 지구에 닿는 길이
+const WHITE_OUT_F := 90        # 마지막 흰 빛
+const EARTH_SCREEN_X := 0.72
+const EARTH_SCALE := 0.8
+
+var ship_texture: Texture2D = SHIP_TEX  # TS(우주선 스킨)가 여기에 고른 스킨을 넣는다
+var speed_mult := 1                     # 테스트(FlowRunner)가 크게 줘서 빨리 감음
+
+var _f := 0
+var _card_f := -1               # 카드가 나타나기 시작한 프레임(-1 = 아직)
+var _end_f := -1                # 물러나기 시작 프레임
+var _stop_cam_x := 0.0
+var _ship_stop_x := 0.0
+var _earth_x := 0.0
+var _arrive_f := -1
+var _done := false
+
+var _world: Node2D
+var _parade: Node2D             # TCb: 회상 비행 기믹(우주선 뒤)
+var _ship: Node2D
+var _ship_sprite: Sprite2D
+var _flame: Sprite2D
+var _earth: Sprite2D
+var _cam: Camera2D
+var _stars: Node2D
+var _text_layer: CanvasLayer
+var _poem: VBoxContainer
+var _card: VBoxContainer
+var _home: VBoxContainer
+var _hint: Label
+var _white: ColorRect
+
+
+func _ready() -> void:
+	var bg_layer := CanvasLayer.new()
+	bg_layer.layer = -10
+	add_child(bg_layer)
+	var bg := ColorRect.new()
+	bg.material = load(GameState.SKY_MATERIAL)
+	bg.color = UiKit.C_BG
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg_layer.add_child(bg)
+	var star_layer := CanvasLayer.new()
+	star_layer.layer = -5
+	add_child(star_layer)
+	_stars = CreditStars.new()
+	star_layer.add_child(_stars)
+
+	_world = Node2D.new()
+	add_child(_world)
+	_parade = Node2D.new()
+	_parade.name = "Parade"
+	_world.add_child(_parade)
+	_earth = Sprite2D.new()
+	_earth.texture = EARTH_TEX
+	_earth.scale = Vector2.ONE * EARTH_SCALE
+	_earth.visible = false
+	_world.add_child(_earth)
+	_ship = Node2D.new()
+	_world.add_child(_ship)
+	_flame = Sprite2D.new()
+	_flame.texture = FLAME_TEX
+	_flame.position = Vector2(-31, 0)
+	_flame.scale = Vector2(0.6, 0.6)
+	_ship.add_child(_flame)
+	_ship_sprite = Sprite2D.new()
+	_ship_sprite.texture = ship_texture
+	_ship_sprite.scale = Vector2(0.6, 0.6)
+	_ship.add_child(_ship_sprite)
+	_cam = Camera2D.new()
+	_world.add_child(_cam)
+	_cam.make_current()
+
+	_text_layer = CanvasLayer.new()
+	_text_layer.layer = 10
+	add_child(_text_layer)
+	_poem = VBoxContainer.new()
+	_poem.add_theme_constant_override("separation", 6)
+	_text_layer.add_child(_poem)
+	for key in POEM:
+		var l := UiKit.label("" if key == "" or key == "|" else tr(key), LINE_SIZE, UiKit.C_TEXT, true)
+		l.name = key if key.begins_with("CREDITS_") else "Gap"
+		if key == "|":
+			l.custom_minimum_size.y = LINE_SIZE * 3
+		l.add_theme_color_override("font_outline_color", Color(UiKit.C_BG, 0.85))
+		l.add_theme_constant_override("outline_size", 6)
+		_poem.add_child(l)
+	_card = _make_card()
+	_text_layer.add_child(_card)
+	_home = VBoxContainer.new()
+	_home.add_theme_constant_override("separation", 4)
+	for key in ["CREDITS_HOME_01", "CREDITS_HOME_02"]:
+		_home.add_child(UiKit.title_label(tr(key), 40))
+		(_home.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_home.modulate.a = 0.0
+	_text_layer.add_child(_home)
+	_hint = UiKit.label(_hint_text(), 13, UiKit.C_DIM)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_text_layer.add_child(_hint)
+
+	var top := CanvasLayer.new()
+	top.layer = 90
+	add_child(top)
+	_white = ColorRect.new()
+	_white.color = Color(1, 1, 1, 1)  # 150 Goal의 흰 번짐(StageBase Whiteout 1)을 그대로 이어받아 시작
+	_white.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_white.set_anchors_preset(Control.PRESET_FULL_RECT)
+	top.add_child(_white)
+	_apply()
+
+
+func _make_card() -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	var t := UiKit.title_label("G R A V I T A", 64)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	v.add_child(UiKit.label("Made by seuthootDev", 20, UiKit.C_MUTED, true))
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 26)
+	v.add_child(gap)
+	for line in [
+		"%s — Abstraction" % tr("CREDITS_MUSIC"),
+		"Tallbeard Studios · Ruskerdax",
+		"The Cynic Project · cynicmusic.com · pixelsphere.org",
+		"%s — Kenney · rubberduck" % tr("CREDITS_SOUND"),
+		"%s — Godot Engine" % tr("CREDITS_ENGINE"),
+	]:
+		v.add_child(UiKit.label(line, 18, UiKit.C_TEXT, true))
+	v.modulate.a = 0.0
+	return v
+
+
+func _hint_text() -> String:
+	var s := tr("CREDITS_HINT_FAST")
+	if bool(GameState.get_pref("credits_seen", false)):
+		s += "   ·   " + tr("CREDITS_HINT_SKIP")
+	return s
+
+
+func _physics_process(_delta: float) -> void:
+	if _done:
+		return
+	var step := speed_mult * (FAST_STEP if Input.is_action_pressed("ui_accept") else 1)
+	for i in step:
+		_f += 1
+		_tick()
+		if _done:
+			return
+	_apply()
+
+
+## 테스트·스크린샷용: 프레임 f까지 바로 감는다(레이아웃이 잡힌 뒤 — 한 프레임 이상 지난 뒤 부를 것).
+func jump_to(f: int) -> void:
+	while _f < f and not _done:
+		_f += 1
+		_tick()
+	if not _done:
+		_apply()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and bool(GameState.get_pref("credits_seen", false)):
+		get_viewport().set_input_as_handled()
+		_finish()
+
+
+## 한 프레임의 상태 결정(시점 표시만 — 그리기는 _apply).
+func _tick() -> void:
+	if _card_f < 0 and _poem_bottom() < 0.0:
+		_card_f = _f
+	if _card_f >= 0 and _end_f < 0 and _f >= _card_f + CARD_FADE_F + CARD_HOLD_F:
+		_end_f = _f
+		var w := _view().x
+		_ship_stop_x = _ship_x_fly(_end_f + END_ZOOM_F)
+		_stop_cam_x = _ship_stop_x + (0.5 - SHIP_SCREEN_X) * w / ZOOM_END
+		_earth_x = _stop_cam_x + (EARTH_SCREEN_X - 0.5) * w / ZOOM_END
+	if _end_f >= 0 and _arrive_f < 0 and _f >= _end_f + END_ZOOM_F + APPROACH_F:
+		_arrive_f = _f
+	if _arrive_f >= 0 and _f >= _arrive_f + 30 + WHITE_OUT_F:
+		_finish()
+
+
+func _finish() -> void:
+	if _done:
+		return
+	_done = true
+	GameState.set_pref("credits_seen", true)
+	GameState.goto_menu()
+
+
+func _view() -> Vector2:
+	return get_viewport_rect().size
+
+
+static func _ease(t: float) -> float:
+	t = clampf(t, 0.0, 1.0)
+	return t * t * (3.0 - 2.0 * t)
+
+
+func _ship_x_fly(f: int) -> float:
+	return SHIP_SPEED * f
+
+
+func _zoom() -> float:
+	if _end_f >= 0:
+		return lerpf(ZOOM_FLY, ZOOM_END, _ease(float(_f - _end_f) / END_ZOOM_F))
+	return lerpf(ZOOM_START, ZOOM_FLY, _ease(float(_f) / ZOOM_IN_F))
+
+
+func _poem_y() -> float:
+	return _view().y - float(maxi(_f - SCROLL_START_F, 0)) * (_view().y + _poem.size.y) / SCROLL_FRAMES
+
+
+func _poem_bottom() -> float:
+	return _poem_y() + _poem.size.y
+
+
+## 장 i(0~4) 첫 줄이 화면 가운데를 지나는 프레임(TCb가 기믹 구간을 맞출 때 씀).
+func chapter_center_frame(i: int) -> int:
+	var l := _poem.get_node(CHAPTER_FIRST[i]) as Control
+	var travel := _view().y * 0.5 + l.position.y  # 시작 y(화면 아래) → 줄이 가운데
+	return SCROLL_START_F + roundi(travel * SCROLL_FRAMES / (_view().y + _poem.size.y))
+
+
+func _apply() -> void:
+	var w := _view()
+	var z := _zoom()
+	var sx := _ship_x_fly(_f)
+	var sscale := 1.0
+	var salpha := 1.0
+	var cam_x := sx + (0.5 - SHIP_SCREEN_X) * w.x / z
+	if _end_f >= 0 and _f >= _end_f + END_ZOOM_F:
+		cam_x = _stop_cam_x
+		var u := float(_f - _end_f - END_ZOOM_F) / APPROACH_F
+		var e := 1.0 - pow(1.0 - clampf(u, 0.0, 1.0), 2.0)  # ease-out: 지구에 가까워질수록 느려짐
+		sx = lerpf(_ship_stop_x, _earth_x, e)
+		sscale = lerpf(1.0, 0.06, e)
+		salpha = clampf((1.0 - u) / 0.25, 0.0, 1.0)
+	_ship.position = Vector2(sx, 0.0)
+	_ship.scale = Vector2.ONE * sscale
+	_ship.modulate.a = salpha
+	_flame.scale = Vector2(0.6 * (1.0 + 0.10 * sin(_f * 0.9)), 0.6 * (1.0 + 0.06 * sin(_f * 1.7)))
+	_cam.zoom = Vector2.ONE * z
+	_cam.position = Vector2(cam_x, 0.0)
+	_earth.visible = _end_f >= 0
+	_earth.position = Vector2(_earth_x, 0.0)
+	_earth.rotation = 0.0 if _end_f < 0 else 0.0004 * (_f - _end_f)
+	(_stars as CreditStars).cam_x = cam_x * z
+	_stars.queue_redraw()
+
+	_poem.size.x = minf(w.x * 0.6, 720.0)
+	_poem.position = Vector2(w.x * POEM_CENTER_X - _poem.size.x * 0.5, _poem_y())
+	var ca := 0.0
+	if _card_f >= 0:
+		ca = clampf(float(_f - _card_f) / CARD_FADE_F, 0.0, 1.0)
+		if _end_f >= 0:
+			ca = minf(ca, 1.0 - clampf(float(_f - _end_f - CARD_OUT_AT) / CARD_FADE_F, 0.0, 1.0))
+	_card.modulate.a = ca
+	_card.size.x = w.x
+	_card.position = Vector2(0.0, (w.y - _card.size.y) * 0.5)
+	_home.modulate.a = 0.0 if _end_f < 0 else clampf(float(_f - _end_f - HOME_AT) / 90.0, 0.0, 1.0)
+	_home.size.x = w.x
+	_home.position = Vector2(0.0, w.y * 0.16)
+	_hint.size = Vector2(w.x - 24.0, 20.0)
+	_hint.position = Vector2(0.0, w.y - 30.0)
+	_hint.modulate.a = 0.0 if _end_f >= 0 else 0.55
+
+	var white := 1.0 - clampf(float(_f) / WHITE_IN_F, 0.0, 1.0)
+	if _arrive_f >= 0:
+		white = clampf(float(_f - _arrive_f - 30) / WHITE_OUT_F, 0.0, 1.0)
+	_white.color.a = white
+
+
+## 별 점 세 겹 패럴랙스(화면 좌표, 결정적 난수). cam_x = 카메라 x × 배율(화면 px).
+class CreditStars extends Node2D:
+	const LAYERS := [[70, 1.0, 0.10, 0.35], [45, 1.5, 0.25, 0.55], [24, 2.2, 0.55, 0.8]]  # 개수·반지름·패럴랙스·밝기
+	var cam_x := 0.0
+	var _pts: Array = []
+
+	func _ready() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 150
+		for li in LAYERS.size():
+			var arr: Array[Vector2] = []
+			for i in int(LAYERS[li][0]):
+				arr.append(Vector2(rng.randf(), rng.randf()))
+			_pts.append(arr)
+
+	func _draw() -> void:
+		var vs := get_viewport_rect().size
+		for li in LAYERS.size():
+			var r: float = LAYERS[li][1]
+			var par: float = LAYERS[li][2]
+			var c := Color(0.85, 0.9, 1.0, float(LAYERS[li][3]))
+			for p in _pts[li]:
+				var x := fposmod(p.x * vs.x - cam_x * par, vs.x)
+				draw_circle(Vector2(x, p.y * vs.y), r, c)

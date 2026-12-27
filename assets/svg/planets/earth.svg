@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- gravita: earth (TC 엔딩 크레딧 끝), 256x256, 원점=중심. 대기 글로우 = 반투명 원 겹침(필터 없음) -->
+<defs>
+<radialGradient id="sea" cx="0.38" cy="0.34" r="0.75">
+<stop offset="0" stop-color="#5FB8F2"/><stop offset="0.55" stop-color="#2A72C4"/><stop offset="1" stop-color="#173E86"/>
+</radialGradient>
+<radialGradient id="shade" cx="0.30" cy="0.28" r="0.85">
+<stop offset="0.55" stop-color="#0B1020" stop-opacity="0"/><stop offset="1" stop-color="#0B1020" stop-opacity="0.55"/>
+</radialGradient>
+<clipPath id="disc"><circle cx="128" cy="128" r="96"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="124" fill="#8FD3FF" fill-opacity="0.06"/>
+<circle cx="128" cy="128" r="114" fill="#8FD3FF" fill-opacity="0.09"/>
+<circle cx="128" cy="128" r="105" fill="#9ADCFF" fill-opacity="0.16"/>
+<circle cx="128" cy="128" r="96" fill="url(#sea)"/>
+<g clip-path="url(#disc)">
+<path d="M62 70 C74 56 98 52 110 60 C120 67 116 80 104 84 C96 87 98 98 106 104 C114 110 110 124 98 126 C86 128 80 118 72 116 C60 113 50 100 52 88 C53 80 56 75 62 70 Z" fill="#5FAE6A" stroke="#7FCB84" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M140 48 C152 42 172 46 184 56 C192 63 188 72 178 72 C170 72 166 80 172 88 C178 96 174 104 164 102 C154 100 150 90 142 88 C134 86 128 76 130 64 C131 57 134 51 140 48 Z" fill="#6DB36E" stroke="#8CCB86" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M150 120 C162 114 180 118 190 130 C198 140 196 158 186 170 C178 180 164 186 156 178 C150 172 154 162 150 154 C146 146 138 142 140 132 C141 126 145 122 150 120 Z" fill="#C9A86A" stroke="#DDBF85" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M156 132 C164 130 172 134 176 142 C172 148 164 146 160 152 C156 148 152 140 156 132 Z" fill="#6DB36E"/>
+<path d="M84 150 C94 146 108 150 112 162 C116 174 108 192 98 200 C90 206 82 200 82 190 C82 180 76 172 76 164 C76 157 79 152 84 150 Z" fill="#5FAE6A" stroke="#7FCB84" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M104 214 C120 208 148 208 166 214 C160 226 100 228 104 214 Z" fill="#EEF6FF"/>
+<path d="M44 96 C62 90 82 92 92 98 C80 102 62 104 46 102 Z" fill="#FFFFFF" fill-opacity="0.75"/>
+<path d="M118 112 C136 104 162 104 178 110 C166 116 140 118 120 118 Z" fill="#FFFFFF" fill-opacity="0.7"/>
+<path d="M128 40 C144 36 166 38 176 44 C160 46 142 46 128 44 Z" fill="#FFFFFF" fill-opacity="0.65"/>
+<path d="M120 178 C134 172 152 174 160 180 C146 184 130 184 120 182 Z" fill="#FFFFFF" fill-opacity="0.6"/>
+<path d="M60 136 C70 132 84 134 88 138 C78 141 68 141 60 140 Z" fill="#FFFFFF" fill-opacity="0.55"/>
+</g>
+<circle cx="128" cy="128" r="96" fill="url(#shade)"/>
+<circle cx="128" cy="128" r="96" fill="none" stroke="#BFEAFF" stroke-opacity="0.7" stroke-width="2.5"/>
+<ellipse cx="96" cy="84" rx="22" ry="12" fill="#FFFFFF" fill-opacity="0.12" transform="rotate(-30 96 84)"/>
+</svg>

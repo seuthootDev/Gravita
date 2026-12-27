@@ -10,6 +10,7 @@ const C_GOAL := UiKit.C_GOAL
 const C_DANGER := UiKit.C_DANGER
 ## 결과 패널이 뜬 직후 Space를 누르고 있던 입력이 버튼을 누르지 않게 막는 시간(초).
 const BUTTON_ARM_DELAY := 0.4
+const CREDITS_DELAY := 0.8  # TC: 150 WIN 뒤 흰 번짐이 다 찬 채 머무는 시간(초)
 
 var _stage: Node
 var _fuel_bar: ProgressBar
@@ -697,6 +698,11 @@ func _refresh_items() -> void:
 # --- 결과 오버레이 ---------------------------------------------------------
 
 func _on_cleared(star: bool, _fuel_ratio: float) -> void:
+	# TC: 마지막 칸(150) = 패널 없이 흰 번짐이 다 찬 뒤 엔딩 크레딧으로(기록은 win()이 이미 저장).
+	# 스테이지가 현재 씬일 때만(ReplayRunner·영상 도구 안에서는 씬을 바꾸지 않고 패널 그대로).
+	if GameState.is_final_stage(str(_stage.get("stage_id"))) and get_tree().current_scene == _stage:
+		get_tree().create_timer(CREDITS_DELAY).timeout.connect(GameState.goto_credits)
+		return
 	var panel := _open_panel("STAGE CLEAR", C_GOAL, "클리어")
 	var id := str(_stage.get("stage_id"))
 	var star_box := HBoxContainer.new()
@@ -718,7 +724,7 @@ func _on_cleared(star: bool, _fuel_ratio: float) -> void:
 	if GameState.has_next_stage(id):
 		buttons.append(_button("다음 스테이지", GameState.goto_next_stage, true))
 	elif GameState.is_final_stage(id):
-		buttons.append(_button("엔딩 보기", GameState.goto_ending, true))
+		buttons.append(_button("엔딩 보기", GameState.goto_credits, true))
 	else:
 		buttons.append(_button("스테이지 선택", GameState.goto_stage_select))
 	buttons.append(_button("다시 하기", GameState.restart_stage))

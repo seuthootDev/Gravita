@@ -10,7 +10,9 @@ const MUSIC := {
 	"stage": ["res://assets/audio/music/stage_seaside_endless_waves.ogg", "res://assets/audio/music/stage_seaside_coral_reef.ogg"],
 	"tess": ["res://assets/audio/music/tess_ludum_dare_32_05.ogg"],
 	"hard": ["res://assets/audio/music/hard_pondering_the_cosmos.mp3"],
+	"credits": ["res://assets/audio/music/menu_synthwave_4k.mp3"],  # TC: 크레딧 곡 자리 — 사람이 곡을 고르면 이 파일만 바꿈(지금은 메뉴 곡 임시, ASSETS 대기)
 }
+const CREDITS_SCENE := "res://scenes/ui/Credits.tscn"
 const SFX := {
 	"launch": "res://assets/audio/sfx/ui_confirm.wav",  # 출발 = 버튼음(사람 결정)
 	"swingby": "res://assets/audio/sfx/swingby.ogg",
@@ -222,6 +224,9 @@ func _process(delta: float) -> void:
 		return
 	if sc.is_in_group("stage"):
 		return  # 스테이지 곡은 StageAudio가 고른다
+	if sc.scene_file_path == CREDITS_SCENE:
+		play_music("credits")
+		return
 	for pre in MENU_SCENES:
 		if sc.scene_file_path.begins_with(pre):
 			play_music("menu")

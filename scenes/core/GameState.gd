@@ -6,7 +6,7 @@ extends Node
 const SAVE_PATH := "user://progress.cfg"
 const MENU_SCENE := "res://scenes/startScreen/StartScreen.tscn"
 const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
-const ENDING_SCENE := "res://scenes/ui/Ending.tscn"
+const CREDITS_SCENE := "res://scenes/ui/Credits.tscn"  # TC: 150 클리어 → 엔딩 크레딧 → 메뉴(옛 ui/Ending을 대신함)
 const RESCUE_BOOK_SCENE := "res://scenes/ui/RescueBook.tscn"
 const Rescues := preload("res://scenes/core/Rescues.gd")
 
@@ -763,10 +763,10 @@ func goto_rescue_book() -> void:
 	get_tree().change_scene_to_file(RESCUE_BOOK_SCENE)
 
 
-func goto_ending() -> void:
+func goto_credits() -> void:
 	current_stage_id = ""
 	clear_armed()
-	get_tree().change_scene_to_file(ENDING_SCENE)
+	get_tree().change_scene_to_file(CREDITS_SCENE)
 
 
 func goto_stage(id: String) -> void:

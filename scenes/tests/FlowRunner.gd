@@ -1,7 +1,7 @@
 extends Node
 
 ## 메뉴 흐름 테스트: 옛 저장 이전 → 진행도 초기화 → 선택 화면(150칸 29페이지 = 단원마다 한 페이지, 페이지 넘김 T22·T41·T57·T73·T90·T95b·T109·T117b·T125·T131·T135·T140·T146·T150·T155·T160) → Stage1(해법 입력, 저장 켜짐, 씬의 별) → 클리어 패널 첫 버튼("다음 스테이지")
-## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(stage150 전에는 "스테이지 선택" → 선택 화면이 새 칸의 페이지) → Ending(직접) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
+## → Stage2 → 마지막으로 만든 스테이지(STAGES 끝, 해법 입력) → 클리어 패널 첫 버튼(stage150 전에는 "스테이지 선택" → 선택 화면이 새 칸의 페이지) → (stage150이면 흰 번짐 → Credits → 메뉴, TC) → 준비 단계·별 먹고 실패 검사 → 선택 화면.
 ## 진행도 유지 확인: 시작할 때 직전 실행이 남긴 디스크 기록을 `[FLOW] persisted ...`로 출력한다(초기화 전). 두 번 실행하면 둘째 줄에 true가 나와야 한다.
 ## 출력: [FLOW] ... 줄들, 마지막 줄 `[FLOW] DONE ok=<bool>`. 끝나면 선택 화면에 머문다(스크린샷용).
 ## 실행: project_run(mode="custom", scene="res://scenes/tests/FlowRunner.tscn", autosave=false) 후 logs_read(source="game").
@@ -99,11 +99,19 @@ func _ready() -> void:
 		await get_tree().physics_frame
 	print("[FLOW] %s %s" % [last_id, res[0]])
 	_check("%s cleared with star" % last_id, res[0] == "WIN star=true")
-	await get_tree().create_timer(0.6).timeout
-	btn = _first_button(sl.get_node("HUD"))
-	print("[FLOW] %s clear panel button: %s" % [last_id, btn.text if btn else "none"])
-	var want := "엔딩 보기" if GameState.is_final_stage(last_id) else "스테이지 선택"
-	_check("%s clear panel button: %s" % [last_id, want], btn != null and btn.text == want)
+	if GameState.is_final_stage(last_id):
+		# TC: 마지막 칸은 패널 없이 흰 번짐 → 엔딩 크레딧 → (빨리 감아) 메뉴.
+		var cr := await _wait_scene("Credits")
+		_check("%s clear -> credits (no panel)" % last_id, cr != null)
+		if cr:
+			cr.speed_mult = 40
+			_check("credits -> menu", await _wait_scene("StartScreen") != null)
+			_check("credits seen saved", bool(GameState.get_pref("credits_seen", false)))
+	else:
+		await get_tree().create_timer(0.6).timeout
+		btn = _first_button(sl.get_node("HUD"))
+		print("[FLOW] %s clear panel button: %s" % [last_id, btn.text if btn else "none"])
+		_check("%s clear panel button: 스테이지 선택" % last_id, btn != null and btn.text == "스테이지 선택")
 	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
 	if GameState.UNIT_REWARDS.has(last_id):
 		# T56: 무작위 보상을 없앴다 — 표 그대로 받는다.
@@ -133,8 +141,6 @@ func _ready() -> void:
 		print("[FLOW] select after %s clear: page=%d" % [last_id, sel.page])
 		_check("select after %s clear opens page %d (slot %d)" % [last_id, want_page + 1, want_slot + 1], sel.page == want_page
 			and sel._cells[want_slot].visible)
-	GameState.goto_ending()
-	_check("ending reached", await _wait_scene("Ending") != null)
 	_check_unit_rewards()
 
 	await _check_prep_phase()
