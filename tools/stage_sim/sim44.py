@@ -901,7 +901,9 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
     CO = lay.get('collapse')
     if CO:
         # 엔진도 collapse_body()가 있는 것(행성·위성·블랙홀)만 삼킨다 — 나머지 기믹은 양쪽 다 남음. 능력 행성은 엔진이 능력 영역까지 끄므로 T161b 전엔 막음.
-        assert not any(p.get('ab') and p.get('ab') not in ('magnetar', 'sprite') for p in lay.get('planets', [])), 'sim44(T161g): 능력 행성 삼킴은 마그네타·요정만'
+        # T162d: 그 밖의 능력 행성(150 장식 초거대 제트)은 지평선 최대(body0 + (body1 − body0)·max(1, kmax)) + 몸체 여유 60보다 멀면 삼켜질 일이 없어 허용
+        c0_ = dict(COLLAPSE, **CO); hmax_ = c0_['body0'] + (c0_['body1'] - c0_['body0'])*max(1.0, c0_['kmax'])
+        assert not any(p.get('ab') and p.get('ab') not in ('magnetar', 'sprite') and math.hypot(p['p'][0] - CO['p'][0], p['p'][1] - CO['p'][1]) < hmax_ + 60.0 for p in lay.get('planets', [])), 'sim44(T161g·T162d): 지평선이 닿는 능력 행성 삼킴은 마그네타·요정만'
     if lag:
         assert not CO, 'sim44: lag 폴백에는 붕괴 블랙홀이 없음'
         assert not any(o.get('strong') for k_ in ('pulsar', 'wind', 'sun') for o in lay.get(k_, [])), 'sim35: lag 폴백(sim22)에는 강화판 B가 없음'

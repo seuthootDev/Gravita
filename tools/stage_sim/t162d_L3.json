@@ -206,26 +206,18 @@
  },
  "fuel2": 0.7,
  "sol2": [
-  45,
-  16,
+  50,
+  40,
   20,
   48,
   8
  ],
  "core_f2": 213,
  "band2": {
-  "L": [
-   0,
-   96
-  ],
-  "A": [
-   0,
-   42
-  ],
-  "N": [
-   10,
-   34
-  ]
+  "L": 81,
+  "A": 46,
+  "N": 32,
+  "note": "T162d 3rd: old (45,16,20) dies on tidal giant CORONA f204"
  },
  "elemsA": [
   {
@@ -246,8 +238,8 @@
    "wind": [
     {
      "p": [
-      1620.0,
-      680.0
+      1360.0,
+      530.0
      ],
      "size": [
       220,
@@ -262,8 +254,8 @@
    "worm": [
     {
      "p": [
-      1440.0,
-      820.0
+      1840.0,
+      860.0
      ],
      "partner": 1,
      "off": [
@@ -286,26 +278,26 @@
     },
     {
      "p": [
-      1300.0,
-      860.0
-     ],
-     "partner": -1,
-     "exit": true,
-     "hyper": true
-    },
-    {
-     "p": [
-      1420.0,
-      680.0
-     ],
-     "partner": -1,
-     "exit": true,
-     "hyper": true
-    },
-    {
-     "p": [
-      1540.0,
+      1700.0,
       900.0
+     ],
+     "partner": -1,
+     "exit": true,
+     "hyper": true
+    },
+    {
+     "p": [
+      1820.0,
+      720.0
+     ],
+     "partner": -1,
+     "exit": true,
+     "hyper": true
+    },
+    {
+     "p": [
+      1940.0,
+      940.0
      ],
      "partner": -1,
      "exit": true,
@@ -393,6 +385,43 @@
      "spin": -1.0,
      "strong": true,
      "hyper": true
+    },
+    {
+     "p": [
+      1250.1,
+      839.1
+     ],
+     "cls": 0,
+     "ab": "magnetar",
+     "spin": -1.0,
+     "phase": 3.1,
+     "strong": true,
+     "hyper": true
+    },
+    {
+     "p": [
+      1840.0,
+      110.0
+     ],
+     "cls": 0,
+     "ab": "giant",
+     "strong": true,
+     "hyper": true,
+     "dir": -90.0,
+     "phase": 0.0,
+     "deco": true
+    }
+   ],
+   "storm": [
+    {
+     "p": [
+      2750.0,
+      890.0
+     ],
+     "r": 40.0,
+     "strong": true,
+     "hyper": true,
+     "deco": true
     }
    ]
   },
@@ -586,5 +615,104 @@
   47,
   34,
   17
+ ],
+ "elemsB": [
+  {
+   "wind": [
+    {
+     "p": [
+      768.3,
+      637.1
+     ],
+     "size": [
+      228.0,
+      93.0
+     ],
+     "ang": 60.0,
+     "hyper": true,
+     "bend": 553.0
+    }
+   ]
+  },
+  {
+   "refl": [
+    {
+     "p": [
+      2750.0,
+      340.0
+     ],
+     "ang": 0.0,
+     "len": 110.0,
+     "boost": true,
+     "hyper": true
+    }
+   ]
+  },
+  {
+   "worm": [
+    {
+     "p": [
+      2480.0,
+      860.0
+     ],
+     "partner": 1,
+     "off": [
+      48,
+      0
+     ],
+     "alt": 2,
+     "off_b": [
+      48,
+      0
+     ],
+     "alt2": 3,
+     "off_c": [
+      48,
+      0
+     ],
+     "per": 240,
+     "ph": 0,
+     "hyper": true
+    },
+    {
+     "p": [
+      2340.0,
+      900.0
+     ],
+     "partner": -1,
+     "exit": true,
+     "hyper": true
+    },
+    {
+     "p": [
+      2460.0,
+      720.0
+     ],
+     "partner": -1,
+     "exit": true,
+     "hyper": true
+    },
+    {
+     "p": [
+      2580.0,
+      940.0
+     ],
+     "partner": -1,
+     "exit": true,
+     "hyper": true
+    }
+   ]
+  }
+ ],
+ "star150": [
+  894.0,
+  542.0
+ ],
+ "sol2_old": [
+  45,
+  16,
+  20,
+  48,
+  8
  ]
 }
