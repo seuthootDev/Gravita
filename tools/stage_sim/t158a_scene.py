@@ -1,9 +1,9 @@
 # T158a: t158a_D.json(t158a_dbl.py save: 본 맵 D · 층별 해법 sol · 방 답 가운데 cA·cB · 방 들어간 프레임 cf) -> scenes/stages/stage146/Stage146.tscn
 # (이중 테서랙트 일반 2 직렬, 틀 = t158b_scene.py + t156a_scene.py 강화판 다섯). python t158a_scene.py [write] [chk]
-# 별 = 임시 (580,710)·별 해법 (94,147,28) — 별 띠 ⏸ 사람 결정 대기(stage146.md 넷째 바퀴). 아이템 = 용암 능력 무효 (120,18,48), _t158a_itsol.py.
+# 별 = 층 3 기본 해법 길 위 (1154.9,93.8)(t158a_star8, INBOX 12-26 22:30 ②·22:45: 정석 루트 = 기본 해법 = 별 해법 → 별 해법 export 없음, ReplayRunner가 기본 해법의 별을 잼). 아이템 = 용암 능력 무효 (120,18,48), _t158a_itsol.py.
 import json, os, sys, copy, sim42, sim43
 J = json.load(open('t158a_D.json')); D = J['D']; SOLS = J['sol']; cA, cB = J['cA'], J['cB']; CF = J['cf']
-SP = tuple(json.loads(os.environ.get('SP146', '[580, 710]'))); STAR = tuple(json.loads(os.environ.get('ST146', '[94, 147, 28]')))
+SP = tuple(json.loads(os.environ.get('SP146', '[1154.9, 93.8]'))); STAR = None
 SOL = tuple(SOLS[2]); ITEM = (120, 18, 48)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n = s; return f"PackedInt32Array({L+a}, {L+a+n})"
@@ -74,9 +74,7 @@ world_bounds = Rect2(0, 0, {B['wb'][2]}, {B['wb'][3]})
 max_speed = {B['vmax']}
 solution_thrust = {thr(SOL)}
 launch_frame = {SOL[0]}
-star_solution_thrust = {thr(STAR)}
-star_launch_frame = {STAR[0]}
-item_solution_thrust = {thr(ITEM)}
+{'' if STAR is None else f'star_solution_thrust = {thr(STAR)}' + chr(10) + f'star_launch_frame = {STAR[0]}' + chr(10)}item_solution_thrust = {thr(ITEM)}
 item_launch_frame = {ITEM[0]}
 item_solution_items = {{
 "Lava": "ability_off"
@@ -104,7 +102,7 @@ mouse_filter = 2
 '''
 if 'chk' in sys.argv:
     m3 = sim43.main3(D, 0, 0); m3s = dict(m3, star=SP); li = copy.deepcopy(m3); li['planets'][[k for k, p in enumerate(li['planets']) if p.get('ab') == 'fire'][0]]['item'] = 'ability_off'
-    for nm, s_, q_ in (('base', SOL, m3s), ('star', STAR, m3s), ('item', ITEM, li), ('item without', ITEM, m3), ('idle', (0, 0, 0), m3)):
+    for nm, s_, q_ in (('base', SOL, m3s),) + ((('star', STAR, m3s),) if STAR else ()) + (('item', ITEM, li), ('item without', ITEM, m3), ('idle', (0, 0, 0), m3)):
         L, a, n = s_; r = sim42.run(q_, [L+a], [L+a+n] if n else [L+a], L=L, maxf=3000); print(nm, int(r['res'][0]), 'fuel left %.3f' % r['fuel'][0], 'star', bool(r['got'][0]) if 'got' in r else '-')
 if 'write' in sys.argv:
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scenes', 'stages', 'stage146', 'Stage146.tscn')
