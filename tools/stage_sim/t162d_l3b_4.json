@@ -1,0 +1,102 @@
+[
+{
+"A3": 22.0,
+"fu3": 0.57,
+"L3": {
+"sun": [
+{
+"p": [
+1044.8,
+149.2
+],
+"strong": true,
+"hyper": true,
+"phase": 2.88
+}
+],
+"worm": [
+{
+"p": [
+1125.0,
+635.0
+],
+"partner": 1,
+"alt": 2,
+"alt2": 3,
+"hyper": true,
+"ph": 60,
+"off": [
+0.0,
+0.0
+],
+"off_b": [
+0.0,
+0.0
+],
+"off_c": [
+0.0,
+0.0
+]
+},
+{
+"p": [
+1696.1,
+317.6
+],
+"partner": -1,
+"exit": true,
+"hyper": true
+},
+{
+"p": [
+194.1,
+286.8
+],
+"partner": -1,
+"exit": true,
+"hyper": true
+},
+{
+"p": [
+1537.4,
+781.1
+],
+"partner": -1,
+"exit": true,
+"hyper": true
+}
+],
+"planets": [
+{
+"p": [
+1609.9,
+690.8
+],
+"cls": 1,
+"ab": "sprite",
+"fan": 90,
+"spin": -1.0,
+"strong": true,
+"hyper": true
+}
+]
+},
+"EB": {
+"wind": [
+{
+"p": [
+768.3,
+637.1
+],
+"size": [
+228.0,
+93.0
+],
+"ang": 60.0,
+"hyper": true,
+"bend": 553.0
+}
+]
+}
+}
+]
