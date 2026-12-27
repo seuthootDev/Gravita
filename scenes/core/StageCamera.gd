@@ -5,6 +5,7 @@ extends Camera2D
 ## 준비 단계: 전체 보기로 시작, 휠 확대·축소(전체 보기 배율 ~ 1.0), 드래그·방향키 이동, F 전체 보기.
 ## 출발: FOLLOW_BLEND_FRAMES 동안 배율 1.0 + 우주선 중심으로 옮겨 가고, 그 뒤 우주선을 따라간다.
 ## 결과·실패(T107): RESULT_BLEND_FRAMES 동안 전체 보기로 물러나 결과 궤적 전체가 보이고, 그 뒤 준비 단계 둘러보기 입력이 다시 켜진다.
+## 붕괴 피날레(INBOX 2026-12-28 01:20 ②): 붕괴 블랙홀이 있으면 우주선과 지평선을 함께 담도록 물러난다(_follow_finale).
 ## 보이는 것만 바꾼다(시뮬·판정·리플레이 무관). 위치는 _physics_process와 입력 처리에서만 바꾼다.
 
 const NAME := "StageCamera"
@@ -17,6 +18,11 @@ const FOLLOW_BLEND_FRAMES := 30
 const FOLLOW_RATE := 8.0
 ## 결과 뒤 전체 보기로 물러나는 시간(물리 프레임, 0.5초).
 const RESULT_BLEND_FRAMES := 30
+## 붕괴 블랙홀 피날레 카메라(INBOX 2026-12-28 01:20 ②): 우주선 둘레·지평선 바깥 여백(세계 px)과 옮겨 가는 빠르기(1/초).
+const FIN_SHIP_PAD := 220.0
+const FIN_HOLE_PAD := 80.0
+const FIN_RATE := 1.5
+const COLLAPSE_GROUP := "collapse"  # CollapseHole.GROUP
 
 var stage: Node2D
 var bounds := Rect2()
@@ -160,6 +166,11 @@ func _physics_process(delta: float) -> void:
 			set_view(zoom.x, position + dir * PAN_SPEED * delta / zoom.x)
 		return
 	var ship: Node2D = stage.get("ship")
+	if _follow_f >= FOLLOW_BLEND_FRAMES and stage.get("finale_active"):
+		var hole := get_tree().get_first_node_in_group(COLLAPSE_GROUP) as Node2D
+		if hole:
+			_follow_finale(ship.global_position, hole, delta)
+			return
 	var target := clamp_center(ship.global_position, 1.0)
 	if _follow_f < FOLLOW_BLEND_FRAMES:
 		_follow_f += 1
@@ -169,6 +180,20 @@ func _physics_process(delta: float) -> void:
 		position = clamp_center(_from_pos.lerp(target, t), z)
 	else:
 		position = position.lerp(target, 1.0 - exp(-FOLLOW_RATE * delta))
+
+
+## 피날레 동안 우주선과 커지는 붕괴 블랙홀(지평선 = 보이는 몸체)을 한 화면에 담는다(보이기만).
+func _follow_finale(ship_pos: Vector2, hole: Node2D, delta: float) -> void:
+	var r := Rect2(ship_pos - Vector2.ONE * FIN_SHIP_PAD, Vector2.ONE * FIN_SHIP_PAD * 2.0)
+	var hr: float = float(hole.get("horizon")) + FIN_HOLE_PAD
+	r = r.merge(Rect2(hole.global_position - Vector2.ONE * hr, Vector2.ONE * hr * 2.0))
+	r = r.intersection(bounds)
+	var vp := view_size()
+	var zt := clampf(minf(vp.x / r.size.x, vp.y / r.size.y), fit_zoom, 1.0)
+	var w := 1.0 - exp(-FIN_RATE * delta)
+	var z := lerpf(zoom.x, zt, w)
+	zoom = Vector2(z, z)
+	position = clamp_center(position.lerp(r.get_center(), w), z)
 
 
 func _on_result() -> void:
