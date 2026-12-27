@@ -186,6 +186,19 @@ var finale_arrived := false
 ## T161a 붕괴: 삼켜진 노드 → [삼킨 frame, 처음 자리, 처음 scale, 블랙홀 자리]. 첫 삼킴 frame(테스트 OBJ), 흰 번짐 층.
 var _swallowed := {}
 var collapse_swallow_frame := -1
+## INBOX 2026-12-28 01:20 ① 피날레 끌림(그림만): 끌리는 노드 → [시작 frame, 처음 자리, 처음 scale, 그룹, Area, 블랙홀까지 거리].
+## 끌림 시작 = 물리에서 뗌(_detach) — 우주선이 그 천체 영향 밖이고 다시 닿지 않을 때만 시작해서 우주선 길은 그대로.
+var _pulled := {}
+var _pull_cands: Array = []  # [노드, finale_path 순번(-1 = 피날레 요소 아님)] — 피날레 첫 프레임에 모음
+var _pull_touched := {}  # 우주선이 닿은 피날레 요소 순번
+var _pull_collected := false
+var _pull_last := -1000
+const PULL_GAP := 10  # 끌림 시작 사이 최소 frame(한꺼번에 떨어지지 않게)
+var collapse_pull_on := true  # 시험 비교용(끄면 고치기 전과 같음)
+const PULL_REACH := 1.25  # 블랙홀 중력 반경 × 이 값이 천체에 닿으면 끌림 후보(가까운 것부터)
+const PULL_SHIP_CLEAR := 60.0  # 우주선 ↔ 천체 영향 범위 여유
+const PULL_LINE_CLEAR := 160.0  # 우주선 ↔ 천체→블랙홀 직선 여유(떨어지는 길이 우주선을 덮지 않게)
+const PULL_TOUCH := 140.0  # 우주선이 이 거리 안에 들면 그 피날레 요소에 "닿음"
 var _whiteout: CanvasLayer = null
 var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 ## T126a 테서랙트 층. tess_room == null이면 늘 MAIN2 취급(옛 스테이지는 한 줄도 다르게 돌지 않는다).
@@ -1382,6 +1395,8 @@ func _apply_collapse() -> void:
 		for c in get_tree().get_nodes_in_group(COMET_GROUP) + get_tree().get_nodes_in_group(SUN_GROUP):
 			if c.has_method("collapse_update"):
 				c.collapse_update(h)
+	if collapse_pull_on and finale_active and finale != null and finale.ride and not finished:
+		_collapse_pull(holes[0])
 	for n in _swallowed.keys():
 		var rec: Array = _swallowed[n]
 		var t := clampf(float(frame - int(rec[0])) / BodyClass.COLLAPSE_SWALLOW_F, 0.0, 1.0)
@@ -1406,6 +1421,15 @@ func _unswallow_layer() -> void:
 	for h in get_tree().get_nodes_in_group(COLLAPSE_GROUP):
 		if h.has_method("set_layer"):
 			h.set_layer(tess_layer / 2)
+	for n in _pulled.keys():  # 피날레 끌림 도중(층이 바뀌는 일은 없지만 같은 규약으로 되돌림)
+		if is_instance_valid(n):
+			var pr: Array = _pulled[n]
+			_swallowed[n] = [0, pr[1], pr[2], Vector2.ZERO, pr[3], pr[4], pr[1], pr[6]]
+	_pulled.clear()
+	_pull_cands.clear()
+	_pull_touched.clear()
+	_pull_collected = false
+	_pull_last = -1000
 	for n in _swallowed.keys():
 		if not is_instance_valid(n):
 			continue
@@ -1413,9 +1437,11 @@ func _unswallow_layer() -> void:
 		if rec.size() < 6 or (rec[4] as Array).has(&"orange_hole"):
 			n.visible = false
 			continue
-		n.global_position = rec[1]
+		n.global_position = rec[6] if rec.size() > 6 else rec[1]
 		n.scale = rec[2]
+		n.rotation = rec[7] if rec.size() > 7 else n.rotation
 		n.visible = true
+		_show_viz(n, true)
 		for grp in rec[4]:
 			n.add_to_group(grp)
 		for e in rec[5]:
@@ -1441,3 +1467,116 @@ func _swallow(g: Node, h: Node) -> void:
 			areas.append([a, a.monitoring, a.monitorable])
 			a.set_deferred("monitoring", false)
 			a.set_deferred("monitorable", false)
+
+
+## INBOX 2026-12-28 01:20 ① 피날레 끌림(그림만, 150 설계 줄): 화면에 보이는 천체가 하나씩 붕괴 블랙홀로 떨어진다.
+## 시작 순간 물리에서 떼므로(그룹·Area 끔) 그 뒤 우주선 길에 영향이 없다 — 그래서 우주선이 그 천체 영향 밖이고,
+## 떨어지는 직선이 우주선에서 멀고, 피날레 요소면 우주선이 지나간 뒤에만 시작한다. 지평선에 닿으면 평소 삼킴 그림.
+func _collapse_pull(h: Node) -> void:
+	if not _pull_collected:
+		_pull_collected = true
+		_collect_pull_cands()
+	var sp := ship.global_position
+	var ti := _pull_touched.size()  # 피날레 요소는 순서대로만 "닿음"(고리라 뒤 요소 곁을 먼저 지나기도 함)
+	if ti < finale.finale_path.size():
+		var e := finale.get_node_or_null(finale.finale_path[ti]) as Node2D
+		if e == null or e.global_position.distance_to(sp) < PULL_TOUCH:
+			_pull_touched[ti] = true
+	var hp: Vector2 = h.global_position
+	for c in _pull_cands:
+		var n: Node2D = c[0]
+		if _pulled.has(n) or _swallowed.has(n) or not is_instance_valid(n):
+			continue
+		var p0 := n.global_position
+		var d0 := p0.distance_to(hp)
+		if d0 > float(h.gravity_radius) * PULL_REACH:
+			continue
+		var fi: int = c[1]
+		if fi >= 0:
+			var passed := _pull_touched.has(fi + 1) if fi + 1 < finale.finale_path.size() \
+					else sp.distance_to(goal.global_position) < p0.distance_to(goal.global_position) * 0.5
+			if not passed:
+				continue
+		if sp.distance_to(p0) < _pull_reach(n) + PULL_SHIP_CLEAR:
+			continue
+		if Geometry2D.get_closest_point_to_segment(sp, p0, hp).distance_to(sp) < PULL_LINE_CLEAR:
+			continue
+		if frame - _pull_last < PULL_GAP:
+			break
+		_pull_last = frame
+		var det := _detach(n)
+		_pulled[n] = [frame, p0, n.scale, det[0], det[1], d0, n.rotation]
+		_show_viz(n, false)
+	for n in _pulled.keys():
+		var pr: Array = _pulled[n]
+		var t := float(frame - int(pr[0]))
+		var big: float = pr[5]
+		var dur := 60.0 + 0.05 * big
+		var e2 := minf(t / dur, 1.0)
+		var p0: Vector2 = pr[1]
+		n.global_position = p0.lerp(hp, e2 * e2)
+		if n.has_method("collapse_update"):
+			n.collapse_update(h)  # 조석 거성: 물방울 꼬리가 블랙홀 쪽으로 늘어남(돌리지 않음)
+		else:
+			n.rotation = float(pr[6]) + 0.004 * t * t / maxf(dur, 1.0)
+		var body: float = n.collapse_body() if n.has_method("collapse_body") else 20.0
+		if n.global_position.distance_to(hp) - body <= float(h.horizon) or e2 >= 1.0:
+			_swallowed[n] = [frame, n.global_position, pr[2], hp, pr[3], pr[4], p0, pr[6]]
+			_pulled.erase(n)
+
+
+## 끌림 후보: 지금 보이는 천체(삼킬 수 있는 몸체 · 조석 거성 · 허리케인 · 지나온 문). 혜성(스스로 빨려 듦)·Goal·붕괴 블랙홀은 뺌.
+func _collect_pull_cands() -> void:
+	var fin_idx := {}
+	for i in finale.finale_path.size():
+		var e := finale.get_node_or_null(finale.finale_path[i])
+		if e != null:
+			fin_idx[e] = i
+	for n in get_children():
+		if not (n is Node2D) or n == ship or n == goal or n == finale or not (n as Node2D).is_visible_in_tree():
+			continue
+		if n.is_in_group(COLLAPSE_GROUP) or n.is_in_group(COMET_GROUP) or _swallowed.has(n):
+			continue
+		if n.has_method("collapse_body") or n.is_in_group(SUN_GROUP) or n.is_in_group("hurricane"):
+			_pull_cands.append([n, int(fin_idx.get(n, -1))])
+
+
+## 그 천체가 우주선에 닿을 수 있는 거리(중력 반경·몸체·코로나·위험 반경 중 큰 것).
+func _pull_reach(n: Node) -> float:
+	var r := 0.0
+	if n.has_method("get_gravity_radius"):
+		r = maxf(r, float(n.get_gravity_radius()))
+	if n.has_method("collapse_body"):
+		r = maxf(r, float(n.collapse_body()))
+	for k in ["corona_radius", "ring_radius", "hazard_radius", "radius", "body_radius"]:
+		var v = n.get(k)
+		if v is float or v is int:
+			r = maxf(r, float(v) * (2.0 if k == "radius" else 1.0))
+	if "size" in n and n.get("size") is Vector2:
+		r = maxf(r, (n.get("size") as Vector2).length() * 0.5)
+	if "length" in n and (n.get("length") is float or n.get("length") is int):
+		r = maxf(r, float(n.get("length")) * 0.5)
+	return r
+
+
+## 물리에서 뗌(삼킴과 같은 방식): 이름 없는 그룹을 빼고 Area를 끔. [그룹, Area 기록]을 돌려줌.
+func _detach(g: Node) -> Array:
+	var groups: Array = []
+	var areas: Array = []
+	for grp in g.get_groups():
+		if not String(grp).begins_with("_"):
+			groups.append(grp)
+			g.remove_from_group(grp)
+	for a in [g] + g.find_children("*", "Area2D", true, false):
+		if a is Area2D:
+			areas.append([a, a.monitoring, a.monitorable])
+			a.set_deferred("monitoring", false)
+			a.set_deferred("monitorable", false)
+	return [groups, areas]
+
+
+## 그 천체의 중력장 점선(GravityViz 자식)을 보이기/숨기기 — 떼어 낸 천체는 중력이 없으니 숨긴다.
+func _show_viz(n: Node, on: bool) -> void:
+	for c in n.get_children():
+		if c.name.begins_with("GravityViz") and c is CanvasItem:
+			(c as CanvasItem).visible = on
