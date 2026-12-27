@@ -25,7 +25,14 @@
 - **검증:** checks PASS · `Credits.tscn` 단독 실행 스크린샷(흰 걷힘·줌인 직후·시 중간·카드·지구) · 150 해법 재생 → Goal → 크레딧 진입(창 모드 `_tmp/rv150.tscn` 또는 FlowRunner) · 로그 에러 0.
 
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
-- (TCa 실행 뒤 채움)
+- 스크린샷: ![](../screenshots/TCa-credits.png) (줌인 직후 f100 · 1장 f1000 · 카드 f6700 · 지구 f7720, 도구 `_tmp/cr_jump.tscn` = `jump_to` 지점마다 PNG 저장)
+- 시 열 위치: 가운데 열(우주선 x 0.38) → 첫 실행에서 글 줄이 우주선 위를 지나 겹침 → **시 열 가운데 0.62·폭 ≤ 720, 우주선 0.26** → 글이 우주선을 안 덮고, 우주선 앞(오른쪽)이 글·기믹 자리로 트임. "조금 뒤쪽"(PLAN)보다 더 뒤지만 겹침이 없는 쪽을 고름.
+- 카드 위치: 시 열과 같이 오른쪽 vs **화면 가운데(PLAN 그대로)** → 가장 긴 줄(The Cynic Project …)이 우주선 코에서 약 10px 떨어져 안 겹침, 가운데 유지.
+- 흰 이음: Goal 흰 번짐 → 크레딧 첫 화면 흰색 → 걷히며 줌인(f40 회색 반투명 화면에서 우주선이 커지는 것 확인). 암전 없음.
+- 지구 자전: 처음 `0.0006·_f`라 f8000에서 구름이 세로로 서 보임 → 물러나기 시작부터 `0.0004·(f − end_f)`(거의 정면 그대로).
 
 ## 구현 결과 (마감 시 작성)
-- (TCa 진행 중)
+- **TCa 만든 것(2026-12-28):** `scenes/ui/Credits.gd/.tscn` · `GameState.goto_credits`(옛 `ui/Ending`·`goto_ending` 지움) · `HUD._on_cleared` 마지막 칸 = 패널 없이 0.8초 뒤 크레딧(현재 씬일 때만) · `Audio.MUSIC["credits"]`(메뉴 곡 임시) · `assets/svg/planets/earth.svg` · `strings.csv` `CREDITS_LINE_01..29`·`HOME_01/02`·`MUSIC`·`SOUND`·`ENGINE`·`HINT_FAST`·`HINT_SKIP` 13언어(en = 초안 영어판 그대로, ko = 한국어판) · 글꼴 서브셋 다시 · FlowRunner 마지막 칸 = "clear → credits (no panel)"·"credits → menu"·"credits seen saved".
+- **수치:** 흰 걷힘 72f · 줌인 108f(1 → 2.4) · 우주선 1.5px/f · 시 스크롤 150f부터 6300f · 카드 등장 f6451(1152×648) + 페이드 60 + 12초 · 물러남 180f(→ 1.3) · 접근 420f · 흰 빛 90f → 메뉴 ≈ f7980(2분 13초). 장 첫 줄이 가운데 오는 프레임 = 980·2036·3306·4257·5100(TCb 기믹 구간 기준).
+- **확인:** checks PASS · FlowRunner 창 모드 `DONE ok=true`(150 WIN → Credits → StartScreen) · 에디터 실행 게임 로그 에러 0.
+- **남은 것:** TCb 회상 비행 · TCc 카드 (나)·메뉴 크레딧/라이선스 화면·스크린샷 넷·마감·`loop/STOP`. 개발 PC 진행도에 `credits_seen`이 켜짐(첫 실행 시험 때) — Esc 안내가 바로 보임, 문제 없음.
