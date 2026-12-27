@@ -18,7 +18,7 @@ def worm(n, W):  # W = [입구, 출구 A, B, C]
                      partner_c_path=NP(n + 'C'), arrival_offset_c=v(i.get('off_c', (48, 0))), swap_phase=int(i.get('ph', 0)))
     for k, e in enumerate(W[1:]): s += nd(n + 'ABC'[k], 'wc', e['p'], portal_tint=TINT[k], exit_only='true', beat_source=NP(n), **({'beat_slot': k} if k else {}))
     return s
-b = nd('CollapseHole', 'ch', l1['collapse']['p'], finale_u_seconds=FIN['FU'], grow_max=FIN['KM'], finale_rate=FIN['RATE'],
+b = nd('CollapseHole', 'ch', l1['collapse']['p'], finale_u_seconds=FIN['FU'], grow_max=FIN['KM'], finale_rate=FIN['RATE'], whiteout_after_seconds=8.0,
        layer_age_seconds=f"PackedFloat32Array(0, {l2['age2']}, {l3['A3']})")
 b += nd('PlanetM', 'rock', l1['planets'][0]['p'], size_class=l1['planets'][0]['cls']) + viz('PlanetM')
 for k, c in enumerate(l1['comet']):

@@ -24,6 +24,9 @@ const SVG_BODY := 100.0  # blackhole_collapse.svg 몸 반지름
 @export var finale_rate := 1.0
 ## 흰 번짐(그림만): 피날레 중 Goal 거리가 이 안이면 번지기 시작해 Goal에서 100%.
 @export var whiteout_distance := 420.0
+## 흰 번짐이 시작될 수 있는 피날레 경과 시간(초, INBOX 2026-12-28 01:20). 그 전에 Goal 곁을 지나도 번지지 않고, 한 번 시작하면 줄지 않음(실패 때만 되돌림).
+## 0 = 진입부터(옛 동작, 줄지 않음만 새로). 150 = 8초(중간에 Goal 263px 곁을 지나는 고리 뒤, 마지막 접근은 11초쯤).
+@export var whiteout_after_seconds := 0.0
 ## T162a 층마다 이어 자람: 이중 테서랙트 본 맵 1·2·3(층 0·1·2)의 시작 나이(초). 피날레 전 나이 = 시작 나이 + 층 frame.
 ## 비면 0(옛 동작). 방은 그 층 frame을 이어 가므로 같은 시작 나이. 시뮬 sim44 lay['collapse']['age0'](초, 층마다 run).
 @export var layer_age_seconds := PackedFloat32Array()
@@ -36,6 +39,7 @@ var gravity_radius := 0.0
 var gravity_min_dist: float = BodyClass.COLLAPSE["min_dist"]
 var horizon := 0.0
 var k := 0.0
+var _ring_shown := true
 
 
 func _ready() -> void:
@@ -82,7 +86,9 @@ func update_state(frame: int, fin: bool, fe: int) -> void:
 	if viz and "radius" in viz and absf(viz.radius - gravity_radius) > 0.5:
 		viz.radius = gravity_radius
 		viz.queue_redraw()
-	queue_redraw()
+	if (k < 1.0) != _ring_shown:  # 점선 원은 피날레 전/후로만 바뀜 — 매 프레임 다시 그리지 않음(렉, INBOX 2026-12-28 01:20)
+		_ring_shown = k < 1.0
+		queue_redraw()
 
 
 func get_gravity_accel(world_pos: Vector2) -> Vector2:

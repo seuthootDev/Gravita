@@ -1395,7 +1395,9 @@ func _apply_collapse() -> void:
 		var h0: Node = holes[0]
 		var gr := 26.0 + BodyClass.SHIP_REACH_RADIUS
 		var d := ship.global_position.distance_to(goal.global_position)
-		_whiteout.target = clampf(1.0 - (d - gr) / maxf(float(h0.whiteout_distance) - gr, 1.0), 0.0, 1.0)
+		if frame - _finale_enter_frame >= roundi(float(h0.whiteout_after_seconds) * 60.0):
+			var w := clampf(1.0 - (d - gr) / maxf(float(h0.whiteout_distance) - gr, 1.0), 0.0, 1.0)
+			_whiteout.target = maxf(_whiteout.target, w)  # 마지막 접근에서 한 번 시작하면 줄지 않음(실패 = game_over가 0으로)
 
 
 ## T162a 층이 바뀔 때(_reset_layer): 붕괴 블랙홀을 이 본 맵 층(tess_layer / 2)의 시작 나이로 두고, 앞 층에서 삼킨 것을
