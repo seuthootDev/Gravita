@@ -4,6 +4,8 @@
 #  → 중력 첫 항(min_dist 40). 검사 끝(r_ == 0일 때): 우주선 중심 거리 < 지평선 → 5 BLACK_HOLE, 피날레 전 f ≥ limit_f → 21 COLLAPSE(보호막 못 막음).
 #  T161a는 BB 줄만 삼킴(엔진도 collapse_body() 있는 것만 — 태양·포대 등은 양쪽 다 남음), 능력 행성과 함께면 assert(T161b). collapse가 없으면 sim42와 비트까지 같다(t161a.py eq).
 #  아래는 sim42 머리말.
+# T162a 층마다 이어 자람(엔진 CollapseHole.layer_age_seconds): lay['collapse'] 선택 키 age0 = 이 층 시작 나이(초) → 피날레 전 u = age0_f + f,
+#  시간 초과 = age0_f + f ≥ limit_f(COLf[12]). 없으면 0 = 그대로. 층 하나 = run 하나(③-23).
 # T161d 초강화 이중 테서랙트(엔진 TesseractRoom.hyper + OrangeHole 끌림): lay['tess'] 선택 키 pull = 초(collapse 필요). 층 frame f → s = min(f/pull_f, 1)²,
 #  문 자리 = p0 + (c − p0)·s(BBP 종류 12 줄) · 삼킴 줄에 종류 12(중심 거리 − 몸체 ≤ 지평선) · 코어 판정 = BBP[f] 자리 + 삼킴 마스크. pull 없으면 그대로(TROOM[10] = 0).
 # T151b sim42 = sim41 + 강화판 I(엔진 Turret SHELL/DEPLOY + strong). turret 항목 strong=True:
@@ -330,7 +332,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
                 if infin:
                     kk = min((COLf[7] + f - fine)/COLf[6], COLf[8])
                 else:
-                    kk = min(f/COLf[6], 1.0)
+                    kk = min((f + COLf[12])/COLf[6], 1.0)
                 ch = COLf[2] + (COLf[3]-COLf[2])*kk; cr = COLf[4] + (COLf[5]-COLf[4])*kk; cs = COLf[9] + (COLf[10]-COLf[9])*kk
                 for j in range(nBB):
                     tq = BBf[j, 6]
@@ -779,7 +781,7 @@ def _kern(A, B, A2, B2, A3, B3, hasA3, SH, L, maxf, trace,
             if has_col and r_ == 0:  # T161a 지평선 → 시간 초과(엔진 _apply_hazards 끝)
                 if math.hypot(x-COLf[0], y-COLf[1]) < ch:
                     r_ = 5; f_r = f+1
-                elif (not infin) and f >= COLf[6]:
+                elif (not infin) and f + COLf[12] >= COLf[6]:
                     r_ = 21; f_r = f+1
             if r_ != 0 and infin and fina < 0:
                 fina = f - fine
@@ -1178,10 +1180,10 @@ def run(lay, A, B, L=0, A2=None, B2=None, grav=True, maxf=2400, trace=False, lag
              SPR_FUEL=g['SPRITE_FUEL']*DT)
     K = np.array([g[k] for k in KF], np.float64); KI = np.array([g[k] for k in KN], np.int64)
     I = lambda: np.zeros(n, int)
-    COLf = np.zeros(12)
+    COLf = np.zeros(13)
     if CO:
         c_ = dict(COLLAPSE, **CO); lf = round(c_['limit']*60); fu = round((c_['fin_u'] if c_.get('fin_u', 0) > 0 else c_['limit']*0.9)*60)
-        COLf = np.array([CO['p'][0], CO['p'][1], c_['body0'], c_['body1'], c_['r0'], c_['r1'], lf, fu, c_['kmax'], c_['s0'], c_['s1'], 40.0], np.float64)
+        COLf = np.array([CO['p'][0], CO['p'][1], c_['body0'], c_['body1'], c_['r0'], c_['r1'], lf, fu, c_['kmax'], c_['s0'], c_['s1'], 40.0, round(c_.get('age0', 0.0)*60)], np.float64)
     sw_f = I() - 1
     BBP = _bbp(BB, lay.get('moons', []), nf)
     if TS and TS.get('pull'):  # T161d 끌리는 문(엔진 OrangeHole.pull_update): s = min(f/pull_f, 1)²

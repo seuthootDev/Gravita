@@ -475,6 +475,7 @@ func _reset_layer(final: bool) -> void:
 	for p in get_tree().get_nodes_in_group(Gravity.GROUP):  # T158b: FRB 민 파면 기록도 층마다 새로(시뮬 = 층마다 새 run)
 		if p.has_method("reset_frb"):
 			p.reset_frb()
+	_unswallow_layer()  # T162a: 붕괴 블랙홀 = 층 시작 나이로, 앞 층에서 삼킨 것 되돌림(시뮬 = 층마다 새 run)
 	for t in get_tree().get_nodes_in_group(TURRET_GROUP):  # T158d: 맞아 사라진 탄 번호도 층마다 새로(149 층 2 빙결이 안 걸렸음)
 		if t.has_method("reset_hits"):
 			t.reset_hits()
@@ -1012,7 +1013,7 @@ func _apply_hazards() -> void:
 		if h.swallows_point(ship.global_position):
 			game_over("BLACK_HOLE")
 			return
-		if not finale_active and frame >= h.limit_frames():
+		if not finale_active and h.timed_out(frame):  # T162a: 층 시작 나이 + frame
 			game_over("COLLAPSE")
 			return
 
@@ -1391,14 +1392,44 @@ func _apply_collapse() -> void:
 		_whiteout.target = clampf(1.0 - (d - gr) / maxf(float(h0.whiteout_distance) - gr, 1.0), 0.0, 1.0)
 
 
+## T162a 층이 바뀔 때(_reset_layer): 붕괴 블랙홀을 이 본 맵 층(tess_layer / 2)의 시작 나이로 두고, 앞 층에서 삼킨 것을
+## 제자리·그룹·Area로 되돌린다(다음 _apply_collapse가 새 나이로 다시 잼). 문(주황 블랙홀)은 층마다 따로라 숨긴 채로 둔다.
+func _unswallow_layer() -> void:
+	for h in get_tree().get_nodes_in_group(COLLAPSE_GROUP):
+		if h.has_method("set_layer"):
+			h.set_layer(tess_layer / 2)
+	for n in _swallowed.keys():
+		if not is_instance_valid(n):
+			continue
+		var rec: Array = _swallowed[n]
+		if rec.size() < 6 or (rec[4] as Array).has(&"orange_hole"):
+			n.visible = false
+			continue
+		n.global_position = rec[1]
+		n.scale = rec[2]
+		n.visible = true
+		for grp in rec[4]:
+			n.add_to_group(grp)
+		for e in rec[5]:
+			if is_instance_valid(e[0]):
+				e[0].set_deferred("monitoring", e[1])
+				e[0].set_deferred("monitorable", e[2])
+	_swallowed.clear()
+	collapse_swallow_frame = -1
+
+
 func _swallow(g: Node, h: Node) -> void:
-	_swallowed[g] = [frame, g.global_position, g.scale, h.global_position]
+	var groups: Array = []
+	var areas: Array = []
+	_swallowed[g] = [frame, g.global_position, g.scale, h.global_position, groups, areas]
 	if collapse_swallow_frame < 0:
 		collapse_swallow_frame = frame
 	for grp in g.get_groups():
 		if not String(grp).begins_with("_"):
+			groups.append(grp)
 			g.remove_from_group(grp)
 	for a in [g] + g.find_children("*", "Area2D", true, false):
 		if a is Area2D:
+			areas.append([a, a.monitoring, a.monitorable])
 			a.set_deferred("monitoring", false)
 			a.set_deferred("monitorable", false)

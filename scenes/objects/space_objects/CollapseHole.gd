@@ -22,6 +22,12 @@ const SVG_BODY := 100.0  # blackhole_collapse.svg 몸 반지름
 @export var grow_max: float = BodyClass.COLLAPSE["grow_max"]
 ## 흰 번짐(그림만): 피날레 중 Goal 거리가 이 안이면 번지기 시작해 Goal에서 100%.
 @export var whiteout_distance := 420.0
+## T162a 층마다 이어 자람: 이중 테서랙트 본 맵 1·2·3(층 0·1·2)의 시작 나이(초). 피날레 전 나이 = 시작 나이 + 층 frame.
+## 비면 0(옛 동작). 방은 그 층 frame을 이어 가므로 같은 시작 나이. 시뮬 sim44 lay['collapse']['age0'](초, 층마다 run).
+@export var layer_age_seconds := PackedFloat32Array()
+
+## 지금 층의 시작 나이(프레임) — StageBase._reset_layer가 set_layer로 정함.
+var age0 := 0
 
 var gravity_strength := 0.0
 var gravity_radius := 0.0
@@ -31,6 +37,7 @@ var k := 0.0
 
 
 func _ready() -> void:
+	set_layer(0)
 	update_state(0, false, 0)
 	if Engine.is_editor_hint():
 		return
@@ -40,6 +47,16 @@ func _ready() -> void:
 
 func limit_frames() -> int:
 	return roundi(limit_seconds * 60.0)
+
+
+## 본 맵 층 i(0·1·2)의 시작 나이로.
+func set_layer(i: int) -> void:
+	age0 = roundi(layer_age_seconds[i] * 60.0) if i >= 0 and i < layer_age_seconds.size() else 0
+
+
+## 피날레 전 나이 ≥ 제한(COLLAPSE).
+func timed_out(frame: int) -> bool:
+	return frame + age0 >= limit_frames()
 
 
 func finale_u() -> int:
@@ -52,7 +69,7 @@ func update_state(frame: int, fin: bool, fe: int) -> void:
 	if fin:
 		k = minf(float(finale_u() + frame - fe) / lf, grow_max)
 	else:
-		k = minf(float(frame) / lf, 1.0)
+		k = minf(float(frame + age0) / lf, 1.0)
 	horizon = body0 + (body1 - body0) * k
 	gravity_radius = radius0 + (radius1 - radius0) * k
 	gravity_strength = strength0 + (strength1 - strength0) * k

@@ -451,6 +451,14 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "htess_late", "scene": "T161d_HyperTess.tscn", "tess_b": {"launch_frame": 460, "thrust": []}, "expect": "FAIL(MAP_OUT)", "frames": 1153, "point": -1, "swf": 452},
 	{"name": "htess_miss", "scene": "T161d_HyperTess.tscn", "tess_b": {"launch_frame": 0, "thrust": [0, 100]}, "expect": "FAIL(MAP_OUT)", "frames": 204, "point": -1, "swf": -1},
 	{"name": "htess_no_hole", "scene": "T161d_HyperTess.tscn", "remove": "CollapseHole", "tess_b": {"launch_frame": 0, "thrust": [266, 356]}, "expect": "WIN", "frames": 300, "point": 2, "swf": -1},
+	# T162a 층마다 이어 자람(CollapseHole.layer_age_seconds = 본 맵 1·2·3 시작 나이) + 층 바뀔 때 삼킨 것 되돌림(tools/stage_sim/t162a.py obj).
+	# 0·0·0 = 옛 답 · 층 2 나이 110초 + 늦은 출발 = 층 2 COLLAPSE 600(swf 437 = 출발 전 문 삼킴, 시뮬은 460) · 층 3 나이 119초 = 층 3 COLLAPSE 60 ·
+	# 블랙홀을 방 B 행성 밑으로: 층 1 나이 110초에 frame 0 삼킴 → 층 2 나이 0에 되돌림 → 방 B 행성이 있어 WIN(안 되돌리면 층 2 MAP_OUT 499).
+	{"name": "lage_zero", "scene": "T161d_HyperTess.tscn", "props": {"CollapseHole": {"layer_age_seconds": [0.0, 0.0, 0.0]}}, "expect": "WIN", "frames": 300, "point": 2, "swf": -1},
+	{"name": "lage_late2", "scene": "T161d_HyperTess.tscn", "props": {"CollapseHole": {"layer_age_seconds": [0.0, 110.0, 0.0]}}, "tess_b": {"launch_frame": 460, "thrust": []}, "expect": "FAIL(COLLAPSE)", "frames": 600, "point": -1, "swf": 437},
+	{"name": "lage_timeout", "scene": "T161d_HyperTess.tscn", "props": {"CollapseHole": {"layer_age_seconds": [0.0, 0.0, 119.0]}}, "expect": "FAIL(COLLAPSE)", "frames": 60, "point": 2, "swf": -1},
+	{"name": "lage_restore", "scene": "T161d_HyperTess.tscn", "props": {"CollapseHole": {"position": Vector2(4600, 2420), "body1": 300.0, "layer_age_seconds": [110.0, 0.0, 0.0]}, "RoomB": {"hyper": false}},
+		"tess_b": {"launch_frame": 0, "thrust": [266, 356]}, "expect": "WIN", "frames": 300, "point": 2, "swf": -1},
 ]
 
 ## 이 프레임 수를 넘기면 FAIL(TIMEOUT).
