@@ -1,7 +1,7 @@
 # 진행 상황
 
 **상태:** ACTIVE  <!-- ACTIVE | BLOCKED: <이유> | CHECKPOINT: T<n> 승인 대기 | DONE -->
-**다음 태스크:** 150 robust GRID `?` 둘 + 회귀 1~146 한 번(INBOX 12-28 01:20·02:40 피날레 그림 바꿈 뒤) → T162e 150 마감 → TC → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30). (01:20 줄 세 바퀴·02:40 줄 한 바퀴로 처리됨)
+**다음 태스크:** T162e 150 마감 → TC → TC 마감 끝 `loop/STOP`(INBOX 2026-12-25 12:30). (150 robust 다시·회귀 1~146 2026-12-28 끝남)
 
 ## 태스크 체크리스트
 - [x] T0. 루프 문서 부트스트랩 — 2026-12-01
@@ -328,13 +328,13 @@
 - [ ] TQ. 품질 점검 (Stage 1~130) 🧑 — 130 완성 뒤·출시 전, `docs/RULES.md` 품질 규칙만 소급 (2026-12-10 INBOX)
 
 ## HANDOFF (직전 이터레이션 → 다음 이터레이션, 15줄 이내, 매번 통째로 교체)
-- **이번(2026-12-28 마흔다섯째): INBOX 12-28 02:40 피날레 끝 몸체 급격히 커짐(그림만), DONE → 처리됨으로 옮김.** [문서](stages/stage150.md) 끝 줄.
-- **한 것:** `CollapseHole.surge`/`shown_body()`/`extent_factor()`(Sprite 크기만) + export `surge_after_seconds`(150 = 10초)·`surge_seconds` 1.5 · `StageBase._collapse_surge`(상한 = 우주선·Goal 쪽 그림 끝 여유, 물리에 남은 끌림 후보 앞까지, 줄지 않음) · 끌림 삼킴 그림·혜성 숨김은 `shown_body()` · `game_over`가 0으로. 판정은 모두 `horizon` 그대로.
-- **증거:** `_tmp/sg150.tscn`(헤드리스, `-- nosurge` = 끔) 피날레 803프레임 자리 diff 0, WIN f1015 · 창 화면 `_tmp/cam150s.tscn`(나이 560·610·640·665·700·760) · checks PASS · ReplayRunner `from=150 to=150` 전과 같음(WIN f1015 ×2 별, IDLE·WRONG 실패, DONE 전부 true).
-- **다음 = 150 robust GRID `?` 둘 + 회귀 1~146:** `python tools/robust/robust.py redo stage150` → `check` → `table`(③-20) · ReplayRunner `from=1 to=146`은 5분 넘음 → 구간을 나눠 배경(`from=N to=M`, 로그 파일로 DONE 줄 확인). 그 뒤 T162e(그림 리뷰·보상 146~150 지름길·difficulty 행·문서).
-- **도구:** `t162d_scene.py`(씬 생성기, surge 포함) · `_tmp/tr150.tscn`(엔진 궤적) · `_tmp/trp150.tscn`(끌림 켬/끔) · `_tmp/sg150.tscn`(커짐 수치·끔/켬) · `_tmp/cam150s.tscn`(커짐 창 화면) · `_tmp/pf150w.tscn`(렉) · `_tmp/wd150.tscn`(흰 번짐).
-- **에디터 함정:** 씬과 스크립트를 같이 고치면 loop_sync가 옛 스크립트로 씬을 다시 읽어 새 export가 0으로 남음 → `.gd` reimport 뒤 씬 파일을 `touch`해 다시 읽게 하고 `node_get_properties`로 값 확인. 연 씬을 MCP로 저장하지 않음.
-- **작업 트리:** 커밋은 경로 지정. INBOX·sim44.py·ReplayRunner.gd·Comet.gd는 CRLF(StageBase.gd·CollapseHole.gd는 LF). 파이썬으로 md 고칠 땐 `newline=''`. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경. ReplayRunner 150은 약 5분, DONE 뒤 종료가 걸림 → 로그 파일 DONE 줄로 봄.
+- **이번(2026-12-28 마흔여섯째): 150 robust 다시 + 회귀 1~146, DONE.** [문서](stages/stage150.md) 끝 줄.
+- **robust:** `redo stage150` → `check` 6f 미만 0(띠 전과 같음). GRID 둘은 단위 한도 200초 넘어 `?` 그대로(142~149와 같은 결 — 1015f × 169칸은 5분 규칙 안에 못 잼, 판정은 띠). `table` 바뀐 줄 없음.
+- **회귀:** 새 `tools/replay_chunk.sh FROM TO`(ReplayRunner `obj=zzz` 구간, DONE 줄이 나오면 godot를 끔 — 종료 걸림 피함, 로그 `_tmp/reg_FROM_TO.log`). 1~146을 여섯 구간(각 77~150초, 1~50만 약 290초)으로 DONE 전부 true · 146스테이지 모두 WIN.
+- **다음 = T162e 150 마감:** 그림 리뷰(창 화면 준비·피날레·흰 번짐) · 스크린샷 `docs/screenshots/T162e-*.png` · 보상 146~150 지름길 · `docs/stages/difficulty.md` 150 행 · GIMMICKS·PLAN 체크 · 그 뒤 TC.
+- **도구:** `t162d_scene.py`(씬 생성기) · `_tmp/tr150.tscn`(엔진 궤적) · `_tmp/cam150s.tscn`(커짐 창 화면) · `_tmp/wd150.tscn`(흰 번짐) · ReplayRunner 150만은 `from=150 to=150`(약 5분 — `replay_chunk.sh 150 150`은 285초에서 끊으니 시간 넘으면 직접 배경).
+- **에디터 함정:** 씬과 스크립트를 같이 고치면 loop_sync가 옛 스크립트로 씬을 읽음 → `.gd` reimport 뒤 씬 `touch`, `node_get_properties`로 확인. 연 씬을 MCP로 저장하지 않음.
+- **작업 트리:** 커밋은 경로 지정. INBOX·sim44.py·ReplayRunner.gd·Comet.gd는 CRLF. 파이썬으로 md 고칠 땐 `newline=''`. `t162a.py` M 표시는 줄끝만(안 건드림). `checks.sh` 7분 넘음 → 배경.
 
 ## 사람 결정 대기 (루프가 건너뛴 태스크: `- [T<n>] 질문 — 선택지·추천 — 근거 문서`, 답은 INBOX로)
 - ~~[T162d] **Stage 150 층 1 창 23.6%(15~22% 넘음)** — 층 3 조석 거성 (1044.8,149.2)이 빗나간 층 1 길을 문 A로 되돌림(거성 없으면 17.5%, 띠 6·29·58f는 ≥ 6f). 거성을 옮기면(20자리·박자 8) 층 1은 들어오나 층 3 창이 0~11%로 무너지고, 생성기에 층 1 거름을 넣고 다시 찾은 후보는 ▲ 없이 99·창 25%로 더 나쁨 — (A) **그대로**(추천, 진행함: 층 1 띠·방치·혜성 관여 기준은 그대로, 창만 1.6%p 넘음 — T156c 143 26%와 같은 결) · (B) 셋째 바퀴 마그네타를 문 A 곁에 놓아 층 1을 다시 15~22%로(1바퀴, 되는지 모름 — 한 자리에서 19.4%·띠 2f) · (C) 층 3을 다른 거성 자리로 다시 생성(2바퀴 이상) — `docs/stages/stage150.md` T162d 둘째 바퀴~~ → 닫음: 셋째 바퀴 마그네타 (1250.1,839.1)로 20.8%((B)가 됨)
