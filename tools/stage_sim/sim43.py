@@ -2,7 +2,9 @@
 #  커널은 sim42 그대로(층마다 frame 0 새 run이라 단일 테서랙트 커널을 층마다 부르면 된다 — 비트까지 sim42와 같음, t157.py eq).
 #  D = dict(base=본 맵 배치(ship·v0·wb·planets(방 천체 포함)·G 등), holeA=(x,y), roomA=dict(p,size,entry,vel), pointsA=[(x,y)…](번호 순),
 #           elemsA=[{lay 키: [항목]}…], holeB, roomB, pointsB, elemsB, fuel1, fuel2, fuel3)
-#  main1(D)       = base + tess(holeA, roomA, pointsA). 방 B 블랙홀은 MAIN1에서 가속 0(엔진 make_dormant, 그룹에 남아 0을 더함)이라 뺀다.
+#  main1(D)       = base + tess([holeA, holeB], roomA, pointsA). INBOX 2026-12-27 15:22 방 순서 자유: 엔진은 층 1부터 두 문 다 열림(중력·코어) →
+#                   두 문 중력을 다 넣는다(순서 = 엔진 그룹 순 문 A → 문 B). 코어는 어느 문이든 방 A로 간다 — 반대 순서(문 B 먼저) 길은 시뮬이 따로
+#                   재지 않음(t163_order146.py가 A만/A+B 결과 비교로 문 B 길을 센다). 옛 동작(문 B 가속 0) = main1(D, old=True).
 #  main2(D, a)    = base + elemsA[a] + tess(holeB, roomB, pointsB), 연료 fuel2. 방 A 블랙홀은 닫힘(그룹에서 빠짐) → 뺀다.
 #  main3(D, a, b) = base + elemsA[a] + elemsB[b], tess 없음(= Goal·별 켬), 연료 fuel3.
 #  오렌지 요소는 원본 물리(엔진 _orangeify = 그림만). 정거장·별·캡슐은 엔진도 마지막 본 맵(MAIN3)에서만 켜짐.
@@ -19,8 +21,9 @@ def _add(lay, el):
     return lay
 
 
-def main1(D):
-    return dict(D['base'], fuel=D['fuel1'], tess=dict(hole=[D['holeA']], room=D['roomA'], points=list(D['pointsA'])))
+def main1(D, old=False):
+    holes = [D['holeA']] if old or not D.get('holeB') else [D['holeA'], D['holeB']]
+    return dict(D['base'], fuel=D['fuel1'], tess=dict(hole=holes, room=D['roomA'], points=list(D['pointsA'])))
 
 
 def main2(D, a):

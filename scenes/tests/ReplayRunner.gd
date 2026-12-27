@@ -356,18 +356,22 @@ const OBJECT_TESTS: Array[Dictionary] = [
 	{"name": "tess_force_p1", "scene": "T126a_Tess.tscn", "force_point": 1, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 1},
 	{"name": "tess_force_p2", "scene": "T126a_Tess.tscn", "force_point": 2, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 2},
 	{"name": "tess_room_idle", "scene": "T126a_Tess.tscn", "tess": {"launch_frame": 0, "thrust": []}, "expect": "FAIL(TIMEOUT)", "frames": 7200, "point": -1},
-	# T157 이중 테서랙트(sim43 t157.py obj와 같은 값): MAIN1 코어 254 → 방 A(T126a 방) 밀기 90f = a0 반사판 → MAIN2 반사판이 위로 꺾어
+	# T157 이중 테서랙트(sim43 t157.py obj와 같은 값): MAIN1 코어 262(INBOX 12-27 15:22 뒤 문 B 중력이 층 1에 있음, 전에는 254) → 방 A(T126a 방) 밀기 90f = a0 반사판 → MAIN2 반사판이 위로 꺾어
 	# 방 B 문(코어 265) → 방 B(번호 돌림: 밀기 90f = b2 반사판, 10f = b0, 45f = b1) → MAIN3 [0,60] 반사판 둘로 Goal. point = 조합(a×3+b).
 	# force_point = 조합 번호(9개 중 답 2만 WIN = ReplayRunner WRONGk와 같은 길).
 	{"name": "tess2_answer", "scene": "T157_Tess2.tscn", "expect": "WIN", "frames": 300, "point": 2},
 	{"name": "tess2_a0_b1", "scene": "T157_Tess2.tscn", "tess_b": {"launch_frame": 0, "thrust": [265, 310]}, "expect": "FAIL(MAP_OUT)", "frames": 282, "point": 1},
 	{"name": "tess2_a0_b0", "scene": "T157_Tess2.tscn", "tess_b": {"launch_frame": 0, "thrust": [265, 275]}, "expect": "FAIL(MAP_OUT)", "frames": 285, "point": 0},
-	{"name": "tess2_a1_b2", "scene": "T157_Tess2.tscn", "tess": {"launch_frame": 0, "thrust": [254, 264]}, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 5},
+	{"name": "tess2_a1_b2", "scene": "T157_Tess2.tscn", "tess": {"launch_frame": 0, "thrust": [262, 272]}, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 5},
 	{"name": "tess2_a2_b2", "scene": "T157_Tess2.tscn", "tess": {"launch_frame": 0, "thrust": [254, 299]}, "expect": "FAIL(MAP_OUT)", "frames": 350, "point": 8},
 	{"name": "tess2_room_b_idle", "scene": "T157_Tess2.tscn", "tess_b": {"launch_frame": 0, "thrust": []}, "expect": "FAIL(TIMEOUT)", "frames": 7200, "point": -1},
 	{"name": "tess2_force_0", "scene": "T157_Tess2.tscn", "force_point": 0, "expect": "FAIL(MAP_OUT)", "frames": 285, "point": 0},
 	{"name": "tess2_force_1", "scene": "T157_Tess2.tscn", "force_point": 1, "expect": "FAIL(MAP_OUT)", "frames": 282, "point": 1},
 	{"name": "tess2_force_2", "scene": "T157_Tess2.tscn", "force_point": 2, "expect": "WIN", "frames": 300, "point": 2},
+	# INBOX 2026-12-27 15:22 방 순서 자유: 두 문의 room_id를 바꿔 같은 입력이 방 B 먼저(층 1) → 방 A(층 2)로 간다. 층 1부터 두 문 다 열림 ·
+	# 포인트는 방 번호 칸에 적힘(rev = 방 B 90f b2 → 방 A 90f a0 = 조합 2 WIN) · rev_b0 = 방 B 10f b0 → 층 2 행성 B로 남은 문 못 닿음. 수치 = 엔진 훑기.
+	{"name": "tess2_rev", "scene": "T157_Tess2.tscn", "props": {"OrangeHole": {"room_id": 1}, "OrangeHoleB": {"room_id": 0}}, "expect": "WIN", "frames": 300, "point": 2},
+	{"name": "tess2_rev_b0", "scene": "T157_Tess2.tscn", "props": {"OrangeHole": {"room_id": 1}, "OrangeHoleB": {"room_id": 0}}, "tess": {"launch_frame": 0, "thrust": [262, 272]}, "expect": "FAIL(MAP_OUT)", "frames": 406, "point": -1},
 	{"name": "tess2_force_3", "scene": "T157_Tess2.tscn", "force_point": 3, "expect": "FAIL(MAP_OUT)", "frames": 371, "point": 3},
 	{"name": "tess2_force_4", "scene": "T157_Tess2.tscn", "force_point": 4, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 4},
 	{"name": "tess2_force_5", "scene": "T157_Tess2.tscn", "force_point": 5, "expect": "FAIL(MAP_OUT)", "frames": 313, "point": 5},

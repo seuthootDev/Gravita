@@ -196,7 +196,6 @@ var tess_rooms: Array = []  # T157: room_id 순 방 전부(단일 = 하나)
 var tess_phase := Tess.MAIN2
 ## T157 층 번호: 단일 0 MAIN1 · 1 방 · 2 MAIN2, 이중 0 MAIN1 · 1 방 A · 2 MAIN2 · 3 방 B · 4 MAIN3. 이중의 MAIN2는 tess_phase = MAIN1(문 열린 본 맵).
 var tess_layer := 0
-const TESS_LATER_ALPHA := 0.4
 ## 닿은 포인트 번호(-1 = 아직). 이중이면 tess_point = 방 A, tess_point_b = 방 B.
 var tess_point := -1
 var tess_point_b := -1
@@ -276,8 +275,6 @@ func _setup_tesseract() -> void:
 					var o: Node2D = preload("res://scenes/objects/space_objects/TessOutline.gd").for_element(el, p.index)
 					if room.strong and not room.hyper:
 						o.modulate = BodyClass.TESS_STRONG_TINT  # T145c 강화 테서랙트(T161d 초강화는 주황 그대로)
-					if room != tess_room:
-						o.modulate.a = TESS_LATER_ALPHA  # T157: 방 B 후보는 문이 열릴 때(MAIN2)까지 흐리게
 					add_child(o)
 					outs.append(o)
 			by_point[p.index] = pairs
@@ -291,8 +288,7 @@ func _setup_tesseract() -> void:
 			h.make_hyper()  # T161d 초강화 이중 테서랙트
 		elif room.strong:
 			h.make_strong()
-		if room != tess_room:
-			h.make_dormant()  # T157: 방 B 문은 MAIN2부터(MAIN1 = 점선 고리, 가속 0)
+		# INBOX 2026-12-27 15:22: 이중 테서랙트 방 순서 자유 — 층 1부터 문 A·B 둘 다 열림(make_dormant 없음).
 	if GameState.replay_mode:
 		_tess_items = items
 		items = {}
@@ -364,6 +360,8 @@ func _tess_step() -> bool:
 	if tess_phase == Tess.MAIN1:
 		for h in get_tree().get_nodes_in_group("orange_hole"):
 			if h.core_hits(pos):
+				if tess_layer == 0:
+					tess_room = _tess_room_by_id(h.room_id)  # INBOX 2026-12-27 15:22: 먼저 들어간 문의 방 = 첫 방
 				_enter_room()
 				return true
 	elif tess_phase == Tess.ROOM:
@@ -396,12 +394,12 @@ func _enter_room() -> void:
 ## T157 이중 테서랙트 MAIN2(중간 본 맵): 방 A 포인트 a의 요소를 넣고(주황), 방 A 문을 닫고 방 B 문을 연 뒤 frame 0 준비 단계로
 ## (tess_phase = MAIN1 — 문 열린 본 맵, 연료 = 탱크 2, 입력 = tess_solution_b, 리플레이 아이템은 아직 맡아 둠).
 func _start_mid(k: int) -> void:
-	tess_point = k
+	_set_room_point(k)
 	tess_phase = Tess.MAIN1
 	tess_layer = 2
 	_open_tess_element(k)
 	tess_room.visible = false
-	tess_room = tess_rooms[1]
+	tess_room = tess_rooms[1] if tess_room == tess_rooms[0] else tess_rooms[0]  # 남은 방(순서 자유, INBOX 2026-12-27 15:22)
 	for o in _tess_outlines.get(tess_room.room_id, []):
 		o.modulate.a = 1.0
 	for h in get_tree().get_nodes_in_group("orange_hole"):
@@ -418,7 +416,7 @@ func _start_mid(k: int) -> void:
 ## 본 맵 2(이중은 MAIN3): 고른 포인트의 요소를 넣고(주황), 윤곽·주황 블랙홀을 닫고, frame 0 준비 단계로 다시(연료 = fuel_seconds, 아이템 돌려줌).
 func _start_main2(k: int) -> void:
 	if is_double_tess():
-		tess_point_b = k
+		_set_room_point(k)
 		tess_layer = 4
 	else:
 		tess_point = k
@@ -429,6 +427,14 @@ func _start_main2(k: int) -> void:
 	_reset_layer(true)
 	_set_layer_view(world_bounds, true)
 	tess_phase_changed.emit(tess_phase)
+
+
+## 지금 방(tess_room)에서 닿은 포인트를 방 번호 칸에 적는다(방 A = tess_point, 방 B = tess_point_b — 들어간 순서와 무관).
+func _set_room_point(k: int) -> void:
+	if tess_room.room_id == tess_rooms[0].room_id:
+		tess_point = k
+	else:
+		tess_point_b = k
 
 
 ## 지금 방(tess_room)의 포인트 k 요소를 트리에 넣고(주황), 그 방의 다른 요소·윤곽을 지우고, 그 방 문(주황 블랙홀)을 닫는다.
