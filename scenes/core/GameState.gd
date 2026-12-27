@@ -8,6 +8,7 @@ const MENU_SCENE := "res://scenes/startScreen/StartScreen.tscn"
 const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
 const CREDITS_SCENE := "res://scenes/ui/Credits.tscn"  # TC: 150 클리어 → 엔딩 크레딧 → 메뉴(옛 ui/Ending을 대신함)
 const RESCUE_BOOK_SCENE := "res://scenes/ui/RescueBook.tscn"
+const LICENSES_SCENE := "res://scenes/ui/Licenses.tscn"  # TCc: 메뉴 "크레딧/라이선스"
 const Rescues := preload("res://scenes/core/Rescues.gd")
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
@@ -761,6 +762,12 @@ func goto_rescue_book() -> void:
 	current_stage_id = ""
 	clear_armed()
 	get_tree().change_scene_to_file(RESCUE_BOOK_SCENE)
+
+
+func goto_licenses() -> void:
+	current_stage_id = ""
+	clear_armed()
+	get_tree().change_scene_to_file(LICENSES_SCENE)
 
 
 func goto_credits() -> void:

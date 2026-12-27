@@ -45,7 +45,7 @@ func _ready() -> void:
 	_build_art()
 
 	var left := VBoxContainer.new()
-	left.position = Vector2(72, 150)
+	left.position = Vector2(72, 124)  # TCc: 메뉴 다섯 줄(크레딧·라이선스)이 아래 기록 줄과 안 붙게 150 → 124
 	left.add_theme_constant_override("separation", 6)
 	add_child(left)
 	left.add_child(UiKit.caps_label("GRAVITY NAVIGATION OBSERVATORY", 11))
@@ -61,6 +61,7 @@ func _ready() -> void:
 	left.add_child(start_button)
 	left.add_child(_menu_item("스테이지 선택", "", GameState.goto_stage_select))
 	left.add_child(_menu_item(tr("UI_BOOK_TITLE"), "%d / %d" % [GameState.rescue_count(), GameState.Rescues.LIST.size()], GameState.goto_rescue_book))
+	left.add_child(_menu_item(tr("UI_LICENSES_TITLE"), "", GameState.goto_licenses))
 	quit_button = _menu_item("종료", "", _on_quit_pressed)
 	left.add_child(quit_button)
 

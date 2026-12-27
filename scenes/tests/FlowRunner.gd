@@ -107,6 +107,12 @@ func _ready() -> void:
 			cr.speed_mult = 40
 			_check("credits -> menu", await _wait_scene("StartScreen") != null)
 			_check("credits seen saved", bool(GameState.get_pref("credits_seen", false)))
+			# TCc: 메뉴 "크레딧/라이선스" → 화면 → 메뉴.
+			GameState.goto_licenses()
+			var lic := await _wait_scene("Licenses")
+			_check("menu -> licenses (sections >= 5)", lic != null and lic.section_count() >= 5)
+			GameState.goto_menu()
+			_check("licenses -> menu", await _wait_scene("StartScreen") != null)
 	else:
 		await get_tree().create_timer(0.6).timeout
 		btn = _first_button(sl.get_node("HUD"))

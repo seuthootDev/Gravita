@@ -32,6 +32,14 @@
 - **빼는 것:** 스테이지 상태에 묶여 혼자 못 서는 것(테서랙트 방·피날레 구간·별·구조 해법 등)은 몸체 그림만 되는 프리팹으로 대신하거나 뺌 — 실행해서 로그 에러 나는 줄은 표에서 빼고 결과에 적음.
 - **검증:** checks PASS · `_tmp/cr_jump.tscn`로 장 가운데 프레임 스크린샷(980·2036·3306·4257·5100·6800) · 에디터 실행 로그 에러 0 · FlowRunner 150 → 크레딧 → 메뉴 그대로.
 
+### TCc 설계 — 카드 (나)·메뉴 크레딧/라이선스
+- **글 한 곳 `scenes/ui/LicenseText.gd`(class_name, static `sections(full)` → `[제목, 본문]`):** ① Gravita(Made by seuthootDev · 코드 GPL-3.0 · 에셋 CC BY-NC-SA 4.0 · 이름·로고 All rights reserved — RELEASE 3절) ② Music(`assets/audio/CREDITS.md` 곡 넷 영어로, The Cynic Project는 카드와 같은 "The Cynic Project · cynicmusic.com · pixelsphere.org", Tallbeard 원문 `Tallbeard_LICENSE.txt` 읽음) ③ Sound(Kenney Sci-Fi Sounds CC0 · rubberduck 60 CC0 Sci-Fi SFX · 직접 합성) ④ Fonts(OFL 두 저작권 줄 + OFL 본문 한 번 — 두 파일 본문이 같음, 파일에서 읽음) ⑤ Godot Engine(공식 권장 문구 + `Engine.get_license_text()`) ⑥ `full`이면 Godot 제3자 구성요소(`Engine.get_copyright_info()`·`get_license_info()`). 글은 법적 원문이라 영어, 제목만 `tr`(CREDITS_MUSIC·SOUND·ENGINE + 새 `CREDITS_FONTS`).
+- **내보내기:** `export_presets.cfg` include_filter에 `assets/audio/music/Tallbeard_LICENSE.txt` 더함(OFL·CREDITS.md는 이미 있음).
+- **카드 (나):** `Credits.CARD_STYLE`(기본 `"a"`)·인스턴스 `card_style`(스크린샷 도구가 바꿈). `"b"`면 카드 12초 뒤 카드와 그 아래 라이선스 열(`sections(false)`, 18px)이 함께 아래→위로 `LICENSE_SPEED` px/f 스크롤, 열 끝이 화면 위로 빠지는 프레임에 물러나기(`_end_f`) 시작 — 그 뒤는 (가)와 같음.
+- **메뉴 화면 `scenes/ui/Licenses.tscn/.gd`:** 구조 도감과 같은 위 띠(← 메뉴 · 제목 `UI_LICENSES_TITLE`) + ScrollContainer 한 열(제목 = title_label, 본문 = 자동 줄바꿈 라벨, `sections(true)`). ↑↓ 40px·PgUp/PgDn 한 화면·Home/End, Esc = 메뉴. `GameState.LICENSES_SCENE`·`goto_licenses`. 홈 메뉴에 구조 도감 아래 한 줄.
+- **글리프:** 실행 중 읽는 글(파일·엔진 라이선스)은 C17 밖 → 시험 실행에서 글꼴 `has_char`로 빠진 글자 0 확인(빠지면 subset.py 범위에 더함).
+- **검증:** checks PASS · 스크린샷 넷(f100·f3600·카드 (가)(나)·지구) + 메뉴 화면 · FlowRunner(150 → 크레딧 → 메뉴, 메뉴 → 라이선스 → 메뉴 한 줄 더함) · 로그 에러 0 · 마감 끝 `loop/STOP` + INBOX 12-25 세 줄 처리됨.
+
 ## 리뷰와 추천 (스크린샷 기반 자체 리뷰)
 - 스크린샷: ![](../screenshots/TCa-credits.png) (줌인 직후 f100 · 1장 f1000 · 카드 f6700 · 지구 f7720, 도구 `_tmp/cr_jump.tscn` = `jump_to` 지점마다 PNG 저장)
 - 시 열 위치: 가운데 열(우주선 x 0.38) → 첫 실행에서 글 줄이 우주선 위를 지나 겹침 → **시 열 가운데 0.62·폭 ≤ 720, 우주선 0.26** → 글이 우주선을 안 덮고, 우주선 앞(오른쪽)이 글·기믹 자리로 트임. "조금 뒤쪽"(PLAN)보다 더 뒤지만 겹침이 없는 쪽을 고름.
@@ -45,10 +53,18 @@
   - 설치탄은 자식 `Payload`가 있어야 함(경고) → 표에 본체 자식 딸림(`in`)으로 지자기 폭풍·플라즈마 폭풍. 중력건 대상은 본체 옆 `../Main` 경로를 `_ready` 전에.
   - 글 위를 지나는 밝은 기믹(태양·요정 부채꼴)은 0.72로 어둡게 + 글 외곽선으로 읽힘. 카드 동안 강착류 띠·검은 요정이 카드 위아래로 지나감 — 카드 글과 안 겹침.
 
+- **TCc 카드 (나)·메뉴 화면:** ![](../screenshots/TCc-credits.png) (줌인 직후 f100 · 회상 f3600 · 카드 (가) f6900 · 카드 (나) f7400 · 지구 f7720 · 메뉴 화면, 도구 `_tmp/tcc_shots.tscn`)
+  - (나) 라이선스 열: 화면 가운데 넓은 열(0.7w) → 첫 실행에서 글이 우주선 위를 지남 → **시 열과 같은 자리(0.62·폭 ≤ 720)**. 카드는 가운데 그대로 위로 올라가고 라이선스가 오른쪽 열로 이어짐.
+  - (나) 내용: 엔진 제3자 구성요소(약 9만 자)까지 넣으면 수십 분 → **엔딩은 `sections(false)`**(게임·곡·효과음·OFL 한 번·Godot MIT), 제3자 전문은 메뉴 화면에만. 회상 기믹은 붕괴 블랙홀 뒤로 없어서 (나) 스크롤 동안은 별 바탕만 — (가)를 기본으로 두는 이유 하나.
+  - 메뉴: 다섯째 줄이 아래 기록 줄과 붙음 → 왼쪽 열 y 150 → 124. 제목 "크레딧 · 라이선스" 글리프(딧·글)가 서브셋에 없었음 → `subset.py` 다시 + 편집기 재import(게임 중에는 reimport가 안 먹음, 멈춘 뒤 다시).
+  - 법적 글은 영어 원문, 절 제목만 번역(음악·사운드·글꼴·엔진). OFL 두 파일은 본문이 같아 저작권 두 줄 + 본문 한 번.
+
 ## 구현 결과 (마감 시 작성)
 - **TCa 만든 것(2026-12-28):** `scenes/ui/Credits.gd/.tscn` · `GameState.goto_credits`(옛 `ui/Ending`·`goto_ending` 지움) · `HUD._on_cleared` 마지막 칸 = 패널 없이 0.8초 뒤 크레딧(현재 씬일 때만) · `Audio.MUSIC["credits"]`(메뉴 곡 임시) · `assets/svg/planets/earth.svg` · `strings.csv` `CREDITS_LINE_01..29`·`HOME_01/02`·`MUSIC`·`SOUND`·`ENGINE`·`HINT_FAST`·`HINT_SKIP` 13언어(en = 초안 영어판 그대로, ko = 한국어판) · 글꼴 서브셋 다시 · FlowRunner 마지막 칸 = "clear → credits (no panel)"·"credits → menu"·"credits seen saved".
 - **수치:** 흰 걷힘 72f · 줌인 108f(1 → 2.4) · 우주선 1.5px/f · 시 스크롤 150f부터 6300f · 카드 등장 f6451(1152×648) + 페이드 60 + 12초 · 물러남 180f(→ 1.3) · 접근 420f · 흰 빛 90f → 메뉴 ≈ f7980(2분 13초). 장 첫 줄이 가운데 오는 프레임 = 980·2036·3306·4257·5100(TCb 기믹 구간 기준).
 - **확인:** checks PASS · FlowRunner 창 모드 `DONE ok=true`(150 WIN → Credits → StartScreen) · 에디터 실행 게임 로그 에러 0.
 - **TCb 만든 것(2026-12-28):** `scenes/ui/CreditParade.gd`(표 `LIST` 74줄 = 행성 6·위성·인공위성 → 소행성·잔해 → 블랙홀·웜홀 둘 → 단원 2~11 → 포대·급유선·중력건·구조 캡슐·설치탄 → 주황 블랙홀 → 강화판 A~I(강화 테서랙트는 주황 블랙홀로 대신) → 이중(주황 둘) → 초강화판 9 → 붕괴 블랙홀) · `Credits`가 `build`·매 프레임 `tick(_f, cam_x)` · `PARADE_TINT`. 기믹 스크립트 고침 없음. 빠진 것: 테서랙트 방 안·피날레 구간·별(스테이지 상태에 묶임).
 - **확인(TCb):** 게임 로그 경고·에러 0(18지점 스크린샷 실행) · checks PASS · FlowRunner 창 모드 `DONE ok=true`(150 WIN → 크레딧(회상 포함) → 메뉴).
-- **남은 것:** TCc 카드 (나)·메뉴 크레딧/라이선스 화면·스크린샷 넷·마감·`loop/STOP`. 개발 PC 진행도에 `credits_seen`이 켜짐(첫 실행 시험 때) — Esc 안내가 바로 보임, 문제 없음.
+- **TCc 만든 것(2026-12-28):** `scenes/ui/LicenseText.gd`(글 한 곳) · `scenes/ui/Licenses.tscn/.gd`(메뉴 화면) · `GameState.LICENSES_SCENE`·`goto_licenses` · 홈 메뉴 "크레딧 · 라이선스" 줄 · `Credits.CARD_STYLE`/`card_style`·`_make_license`·`_card_lift`(카드 (나), `LICENSE_SPEED` 2px/f) · `strings.csv` `UI_LICENSES_TITLE`·`CREDITS_FONTS` 13언어 · 글꼴 서브셋 다시 · export include_filter에 `Tallbeard_LICENSE.txt` · FlowRunner "menu -> licenses"·"licenses -> menu".
+- **확인(TCc):** 실행 중 읽는 라이선스 글 94,823자 글리프 빠짐 0 · 게임 로그 경고·에러 0 · checks PASS · FlowRunner 창 모드 결과는 아래 줄.
+- **남은 것(사람):** 카드 판 고르기(기본 (가)) · 크레딧 곡 · 지구 그림(ASSETS 대기). 개발 PC 진행도에 `credits_seen`이 켜져 있음. 개발 PC 진행도에 `credits_seen`이 켜짐(첫 실행 시험 때) — Esc 안내가 바로 보임, 문제 없음.

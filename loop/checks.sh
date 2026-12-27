@@ -184,7 +184,7 @@ else pass "difficulty rows 1..N once each, finale marks in map column"; fi
 # C15/C16 — (2026-12-14 INBOX, human decision: default language = English + ~10-language setting) new screen text goes
 # through Godot translation from the start so it never has to be rewritten: key in `assets/i18n/strings.csv` (English =
 # `en` column), code shows it with tr(). C15 = no Hangul string literal in new screen text (stage91+ scene folders,
-# SLOT_NAMES 91+, UNIT_NAMES 18+, scenes/ui/Credits*). Comments may stay Korean. Slots/units 1~90 and old UI are
+# SLOT_NAMES 91+, UNIT_NAMES 18+, scenes/ui/Credits*, scenes/ui/Licen*). Comments may stay Korean. Slots/units 1~90 and old UI are
 # converted by the language task (PLAN "TL", after stage 150) — then this scope widens to everything.
 # C16 = every key used (tr("KEY"), SLOT_NAMES/UNIT_NAMES values shaped like KEY) exists in the CSV with a non-empty
 # `en`, and the CSV keeps the 13-locale header (2026-12-14: +pl,tr,it) with full rows. why: a missing key shows its raw id on screen.
@@ -211,7 +211,7 @@ files=[]
 for d in glob.glob('scenes/stages/stage*'):
     m=re.search(r'stage(\d+)$',d)
     if m and int(m.group(1))>=91: files+=glob.glob(d+'/*.gd')+glob.glob(d+'/*.tscn')
-files+=glob.glob('scenes/ui/Credits*.gd')+glob.glob('scenes/ui/Credits*.tscn')
+files+=glob.glob('scenes/ui/Credits*.gd')+glob.glob('scenes/ui/Credits*.tscn')+glob.glob('scenes/ui/Licen*.gd')  # TCc
 for f in files:
     for n,l in enumerate(open(f,encoding='utf-8'),1):
         if any(HANGUL.search(x) for x in strings(l)): out.append(f'C15:{f}:{n}')

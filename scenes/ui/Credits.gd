@@ -41,10 +41,16 @@ const APPROACH_F := 420        # 카메라가 멈춘 뒤 우주선이 지구에 
 const WHITE_OUT_F := 90        # 마지막 흰 빛
 const EARTH_SCREEN_X := 0.72
 const EARTH_SCALE := 0.8
+## 카드 두 판(PLAN TC, 사람이 고름): "a" = 카드만 12초(기본) · "b" = 카드 12초 뒤 카드와 그 아래 라이선스 원문(LicenseText)이 함께 아래→위 스크롤.
+const CARD_STYLE := "a"
+const LICENSE_SPEED := 2.0     # 카드 (나) 스크롤 화면 px/프레임
+const LICENSE_SIZE := 15
+const LICENSE_GAP := 60.0      # 카드 아래 → 라이선스 열 첫 줄
 const PARADE_TINT := Color(0.72, 0.72, 0.8, 1.0)  # 회상 기믹은 살짝 어둡게(글·우주선이 앞)
 
 var ship_texture: Texture2D = SHIP_TEX  # TS(우주선 스킨)가 여기에 고른 스킨을 넣는다
 var speed_mult := 1                     # 테스트(FlowRunner)가 크게 줘서 빨리 감음
+var card_style := CARD_STYLE            # 스크린샷 도구가 _ready 전에 "b"로 바꿔 (나)를 찍음
 
 var _f := 0
 var _card_f := -1               # 카드가 나타나기 시작한 프레임(-1 = 아직)
@@ -67,6 +73,7 @@ var _text_layer: CanvasLayer
 var _poem: VBoxContainer
 var _card: VBoxContainer
 var _home: VBoxContainer
+var _lic: VBoxContainer       # 카드 (나)의 라이선스 열(card_style "b"일 때만)
 var _hint: Label
 var _white: ColorRect
 
@@ -130,6 +137,9 @@ func _ready() -> void:
 		_poem.add_child(l)
 	_card = _make_card()
 	_text_layer.add_child(_card)
+	if card_style == "b":
+		_lic = _make_license()
+		_text_layer.add_child(_lic)
 	_home = VBoxContainer.new()
 	_home.add_theme_constant_override("separation", 4)
 	for key in ["CREDITS_HOME_01", "CREDITS_HOME_02"]:
@@ -174,6 +184,36 @@ func _make_card() -> VBoxContainer:
 	return v
 
 
+func _make_license() -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	for sec in LicenseText.sections(false):
+		v.add_child(UiKit.title_label(String(sec[0]), 22, UiKit.C_PEACH))
+		(v.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var body := UiKit.label(String(sec[1]), LICENSE_SIZE, UiKit.C_MUTED, true)
+		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(body)
+		var gap := Control.new()
+		gap.custom_minimum_size.y = 28
+		v.add_child(gap)
+	v.modulate.a = 0.0
+	return v
+
+
+## 카드 (나): 카드 12초가 끝난 뒤 위로 민 거리(화면 px). (가)면 늘 0.
+func _card_lift() -> float:
+	if _lic == null or _card_f < 0:
+		return 0.0
+	return float(maxi(_f - (_card_f + CARD_FADE_F + CARD_HOLD_F), 0)) * LICENSE_SPEED
+
+
+func _card_hold_done() -> bool:
+	if _lic == null:
+		return _f >= _card_f + CARD_FADE_F + CARD_HOLD_F
+	# (나): 라이선스 열 끝이 화면 위로 빠졌을 때.
+	return (_view().y - _card.size.y) * 0.5 + _card.size.y + LICENSE_GAP + _lic.size.y - _card_lift() < 0.0
+
+
 func _hint_text() -> String:
 	var s := tr("CREDITS_HINT_FAST")
 	if bool(GameState.get_pref("credits_seen", false)):
@@ -212,7 +252,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _tick() -> void:
 	if _card_f < 0 and _poem_bottom() < 0.0:
 		_card_f = _f
-	if _card_f >= 0 and _end_f < 0 and _f >= _card_f + CARD_FADE_F + CARD_HOLD_F:
+	if _card_f >= 0 and _end_f < 0 and _card_hold_done():
 		_end_f = _f
 		var w := _view().x
 		_ship_stop_x = _ship_x_fly(_end_f + END_ZOOM_F)
@@ -302,7 +342,11 @@ func _apply() -> void:
 			ca = minf(ca, 1.0 - clampf(float(_f - _end_f - CARD_OUT_AT) / CARD_FADE_F, 0.0, 1.0))
 	_card.modulate.a = ca
 	_card.size.x = w.x
-	_card.position = Vector2(0.0, (w.y - _card.size.y) * 0.5)
+	_card.position = Vector2(0.0, (w.y - _card.size.y) * 0.5 - _card_lift())
+	if _lic != null:
+		_lic.modulate.a = ca
+		_lic.size.x = _poem.size.x  # 시 열과 같은 자리(우주선 앞) — 가운데 넓은 열은 우주선 위를 지나감(TCc 리뷰)
+		_lic.position = Vector2(_poem.position.x, _card.position.y + _card.size.y + LICENSE_GAP)
 	_home.modulate.a = 0.0 if _end_f < 0 else clampf(float(_f - _end_f - HOME_AT) / 90.0, 0.0, 1.0)
 	_home.size.x = w.x
 	_home.position = Vector2(0.0, w.y * 0.16)
