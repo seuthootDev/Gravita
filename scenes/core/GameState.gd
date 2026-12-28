@@ -539,7 +539,7 @@ func rescue_count() -> int:
 
 
 ## 구조한 채 클리어(StageBase.win, record_clear 전에 부른다). 리플레이 모드·테스트 씬은 기록하지 않는다.
-## 그 칸을 **처음** 구조하면 표의 우주선 아이템 1개(INBOX 2026-12-21 10:55) + 행성 아이템 1개(bonus, INBOX 2026-12-22 18:15). 다시 구조하면 주지 않는다.
+## 그 칸을 **처음** 구조하면 표의 item ×2 + bonus ×1(Rescues.ITEM_N·BONUS_N, 사람 2026-12-28). 다시 구조하면 주지 않는다.
 func record_rescue(id: String) -> void:
 	if replay_mode or stage_index(id) < 0:
 		return
@@ -552,8 +552,8 @@ func record_rescue(id: String) -> void:
 	if not is_rescued(id):
 		item = Rescues.LIST[i].item
 		bonus = Rescues.LIST[i].bonus
-		_cfg.set_value(sec(INVENTORY_SECTION), item, item_count(item) + 1)
-		_cfg.set_value(sec(INVENTORY_SECTION), bonus, item_count(bonus) + 1)
+		_cfg.set_value(sec(INVENTORY_SECTION), item, item_count(item) + Rescues.ITEM_N)
+		_cfg.set_value(sec(INVENTORY_SECTION), bonus, item_count(bonus) + Rescues.BONUS_N)
 	last_rescue = {"index": i, "item": item, "bonus": bonus}
 	_cfg.set_value(sec(id), "rescued", true)
 	_cfg.save(SAVE_PATH)

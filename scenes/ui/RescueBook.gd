@@ -140,7 +140,8 @@ func _show_info(i: int) -> void:
 		_p_info.text = tr("UI_BOOK_SIGNAL").replace("%d", "???")  # 아직 안 열린 칸 번호는 숨긴다(총 칸 수 짐작 방지 — 사람 2026-12-28)
 	else:
 		_p_info.text = tr("UI_BOOK_FROM" if saved else "UI_BOOK_SIGNAL") % slot
-	_p_item.text = tr("UI_RESCUE_ITEM") % tr(GameState.ITEMS[r.item].name) if slot > 0 else ""
+	_p_item.text = "" if slot == 0 else "%s\n%s" % [tr("UI_RESCUE_ITEM") % [tr(GameState.ITEMS[r.item].name), Rescues.ITEM_N],
+		tr("UI_RESCUE_ITEM") % [tr(GameState.ITEMS[r.bonus].name), Rescues.BONUS_N]]
 
 
 func _wrapped(px: int, color: Color) -> Label:

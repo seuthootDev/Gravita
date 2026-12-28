@@ -941,20 +941,20 @@ func _check_rescue() -> void:
 		if not RESCUE_RUNS.has(r.stage):
 			_check("rescue: %s has a rescue run in FlowRunner" % r.stage, false)
 			continue
-		want[r.item] += 1
-		want[r.bonus] += 1
+		want[r.item] += GameState.Rescues.ITEM_N
+		want[r.bonus] += GameState.Rescues.BONUS_N
 		n += 1
 		var st := await _rescue_run(r.stage)
 		var hud: Node = st.get_node("HUD")
-		_check("rescue: %s first rescue gives %s + %s x1 (counts %d, %d)" % [r.stage, r.item, r.bonus, want[r.item], want[r.bonus]],
+		_check("rescue: %s first rescue gives %s x2 + %s x1 (counts %d, %d)" % [r.stage, r.item, r.bonus, want[r.item], want[r.bonus]],
 			st.rescued and GameState.last_rescue.get("item", "") == r.item and GameState.last_rescue.get("bonus", "") == r.bonus
 			and GameState.item_count(r.item) == want[r.item] and GameState.item_count(r.bonus) == want[r.bonus]
 			and GameState.rescue_count() == n and _has_label(hud, tr("UI_RESCUED") % tr(r.name))
-			and _has_label(hud, tr("UI_RESCUE_ITEM") % tr(GameState.ITEMS[r.bonus].name)))
+			and _has_label(hud, tr("UI_RESCUE_ITEM") % [tr(GameState.ITEMS[r.bonus].name), GameState.Rescues.BONUS_N]))
 	var again := await _rescue_run("stage71")
 	_check("rescue: second rescue of stage71 gives nothing", again.rescued
 		and GameState.last_rescue == {"index": 0, "item": "", "bonus": ""}
-		and GameState.item_count("fuel_boost") == want.fuel_boost and GameState.item_count("gravity_down") == want.gravity_down and _has_label(again.get_node("HUD"), tr("UI_RESCUE_AGAIN")))
+		and GameState.item_count("gravity_invert") == want.gravity_invert and GameState.item_count("shield") == want.shield and _has_label(again.get_node("HUD"), tr("UI_RESCUE_AGAIN")))
 	GameState.goto_rescue_book()
 	var book := await _wait_scene("RescueBook")
 	var shades := 0

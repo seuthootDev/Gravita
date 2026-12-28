@@ -709,14 +709,15 @@ func _rescue_row(r: Dictionary) -> HBoxContainer:
 	if r.item == "":
 		v.add_child(_label(tr("UI_RESCUE_AGAIN"), 13, UiKit.C_MUTED))
 		return row
-	# 처음 구조 = 우주선 아이템 + 행성 아이템(bonus, INBOX 2026-12-22 18:15) — 한 줄씩.
-	for it in [r.item, r.get("bonus", "")]:
+	# 처음 구조 = 두 종류(개수 = Rescues.ITEM_N·BONUS_N) — 한 줄씩.
+	for g in [[r.item, GameState.Rescues.ITEM_N], [r.get("bonus", ""), GameState.Rescues.BONUS_N]]:
+		var it: String = g[0]
 		if it == "" or not GameState.ITEMS.has(it):
 			continue
 		var got := HBoxContainer.new()
 		got.add_theme_constant_override("separation", 6)
 		got.add_child(UiKit.icon(load(GameState.ITEMS[it].icon), 22))
-		got.add_child(_label(tr("UI_RESCUE_ITEM") % tr(GameState.ITEMS[it].name), 14, UiKit.C_STAR))
+		got.add_child(_label(tr("UI_RESCUE_ITEM") % [tr(GameState.ITEMS[it].name), g[1]], 14, UiKit.C_STAR))
 		v.add_child(got)
 	return row
 
