@@ -10,6 +10,7 @@ const CREDITS_SCENE := "res://scenes/ui/Credits.tscn"  # TC: 150 클리어 → �
 const RESCUE_BOOK_SCENE := "res://scenes/ui/RescueBook.tscn"
 const LICENSES_SCENE := "res://scenes/ui/Licenses.tscn"  # TCc: 메뉴 "크레딧/라이선스"
 const Rescues := preload("res://scenes/core/Rescues.gd")
+const Zodiac := preload("res://scenes/core/Zodiac.gd")
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
 ## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage150)을 클리어하면 엔딩(T160).
@@ -556,6 +557,26 @@ func record_rescue(id: String) -> void:
 		_cfg.set_value(sec(INVENTORY_SECTION), bonus, item_count(bonus) + Rescues.BONUS_N)
 	last_rescue = {"index": i, "item": item, "bonus": bonus}
 	_cfg.set_value(sec(id), "rescued", true)
+	_cfg.save(SAVE_PATH)
+
+
+## 황도 12궁(core/Zodiac.gd): 이 스테이지의 별자리를 찾았는가(저장 키 `sign`).
+func has_sign(id: String) -> bool:
+	return bool(_cfg.get_value(sec(id), "sign", false))
+
+
+func sign_count() -> int:
+	var n := 0
+	for z in Zodiac.LIST:
+		n += 1 if has_sign(z.stage) else 0
+	return n
+
+
+## 찾은 순간 바로 저장한다(그 판의 결과와 상관없음). 리플레이 모드·표에 없는 스테이지는 저장하지 않는다.
+func record_sign(id: String) -> void:
+	if replay_mode or Zodiac.index_of(id) < 0:
+		return
+	_cfg.set_value(sec(id), "sign", true)
 	_cfg.save(SAVE_PATH)
 
 

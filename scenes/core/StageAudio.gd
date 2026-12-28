@@ -56,6 +56,9 @@ func _ready() -> void:
 	st.stage_launched.connect(func() -> void: Audio.sfx("launch"))
 	st.stage_cleared.connect(_on_cleared)
 	st.stage_failed.connect(_on_failed)
+	st.sign_found.connect(func(_i: int) -> void:
+		Audio.thrust(false)
+		Audio.sfx("star"))
 	st.tess_phase_changed.connect(_on_tess_phase)
 	_phase = int(st.tess_phase)
 	_items = (st.items as Dictionary).size()

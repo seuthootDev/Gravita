@@ -9,6 +9,8 @@ extends Node2D
 signal stage_cleared(star: bool, fuel_ratio: float)
 signal stage_failed(reason: String)
 signal stage_launched
+## 황도 12궁(core/Zodiac.gd): 별자리를 처음 찾음. 판은 여기서 끝난다(실패도 클리어도 아님) — HUD가 연출 뒤 카드를 띄운다.
+signal sign_found(index: int)
 ## 피날레 구간(T85) 진입 = WIN 확정 프레임(기록은 이때). stage_cleared는 연출이 끝난 뒤에 온다.
 signal finale_started
 
@@ -204,6 +206,7 @@ var _surge_start := -1
 const SURGE_SHIP_GAP := 120.0  # 보이는 그림(원반 포함) 끝 ↔ 우주선 중심
 const SURGE_GOAL_GAP := 60.0  # 보이는 그림 끝 ↔ Goal 중심
 var _whiteout: CanvasLayer = null
+var zodiac: Node2D = null  # 이 스테이지의 별자리(없으면 null)
 var _finale_result := [false, 0.0]  # [별, 연료 비율] — 진입 순간 값
 ## T126a 테서랙트 층. tess_room == null이면 늘 MAIN2 취급(옛 스테이지는 한 줄도 다르게 돌지 않는다).
 enum Tess { MAIN1, ROOM, MAIN2 }
@@ -261,6 +264,12 @@ func _ready() -> void:
 	goal.area_entered.connect(_on_goal_area_entered)
 	_fit_goal_sprite()
 	_setup_camera_limits()
+	var zi := GameState.Zodiac.index_of(stage_id)
+	if zi >= 0:
+		zodiac = Node2D.new()
+		zodiac.set_script(preload("res://scenes/objects/space_objects/ZodiacSpot.gd"))
+		add_child(zodiac)
+		zodiac.setup(zi, GameState.has_sign(stage_id))
 	if tess_room != null and force_point >= 0:
 		if is_double_tess():
 			var nb: int = tess_rooms[1].points().size()
@@ -690,6 +699,10 @@ func _physics_process(_delta: float) -> void:
 			flight_trail.append(ship.global_position)
 			flight_burn.append(0)
 			_update_lens(launched)
+			frame += 1
+			sim_time = frame * DT
+			return
+		if _check_sign():
 			frame += 1
 			sim_time = frame * DT
 			return
@@ -1257,6 +1270,22 @@ func game_over(reason: String) -> void:
 			h.set_surge(0.0)
 	_surge_start = -1
 	stage_failed.emit(reason)
+
+
+## 별자리 찾기: 우주선 중심이 자리 안이면 저장하고 판을 멈춘다(사람 2026-12-28). 접촉·위험·Goal 판정보다 먼저라 찾기가 이긴다.
+func _check_sign() -> bool:
+	if zodiac == null or GameState.replay_mode or GameState.has_sign(stage_id):
+		return false
+	if ship.global_position.distance_to(zodiac.global_position) >= GameState.Zodiac.REACH:
+		return false
+	GameState.record_sign(stage_id)
+	_mark_finale_end(false)
+	_finish()
+	flight_trail.append(ship.global_position)
+	flight_burn.append(0)
+	zodiac.reveal()
+	sign_found.emit(zodiac.index)
+	return true
 
 
 func win() -> void:

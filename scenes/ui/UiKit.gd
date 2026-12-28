@@ -170,6 +170,23 @@ static func label(text: String, size: int, color := C_TEXT, centered := false) -
 	return l
 
 
+## 한국어 줄바꿈: 엔진은 한글을 글자마다 끊으므로 폭에 맞춰 낱말 사이에서만 줄을 바꾼다. 다른 언어는 그대로(자동 줄바꿈).
+static func wrap_words(text: String, size: int, width: float) -> String:
+	if not TranslationServer.get_locale().begins_with("ko"):
+		return text
+	var f := hand_font()
+	var px := hand_size(size)
+	var out := ""
+	var line := ""
+	for w in text.split(" "):
+		var next := w if line == "" else line + " " + w
+		if line != "" and f.get_string_size(next, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
+			out += line + "\n"
+			next = w
+		line = next
+	return out + line
+
+
 ## 고딕 라벨: 라이선스 전문처럼 길고 작은 글.
 static func plain_label(text: String, size: int, color: Color, centered := false) -> Label:
 	var l := label(text, size, color, centered)

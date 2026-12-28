@@ -72,6 +72,8 @@ var _items_body: VBoxContainer  # 카드 위: 천체 줄 + 안내 줄(접으면 
 var _items_foot: HBoxContainer  # 카드 아래: 우주선 줄 + 접기 버튼
 var _items_ship_row: HBoxContainer  # 우주선 아이템(없으면 null)
 var _items_collapsed := false
+var _sign_card := false
+var _sign_wait := -1  # 별자리 연출 중이면 그 줄 번호(core/Zodiac.gd)
 
 
 func _ready() -> void:
@@ -81,6 +83,8 @@ func _ready() -> void:
 	if _stage and _stage.has_signal("stage_cleared"):
 		_stage.stage_cleared.connect(_on_cleared)
 		_stage.stage_failed.connect(_on_failed)
+	if _stage and _stage.has_signal("sign_found"):
+		_stage.sign_found.connect(_on_sign_found)
 	if _stage and _stage.has_signal("stage_launched") and not _stage.get("launched"):
 		_build_prep()
 		_stage.stage_launched.connect(_on_launched)
@@ -722,6 +726,52 @@ func _rescue_row(r: Dictionary) -> HBoxContainer:
 	return row
 
 
+## 별자리를 찾음(사람 2026-12-28): 판이 멈춘 채 주변이 살짝 어두워지고 별이 이어진 뒤(ZodiacSpot.reveal) 카드.
+func _on_sign_found(i: int) -> void:
+	_sign_wait = i
+	var sec: float = _stage.zodiac.REVEAL_SEC + 0.35
+	_stage.create_tween().tween_method(_dim_world, 1.0, 0.5, 0.5)
+	get_tree().create_timer(sec).timeout.connect(_open_sign_card)
+
+
+## 별자리만 밝게 두고 스테이지의 나머지 그림을 어둡게(HUD는 다른 층이라 그대로).
+func _dim_world(v: float) -> void:
+	_stage.modulate = Color(v, v, v, 1.0)
+	_stage.zodiac.modulate = Color(1.0 / v, 1.0 / v, 1.0 / v, 1.0)
+
+
+## 연출 중 아무 키(R·Enter·Space)나 클릭 = 카드로 건너뛴다. Esc는 평소대로 나간다.
+func _input(event: InputEvent) -> void:
+	if _sign_wait < 0:
+		return
+	var k := event as InputEventKey
+	var mb := event as InputEventMouseButton
+	if (k and k.pressed and k.keycode != KEY_ESCAPE) or (mb and mb.pressed):
+		get_viewport().set_input_as_handled()
+		if not (k and k.echo):
+			_open_sign_card()
+
+
+func _open_sign_card() -> void:
+	if _sign_wait < 0:
+		return
+	var i := _sign_wait
+	_sign_wait = -1
+	_sign_card = true
+	_stage.zodiac.finish_reveal()
+	var key: String = GameState.Zodiac.LIST[i].key
+	var glyph := Control.new()
+	glyph.custom_minimum_size = Vector2(44, 44)
+	glyph.draw.connect(func() -> void: GameState.Zodiac.draw_glyph(glyph, key, glyph.size * 0.5, 17.0, UiKit.C_STAR, 2.4))
+	var panel := _open_panel(tr(GameState.Zodiac.name_key(i)), C_HULL, glyph)
+	panel.add_child(_label(tr("UI_SIGN_FOUND"), 14, UiKit.C_STAR, true))
+	var myth := _label(UiKit.wrap_words(tr(GameState.Zodiac.myth_key(i)), 16, NOTE_W - 44.0), 16, C_HULL, true)
+	myth.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(myth)
+	panel.add_child(_label("%d / %d" % [GameState.sign_count(), GameState.Zodiac.LIST.size()], 16, UiKit.C_STAR, true))
+	_add_buttons(panel, [_button(tr("UI_RESTART_BIG"), GameState.restart_stage, true)] as Array[Button])
+
+
 func _on_failed(reason: String) -> void:
 	var panel := _open_panel(tr("UI_FAILED"), C_DANGER)
 	var why := _label(GameState.fail_text(reason), 16, C_HULL, true)
@@ -849,6 +899,16 @@ func _place_note() -> void:
 	_result_panel.reset_size()
 	var view := get_viewport().get_visible_rect().size
 	var sz := _result_panel.size
+	if _sign_card:  # 별자리 카드: 방금 찾은 별자리에서 가장 먼 구석
+		var at: Vector2 = _stage.zodiac.get_global_transform_with_canvas().origin
+		var best := -1.0
+		for c: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
+			var p := Vector2.ONE * NOTE_MARGIN + (view - sz - Vector2.ONE * NOTE_MARGIN * 2.0) * c
+			var d := (p + sz * 0.5).distance_to(at)
+			if d > best:
+				best = d
+				_result_panel.position = p
+		return
 	_result_panel.position = _trail.panel_corner(sz, NOTE_MARGIN) if _trail != null else view - sz - Vector2.ONE * NOTE_MARGIN
 
 
