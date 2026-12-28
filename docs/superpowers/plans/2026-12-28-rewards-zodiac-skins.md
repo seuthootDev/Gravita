@@ -25,32 +25,32 @@
 ### Task 1: 구조 보상
 **Files:** Modify `scenes/core/Rescues.gd`, `scenes/core/GameState.gd`(`record_rescue`), `scenes/ui/HUD.gd`(`_rescue_row`), `scenes/ui/RescueBook.gd`(`_show_info`), `scenes/tests/FlowRunner.gd`(`_check_rescue`), `docs/tasks/INBOX-unit-rewards.md`
 **Interfaces:** Produces `Rescues.ITEM_N := 2`, `Rescues.BONUS_N := 1`.
-- [ ] 새 빠른 시험 `scenes/tests/RewardRunner.tscn`에 `_rescue_table()`을 먼저 쓴다: 12칸 합계 = 연료 6·보호막 6·역중력 6·강화 5·제거 5·무효 4·약화 4, `record_rescue("stage71")` 뒤 역중력 2·보호막 1, 다시 불러도 그대로. 실패 확인.
-- [ ] 표와 개수를 넣고 통과 확인. FlowRunner 기대값도 개수로.
-- [ ] 커밋.
+- [x] 새 빠른 시험 `scenes/tests/RewardRunner.tscn`에 `_rescue_table()`을 먼저 쓴다: 12칸 합계 = 연료 6·보호막 6·역중력 6·강화 5·제거 5·무효 4·약화 4, `record_rescue("stage71")` 뒤 역중력 2·보호막 1, 다시 불러도 그대로. 실패 확인.
+- [x] 표와 개수를 넣고 통과 확인. FlowRunner 기대값도 개수로.
+- [x] 커밋.
 
 ### Task 2: 황도 12궁 (판정·모습·카드)
 **Files:** Create `scenes/core/Zodiac.gd`, `scenes/objects/space_objects/ZodiacSpot.gd`; Modify `GameState.gd`, `StageBase.gd`, `HUD.gd`, `strings.csv`; Test `RewardRunner.gd` + `docs/tasks/zodiac-reach.json`
 **Interfaces:** Produces `Zodiac.LIST`(key, stage, at, stars, lines), `Zodiac.index_of(stage_id) -> int`, `Zodiac.draw_glyph(canvas, key, center, size, color)`; `GameState.has_sign(id) -> bool`, `record_sign(id)`, `sign_count() -> int`; `StageBase.sign_found(index: int)` 시그널, `ZodiacSpot.reveal()`.
-- [ ] 시험: 12곳 모두 저장된 조작으로 닿으면 저장되고 `finished`이며 실패·클리어 시그널 없음 / 저장된 일반·별 해법으로는 안 닿음 / 이미 찾았으면 안 멈춤 / 리플레이는 저장 안 함. 실패 확인.
-- [ ] 구현, 통과 확인, 스크린샷, 커밋.
+- [x] 시험: 12곳 모두 저장된 조작으로 닿으면 저장되고 `finished`이며 실패·클리어 시그널 없음 / 저장된 일반·별 해법으로는 안 닿음 / 이미 찾았으면 안 멈춤 / 리플레이는 저장 안 함. 실패 확인.
+- [x] 구현, 통과 확인, 스크린샷, 커밋.
 
 ### Task 3: 수집품 화면 (탭 셋)
 **Files:** Create `scenes/ui/ZodiacBook.gd/.tscn`; Modify `RescueBook.gd`, `StartScreen.gd`, `UiKit.gd`(탭 줄), `GameState.gd`(씬 전환), `FlowRunner.gd`
 **Interfaces:** Produces `UiKit.collection_tabs(parent, current: int)`, `GameState.goto_zodiac_book()`, `goto_dress()`.
-- [ ] 시험: 안 열린 스테이지의 힌트와 번호는 "???", 열린 것은 힌트만, 찾은 것은 번호까지. 실패 확인 → 구현 → 스크린샷 → 커밋.
+- [x] 시험: 안 열린 스테이지의 힌트와 번호는 "???", 열린 것은 힌트만, 찾은 것은 번호까지. 실패 확인 → 구현 → 스크린샷 → 커밋.
 
 ### Task 4: 스킨과 꾸미기 화면
 **Files:** Create `scenes/core/Skins.gd`, `scenes/objects/ship/ShipAura.gd`, `scenes/ui/ShipDress.gd/.tscn`, `assets/svg/ship/hull_2.svg`, `hull_3.svg`, `flame_blue.svg`, `flame_violet.svg`, `flame_white.svg`, `flame_gold.svg`; Modify `Ship_Player.gd`, `Credits.gd`, `HUD.gd`, `StageSelect.gd`, `StartScreen.gd`, `GameState.gd`
 **Interfaces:** Produces `Skins.HULLS/FLAMES`(id, tex, stars), `GameState.skin(part) -> String`(잠겼으면 기본), `set_skin(part, id)`, `is_skin_open(part, id)`, `take_unlock_notice() -> Array[String]`, `skin_need_text(part, id) -> String`.
-- [ ] 시험: 29/30·59/60·89/90·119/120·149/150 경계, 11/12궁, 잠긴 스킨이 저장돼 있으면 기본, 알림은 한 번만, 다음 별 조건만 숫자, 150은 Stage 150 전엔 "???", 리플레이는 기본 그림. 실패 확인 → 구현 → 스크린샷 → 커밋.
+- [x] 시험: 29/30·59/60·89/90·119/120·149/150 경계, 11/12궁, 잠긴 스킨이 저장돼 있으면 기본, 알림은 한 번만, 다음 별 조건만 숫자, 150은 Stage 150 전엔 "???", 리플레이는 기본 그림. 실패 확인 → 구현 → 스크린샷 → 커밋.
 
 ### Task 5: 펫
 **Files:** Create `scenes/objects/ship/Pet.gd`; Modify `StageBase.gd`, `Skins.gd`, `ShipDress.gd`, `HUD.gd`(게이지 칸), `BrushBar.gd`
 **Interfaces:** Produces `StageBase.pet_roll(kind: String) -> bool`(스테이지 + 시도 횟수 시드), `PET_BLOCKS`.
-- [ ] 시험: 같은 시드 = 같은 결과, 4000번 굴려 35%·25%에서 ±3%p, 성공은 한 판에 한 번, 막는 사유 6개만, 아이템 보호막 먼저, 리플레이·미장착이면 없음. 실패 확인 → 구현 → 스크린샷 → 커밋.
+- [x] 시험: 같은 시드 = 같은 결과, 4000번 굴려 35%·25%에서 ±3%p, 성공은 한 판에 한 번, 막는 사유 6개만, 아이템 보호막 먼저, 리플레이·미장착이면 없음. 실패 확인 → 구현 → 스크린샷 → 커밋.
 
 ### Task 6: 마무리
-- [ ] FlowRunner 단독 실행, `loop/checks.sh`, 저장된 해법 전체 재생이 이전과 같음, Stage 150 물리 틱 비교.
-- [ ] ARCHITECTURE·PLAN·ASSETS 갱신, 임시 파일(`_tmp/zod_*`) 정리.
-- [ ] 새 눈으로 전체 검토 1회 → 고침 → 사진을 넣은 HTML 보고서.
+- [x] FlowRunner 단독 실행, `loop/checks.sh`, 저장된 해법 전체 재생이 이전과 같음, Stage 150 물리 틱 비교.
+- [x] ARCHITECTURE·PLAN·ASSETS 갱신, 임시 파일(`_tmp/zod_*`) 정리.
+- [x] 새 눈으로 전체 검토 1회 → 고침 → 사진을 넣은 HTML 보고서.
