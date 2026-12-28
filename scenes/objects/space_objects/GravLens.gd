@@ -51,7 +51,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _glass != null:
-		_glass.material.set_shader_parameter("px_scale", get_global_transform_with_canvas().get_scale().x)
+		_glass.material.set_shader_parameter("px_scale", get_global_transform_with_canvas().get_scale().x * get_viewport().get_stretch_transform().get_scale().x)
 
 
 func sim_tick(t: float) -> void:

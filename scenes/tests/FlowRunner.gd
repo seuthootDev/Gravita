@@ -824,7 +824,7 @@ func _click_world(st: Node, world: Vector2) -> void:
 		e.pressed = pressed
 		e.position = screen
 		e.global_position = screen
-		Input.parse_input_event(e)
+		_send_mouse(e)
 		await get_tree().process_frame
 
 
@@ -882,13 +882,18 @@ func _key(code: Key, pressed: bool) -> void:
 	Input.parse_input_event(e)
 
 
+## 게임 좌표의 마우스 입력을 창 좌표로 바꿔 보낸다(창을 키우면 화면도 커진다, 2026-12-29).
+func _send_mouse(e: InputEventMouse) -> void:
+	Input.parse_input_event(e.xformed_by(get_viewport().get_screen_transform()))
+
+
 func _mouse_left(pressed: bool, at := Vector2(576, 12)) -> void:
 	var e := InputEventMouseButton.new()
 	e.button_index = MOUSE_BUTTON_LEFT
 	e.position = at
 	e.global_position = e.position
 	e.pressed = pressed
-	Input.parse_input_event(e)
+	_send_mouse(e)
 
 
 func _check(what: String, cond: bool) -> void:
@@ -1067,7 +1072,7 @@ func _check_big_map() -> void:
 	mm.button_mask = MOUSE_BUTTON_MASK_RIGHT
 	mm.position = vp * 0.5
 	mm.relative = Vector2(-5000, -5000)
-	Input.parse_input_event(mm)
+	_send_mouse(mm)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	r = cam.visible_rect()
@@ -1155,4 +1160,4 @@ func _wheel(screen: Vector2, button: MouseButton) -> void:
 		e.pressed = pressed
 		e.position = screen
 		e.global_position = screen
-		Input.parse_input_event(e)
+		_send_mouse(e)

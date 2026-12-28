@@ -21,6 +21,11 @@ _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 GameState="*res://scenes/core/GameState.gd"
 Audio="*res://scenes/core/Audio.gd"
 
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
 [editor_plugins]
 
 enabled=["res://addons/curved_lines_2d/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/loop_sync/plugin.cfg", "res://addons/release_strip/plugin.cfg"]
