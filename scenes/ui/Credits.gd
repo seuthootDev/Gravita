@@ -15,14 +15,10 @@ const POEM: Array[Array] = [
 	["CREDITS_LINE_01"],
 	["CREDITS_LINE_02", "CREDITS_LINE_03"],
 	["CREDITS_LINE_04", "CREDITS_LINE_05", "CREDITS_LINE_06"],
-	["CREDITS_LINE_07", "CREDITS_LINE_08"],
-	["CREDITS_LINE_09", "CREDITS_LINE_10"],
-	["CREDITS_LINE_11", "CREDITS_LINE_12", "CREDITS_LINE_13", "CREDITS_LINE_14"],
-	["CREDITS_LINE_15", "CREDITS_LINE_16"],
+	["CREDITS_LINE_11", "CREDITS_LINE_13", "CREDITS_LINE_14"],
 	["CREDITS_LINE_17", "CREDITS_LINE_18", "CREDITS_LINE_19"],
-	["CREDITS_LINE_20"],
 	["CREDITS_LINE_21", "CREDITS_LINE_22"],
-	["CREDITS_LINE_23", "CREDITS_LINE_24", "CREDITS_LINE_25"],
+	["CREDITS_LINE_23", "CREDITS_LINE_25"],
 	["CREDITS_LINE_26", "CREDITS_LINE_27"],
 	["CREDITS_LINE_28", "CREDITS_LINE_29"],
 ]
@@ -34,12 +30,17 @@ const ZOOM_START := 1.0
 const ZOOM_FLY := 2.4          # 회상 비행 중 배율
 const ZOOM_END := 1.3          # 지구 장면 배율
 const SHIP_SCREEN_X := 0.26    # 우주선 화면 x(가운데보다 뒤쪽 — 앞이 트이게, 글 열과 안 겹치게)
+## 아무도 안 구했으면(도감 0) 구조 줄과 외계인 장면(CreditsThanks)을 뺀다(사람 2026-12-28).
+const RESCUE_I := 4
+const RESCUE_NONE := ["CREDITS_LINE_17", "CREDITS_LINE_18_END"]
 const POEM_CENTER_X := 0.66    # 글 가운데(우주선 앞쪽, 기믹이 비켜 가는 가운데 길 위)
 const SHIP_SPEED := 3.0 / CreditParade.PACE  # 세계 px/프레임(+X). PACE = 천천히 배수(사람 2026-12-28), 아래 문장 시간도 같은 배수
-const POEM_START_F := 255
-const SENTENCE_F := 553        # 문장 하나가 머무는 기본 길이
-const SENTENCE_LINE_F := 119    # + 줄마다
-const LINE_STAGGER_F := 75     # 문장 안 줄이 차례로 나타나는 간격
+## 문장마다 나타나는 프레임(마지막 = 카드) — 그 글의 기믹이 지나갈 때: 블랙홀·웜홀 / 서리·화염 / 지자기 폭풍~렌즈 / 포대·구조 / 테서랙트 / 강화판. 사이는 글 없이 풍경만.
+const POEM_AT: Array[int] = [255, 1130, 2230, 4230, 5560, 7450, 8420, 9307, 10098, 10889]
+const SENTENCE_F := 700        # 마지막 줄이 나타난 뒤 머무는 길이
+const LINE_STAGGER_F := 75     # 문장 안 줄이 차례로 나타나는 기본 간격
+## 줄마다 부르는 기믹이 화면에 들어올 때 나타나게(문장 시작 뒤 프레임): 블랙홀·웜홀 / 화염·서리 / 폭풍·렌즈 / 포대··구조 캡슐.
+const LINE_AT := {1: [0, 230], 2: [0, 150, 300], 3: [0, 200, 400], 4: [0, 220, 480]}
 const LINE_FADE_F := 80
 const LINE_SIZE := 28
 const CARD_FADE_F := 60
@@ -135,7 +136,10 @@ func _ready() -> void:
 	_text_layer = CanvasLayer.new()
 	_text_layer.layer = 10
 	add_child(_text_layer)
-	for lines in POEM:
+	for i in POEM.size():
+		var lines: Array = POEM[i]
+		if i == RESCUE_I and GameState.rescue_count() == 0:
+			lines = RESCUE_NONE
 		var box := VBoxContainer.new()
 		box.add_theme_constant_override("separation", 6)
 		for key in lines:
@@ -301,11 +305,12 @@ func _zoom() -> float:
 
 
 ## 문장 i가 나타나기 시작하는 프레임(i = POEM.size()면 시가 다 끝난 프레임).
+static func _line_at(i: int, k: int) -> int:
+	return LINE_AT[i][k] if LINE_AT.has(i) else LINE_STAGGER_F * k
+
+
 static func sentence_start(i: int) -> int:
-	var f := POEM_START_F
-	for k in i:
-		f += SENTENCE_F + SENTENCE_LINE_F * POEM[k].size()
-	return f
+	return POEM_AT[i]
 
 
 func _apply() -> void:
@@ -340,7 +345,7 @@ func _apply() -> void:
 	for i in _poem.size():
 		var box := _poem[i]
 		var a := sentence_start(i)
-		var b := sentence_start(i + 1)
+		var b := mini(a + _line_at(i, box.get_child_count() - 1) + SENTENCE_F, sentence_start(i + 1))
 		box.visible = _f >= a and _f < b
 		if not box.visible:
 			continue
@@ -348,7 +353,7 @@ func _apply() -> void:
 		box.position = Vector2(poem_x, (w.y - box.size.y) * 0.5)
 		box.modulate.a = _ease(float(b - _f) / LINE_FADE_F)
 		for k in box.get_child_count():
-			(box.get_child(k) as Label).modulate.a = _ease(float(_f - a - LINE_STAGGER_F * k) / LINE_FADE_F)
+			(box.get_child(k) as Label).modulate.a = _ease(float(_f - a - _line_at(i, k)) / LINE_FADE_F)
 	var ca := 0.0
 	if _card_f >= 0:
 		ca = clampf(float(_f - _card_f) / CARD_FADE_F, 0.0, 1.0)
