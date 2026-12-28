@@ -1,0 +1,40 @@
+[English](../en/stage-036.md) · [한국어](../ko/stage-036.md) · [日本語](../ja/stage-036.md) · [简体中文](../zh_CN/stage-036.md) · [繁體中文](../zh_TW/stage-036.md) · [Español](../es/stage-036.md) · [Français](../fr/stage-036.md) · [Deutsch](../de/stage-036.md) · [Português (Brasil)](../pt_BR/stage-036.md) · [Русский](../ru/stage-036.md) · **Polski** · [Türkçe](../tr/stage-036.md) · [Italiano](../it/stage-036.md)
+
+# Poziom 36: Milky Way Crossing
+
+> Spoilery: ta strona pokazuje, jak przejść poziom.
+
+[← 35](stage-035.md) · [Wszystkie poziomy](README.md) · [37 →](stage-037.md)
+
+## Rozwiązanie z gwiazdką
+
+![Rozwiązanie z gwiazdką](../gif/stage036_star.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 1.47 s | |
+| Ciąg | 1.47 s | 0.50 s |
+
+## Zwykłe rozwiązanie
+
+![Zwykłe rozwiązanie](../gif/stage036_normal.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 2.00 s | |
+| Ciąg | 2.00 s | 1.67 s |
+
+## Rozwiązanie z przedmiotem
+
+**Przedmiot:** Tarcza.
+
+![Rozwiązanie z przedmiotem](../gif/stage036_item.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.00 s | |
+| Ciąg | 0.00 s | 2.00 s |
+
+Czas liczony jest od otwarcia poziomu (lub mapy). GIF-y mają prędkość 1,5x.
+
+[← 35](stage-035.md) · [Wszystkie poziomy](README.md) · [37 →](stage-037.md)

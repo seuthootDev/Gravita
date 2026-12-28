@@ -1,0 +1,40 @@
+[English](../en/stage-013.md) · [한국어](../ko/stage-013.md) · [日本語](../ja/stage-013.md) · [简体中文](../zh_CN/stage-013.md) · [繁體中文](../zh_TW/stage-013.md) · [Español](../es/stage-013.md) · [Français](../fr/stage-013.md) · [Deutsch](../de/stage-013.md) · [Português (Brasil)](../pt_BR/stage-013.md) · [Русский](../ru/stage-013.md) · [Polski](../pl/stage-013.md) · **Türkçe** · [Italiano](../it/stage-013.md)
+
+# Bölüm 13: Fuel Stop
+
+> Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
+
+[← 12](stage-012.md) · [Tüm bölümler](README.md) · [14 →](stage-014.md)
+
+## Yıldızlı çözüm
+
+![Yıldızlı çözüm](../gif/stage013_star.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 0.50 sn | |
+| İtiş | 0.50 sn | 1.63 sn |
+
+## Normal çözüm
+
+![Normal çözüm](../gif/stage013_normal.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 0.50 sn | |
+| İtiş | 0.50 sn | 1.80 sn |
+
+## Eşyalı çözüm
+
+**Eşya:** Zayıf yer çekimi. GIF'teki halka hedefi gösterir.
+
+![Eşyalı çözüm](../gif/stage013_item.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 0.00 sn | |
+| İtiş | 0.00 sn | 1.12 sn |
+
+Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+[← 12](stage-012.md) · [Tüm bölümler](README.md) · [14 →](stage-014.md)

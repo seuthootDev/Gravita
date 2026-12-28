@@ -1,0 +1,40 @@
+[English](../en/stage-003.md) · [한국어](../ko/stage-003.md) · [日本語](../ja/stage-003.md) · [简体中文](../zh_CN/stage-003.md) · [繁體中文](../zh_TW/stage-003.md) · **Español** · [Français](../fr/stage-003.md) · [Deutsch](../de/stage-003.md) · [Português (Brasil)](../pt_BR/stage-003.md) · [Русский](../ru/stage-003.md) · [Polski](../pl/stage-003.md) · [Türkçe](../tr/stage-003.md) · [Italiano](../it/stage-003.md)
+
+# Nivel 3: Chained Swing-bys
+
+> Spoilers: esta página muestra cómo superar el nivel.
+
+[← 2](stage-002.md) · [Todos los niveles](README.md) · [4 →](stage-004.md)
+
+## Solución con estrella
+
+![Solución con estrella](../gif/stage003_star.gif)
+
+| Paso | Inicio | Duración |
+|---|---|---|
+| Lanzar | 0.00 s | |
+| Impulso | 2.50 s | 2.07 s |
+
+## Solución normal
+
+![Solución normal](../gif/stage003_normal.gif)
+
+| Paso | Inicio | Duración |
+|---|---|---|
+| Lanzar | 0.00 s | |
+| Impulso | 0.25 s | 2.00 s |
+
+## Solución con objeto
+
+**Objeto:** Gravedad fuerte. El anillo del GIF marca el objetivo.
+
+![Solución con objeto](../gif/stage003_item.gif)
+
+| Paso | Inicio | Duración |
+|---|---|---|
+| Lanzar | 0.00 s | |
+| Impulso | 0.00 s | 2.25 s |
+
+Los tiempos cuentan desde que se abre el nivel (o mapa). Los GIF van a velocidad 1,5x.
+
+[← 2](stage-002.md) · [Todos los niveles](README.md) · [4 →](stage-004.md)

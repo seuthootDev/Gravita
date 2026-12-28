@@ -1,0 +1,40 @@
+[English](../en/stage-013.md) · [한국어](../ko/stage-013.md) · [日本語](../ja/stage-013.md) · [简体中文](../zh_CN/stage-013.md) · [繁體中文](../zh_TW/stage-013.md) · [Español](../es/stage-013.md) · [Français](../fr/stage-013.md) · [Deutsch](../de/stage-013.md) · [Português (Brasil)](../pt_BR/stage-013.md) · [Русский](../ru/stage-013.md) · **Polski** · [Türkçe](../tr/stage-013.md) · [Italiano](../it/stage-013.md)
+
+# Poziom 13: Fuel Stop
+
+> Spoilery: ta strona pokazuje, jak przejść poziom.
+
+[← 12](stage-012.md) · [Wszystkie poziomy](README.md) · [14 →](stage-014.md)
+
+## Rozwiązanie z gwiazdką
+
+![Rozwiązanie z gwiazdką](../gif/stage013_star.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.50 s | |
+| Ciąg | 0.50 s | 1.63 s |
+
+## Zwykłe rozwiązanie
+
+![Zwykłe rozwiązanie](../gif/stage013_normal.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.50 s | |
+| Ciąg | 0.50 s | 1.80 s |
+
+## Rozwiązanie z przedmiotem
+
+**Przedmiot:** Słabsza grawitacja. Pierścień na GIF-ie oznacza cel.
+
+![Rozwiązanie z przedmiotem](../gif/stage013_item.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.00 s | |
+| Ciąg | 0.00 s | 1.12 s |
+
+Czas liczony jest od otwarcia poziomu (lub mapy). GIF-y mają prędkość 1,5x.
+
+[← 12](stage-012.md) · [Wszystkie poziomy](README.md) · [14 →](stage-014.md)

@@ -1,0 +1,40 @@
+[English](../en/stage-011.md) · [한국어](../ko/stage-011.md) · [日本語](../ja/stage-011.md) · [简体中文](../zh_CN/stage-011.md) · [繁體中文](../zh_TW/stage-011.md) · [Español](../es/stage-011.md) · [Français](../fr/stage-011.md) · [Deutsch](../de/stage-011.md) · [Português (Brasil)](../pt_BR/stage-011.md) · [Русский](../ru/stage-011.md) · [Polski](../pl/stage-011.md) · [Türkçe](../tr/stage-011.md) · **Italiano**
+
+# Livello 11: The Beat
+
+> Spoiler: questa pagina mostra come superare il livello.
+
+[← 10](stage-010.md) · [Tutti i livelli](README.md) · [12 →](stage-012.md)
+
+## Soluzione con stella
+
+![Soluzione con stella](../gif/stage011_star.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 1.60 s | |
+| Spinta | 1.60 s | 0.95 s |
+
+## Soluzione normale
+
+![Soluzione normale](../gif/stage011_normal.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 2.67 s | |
+| Spinta | 2.67 s | 0.93 s |
+
+## Soluzione con oggetto
+
+**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+
+![Soluzione con oggetto](../gif/stage011_item.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 0.00 s | 0.10 s |
+
+I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+[← 10](stage-010.md) · [Tutti i livelli](README.md) · [12 →](stage-012.md)

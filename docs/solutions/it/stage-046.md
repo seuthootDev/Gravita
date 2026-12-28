@@ -1,0 +1,40 @@
+[English](../en/stage-046.md) · [한국어](../ko/stage-046.md) · [日本語](../ja/stage-046.md) · [简体中文](../zh_CN/stage-046.md) · [繁體中文](../zh_TW/stage-046.md) · [Español](../es/stage-046.md) · [Français](../fr/stage-046.md) · [Deutsch](../de/stage-046.md) · [Português (Brasil)](../pt_BR/stage-046.md) · [Русский](../ru/stage-046.md) · [Polski](../pl/stage-046.md) · [Türkçe](../tr/stage-046.md) · **Italiano**
+
+# Livello 46: Jet Bounce
+
+> Spoiler: questa pagina mostra come superare il livello.
+
+[← 45](stage-045.md) · [Tutti i livelli](README.md) · [47 →](stage-047.md)
+
+## Soluzione con stella
+
+![Soluzione con stella](../gif/stage046_star.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 1.87 s | 0.50 s |
+
+## Soluzione normale
+
+![Soluzione normale](../gif/stage046_normal.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 2.50 s | 0.80 s |
+
+## Soluzione con oggetto
+
+**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+
+![Soluzione con oggetto](../gif/stage046_item.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 0.00 s | 0.20 s |
+
+I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+[← 45](stage-045.md) · [Tutti i livelli](README.md) · [47 →](stage-047.md)

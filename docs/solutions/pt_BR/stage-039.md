@@ -1,0 +1,40 @@
+[English](../en/stage-039.md) · [한국어](../ko/stage-039.md) · [日本語](../ja/stage-039.md) · [简体中文](../zh_CN/stage-039.md) · [繁體中文](../zh_TW/stage-039.md) · [Español](../es/stage-039.md) · [Français](../fr/stage-039.md) · [Deutsch](../de/stage-039.md) · **Português (Brasil)** · [Русский](../ru/stage-039.md) · [Polski](../pl/stage-039.md) · [Türkçe](../tr/stage-039.md) · [Italiano](../it/stage-039.md)
+
+# Fase 39: Burn at Periapsis
+
+> Spoilers: esta página mostra como passar da fase.
+
+[← 38](stage-038.md) · [Todas as fases](README.md) · [40 →](stage-040.md)
+
+## Solução com estrela
+
+![Solução com estrela](../gif/stage039_star.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 0.00 s | |
+| Impulso | 4.62 s | 0.33 s |
+
+## Solução normal
+
+![Solução normal](../gif/stage039_normal.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 0.00 s | |
+| Impulso | 4.17 s | 0.40 s |
+
+## Solução com item
+
+**Item:** Gravidade forte. O anel no GIF marca o alvo.
+
+![Solução com item](../gif/stage039_item.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 0.00 s | |
+| Impulso | 0.13 s | 0.42 s |
+
+Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+
+[← 38](stage-038.md) · [Todas as fases](README.md) · [40 →](stage-040.md)

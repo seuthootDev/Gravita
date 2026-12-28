@@ -19,6 +19,7 @@
 | `docs/RULES.md` | 규칙 이력표: 규칙·생긴 날·적용 구간·종류(품질/난이도 곡선)·검사 | 규칙이 생기거나 바뀔 때 |
 | `docs/GIMMICKS.md` | 기믹 이름 사전: 구현됨·계획됨·강화판 후보·보기 요소·버림 | 기믹이 늘거나 바뀔 때 |
 | `docs/RELEASE.md` | 출시 결정(스팀 $1.99·GitHub 무료), 라이선스, 출시 전 체크리스트 | 출시 결정이 바뀔 때 |
+| `docs/solutions/`, `README.md`, `docs/readme/` | 공개용 문서(13개 언어, 스테이지별 해답). `tools/solutions/build_docs.py`가 만든다 | 해답이나 소개 글이 바뀔 때 |
 | `docs/ASSETS.md` | SVG 아트 가이드, 필수 에셋 목록 | 에셋 규약이 바뀔 때 |
 | `docs/tasks/`, `docs/stages/` | 태스크별 설계와 구현 결과 | 해당 태스크 |
 | `loop/checks.sh` | 기계 검사 (`bash loop/checks.sh`) | 반복된 실수가 생길 때 |
@@ -27,4 +28,4 @@
 - Godot 에디터는 `godot-ai` MCP로 제어한다: `editor_state`, `project_run`, `logs_read`, `editor_screenshot` 등.
 - MCP는 **에디터가 켜져 있어야** 동작한다.
 - `addons/loop_sync`는 루프가 파일로 고친 씬을 에디터에 자동으로 다시 불러오는 플러그인이다. 사람이 자리에 없어도 "modified outside Godot" 창을 처리한다.
-- 루프 실행·정지 방법은 `README.md`에 있다.
+- 루프 실행·정지 방법은 `docs/LOOP.md`에 있다.

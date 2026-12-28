@@ -1,0 +1,42 @@
+[English](../en/stage-035.md) · [한국어](../ko/stage-035.md) · [日本語](../ja/stage-035.md) · [简体中文](../zh_CN/stage-035.md) · [繁體中文](../zh_TW/stage-035.md) · **Español** · [Français](../fr/stage-035.md) · [Deutsch](../de/stage-035.md) · [Português (Brasil)](../pt_BR/stage-035.md) · [Русский](../ru/stage-035.md) · [Polski](../pl/stage-035.md) · [Türkçe](../tr/stage-035.md) · [Italiano](../it/stage-035.md)
+
+# Nivel 35: Beyond the Wormhole
+
+> Spoilers: esta página muestra cómo superar el nivel.
+
+[← 34](stage-034.md) · [Todos los niveles](README.md) · [36 →](stage-036.md)
+
+## Solución con estrella
+
+![Solución con estrella](../gif/stage035_star.gif)
+
+| Paso | Inicio | Duración |
+|---|---|---|
+| Lanzar | 0.00 s | |
+| Impulso 1 | 0.00 s | 0.47 s |
+| Impulso 2 | 2.77 s | 0.38 s |
+
+## Solución normal
+
+![Solución normal](../gif/stage035_normal.gif)
+
+| Paso | Inicio | Duración |
+|---|---|---|
+| Lanzar | 0.00 s | |
+| Impulso 1 | 0.00 s | 0.40 s |
+| Impulso 2 | 2.57 s | 0.37 s |
+
+## Solución con objeto
+
+**Objeto:** Combustible x1,5.
+
+![Solución con objeto](../gif/stage035_item.gif)
+
+| Paso | Inicio | Duración |
+|---|---|---|
+| Lanzar | 0.00 s | |
+| Impulso | 0.00 s | 0.68 s |
+
+Los tiempos cuentan desde que se abre el nivel (o mapa). Los GIF van a velocidad 1,5x.
+
+[← 34](stage-034.md) · [Todos los niveles](README.md) · [36 →](stage-036.md)

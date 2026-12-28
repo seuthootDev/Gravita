@@ -1,0 +1,35 @@
+[English](../en/stage-005.md) · [한국어](../ko/stage-005.md) · [日本語](../ja/stage-005.md) · **简体中文** · [繁體中文](../zh_TW/stage-005.md) · [Español](../es/stage-005.md) · [Français](../fr/stage-005.md) · [Deutsch](../de/stage-005.md) · [Português (Brasil)](../pt_BR/stage-005.md) · [Русский](../ru/stage-005.md) · [Polski](../pl/stage-005.md) · [Türkçe](../tr/stage-005.md) · [Italiano](../it/stage-005.md)
+
+# 关卡 5: Wormhole Relay
+
+> 剧透：本页会展示通关方法。
+
+[← 4](stage-004.md) · [全部关卡](README.md) · [6 →](stage-006.md)
+
+## 星星解答
+
+![星星解答](../gif/stage005_star.gif)
+
+| 操作 | 开始 | 时长 |
+|---|---|---|
+| 出发 | 0.00 秒 | |
+| 推进 | 2.00 秒 | 1.50 秒 |
+
+## 普通解答
+
+与星星解答相同。
+
+## 道具解答
+
+**道具:** 引力减弱. 用在 GIF 中带圆环的天体上。
+
+![道具解答](../gif/stage005_item.gif)
+
+| 操作 | 开始 | 时长 |
+|---|---|---|
+| 出发 | 0.00 秒 | |
+| 推进 | 0.00 秒 | 0.80 秒 |
+
+时间从关卡（或地图）打开时算起。GIF 为 1.5 倍速。
+
+[← 4](stage-004.md) · [全部关卡](README.md) · [6 →](stage-006.md)

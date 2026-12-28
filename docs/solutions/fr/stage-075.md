@@ -1,0 +1,40 @@
+[English](../en/stage-075.md) · [한국어](../ko/stage-075.md) · [日本語](../ja/stage-075.md) · [简体中文](../zh_CN/stage-075.md) · [繁體中文](../zh_TW/stage-075.md) · [Español](../es/stage-075.md) · **Français** · [Deutsch](../de/stage-075.md) · [Português (Brasil)](../pt_BR/stage-075.md) · [Русский](../ru/stage-075.md) · [Polski](../pl/stage-075.md) · [Türkçe](../tr/stage-075.md) · [Italiano](../it/stage-075.md)
+
+# Niveau 75: Ride the Wave to the Door
+
+> Spoilers : cette page montre comment réussir le niveau.
+
+[← 74](stage-074.md) · [Tous les niveaux](README.md) · [76 →](stage-076.md)
+
+## Solution avec étoile
+
+![Solution avec étoile](../gif/stage075_star.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 1.32 s | |
+| Poussée | 1.78 s | 0.23 s |
+
+## Solution normale
+
+![Solution normale](../gif/stage075_normal.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 3.33 s | |
+| Poussée | 3.73 s | 0.55 s |
+
+## Solution avec objet
+
+**Objet:** Sans gravité. L'anneau dans le GIF indique la cible.
+
+![Solution avec objet](../gif/stage075_item.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 3.33 s | |
+| Poussée | 3.67 s | 0.67 s |
+
+Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+[← 74](stage-074.md) · [Tous les niveaux](README.md) · [76 →](stage-076.md)

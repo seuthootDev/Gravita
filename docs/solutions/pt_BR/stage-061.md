@@ -1,0 +1,40 @@
+[English](../en/stage-061.md) · [한국어](../ko/stage-061.md) · [日本語](../ja/stage-061.md) · [简体中文](../zh_CN/stage-061.md) · [繁體中文](../zh_TW/stage-061.md) · [Español](../es/stage-061.md) · [Français](../fr/stage-061.md) · [Deutsch](../de/stage-061.md) · **Português (Brasil)** · [Русский](../ru/stage-061.md) · [Polski](../pl/stage-061.md) · [Türkçe](../tr/stage-061.md) · [Italiano](../it/stage-061.md)
+
+# Fase 61: While the Beam Rests
+
+> Spoilers: esta página mostra como passar da fase.
+
+[← 60](stage-060.md) · [Todas as fases](README.md) · [62 →](stage-062.md)
+
+## Solução com estrela
+
+![Solução com estrela](../gif/stage061_star.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 1.67 s | |
+| Impulso | 3.53 s | 0.37 s |
+
+## Solução normal
+
+![Solução normal](../gif/stage061_normal.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 1.67 s | |
+| Impulso | 2.55 s | 0.42 s |
+
+## Solução com item
+
+**Item:** Gravidade forte. O anel no GIF marca o alvo.
+
+![Solução com item](../gif/stage061_item.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 1.50 s | |
+| Impulso | 2.00 s | 0.17 s |
+
+Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+
+[← 60](stage-060.md) · [Todas as fases](README.md) · [62 →](stage-062.md)

@@ -1,0 +1,40 @@
+[English](../en/stage-043.md) · [한국어](../ko/stage-043.md) · [日本語](../ja/stage-043.md) · [简体中文](../zh_CN/stage-043.md) · [繁體中文](../zh_TW/stage-043.md) · [Español](../es/stage-043.md) · [Français](../fr/stage-043.md) · [Deutsch](../de/stage-043.md) · [Português (Brasil)](../pt_BR/stage-043.md) · [Русский](../ru/stage-043.md) · [Polski](../pl/stage-043.md) · **Türkçe** · [Italiano](../it/stage-043.md)
+
+# Bölüm 43: Headwind Brake
+
+> Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
+
+[← 42](stage-042.md) · [Tüm bölümler](README.md) · [44 →](stage-044.md)
+
+## Yıldızlı çözüm
+
+![Yıldızlı çözüm](../gif/stage043_star.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 0.00 sn | |
+| İtiş | 2.67 sn | 0.63 sn |
+
+## Normal çözüm
+
+![Normal çözüm](../gif/stage043_normal.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 0.00 sn | |
+| İtiş | 3.40 sn | 0.97 sn |
+
+## Eşyalı çözüm
+
+**Eşya:** Yetenek kapalı. GIF'teki halka hedefi gösterir.
+
+![Eşyalı çözüm](../gif/stage043_item.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 0.00 sn | |
+| İtiş | 0.00 sn | 1.20 sn |
+
+Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+[← 42](stage-042.md) · [Tüm bölümler](README.md) · [44 →](stage-044.md)

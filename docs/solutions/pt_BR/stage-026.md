@@ -1,0 +1,42 @@
+[English](../en/stage-026.md) · [한국어](../ko/stage-026.md) · [日本語](../ja/stage-026.md) · [简体中文](../zh_CN/stage-026.md) · [繁體中文](../zh_TW/stage-026.md) · [Español](../es/stage-026.md) · [Français](../fr/stage-026.md) · [Deutsch](../de/stage-026.md) · **Português (Brasil)** · [Русский](../ru/stage-026.md) · [Polski](../pl/stage-026.md) · [Türkçe](../tr/stage-026.md) · [Italiano](../it/stage-026.md)
+
+# Fase 26: Refuel Route
+
+> Spoilers: esta página mostra como passar da fase.
+
+[← 25](stage-025.md) · [Todas as fases](README.md) · [27 →](stage-027.md)
+
+## Solução com estrela
+
+![Solução com estrela](../gif/stage026_star.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 0.50 s | |
+| Impulso 1 | 1.27 s | 1.20 s |
+| Impulso 2 | 6.22 s | 0.37 s |
+
+## Solução normal
+
+![Solução normal](../gif/stage026_normal.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 0.50 s | |
+| Impulso 1 | 1.27 s | 1.20 s |
+| Impulso 2 | 6.25 s | 0.30 s |
+
+## Solução com item
+
+**Item:** Gravidade fraca. O anel no GIF marca o alvo.
+
+![Solução com item](../gif/stage026_item.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 0.00 s | |
+| Impulso | 0.00 s | 0.90 s |
+
+Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+
+[← 25](stage-025.md) · [Todas as fases](README.md) · [27 →](stage-027.md)

@@ -1,0 +1,40 @@
+[English](../en/stage-071.md) · [한국어](../ko/stage-071.md) · [日本語](../ja/stage-071.md) · [简体中文](../zh_CN/stage-071.md) · [繁體中文](../zh_TW/stage-071.md) · [Español](../es/stage-071.md) · [Français](../fr/stage-071.md) · [Deutsch](../de/stage-071.md) · [Português (Brasil)](../pt_BR/stage-071.md) · [Русский](../ru/stage-071.md) · **Polski** · [Türkçe](../tr/stage-071.md) · [Italiano](../it/stage-071.md)
+
+# Poziom 71: Longer in Tow
+
+> Spoilery: ta strona pokazuje, jak przejść poziom.
+
+[← 70](stage-070.md) · [Wszystkie poziomy](README.md) · [72 →](stage-072.md)
+
+## Rozwiązanie z gwiazdką
+
+![Rozwiązanie z gwiazdką](../gif/stage071_star.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 1.00 s | |
+| Ciąg | 1.83 s | 0.43 s |
+
+## Zwykłe rozwiązanie
+
+![Zwykłe rozwiązanie](../gif/stage071_normal.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 1.00 s | |
+| Ciąg | 1.88 s | 0.53 s |
+
+## Rozwiązanie z przedmiotem
+
+**Przedmiot:** Zdolność wyłączona. Pierścień na GIF-ie oznacza cel.
+
+![Rozwiązanie z przedmiotem](../gif/stage071_item.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.00 s | |
+| Ciąg | 0.00 s | 0.37 s |
+
+Czas liczony jest od otwarcia poziomu (lub mapy). GIF-y mają prędkość 1,5x.
+
+[← 70](stage-070.md) · [Wszystkie poziomy](README.md) · [72 →](stage-072.md)

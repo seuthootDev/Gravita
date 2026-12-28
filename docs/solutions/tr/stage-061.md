@@ -1,0 +1,40 @@
+[English](../en/stage-061.md) · [한국어](../ko/stage-061.md) · [日本語](../ja/stage-061.md) · [简体中文](../zh_CN/stage-061.md) · [繁體中文](../zh_TW/stage-061.md) · [Español](../es/stage-061.md) · [Français](../fr/stage-061.md) · [Deutsch](../de/stage-061.md) · [Português (Brasil)](../pt_BR/stage-061.md) · [Русский](../ru/stage-061.md) · [Polski](../pl/stage-061.md) · **Türkçe** · [Italiano](../it/stage-061.md)
+
+# Bölüm 61: While the Beam Rests
+
+> Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
+
+[← 60](stage-060.md) · [Tüm bölümler](README.md) · [62 →](stage-062.md)
+
+## Yıldızlı çözüm
+
+![Yıldızlı çözüm](../gif/stage061_star.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 1.67 sn | |
+| İtiş | 3.53 sn | 0.37 sn |
+
+## Normal çözüm
+
+![Normal çözüm](../gif/stage061_normal.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 1.67 sn | |
+| İtiş | 2.55 sn | 0.42 sn |
+
+## Eşyalı çözüm
+
+**Eşya:** Güçlü yer çekimi. GIF'teki halka hedefi gösterir.
+
+![Eşyalı çözüm](../gif/stage061_item.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 1.50 sn | |
+| İtiş | 2.00 sn | 0.17 sn |
+
+Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+[← 60](stage-060.md) · [Tüm bölümler](README.md) · [62 →](stage-062.md)

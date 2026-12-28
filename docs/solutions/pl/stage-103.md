@@ -1,0 +1,40 @@
+[English](../en/stage-103.md) · [한국어](../ko/stage-103.md) · [日本語](../ja/stage-103.md) · [简体中文](../zh_CN/stage-103.md) · [繁體中文](../zh_TW/stage-103.md) · [Español](../es/stage-103.md) · [Français](../fr/stage-103.md) · [Deutsch](../de/stage-103.md) · [Português (Brasil)](../pt_BR/stage-103.md) · [Русский](../ru/stage-103.md) · **Polski** · [Türkçe](../tr/stage-103.md) · [Italiano](../it/stage-103.md)
+
+# Poziom 103: Pchnij mniej, odbije się
+
+> Spoilery: ta strona pokazuje, jak przejść poziom.
+
+[← 102](stage-102.md) · [Wszystkie poziomy](README.md) · [104 →](stage-104.md)
+
+## Rozwiązanie z gwiazdką
+
+![Rozwiązanie z gwiazdką](../gif/stage103_star.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.00 s | |
+| Ciąg | 2.23 s | 0.38 s |
+
+## Zwykłe rozwiązanie
+
+![Zwykłe rozwiązanie](../gif/stage103_normal.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.00 s | |
+| Ciąg | 1.70 s | 0.42 s |
+
+## Rozwiązanie z przedmiotem
+
+**Przedmiot:** Zdolność wyłączona. Pierścień na GIF-ie oznacza cel.
+
+![Rozwiązanie z przedmiotem](../gif/stage103_item.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.27 s | |
+| Ciąg | 0.73 s | 0.33 s |
+
+Czas liczony jest od otwarcia poziomu (lub mapy). GIF-y mają prędkość 1,5x.
+
+[← 102](stage-102.md) · [Wszystkie poziomy](README.md) · [104 →](stage-104.md)

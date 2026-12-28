@@ -1,0 +1,46 @@
+[English](../en/stage-083.md) · [한국어](../ko/stage-083.md) · [日本語](../ja/stage-083.md) · [简体中文](../zh_CN/stage-083.md) · [繁體中文](../zh_TW/stage-083.md) · [Español](../es/stage-083.md) · [Français](../fr/stage-083.md) · [Deutsch](../de/stage-083.md) · [Português (Brasil)](../pt_BR/stage-083.md) · [Русский](../ru/stage-083.md) · [Polski](../pl/stage-083.md) · **Türkçe** · [Italiano](../it/stage-083.md)
+
+# Bölüm 83: Wind at the Road's End
+
+> Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
+
+[← 82](stage-082.md) · [Tüm bölümler](README.md) · [84 →](stage-084.md)
+
+## Yıldızlı çözüm
+
+![Yıldızlı çözüm](../gif/stage083_star.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Harita 1: Fırlat | 1.00 sn | |
+| Harita 1: İtiş | 4.13 sn | 0.65 sn |
+| Harita 2: Fırlat | 1.00 sn | |
+| Harita 2: İtiş | 4.55 sn | 0.50 sn |
+
+## Normal çözüm
+
+![Normal çözüm](../gif/stage083_normal.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Harita 1: Fırlat | 1.00 sn | |
+| Harita 1: İtiş | 4.13 sn | 0.65 sn |
+| Harita 2: Fırlat | 1.00 sn | |
+| Harita 2: İtiş | 4.10 sn | 0.47 sn |
+
+## Eşyalı çözüm
+
+**Eşya:** Zayıf yer çekimi. GIF'teki halka hedefi gösterir.
+
+![Eşyalı çözüm](../gif/stage083_item.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Harita 1: Fırlat | 1.00 sn | |
+| Harita 1: İtiş | 4.13 sn | 0.65 sn |
+| Harita 2: Fırlat | 0.00 sn | |
+| Harita 2: İtiş | 0.00 sn | 0.12 sn |
+
+Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+[← 82](stage-082.md) · [Tüm bölümler](README.md) · [84 →](stage-084.md)

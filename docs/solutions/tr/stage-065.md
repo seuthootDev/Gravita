@@ -1,0 +1,43 @@
+[English](../en/stage-065.md) · [한국어](../ko/stage-065.md) · [日本語](../ja/stage-065.md) · [简体中文](../zh_CN/stage-065.md) · [繁體中文](../zh_TW/stage-065.md) · [Español](../es/stage-065.md) · [Français](../fr/stage-065.md) · [Deutsch](../de/stage-065.md) · [Português (Brasil)](../pt_BR/stage-065.md) · [Русский](../ru/stage-065.md) · [Polski](../pl/stage-065.md) · **Türkçe** · [Italiano](../it/stage-065.md)
+
+# Bölüm 65: Push Once Refueled
+
+> Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
+
+[← 64](stage-064.md) · [Tüm bölümler](README.md) · [66 →](stage-066.md)
+
+## Yıldızlı çözüm
+
+![Yıldızlı çözüm](../gif/stage065_star.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 2.33 sn | |
+| İtiş 1 | 2.33 sn | 0.60 sn |
+| İtiş 2 | 4.92 sn | 0.55 sn |
+
+## Normal çözüm
+
+![Normal çözüm](../gif/stage065_normal.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 2.33 sn | |
+| İtiş 1 | 2.33 sn | 0.50 sn |
+| İtiş 2 | 5.02 sn | 0.35 sn |
+
+## Eşyalı çözüm
+
+**Eşya:** Yetenek kapalı. GIF'teki halka hedefi gösterir.
+
+![Eşyalı çözüm](../gif/stage065_item.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 1.00 sn | |
+| İtiş 1 | 1.00 sn | 0.70 sn |
+| İtiş 2 | 3.48 sn | 0.35 sn |
+
+Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+[← 64](stage-064.md) · [Tüm bölümler](README.md) · [66 →](stage-066.md)

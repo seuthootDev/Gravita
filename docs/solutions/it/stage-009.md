@@ -1,0 +1,40 @@
+[English](../en/stage-009.md) · [한국어](../ko/stage-009.md) · [日本語](../ja/stage-009.md) · [简体中文](../zh_CN/stage-009.md) · [繁體中文](../zh_TW/stage-009.md) · [Español](../es/stage-009.md) · [Français](../fr/stage-009.md) · [Deutsch](../de/stage-009.md) · [Português (Brasil)](../pt_BR/stage-009.md) · [Русский](../ru/stage-009.md) · [Polski](../pl/stage-009.md) · [Türkçe](../tr/stage-009.md) · **Italiano**
+
+# Livello 9: When the Moon Rises
+
+> Spoiler: questa pagina mostra come superare il livello.
+
+[← 8](stage-008.md) · [Tutti i livelli](README.md) · [10 →](stage-010.md)
+
+## Soluzione con stella
+
+![Soluzione con stella](../gif/stage009_star.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 8.33 s | |
+| Spinta | 8.33 s | 0.93 s |
+
+## Soluzione normale
+
+![Soluzione normale](../gif/stage009_normal.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 11.67 s | |
+| Spinta | 11.67 s | 0.90 s |
+
+## Soluzione con oggetto
+
+**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+
+![Soluzione con oggetto](../gif/stage009_item.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 0.00 s | 0.75 s |
+
+I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+[← 8](stage-008.md) · [Tutti i livelli](README.md) · [10 →](stage-010.md)

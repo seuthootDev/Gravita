@@ -1,0 +1,40 @@
+[English](../en/stage-017.md) · [한국어](../ko/stage-017.md) · [日本語](../ja/stage-017.md) · [简体中文](../zh_CN/stage-017.md) · [繁體中文](../zh_TW/stage-017.md) · [Español](../es/stage-017.md) · **Français** · [Deutsch](../de/stage-017.md) · [Português (Brasil)](../pt_BR/stage-017.md) · [Русский](../ru/stage-017.md) · [Polski](../pl/stage-017.md) · [Türkçe](../tr/stage-017.md) · [Italiano](../it/stage-017.md)
+
+# Niveau 17: In One Go
+
+> Spoilers : cette page montre comment réussir le niveau.
+
+[← 16](stage-016.md) · [Tous les niveaux](README.md) · [18 →](stage-018.md)
+
+## Solution avec étoile
+
+![Solution avec étoile](../gif/stage017_star.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 0.50 s | |
+| Poussée | 1.17 s | 0.47 s |
+
+## Solution normale
+
+![Solution normale](../gif/stage017_normal.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 0.50 s | |
+| Poussée | 0.67 s | 0.47 s |
+
+## Solution avec objet
+
+**Objet:** Gravité affaiblie. L'anneau dans le GIF indique la cible.
+
+![Solution avec objet](../gif/stage017_item.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 0.00 s | |
+| Poussée | 0.00 s | 0.05 s |
+
+Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+[← 16](stage-016.md) · [Tous les niveaux](README.md) · [18 →](stage-018.md)

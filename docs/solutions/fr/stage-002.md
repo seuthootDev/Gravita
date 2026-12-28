@@ -1,0 +1,35 @@
+[English](../en/stage-002.md) · [한국어](../ko/stage-002.md) · [日本語](../ja/stage-002.md) · [简体中文](../zh_CN/stage-002.md) · [繁體中文](../zh_TW/stage-002.md) · [Español](../es/stage-002.md) · **Français** · [Deutsch](../de/stage-002.md) · [Português (Brasil)](../pt_BR/stage-002.md) · [Русский](../ru/stage-002.md) · [Polski](../pl/stage-002.md) · [Türkçe](../tr/stage-002.md) · [Italiano](../it/stage-002.md)
+
+# Niveau 2: Dance of the Moon
+
+> Spoilers : cette page montre comment réussir le niveau.
+
+[← 1](stage-001.md) · [Tous les niveaux](README.md) · [3 →](stage-003.md)
+
+## Solution avec étoile
+
+![Solution avec étoile](../gif/stage002_star.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 0.00 s | |
+| Poussée | 0.93 s | 2.53 s |
+
+## Solution normale
+
+Identique à la solution avec étoile.
+
+## Solution avec objet
+
+**Objet:** Gravité renforcée. L'anneau dans le GIF indique la cible.
+
+![Solution avec objet](../gif/stage002_item.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 0.00 s | |
+| Poussée | 0.00 s | 2.00 s |
+
+Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+[← 1](stage-001.md) · [Tous les niveaux](README.md) · [3 →](stage-003.md)

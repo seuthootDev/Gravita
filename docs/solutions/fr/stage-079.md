@@ -1,0 +1,40 @@
+[English](../en/stage-079.md) · [한국어](../ko/stage-079.md) · [日本語](../ja/stage-079.md) · [简体中文](../zh_CN/stage-079.md) · [繁體中文](../zh_TW/stage-079.md) · [Español](../es/stage-079.md) · **Français** · [Deutsch](../de/stage-079.md) · [Português (Brasil)](../pt_BR/stage-079.md) · [Русский](../ru/stage-079.md) · [Polski](../pl/stage-079.md) · [Türkçe](../tr/stage-079.md) · [Italiano](../it/stage-079.md)
+
+# Niveau 79: Out of the Zone, Even Dragged
+
+> Spoilers : cette page montre comment réussir le niveau.
+
+[← 78](stage-078.md) · [Tous les niveaux](README.md) · [80 →](stage-080.md)
+
+## Solution avec étoile
+
+![Solution avec étoile](../gif/stage079_star.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 1.00 s | |
+| Poussée | 1.32 s | 0.57 s |
+
+## Solution normale
+
+![Solution normale](../gif/stage079_normal.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 1.00 s | |
+| Poussée | 1.30 s | 0.53 s |
+
+## Solution avec objet
+
+**Objet:** Pouvoir annulé. L'anneau dans le GIF indique la cible.
+
+![Solution avec objet](../gif/stage079_item.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 1.00 s | |
+| Poussée | 1.00 s | 0.33 s |
+
+Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+[← 78](stage-078.md) · [Tous les niveaux](README.md) · [80 →](stage-080.md)

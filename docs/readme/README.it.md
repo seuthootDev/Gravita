@@ -1,0 +1,46 @@
+[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · **Italiano**
+
+# Gravita
+
+**Un puzzle di fisica 2D: attraversa lo spazio quasi senza carburante.**
+
+![Gravita](../../docs/readme/play.gif)
+
+La tua nave ha carburante solo per pochi secondi. Parti al momento giusto, lascia che pianeti, lune e buchi neri curvino la rotta e usa le brevi spinte dove contano di più.
+
+## Cosa c'è
+
+- Nuove meccaniche celesti: wormhole, pulsar, vento solare, campi magnetici e altro
+- Una stella facoltativa in ogni livello per una rotta più difficile
+- Oggetti che cambiano la gravità, per quando vuoi un'altra strada
+- Creature da salvare, costellazioni da trovare e aspetti per la nave
+- Giocabile in 13 lingue
+
+## Comandi
+
+| | |
+|---|---|
+| Lancio | `Enter` |
+| Spinta | `Space` o tasto sinistro del mouse (tieni premuto) |
+| Ricomincia | `R` |
+| Menu | `Esc` |
+
+## Avvio dai sorgenti
+
+1. Installa [Godot 4.7.2](https://godotengine.org/download/) (versione standard).
+2. Clona questo repository e importa `project.godot` nel gestore progetti di Godot.
+3. Premi `F5` per giocare.
+
+## Bloccato in un livello?
+
+Ogni livello ha una [pagina delle soluzioni](../../docs/solutions/it/README.md) con GIF. Contiene spoiler.
+
+## Licenza
+
+| | |
+|---|---|
+| Codice | [GPL-3.0](../../LICENSE) |
+| Grafica, struttura dei livelli e immagini nei documenti | [CC BY-NC-SA 4.0](../../assets/LICENSE) |
+| Il nome "Gravita" e il logo | Tutti i diritti riservati |
+
+I font (SIL OFL 1.1), la musica e i suoni e Godot Engine (MIT) mantengono le proprie licenze. Vedi [`assets/fonts`](../../assets/fonts) e [`assets/audio/CREDITS.md`](../../assets/audio/CREDITS.md).

@@ -1,0 +1,40 @@
+[English](../en/stage-079.md) · [한국어](../ko/stage-079.md) · [日本語](../ja/stage-079.md) · [简体中文](../zh_CN/stage-079.md) · [繁體中文](../zh_TW/stage-079.md) · [Español](../es/stage-079.md) · [Français](../fr/stage-079.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-079.md) · [Русский](../ru/stage-079.md) · [Polski](../pl/stage-079.md) · [Türkçe](../tr/stage-079.md) · [Italiano](../it/stage-079.md)
+
+# Level 79: Out of the Zone, Even Dragged
+
+> Spoiler: Diese Seite zeigt, wie man das Level schafft.
+
+[← 78](stage-078.md) · [Alle Level](README.md) · [80 →](stage-080.md)
+
+## Lösung mit Stern
+
+![Lösung mit Stern](../gif/stage079_star.gif)
+
+| Schritt | Start | Dauer |
+|---|---|---|
+| Start | 1.00 s | |
+| Schub | 1.32 s | 0.57 s |
+
+## Normale Lösung
+
+![Normale Lösung](../gif/stage079_normal.gif)
+
+| Schritt | Start | Dauer |
+|---|---|---|
+| Start | 1.00 s | |
+| Schub | 1.30 s | 0.53 s |
+
+## Lösung mit Item
+
+**Item:** Fähigkeit aus. Der Ring im GIF markiert das Ziel.
+
+![Lösung mit Item](../gif/stage079_item.gif)
+
+| Schritt | Start | Dauer |
+|---|---|---|
+| Start | 1.00 s | |
+| Schub | 1.00 s | 0.33 s |
+
+Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte). GIFs laufen mit 1,5-facher Geschwindigkeit.
+
+[← 78](stage-078.md) · [Alle Level](README.md) · [80 →](stage-080.md)

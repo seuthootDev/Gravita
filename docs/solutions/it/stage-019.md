@@ -1,0 +1,40 @@
+[English](../en/stage-019.md) · [한국어](../ko/stage-019.md) · [日本語](../ja/stage-019.md) · [简体中文](../zh_CN/stage-019.md) · [繁體中文](../zh_TW/stage-019.md) · [Español](../es/stage-019.md) · [Français](../fr/stage-019.md) · [Deutsch](../de/stage-019.md) · [Português (Brasil)](../pt_BR/stage-019.md) · [Русский](../ru/stage-019.md) · [Polski](../pl/stage-019.md) · [Türkçe](../tr/stage-019.md) · **Italiano**
+
+# Livello 19: Frost Brake
+
+> Spoiler: questa pagina mostra come superare il livello.
+
+[← 18](stage-018.md) · [Tutti i livelli](README.md) · [20 →](stage-020.md)
+
+## Soluzione con stella
+
+![Soluzione con stella](../gif/stage019_star.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.50 s | |
+| Spinta | 1.80 s | 1.03 s |
+
+## Soluzione normale
+
+![Soluzione normale](../gif/stage019_normal.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.50 s | |
+| Spinta | 1.43 s | 1.10 s |
+
+## Soluzione con oggetto
+
+**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+
+![Soluzione con oggetto](../gif/stage019_item.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 0.83 s | 0.80 s |
+
+I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+[← 18](stage-018.md) · [Tutti i livelli](README.md) · [20 →](stage-020.md)

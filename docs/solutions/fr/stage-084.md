@@ -1,0 +1,46 @@
+[English](../en/stage-084.md) · [한국어](../ko/stage-084.md) · [日本語](../ja/stage-084.md) · [简体中文](../zh_CN/stage-084.md) · [繁體中文](../zh_TW/stage-084.md) · [Español](../es/stage-084.md) · **Français** · [Deutsch](../de/stage-084.md) · [Português (Brasil)](../pt_BR/stage-084.md) · [Русский](../ru/stage-084.md) · [Polski](../pl/stage-084.md) · [Türkçe](../tr/stage-084.md) · [Italiano](../it/stage-084.md)
+
+# Niveau 84: Which Way to Wind
+
+> Spoilers : cette page montre comment réussir le niveau.
+
+[← 83](stage-083.md) · [Tous les niveaux](README.md) · [85 →](stage-085.md)
+
+## Solution avec étoile
+
+![Solution avec étoile](../gif/stage084_star.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Carte 1: Départ | 1.00 s | |
+| Carte 1: Poussée | 3.93 s | 0.12 s |
+| Carte 2: Départ | 1.00 s | |
+| Carte 2: Poussée | 2.50 s | 0.33 s |
+
+## Solution normale
+
+![Solution normale](../gif/stage084_normal.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Carte 1: Départ | 1.00 s | |
+| Carte 1: Poussée | 3.93 s | 0.12 s |
+| Carte 2: Départ | 1.00 s | |
+| Carte 2: Poussée | 1.50 s | 0.60 s |
+
+## Solution avec objet
+
+**Objet:** Gravité renforcée. L'anneau dans le GIF indique la cible.
+
+![Solution avec objet](../gif/stage084_item.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Carte 1: Départ | 1.00 s | |
+| Carte 1: Poussée | 3.93 s | 0.12 s |
+| Carte 2: Départ | 1.00 s | |
+| Carte 2: Poussée | 4.00 s | 0.17 s |
+
+Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+[← 83](stage-083.md) · [Tous les niveaux](README.md) · [85 →](stage-085.md)

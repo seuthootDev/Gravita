@@ -1,0 +1,40 @@
+[English](../en/stage-056.md) · [한국어](../ko/stage-056.md) · [日本語](../ja/stage-056.md) · [简体中文](../zh_CN/stage-056.md) · [繁體中文](../zh_TW/stage-056.md) · [Español](../es/stage-056.md) · [Français](../fr/stage-056.md) · [Deutsch](../de/stage-056.md) · [Português (Brasil)](../pt_BR/stage-056.md) · [Русский](../ru/stage-056.md) · [Polski](../pl/stage-056.md) · [Türkçe](../tr/stage-056.md) · **Italiano**
+
+# Livello 56: Sooner Than It Looks
+
+> Spoiler: questa pagina mostra come superare il livello.
+
+[← 55](stage-055.md) · [Tutti i livelli](README.md) · [57 →](stage-057.md)
+
+## Soluzione con stella
+
+![Soluzione con stella](../gif/stage056_star.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 1.00 s | |
+| Spinta | 1.10 s | 0.70 s |
+
+## Soluzione normale
+
+![Soluzione normale](../gif/stage056_normal.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 1.00 s | |
+| Spinta | 1.10 s | 0.80 s |
+
+## Soluzione con oggetto
+
+**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+
+![Soluzione con oggetto](../gif/stage056_item.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 0.00 s | 0.17 s |
+
+I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+[← 55](stage-055.md) · [Tutti i livelli](README.md) · [57 →](stage-057.md)

@@ -1,0 +1,40 @@
+[English](../en/stage-031.md) · [한국어](../ko/stage-031.md) · [日本語](../ja/stage-031.md) · **简体中文** · [繁體中文](../zh_TW/stage-031.md) · [Español](../es/stage-031.md) · [Français](../fr/stage-031.md) · [Deutsch](../de/stage-031.md) · [Português (Brasil)](../pt_BR/stage-031.md) · [Русский](../ru/stage-031.md) · [Polski](../pl/stage-031.md) · [Türkçe](../tr/stage-031.md) · [Italiano](../it/stage-031.md)
+
+# 关卡 31: Skimming the Sun
+
+> 剧透：本页会展示通关方法。
+
+[← 30](stage-030.md) · [全部关卡](README.md) · [32 →](stage-032.md)
+
+## 星星解答
+
+![星星解答](../gif/stage031_star.gif)
+
+| 操作 | 开始 | 时长 |
+|---|---|---|
+| 出发 | 2.67 秒 | |
+| 推进 | 2.67 秒 | 1.20 秒 |
+
+## 普通解答
+
+![普通解答](../gif/stage031_normal.gif)
+
+| 操作 | 开始 | 时长 |
+|---|---|---|
+| 出发 | 2.67 秒 | |
+| 推进 | 2.67 秒 | 1.67 秒 |
+
+## 道具解答
+
+**道具:** 护盾.
+
+![道具解答](../gif/stage031_item.gif)
+
+| 操作 | 开始 | 时长 |
+|---|---|---|
+| 出发 | 0.00 秒 | |
+| 推进 | 0.00 秒 | 1.67 秒 |
+
+时间从关卡（或地图）打开时算起。GIF 为 1.5 倍速。
+
+[← 30](stage-030.md) · [全部关卡](README.md) · [32 →](stage-032.md)

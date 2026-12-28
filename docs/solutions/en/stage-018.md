@@ -1,0 +1,40 @@
+**English** · [한국어](../ko/stage-018.md) · [日本語](../ja/stage-018.md) · [简体中文](../zh_CN/stage-018.md) · [繁體中文](../zh_TW/stage-018.md) · [Español](../es/stage-018.md) · [Français](../fr/stage-018.md) · [Deutsch](../de/stage-018.md) · [Português (Brasil)](../pt_BR/stage-018.md) · [Русский](../ru/stage-018.md) · [Polski](../pl/stage-018.md) · [Türkçe](../tr/stage-018.md) · [Italiano](../it/stage-018.md)
+
+# Stage 18: Let It Simmer
+
+> Spoilers: this page shows how to clear the stage.
+
+[← 17](stage-017.md) · [All stages](README.md) · [19 →](stage-019.md)
+
+## Star solution
+
+![Star solution](../gif/stage018_star.gif)
+
+| Step | Start | Length |
+|---|---|---|
+| Launch | 0.50 s | |
+| Boost | 1.60 s | 0.50 s |
+
+## Normal solution
+
+![Normal solution](../gif/stage018_normal.gif)
+
+| Step | Start | Length |
+|---|---|---|
+| Launch | 0.50 s | |
+| Boost | 1.83 s | 0.50 s |
+
+## Item solution
+
+**Item:** No Gravity. The ring in the GIF marks the target.
+
+![Item solution](../gif/stage018_item.gif)
+
+| Step | Start | Length |
+|---|---|---|
+| Launch | 0.00 s | |
+| Boost | 0.00 s | 0.55 s |
+
+Times count from the moment the stage (or map) opens. GIFs play at 1.5x speed.
+
+[← 17](stage-017.md) · [All stages](README.md) · [19 →](stage-019.md)

@@ -1,0 +1,49 @@
+[English](../en/stage-089.md) · [한국어](../ko/stage-089.md) · [日本語](../ja/stage-089.md) · [简体中文](../zh_CN/stage-089.md) · [繁體中文](../zh_TW/stage-089.md) · [Español](../es/stage-089.md) · [Français](../fr/stage-089.md) · [Deutsch](../de/stage-089.md) · [Português (Brasil)](../pt_BR/stage-089.md) · [Русский](../ru/stage-089.md) · [Polski](../pl/stage-089.md) · **Türkçe** · [Italiano](../it/stage-089.md)
+
+# Bölüm 89: Not the Door You See
+
+> Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
+
+[← 88](stage-088.md) · [Tüm bölümler](README.md) · [90 →](stage-090.md)
+
+## Yıldızlı çözüm
+
+![Yıldızlı çözüm](../gif/stage089_star.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Harita 1: Fırlat | 2.67 sn | |
+| Harita 1: İtiş 1 | 6.08 sn | 0.23 sn |
+| Harita 1: İtiş 2 | 7.63 sn | 0.92 sn |
+| Harita 2: Fırlat | 1.00 sn | |
+| Harita 2: İtiş | 3.50 sn | 0.55 sn |
+
+## Normal çözüm
+
+![Normal çözüm](../gif/stage089_normal.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Harita 1: Fırlat | 2.67 sn | |
+| Harita 1: İtiş 1 | 6.08 sn | 0.23 sn |
+| Harita 1: İtiş 2 | 7.63 sn | 0.92 sn |
+| Harita 2: Fırlat | 1.00 sn | |
+| Harita 2: İtiş | 3.50 sn | 0.40 sn |
+
+## Eşyalı çözüm
+
+**Eşya:** Zayıf yer çekimi. GIF'teki halka hedefi gösterir.
+
+![Eşyalı çözüm](../gif/stage089_item.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Harita 1: Fırlat | 2.67 sn | |
+| Harita 1: İtiş 1 | 6.08 sn | 0.23 sn |
+| Harita 1: İtiş 2 | 7.63 sn | 0.92 sn |
+| Harita 2: Fırlat | 1.00 sn | |
+| Harita 2: İtiş | 3.50 sn | 0.10 sn |
+
+Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+[← 88](stage-088.md) · [Tüm bölümler](README.md) · [90 →](stage-090.md)

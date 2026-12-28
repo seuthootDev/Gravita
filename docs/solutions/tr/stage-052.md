@@ -1,0 +1,40 @@
+[English](../en/stage-052.md) · [한국어](../ko/stage-052.md) · [日本語](../ja/stage-052.md) · [简体中文](../zh_CN/stage-052.md) · [繁體中文](../zh_TW/stage-052.md) · [Español](../es/stage-052.md) · [Français](../fr/stage-052.md) · [Deutsch](../de/stage-052.md) · [Português (Brasil)](../pt_BR/stage-052.md) · [Русский](../ru/stage-052.md) · [Polski](../pl/stage-052.md) · **Türkçe** · [Italiano](../it/stage-052.md)
+
+# Bölüm 52: Between the Rings
+
+> Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
+
+[← 51](stage-051.md) · [Tüm bölümler](README.md) · [53 →](stage-053.md)
+
+## Yıldızlı çözüm
+
+![Yıldızlı çözüm](../gif/stage052_star.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 2.00 sn | |
+| İtiş | 2.80 sn | 0.92 sn |
+
+## Normal çözüm
+
+![Normal çözüm](../gif/stage052_normal.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 2.00 sn | |
+| İtiş | 2.17 sn | 0.80 sn |
+
+## Eşyalı çözüm
+
+**Eşya:** Kalkan.
+
+![Eşyalı çözüm](../gif/stage052_item.gif)
+
+| Adım | Başlangıç | Süre |
+|---|---|---|
+| Fırlat | 0.00 sn | |
+| İtiş | 0.00 sn | 1.00 sn |
+
+Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+[← 51](stage-051.md) · [Tüm bölümler](README.md) · [53 →](stage-053.md)

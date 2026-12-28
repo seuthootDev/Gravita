@@ -1,0 +1,40 @@
+[English](../en/stage-068.md) · [한국어](../ko/stage-068.md) · [日本語](../ja/stage-068.md) · [简体中文](../zh_CN/stage-068.md) · [繁體中文](../zh_TW/stage-068.md) · [Español](../es/stage-068.md) · [Français](../fr/stage-068.md) · [Deutsch](../de/stage-068.md) · **Português (Brasil)** · [Русский](../ru/stage-068.md) · [Polski](../pl/stage-068.md) · [Türkçe](../tr/stage-068.md) · [Italiano](../it/stage-068.md)
+
+# Fase 68: As Late as You Stopped
+
+> Spoilers: esta página mostra como passar da fase.
+
+[← 67](stage-067.md) · [Todas as fases](README.md) · [69 →](stage-069.md)
+
+## Solução com estrela
+
+![Solução com estrela](../gif/stage068_star.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 1.00 s | |
+| Impulso | 2.85 s | 0.83 s |
+
+## Solução normal
+
+![Solução normal](../gif/stage068_normal.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 1.00 s | |
+| Impulso | 3.60 s | 0.80 s |
+
+## Solução com item
+
+**Item:** Habilidade anulada. O anel no GIF marca o alvo.
+
+![Solução com item](../gif/stage068_item.gif)
+
+| Passo | Início | Duração |
+|---|---|---|
+| Lançar | 1.00 s | |
+| Impulso | 2.87 s | 0.10 s |
+
+Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+
+[← 67](stage-067.md) · [Todas as fases](README.md) · [69 →](stage-069.md)

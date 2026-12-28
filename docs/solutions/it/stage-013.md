@@ -1,0 +1,40 @@
+[English](../en/stage-013.md) · [한국어](../ko/stage-013.md) · [日本語](../ja/stage-013.md) · [简体中文](../zh_CN/stage-013.md) · [繁體中文](../zh_TW/stage-013.md) · [Español](../es/stage-013.md) · [Français](../fr/stage-013.md) · [Deutsch](../de/stage-013.md) · [Português (Brasil)](../pt_BR/stage-013.md) · [Русский](../ru/stage-013.md) · [Polski](../pl/stage-013.md) · [Türkçe](../tr/stage-013.md) · **Italiano**
+
+# Livello 13: Fuel Stop
+
+> Spoiler: questa pagina mostra come superare il livello.
+
+[← 12](stage-012.md) · [Tutti i livelli](README.md) · [14 →](stage-014.md)
+
+## Soluzione con stella
+
+![Soluzione con stella](../gif/stage013_star.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.50 s | |
+| Spinta | 0.50 s | 1.63 s |
+
+## Soluzione normale
+
+![Soluzione normale](../gif/stage013_normal.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.50 s | |
+| Spinta | 0.50 s | 1.80 s |
+
+## Soluzione con oggetto
+
+**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+
+![Soluzione con oggetto](../gif/stage013_item.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 0.00 s | 1.12 s |
+
+I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+[← 12](stage-012.md) · [Tutti i livelli](README.md) · [14 →](stage-014.md)

@@ -1,0 +1,42 @@
+[English](../en/stage-027.md) · [한국어](../ko/stage-027.md) · [日本語](../ja/stage-027.md) · [简体中文](../zh_CN/stage-027.md) · [繁體中文](../zh_TW/stage-027.md) · [Español](../es/stage-027.md) · [Français](../fr/stage-027.md) · [Deutsch](../de/stage-027.md) · [Português (Brasil)](../pt_BR/stage-027.md) · [Русский](../ru/stage-027.md) · [Polski](../pl/stage-027.md) · [Türkçe](../tr/stage-027.md) · **Italiano**
+
+# Livello 27: Fuel Left Over
+
+> Spoiler: questa pagina mostra come superare il livello.
+
+[← 26](stage-026.md) · [Tutti i livelli](README.md) · [28 →](stage-028.md)
+
+## Soluzione con stella
+
+![Soluzione con stella](../gif/stage027_star.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.50 s | |
+| Spinta 1 | 1.10 s | 1.07 s |
+| Spinta 2 | 6.07 s | 0.63 s |
+
+## Soluzione normale
+
+![Soluzione normale](../gif/stage027_normal.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.50 s | |
+| Spinta 1 | 1.00 s | 1.10 s |
+| Spinta 2 | 5.97 s | 0.33 s |
+
+## Soluzione con oggetto
+
+**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+
+![Soluzione con oggetto](../gif/stage027_item.gif)
+
+| Passo | Inizio | Durata |
+|---|---|---|
+| Lancio | 0.00 s | |
+| Spinta | 0.00 s | 0.85 s |
+
+I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+[← 26](stage-026.md) · [Tutti i livelli](README.md) · [28 →](stage-028.md)

@@ -1,0 +1,46 @@
+[English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · **Türkçe** · [Italiano](README.it.md)
+
+# Gravita
+
+**Neredeyse yakıtsız uzayı geçmeye dair 2D fizik bulmacası.**
+
+![Gravita](../../docs/readme/play.gif)
+
+Geminin yalnızca birkaç saniyelik yakıtı var. Doğru anda fırlat, gezegenlerin, uyduların ve kara deliklerin yolunu bükmesine izin ver, kısa itişlerini en önemli yerde kullan.
+
+## Neler var
+
+- İlerledikçe yeni gök mekanikleri: solucan delikleri, pulsarlar, güneş rüzgârı, manyetik alanlar ve dahası
+- Her bölümde daha zor rota için isteğe bağlı bir yıldız
+- Başka bir yol istediğinde yer çekimini değiştiren eşyalar
+- Kurtarılacak canlılar, bulunacak takımyıldızlar ve gemi görünümleri
+- 13 dilde oynanabilir
+
+## Kontroller
+
+| | |
+|---|---|
+| Fırlat | `Enter` |
+| İtiş | `Space` veya sol fare düğmesi (basılı tut) |
+| Yeniden başlat | `R` |
+| Menü | `Esc` |
+
+## Kaynaktan çalıştırma
+
+1. [Godot 4.7.2](https://godotengine.org/download/) standart sürümünü kur.
+2. Bu depoyu klonla ve Godot proje yöneticisinde `project.godot` dosyasını içe aktar.
+3. Oynamak için `F5`'e bas.
+
+## Bir bölümde mi takıldın?
+
+Her bölümün GIF'li bir [çözüm sayfası](../../docs/solutions/tr/README.md) var. Spoiler içerir.
+
+## Lisans
+
+| | |
+|---|---|
+| Kod | [GPL-3.0](../../LICENSE) |
+| Görseller, bölüm düzenleri ve belgelerdeki resimler | [CC BY-NC-SA 4.0](../../assets/LICENSE) |
+| "Gravita" adı ve logosu | Tüm hakları saklıdır |
+
+Yazı tipleri (SIL OFL 1.1), müzik ve sesler ile Godot Engine (MIT) kendi lisanslarına tabidir. Bkz. [`assets/fonts`](../../assets/fonts) ve [`assets/audio/CREDITS.md`](../../assets/audio/CREDITS.md).

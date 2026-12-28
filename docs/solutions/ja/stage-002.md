@@ -1,0 +1,35 @@
+[English](../en/stage-002.md) · [한국어](../ko/stage-002.md) · **日本語** · [简体中文](../zh_CN/stage-002.md) · [繁體中文](../zh_TW/stage-002.md) · [Español](../es/stage-002.md) · [Français](../fr/stage-002.md) · [Deutsch](../de/stage-002.md) · [Português (Brasil)](../pt_BR/stage-002.md) · [Русский](../ru/stage-002.md) · [Polski](../pl/stage-002.md) · [Türkçe](../tr/stage-002.md) · [Italiano](../it/stage-002.md)
+
+# ステージ 2: Dance of the Moon
+
+> ネタバレ注意: このページにはステージの解き方が載っています。
+
+[← 1](stage-001.md) · [ステージ一覧](README.md) · [3 →](stage-003.md)
+
+## スター解答
+
+![スター解答](../gif/stage002_star.gif)
+
+| 操作 | 開始 | 長さ |
+|---|---|---|
+| 発進 | 0.00 秒 | |
+| ブースト | 0.93 秒 | 2.53 秒 |
+
+## 通常の解答
+
+スター解答と同じです。
+
+## アイテム解答
+
+**アイテム:** 重力強化. GIFでリングが付いた天体に使います。
+
+![アイテム解答](../gif/stage002_item.gif)
+
+| 操作 | 開始 | 長さ |
+|---|---|---|
+| 発進 | 0.00 秒 | |
+| ブースト | 0.00 秒 | 2.00 秒 |
+
+時間はステージ(またはマップ)が開いた瞬間から数えます。GIFは1.5倍速です。
+
+[← 1](stage-001.md) · [ステージ一覧](README.md) · [3 →](stage-003.md)

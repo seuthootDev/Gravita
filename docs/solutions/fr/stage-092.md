@@ -1,0 +1,42 @@
+[English](../en/stage-092.md) · [한국어](../ko/stage-092.md) · [日本語](../ja/stage-092.md) · [简体中文](../zh_CN/stage-092.md) · [繁體中文](../zh_TW/stage-092.md) · [Español](../es/stage-092.md) · **Français** · [Deutsch](../de/stage-092.md) · [Português (Brasil)](../pt_BR/stage-092.md) · [Русский](../ru/stage-092.md) · [Polski](../pl/stage-092.md) · [Türkçe](../tr/stage-092.md) · [Italiano](../it/stage-092.md)
+
+# Niveau 92: Avant que le champ tourne
+
+> Spoilers : cette page montre comment réussir le niveau.
+
+[← 91](stage-091.md) · [Tous les niveaux](README.md) · [93 →](stage-093.md)
+
+## Solution avec étoile
+
+![Solution avec étoile](../gif/stage092_star.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 1.73 s | |
+| Poussée 1 | 2.18 s | 0.17 s |
+| Poussée 2 | 4.68 s | 0.48 s |
+
+## Solution normale
+
+![Solution normale](../gif/stage092_normal.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 1.73 s | |
+| Poussée 1 | 1.90 s | 0.23 s |
+| Poussée 2 | 4.73 s | 0.43 s |
+
+## Solution avec objet
+
+**Objet:** Gravité affaiblie. L'anneau dans le GIF indique la cible.
+
+![Solution avec objet](../gif/stage092_item.gif)
+
+| Étape | Début | Durée |
+|---|---|---|
+| Départ | 1.50 s | |
+| Poussée | 1.75 s | 1.20 s |
+
+Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+[← 91](stage-091.md) · [Tous les niveaux](README.md) · [93 →](stage-093.md)

@@ -43,6 +43,7 @@
 ## 4. 출시 전 체크리스트
 - [ ] `GameState.dev_unlock_all = false` (개발 중 전 칸 해금 끄기, PROGRESS 사람 메모 2026-12-05)
 - [ ] 라이선스 파일: 루트 `LICENSE`(GPL-3.0 전문), `assets/LICENSE`(CC BY-NC-SA 4.0), README에 라이선스 표·이름/로고 권리 문구, 제3자 고지(Godot 등)
+- [ ] README·해답 문서(영어 기본 + 12개 언어): 글을 고치면 `python tools/solutions/build_docs.py`로 다시 만든다(결과 파일은 직접 고치지 않음). README의 라이선스 링크 두 개(`LICENSE`, `assets/LICENSE`)는 위 파일을 넣어야 열린다. 해답 GIF 올릴 곳을 정하면 `build_docs.py`의 `GIF_BASE`를 맞춘다. 원어민 검수 = 권장
 - [ ] 스팀 가격 정책 다시 확인 (Steamworks 문서: 최저가·할인 규칙·지역 가격 — 정책이 자주 바뀜)
 - [ ] 스팀 등록비 $100, 세금 정보(W-8BEN 등) 제출
 - [ ] 지역 가격: 스팀 추천 지역 가격 적용 여부 결정

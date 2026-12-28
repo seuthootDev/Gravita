@@ -1,0 +1,40 @@
+[English](../en/stage-051.md) · [한국어](../ko/stage-051.md) · [日本語](../ja/stage-051.md) · [简体中文](../zh_CN/stage-051.md) · [繁體中文](../zh_TW/stage-051.md) · [Español](../es/stage-051.md) · [Français](../fr/stage-051.md) · [Deutsch](../de/stage-051.md) · [Português (Brasil)](../pt_BR/stage-051.md) · [Русский](../ru/stage-051.md) · **Polski** · [Türkçe](../tr/stage-051.md) · [Italiano](../it/stage-051.md)
+
+# Poziom 51: First Bend
+
+> Spoilery: ta strona pokazuje, jak przejść poziom.
+
+[← 50](stage-050.md) · [Wszystkie poziomy](README.md) · [52 →](stage-052.md)
+
+## Rozwiązanie z gwiazdką
+
+![Rozwiązanie z gwiazdką](../gif/stage051_star.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 2.00 s | |
+| Ciąg | 2.37 s | 0.45 s |
+
+## Zwykłe rozwiązanie
+
+![Zwykłe rozwiązanie](../gif/stage051_normal.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 2.00 s | |
+| Ciąg | 2.17 s | 0.75 s |
+
+## Rozwiązanie z przedmiotem
+
+**Przedmiot:** Tarcza.
+
+![Rozwiązanie z przedmiotem](../gif/stage051_item.gif)
+
+| Krok | Początek | Długość |
+|---|---|---|
+| Start | 0.00 s | |
+| Ciąg | 0.00 s | 0.75 s |
+
+Czas liczony jest od otwarcia poziomu (lub mapy). GIF-y mają prędkość 1,5x.
+
+[← 50](stage-050.md) · [Wszystkie poziomy](README.md) · [52 →](stage-052.md)
