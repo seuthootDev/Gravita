@@ -1,15 +1,20 @@
 extends Control
 
-## 스테이지 선택(UI 개편 2026-12-08, 설계 3절): 왼쪽 단원 목록 · 가운데 별자리 지도(칸 = 자전하는 대표 천체) · 오른쪽 정보 패널.
-## 페이지 = 단원 하나(T95b, `GameState.UNITS`의 한 줄): 단원 1은 10칸(5×2), 그 뒤는 5칸 별자리를 지도 전체에 키워 그린다. 페이지 제목(_unit_label) = 단원 번호·이름·칸 범위.
+## 스테이지 선택(손글씨 UI 2026-12-28, 설계 3절): 화면 전체 별자리 지도(칸 = 자전하는 대표 천체) + 아래 단원 로마 숫자 + 출발 버튼.
+## 페이지 = 단원 하나(T95b, `GameState.UNITS`의 한 줄): 단원 1은 10칸(5×2), 그 뒤는 5칸.
 ## 키보드: 방향키 이동(가장자리 칸에서 ←/→는 페이지 넘김), Q/E·PageUp/PageDown 페이지, Enter·Space 선택, Esc 메뉴.
-## 마우스: 행성 클릭, 왼쪽 단원 클릭, 지도 양옆 화살표.
+## 마우스: 행성 클릭, 아래 단원 숫자 클릭(올리면 이름), 지도 양옆 화살표.
 
-const CELL_SIZE := Vector2(116, 104)
+const ARROW := Vector2(48, 92)  ## 양옆 단원 넘김 버튼
+const CELL_SIZE := Vector2(180, 130)
 const COLUMNS := 5
-const ICON_PX := 34.0
-const ICON_PX_BIG := 46.0  ## 5칸 이하 단원 페이지(T95b: 칸이 적으니 키운다)
-const UNIT_ROW_H := 34  ## 단원 목록 한 줄(버튼 32 + 간격 2)
+const ICON_PX := 50.0
+const ICON_PX_BIG := 66.0  ## 5칸 이하 단원 페이지(T95b: 칸이 적으니 키운다)
+const UNIT_H := 34.0  ## 단원 숫자 하나의 클릭 높이
+const C_ALL_STARS := Color("#FFA047")  ## 별을 다 모은 단원(가는 글씨에서도 흰색과 갈리게 피치보다 진한 주황)
+const UNIT_ROW_W := 1072.0  ## 단원 숫자 줄 전체 폭(1152 기준) — 남는 폭을 숫자 사이에 고루 나눈다
+const UNIT_FONT := "ko"  ## 로마 숫자는 모든 언어에서 같은 손글씨(폭이 좁아 29개가 한 줄에 든다)
+const ROMAN := ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
 const UNIT_NAMES := {1: "첫 궤도들", 2: "박자와 반사", 3: "얼음과 불", 4: "자기장의 들판", 5: "큰 하늘", 6: "별의 곁", 7: "하늘의 길", 8: "바람의 길", 9: "번개의 탑", 10: "자석별", 11: "비틀린 빛", 12: "포대의 선", 13: "얼음 탄", 14: "구조 신호", 15: "덫 놓기", 16: "주황 블랙홀", 17: "격자 너머",
 	18: "UNIT18_NAME", 19: "UNIT19_NAME", 20: "UNIT20_NAME", 21: "UNIT21_NAME", 22: "UNIT22_NAME", 23: "UNIT23_NAME",
 	24: "UNIT24_NAME", 25: "UNIT25_NAME", 26: "UNIT26_NAME", 27: "UNIT27_NAME",
@@ -18,7 +23,7 @@ const UNIT_NAMES := {1: "첫 궤도들", 2: "박자와 반사", 3: "얼음과 �
 ## 한 페이지 = 한 단원이라 모양은 늘 지도 전체 띠에 그린다(T95b).
 const UNIT_SHAPES := {
 	1: [Vector2(0.06, 0.40), Vector2(0.25, 0.28), Vector2(0.45, 0.22), Vector2(0.66, 0.12), Vector2(0.90, 0.06),
-		Vector2(0.08, 0.62), Vector2(0.27, 0.74), Vector2(0.45, 0.92), Vector2(0.67, 0.84), Vector2(0.90, 0.64)],
+		Vector2(0.08, 0.76), Vector2(0.27, 0.82), Vector2(0.45, 0.96), Vector2(0.67, 0.88), Vector2(0.90, 0.64)],
 	2: [Vector2(0.06, 0.88), Vector2(0.27, 0.42), Vector2(0.50, 0.14), Vector2(0.73, 0.42), Vector2(0.94, 0.88)],
 	3: [Vector2(0.06, 0.18), Vector2(0.26, 0.30), Vector2(0.46, 0.48), Vector2(0.64, 0.88), Vector2(0.92, 0.66)],
 	4: [Vector2(0.10, 0.56), Vector2(0.30, 0.12), Vector2(0.56, 0.30), Vector2(0.62, 0.86), Vector2(0.90, 0.58)],
@@ -64,7 +69,7 @@ const UNIT_SHAPES := {
 	# T155: 28 = 행진하는 발자국(가운데 좁은 폭에서 좌우로 엇갈리며 아래에서 위로 오름 — 23은 넓게 위→아래),
 	# 29 = 문틀(마름모 문을 위 꼭짓점부터 시계 방향으로 세 변까지 — 다섯째 점 150 = 문 안 가운데(붕괴 핵, T160). 1~28에 마름모 없음. 납작하게 = 위 꼭짓점에서 내려가는 선이 146 이름을 안 스침).
 	28: [Vector2(0.30, 0.92), Vector2(0.62, 0.70), Vector2(0.34, 0.48), Vector2(0.66, 0.27), Vector2(0.38, 0.06)],
-	29: [Vector2(0.50, 0.14), Vector2(0.90, 0.50), Vector2(0.50, 0.86), Vector2(0.10, 0.50), Vector2(0.50, 0.50)],
+	29: [Vector2(0.50, 0.06), Vector2(0.90, 0.50), Vector2(0.50, 0.94), Vector2(0.10, 0.50), Vector2(0.50, 0.50)],
 }
 
 var page := 0
@@ -74,13 +79,10 @@ var _unit_label: Label
 var _prev_btn: Button
 var _next_btn: Button
 var _map: Control
-var _units_box: VBoxContainer
-var _units_scroll: ScrollContainer
+var _unit_title: Label
 var _unit_btns: Array[Button] = []
 var _focus_i := -1
-var _p_caps: Label
 var _p_title: Label
-var _p_unit: Label
 var _p_stats: Label
 var _p_go: Button
 var _orbit_t := 0.0
@@ -89,51 +91,18 @@ var _orbit_t := 0.0
 func _ready() -> void:
 	add_child(ObsBackdrop.new())
 
-	# 위 띠.
-	var top := Control.new()
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.custom_minimum_size = Vector2(0, 60)
-	add_child(top)
-	var back := UiKit.button("← 메뉴", GameState.goto_menu, Vector2(96, 34))
-	back.focus_mode = Control.FOCUS_NONE
-	back.position = Vector2(28, 14)
-	top.add_child(back)
-	var title := UiKit.label("스테이지 선택", 17, UiKit.C_TEXT)
-	title.position = Vector2(142, 19)
-	top.add_child(title)
-	var total := UiKit.mono_label("★ %d / %d" % [GameState.total_stars(), GameState.SLOT_COUNT], 14, UiKit.C_PEACH)
-	top.add_child(total)
-	total.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 28)
-	var rule := ColorRect.new()
-	rule.color = UiKit.C_LINE
-	rule.anchor_right = 1.0
-	rule.offset_top = 60
-	rule.offset_bottom = 61
-	add_child(rule)
-
-	# 왼쪽 단원 목록(T95b: 단원이 많아도 아래 조작 안내와 겹치지 않게 스크롤, 지금 단원이 가운데 오게 맞춘다).
-	var caps := UiKit.caps_label("UNITS", 10)
-	caps.position = Vector2(28, 92)
-	add_child(caps)
-	_units_scroll = ScrollContainer.new()
-	_units_scroll.position = Vector2(28, 116)
-	var list_h := int(get_viewport_rect().size.y) - 116 - 64
-	_units_scroll.size = Vector2(194, list_h - list_h % UNIT_ROW_H)
-	_units_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(_units_scroll)
-	_units_box = VBoxContainer.new()
-	_units_box.custom_minimum_size = Vector2(180, 0)
-	_units_box.add_theme_constant_override("separation", UNIT_ROW_H - 32)
-	_units_scroll.add_child(_units_box)
-	_build_units()
-
-	# 가운데 지도.
-	_unit_label = UiKit.mono_label("", 12, UiKit.C_MUTED)
-	_unit_label.position = Vector2(270, 82)
+	_unit_title = UiKit.top_bar(self, "← 메뉴", GameState.goto_menu, "", GameState.star_text())
+	_unit_label = UiKit.label("", 14, UiKit.C_MUTED, true)
+	_unit_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_unit_label)
+	_unit_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_unit_label.offset_top = 56
+
+	# 지도: 화면 가운데. 칸 이름이 아래로 붙으므로 아래쪽은 단원 숫자 줄까지 여백을 둔다.
+	var view := get_viewport_rect().size
 	_map = Control.new()
-	_map.position = Vector2(262, 110)
-	_map.size = Vector2(580, 440)
+	_map.position = Vector2(90, 122)
+	_map.size = Vector2(view.x - 180, view.y - 285)
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_map.draw.connect(_draw_map)
 	add_child(_map)
@@ -141,50 +110,31 @@ func _ready() -> void:
 		var c := _make_cell(i)
 		_map.add_child(c)
 		_cells.append(c)
-	_prev_btn = _page_button("‹", -1)
-	_prev_btn.position = Vector2(232, 300)
+	_prev_btn = _page_button(-1)
+	_prev_btn.position = Vector2(12, view.y * 0.5 - 62)
 	add_child(_prev_btn)
-	_next_btn = _page_button("›", 1)
-	_next_btn.position = Vector2(848, 300)
+	_next_btn = _page_button(1)
+	_next_btn.position = Vector2(view.x - 12 - ARROW.x, view.y * 0.5 - 62)
 	add_child(_next_btn)
 
-	# 오른쪽 정보 패널.
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiKit.panel_box(18))
-	panel.custom_minimum_size = Vector2(236, 0)
-	add_child(panel)
-	panel.anchor_left = 1.0
-	panel.anchor_right = 1.0
-	panel.offset_left = -264
-	panel.offset_right = -28
-	panel.offset_top = 92
-	var pv := VBoxContainer.new()
-	pv.add_theme_constant_override("separation", 6)
-	panel.add_child(pv)
-	_p_caps = UiKit.caps_label("STAGE", 11)
-	pv.add_child(_p_caps)
-	_p_title = UiKit.title_label("", 24)
-	_p_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_p_title.custom_minimum_size.x = 200
-	pv.add_child(_p_title)
-	_p_unit = UiKit.label("", 13, UiKit.C_MUTED)
-	pv.add_child(_p_unit)
-	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(0, 8)
-	pv.add_child(sp)
-	_p_stats = UiKit.mono_label("", 12, UiKit.C_MUTED)
-	pv.add_child(_p_stats)
-	var sp2 := Control.new()
-	sp2.custom_minimum_size = Vector2(0, 10)
-	pv.add_child(sp2)
-	_p_go = UiKit.button("출발  ▸", _go_focused, Vector2(200, 40), true)
+	# 아래: 단원 숫자 → 고른 칸 이름·기록 한 줄 → 키 안내. 오른쪽 아래 = 출발.
+	var info := HBoxContainer.new()
+	info.alignment = BoxContainer.ALIGNMENT_CENTER
+	info.add_theme_constant_override("separation", 22)
+	add_child(info)
+	info.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	info.offset_top = -58
+	info.offset_bottom = -30
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_p_title = UiKit.label("", 16, UiKit.C_TEXT)
+	info.add_child(_p_title)
+	_p_stats = UiKit.label("", 14, UiKit.C_MUTED)
+	info.add_child(_p_stats)
+	_build_units()
+	_p_go = UiKit.button("출발", _go_focused, Vector2(150, 48), true)
 	_p_go.focus_mode = Control.FOCUS_NONE
-	pv.add_child(_p_go)
-
-	var hint := UiKit.mono_label("←→↑↓ 스테이지    Q / E 단원    Enter 시작    Esc 메뉴", 12, UiKit.C_MUTED)
-	add_child(hint)
-	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
-	hint.position.x = 28
+	add_child(_p_go)
+	_p_go.position = Vector2(view.x - 178, view.y - 68)
 
 	get_viewport().gui_focus_changed.connect(_on_focus)
 	_focus_default()
@@ -236,7 +186,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		var q := _page_range(page - 1)
 		set_page(page - 1, q.x + mini(COLUMNS, q.y - q.x) - 1)
-	elif event.is_action_pressed("ui_right") and (col == COLUMNS - 1 or i == r.y - 1) and page < page_count() - 1:
+	elif event.is_action_pressed("ui_right") and (col == COLUMNS - 1 or i == r.y - 1) and page < GameState.open_unit_count() - 1:
 		get_viewport().set_input_as_handled()
 		set_page(page + 1, _page_range(page + 1).x)
 
@@ -256,7 +206,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _turn(d: int) -> void:
-	var p := clampi(page + d, 0, page_count() - 1)
+	var p := clampi(page + d, 0, GameState.open_unit_count() - 1)
 	if p == page:
 		return
 	# 같은 순번 칸으로(새 페이지가 더 짧으면 끝 칸).
@@ -267,88 +217,123 @@ func _turn(d: int) -> void:
 
 ## 페이지를 바꾸고 칸 focus_idx(전체 번호)에 포커스. -1이면 그 페이지의 기본 칸.
 func set_page(p: int, focus_idx := -1) -> void:
-	page = p
+	page = clampi(p, 0, GameState.open_unit_count() - 1)
 	for i in _cells.size():
 		_cells[i].visible = _page_of(i) == page
+	_unit_title.text = tr(UNIT_NAMES.get(GameState.UNITS[page].unit, ""))
 	_unit_label.text = _unit_text(page)
 	_arrow_state(_prev_btn, page > 0)
-	_arrow_state(_next_btn, page < page_count() - 1)
+	_arrow_state(_next_btn, page < GameState.open_unit_count() - 1)
 	_style_units()
 	if focus_idx < 0 or focus_idx >= _cells.size() or _page_of(focus_idx) != page:
 		focus_idx = _default_cell(page)
 	_cells[focus_idx].grab_focus()
 
 
-## 페이지 제목: 단원 번호 · 이름 · 칸 범위. 예) "단원 2  ·  박자와 반사  ·  11–15"
+## 제목 아래 줄: 단원 번호 · 칸 범위 · 별 수. 예) "단원 2  ·  11–15  ·  ★ 3/5"
 func _unit_text(p: int) -> String:
 	var u: Dictionary = GameState.UNITS[p]
 	var r := _page_range(p)
-	return "단원 %d  ·  %s  ·  %d–%d" % [u.unit, tr(UNIT_NAMES.get(u.unit, "")), r.x + 1, r.y]
+	return "단원 %d  ·  %d–%d  ·  ★ %d/%d" % [u.unit, r.x + 1, r.y, _count_in(p, GameState.has_star), r.y - r.x]
 
 
-## 왼쪽 단원 목록: 번호 · 이름 · 클리어 수. 한 번만 만들고 페이지가 바뀌면 _style_units가 강조만 바꾼다. 누르면 그 단원 페이지로.
+func _count_in(p: int, has: Callable) -> int:
+	var r := _page_range(p)
+	var n := 0
+	for i in range(r.x, r.y):
+		if has.call(GameState.slot_id(i)):
+			n += 1
+	return n
+
+
+static func roman(n: int) -> String:
+	return "X".repeat(floori(n / 10.0)) + str(ROMAN[n % 10])
+
+
+## 단원 로마 숫자(사람 2026-12-28, 스테이지 번호와 헷갈리지 않게): 주황 = 별을 다 모음, 흰색 = 다 깸, 흐림 = 아직.
+## 안 열린 단원은 숫자도 안 보인다(단원이 몇 개인지 모르게). 지금 단원 = 크게 + 붓 밑줄(색은 그대로). 올리면 단원 이름, 누르면 그 단원으로.
 func _build_units() -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 0)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(row)
+	var font := UiKit.hand_font(UNIT_FONT)
+	var px := UiKit.hand_size(15, UNIT_FONT)
+	var text_w := 0.0
+	for u: Dictionary in GameState.UNITS:
+		text_w += font.get_string_size(roman(int(u.unit)), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var gap := (UNIT_ROW_W - text_w) / GameState.UNITS.size()
 	for p in GameState.UNITS.size():
 		var u: Dictionary = GameState.UNITS[p]
-		var lo := int(u.first)
-		var hi := int(u.last)
-		var cleared := 0
-		for s in range(lo, hi + 1):
-			if GameState.is_cleared(GameState.slot_id(s - 1)):
-				cleared += 1
+		var n := int(u.last) - int(u.first) + 1
+		var col := UiKit.C_DIM
+		if _count_in(p, GameState.has_star) == n:
+			col = C_ALL_STARS
+		elif _count_in(p, GameState.is_cleared) == n:
+			col = UiKit.C_TEXT
 		var btn := Button.new()
 		btn.focus_mode = Control.FOCUS_NONE
-		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		btn.custom_minimum_size = Vector2(180, 32)
-		btn.text = "%02d   %s" % [u.unit, tr(UNIT_NAMES.get(u.unit, ""))]
-		btn.add_theme_font_override("font", UiKit.sans())
-		btn.add_theme_font_size_override("font_size", 13)
-		btn.add_theme_color_override("font_hover_color", UiKit.C_PERI)
-		var n := UiKit.mono_label("%d/%d" % [cleared, hi - lo + 1], 11, UiKit.C_DIM)
-		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		n.anchor_left = 1.0
-		n.anchor_right = 1.0
-		n.anchor_bottom = 1.0
-		n.offset_left = -60
-		n.offset_right = -10
-		btn.add_child(n)
-		btn.set_meta("count", n)
-		btn.pressed.connect(func() -> void: set_page(p))
-		_units_box.add_child(btn)
-		_unit_btns.append(btn)
-
-
-## 지금 페이지 단원 = 페리윙클 막대. 목록이 길면 지금 단원 줄이 가운데 오게 스크롤(줄 높이로 계산 — 레이아웃 전에도 맞다).
-func _style_units() -> void:
-	for p in _unit_btns.size():
-		var on := p == page
-		var btn := _unit_btns[p]
-		btn.add_theme_color_override("font_color", UiKit.C_TEXT if on else UiKit.C_MUTED)
-		var st := StyleBoxFlat.new()
-		st.bg_color = Color(UiKit.C_PERI, 0.08 if on else 0.0)
-		st.border_color = UiKit.C_PERI
-		st.border_width_left = 2 if on else 0
-		st.content_margin_left = 10
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var text := roman(int(u.unit))
+		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + gap
+		btn.custom_minimum_size = Vector2(w, UNIT_H)
+		btn.tooltip_text = "%d. %s" % [u.unit, tr(UNIT_NAMES.get(u.unit, ""))]
+		var empty := StyleBoxEmpty.new()
 		for k in ["normal", "hover", "pressed", "focus"]:
-			btn.add_theme_stylebox_override(k, st)
-		(btn.get_meta("count") as Label).add_theme_color_override("font_color", UiKit.C_PERI if on else UiKit.C_DIM)
-	var want := maxi(0, page * UNIT_ROW_H - int(_units_scroll.size.y - UNIT_ROW_H) / 2)
-	_units_scroll.set_deferred("scroll_vertical", want)
+			btn.add_theme_stylebox_override(k, empty)
+		btn.draw.connect(_draw_unit.bind(btn, p, text, col))
+		btn.pressed.connect(func() -> void: set_page(p))
+		row.add_child(btn)
+		_unit_btns.append(btn)
+	var view := get_viewport_rect().size
+	row.position = Vector2(0, view.y - 106)
+	row.size = Vector2(view.x, UNIT_H)
+	var hint := UiKit.label("←→↑↓ 스테이지    Q / E 단원    Enter 시작    Esc 메뉴", 12, UiKit.C_DIM, true)
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hint)
+	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 4)
 
 
-## 화살표는 숨기지 않고 흐리게 한다.
+func _draw_unit(btn: Button, p: int, text: String, col: Color) -> void:
+	var font := UiKit.hand_font(UNIT_FONT)
+	var now := p == page
+	var px := roundi(UiKit.hand_size(15, UNIT_FONT) * (1.25 if now else (1.12 if btn.is_hovered() else 1.0)))
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	if col == UiKit.C_DIM and (now or btn.is_hovered()):
+		col = UiKit.C_MUTED
+	btn.draw_string(font, Vector2((btn.size.x - w) * 0.5, UNIT_H * 0.5 + px * 0.32), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, col)
+	if now:
+		var y := UNIT_H - 3.0
+		var h := maxf(w, 14.0) * 0.5 + 3.0
+		var cx := btn.size.x * 0.5
+		btn.draw_polyline(PackedVector2Array([Vector2(cx - h, y), Vector2(cx - h * 0.2, y - 1.5), Vector2(cx + h, y + 0.5)]), UiKit.C_TEXT, 2.5, true)
+
+
+func _style_units() -> void:
+	var open := GameState.open_unit_count()
+	for p in _unit_btns.size():
+		_unit_btns[p].visible = p < open
+		_unit_btns[p].queue_redraw()
+
+
+## 첫·마지막 단원에서는 그쪽 화살표를 숨긴다(자리는 그대로).
 func _arrow_state(b: Button, on: bool) -> void:
 	b.disabled = not on
 	b.modulate.a = 1.0 if on else 0.0
 	b.mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE
 
 
-func _page_button(text: String, d: int) -> Button:
-	var b := UiKit.button(text, _turn.bind(d), Vector2(28, 64))
+## 양옆 단원 넘김: 출발 버튼처럼 손그림 피치 테두리 + 굵은 흰 꺾쇠(사람 2026-12-28: 더 잘 보이게).
+func _page_button(d: int) -> Button:
+	var b := UiKit.button("", _turn.bind(d), ARROW, true)
 	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 22)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.draw.connect(func() -> void:
+		var c := b.size * 0.5
+		var kx := 8.0 * d
+		b.draw_polyline(PackedVector2Array([c + Vector2(-kx, -17), c + Vector2(kx, 0), c + Vector2(-kx, 17)]),
+			UiKit.C_SEL if b.is_hovered() else UiKit.C_TEXT, 5.0, true))
 	return b
 
 
@@ -432,22 +417,27 @@ func _make_cell(i: int) -> Button:
 	b.add_child(pl)
 	_planets.append(pl)
 
-	var num := UiKit.mono_label("%d" % (i + 1), 12, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
-	num.position = Vector2(0, icon + 18)
-	num.size.x = CELL_SIZE.x
+	var line := HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 4)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(line)
+	line.position = Vector2(0, icon + 17)
+	line.size.x = CELL_SIZE.x
+	var num := UiKit.label("%d" % (i + 1), 15, UiKit.C_TEXT if playable else UiKit.C_DIM)
 	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(num)
-	var nm := UiKit.label(tr(GameState.SLOT_NAMES[i]) if built else "준비 중", 12, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
-	nm.position = Vector2(0, icon + 34)
+	line.add_child(num)
+	if built and GameState.is_cleared(id):
+		line.add_child(UiKit.star_icon(GameState.has_star(id), 18))
+	var nm := UiKit.label(tr(GameState.SLOT_NAMES[i]) if built else "준비 중", 13, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
+	nm.position = Vector2(0, icon + 39)
 	nm.size.x = CELL_SIZE.x
-	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(nm)
-	if built and GameState.has_star(id):
-		var st := UiKit.label("★", 12, UiKit.C_PEACH)
-		st.position = Vector2(CELL_SIZE.x * 0.5 + icon * 0.5 - 2, 2)
-		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(st)
+	for l: Label in [num, nm]:  # 별자리 선이 지나가도 읽히게
+		l.add_theme_color_override("font_outline_color", UiKit.C_BG)
+		l.add_theme_constant_override("outline_size", 8)
 	b.set_meta("labels", [num, nm])
 
 	# 키 이동: 같은 페이지 안 좌우 = 앞뒤 칸, 위아래 = 10칸 페이지는 줄 바꿈·5칸 페이지는 위/아래로 가장 가까운 칸
@@ -485,7 +475,7 @@ func _style_cell(i: int, on: bool) -> void:
 		b.focus_neighbor_bottom = b.get_path_to(_cells[mini(nb[3], _cells.size() - 1)])
 	var labels: Array = b.get_meta("labels")
 	if not b.disabled:
-		(labels[0] as Label).add_theme_color_override("font_color", UiKit.C_PERI if on else UiKit.C_MUTED)
+		(labels[0] as Label).add_theme_color_override("font_color", UiKit.C_SEL if on else UiKit.C_TEXT)
 		(labels[1] as Label).add_theme_color_override("font_color", UiKit.C_TEXT if on else UiKit.C_MUTED)
 		_planets[i].set_spin(0.55 if on else 0.18)
 
@@ -493,20 +483,16 @@ func _style_cell(i: int, on: bool) -> void:
 func _update_panel(i: int) -> void:
 	var id := GameState.slot_id(i)
 	var built := GameState.stage_index(id) >= 0
-	var unit := GameState.unit_of(i)
-	_p_caps.text = "STAGE %d" % (i + 1)
-	_p_title.text = tr(GameState.SLOT_NAMES[i]) if built else "준비 중"
-	_p_unit.text = "단원 %d · %s" % [unit, tr(UNIT_NAMES.get(unit, ""))]
+	_p_title.text = "%d. %s" % [i + 1, tr(GameState.SLOT_NAMES[i]) if built else "준비 중"]
 	if not built:
 		_p_stats.text = "아직 만들지 않은 칸"
 	elif not GameState.is_slot_unlocked(i):
 		_p_stats.text = "앞 스테이지를 깨면 열림"
 	else:
 		var best := GameState.get_best_fuel(id)
-		_p_stats.text = "별            %s\n최고 남은 연료  %s\n시도            %d" % [
-			"★ 획득" if GameState.has_star(id) else "☆ 미획득",
-			("%d%%" % roundi(best * 100.0)) if GameState.is_cleared(id) else "—",
-			int(GameState.get_stat(id, "attempts"))]
+		_p_stats.text = "%s  ·  %s" % [
+			tr("UI_BEST_FUEL") % (("%d%%" % roundi(best * 100.0)) if GameState.is_cleared(id) else "–"),
+			tr("UI_ATTEMPTS") % int(GameState.get_stat(id, "attempts"))]
 	_p_go.disabled = _cells[i].disabled
 
 
@@ -515,7 +501,7 @@ func _go_focused() -> void:
 		GameState.goto_stage(GameState.slot_id(_focus_i))
 
 
-## 지도: 칸 사이 선(같은 단원끼리, 깬 구간 = 페리윙클, 아니면 점선) + 지금 칸 궤도 고리·위성.
+## 지도: 칸 사이 선(같은 단원끼리, 깬 구간 = 피치, 아니면 점선) + 지금 칸 궤도 고리·위성.
 func _draw_map() -> void:
 	var r := _page_range(page)
 	var a := r.x
@@ -527,13 +513,12 @@ func _draw_map() -> void:
 		var p := _cell_center(i) + ic
 		var q := _cell_center(i + 1) + ic
 		if GameState.is_cleared(GameState.slot_id(i)):
-			_map.draw_line(p, q, Color(UiKit.C_PERI, 0.4), 1.0, true)
+			_map.draw_line(p, q, Color(UiKit.C_SEL, 0.65), 2.5, true)
 		else:
-			_map.draw_dashed_line(p, q, UiKit.C_DIM, 1.0, 4.0, true)
+			_map.draw_dashed_line(p, q, UiKit.C_DIM, 2.0, 8.0, true)
 	if _focus_i >= a and _focus_i < b:
 		var c := _cell_center(_focus_i) + ic
-		var ring := _icon_px(_focus_i) * 0.5 + 13.0
-		_map.draw_arc(c, ring, 0, TAU, 64, Color(UiKit.C_PERI, 0.55), 1.0, true)
-		_map.draw_arc(c, ring + 10.0, 0, TAU, 64, Color(UiKit.C_PERI, 0.15), 1.0, true)
+		var ring := _icon_px(_focus_i) * 0.5 + 8.0
+		_map.draw_arc(c, ring, 0, TAU, 64, Color(UiKit.C_SEL, 0.9), 2.5, true)
 		var ang := _orbit_t * 1.3
 		_map.draw_circle(c + Vector2(cos(ang), sin(ang)) * ring, 3.0, UiKit.C_TEXT)

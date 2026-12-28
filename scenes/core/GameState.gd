@@ -467,6 +467,25 @@ func is_slot_unlocked(i: int) -> bool:
 	return dev_unlock_all or i == 0 or is_cleared(slot_id(i - 1))
 
 
+## 선택 화면에 보이는 단원 수(사람 2026-12-28: 안 열린 단원은 있는지도 모르게). 첫 칸이 열렸거나 깬 칸이 있는 마지막 단원까지.
+func open_unit_count() -> int:
+	for p in range(UNITS.size() - 1, 0, -1):
+		var first := int(UNITS[p].first) - 1
+		if is_slot_unlocked(first):
+			return p + 1
+		for i in range(first, int(UNITS[p].last)):
+			if is_cleared(slot_id(i)):
+				return p + 1
+	return 1
+
+
+## 모은 별 글자. 전체 칸 수는 마지막 칸을 깬 뒤에만 보인다(총 몇 개인지 미리 알려 주지 않는다 — 사람 2026-12-28).
+func star_text() -> String:
+	if dev_unlock_all or is_cleared(slot_id(SLOT_COUNT - 1)):
+		return "★ %d / %d" % [total_stars(), SLOT_COUNT]
+	return "★ %d" % total_stars()
+
+
 ## 칸 i(0부터)가 속한 단원 번호. 표 밖이면 0.
 func unit_of(i: int) -> int:
 	for u in UNITS:

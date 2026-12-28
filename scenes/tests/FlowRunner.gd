@@ -252,6 +252,15 @@ func _check_select_pages() -> void:
 		cells.size() == GameState.SLOT_COUNT and GameState.SLOT_COUNT == 150 and sel.page_count() == GameState.UNITS.size()
 		and sel.page_count() == 29 and shown.size() == 10 and sel.page == 0 and shown[0] == cells[0]
 		and cells[5].global_position.y > cells[0].global_position.y)
+	# 사람 2026-12-28: 안 열린 단원은 숫자·화살표·총 칸 수가 안 보이고 넘어갈 수도 없다.
+	_key(KEY_E, true)
+	_key(KEY_E, false)
+	await _frames(2)
+	_check("select: fresh save shows unit 1 only (no next arrow, E stays, no total)", GameState.open_unit_count() == 1 and sel.page == 0
+		and sel._unit_btns.filter(func(b: Button) -> bool: return b.visible).size() == 1 and sel._next_btn.disabled
+		and not GameState.star_text().contains("150"))
+	GameState.dev_unlock_all = true  # 아래는 넘김 검사: 단원만 모두 보이게 한다(칸 잠금은 이미 만들어진 그대로)
+	sel.set_page(0)
 	_key(KEY_E, true)
 	_key(KEY_E, false)
 	await _frames(2)
@@ -278,8 +287,8 @@ func _check_select_pages() -> void:
 		and sel._unit_label.text.contains("146–150") and cells[145].visible and cells[149].visible and not cells[144].visible
 		and cells.slice(132, 150).all(func(b: Button) -> bool: return b.disabled))
 	# T131·T135·T140·T146·T150·T155·T160: 91~ 단원 이름은 번역 키 → 화면에는 tr() 값(키 글자가 그대로 보이면 안 됨).
-	_check("select: unit 29 title is translated (no raw key)", not sel._unit_label.text.contains("UNIT29_NAME")
-		and sel._unit_label.text.contains(tr("UNIT29_NAME")) and tr("UNIT29_NAME") != "UNIT29_NAME")
+	_check("select: unit 29 title is translated (no raw key)", not sel._unit_title.text.contains("UNIT29_NAME")
+		and sel._unit_title.text.contains(tr("UNIT29_NAME")) and tr("UNIT29_NAME") != "UNIT29_NAME")
 	# 가장자리: 단원 1 윗줄 끝(5) → = 단원 2 첫 칸(11), ← = 다시 5. 단원 2 끝(15) → = 단원 3 첫 칸(16), ← = 15.
 	sel.set_page(0)
 	cells[4].grab_focus()
@@ -306,6 +315,7 @@ func _check_select_pages() -> void:
 	await _frames(2)
 	_check("select: unit list click -> unit 4 page", sel.page == 3 and cells[20].visible and not cells[25].visible
 		and sel._unit_label.text.contains("21–25"))
+	GameState.dev_unlock_all = false
 	sel.set_page(0)
 	cells[0].grab_focus()
 
@@ -473,12 +483,19 @@ func _check_prep_phase() -> void:
 	var mover_at_f := {}
 	# Space를 누르고 있어도 출발·연료 소모가 없어야 한다.
 	_key(KEY_SPACE, true)
+	_mouse_left(true)
 	for i in 40:
 		await get_tree().physics_frame
 		mover_at_f[st.frame] = mover.global_position
 	_key(KEY_SPACE, false)
+	await get_tree().physics_frame
+	_check("input: left mouse alone = thrust request, ignored before launch", st.input.is_thrusting(st.frame) and not st.launched)
+	_mouse_left(false)
+	await get_tree().physics_frame
+	_check("input: mouse released = no thrust request", not st.input.is_thrusting(st.frame))
 	_check("prep: world runs (frame advances), asteroid moves before launch (T13d)", st.frame >= 40
 		and mover.global_position.x > mover_at_f.values()[0].x + 20.0)
+	_check("hud: no speed before launch", st.get_node("HUD")._speed_num.text == "")
 	_check("prep: ship stays, fuel full, not launched", ship.global_position == start and st.fuel_ratio() == 1.0 and not st.launched)
 	# 행성 몸체와 소행성에 겹쳐 두어도 실패하지 않는다.
 	ship.global_position = st.get_node("PlanetA").global_position
@@ -490,7 +507,14 @@ func _check_prep_phase() -> void:
 	_check("prep: overlap with planet/asteroid does not fail", not st.finished)
 	# R: frame 0 준비 단계로, 세계 위치까지 같게.
 	ship.global_position = start
-	GameState.restart_stage()
+	# 마우스만으로 플레이: 아래 안내 줄의 "R 재시작"·"Esc 메뉴" 글자를 누른다(사람 2026-12-28).
+	var hint_btns: Array[Node] = st.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "R 재시작" or b.text == "Esc 메뉴")
+	_check("hint: restart and menu are clickable, no focus", hint_btns.size() == 2
+		and hint_btns.all(func(b: Button) -> bool: return b.focus_mode == Control.FOCUS_NONE))
+	var at: Vector2 = (hint_btns[0] as Button).get_global_rect().get_center()
+	_mouse_left(true, at)
+	await get_tree().physics_frame
+	_mouse_left(false, at)
 	await _wait_reload(st.get_instance_id())
 	var st2 := await _wait_scene("Stage3")
 	print("[FLOW] restart: frame after reload = %d, fps = %d" % [st2.frame, Engine.get_frames_per_second()])
@@ -858,6 +882,15 @@ func _key(code: Key, pressed: bool) -> void:
 	Input.parse_input_event(e)
 
 
+func _mouse_left(pressed: bool, at := Vector2(576, 12)) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.position = at
+	e.global_position = e.position
+	e.pressed = pressed
+	Input.parse_input_event(e)
+
+
 func _check(what: String, cond: bool) -> void:
 	print("[FLOW] %s %s" % ["PASS" if cond else "FAIL", what])
 	_ok = _ok and cond
@@ -927,6 +960,13 @@ func _check_rescue() -> void:
 	var shades := 0
 	for c in book._cards:
 		shades += 1 if _has_label(c, "???") else 0
+	for i in 12:
+		var bslot := GameState.slot_of(GameState.Rescues.LIST[i].stage)
+		if not book._is_saved(i) and not GameState.is_slot_unlocked(bslot):
+			book._show_info(i)
+			_check("rescue: locked stage number hidden in log (no. %d)" % (i + 1), book._p_info.text.contains("???")
+				and not book._p_info.text.contains(str(bslot + 1)))
+			break
 	_check("rescue: log shows %d creatures, %d silhouettes" % [n, 12 - n], book._cards.size() == 12 and shades == 12 - n)
 	for item in want:
 		if GameState._cfg.has_section_key(inv, item):

@@ -13,23 +13,7 @@ var _col: VBoxContainer
 func _ready() -> void:
 	add_child(ObsBackdrop.new())
 
-	var top := Control.new()
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.custom_minimum_size = Vector2(0, 60)
-	add_child(top)
-	var back := UiKit.button(tr("UI_BOOK_BACK"), GameState.goto_menu, Vector2(96, 34))
-	back.focus_mode = Control.FOCUS_NONE
-	back.position = Vector2(28, 14)
-	top.add_child(back)
-	var head := UiKit.label(tr("UI_LICENSES_TITLE"), 17, UiKit.C_TEXT)
-	head.position = Vector2(160, 19)
-	top.add_child(head)
-	var rule := ColorRect.new()
-	rule.color = UiKit.C_LINE
-	rule.anchor_right = 1.0
-	rule.offset_top = 60
-	rule.offset_bottom = 61
-	add_child(rule)
+	UiKit.top_bar(self, tr("UI_BOOK_BACK"), GameState.goto_menu, tr("UI_LICENSES_TITLE"))
 
 	_scroll = ScrollContainer.new()
 	_scroll.anchor_right = 1.0
@@ -46,9 +30,9 @@ func _ready() -> void:
 	_col.add_theme_constant_override("separation", 10)
 	center.add_child(_col)
 	for sec in LicenseText.sections(true):
-		var t := UiKit.title_label(String(sec[0]), 24, UiKit.C_PEACH)
+		var t := UiKit.label(String(sec[0]), 24, UiKit.C_PEACH)
 		_col.add_child(t)
-		var body := UiKit.label(String(sec[1]), 14, UiKit.C_MUTED)
+		var body := UiKit.plain_label(String(sec[1]), 14, UiKit.C_MUTED)
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.custom_minimum_size.x = COL_W
 		_col.add_child(body)

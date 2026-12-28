@@ -9,8 +9,8 @@ extends RefCounted
 const MILKYWAY := {
 	"ui_bg": Color("#0B0C18"),
 	"ui_text": Color("#ECEBF5"),
-	"ui_muted": Color("#8D8CA8"),
-	"ui_dim": Color("#5D5C78"),
+	"ui_muted": Color("#B9B8D0"),
+	"ui_dim": Color("#77769A"),
 	"ui_accent": Color("#A9B3FF"),
 	"ui_peach": Color("#F0BFA0"),
 	"ui_grid": Color(1, 1, 1, 0.07),

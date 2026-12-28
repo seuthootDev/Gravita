@@ -32,7 +32,8 @@ FONTS = [
 ]
 
 
-# 엔딩 크레딧 손글씨(사람 2026-12-28): CREDITS_* 글자만. (원본, 출력, 언어들, 새 이름)
+# UI·크레딧 손글씨(사람 2026-12-28): 그 언어 칸 전체, 한국어는 게임 글자 전체(번역 안 된 화면 글자 포함).
+# (원본, 출력, 언어들, 새 이름). 원본에 없는 글자는 HAND_MISSING에 적고 고딕으로 대신한다.
 # 'Nanum'은 예약 글꼴 이름(OFL RFN)이라 서브셋은 이름을 바꿔 낸다 — 다섯 다 "Gravita Hand".
 HAND = [
     ("NanumPenScript.ttf", "hand_ko.ttf", ["ko"], "Gravita Hand KR"),
@@ -43,11 +44,19 @@ HAND = [
 ]
 
 
+HAND_MISSING = ROOT / "tools" / "fonts" / "hand_missing.txt"
+
+
 def hand_chars(langs: list[str]) -> set[str]:
     with open(ROOT / "assets" / "i18n" / "strings.csv", encoding="utf-8") as f:
         rows = list(csv.reader(f))
     cols = [rows[0].index(x) for x in langs]
-    return {c for r in rows[1:] if r and r[0].startswith("CREDITS_") for i in cols for c in r[i] if ord(c) >= 0x20}
+    out = {c for r in rows[1:] if r for i in cols for c in r[i] if ord(c) >= 0x20}
+    return out | game_hangul() if "ko" in langs else out
+
+
+def game_hangul() -> set[str]:
+    return {c for c in game_chars() if "가" <= c <= "힣" or ord(c) < 0x250}
 
 
 def _gd_literals(text: str) -> list[str]:
@@ -140,12 +149,18 @@ def build() -> None:
 def build_hand() -> None:
     from fontTools import subset
     from fontTools.ttLib import TTFont
+    lacks = []
     for src, dst, langs, name in HAND:
         font = TTFont(SRC / src)
         keep = {ord(c) for c in hand_chars(langs)} | set(range(0x20, 0x7F))
         if dst == "hand_latin.ttf":
             keep |= set(range(0xA0, 0x180)) | set(range(0x400, 0x460)) | set(range(0x2010, 0x2027))
-        keep &= set(font.getBestCmap())
+        cm = set(font.getBestCmap())
+        miss = "".join(sorted(c for c in hand_chars(langs) if ord(c) not in cm))
+        lacks.append(f"{dst}\t{miss}")
+        if miss:
+            print(f"{dst}: 원본에 없는 글자 {len(miss)}개(고딕으로 대신): {miss}")
+        keep &= cm
         opt = subset.Options()
         opt.hinting = False
         opt.layout_features = ["*"]
@@ -160,6 +175,7 @@ def build_hand() -> None:
                 rec.string = name.replace(" ", "")
         font.save(OUT / dst)
         print(f"{dst}: {len(keep)} glyphs, {(OUT / dst).stat().st_size // 1024} KB")
+    HAND_MISSING.write_text("\n".join(lacks) + "\n", encoding="utf-8", newline="\n")
 
 
 def check() -> int:
@@ -189,11 +205,12 @@ def check() -> int:
         if miss:
             print(f"FAIL: {lang} 글자가 {fn}에 없음: {''.join(miss[:40])} — subset.py 다시 돌리기")
             return 1
+    known = dict(x.split("\t", 1) for x in HAND_MISSING.read_text(encoding="utf-8").splitlines() if "\t" in x) if HAND_MISSING.exists() else {}
     for _, dst, langs, _ in HAND:
         cm = _cmap(OUT / dst) if (OUT / dst).exists() else set()
-        miss = sorted(c for c in hand_chars(langs) if ord(c) not in cm)
+        miss = sorted(c for c in hand_chars(langs) if ord(c) not in cm and c not in known.get(dst, ""))
         if miss:
-            print(f"FAIL: 크레딧 글자가 {dst}에 없음: {''.join(miss[:40])} — subset.py 다시 돌리기")
+            print(f"FAIL: 손글씨 글자가 {dst}에 없음: {''.join(miss[:40])} — subset.py 다시 돌리기")
             return 1
     print(f"OK: 게임 글자 {len(game_chars())}개 전부 assets/fonts에 있음")
     return 0

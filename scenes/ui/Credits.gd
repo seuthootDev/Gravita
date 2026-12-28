@@ -201,9 +201,9 @@ func _make_license() -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	for sec in LicenseText.sections(false):
-		v.add_child(UiKit.title_label(String(sec[0]), 22, UiKit.C_PEACH))
+		v.add_child(UiKit.label(String(sec[0]), 22, UiKit.C_PEACH))
 		(v.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var body := UiKit.label(String(sec[1]), LICENSE_SIZE, UiKit.C_MUTED, true)
+		var body := UiKit.plain_label(String(sec[1]), LICENSE_SIZE, UiKit.C_MUTED, true)
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(body)
 		var gap := Control.new()

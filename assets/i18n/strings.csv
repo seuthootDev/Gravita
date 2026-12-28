@@ -147,3 +147,17 @@ CREDITS_HINT_FAST,Hold Space: faster,Space 누르고 있기: 빨리,Space長押�
 CREDITS_HINT_SKIP,Esc: skip,Esc: 건너뛰기,Esc：スキップ,Esc：跳过,Esc：跳過,Esc: saltar,Échap : passer,Esc: überspringen,Esc: pular,Esc: пропустить,Esc: pomiń,Esc: geç,Esc: salta
 UI_LICENSES_TITLE,Credits & Licenses,크레딧 · 라이선스,クレジット・ライセンス,制作人员与许可,製作人員與授權,Créditos y licencias,Crédits et licences,Credits & Lizenzen,Créditos e licenças,Авторы и лицензии,Twórcy i licencje,Emeği geçenler ve lisanslar,Crediti e licenze
 CREDITS_FONTS,Fonts,글꼴,フォント,字体,字型,Fuentes,Polices,Schriften,Fontes,Шрифты,Czcionki,Yazı tipleri,Caratteri
+UI_FUEL,Fuel,연료,燃料,燃料,燃料,Combustible,Carburant,Treibstoff,Combustível,Топливо,Paliwo,Yakıt,Carburante
+UI_SPEED,Speed %d,속도 %d,速度 %d,速度 %d,速度 %d,Velocidad %d,Vitesse %d,Tempo %d,Velocidade %d,Скорость %d,Prędkość %d,Hız %d,Velocità %d
+UI_HEAT,Heat,열기,熱,热量,熱量,Calor,Chaleur,Hitze,Calor,Нагрев,Ciepło,Isı,Calore
+UI_SHIP,Ship,우주선,宇宙船,飞船,飛船,Nave,Vaisseau,Schiff,Nave,Корабль,Statek,Gemi,Nave
+UI_SECONDS,%.2fs,%.2f초,%.2f秒,%.2f秒,%.2f秒,%.2f s,%.2f s,%.2f s,%.2f s,%.2f с,%.2f s,%.2f sn,%.2f s
+UI_SECONDS_1,%.1fs,%.1f초,%.1f秒,%.1f秒,%.1f秒,%.1f s,%.1f s,%.1f s,%.1f s,%.1f с,%.1f s,%.1f sn,%.1f s
+UI_CLEARED,Cleared!,클리어!,クリア！,通关！,通關！,¡Superado!,Réussi !,Geschafft!,Concluído!,Пройдено!,Ukończono!,Tamamlandı!,Superato!
+UI_FAILED,Failed,실패,失敗,失败,失敗,Fallaste,Échec,Gescheitert,Falhou,Неудача,Porażka,Başarısız,Fallito
+UI_PLAY_TIME,Play time,플레이,プレイ時間,游戏时间,遊戲時間,Tiempo,Temps,Spielzeit,Tempo,Время,Czas gry,Süre,Tempo
+UI_BOOSTER,Booster,부스터,ブースター,助推,助推,Propulsor,Propulseur,Schub,Propulsor,Ускоритель,Dopalacz,İtiş,Propulsore
+UI_FLIGHT,Flight,비행,飛行,飞行,飛行,Vuelo,Vol,Flug,Voo,Полёт,Lot,Uçuş,Volo
+UI_SHOW_PATH,View path,궤적 보기,軌跡を見る,查看轨迹,查看軌跡,Ver ruta,Voir le trajet,Flugbahn,Ver rota,Траектория,Pokaż tor,Rotayı gör,Vedi rotta
+UI_BEST_FUEL,Best fuel left %s,최고 남은 연료 %s,最高残燃料 %s,最多剩余燃料 %s,最多剩餘燃料 %s,Mejor combustible restante %s,Meilleur carburant restant %s,Bester Resttreibstoff %s,Melhor combustível restante %s,Лучший остаток топлива %s,Najwięcej paliwa %s,En çok kalan yakıt %s,Miglior carburante residuo %s
+UI_ATTEMPTS,Attempts %d,시도 %d회,挑戦 %d回,尝试 %d 次,嘗試 %d 次,Intentos %d,Essais %d,Versuche %d,Tentativas %d,Попытки: %d,Próby %d,Deneme %d,Tentativi %d

@@ -1,7 +1,7 @@
 class_name UiKit
 extends RefCounted
 
-## 공용 UI 헬퍼. "현대 천문대" 토큰(설계 `docs/superpowers/specs/2026-12-08-ui-observatory-design.md` 1절).
+## 공용 UI 헬퍼. 손글씨 스타일(설계 `docs/superpowers/specs/2026-12-28-ui-handwriting-design.md`).
 ## 미드나잇 바탕 + 페리윙클(강조: 선택·진행·출발) + 피치(보조: 별·기록). 게임 속 그림(에셋) 색은 docs/ASSETS.md.
 ## 색 값의 원본 = 은하 테마 표 GalaxyTheme(T105). 여기 토큰은 그 표를 읽는다.
 
@@ -17,9 +17,11 @@ const C_GRID: Color = GalaxyTheme.MILKYWAY["ui_grid"]
 const C_LINE: Color = GalaxyTheme.MILKYWAY["ui_line"]
 
 ## 예전 이름(HUD·선택 화면·StageCamera가 쓴다)은 새 토큰으로 잇는다.
+## 강조(고른 것·연료·주 버튼) = 피치. 페리윙클은 보조.
+const C_SEL := C_PEACH
 const C_INK := C_BG
 const C_HULL := C_TEXT
-const C_ACCENT := C_PERI
+const C_ACCENT := C_SEL
 ## UI 쪽 "좋음" 표시(클리어 등). 게임 속 Goal 그림 색(#7CFFB2)과는 별개.
 const C_GOAL := C_PERI
 const C_DANGER := Color("#F08A8A")
@@ -41,25 +43,15 @@ const _CJK := {
 }
 const _MONO_FILE := preload("res://assets/fonts/noto_sans_mono.ttf")
 static var _sans: FontVariation
-static var _sans_light: FontVariation
 static var _mono: FontVariation
-static var _caps: FontVariation
+static var _hand := {}  # 언어 묶음 -> FontVariation
+static var _cjk_regular := {}
 
 
 static func sans() -> Font:
 	if _sans == null:
 		apply_locale_fonts()
 	return _sans
-
-
-## 큰 제목용 가는 글꼴(로고·스테이지 이름) = Noto Sans wght 300.
-static func sans_light() -> Font:
-	if _sans_light == null:
-		_sans_light = FontVariation.new()
-		_sans_light.base_font = sans().base_font
-		_sans_light.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 300}
-		apply_locale_fonts()
-	return _sans_light
 
 
 static func mono() -> Font:
@@ -86,13 +78,11 @@ static func apply_locale_fonts() -> void:
 		"sc": ["sc", "tc", "ja", "ko"], "tc": ["tc", "sc", "ja", "ko"]}[first]
 	var chain: Array[Font] = []
 	for k in order:
-		chain.append(_CJK[k])
+		chain.append(_regular(k))
 	# 맨 끝 = Noto Sans Mono: Noto Sans·한중일에 없는 기호(▸ 등)를 그린다(C17은 이 사슬 전체의 합으로 검사).
 	chain.append(_MONO_FILE)
 	if _sans.fallbacks != chain:
 		_sans.fallbacks = chain
-	if _sans_light != null and _sans_light.fallbacks != chain:
-		_sans_light.fallbacks = chain
 	if _mono != null:
 		var mono_chain: Array[Font] = [_sans.base_font]
 		mono_chain.append_array(chain.slice(0, chain.size() - 1))
@@ -100,7 +90,17 @@ static func apply_locale_fonts() -> void:
 			_mono.fallbacks = mono_chain
 
 
-## 엔딩 크레딧 손글씨(사람 2026-12-28: 나눔손글씨 펜, 없는 언어는 비슷한 손글씨). 메뉴·HUD는 Noto Sans 그대로.
+## 한중일 고딕은 가변 글꼴이고 기본 굵기가 100(가장 얇음)이라 보통 굵기(400)로 감싼다.
+static func _regular(k: String) -> Font:
+	if not _cjk_regular.has(k):
+		var f := FontVariation.new()
+		f.base_font = _CJK[k]
+		f.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 400}
+		_cjk_regular[k] = f
+	return _cjk_regular[k]
+
+
+## UI 손글씨(사람 2026-12-28: 나눔손글씨 펜, 없는 언어는 비슷한 손글씨). 메뉴·HUD·크레딧이 같이 쓴다.
 ## 언어마다 [글꼴 파일, 글자 크기 배수(글꼴마다 같은 크기에서 보이는 크기가 달라서 맞춤)].
 const _HAND := {
 	"ko": ["res://assets/fonts/hand_ko.ttf", 1.55],
@@ -122,14 +122,33 @@ static func _hand_key() -> String:
 	return "latin"
 
 
-## 손글씨 라벨. size = 본문 글꼴 기준 크기(언어별 배수는 여기서).
+## 손글씨 글꼴. 없는 글자 = 나눔손글씨(다른 언어 화면에 남은 한국어) → 고딕.
+static func hand_font(key := "") -> FontVariation:
+	if key == "":
+		key = _hand_key()
+	if not _hand.has(key):
+		var f := FontVariation.new()
+		f.base_font = load(_HAND[key][0])
+		var chain: Array[Font] = []
+		if key != "ko":
+			chain.append(load(_HAND["ko"][0]))
+		chain.append(sans())
+		f.fallbacks = chain
+		_hand[key] = f
+	return _hand[key]
+
+
+## 본문 글꼴 기준 크기 -> 손글씨 크기. 작은 글씨는 읽히게 MIN_HAND까지 키운다.
+const MIN_HAND := 14
+static func hand_size(size: int, key := "") -> int:
+	return roundi(maxi(size, MIN_HAND) * float(_HAND[key if key != "" else _hand_key()][1]))
+
+
+## 크레딧용 손글씨 라벨(굵은 외곽선). size = 본문 글꼴 기준 크기.
 static func hand_label(text: String, size: int, color: Color, centered := false, key := "") -> Label:
-	var h: Array = _HAND[key if key != "" else _hand_key()]
-	var f := FontVariation.new()
-	f.base_font = load(h[0])
-	f.fallbacks = [sans()] as Array[Font]
-	var l := label(text, roundi(size * float(h[1])), color, centered)
-	l.add_theme_font_override("font", f)
+	var l := label(text, size, color, centered)
+	l.add_theme_font_override("font", hand_font(key))
+	l.add_theme_font_size_override("font_size", hand_size(size, key))
 	l.add_theme_constant_override("outline_size", 10)  # 큰 기믹 위를 지나도 읽히게
 	l.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.02, 0.75))
 	return l
@@ -140,68 +159,39 @@ static func wordmark(size: int, centered := false) -> Label:
 	return hand_label("G R A V I T A", size, C_TEXT, centered, "ko")
 
 
-## 대문자 라벨(UNIT 04, FUEL): 고정폭 + 넓은 자간.
-static func caps_font() -> Font:
-	if _caps == null:
-		_caps = FontVariation.new()
-		_caps.base_font = mono()
-		_caps.spacing_glyph = 3
-	return _caps
-
-
-static func label(text: String, size: int, color: Color, centered := false) -> Label:
+static func label(text: String, size: int, color := C_TEXT, centered := false) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_override("font", sans())
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_override("font", hand_font())
+	l.add_theme_font_size_override("font_size", hand_size(size))
 	l.add_theme_color_override("font_color", color)
 	if centered:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
 
-static func mono_label(text: String, size: int, color: Color, centered := false) -> Label:
+## 고딕 라벨: 라이선스 전문처럼 길고 작은 글.
+static func plain_label(text: String, size: int, color: Color, centered := false) -> Label:
 	var l := label(text, size, color, centered)
-	l.add_theme_font_override("font", mono())
+	l.add_theme_font_override("font", sans())
+	l.add_theme_font_size_override("font_size", size)
 	return l
 
 
-## 작은 대문자 라벨(`UNIT 04 · STAGE 24`).
-static func caps_label(text: String, size := 11, color := C_MUTED) -> Label:
-	var l := label(text, size, color)
-	l.add_theme_font_override("font", caps_font())
-	return l
-
-
-## 가는 큰 제목.
-static func title_label(text: String, size: int, color := C_TEXT) -> Label:
-	var l := label(text, size, color)
-	l.add_theme_font_override("font", sans_light())
-	return l
-
-
-## 버튼 스타일. primary = 채운 페리윙클(주 버튼), 아니면 테두리만(포커스·호버 때 페리윙클).
+## 버튼 스타일: 손그림 테두리. primary = 피치 테두리(주 버튼), 아니면 페리윙클. 고르면 옅게 찬다.
 static func style_button(b: Button, font_size := 16, primary := false) -> void:
-	b.add_theme_font_override("font", sans())
-	b.add_theme_font_size_override("font_size", font_size)
-	if primary:
-		for st in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-			b.add_theme_color_override(st, C_BG)
-		b.add_theme_stylebox_override("normal", box(C_PERI, C_PERI, 1, 3))
-		b.add_theme_stylebox_override("hover", box(C_PERI.lightened(0.12), C_PERI.lightened(0.12), 1, 3))
-		b.add_theme_stylebox_override("focus", box(C_PERI.lightened(0.12), C_TEXT, 1, 3))
-		b.add_theme_stylebox_override("pressed", box(C_PERI.darkened(0.15), C_PERI, 1, 3))
-	else:
-		b.add_theme_color_override("font_color", C_TEXT)
-		for st in ["font_focus_color", "font_hover_color", "font_hover_pressed_color"]:
-			b.add_theme_color_override(st, C_PERI)
-		b.add_theme_color_override("font_pressed_color", C_BG)
-		b.add_theme_stylebox_override("normal", box(Color(C_BG, 0.85), C_LINE, 1, 3))
-		b.add_theme_stylebox_override("hover", box(Color(C_PERI, 0.10), C_PERI, 1, 3))
-		b.add_theme_stylebox_override("focus", box(Color(C_PERI, 0.10), C_PERI, 1, 3))
-		b.add_theme_stylebox_override("pressed", box(C_PERI, C_PERI, 1, 3))
+	b.add_theme_font_override("font", hand_font())
+	b.add_theme_font_size_override("font_size", hand_size(font_size))
+	var c := C_SEL if primary else C_PERI
+	b.add_theme_color_override("font_color", C_TEXT)
+	for st in ["font_focus_color", "font_hover_color", "font_hover_pressed_color", "font_pressed_color"]:
+		b.add_theme_color_override(st, C_SEL)
+	b.add_theme_stylebox_override("normal", HandBox.make(Color(C_BG, 0.85), Color(c, 0.9 if primary else 0.5), 2.0, 6))
+	for st in ["hover", "focus"]:
+		b.add_theme_stylebox_override(st, HandBox.make(Color(C_SEL, 0.13), C_SEL, 2.5, 6))
+	b.add_theme_stylebox_override("pressed", HandBox.make(Color(C_SEL, 0.28), C_SEL, 2.5, 6))
 	b.add_theme_color_override("font_disabled_color", Color(C_TEXT, 0.35))
-	b.add_theme_stylebox_override("disabled", box(Color(C_BG, 0.85), Color(C_LINE, 0.06), 1, 3))
+	b.add_theme_stylebox_override("disabled", HandBox.make(Color(C_BG, 0.85), Color(C_TEXT, 0.18), 2.0, 6))
 
 
 static func button(text: String, cb: Callable, min_size := Vector2(140, 42), primary := false) -> Button:
@@ -211,6 +201,40 @@ static func button(text: String, cb: Callable, min_size := Vector2(140, 42), pri
 	style_button(b, 16, primary)
 	b.pressed.connect(cb)
 	return b
+
+
+## 테두리 없는 글자 버튼(조작 안내 줄). 포커스를 받지 않는다(Space가 눌러 버림). 올리면 피치.
+static func text_button(text: String, size: int, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	style_button(b, size)
+	var pad := StyleBoxEmpty.new()
+	pad.set_content_margin_all(5)
+	for st in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, pad)
+	b.pressed.connect(cb)
+	return b
+
+
+## 메뉴 화면 위 줄: 왼쪽 "← 메뉴", 가운데 제목, 오른쪽 수치(별·구조 수). 제목 라벨을 돌려준다.
+static func top_bar(parent: Control, back: String, cb: Callable, title: String, right := "") -> Label:
+	var b := button(back, cb, Vector2(100, 40))
+	b.focus_mode = Control.FOCUS_NONE
+	b.position = Vector2(24, 16)
+	parent.add_child(b)
+	var t := label(title, 28, C_TEXT, true)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(t)
+	t.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	t.offset_top = 6
+	if right != "":
+		var n := label(right, 17, C_PEACH)
+		parent.add_child(n)
+		n.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 28)
+		n.offset_top = 18
+	return t
 
 
 static func box(fill: Color, border: Color, border_w: int, radius: int) -> StyleBoxFlat:
@@ -223,11 +247,9 @@ static func box(fill: Color, border: Color, border_w: int, radius: int) -> Style
 	return s
 
 
-## 패널(결과 카드·정보 패널): 바탕 90% + 흰 11% 테두리, 각진 모서리.
-static func panel_box(pad := 18) -> StyleBoxFlat:
-	var s := box(Color(C_BG, 0.92), C_LINE, 1, 2)
-	s.set_content_margin_all(pad)
-	return s
+## 패널(결과 쪽지·정보 패널): 짙은 바탕 + 손그림 테두리.
+static func panel_box(pad := 18, border := Color(C_TEXT, 0.5)) -> HandBox:
+	return HandBox.make(Color(C_BG, 0.97), border, 2.0, pad)
 
 
 static func icon(tex: Texture2D, px: int) -> TextureRect:

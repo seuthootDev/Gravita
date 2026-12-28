@@ -1,7 +1,7 @@
 class_name ThrustInput
 extends RefCounted
 
-## 우주선 추진 입력. 키보드 모드 또는 리플레이 모드.
+## 우주선 추진 입력. 키보드 모드(Space 또는 마우스 왼쪽 버튼 누르고 있기) 또는 리플레이 모드.
 ## 리플레이 형식: [start, end, start, end, ...] (start 포함, end 제외, 스테이지 로드부터 센 절대 물리 프레임).
 ## 리플레이는 출발 프레임(launch_frame)도 갖는다. StageBase가 그 프레임에 자동으로 launch()한다.
 
@@ -31,7 +31,7 @@ func should_launch(frame: int) -> bool:
 
 func is_thrusting(frame: int) -> bool:
 	if mode == Mode.KEYBOARD:
-		return Input.is_key_pressed(KEY_SPACE)
+		return Input.is_key_pressed(KEY_SPACE) or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	var i := 0
 	while i + 1 < solution.size():
 		if frame >= solution[i] and frame < solution[i + 1]:

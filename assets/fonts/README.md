@@ -11,7 +11,7 @@
 - 다시 만들기: 원본 `.ttf`를 `tools/fonts/src/`에 받고(`NotoSans.ttf`처럼 축 표기 뺀 이름) `python tools/fonts/subset.py`. 검사 = `--check`(`loop/checks.sh` C17).
 - 사슬: `gravita_sans.tres`(기준 Noto Sans + 한중일 fallbacks, 시스템 대체 끔) — 순서는 `UiKit.apply_locale_fonts()`가 언어마다 바꾼다.
 
-## 엔딩 크레딧 손글씨 (2026-12-28)
+## UI·엔딩 크레딧 손글씨 (2026-12-28)
 
 원본은 모두 `https://github.com/google/fonts/tree/main/ofl/`에서 받아 `tools/fonts/src/`에 둔다(커밋 안 함). 라이선스 = `OFL-Hand.txt`.
 

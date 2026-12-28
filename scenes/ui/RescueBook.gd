@@ -22,33 +22,9 @@ static var _shade_mat: ShaderMaterial
 func _ready() -> void:
 	add_child(ObsBackdrop.new())
 
-	# 위 띠(선택 화면과 같은 자리).
-	var top := Control.new()
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.custom_minimum_size = Vector2(0, 60)
-	add_child(top)
-	var back := UiKit.button(tr("UI_BOOK_BACK"), GameState.goto_menu, Vector2(96, 34))
-	back.focus_mode = Control.FOCUS_NONE
-	back.position = Vector2(28, 14)
-	top.add_child(back)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 18)
-	head.position = Vector2(160, 19)
-	top.add_child(head)
-	head.add_child(UiKit.label(tr("UI_BOOK_TITLE"), 17, UiKit.C_TEXT))
 	var n := GameState.rescue_count()
 	var all := n == Rescues.LIST.size()
-	if all:
-		head.add_child(UiKit.label(tr("UI_BOOK_DONE"), 15, UiKit.C_PEACH))
-	var total := UiKit.mono_label("%d / %d" % [n, Rescues.LIST.size()], 14, UiKit.C_PEACH if all else UiKit.C_PERI)
-	top.add_child(total)
-	total.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 28)
-	var rule := ColorRect.new()
-	rule.color = UiKit.C_PEACH if all else UiKit.C_LINE
-	rule.anchor_right = 1.0
-	rule.offset_top = 60
-	rule.offset_bottom = 61
-	add_child(rule)
+	UiKit.top_bar(self, tr("UI_BOOK_BACK"), GameState.goto_menu, tr("UI_BOOK_DONE" if all else "UI_BOOK_TITLE"), "%d / %d" % [n, Rescues.LIST.size()])
 
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
@@ -73,24 +49,23 @@ func _ready() -> void:
 	var pv := VBoxContainer.new()
 	pv.add_theme_constant_override("separation", 8)
 	panel.add_child(pv)
-	_p_caps = UiKit.caps_label("", 11)
+	_p_caps = UiKit.label("", 13, UiKit.C_MUTED)
 	pv.add_child(_p_caps)
 	_p_art = _art(0, 192)
 	pv.add_child(_p_art)
-	_p_name = UiKit.title_label("", 26)
+	_p_name = UiKit.label("", 26)
 	pv.add_child(_p_name)
 	_p_info = _wrapped(13, UiKit.C_MUTED)
 	pv.add_child(_p_info)
 	_p_item = _wrapped(13, UiKit.C_PEACH)
 	pv.add_child(_p_item)
-	pv.add_child(HSeparator.new())
 	var how := _wrapped(12, UiKit.C_MUTED)
 	how.text = tr("UI_BOOK_HOW")
 	pv.add_child(how)
 
-	var hint := UiKit.mono_label(tr("UI_BOOK_HINT"), 12, UiKit.C_MUTED)
+	var hint := UiKit.label(tr("UI_BOOK_HINT"), 12, UiKit.C_MUTED)
 	add_child(hint)
-	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
+	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 6)
 	hint.position.x = 28
 
 	_cards[0].grab_focus()
@@ -129,8 +104,8 @@ func _make_card(i: int) -> Button:
 	var saved := _is_saved(i)
 	var b := Button.new()
 	b.custom_minimum_size = CARD
-	var off := UiKit.box(Color(UiKit.C_BG, 0.85), UiKit.C_LINE, 1, 3)
-	var on := UiKit.box(Color(UiKit.C_PERI, 0.10), UiKit.C_PERI, 1, 3)
+	var off := HandBox.make(Color(UiKit.C_BG, 0.85), Color(UiKit.C_TEXT, 0.28))
+	var on := HandBox.make(Color(UiKit.C_SEL, 0.12), UiKit.C_SEL, 2.5)
 	b.add_theme_stylebox_override("normal", off)
 	for k in ["hover", "pressed", "focus", "hover_pressed"]:
 		b.add_theme_stylebox_override(k, on)
@@ -139,11 +114,11 @@ func _make_card(i: int) -> Button:
 	var art := _art(i, 96)
 	art.position = Vector2((CARD.x - 96) * 0.5, 12)
 	b.add_child(art)
-	var num := UiKit.mono_label("%02d" % (i + 1), 11, UiKit.C_DIM)
-	num.position = Vector2(10, 8)
+	var num := UiKit.label("%02d" % (i + 1), 11, UiKit.C_DIM)
+	num.position = Vector2(16, 6)
 	b.add_child(num)
 	var nm := UiKit.label(tr(Rescues.LIST[i].name) if saved else "???", 14, UiKit.C_TEXT if saved else UiKit.C_DIM, true)
-	nm.position = Vector2(0, 120)
+	nm.position = Vector2(0, 116)
 	nm.size.x = CARD.x
 	b.add_child(nm)
 	for l in [num, nm]:
@@ -161,6 +136,8 @@ func _show_info(i: int) -> void:
 	_p_name.text = tr(r.name) if saved else "???"
 	if slot == 0:
 		_p_info.text = tr("UI_BOOK_NOSIGNAL")
+	elif not saved and not GameState.is_slot_unlocked(slot - 1):
+		_p_info.text = tr("UI_BOOK_SIGNAL").replace("%d", "???")  # 아직 안 열린 칸 번호는 숨긴다(총 칸 수 짐작 방지 — 사람 2026-12-28)
 	else:
 		_p_info.text = tr("UI_BOOK_FROM" if saved else "UI_BOOK_SIGNAL") % slot
 	_p_item.text = tr("UI_RESCUE_ITEM") % tr(GameState.ITEMS[r.item].name) if slot > 0 else ""

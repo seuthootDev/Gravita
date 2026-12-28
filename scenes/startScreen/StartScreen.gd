@@ -1,6 +1,6 @@
 extends Control
 
-## 홈(UI 개편 2026-12-08, 설계 2절): 왼쪽 = 라벨 + GRAVITA + 소개 + 세로 메뉴(이어하기·스테이지 선택·구조 도감·종료).
+## 홈(손글씨 UI 2026-12-28): 왼쪽 = GRAVITA + 소개 + 세로 메뉴(고른 줄 = 피치 + 우주선).
 ## 오른쪽 = "기믹 모음"(사람 2026-12-13, 시안 B 채택): 게임 별 바탕 위에 게임 안 그림(SVG)들이 둥둥 떠서 각자 제 동작만 조금씩.
 ## 옛 관측도(격자·동심원·궤적선)는 뺐다. 그림 자리는 1152×648 기준 좌표, 창 크기에 맞춰 _layout이 비율로 옮긴다.
 
@@ -45,10 +45,9 @@ func _ready() -> void:
 	_build_art()
 
 	var left := VBoxContainer.new()
-	left.position = Vector2(72, 92)  # 메뉴 다섯 줄이 아래 기록 줄과 안 붙게(TCc 150 → 124, 손글씨 타이틀이 45px 더 높아 92)
-	left.add_theme_constant_override("separation", 6)
+	left.position = Vector2(72, 52)  # 메뉴 다섯 줄이 아래 기록 줄과 안 붙게
+	left.add_theme_constant_override("separation", 0)
 	add_child(left)
-	left.add_child(UiKit.caps_label("GRAVITY NAVIGATION OBSERVATORY", 11))
 	var logo := UiKit.wordmark(64)
 	left.add_child(logo)
 	left.add_child(UiKit.label("중력을 빌려 날아가는 궤도 퍼즐", 16, UiKit.C_MUTED))
@@ -65,13 +64,13 @@ func _ready() -> void:
 	quit_button = _menu_item("종료", "", _on_quit_pressed)
 	left.add_child(quit_button)
 
-	var foot := UiKit.mono_label("★ %d / %d   ·   기록 시간 %s" % [GameState.total_stars(), GameState.SLOT_COUNT, _play_time()], 12, UiKit.C_MUTED)
+	var foot := UiKit.label("%s   ·   기록 시간 %s" % [GameState.star_text(), _play_time()], 12, UiKit.C_MUTED)
 	add_child(foot)
-	foot.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 28)
+	foot.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 20)
 	foot.position.x = 72
-	var keys := UiKit.mono_label("↑↓ 선택    Enter 확인", 12, UiKit.C_MUTED)
+	var keys := UiKit.label("↑↓ 선택    Enter 확인", 12, UiKit.C_MUTED)
 	add_child(keys)
-	keys.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 28)
+	keys.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 20)
 
 	start_button.grab_focus()
 	resized.connect(_layout)
@@ -158,34 +157,43 @@ func _process(delta: float) -> void:
 	_star.scale = Vector2.ONE * (38.0 / float(_star.texture.get_width())) * (1.0 + 0.1 * sin(_t * 3.0))
 
 
-## 세로 메뉴 항목: 글자만, 포커스 = 왼쪽 페리윙클 막대 + 옅은 바탕. sub = 오른쪽 작은 고정폭 글자.
+## 세로 메뉴 항목: 글자만, 포커스 = 피치 글자 + 앞에 우주선. sub = 글자 바로 뒤 작은 글자(멀리 두면 배경 그림과 겹친다 — 사람 2026-12-28).
 func _menu_item(text: String, sub: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(320, 46)
-	b.add_theme_font_override("font", UiKit.sans())
-	b.add_theme_font_size_override("font_size", 19)
-	b.add_theme_color_override("font_color", UiKit.C_MUTED)
+	b.custom_minimum_size = Vector2(410, 58)
+	b.add_theme_font_override("font", UiKit.hand_font())
+	b.add_theme_font_size_override("font_size", UiKit.hand_size(22))
+	b.add_theme_color_override("font_color", UiKit.C_TEXT)
 	for st in ["font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-		b.add_theme_color_override(st, UiKit.C_TEXT)
-	var off := StyleBoxEmpty.new()
-	off.content_margin_left = 18
-	var on := StyleBoxFlat.new()
-	on.bg_color = Color(UiKit.C_PERI, 0.08)
-	on.border_color = UiKit.C_PERI
-	on.border_width_left = 2
-	on.content_margin_left = 18
-	b.add_theme_stylebox_override("normal", off)
-	for st in ["focus", "hover", "pressed"]:
-		b.add_theme_stylebox_override(st, on)
+		b.add_theme_color_override(st, UiKit.C_SEL)
+	var flat := StyleBoxEmpty.new()
+	for st in ["normal", "focus", "hover", "pressed"]:
+		b.add_theme_stylebox_override(st, flat)
+	var ship := UiKit.icon(load("res://assets/svg/ship/ship.svg"), 46)
+	b.add_child(ship)
+	ship.position = Vector2(0, 6)
+	ship.size = Vector2(46, 46)
+	ship.visible = false
+	var s: Label = null
+	var sub_x := UiKit.hand_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.hand_size(22)).x + 24.0
+	if sub != "":
+		s = UiKit.label(sub, 14, UiKit.C_MUTED)
+		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		s.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		b.add_child(s)
+		s.position = Vector2(sub_x, 0)
+		s.size.y = b.custom_minimum_size.y
+	var shift := func(on: bool) -> void:
+		ship.visible = on
+		flat.content_margin_left = 58 if on else 0
+		if s != null:
+			s.position.x = sub_x + (58.0 if on else 0.0)
+	b.focus_entered.connect(shift.bind(true))
+	b.focus_exited.connect(shift.bind(false))
 	b.pressed.connect(cb)
 	b.mouse_entered.connect(b.grab_focus)
-	if sub != "":
-		var s := UiKit.mono_label(sub, 12, UiKit.C_PERI)
-		s.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 14)
-		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(s)
 	return b
 
 
