@@ -38,7 +38,7 @@
 - 저작권자는 본인이므로 GPL이어도 스팀에서 유료로 파는 데 문제없다.
 - 외부 기여(PR)를 받으면 그 코드는 GPL로 들어온다. 스팀 판매에는 문제없지만, 나중에 라이선스를 바꿀 가능성이 있으면 기여 동의(CLA)를 고려.
 - Godot 엔진(MIT)·폰트 등 제3자 라이선스 고지를 함께 넣는다(Godot 라이선스 문구는 필수).
-- **글꼴(제3자, SIL OFL 1.1):** Noto Sans·Noto Sans Mono(Copyright 2022 The Noto Project Authors, `assets/fonts/OFL.txt`) · Noto Sans KR·JP·SC·TC(Copyright 2014-2021 Adobe, Reserved Font Name 'Source', `assets/fonts/OFL-CJK.txt`). 서브셋 = 수정판이지만 이름에 'Source'를 안 써서 OFL 그대로 배포 가능. 표 = `assets/fonts/README.md`.
+- **글꼴(제3자, SIL OFL 1.1):** Noto Sans·Noto Sans Mono(Copyright 2022 The Noto Project Authors, `assets/fonts/OFL.txt`) · Noto Sans KR·JP·SC·TC(Copyright 2014-2021 Adobe, Reserved Font Name 'Source', `assets/fonts/OFL-CJK.txt`). 서브셋 = 수정판이지만 이름에 'Source'를 안 써서 OFL 그대로 배포 가능. 크레딧 손글씨 = Nanum Pen Script·Caveat·Yomogi·Long Cang·LXGW WenKai TC(`assets/fonts/OFL-Hand.txt`), 'Nanum'이 예약 이름이라 서브셋 이름을 "Gravita Hand"로 바꿈. 표 = `assets/fonts/README.md`.
 
 ## 4. 출시 전 체크리스트
 - [ ] `GameState.dev_unlock_all = false` (개발 중 전 칸 해금 끄기, PROGRESS 사람 메모 2026-12-05)

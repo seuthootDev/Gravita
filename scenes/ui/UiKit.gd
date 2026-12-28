@@ -100,6 +100,46 @@ static func apply_locale_fonts() -> void:
 			_mono.fallbacks = mono_chain
 
 
+## 엔딩 크레딧 손글씨(사람 2026-12-28: 나눔손글씨 펜, 없는 언어는 비슷한 손글씨). 메뉴·HUD는 Noto Sans 그대로.
+## 언어마다 [글꼴 파일, 글자 크기 배수(글꼴마다 같은 크기에서 보이는 크기가 달라서 맞춤)].
+const _HAND := {
+	"ko": ["res://assets/fonts/hand_ko.ttf", 1.55],
+	"ja": ["res://assets/fonts/hand_ja.ttf", 1.15],
+	"sc": ["res://assets/fonts/hand_sc.ttf", 1.3],
+	"tc": ["res://assets/fonts/hand_tc.ttf", 1.05],
+	"latin": ["res://assets/fonts/hand_latin.ttf", 1.4],
+}
+
+
+static func _hand_key() -> String:
+	var loc := TranslationServer.get_locale()
+	if loc.begins_with("ko"):
+		return "ko"
+	if loc.begins_with("ja"):
+		return "ja"
+	if loc.begins_with("zh"):
+		return "tc" if (loc.contains("TW") or loc.contains("HK") or loc.contains("MO") or loc.contains("Hant")) else "sc"
+	return "latin"
+
+
+## 손글씨 라벨. size = 본문 글꼴 기준 크기(언어별 배수는 여기서).
+static func hand_label(text: String, size: int, color: Color, centered := false, key := "") -> Label:
+	var h: Array = _HAND[key if key != "" else _hand_key()]
+	var f := FontVariation.new()
+	f.base_font = load(h[0])
+	f.fallbacks = [sans()] as Array[Font]
+	var l := label(text, roundi(size * float(h[1])), color, centered)
+	l.add_theme_font_override("font", f)
+	l.add_theme_constant_override("outline_size", 10)  # 큰 기믹 위를 지나도 읽히게
+	l.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.02, 0.75))
+	return l
+
+
+## 게임 타이틀 GRAVITA(사람 2026-12-28): 어느 언어에서도 나눔손글씨 펜 모양 하나. 시작 메뉴·크레딧 카드가 같이 쓴다.
+static func wordmark(size: int, centered := false) -> Label:
+	return hand_label("G R A V I T A", size, C_TEXT, centered, "ko")
+
+
 ## 대문자 라벨(UNIT 04, FUEL): 고정폭 + 넓은 자간.
 static func caps_font() -> Font:
 	if _caps == null:

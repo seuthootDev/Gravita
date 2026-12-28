@@ -45,15 +45,15 @@ func _ready() -> void:
 	_build_art()
 
 	var left := VBoxContainer.new()
-	left.position = Vector2(72, 124)  # TCc: 메뉴 다섯 줄(크레딧·라이선스)이 아래 기록 줄과 안 붙게 150 → 124
+	left.position = Vector2(72, 92)  # 메뉴 다섯 줄이 아래 기록 줄과 안 붙게(TCc 150 → 124, 손글씨 타이틀이 45px 더 높아 92)
 	left.add_theme_constant_override("separation", 6)
 	add_child(left)
 	left.add_child(UiKit.caps_label("GRAVITY NAVIGATION OBSERVATORY", 11))
-	var logo := UiKit.title_label("G R A V I T A", 64)
+	var logo := UiKit.wordmark(64)
 	left.add_child(logo)
 	left.add_child(UiKit.label("중력을 빌려 날아가는 궤도 퍼즐", 16, UiKit.C_MUTED))
 	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 40)
+	gap.custom_minimum_size = Vector2(0, 22)
 	left.add_child(gap)
 
 	var cont := _continue_index()

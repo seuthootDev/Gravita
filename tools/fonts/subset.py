@@ -32,6 +32,24 @@ FONTS = [
 ]
 
 
+# 엔딩 크레딧 손글씨(사람 2026-12-28): CREDITS_* 글자만. (원본, 출력, 언어들, 새 이름)
+# 'Nanum'은 예약 글꼴 이름(OFL RFN)이라 서브셋은 이름을 바꿔 낸다 — 다섯 다 "Gravita Hand".
+HAND = [
+    ("NanumPenScript.ttf", "hand_ko.ttf", ["ko"], "Gravita Hand KR"),
+    ("Caveat.ttf", "hand_latin.ttf", ["en", "es", "fr", "de", "pt_BR", "ru", "pl", "tr", "it"], "Gravita Hand"),
+    ("Yomogi.ttf", "hand_ja.ttf", ["ja"], "Gravita Hand JP"),
+    ("LongCang.ttf", "hand_sc.ttf", ["zh_CN"], "Gravita Hand SC"),
+    ("LXGWWenKaiTC.ttf", "hand_tc.ttf", ["zh_TW"], "Gravita Hand TC"),
+]
+
+
+def hand_chars(langs: list[str]) -> set[str]:
+    with open(ROOT / "assets" / "i18n" / "strings.csv", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    cols = [rows[0].index(x) for x in langs]
+    return {c for r in rows[1:] if r and r[0].startswith("CREDITS_") for i in cols for c in r[i] if ord(c) >= 0x20}
+
+
 def _gd_literals(text: str) -> list[str]:
     """GDScript 문자열 리터럴만(주석 # 뒤는 버림). 따옴표 세 개·한 개, 이스케이프 처리."""
     out, i, n = [], 0, len(text)
@@ -115,7 +133,33 @@ def build() -> None:
         sub.subset(font)
         font.save(OUT / dst)
         print(f"{dst}: {len(keep)} glyphs, {(OUT / dst).stat().st_size // 1024} KB")
+    build_hand()
     check()
+
+
+def build_hand() -> None:
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+    for src, dst, langs, name in HAND:
+        font = TTFont(SRC / src)
+        keep = {ord(c) for c in hand_chars(langs)} | set(range(0x20, 0x7F))
+        if dst == "hand_latin.ttf":
+            keep |= set(range(0xA0, 0x180)) | set(range(0x400, 0x460)) | set(range(0x2010, 0x2027))
+        keep &= set(font.getBestCmap())
+        opt = subset.Options()
+        opt.hinting = False
+        opt.layout_features = ["*"]
+        opt.notdef_outline = True
+        sub = subset.Subsetter(opt)
+        sub.populate(unicodes=sorted(keep))
+        sub.subset(font)
+        for rec in font["name"].names:
+            if rec.nameID in (1, 3, 4, 16, 18, 21):
+                rec.string = name
+            elif rec.nameID in (6, 25):
+                rec.string = name.replace(" ", "")
+        font.save(OUT / dst)
+        print(f"{dst}: {len(keep)} glyphs, {(OUT / dst).stat().st_size // 1024} KB")
 
 
 def check() -> int:
@@ -144,6 +188,12 @@ def check() -> int:
         miss = sorted({c for r in rows[1:] if len(r) > col for c in r[col] if ord(c) >= 0x20 and ord(c) not in cm})
         if miss:
             print(f"FAIL: {lang} 글자가 {fn}에 없음: {''.join(miss[:40])} — subset.py 다시 돌리기")
+            return 1
+    for _, dst, langs, _ in HAND:
+        cm = _cmap(OUT / dst) if (OUT / dst).exists() else set()
+        miss = sorted(c for c in hand_chars(langs) if ord(c) not in cm)
+        if miss:
+            print(f"FAIL: 크레딧 글자가 {dst}에 없음: {''.join(miss[:40])} — subset.py 다시 돌리기")
             return 1
     print(f"OK: 게임 글자 {len(game_chars())}개 전부 assets/fonts에 있음")
     return 0

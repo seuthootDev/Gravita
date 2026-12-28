@@ -7,6 +7,7 @@ extends RefCounted
 
 const OFL_NOTO := "res://assets/fonts/OFL.txt"
 const OFL_CJK := "res://assets/fonts/OFL-CJK.txt"
+const OFL_HAND := "res://assets/fonts/OFL-Hand.txt"  # 크레딧 손글씨 다섯(앞 다섯 줄 = 저작권)
 const TALLBEARD := "res://assets/audio/music/Tallbeard_LICENSE.txt"
 
 const GAME := """Made by seuthootDev
@@ -56,7 +57,8 @@ static func _fonts() -> String:
 	var a_head := a.get_slice("\n", 0)
 	var b_head := b.get_slice("\n", 0)
 	var body := a.substr(a_head.length()).strip_edges()
-	return "Noto Sans, Noto Sans Mono: %s\nNoto Sans KR, JP, SC, TC: %s\n\n%s" % [a_head, b_head, body]
+	var hand := _read(OFL_HAND).get_slice("\n\n", 0)
+	return "Noto Sans, Noto Sans Mono: %s\nNoto Sans KR, JP, SC, TC: %s\n\nGravita Hand (modified subsets of Nanum Pen Script, Caveat, Yomogi, Long Cang, LXGW WenKai TC):\n%s\n\n%s" % [a_head, b_head, hand, body]
 
 
 static func _third_party() -> String:

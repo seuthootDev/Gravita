@@ -68,3 +68,8 @@
 - **TCc 만든 것(2026-12-28):** `scenes/ui/LicenseText.gd`(글 한 곳) · `scenes/ui/Licenses.tscn/.gd`(메뉴 화면) · `GameState.LICENSES_SCENE`·`goto_licenses` · 홈 메뉴 "크레딧 · 라이선스" 줄 · `Credits.CARD_STYLE`/`card_style`·`_make_license`·`_card_lift`(카드 (나), `LICENSE_SPEED` 2px/f) · `strings.csv` `UI_LICENSES_TITLE`·`CREDITS_FONTS` 13언어 · 글꼴 서브셋 다시 · export include_filter에 `Tallbeard_LICENSE.txt` · FlowRunner "menu -> licenses"·"licenses -> menu".
 - **확인(TCc):** 실행 중 읽는 라이선스 글 94,823자 글리프 빠짐 0 · 게임 로그 경고·에러 0 · checks PASS · FlowRunner 창 모드 `DONE ok=true`(150 WIN → 크레딧 → 메뉴 → 라이선스 → 메뉴). 편집기 로그의 `LicenseText not declared`는 새 class_name 스캔 전 한 번뿐(스캔 뒤 실행 정상).
 - **남은 것(사람):** 카드 판 고르기(기본 (가)) · 크레딧 곡 · 지구 그림(ASSETS 대기). 개발 PC 진행도에 `credits_seen`이 켜져 있음. 개발 PC 진행도에 `credits_seen`이 켜짐(첫 실행 시험 때) — Esc 안내가 바로 보임, 문제 없음.
+
+## 사람 수정 (2026-12-28, 위 설계·수치보다 이 절이 새것)
+- **글:** 아래→위 스크롤 대신 **한 문장씩** 나왔다 사라짐(`Credits.POEM` 13묶음, 한 문장 안의 줄은 40f 간격으로 떠오름, `SENTENCE_F` 553 + 줄마다 `SENTENCE_LINE_F` 119).
+- **기믹:** 0.35배 → **게임 속 우주선과의 실제 비율(1.0)**, 가운데 길을 비우고 위아래로(`CreditParade.CLEAR`), 우주선 약 1.76 px/f(첫 안 3.0은 너무 빨리 지나가서 사람이 늦춤, `CreditParade.PACE` 1.7 = 비행·문장 함께). 카드 18초, 전체 약 3분 30초. 카드 동안만 어둡게.
+- **글꼴:** 목업 여섯 중 사람이 **나눔손글씨 펜** 고름. 한글·기본 영문만 있어 언어마다 짝: 라틴·키릴 Caveat · 일본어 Yomogi · 간체 Long Cang · 번체 LXGW WenKai TC. `UiKit.hand_label`(언어별 크기 배수·외곽선), 서브셋 `assets/fonts/hand_*.ttf`. **메뉴·HUD 글은 Noto Sans 그대로**(작은 글자 가독성). **타이틀 GRAVITA = 나눔손글씨 펜 모양 하나**(사람 결정, `UiKit.wordmark`: 모든 언어의 시작 메뉴·크레딧 카드).

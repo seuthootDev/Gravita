@@ -1,24 +1,31 @@
 extends Node2D
 
-## TC 엔딩 크레딧(docs/tasks/TC-credits.md, PLAN TC 절): 150 Goal 흰 번짐 → (흰 화면이 걷히며 줌인) → 시 스크롤 →
+## TC 엔딩 크레딧(docs/tasks/TC-credits.md, PLAN TC 절): 150 Goal 흰 번짐 → (흰 화면이 걷히며 줌인) → 시(한 문장씩 제자리에서) →
 ## 크레딧 카드 (가) → 카메라가 물러나며 지구 → "And now, / home." → 우주선이 지구로 → 흰 빛 → 메뉴.
 ## 모든 움직임은 자체 프레임 시계 _f(_physics_process, 빨리 감기면 한 물리 프레임에 FAST_STEP) — 실제 시간을 쓰지 않는다.
-## 회상 비행(TCb) = world 안 우주선 뒤 _parade(CreditParade.gd, 기믹 표·지나가는 프레임 기준점은 거기). 장 글이 가운데를 지나는 프레임 = chapter_center_frame.
+## 회상 비행(TCb) = world 안 우주선 뒤 _parade(CreditParade.gd, 기믹 표·지나가는 프레임 기준점은 거기). 문장이 나타나는 프레임 = sentence_start.
 
 const SHIP_TEX := preload("res://assets/svg/ship/ship.svg")
 const FLAME_TEX := preload("res://assets/svg/ship/flame.svg")
 const EARTH_TEX := preload("res://assets/svg/planets/earth.svg")
 
-## 시 줄 키(초안 영어판 원문 = en). "" = 연 사이 빈 줄, "|" = 장 사이(빈 줄 둘). 장 제목은 화면에 안 낸다(사람 결정 2026-12-14).
-const POEM: Array[String] = [
-	"CREDITS_LINE_01", "", "CREDITS_LINE_02", "CREDITS_LINE_03", "", "CREDITS_LINE_04", "CREDITS_LINE_05", "CREDITS_LINE_06", "|",
-	"CREDITS_LINE_07", "CREDITS_LINE_08", "", "CREDITS_LINE_09", "CREDITS_LINE_10", "",
-	"CREDITS_LINE_11", "CREDITS_LINE_12", "CREDITS_LINE_13", "CREDITS_LINE_14", "|",
-	"CREDITS_LINE_15", "CREDITS_LINE_16", "", "CREDITS_LINE_17", "CREDITS_LINE_18", "CREDITS_LINE_19", "CREDITS_LINE_20", "|",
-	"CREDITS_LINE_21", "CREDITS_LINE_22", "", "CREDITS_LINE_23", "CREDITS_LINE_24", "CREDITS_LINE_25", "|",
-	"CREDITS_LINE_26", "CREDITS_LINE_27", "", "CREDITS_LINE_28", "CREDITS_LINE_29",
+## 시 줄 키(초안 영어판 원문 = en). 한 묶음 = 한 문장(사람 2026-12-28: 스크롤 대신 한 문장씩 나타났다 사라짐).
+## 장 제목은 화면에 안 낸다(사람 결정 2026-12-14). 장 = 문장 0·3·6·9·11에서 시작.
+const POEM: Array[Array] = [
+	["CREDITS_LINE_01"],
+	["CREDITS_LINE_02", "CREDITS_LINE_03"],
+	["CREDITS_LINE_04", "CREDITS_LINE_05", "CREDITS_LINE_06"],
+	["CREDITS_LINE_07", "CREDITS_LINE_08"],
+	["CREDITS_LINE_09", "CREDITS_LINE_10"],
+	["CREDITS_LINE_11", "CREDITS_LINE_12", "CREDITS_LINE_13", "CREDITS_LINE_14"],
+	["CREDITS_LINE_15", "CREDITS_LINE_16"],
+	["CREDITS_LINE_17", "CREDITS_LINE_18", "CREDITS_LINE_19"],
+	["CREDITS_LINE_20"],
+	["CREDITS_LINE_21", "CREDITS_LINE_22"],
+	["CREDITS_LINE_23", "CREDITS_LINE_24", "CREDITS_LINE_25"],
+	["CREDITS_LINE_26", "CREDITS_LINE_27"],
+	["CREDITS_LINE_28", "CREDITS_LINE_29"],
 ]
-const CHAPTER_FIRST: Array[String] = ["CREDITS_LINE_01", "CREDITS_LINE_07", "CREDITS_LINE_15", "CREDITS_LINE_21", "CREDITS_LINE_26"]
 
 const FAST_STEP := 4           # Space/Enter 누르는 동안 한 물리 프레임에 4프레임
 const WHITE_IN_F := 72         # 시작 흰 화면이 걷히는 길이
@@ -27,13 +34,16 @@ const ZOOM_START := 1.0
 const ZOOM_FLY := 2.4          # 회상 비행 중 배율
 const ZOOM_END := 1.3          # 지구 장면 배율
 const SHIP_SCREEN_X := 0.26    # 우주선 화면 x(가운데보다 뒤쪽 — 앞이 트이게, 글 열과 안 겹치게)
-const POEM_CENTER_X := 0.62    # 시 열 가운데(우주선 앞쪽 — 글이 우주선 위를 지나지 않게)
-const SHIP_SPEED := 1.5        # 세계 px/프레임(+X)
-const SCROLL_START_F := 150
-const SCROLL_FRAMES := 6300    # 시가 화면 아래에서 들어와 위로 다 빠지는 길이(105초)
-const LINE_SIZE := 24
+const POEM_CENTER_X := 0.66    # 글 가운데(우주선 앞쪽, 기믹이 비켜 가는 가운데 길 위)
+const SHIP_SPEED := 3.0 / CreditParade.PACE  # 세계 px/프레임(+X). PACE = 천천히 배수(사람 2026-12-28), 아래 문장 시간도 같은 배수
+const POEM_START_F := 255
+const SENTENCE_F := 553        # 문장 하나가 머무는 기본 길이
+const SENTENCE_LINE_F := 119    # + 줄마다
+const LINE_STAGGER_F := 75     # 문장 안 줄이 차례로 나타나는 간격
+const LINE_FADE_F := 80
+const LINE_SIZE := 28
 const CARD_FADE_F := 60
-const CARD_HOLD_F := 720       # 카드 12초(PLAN 기본)
+const CARD_HOLD_F := 1080      # 카드 18초(PLAN 12초 → 느린 비행에 맞춤: 마지막 붕괴 블랙홀이 카드 동안 지나감)
 const END_ZOOM_F := 180        # 카드 끝 → 물러나는 줌
 const CARD_OUT_AT := 90        # 물러나기 시작 + 이 프레임에 카드 페이드 아웃 시작
 const HOME_AT := 180           # 물러나기 시작 + 이 프레임에 "And now, home."
@@ -46,7 +56,8 @@ const CARD_STYLE := "a"
 const LICENSE_SPEED := 2.0     # 카드 (나) 스크롤 화면 px/프레임
 const LICENSE_SIZE := 15
 const LICENSE_GAP := 60.0      # 카드 아래 → 라이선스 열 첫 줄
-const PARADE_TINT := Color(0.72, 0.72, 0.8, 1.0)  # 회상 기믹은 살짝 어둡게(글·우주선이 앞)
+const PARADE_TINT := Color(0.86, 0.86, 0.92, 1.0)  # 회상 기믹은 살짝 어둡게(글·우주선이 앞)
+const PARADE_TINT_CARD := Color(0.42, 0.42, 0.5, 1.0)  # 카드 동안은 더 어둡게(카드 글이 기믹 위에 놓임)
 
 var ship_texture: Texture2D = SHIP_TEX  # TS(우주선 스킨)가 여기에 고른 스킨을 넣는다
 var speed_mult := 1                     # 테스트(FlowRunner)가 크게 줘서 빨리 감음
@@ -70,7 +81,7 @@ var _earth: Sprite2D
 var _cam: Camera2D
 var _stars: Node2D
 var _text_layer: CanvasLayer
-var _poem: VBoxContainer
+var _poem: Array[VBoxContainer] = []  # 문장마다 하나
 var _card: VBoxContainer
 var _home: VBoxContainer
 var _lic: VBoxContainer       # 카드 (나)의 라이선스 열(card_style "b"일 때만)
@@ -124,17 +135,17 @@ func _ready() -> void:
 	_text_layer = CanvasLayer.new()
 	_text_layer.layer = 10
 	add_child(_text_layer)
-	_poem = VBoxContainer.new()
-	_poem.add_theme_constant_override("separation", 6)
-	_text_layer.add_child(_poem)
-	for key in POEM:
-		var l := UiKit.label("" if key == "" or key == "|" else tr(key), LINE_SIZE, UiKit.C_TEXT, true)
-		l.name = key if key.begins_with("CREDITS_") else "Gap"
-		if key == "|":
-			l.custom_minimum_size.y = LINE_SIZE * 3
-		l.add_theme_color_override("font_outline_color", Color(UiKit.C_BG, 0.85))
-		l.add_theme_constant_override("outline_size", 6)
-		_poem.add_child(l)
+	for lines in POEM:
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 6)
+		for key in lines:
+			var l := UiKit.hand_label(tr(key), LINE_SIZE, UiKit.C_TEXT, true)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.add_theme_color_override("font_outline_color", Color(UiKit.C_BG, 0.9))
+			l.add_theme_constant_override("outline_size", 10)
+			box.add_child(l)
+		_text_layer.add_child(box)
+		_poem.append(box)
 	_card = _make_card()
 	_text_layer.add_child(_card)
 	if card_style == "b":
@@ -143,8 +154,7 @@ func _ready() -> void:
 	_home = VBoxContainer.new()
 	_home.add_theme_constant_override("separation", 4)
 	for key in ["CREDITS_HOME_01", "CREDITS_HOME_02"]:
-		_home.add_child(UiKit.title_label(tr(key), 40))
-		(_home.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_home.add_child(UiKit.hand_label(tr(key), 42, UiKit.C_TEXT, true))
 	_home.modulate.a = 0.0
 	_text_layer.add_child(_home)
 	_hint = UiKit.label(_hint_text(), 13, UiKit.C_DIM)
@@ -165,10 +175,9 @@ func _ready() -> void:
 func _make_card() -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
-	var t := UiKit.title_label("G R A V I T A", 64)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var t := UiKit.wordmark(64, true)
 	v.add_child(t)
-	v.add_child(UiKit.label("Made by seuthootDev", 20, UiKit.C_MUTED, true))
+	v.add_child(UiKit.hand_label("Made by seuthootDev", 22, UiKit.C_MUTED, true))
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 26)
 	v.add_child(gap)
@@ -179,7 +188,7 @@ func _make_card() -> VBoxContainer:
 		"%s — Kenney · rubberduck" % tr("CREDITS_SOUND"),
 		"%s — Godot Engine" % tr("CREDITS_ENGINE"),
 	]:
-		v.add_child(UiKit.label(line, 18, UiKit.C_TEXT, true))
+		v.add_child(UiKit.hand_label(line, 20, UiKit.C_TEXT, true))
 	v.modulate.a = 0.0
 	return v
 
@@ -250,7 +259,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## 한 프레임의 상태 결정(시점 표시만 — 그리기는 _apply).
 func _tick() -> void:
-	if _card_f < 0 and _poem_bottom() < 0.0:
+	if _card_f < 0 and _f >= sentence_start(POEM.size()):
 		_card_f = _f
 	if _card_f >= 0 and _end_f < 0 and _card_hold_done():
 		_end_f = _f
@@ -291,19 +300,12 @@ func _zoom() -> float:
 	return lerpf(ZOOM_START, ZOOM_FLY, _ease(float(_f) / ZOOM_IN_F))
 
 
-func _poem_y() -> float:
-	return _view().y - float(maxi(_f - SCROLL_START_F, 0)) * (_view().y + _poem.size.y) / SCROLL_FRAMES
-
-
-func _poem_bottom() -> float:
-	return _poem_y() + _poem.size.y
-
-
-## 장 i(0~4) 첫 줄이 화면 가운데를 지나는 프레임(TCb가 기믹 구간을 맞출 때 씀).
-func chapter_center_frame(i: int) -> int:
-	var l := _poem.get_node(CHAPTER_FIRST[i]) as Control
-	var travel := _view().y * 0.5 + l.position.y  # 시작 y(화면 아래) → 줄이 가운데
-	return SCROLL_START_F + roundi(travel * SCROLL_FRAMES / (_view().y + _poem.size.y))
+## 문장 i가 나타나기 시작하는 프레임(i = POEM.size()면 시가 다 끝난 프레임).
+static func sentence_start(i: int) -> int:
+	var f := POEM_START_F
+	for k in i:
+		f += SENTENCE_F + SENTENCE_LINE_F * POEM[k].size()
+	return f
 
 
 func _apply() -> void:
@@ -333,20 +335,33 @@ func _apply() -> void:
 	(_stars as CreditStars).cam_x = cam_x * z
 	_stars.queue_redraw()
 
-	_poem.size.x = minf(w.x * 0.6, 720.0)
-	_poem.position = Vector2(w.x * POEM_CENTER_X - _poem.size.x * 0.5, _poem_y())
+	var poem_w := minf(w.x * 0.62, 760.0)
+	var poem_x := w.x * POEM_CENTER_X - poem_w * 0.5
+	for i in _poem.size():
+		var box := _poem[i]
+		var a := sentence_start(i)
+		var b := sentence_start(i + 1)
+		box.visible = _f >= a and _f < b
+		if not box.visible:
+			continue
+		box.size = Vector2(poem_w, 0.0)
+		box.position = Vector2(poem_x, (w.y - box.size.y) * 0.5)
+		box.modulate.a = _ease(float(b - _f) / LINE_FADE_F)
+		for k in box.get_child_count():
+			(box.get_child(k) as Label).modulate.a = _ease(float(_f - a - LINE_STAGGER_F * k) / LINE_FADE_F)
 	var ca := 0.0
 	if _card_f >= 0:
 		ca = clampf(float(_f - _card_f) / CARD_FADE_F, 0.0, 1.0)
 		if _end_f >= 0:
 			ca = minf(ca, 1.0 - clampf(float(_f - _end_f - CARD_OUT_AT) / CARD_FADE_F, 0.0, 1.0))
 	_card.modulate.a = ca
+	_parade.modulate = PARADE_TINT.lerp(PARADE_TINT_CARD, ca)
 	_card.size.x = w.x
 	_card.position = Vector2(0.0, (w.y - _card.size.y) * 0.5 - _card_lift())
 	if _lic != null:
 		_lic.modulate.a = ca
-		_lic.size.x = _poem.size.x  # 시 열과 같은 자리(우주선 앞) — 가운데 넓은 열은 우주선 위를 지나감(TCc 리뷰)
-		_lic.position = Vector2(_poem.position.x, _card.position.y + _card.size.y + LICENSE_GAP)
+		_lic.size.x = poem_w  # 시 열과 같은 자리(우주선 앞) — 가운데 넓은 열은 우주선 위를 지나감(TCc 리뷰)
+		_lic.position = Vector2(poem_x, _card.position.y + _card.size.y + LICENSE_GAP)
 	_home.modulate.a = 0.0 if _end_f < 0 else clampf(float(_f - _end_f - HOME_AT) / 90.0, 0.0, 1.0)
 	_home.size.x = w.x
 	_home.position = Vector2(0.0, w.y * 0.16)
