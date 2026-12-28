@@ -23,6 +23,7 @@ var _shield: Node2D = null
 var _lock: Node2D = null
 var _ice: Node2D = null
 const SHIELD_PASS_Z := 4
+var shield_color := Color("#A9B3FF")  # 외계 친구가 막으면 StageBase가 그 색으로 바꾼다
 var _booster_base_scale := Vector2.ONE
 ## 은하수 길(T64): 탄 레일(MilkyWay, 없으면 null), 길 위 거리(px)·속력(px/초).
 var riding: Node2D = null
@@ -219,6 +220,7 @@ func show_shield(state: int, frame: int, break_frame: int) -> void:
 		_shield.z_index = 1
 		add_child(_shield)
 	_shield.visible = state != 0 and not cloaked
+	_shield.color = shield_color
 	_shield.set_state(state, frame, break_frame)
 	# 깨진 보호막으로 몸체를 통과하는 동안은 우주선을 천체 위에 그린다(행성 그림에 가려 "사라진" 것처럼 보이지 않게).
 	z_index = SHIELD_PASS_Z if state == 2 else 0
@@ -266,9 +268,13 @@ func set_lens_offset(world_off: Vector2, turn := 0.0) -> void:
 ## 첫 상과 다른 점은 없다(진짜 표시 없음). 덮개 그림은 get_parent().rotation을 보므로 복사본도 우주선 바로 아래 자식이다.
 ## set_lens_offset 다음에 부른다. 판정·물리와 무관.
 var _ghosts := {}
+var ghost_on := false  # 둘째 상이 보이는가 + 첫 상에서 떨어진 거리(월드) — Pet.gd가 본다
+var ghost_shift := Vector2.ZERO
 
 
 func set_ghost(on: bool, world_off: Vector2, _turn := 0.0) -> void:
+	ghost_on = on
+	ghost_shift = world_off - lens_offset
 	if not on:
 		for g in _ghosts.values():
 			g.visible = false
@@ -287,7 +293,6 @@ func set_ghost(on: bool, world_off: Vector2, _turn := 0.0) -> void:
 				g.set(p.name, src.get(p.name))
 		g.visible = src.visible
 		g.modulate = src.modulate
-		g.self_modulate = src.self_modulate
 		g.scale = src.scale
 		g.position = src.position + d
 		g.rotation = src.rotation

@@ -21,13 +21,13 @@ float body(vec2 p) {
 void fragment() {
 	vec2 p = (UV - 0.5) * BOX;
 	float a = 0.0;
-	for (int i = 0; i < 12; i++) {
-		float t = float(i) * 0.5236;
+	for (int i = 0; i < 24; i++) {
+		float t = float(i) * 0.2618;
 		vec2 d = vec2(cos(t), sin(t));
 		float wob = 1.0 + 0.22 * sin(TIME * 3.1 + t * 3.0 + p.x * 0.16);
 		a += body(p - d * 2.2 * wob) * 0.5 + body(p - d * 4.6 * wob) * 0.32 + body(p - d * 7.4 * wob) * 0.18;
 	}
-	a = a / 12.0;
+	a = a / 24.0;
 	float out_side = 1.0 - body(p);
 	float breath = 0.78 + 0.22 * sin(TIME * 3.7);
 	COLOR = vec4(gold.rgb * a * out_side * breath * 1.25 * strength, 1.0);

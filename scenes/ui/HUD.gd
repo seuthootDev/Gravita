@@ -109,6 +109,8 @@ func _process(delta: float) -> void:
 		var r: float = _stage.fuel_ratio()
 		_fuel_bar.value = r
 		var fc := C_DANGER if r < 0.25 else C_ACCENT
+		if _stage.pet_fueled and r <= _stage.PET_FUEL + 0.001:
+			fc = GameState.Skins.find("pet", _stage.pet_id).color  # 외계 친구가 채워 준 연료
 		_fuel_bar.color = fc
 		_set_num(_fuel_num, tr("UI_SECONDS") % _stage.ship.fuel_remaining, C_DANGER if r < 0.25 else C_HULL)
 		_set_num(_speed_num, (tr("UI_SPEED") % roundi(_stage.ship.velocity.length())) if _stage.launched else "", C_HULL)

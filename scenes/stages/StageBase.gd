@@ -169,6 +169,17 @@ var steam_frames := 0
 var shield_state := Shield.NONE
 var shield_break_frame := -1
 var _shield_last_in := -1
+## 외계 친구(core/Skins.gd "pet", 구조 12마리 보상): 한 판(테서랙트는 전체)에 성공 한 번, 종류마다 한 번만 굴린다.
+## 씨앗 = 스테이지 + 시도 횟수(같은 판 = 같은 결과). 리플레이 입력·리플레이 모드에는 없다.
+const PET_CHANCE := {"fuel": 0.35, "shield": 0.25}
+const PET_FUEL := 0.15
+const PET_BLOCKS := ["LASER", "STORM", "SGR", "COMET", "HAZARD", "MOON_COLLISION"]
+var pet_id := ""
+var pet: Node2D = null
+var pet_fueled := false
+var _pet_done := false
+var _pet_rolled := {}
+var _pet_shield := false  # 지금 깨진 보호막이 친구 것인가(PET_BLOCKS만 막음)
 var _shield_areas: Array[Area2D] = []
 ## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
 var _stay_frames := 0
@@ -244,6 +255,8 @@ func _ready() -> void:
 			_guns.append(t)
 	_rebuild_item_mult()
 	_apply_ship_items()
+	if input.mode != ThrustInput.Mode.REPLAY:
+		set_pet(GameState.skin("pet"))
 	_heat_on = has_heat_planet()
 	_lenses = get_tree().get_nodes_in_group(LENS_GROUP)
 	SteamVeil.attach_all(self)
@@ -688,6 +701,10 @@ func _physics_process(_delta: float) -> void:
 			a += _frb_accel(_frb_prev, ship.global_position)
 			ship.add_external_accel(a)
 			ship.sim_step(DT, thrust, frame)
+		if not frozen and ship.fuel_remaining <= 0.0 and ship.fuel_max > 0.0 and pet_roll("fuel"):
+			ship.fuel_remaining = ship.fuel_max * PET_FUEL
+			pet_fueled = true
+			Audio.sfx("refuel")
 		_update_shield()
 		if frozen:
 			_apply_hazards()
@@ -1180,7 +1197,37 @@ func _apply_ship_items() -> void:
 		base = tess_fuel_seconds_b  # T157 이중 MAIN2 = 탱크 2
 	ship.set_fuel(base * (FUEL_BOOST if has_ship_item("fuel_boost") else 1.0))
 	shield_state = Shield.READY if has_ship_item("shield") else Shield.NONE
+	_pet_shield = false
+	pet_fueled = false
+	ship.shield_color = Color("#A9B3FF")
 	ship.show_shield(shield_state, frame, shield_break_frame)
+
+
+## 외계 친구를 데려온다("" = 없음). _ready가 고른 친구로 부른다.
+func set_pet(id: String) -> void:
+	pet_id = id
+	if pet != null:
+		pet.queue_free()
+		pet = null
+	if id == "":
+		return
+	pet = Node2D.new()
+	pet.set_script(preload("res://scenes/objects/ship/Pet.gd"))
+	add_child(pet)
+	pet.setup(id, ship)
+
+
+## 외계 친구가 돕는가. kind = PET_CHANCE 키. 부를 때 한 번 굴리고, 성공하면 이 판에서는 다시 돕지 않는다.
+func pet_roll(kind: String) -> bool:
+	if pet_id == "" or _pet_done or _pet_rolled.has(kind):
+		return false
+	_pet_rolled[kind] = true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s/%d/%s" % [stage_id, int(GameState.get_stat(stage_id, "attempts")), kind])
+	_pet_done = rng.randf() < float(PET_CHANCE[kind])
+	if _pet_done and pet != null:
+		pet.cheer()
+	return _pet_done
 
 
 ## 보호막이 막는 위험물인가: 행성 몸체(PlanetGravity: 중력원 Area2D, death_reason 없음) 또는 막는 사유의 ObstacleHazard.
@@ -1231,7 +1278,18 @@ func _shield_absorbs(reason: String) -> bool:
 		_shield_last_in = frame
 		ship.show_shield(shield_state, frame, shield_break_frame)
 		return true
-	return shield_state == Shield.BROKEN and frame - _shield_last_in <= SHIELD_GRACE
+	if shield_state == Shield.BROKEN and frame - _shield_last_in <= SHIELD_GRACE and (not _pet_shield or PET_BLOCKS.has(reason)):
+		return true
+	# 아이템 보호막이 없거나 다 쓴 뒤: 외계 친구.
+	if not PET_BLOCKS.has(reason) or not pet_roll("shield"):
+		return false
+	shield_state = Shield.BROKEN
+	shield_break_frame = frame
+	_shield_last_in = frame
+	_pet_shield = true
+	ship.shield_color = GameState.Skins.find("pet", pet_id).color
+	ship.show_shield(shield_state, frame, shield_break_frame)
+	return true
 
 
 ## 연료가 탄 프레임이면 구간을 열거나 늘인다.

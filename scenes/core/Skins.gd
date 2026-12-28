@@ -43,7 +43,16 @@ const LIST := {
 const AURA_FLAME := "flame_gold.svg"
 ## 성좌의 빛 세기(약함 0.6 · 보통 1.0 · 강함 1.5, 기본 = 보통). 몸체 금빛 물들이기도 이 값을 따른다.
 const AURA_STRENGTH := 1.0
-const AURA_GOLD := Color(1.0, 0.86, 0.52)
+const GILD := "shader_type canvas_item;
+uniform float amount = 0.75;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float l = dot(c.rgb, vec3(0.30, 0.55, 0.15));
+	vec3 gold = mix(vec3(0.30, 0.17, 0.04), vec3(1.0, 0.80, 0.36), smoothstep(0.02, 0.62, l));
+	gold = mix(gold, vec3(1.0, 0.97, 0.86), smoothstep(0.62, 1.0, l));
+	COLOR = vec4(mix(c.rgb, gold, amount), c.a);
+}"
+static var _gild: Shader
 
 
 static func find(part: String, id: String) -> Dictionary:
@@ -57,8 +66,27 @@ static func texture(file: String, big := false) -> Texture2D:
 	return load(DIR + ("big/" if big else "") + file)
 
 
+## 펫 그림: 큰 도감 그림을 작게 쓰므로 밉맵을 붙인다(없으면 거칠게 보인다). 쓰는 스프라이트는 PET_FILTER로.
+const PET_FILTER := CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+static var _pets := {}
+
+
 static func pet_texture(id: String) -> Texture2D:
-	return load(Rescues.DIR + id + ".svg")
+	if not _pets.has(id):
+		var img: Image = (load(Rescues.DIR + id + ".svg") as Texture2D).get_image()
+		img.generate_mipmaps()
+		_pets[id] = ImageTexture.create_from_image(img)
+	return _pets[id]
+
+
+static func _gild_material(strength: float) -> ShaderMaterial:
+	if _gild == null:
+		_gild = Shader.new()
+		_gild.code = GILD
+	var m := ShaderMaterial.new()
+	m.shader = _gild
+	m.set_shader_parameter("amount", minf(0.78 * strength, 1.0))
+	return m
 
 
 ## 고른 몸체·불꽃·성좌의 빛을 선체·불꽃 스프라이트에 입힌다. sel = {hull, flame, aura}. 게임·크레딧·미리보기가 같이 쓴다.
@@ -67,7 +95,8 @@ static func dress(hull: Sprite2D, flame: Sprite2D, sel: Dictionary, big := false
 	var on: bool = sel.get("aura", "") != ""
 	hull.texture = texture(find("hull", sel.get("hull", "")).file, big)
 	flame.texture = texture(AURA_FLAME if on else find("flame", sel.get("flame", "")).file, big)
-	hull.self_modulate = Color.WHITE.lerp(AURA_GOLD, minf(0.75 * strength, 1.0)) if on else Color.WHITE
+	hull.material = _gild_material(strength) if on else null
+	flame.material = null
 	var aura := hull.get_node_or_null("ShipAura")
 	if aura != null:
 		hull.remove_child(aura)

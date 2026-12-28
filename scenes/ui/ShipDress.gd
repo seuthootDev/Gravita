@@ -19,6 +19,7 @@ var _ship: Node2D
 var _hull: Sprite2D
 var _flame: Sprite2D
 var _pet: Sprite2D
+var _help: Label
 var _t := 0.0
 
 
@@ -40,6 +41,7 @@ func _ready() -> void:
 	_ship.add_child(_hull)
 	_pet = Sprite2D.new()
 	_pet.position = Vector2(-150, -84)
+	_pet.texture_filter = Skins.PET_FILTER
 	_ship.add_child(_pet)
 
 	var top := view.y - 40.0 - ROW_H * Skins.PARTS.size()
@@ -59,6 +61,10 @@ func _ready() -> void:
 	add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 6)
 	hint.position.x = 28
+	_help = UiKit.label(tr("UI_PET_HELP"), 13, UiKit.C_PEACH, true)
+	add_child(_help)
+	_help.position = Vector2(0, top - 34)
+	_help.size.x = view.x
 	_refresh()
 	_rows[0].grab_focus()
 
@@ -78,7 +84,10 @@ func _make_row(k: int, part: String) -> Button:
 	var on := HandBox.make(Color(UiKit.C_SEL, 0.10), Color(UiKit.C_SEL, 0.8), 2.0)
 	for s in ["hover", "pressed", "focus", "hover_pressed"]:
 		b.add_theme_stylebox_override(s, on)
-	b.focus_entered.connect(func() -> void: _part = k)
+	b.focus_entered.connect(func() -> void:
+		_part = k
+		if _help:
+			_help.visible = part == "pet")
 	b.mouse_entered.connect(b.grab_focus)
 	var cap := UiKit.label(tr(Skins.PART_NAMES[part]), 15, UiKit.C_MUTED)
 	cap.position = Vector2(18, 0)
@@ -147,8 +156,13 @@ func _refresh() -> void:
 	if locked.aura:
 		sel.aura = ""  # 잠긴 성좌의 빛은 미리 보여 주지 않는다
 	Skins.dress(_hull, _flame, sel, true)
-	_hull.material = RescueBook.shade_material() if locked.hull else null
-	_flame.material = RescueBook.shade_material() if locked.flame and sel.aura == "" else null
+	if locked.hull:
+		_hull.material = RescueBook.shade_material()
+	if locked.flame and sel.aura == "":
+		_flame.material = RescueBook.shade_material()
+	if sel.aura != "":  # 성좌의 빛을 켜면 불꽃은 금빛 — 고른 불꽃은 쉬는 중
+		_values.flame.add_theme_color_override("font_color", UiKit.C_DIM)
+	_help.visible = _part == Skins.PARTS.find("pet")
 	_pet.visible = sel.pet != ""
 	if _pet.visible:
 		_pet.texture = Skins.pet_texture(sel.pet)

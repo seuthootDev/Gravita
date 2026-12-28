@@ -12,7 +12,7 @@ func _ready() -> void:
 	GameState.dev_unlock_all = false
 	await get_tree().process_frame
 	var only := OS.get_cmdline_user_args()
-	for part in ["rescue", "zodiac", "zodiac2", "zodiac3", "sign_rules", "sign_card", "skins", "screens"]:
+	for part in ["rescue", "zodiac", "zodiac2", "zodiac3", "sign_rules", "sign_card", "skins", "screens", "pet"]:
 		if only.is_empty() or part in only:
 			GameState.replay_mode = false
 			GameState.reset_progress()
@@ -214,6 +214,129 @@ func _t_screens() -> void:
 	d._reset()
 	_check("dress: reset", GameState.skin("hull") == "" and d._at.hull == 0)
 	d.free()
+
+
+# --- 펫 ----------------------------------------------------------------------
+
+func _pet_stage(n: int, id := "jelly") -> Node:
+	GameState._cfg.set_value(GameState.sec("stage" + str(n)), "attempts", 0)
+	var s: Node = load(GameState.STAGES[n - 1].path).instantiate()
+	s.input = ThrustInput.replay(PackedInt32Array(), 1 << 28)
+	add_child(s)
+	s.set_pet(id)
+	return s
+
+
+func _pet_reset(s: Node, attempt: int) -> void:
+	GameState._cfg.set_value(GameState.sec(s.stage_id), "attempts", attempt)
+	s._pet_done = false
+	s._pet_rolled = {}
+	s._pet_shield = false
+	s.shield_state = 0
+	s.finished = false
+	s.launched = true
+
+
+## kind가 성공(want)하는 첫 시도 번호.
+func _attempt(s: Node, kind: String, want: bool, other := "", other_want := false) -> int:
+	for a in 2000:
+		_pet_reset(s, a)
+		if s.pet_roll(kind) == want:
+			if other == "":
+				return a
+			s._pet_done = false
+			if s.pet_roll(other) == other_want:
+				return a
+	return -1
+
+
+func _t_pet() -> void:
+	var s := _pet_stage(31)
+	for kind in ["fuel", "shield"]:
+		var hits := 0
+		var same := true
+		for a in 4000:
+			_pet_reset(s, a)
+			var r: bool = s.pet_roll(kind)
+			_pet_reset(s, a)
+			same = same and s.pet_roll(kind) == r
+			hits += 1 if r else 0
+		_check("%s chance is about %.2f (%.3f)" % [kind, s.PET_CHANCE[kind], hits / 4000.0], absf(hits / 4000.0 - s.PET_CHANCE[kind]) < 0.03)
+		_check("%s: same attempt, same result" % kind, same)
+	var both := 0
+	for a in 500:
+		_pet_reset(s, a)
+		both += 1 if s.pet_roll("fuel") and (s.pet_roll("shield") or s.pet_roll("fuel")) else 0
+	_check("one success a run in total", both == 0)
+	var ok_a := _attempt(s, "shield", true)
+	for reason in ["LASER", "STORM", "SGR", "COMET", "HAZARD", "MOON_COLLISION"]:
+		_pet_reset(s, ok_a)
+		s.game_over(reason)
+		_check("pet blocks %s" % reason, not s.finished and s.shield_state == s.Shield.BROKEN and s.ship.shield_color == s.pet.color)
+	s.game_over("PLANET_COLLISION")
+	_check("the pet's shield does not save from a planet", s.finished)
+	for reason in ["PLANET_COLLISION", "PULSAR_COLLISION", "CORONA", "JET", "DISK", "FLARE", "BLACK_HOLE", "COLLAPSE", "MAP_OUT", "HEAT"]:
+		_pet_reset(s, ok_a)
+		s.game_over(reason)
+		_check("pet does not block %s" % reason, s.finished and s._pet_rolled.is_empty())
+	var no_a := _attempt(s, "shield", false)
+	_pet_reset(s, no_a)
+	s.game_over("LASER")
+	_check("a failed roll fails the run", s.finished)
+	_pet_reset(s, ok_a)
+	s.shield_state = s.Shield.READY
+	s.game_over("LASER")
+	_check("item shield goes first", not s.finished and s._pet_rolled.is_empty() and s.shield_state == s.Shield.BROKEN)
+	_pet_reset(s, no_a)
+	s.set_pet("")
+	_check("no pet, no help", not s.pet_roll("fuel") and s.pet == null)
+	s.free()
+	# 실제 비행: 연료를 다 쓰면 15%가 한 번 찬다.
+	s = _pet_stage(1)
+	var fa := _attempt(s, "fuel", true)
+	s.free()
+	for want in [fa, -1]:
+		s = _pet_stage(1)
+		if want < 0:
+			want = _attempt(s, "fuel", false)
+		s.free()
+		GameState._cfg.set_value(GameState.sec("stage1"), "attempts", want - 1)  # 출발하며 하나 는다
+		s = load(GameState.STAGES[0].path).instantiate()
+		s.input = ThrustInput.replay(PackedInt32Array([0, 100000]), 0)
+		s.fuel_seconds = 0.2
+		add_child(s)
+		s.set_pet("jelly")
+		var peak := 0.0
+		var spent := 0.0
+		while not s.finished and s.frame < 200:
+			await get_tree().physics_frame
+			spent = maxf(spent, s.flight_burn.count(1) / 60.0)
+			if s.pet_fueled:
+				peak = maxf(peak, s.ship.fuel_ratio())
+		if want == fa:
+			_check("fuel gift is 15%% of the tank, once (peak %.3f, burned %.2f s)" % [peak, spent], s.pet_fueled and peak <= 0.1501 and peak > 0.05 and spent <= 0.2 * 1.15 + 0.04)
+		else:
+			_check("no gift when the roll fails", not s.pet_fueled and spent <= 0.22)
+		s.free()
+	# 리플레이에는 없다.
+	for k in 12:
+		GameState._cfg.set_value(GameState.sec(GameState.Rescues.LIST[k].stage), "rescued", true)
+	GameState.set_skin("pet", "jelly")
+	s = load(GameState.STAGES[0].path).instantiate()
+	add_child(s)
+	_check("a normal run has the chosen pet", s.pet_id == "jelly" and s.pet != null)
+	s.free()
+	s = load(GameState.STAGES[0].path).instantiate()
+	s.input = ThrustInput.replay(PackedInt32Array(), 0)
+	add_child(s)
+	_check("replayed input has no pet", s.pet == null)
+	s.free()
+	GameState.replay_mode = true
+	s = load(GameState.STAGES[0].path).instantiate()
+	add_child(s)
+	_check("replay mode has no pet", s.pet == null)
+	s.free()
+	GameState.replay_mode = false
 
 
 ## 한 판을 날리고 끝을 돌려준다: end = WIN / 실패 사유 / SIGN / TIME, events = 끝 시그널 수(1이어야 함).
