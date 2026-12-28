@@ -1,6 +1,6 @@
 extends Node2D
 
-## 흰 불꽃(별 150개): 하얗게 달아오른 심에서 뒤로 갈수록 붉게 타들어 가는, 혜성 꼬리처럼 길게 일렁이는 불꽃 + 불티. 보기만.
+## 흰 불꽃(별 150개): 하얗게 달아오른 심에서 뒤로 갈수록 파랗게 타들어 가는, 혜성 꼬리처럼 길게 일렁이는 불꽃 + 불티. 보기만.
 ## 불꽃 스프라이트의 자식이라 켜짐·깜빡임·크기를 그대로 따른다(원래 그림은 dress가 숨김). 단위 = 불꽃 그림 48×24, 뿌리 = 오른쪽 끝.
 
 const BOX := Vector2(120, 48)
@@ -8,6 +8,9 @@ const CENTER := Vector2(-34, 0)
 const SHADER := "shader_type canvas_item;
 render_mode blend_add, unshaded;
 const vec2 BOX = vec2(120.0, 48.0);
+uniform vec3 deep = vec3(0.02, 0.10, 0.62);
+uniform vec3 edge = vec3(0.10, 0.38, 1.0);
+uniform vec3 warm = vec3(0.52, 0.82, 1.0);
 varying vec4 tint;
 void vertex() {
 	tint = COLOR;
@@ -37,8 +40,8 @@ void fragment() {
 	float burn = d - (n - 0.32) * 1.35 * smoothstep(0.12, 1.0, u);
 	float body = smoothstep(0.0, 0.42, burn);
 	float heat = clamp(burn * 1.10 + 0.20 - u * 0.95, 0.0, 1.0);
-	vec3 c = mix(vec3(0.62, 0.05, 0.03), vec3(1.0, 0.24, 0.08), smoothstep(0.0, 0.28, heat));
-	c = mix(c, vec3(1.0, 0.70, 0.42), smoothstep(0.24, 0.50, heat));
+	vec3 c = mix(deep, edge, smoothstep(0.0, 0.28, heat));
+	c = mix(c, warm, smoothstep(0.24, 0.50, heat));
 	c = mix(c, vec3(1.0, 0.98, 0.96), smoothstep(0.42, 0.72, heat));
 	COLOR = vec4(c * body * (1.0 - smoothstep(0.80, 1.0, u)) * tint.rgb * tint.a, 1.0);
 }"
@@ -77,7 +80,7 @@ func setup(px: float) -> void:
 	e.scale_amount_min = 1.0
 	e.scale_amount_max = 2.0
 	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1.0, 0.72, 0.40, 1.0))
-	ramp.set_color(1, Color(0.85, 0.12, 0.05, 0.0))
+	ramp.set_color(0, Color(0.52, 0.82, 1.0, 1.0))
+	ramp.set_color(1, Color(0.10, 0.38, 1.0, 0.0))
 	e.color_ramp = ramp
 	add_child(e)

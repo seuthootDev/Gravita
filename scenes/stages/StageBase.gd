@@ -169,9 +169,8 @@ var steam_frames := 0
 var shield_state := Shield.NONE
 var shield_break_frame := -1
 var _shield_last_in := -1
-## 외계 친구(core/Skins.gd "pet", 구조 12마리 보상): 한 판(테서랙트는 전체)에 성공 한 번, 종류마다 한 번만 굴린다.
+## 외계 친구(core/Skins.gd "pet", 구조 6마리부터): 한 판(테서랙트는 전체)에 성공 한 번, 종류마다 한 번만 굴린다.
 ## 씨앗 = 스테이지 + 시도 횟수(같은 판 = 같은 결과). 리플레이 입력·리플레이 모드에는 없다.
-const PET_CHANCE := {"fuel": 0.35, "shield": 0.25}
 const PET_FUEL := 0.15
 const PET_BLOCKS := ["LASER", "STORM", "SGR", "COMET", "HAZARD", "MOON_COLLISION"]
 var pet_id := ""
@@ -1218,14 +1217,14 @@ func set_pet(id: String) -> void:
 	pet.setup(id, ship)
 
 
-## 외계 친구가 돕는가. kind = PET_CHANCE 키. 부를 때 한 번 굴리고, 성공하면 이 판에서는 다시 돕지 않는다.
+## 외계 친구가 돕는가. kind = Skins.PET_CHANCE 키. 부를 때 한 번 굴리고, 성공하면 이 판에서는 다시 돕지 않는다.
 func pet_roll(kind: String) -> bool:
 	if pet_id == "" or _pet_done or _pet_rolled.has(kind):
 		return false
 	_pet_rolled[kind] = true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s/%d/%s" % [stage_id, int(GameState.get_stat(stage_id, "attempts")), kind])
-	_pet_done = rng.randf() < float(PET_CHANCE[kind])
+	_pet_done = rng.randf() < GameState.Skins.pet_chance(pet_id, kind)
 	if _pet_done and pet != null:
 		pet.cheer()
 	return _pet_done

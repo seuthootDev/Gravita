@@ -179,10 +179,21 @@ func _t_skins() -> void:
 	_check("notice lists the aura", GameState.new_unlocks().size() == 1)
 	GameState.mark_unlocks_seen()
 	_check("notice comes once", GameState.new_unlocks().is_empty())
+	# 펫: 아무 6마리나 구하면 구한 친구가 열리고, 그 뒤로는 구할 때마다 하나씩(사람 2026-12-28). 일부러 순서를 섞는다.
+	var pets: Array = GameState.Skins.LIST.pet.slice(1)
+	var order := [11, 0, 1, 2, 3, 7, 4, 5, 6, 8, 9, 10]
 	for k in 12:
-		_check("pet closed with %d rescues" % k, not GameState.is_skin_open("pet", "jelly"))
-		GameState._cfg.set_value(GameState.sec(GameState.Rescues.LIST[k].stage), "rescued", true)
-	_check("pet open with 12 rescues, one notice", GameState.is_skin_open("pet", "jelly") and GameState.new_unlocks().size() == 1)
+		GameState._cfg.set_value(GameState.sec(GameState.Rescues.LIST[order[k]].stage), "rescued", true)
+		var right := true
+		for i in 12:
+			right = right and GameState.is_skin_open("pet", pets[i].id) == (k >= 5 and order.find(i) <= k)
+		_check("%d rescues: only the rescued friends are open, from six on" % (k + 1), right)
+		_check("%d rescues: %s" % [k + 1, "a notice" if k >= 5 else "no notice"], GameState.new_unlocks().size() == (1 if k >= 5 else 0))
+		if k == 4:
+			_check("need text before six", GameState.skin_need_text("pet", "longneck") == tr("UI_NEED_RESCUES"))
+		if k == 5:
+			_check("need text for a friend not rescued yet", GameState.skin_need_text("pet", "jelly") == tr("UI_NEED_FRIEND") and tr("UI_NEED_FRIEND") != "UI_NEED_FRIEND")
+		GameState.mark_unlocks_seen()
 	_stars(150)
 	for p in [["hull", "manta"], ["flame", "blue"], ["aura", "on"]]:
 		GameState.set_skin(p[0], p[1])
@@ -279,7 +290,18 @@ func _t_pet() -> void:
 	var back: Vector2 = s.pet._goal() - s.ship.global_position
 	s.ship.lens_turn = 0.0
 	_check("pet follows the drawn heading inside a lens ring", absf(angle_difference(back.angle(), (s.pet._goal() - s.ship.global_position).angle() + 0.9)) < 0.01)
+	# 확률: 앞 여섯은 같은 낮은 값, 뒤 여섯은 도감 순서대로 커진다.
+	var pets: Array = GameState.Skins.LIST.pet.slice(1)
 	for kind in ["fuel", "shield"]:
+		var row: Array = pets.map(func(e): return GameState.Skins.pet_chance(e.id, kind))
+		var rising := true
+		for i in range(1, 12):
+			rising = rising and (row[i] == row[0] if i < 6 else row[i] > row[i - 1])
+		_check("%s: first six share the low chance, then it rises %s" % [kind, row], rising)
+	for c in [["fuel", "jelly"], ["shield", "jelly"], ["fuel", "crystal"], ["shield", "longneck"], ["fuel", "longneck"]]:
+		var kind: String = c[0]
+		s.set_pet(c[1])
+		var want: float = GameState.Skins.pet_chance(c[1], kind)
 		var hits := 0
 		var same := true
 		for a in 4000:
@@ -288,14 +310,24 @@ func _t_pet() -> void:
 			_pet_reset(s, a)
 			same = same and s.pet_roll(kind) == r
 			hits += 1 if r else 0
-		_check("%s chance is about %.2f (%.3f)" % [kind, s.PET_CHANCE[kind], hits / 4000.0], absf(hits / 4000.0 - s.PET_CHANCE[kind]) < 0.03)
+		_check("%s %s chance is about %.2f (%.3f)" % [c[1], kind, want, hits / 4000.0], absf(hits / 4000.0 - want) < 0.025)
 		_check("%s: same attempt, same result" % kind, same)
+	s.set_pet("jelly")
 	var both := 0
 	for a in 500:
 		_pet_reset(s, a)
 		both += 1 if s.pet_roll("fuel") and (s.pet_roll("shield") or s.pet_roll("fuel")) else 0
 	_check("one success a run in total", both == 0)
 	var ok_a := _attempt(s, "shield", true)
+	# 빙결탄은 막지 않는다(얼어야 풀리는 스테이지가 있음, 사람 2026-12-28).
+	_pet_reset(s, ok_a)
+	var ice := Node2D.new()
+	ice.set_script(preload("res://scenes/tests/IceShot.gd"))
+	s.add_child(ice)
+	s._apply_shells(s.ship.global_position)
+	_check("a freeze shot still freezes with a pet", s.freeze_until == s.frame + 30 and s.freeze_hits == 1 and s.shield_state == 0 and s._pet_rolled.is_empty())
+	ice.free()
+	s.freeze_until = -1
 	for reason in ["LASER", "STORM", "SGR", "COMET", "HAZARD", "MOON_COLLISION"]:
 		_pet_reset(s, ok_a)
 		s.game_over(reason)
@@ -381,6 +413,16 @@ func _t_pet() -> void:
 	s = load(GameState.STAGES[0].path).instantiate()
 	add_child(s)
 	_check("a normal run has the chosen pet", s.pet_id == "jelly" and s.pet != null)
+	_check("no aura on the pet without the light", s.pet._art.get_node_or_null("ShipAura") == null)
+	s.free()
+	# 성좌의 빛은 펫도 감싼다. 펫 그림 색은 그대로.
+	for z in GameState.Zodiac.LIST:
+		GameState.record_sign(z.stage)
+	GameState.set_skin("aura", "on")
+	s = load(GameState.STAGES[0].path).instantiate()
+	add_child(s)
+	_check("the light wraps the pet too and keeps its colours", s.pet._art.get_node_or_null("ShipAura") != null
+		and s.pet._art.material == null and s.pet._art.self_modulate == Color.WHITE)
 	s.free()
 	s = load(GameState.STAGES[0].path).instantiate()
 	s.input = ThrustInput.replay(PackedInt32Array(), 0)

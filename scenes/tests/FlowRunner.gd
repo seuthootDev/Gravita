@@ -896,8 +896,10 @@ func _check(what: String, cond: bool) -> void:
 	_ok = _ok and cond
 
 
+## 물리 프레임(초당 60)으로 센다: 화면 프레임으로 세면 주사율 높은 모니터에서 먼저 포기한다(크레딧 빨리 감기 약 5.2초).
 func _wait_scene(root_name: String) -> Node:
-	for i in 600:
+	var until := Engine.get_physics_frames() + 600
+	while Engine.get_physics_frames() < until:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		if s and s.name == root_name and s.is_node_ready():

@@ -600,7 +600,14 @@ func _skin_met(e: Dictionary) -> bool:
 		"signs":
 			return sign_count() >= e.need[1]
 		"rescues":
-			return rescue_count() >= e.need[1]
+			return rescue_count() >= e.need[1] and _friend_rescued(e.id)
+	return false
+
+
+func _friend_rescued(id: String) -> bool:
+	for r in Rescues.LIST:
+		if r.tex == id:
+			return is_rescued(r.stage)
 	return false
 
 
@@ -639,7 +646,7 @@ func skin_need_text(part: String, id: String) -> String:
 		"signs":
 			return tr("UI_NEED_SIGNS")
 		"rescues":
-			return tr("UI_NEED_RESCUES")
+			return tr("UI_NEED_RESCUES") if rescue_count() < e.need[1] else tr("UI_NEED_FRIEND")
 	var next := 1 << 30
 	for p: String in Skins.PARTS:
 		for x: Dictionary in Skins.LIST[p]:

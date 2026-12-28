@@ -1,6 +1,6 @@
 extends Node2D
 
-## 외계 친구(구조 12마리 보상, core/Skins.gd "pet"). StageBase 자식: 우주선 뒤 왼쪽을 조금 늦게 따라다니는 그림. 충돌·물리 없음.
+## 외계 친구(구조 6마리부터, core/Skins.gd "pet"). StageBase 자식: 우주선 뒤 왼쪽을 조금 늦게 따라다니는 그림. 충돌·물리 없음.
 ## 능력(연료·보호막)은 StageBase.pet_roll이 정하고, 여기는 cheer()로 기뻐하는 모습만.
 ## 우주선 그림의 규칙을 따른다: 가스 구름 = 숨김, 렌즈 = 그림 자리, 아인슈타인 링 둘째 상 = 펫도 둘(진짜 자리를 알려 주지 않게).
 
@@ -13,6 +13,7 @@ var ship: Node2D
 var color := Color.WHITE
 var _art: Sprite2D
 var _twin: Sprite2D
+var _aura: Node2D  # 성좌의 빛을 켰을 때만
 var _at := Vector2.ZERO
 var _t := 0.0
 var _cheer := 0.0
@@ -28,6 +29,7 @@ func setup(id: String, target: Node2D) -> void:
 	_art.texture = GameState.Skins.pet_texture(id)
 	_art.scale = Vector2.ONE * (HEIGHT / _art.texture.get_size().y)
 	add_child(_art)
+	_aura = GameState.Skins.dress_pet(_art, GameState.skin("aura") != "")
 	_twin = _art.duplicate()
 	_twin.visible = false
 	add_child(_twin)
@@ -62,6 +64,8 @@ func _place() -> void:
 	var hop := sin((1.0 - _cheer / CHEER_SEC) * PI * 3.0) if _cheer > 0.0 else 0.0
 	_art.position = Vector2(0, -7.0 * absf(hop))
 	_art.rotation = 0.35 * hop
+	if _aura != null:
+		_aura.set_heading(ship.rotation + ship.lens_turn - _art.rotation)
 	_twin.visible = ship.ghost_on
 	if _twin.visible:
 		_twin.position = _art.position + ship.ghost_shift

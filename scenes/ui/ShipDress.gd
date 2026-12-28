@@ -169,6 +169,7 @@ func _refresh() -> void:
 		_pet.texture = Skins.pet_texture(sel.pet)
 		_pet.scale = Vector2.ONE * (78.0 / _pet.texture.get_size().y)
 		_pet.material = RescueBook.shade_material() if locked.pet else null
+		Skins.dress_pet(_pet, sel.aura != "" and not locked.pet)
 
 
 func _process(delta: float) -> void:
