@@ -103,16 +103,20 @@ func _draw() -> void:
 	var n := 16
 	var ch: Color = BodyClass.COLLAPSE_ACC if hyper else C_HURR  # T161h 초강화 테마: 주황
 	var chot: Color = C_RING_HOT_C if hyper else C_RING_HOT
+	var dash := PackedVector2Array()  # 점선 고리를 한 번에(렉 2026-12-28), 조각마다 현 2개
+	var da := TAU / n * 0.275
 	for i in n:
 		var a := i * TAU / n + _t * 0.6
-		draw_arc(Vector2.ZERO, hr * 1.05, a, a + TAU / n * 0.55, 6, Color(ch if ability_on else C_RING, 0.55 + 0.15 * sin(_t * 3.0)), 2.0 if ability_on else 1.5, true)
+		var m := Vector2.from_angle(a + da) * hr * 1.05
+		dash.append_array([Vector2.from_angle(a) * hr * 1.05, m, m, Vector2.from_angle(a + da * 2.0) * hr * 1.05])
+	draw_multiline(dash, Color(ch if ability_on else C_RING, 0.55 + 0.15 * sin(_t * 3.0)), 2.0 if ability_on else 1.5, true)
 	if not ability_on or not _ring_allowed():
 		return
 	var rr := ring_radius()
 	var s := float(signi(spin) if spin != 0 else -1)
-	draw_arc(Vector2.ZERO, (rr + hr * 1.05) * 0.5, 0.0, TAU, 96, Color(ch, 0.07 if hyper else 0.11), rr - hr * 1.05, true)
-	draw_arc(Vector2.ZERO, rr, 0.0, TAU, 96, Color(ch, 0.75), 2.5, true)
-	draw_arc(Vector2.ZERO, rr + 4.0, 0.0, TAU, 96, Color(ch, 0.12), 6.0, true)
+	draw_arc(Vector2.ZERO, (rr + hr * 1.05) * 0.5, 0.0, TAU, 56, Color(ch, 0.07 if hyper else 0.11), rr - hr * 1.05, true)
+	draw_arc(Vector2.ZERO, rr, 0.0, TAU, 56, Color(ch, 0.75), 2.5, true)
+	draw_arc(Vector2.ZERO, rr + 4.0, 0.0, TAU, 56, Color(ch, 0.12), 6.0, true)
 	var mid := (rr + hr * 1.05) * 0.5
 	for i in ARMS:
 		var a0 := i * TAU / ARMS + s * _t * 1.4

@@ -151,9 +151,20 @@ func _draw_corona(r: float, b: float) -> void:
 	if tidal_m <= 1.0:
 		super(r, b)
 		return
+	# 16겹을 삼각형 배열 한 번으로(렉 2026-12-28): 윤곽이 볼록이라 부채꼴로 나누면 겹마다 새로 쪼개던 것과 같은 그림.
+	var unit := _tear_outline(1.0)
+	var np := unit.size()
+	var pts := PackedVector2Array()
+	var idx := PackedInt32Array()
 	for i in 16:
 		var rr := lerpf(r, b, i / 16.0)
-		draw_colored_polygon(_tear_outline(rr), Color(col_corona, 0.035 + 0.02 * flare))
+		for p in unit:
+			pts.append(p * rr)
+		for k in range(1, np - 1):
+			idx.append(i * np)
+			idx.append(i * np + k)
+			idx.append(i * np + k + 1)
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, pts, PackedColorArray([Color(col_corona, 0.035 + 0.02 * flare)]))
 	var out := _tear_outline(r + 5.0)
 	out.append(out[0])
 	draw_polyline(out, Color(col_corona, 0.1), 6.0, true)

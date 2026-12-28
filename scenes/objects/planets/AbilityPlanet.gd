@@ -511,8 +511,10 @@ func in_tail(world_pos: Vector2) -> bool:
 
 func sim_tick(t: float) -> void:
 	super.sim_tick(t)
+	var same := ability == Ability.SPRITE and floori(_t * 10.0) == floori(t * 10.0)
 	_t = t
-	queue_redraw()
+	if not same:  # 요정 그림은 0.1초마다만 바뀜(_draw_sprite의 tick) — 그 사이엔 다시 안 그림(렉 2026-12-28)
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -741,9 +743,9 @@ func _draw_magnetar_front(ci: CanvasItem) -> void:
 		if k < 8:
 			ci.draw_circle(Vector2.ZERO, rb + 12.0, Color(C_SGR_HOT, 0.45 * (1.0 - k / 8.0)))
 		var w := BodyClass.SGR_HALF_W
-		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.18 + 0.12 * fade), w * 2.0, true)
-		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(csg, 0.35 + 0.3 * fade), w, true)
-		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 128, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
+		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 72, Color(csg, 0.18 + 0.12 * fade), w * 2.0, true)
+		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 72, Color(csg, 0.35 + 0.3 * fade), w, true)
+		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 72, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
 
 
 ## 거대 플레어 마그네타(T145b) 그림: 거대 링 끝 점선, 다음 차례가 거대 링이면 FLARE_WARN_F 프레임 전부터 부푸는 몸체 + 번쩍임,
@@ -751,9 +753,12 @@ func _draw_magnetar_front(ci: CanvasItem) -> void:
 func _draw_flare(f: int, k: int, rb: float, ci: CanvasItem) -> void:
 	var cfl: Color = BodyClass.COLLAPSE_ACC if hyper else C_FLARE  # T161b 붕괴 마그네타: 주황 거대 링
 	var reach := gravity_radius * BodyClass.FLARE_REACH
+	var dash := PackedVector2Array()  # 점선 48개를 한 번에(렉 2026-12-28)
 	for i in 48:
 		var a0 := i * TAU / 48.0
-		ci.draw_arc(Vector2.ZERO, reach, a0, a0 + TAU / 96.0, 4, Color(cfl, 0.28), 1.5, true)
+		dash.append(Vector2.from_angle(a0) * reach)
+		dash.append(Vector2.from_angle(a0 + TAU / 96.0) * reach)
+	ci.draw_multiline(dash, Color(cfl, 0.28), 1.5, true)
 	var wf := flare_warn_f()
 	var warn_k := BodyClass.SGR_PERIOD_F - wf
 	if k >= warn_k and flare_cycle(f + BodyClass.SGR_PERIOD_F - k):
@@ -771,9 +776,9 @@ func _draw_flare(f: int, k: int, rb: float, ci: CanvasItem) -> void:
 	if k < 8:
 		ci.draw_circle(Vector2.ZERO, rb + 20.0, Color(cfl, 0.6 * (1.0 - k / 8.0)))
 	var w := BodyClass.FLARE_HALF_W
-	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(C_SGR_C if hyper else C_SGR_S, 0.2 + 0.15 * fade), w * 2.0, true)
-	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(cfl, 0.35 + 0.35 * fade), w, true)
-	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 160, Color(cfl, 0.7 + 0.3 * fade), 4.0, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 80, Color(C_SGR_C if hyper else C_SGR_S, 0.2 + 0.15 * fade), w * 2.0, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 80, Color(cfl, 0.35 + 0.35 * fade), w, true)
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 80, Color(cfl, 0.7 + 0.3 * fade), 4.0, true)
 
 
 ## 전파 돌풍: 예고(터지기 FRB_WARN_F 프레임 전부터 몸체 둘레 호가 위에서 시계로 한 바퀴 차오르며 밝아짐) +

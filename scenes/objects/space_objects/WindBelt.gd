@@ -201,15 +201,27 @@ func _draw() -> void:
 	var off := fposmod(_t * FLOW, FENCE_GAP)
 	var x := -hx + off
 	var i := int(floor(_t * FLOW / FENCE_GAP))
+	# 줄·끊긴 줄·화살촉을 종류마다 한 번에 그린다(렉 2026-12-28).
+	var f_pts := PackedVector2Array()
+	var f_col := PackedColorArray()
+	var t_pts := PackedVector2Array()
+	var t_col := PackedColorArray()
 	while x < hx:
 		var u := (x + hx) / size.x
 		var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
 		var k := float(posmod(i, 5))
 		var top := hy * (0.1 - 0.12 * k)
-		_bline(Vector2(x, top), Vector2(x, hy * 0.85), Color(cfe, 0.13 * fade), 3.0)
-		_bline(Vector2(x, top), Vector2(x, top + 8.0), Color(cfe, 0.4 * fade), 2.0)
+		f_pts.append(_bend_pt(Vector2(x, top)))
+		f_pts.append(_bend_pt(Vector2(x, hy * 0.85)))
+		f_col.append(Color(cfe, 0.13 * fade))
+		t_pts.append(_bend_pt(Vector2(x, top)))
+		t_pts.append(_bend_pt(Vector2(x, top + 8.0)))
+		t_col.append(Color(cfe, 0.4 * fade))
 		x += FENCE_GAP
 		i -= 1
+	if not f_pts.is_empty():
+		draw_multiline_colors(f_pts, f_col, 3.0, true)
+		draw_multiline_colors(t_pts, t_col, 2.0, true)
 	# 화살촉 점 줄(은하수 길 말투): 가운데 줄 하나 + 폭이 넓으면 위아래 줄.
 	var rows: Array[float] = [0.0]
 	if size.y >= 100.0:
@@ -218,12 +230,18 @@ func _draw() -> void:
 	var agap := ARROW_GAP * (0.5 if st else 1.0)
 	if st:
 		# 강화 표시: 긴 두 변 바깥 6px 끊긴 줄(용암·액체질소 끊긴 링과 같은 말투).
+		var d_pts := PackedVector2Array()
 		var dx := -hx
 		while dx < hx:
 			for sy in [-1.0, 1.0]:
-				_bline(Vector2(dx, sy * (hy + 6.0)), Vector2(minf(dx + 10.0, hx), sy * (hy + 6.0)), Color(cb if hyper else C_SOLAR, 0.65), 2.0)
+				d_pts.append(_bend_pt(Vector2(dx, sy * (hy + 6.0))))
+				d_pts.append(_bend_pt(Vector2(minf(dx + 10.0, hx), sy * (hy + 6.0))))
 			dx += 20.0
+		draw_multiline(d_pts, Color(cb if hyper else C_SOLAR, 0.65), 2.0, true)
 	var aoff := fposmod(_t * FLOW * 1.6 * ((3.0 if hyper else 2.0) if st else 1.0), agap)
+	var a_pts := PackedVector2Array()
+	var a_col := PackedColorArray()
+	var a_idx := PackedInt32Array()
 	for r in rows.size():
 		var y: float = rows[r]
 		var ax := -hx + fposmod(aoff + r * agap * 0.5, agap)
@@ -232,6 +250,11 @@ func _draw() -> void:
 			var fade := clampf(minf(u, 1.0 - u) * 6.0, 0.0, 1.0)
 			var tip := Vector2(ax + 7.0, y)
 			var ca: Color = Color(1.0, 0.86, 0.66) if hyper else (C_SOLAR_ARROW if st else Color(0.88, 1.0, 0.92))
-			draw_colored_polygon(PackedVector2Array([_bend_pt(tip), _bend_pt(tip + Vector2(-12, -8)), _bend_pt(tip + Vector2(-7, 0)), _bend_pt(tip + Vector2(-12, 8))]),
-				Color(ca, 0.9 * fade))
+			var b0 := a_pts.size()
+			a_pts.append_array([_bend_pt(tip), _bend_pt(tip + Vector2(-12, -8)), _bend_pt(tip + Vector2(-7, 0)), _bend_pt(tip + Vector2(-12, 8))])
+			for q in 4:
+				a_col.append(Color(ca, 0.9 * fade))
+			a_idx.append_array([b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3])
 			ax += agap
+	if not a_idx.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), a_idx, a_pts, a_col)
