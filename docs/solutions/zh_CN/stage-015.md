@@ -1,6 +1,6 @@
 [English](../en/stage-015.md) · [한국어](../ko/stage-015.md) · [日本語](../ja/stage-015.md) · **简体中文** · [繁體中文](../zh_TW/stage-015.md) · [Español](../es/stage-015.md) · [Français](../fr/stage-015.md) · [Deutsch](../de/stage-015.md) · [Português (Brasil)](../pt_BR/stage-015.md) · [Русский](../ru/stage-015.md) · [Polski](../pl/stage-015.md) · [Türkçe](../tr/stage-015.md) · [Italiano](../it/stage-015.md)
 
-# 关卡 15: Back for Fuel
+# 关卡 15: 折返加油
 
 > 剧透：本页会展示通关方法。
 

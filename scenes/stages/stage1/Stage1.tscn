@@ -15,7 +15,7 @@ radius = 26.0
 [node name="Stage1" type="Node2D" unique_id=1243270682]
 script = ExtResource("1")
 stage_id = "stage1"
-display_name = "Stage 1 — 첫 궤도"
+display_name = "S001_NAME"
 fuel_seconds = 5.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(40, 220)

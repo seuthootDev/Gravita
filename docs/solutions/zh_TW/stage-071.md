@@ -1,6 +1,6 @@
 [English](../en/stage-071.md) · [한국어](../ko/stage-071.md) · [日本語](../ja/stage-071.md) · [简体中文](../zh_CN/stage-071.md) · **繁體中文** · [Español](../es/stage-071.md) · [Français](../fr/stage-071.md) · [Deutsch](../de/stage-071.md) · [Português (Brasil)](../pt_BR/stage-071.md) · [Русский](../ru/stage-071.md) · [Polski](../pl/stage-071.md) · [Türkçe](../tr/stage-071.md) · [Italiano](../it/stage-071.md)
 
-# 關卡 71: Longer in Tow
+# 關卡 71: 拖著就更久
 
 > 劇透：本頁會展示通關方法。
 

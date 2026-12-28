@@ -1,6 +1,6 @@
 [English](../en/stage-007.md) · [한국어](../ko/stage-007.md) · [日本語](../ja/stage-007.md) · [简体中文](../zh_CN/stage-007.md) · [繁體中文](../zh_TW/stage-007.md) · [Español](../es/stage-007.md) · [Français](../fr/stage-007.md) · [Deutsch](../de/stage-007.md) · [Português (Brasil)](../pt_BR/stage-007.md) · **Русский** · [Polski](../pl/stage-007.md) · [Türkçe](../tr/stage-007.md) · [Italiano](../it/stage-007.md)
 
-# Уровень 7: Meeting the Moon
+# Уровень 7: Навстречу луне
 
 > Спойлеры: здесь показано, как пройти уровень.
 

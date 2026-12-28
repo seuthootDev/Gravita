@@ -1,6 +1,6 @@
 [English](../en/stage-046.md) · [한국어](../ko/stage-046.md) · [日本語](../ja/stage-046.md) · [简体中文](../zh_CN/stage-046.md) · [繁體中文](../zh_TW/stage-046.md) · [Español](../es/stage-046.md) · [Français](../fr/stage-046.md) · [Deutsch](../de/stage-046.md) · [Português (Brasil)](../pt_BR/stage-046.md) · [Русский](../ru/stage-046.md) · **Polski** · [Türkçe](../tr/stage-046.md) · [Italiano](../it/stage-046.md)
 
-# Poziom 46: Jet Bounce
+# Poziom 46: Odbicie od dżetu
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

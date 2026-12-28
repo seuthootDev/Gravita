@@ -1,6 +1,6 @@
 [English](../en/stage-051.md) · [한국어](../ko/stage-051.md) · [日本語](../ja/stage-051.md) · [简体中文](../zh_CN/stage-051.md) · **繁體中文** · [Español](../es/stage-051.md) · [Français](../fr/stage-051.md) · [Deutsch](../de/stage-051.md) · [Português (Brasil)](../pt_BR/stage-051.md) · [Русский](../ru/stage-051.md) · [Polski](../pl/stage-051.md) · [Türkçe](../tr/stage-051.md) · [Italiano](../it/stage-051.md)
 
-# 關卡 51: First Bend
+# 關卡 51: 第一道彎
 
 > 劇透：本頁會展示通關方法。
 

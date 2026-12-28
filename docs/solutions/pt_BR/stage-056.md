@@ -1,6 +1,6 @@
 [English](../en/stage-056.md) · [한국어](../ko/stage-056.md) · [日本語](../ja/stage-056.md) · [简体中文](../zh_CN/stage-056.md) · [繁體中文](../zh_TW/stage-056.md) · [Español](../es/stage-056.md) · [Français](../fr/stage-056.md) · [Deutsch](../de/stage-056.md) · **Português (Brasil)** · [Русский](../ru/stage-056.md) · [Polski](../pl/stage-056.md) · [Türkçe](../tr/stage-056.md) · [Italiano](../it/stage-056.md)
 
-# Fase 56: Sooner Than It Looks
+# Fase 56: Antes do que parece
 
 > Spoilers: esta página mostra como passar da fase.
 

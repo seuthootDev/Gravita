@@ -1,6 +1,6 @@
 [English](../en/stage-076.md) · [한국어](../ko/stage-076.md) · [日本語](../ja/stage-076.md) · **简体中文** · [繁體中文](../zh_TW/stage-076.md) · [Español](../es/stage-076.md) · [Français](../fr/stage-076.md) · [Deutsch](../de/stage-076.md) · [Português (Brasil)](../pt_BR/stage-076.md) · [Русский](../ru/stage-076.md) · [Polski](../pl/stage-076.md) · [Türkçe](../tr/stage-076.md) · [Italiano](../it/stage-076.md)
 
-# 关卡 76: The Trapped Road
+# 关卡 76: 布满陷阱的路
 
 > 剧透：本页会展示通关方法。
 

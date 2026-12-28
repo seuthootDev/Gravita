@@ -1,6 +1,6 @@
 [English](../en/stage-041.md) · [한국어](../ko/stage-041.md) · [日本語](../ja/stage-041.md) · [简体中文](../zh_CN/stage-041.md) · [繁體中文](../zh_TW/stage-041.md) · [Español](../es/stage-041.md) · [Français](../fr/stage-041.md) · [Deutsch](../de/stage-041.md) · [Português (Brasil)](../pt_BR/stage-041.md) · [Русский](../ru/stage-041.md) · **Polski** · [Türkçe](../tr/stage-041.md) · [Italiano](../it/stage-041.md)
 
-# Poziom 41: Riding the Wind
+# Poziom 41: Z wiatrem
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

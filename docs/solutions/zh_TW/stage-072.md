@@ -1,6 +1,6 @@
 [English](../en/stage-072.md) · [한국어](../ko/stage-072.md) · [日本語](../ja/stage-072.md) · [简体中文](../zh_CN/stage-072.md) · **繁體中文** · [Español](../es/stage-072.md) · [Français](../fr/stage-072.md) · [Deutsch](../de/stage-072.md) · [Português (Brasil)](../pt_BR/stage-072.md) · [Русский](../ru/stage-072.md) · [Polski](../pl/stage-072.md) · [Türkçe](../tr/stage-072.md) · [Italiano](../it/stage-072.md)
 
-# 關卡 72: Pass While It Surges
+# 關卡 72: 趁增強時通過
 
 > 劇透：本頁會展示通關方法。
 

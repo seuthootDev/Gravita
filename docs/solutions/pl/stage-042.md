@@ -1,6 +1,6 @@
 [English](../en/stage-042.md) · [한국어](../ko/stage-042.md) · [日本語](../ja/stage-042.md) · [简体中文](../zh_CN/stage-042.md) · [繁體中文](../zh_TW/stage-042.md) · [Español](../es/stage-042.md) · [Français](../fr/stage-042.md) · [Deutsch](../de/stage-042.md) · [Português (Brasil)](../pt_BR/stage-042.md) · [Русский](../ru/stage-042.md) · **Polski** · [Türkçe](../tr/stage-042.md) · [Italiano](../it/stage-042.md)
 
-# Poziom 42: Riding the Gust
+# Poziom 42: Z porywem
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

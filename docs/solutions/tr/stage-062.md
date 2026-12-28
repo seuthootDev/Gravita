@@ -1,6 +1,6 @@
 [English](../en/stage-062.md) · [한국어](../ko/stage-062.md) · [日本語](../ja/stage-062.md) · [简体中文](../zh_CN/stage-062.md) · [繁體中文](../zh_TW/stage-062.md) · [Español](../es/stage-062.md) · [Français](../fr/stage-062.md) · [Deutsch](../de/stage-062.md) · [Português (Brasil)](../pt_BR/stage-062.md) · [Русский](../ru/stage-062.md) · [Polski](../pl/stage-062.md) · **Türkçe** · [Italiano](../it/stage-062.md)
 
-# Bölüm 62: Through the Lock
+# Bölüm 62: Kilitlerin arasından
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

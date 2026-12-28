@@ -6,96 +6,96 @@
 
 | Poziom | Nazwa | Rozwiązanie z gwiazdką | Zwykłe rozwiązanie | Rozwiązanie z przedmiotem |
 |---:|---|:-:|:-:|:-:|
-| 1 | [First Orbit](stage-001.md) | ✓ | = | ✓ |
-| 2 | [Dance of the Moon](stage-002.md) | ✓ | = | ✓ |
-| 3 | [Chained Swing-bys](stage-003.md) | ✓ | ✓ | ✓ |
-| 4 | [Event Horizon](stage-004.md) | ✓ | = | ✓ |
-| 5 | [Wormhole Relay](stage-005.md) | ✓ | = | ✓ |
-| 6 | [Turning Point](stage-006.md) | ✓ | = | ✓ |
-| 7 | [Meeting the Moon](stage-007.md) | ✓ | = | ✓ |
-| 8 | [Share It Out](stage-008.md) | ✓ | = | ✓ |
-| 9 | [When the Moon Rises](stage-009.md) | ✓ | ✓ | ✓ |
-| 10 | [Fork in the Road](stage-010.md) | ✓ | = | ✓ |
-| 11 | [The Beat](stage-011.md) | ✓ | ✓ | ✓ |
-| 12 | [Bounce Back](stage-012.md) | ✓ | ✓ | ✓ |
-| 13 | [Fuel Stop](stage-013.md) | ✓ | ✓ | ✓ |
-| 14 | [Bounce on the Beat](stage-014.md) | ✓ | ✓ | ✓ |
-| 15 | [Back for Fuel](stage-015.md) | ✓ | ✓ | ✓ |
-| 16 | [Brushing the Frost](stage-016.md) | ✓ | ✓ | ✓ |
-| 17 | [In One Go](stage-017.md) | ✓ | ✓ | ✓ |
-| 18 | [Let It Simmer](stage-018.md) | ✓ | ✓ | ✓ |
-| 19 | [Frost Brake](stage-019.md) | ✓ | ✓ | ✓ |
-| 20 | [Over Fire, Into Ice](stage-020.md) | ✓ | ✓ | ✓ |
-| 21 | [Bend Around](stage-021.md) | ✓ | ✓ | ✓ |
-| 22 | [Pick a Direction](stage-022.md) | ✓ | ✓ | ✓ |
-| 23 | [Push Without Looking](stage-023.md) | ✓ | ✓ | ✓ |
-| 24 | [Bounce Over](stage-024.md) | ✓ | ✓ | – |
-| 25 | [Bending in the Fog](stage-025.md) | ✓ | ✓ | – |
-| 26 | [Refuel Route](stage-026.md) | ✓ | ✓ | ✓ |
-| 27 | [Fuel Left Over](stage-027.md) | ✓ | ✓ | ✓ |
-| 28 | [Shortcut Beyond the Fog](stage-028.md) | ✓ | ✓ | ✓ |
-| 29 | [Slow Down to Wrap Around](stage-029.md) | ✓ | ✓ | ✓ |
-| 30 | [Once More After Fuel](stage-030.md) | ✓ | ✓ | ✓ |
-| 31 | [Skimming the Sun](stage-031.md) | ✓ | ✓ | ✓ |
-| 32 | [Refuel Under Lightning](stage-032.md) | ✓ | ✓ | ✓ |
-| 33 | [Behind the Storm](stage-033.md) | ✓ | ✓ | ✓ |
-| 34 | [From Sprite to Sun](stage-034.md) | ✓ | ✓ | ✓ |
-| 35 | [Beyond the Wormhole](stage-035.md) | ✓ | ✓ | ✓ |
-| 36 | [Milky Way Crossing](stage-036.md) | ✓ | ✓ | ✓ |
-| 37 | [Green Curtain](stage-037.md) | ✓ | ✓ | ✓ |
-| 38 | [Leave on Violet](stage-038.md) | ✓ | ✓ | – |
-| 39 | [Burn at Periapsis](stage-039.md) | ✓ | ✓ | ✓ |
-| 40 | [Wait One Lap](stage-040.md) | ✓ | ✓ | ✓ |
-| 41 | [Riding the Wind](stage-041.md) | ✓ | ✓ | ✓ |
-| 42 | [Riding the Gust](stage-042.md) | ✓ | ✓ | ✓ |
-| 43 | [Headwind Brake](stage-043.md) | ✓ | ✓ | ✓ |
-| 44 | [Gust at the Wind's End](stage-044.md) | ✓ | ✓ | ✓ |
-| 45 | [Only What You Were Given](stage-045.md) | ✓ | ✓ | ✓ |
-| 46 | [Jet Bounce](stage-046.md) | ✓ | ✓ | ✓ |
-| 47 | [Between the Beams](stage-047.md) | ✓ | ✓ | ✓ |
-| 48 | [Before the Flash](stage-048.md) | ✓ | ✓ | ✓ |
-| 49 | [Bounce, Then Past the Beam](stage-049.md) | ✓ | ✓ | ✓ |
-| 50 | [Tower of Lightning](stage-050.md) | ✓ | ✓ | ✓ |
-| 51 | [First Bend](stage-051.md) | ✓ | ✓ | ✓ |
-| 52 | [Between the Rings](stage-052.md) | ✓ | ✓ | ✓ |
-| 53 | [S-Bend](stage-053.md) | ✓ | ✓ | ✓ |
-| 54 | [Two Beats](stage-054.md) | ✓ | ✓ | ✓ |
-| 55 | [Magnetar Route](stage-055.md) | ✓ | ✓ | ✓ |
-| 56 | [Sooner Than It Looks](stage-056.md) | ✓ | ✓ | ✓ |
-| 57 | [Leave as It Cools](stage-057.md) | ✓ | ✓ | ✓ |
-| 58 | [Choose Where to Bend](stage-058.md) | ✓ | ✓ | ✓ |
-| 59 | [Push on the Way Out](stage-059.md) | ✓ | ✓ | ✓ |
-| 60 | [Early and Light](stage-060.md) | ✓ | ✓ | ✓ |
-| 61 | [While the Beam Rests](stage-061.md) | ✓ | ✓ | ✓ |
-| 62 | [Through the Lock](stage-062.md) | ✓ | ✓ | ✓ |
-| 63 | [Locked, but the Wind Pushes](stage-063.md) | ✓ | ✓ | ✓ |
-| 64 | [Release Sets the Bounce](stage-064.md) | ✓ | ✓ | ✓ |
-| 65 | [Push Once Refueled](stage-065.md) | ✓ | ✓ | ✓ |
-| 66 | [Frozen for a Beat](stage-066.md) | ✓ | ✓ | ✓ |
-| 67 | [Empty It to Fill It](stage-067.md) | ✓ | ✓ | ✓ |
-| 68 | [As Late as You Stopped](stage-068.md) | ✓ | ✓ | ✓ |
-| 69 | [Step Aside to Receive](stage-069.md) | ✓ | ✓ | ✓ |
-| 70 | [Finish the Push Outside](stage-070.md) | ✓ | ✓ | ✓ |
-| 71 | [Longer in Tow](stage-071.md) | ✓ | ✓ | ✓ |
-| 72 | [Pass While It Surges](stage-072.md) | ✓ | ✓ | ✓ |
-| 73 | [While It Weakens](stage-073.md) | ✓ | ✓ | ✓ |
-| 74 | [Freeze and the Window Shuts](stage-074.md) | ✓ | ✓ | ✓ |
-| 75 | [Ride the Wave to the Door](stage-075.md) | ✓ | ✓ | ✓ |
-| 76 | [The Trapped Road](stage-076.md) | ✓ | ✓ | ✓ |
-| 77 | [Push Before You Get Off](stage-077.md) | ✓ | ✓ | ✓ |
-| 78 | [Save Room Inside the Lens](stage-078.md) | ✓ | ✓ | ✓ |
-| 79 | [Out of the Zone, Even Dragged](stage-079.md) | ✓ | ✓ | ✓ |
-| 80 | [From Road to Wind](stage-080.md) | ✓ | ✓ | ✓ |
-| 81 | [The Plate That Bends You Past the Wall](stage-081.md) | ✓ | ✓ | ✓ |
-| 82 | [Weight Across the Black Hole](stage-082.md) | ✓ | ✓ | ✓ |
-| 83 | [Wind at the Road's End](stage-083.md) | ✓ | ✓ | ✓ |
-| 84 | [Which Way to Wind](stage-084.md) | ✓ | ✓ | ✓ |
-| 85 | [Place the Door Yourself](stage-085.md) | ✓ | ✓ | ✓ |
-| 86 | [Frozen? Another Door](stage-086.md) | ✓ | ✓ | ✓ |
-| 87 | [Orange While It Surges](stage-087.md) | ✓ | ✓ | ✓ |
-| 88 | [When the Storm Clears](stage-088.md) | ✓ | ✓ | ✓ |
-| 89 | [Not the Door You See](stage-089.md) | ✓ | ✓ | ✓ |
-| 90 | [Return on the Gravity You Chose](stage-090.md) | ✓ | ✓ | ✓ |
+| 1 | [Pierwsza orbita](stage-001.md) | ✓ | = | ✓ |
+| 2 | [Taniec księżyca](stage-002.md) | ✓ | = | ✓ |
+| 3 | [Łańcuch asyst](stage-003.md) | ✓ | ✓ | ✓ |
+| 4 | [Horyzont zdarzeń](stage-004.md) | ✓ | = | ✓ |
+| 5 | [Sztafeta tuneli](stage-005.md) | ✓ | = | ✓ |
+| 6 | [Punkt zwrotny](stage-006.md) | ✓ | = | ✓ |
+| 7 | [Na spotkanie księżyca](stage-007.md) | ✓ | = | ✓ |
+| 8 | [Rozłóż na części](stage-008.md) | ✓ | = | ✓ |
+| 9 | [Gdy wzejdzie księżyc](stage-009.md) | ✓ | ✓ | ✓ |
+| 10 | [Rozstaje](stage-010.md) | ✓ | = | ✓ |
+| 11 | [Rytm](stage-011.md) | ✓ | ✓ | ✓ |
+| 12 | [Odbicie](stage-012.md) | ✓ | ✓ | ✓ |
+| 13 | [Postój na paliwo](stage-013.md) | ✓ | ✓ | ✓ |
+| 14 | [Odbicie w rytmie](stage-014.md) | ✓ | ✓ | ✓ |
+| 15 | [Powrót po paliwo](stage-015.md) | ✓ | ✓ | ✓ |
+| 16 | [Muśnięcie szronu](stage-016.md) | ✓ | ✓ | ✓ |
+| 17 | [Jednym tchem](stage-017.md) | ✓ | ✓ | ✓ |
+| 18 | [Daj temu dojść](stage-018.md) | ✓ | ✓ | ✓ |
+| 19 | [Szronowy hamulec](stage-019.md) | ✓ | ✓ | ✓ |
+| 20 | [Przez ogień do lodu](stage-020.md) | ✓ | ✓ | ✓ |
+| 21 | [Łukiem dookoła](stage-021.md) | ✓ | ✓ | ✓ |
+| 22 | [Wybierz kierunek](stage-022.md) | ✓ | ✓ | ✓ |
+| 23 | [Pchnij na ślepo](stage-023.md) | ✓ | ✓ | ✓ |
+| 24 | [Odbij się ponad](stage-024.md) | ✓ | ✓ | – |
+| 25 | [Zakręt we mgle](stage-025.md) | ✓ | ✓ | – |
+| 26 | [Szlak tankowania](stage-026.md) | ✓ | ✓ | ✓ |
+| 27 | [Paliwo na później](stage-027.md) | ✓ | ✓ | ✓ |
+| 28 | [Skrót za mgłą](stage-028.md) | ✓ | ✓ | ✓ |
+| 29 | [Zwolnij, by okrążyć](stage-029.md) | ✓ | ✓ | ✓ |
+| 30 | [Jeszcze raz po paliwie](stage-030.md) | ✓ | ✓ | ✓ |
+| 31 | [Muśnięcie słońca](stage-031.md) | ✓ | ✓ | ✓ |
+| 32 | [Tankowanie pod piorunem](stage-032.md) | ✓ | ✓ | ✓ |
+| 33 | [W ślad za burzą](stage-033.md) | ✓ | ✓ | ✓ |
+| 34 | [Od duszka do słońca](stage-034.md) | ✓ | ✓ | ✓ |
+| 35 | [Po drugiej stronie tunelu](stage-035.md) | ✓ | ✓ | ✓ |
+| 36 | [Przeprawa Drogi Mlecznej](stage-036.md) | ✓ | ✓ | ✓ |
+| 37 | [Zielona kurtyna](stage-037.md) | ✓ | ✓ | ✓ |
+| 38 | [Ruszaj na fiolecie](stage-038.md) | ✓ | ✓ | – |
+| 39 | [Ciąg w perycentrum](stage-039.md) | ✓ | ✓ | ✓ |
+| 40 | [Przeczekaj okrążenie](stage-040.md) | ✓ | ✓ | ✓ |
+| 41 | [Z wiatrem](stage-041.md) | ✓ | ✓ | ✓ |
+| 42 | [Z porywem](stage-042.md) | ✓ | ✓ | ✓ |
+| 43 | [Hamulec pod wiatr](stage-043.md) | ✓ | ✓ | ✓ |
+| 44 | [Poryw na końcu wiatru](stage-044.md) | ✓ | ✓ | ✓ |
+| 45 | [Tylko tyle, ile dostałeś](stage-045.md) | ✓ | ✓ | ✓ |
+| 46 | [Odbicie od dżetu](stage-046.md) | ✓ | ✓ | ✓ |
+| 47 | [Między wiązkami](stage-047.md) | ✓ | ✓ | ✓ |
+| 48 | [Przed błyskiem](stage-048.md) | ✓ | ✓ | ✓ |
+| 49 | [Odbij się i miń wiązkę](stage-049.md) | ✓ | ✓ | ✓ |
+| 50 | [Wieża błyskawic](stage-050.md) | ✓ | ✓ | ✓ |
+| 51 | [Pierwsze załamanie](stage-051.md) | ✓ | ✓ | ✓ |
+| 52 | [Między pierścieniami](stage-052.md) | ✓ | ✓ | ✓ |
+| 53 | [Zakręt S](stage-053.md) | ✓ | ✓ | ✓ |
+| 54 | [Dwa takty](stage-054.md) | ✓ | ✓ | ✓ |
+| 55 | [Szlak magnetara](stage-055.md) | ✓ | ✓ | ✓ |
+| 56 | [Wcześniej, niż się zdaje](stage-056.md) | ✓ | ✓ | ✓ |
+| 57 | [Rusz, gdy ostygnie](stage-057.md) | ✓ | ✓ | ✓ |
+| 58 | [Wybierz miejsce skrętu](stage-058.md) | ✓ | ✓ | ✓ |
+| 59 | [Pchnij zaraz po wyjściu](stage-059.md) | ✓ | ✓ | ✓ |
+| 60 | [Wcześnie i lekko](stage-060.md) | ✓ | ✓ | ✓ |
+| 61 | [Gdy wiązka odpoczywa](stage-061.md) | ✓ | ✓ | ✓ |
+| 62 | [Między blokadami](stage-062.md) | ✓ | ✓ | ✓ |
+| 63 | [Blokada, ale wiatr pcha](stage-063.md) | ✓ | ✓ | ✓ |
+| 64 | [Puszczenie nadaje kąt](stage-064.md) | ✓ | ✓ | ✓ |
+| 65 | [Zatankuj i pchaj](stage-065.md) | ✓ | ✓ | ✓ |
+| 66 | [Zamrożony na takt](stage-066.md) | ✓ | ✓ | ✓ |
+| 67 | [Opróżnij, by napełnić](stage-067.md) | ✓ | ✓ | ✓ |
+| 68 | [Później o czas postoju](stage-068.md) | ✓ | ✓ | ✓ |
+| 69 | [Usuń się i odbierz](stage-069.md) | ✓ | ✓ | ✓ |
+| 70 | [Dokończ pchanie na zewnątrz](stage-070.md) | ✓ | ✓ | ✓ |
+| 71 | [Z ładunkiem dłużej](stage-071.md) | ✓ | ✓ | ✓ |
+| 72 | [Przeleć, póki silne](stage-072.md) | ✓ | ✓ | ✓ |
+| 73 | [Gdy słabnie](stage-073.md) | ✓ | ✓ | ✓ |
+| 74 | [Zamarzniesz, okno zniknie](stage-074.md) | ✓ | ✓ | ✓ |
+| 75 | [Na fali do drzwi](stage-075.md) | ✓ | ✓ | ✓ |
+| 76 | [Droga pełna pułapek](stage-076.md) | ✓ | ✓ | ✓ |
+| 77 | [Pchnij, zanim zjedziesz](stage-077.md) | ✓ | ✓ | ✓ |
+| 78 | [Zostaw miejsce w soczewce](stage-078.md) | ✓ | ✓ | ✓ |
+| 79 | [Poza strefę, choć ciągnie](stage-079.md) | ✓ | ✓ | ✓ |
+| 80 | [Z drogi na wiatr](stage-080.md) | ✓ | ✓ | ✓ |
+| 81 | [Płyta, by skręcić za ścianę](stage-081.md) | ✓ | ✓ | ✓ |
+| 82 | [Ciężar naprzeciw dziury](stage-082.md) | ✓ | ✓ | ✓ |
+| 83 | [Wiatr na końcu drogi](stage-083.md) | ✓ | ✓ | ✓ |
+| 84 | [W którą stronę skręcić](stage-084.md) | ✓ | ✓ | ✓ |
+| 85 | [Drzwi stawiasz ty](stage-085.md) | ✓ | ✓ | ✓ |
+| 86 | [Zamarzłeś? Inne drzwi](stage-086.md) | ✓ | ✓ | ✓ |
+| 87 | [Pomarańcz, póki silne](stage-087.md) | ✓ | ✓ | ✓ |
+| 88 | [Gdy burza ucichnie](stage-088.md) | ✓ | ✓ | ✓ |
+| 89 | [Nie te drzwi, które widzisz](stage-089.md) | ✓ | ✓ | ✓ |
+| 90 | [Powrót na swojej grawitacji](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Krótkie pchnięcie w parę](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Zanim pole się odwróci](stage-092.md) | ✓ | ✓ | ✓ |
 | 93 | [Weź mniej, złap kapsułę](stage-093.md) | ✓ | ✓ | ✓ |

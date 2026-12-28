@@ -1,6 +1,6 @@
 [English](../en/stage-037.md) · [한국어](../ko/stage-037.md) · [日本語](../ja/stage-037.md) · [简体中文](../zh_CN/stage-037.md) · [繁體中文](../zh_TW/stage-037.md) · [Español](../es/stage-037.md) · [Français](../fr/stage-037.md) · [Deutsch](../de/stage-037.md) · [Português (Brasil)](../pt_BR/stage-037.md) · [Русский](../ru/stage-037.md) · **Polski** · [Türkçe](../tr/stage-037.md) · [Italiano](../it/stage-037.md)
 
-# Poziom 37: Green Curtain
+# Poziom 37: Zielona kurtyna
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

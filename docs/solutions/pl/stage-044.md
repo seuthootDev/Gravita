@@ -1,6 +1,6 @@
 [English](../en/stage-044.md) · [한국어](../ko/stage-044.md) · [日本語](../ja/stage-044.md) · [简体中文](../zh_CN/stage-044.md) · [繁體中文](../zh_TW/stage-044.md) · [Español](../es/stage-044.md) · [Français](../fr/stage-044.md) · [Deutsch](../de/stage-044.md) · [Português (Brasil)](../pt_BR/stage-044.md) · [Русский](../ru/stage-044.md) · **Polski** · [Türkçe](../tr/stage-044.md) · [Italiano](../it/stage-044.md)
 
-# Poziom 44: Gust at the Wind's End
+# Poziom 44: Poryw na końcu wiatru
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

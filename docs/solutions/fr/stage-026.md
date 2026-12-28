@@ -1,6 +1,6 @@
 [English](../en/stage-026.md) · [한국어](../ko/stage-026.md) · [日本語](../ja/stage-026.md) · [简体中文](../zh_CN/stage-026.md) · [繁體中文](../zh_TW/stage-026.md) · [Español](../es/stage-026.md) · **Français** · [Deutsch](../de/stage-026.md) · [Português (Brasil)](../pt_BR/stage-026.md) · [Русский](../ru/stage-026.md) · [Polski](../pl/stage-026.md) · [Türkçe](../tr/stage-026.md) · [Italiano](../it/stage-026.md)
 
-# Niveau 26: Refuel Route
+# Niveau 26: Route du plein
 
 > Spoilers : cette page montre comment réussir le niveau.
 

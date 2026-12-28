@@ -1,6 +1,6 @@
 [English](../en/stage-028.md) · [한국어](../ko/stage-028.md) · [日本語](../ja/stage-028.md) · **简体中文** · [繁體中文](../zh_TW/stage-028.md) · [Español](../es/stage-028.md) · [Français](../fr/stage-028.md) · [Deutsch](../de/stage-028.md) · [Português (Brasil)](../pt_BR/stage-028.md) · [Русский](../ru/stage-028.md) · [Polski](../pl/stage-028.md) · [Türkçe](../tr/stage-028.md) · [Italiano](../it/stage-028.md)
 
-# 关卡 28: Shortcut Beyond the Fog
+# 关卡 28: 雾外的捷径
 
 > 剧透：本页会展示通关方法。
 

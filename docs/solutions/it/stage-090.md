@@ -1,6 +1,6 @@
 [English](../en/stage-090.md) · [한국어](../ko/stage-090.md) · [日本語](../ja/stage-090.md) · [简体中文](../zh_CN/stage-090.md) · [繁體中文](../zh_TW/stage-090.md) · [Español](../es/stage-090.md) · [Français](../fr/stage-090.md) · [Deutsch](../de/stage-090.md) · [Português (Brasil)](../pt_BR/stage-090.md) · [Русский](../ru/stage-090.md) · [Polski](../pl/stage-090.md) · [Türkçe](../tr/stage-090.md) · **Italiano**
 
-# Livello 90: Return on the Gravity You Chose
+# Livello 90: Torna con la tua gravità
 
 > Spoiler: questa pagina mostra come superare il livello.
 

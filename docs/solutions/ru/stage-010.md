@@ -1,6 +1,6 @@
 [English](../en/stage-010.md) · [한국어](../ko/stage-010.md) · [日本語](../ja/stage-010.md) · [简体中文](../zh_CN/stage-010.md) · [繁體中文](../zh_TW/stage-010.md) · [Español](../es/stage-010.md) · [Français](../fr/stage-010.md) · [Deutsch](../de/stage-010.md) · [Português (Brasil)](../pt_BR/stage-010.md) · **Русский** · [Polski](../pl/stage-010.md) · [Türkçe](../tr/stage-010.md) · [Italiano](../it/stage-010.md)
 
-# Уровень 10: Fork in the Road
+# Уровень 10: Развилка
 
 > Спойлеры: здесь показано, как пройти уровень.
 

@@ -183,9 +183,8 @@ else pass "difficulty rows 1..N once each, finale marks in map column"; fi
 
 # C15/C16 — (2026-12-14 INBOX, human decision: default language = English + ~10-language setting) new screen text goes
 # through Godot translation from the start so it never has to be rewritten: key in `assets/i18n/strings.csv` (English =
-# `en` column), code shows it with tr(). C15 = no Hangul string literal in new screen text (stage91+ scene folders,
-# SLOT_NAMES 91+, UNIT_NAMES 18+, scenes/ui/Credits*, scenes/ui/Licen*). Comments may stay Korean. Slots/units 1~90 and old UI are
-# converted by the language task (PLAN "TL", after stage 150) — then this scope widens to everything.
+# `en` column), code shows it with tr(). C15 = no Hangul string literal in any scenes/**/*.gd|*.tscn outside scenes/tests
+# (comments, print/push_*/assert and @export_enum lines may stay Korean). Widened from stage 91+ to everything 2026-12-28.
 # C16 = every key used (tr("KEY"), SLOT_NAMES/UNIT_NAMES values shaped like KEY) exists in the CSV with a non-empty
 # `en`, and the CSV keeps the 13-locale header (2026-12-14: +pl,tr,it) with full rows. why: a missing key shows its raw id on screen.
 i18n=$(python - <<'PY'
@@ -207,24 +206,22 @@ def strings(line):
         elif c=='#': break
         i+=1
     return res
-files=[]
-for d in glob.glob('scenes/stages/stage*'):
-    m=re.search(r'stage(\d+)$',d)
-    if m and int(m.group(1))>=91: files+=glob.glob(d+'/*.gd')+glob.glob(d+'/*.tscn')
-files+=glob.glob('scenes/ui/Credits*.gd')+glob.glob('scenes/ui/Credits*.tscn')+glob.glob('scenes/ui/Licen*.gd')  # TCc
+files=[f.replace('\\','/') for e in ('gd','tscn') for f in glob.glob('scenes/**/*.'+e,recursive=True)]
+files=[f for f in files if not f.startswith('scenes/tests/')]
+DEV=re.compile(r'^\s*(print|push_error|push_warning|assert|@export_enum)\b')  # never on the player's screen
 for f in files:
     for n,l in enumerate(open(f,encoding='utf-8'),1):
-        if any(HANGUL.search(x) for x in strings(l)): out.append(f'C15:{f}:{n}')
+        if HANGUL.search(l) and not DEV.match(l) and any(HANGUL.search(x) for x in strings(l)): out.append(f'C15:{f}:{n}')
 gs=open('scenes/core/GameState.gd',encoding='utf-8').read()
 m=re.search(r'const SLOT_NAMES[^\[]*\[(.*?)\]\n',gs,re.S)
 slots=re.findall(r'"([^"]*)"',m.group(1)) if m else []
 for i,nm in enumerate(slots,1):
-    if i>=91 and HANGUL.search(nm): out.append(f'C15:SLOT_NAMES[{i}]')
+    if HANGUL.search(nm): out.append(f'C15:SLOT_NAMES[{i}]')
 ss=open('scenes/ui/StageSelect.gd',encoding='utf-8').read()
-m=re.search(r'const UNIT_NAMES := \{(.*?)\}',ss)
+m=re.search(r'const UNIT_NAMES := \{(.*?)\}',ss,re.S)
 units=dict((int(a),b) for a,b in re.findall(r'(\d+): "([^"]*)"',m.group(1))) if m else {}
 for u,nm in units.items():
-    if u>=18 and HANGUL.search(nm): out.append(f'C15:UNIT_NAMES[{u}]')
+    if HANGUL.search(nm): out.append(f'C15:UNIT_NAMES[{u}]')
 rows=list(csv.reader(open('assets/i18n/strings.csv',encoding='utf-8')))
 if not rows or rows[0]!=LOCS: out.append('C16:csv-header')
 keys={}
@@ -235,6 +232,8 @@ for r in rows[1:]:
 used=set(x for x in slots+list(units.values()) if KEY.match(x))
 for f in glob.glob('scenes/**/*.gd',recursive=True):
     used|=set(re.findall(r'\btr\(\s*&?"([A-Z][A-Z0-9_]+)"',open(f,encoding='utf-8').read()))
+for f in files:  # keys kept in tables and scenes (ITEMS, FAIL_TEXT, Keys.LABELS, display_name, label)
+    used|=set(re.findall(r'"((?:UI|ITEM|FAIL|TESS_LBL|UNIT\d+|S\d{3})_[A-Z0-9_]+)"',open(f,encoding='utf-8').read()))
 for k in sorted(used):
     if not keys.get(k,'').strip(): out.append(f'C16:missing-{k}')
 print(' '.join(out))

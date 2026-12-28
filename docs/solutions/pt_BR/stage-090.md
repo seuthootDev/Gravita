@@ -1,6 +1,6 @@
 [English](../en/stage-090.md) · [한국어](../ko/stage-090.md) · [日本語](../ja/stage-090.md) · [简体中文](../zh_CN/stage-090.md) · [繁體中文](../zh_TW/stage-090.md) · [Español](../es/stage-090.md) · [Français](../fr/stage-090.md) · [Deutsch](../de/stage-090.md) · **Português (Brasil)** · [Русский](../ru/stage-090.md) · [Polski](../pl/stage-090.md) · [Türkçe](../tr/stage-090.md) · [Italiano](../it/stage-090.md)
 
-# Fase 90: Return on the Gravity You Chose
+# Fase 90: Volte na sua gravidade
 
 > Spoilers: esta página mostra como passar da fase.
 

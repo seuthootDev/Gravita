@@ -1,6 +1,6 @@
 [English](../en/stage-032.md) · [한국어](../ko/stage-032.md) · [日本語](../ja/stage-032.md) · [简体中文](../zh_CN/stage-032.md) · **繁體中文** · [Español](../es/stage-032.md) · [Français](../fr/stage-032.md) · [Deutsch](../de/stage-032.md) · [Português (Brasil)](../pt_BR/stage-032.md) · [Русский](../ru/stage-032.md) · [Polski](../pl/stage-032.md) · [Türkçe](../tr/stage-032.md) · [Italiano](../it/stage-032.md)
 
-# 關卡 32: Refuel Under Lightning
+# 關卡 32: 閃電下加油
 
 > 劇透：本頁會展示通關方法。
 

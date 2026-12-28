@@ -1,6 +1,6 @@
 [English](../en/stage-072.md) · [한국어](../ko/stage-072.md) · [日本語](../ja/stage-072.md) · [简体中文](../zh_CN/stage-072.md) · [繁體中文](../zh_TW/stage-072.md) · [Español](../es/stage-072.md) · [Français](../fr/stage-072.md) · [Deutsch](../de/stage-072.md) · [Português (Brasil)](../pt_BR/stage-072.md) · [Русский](../ru/stage-072.md) · [Polski](../pl/stage-072.md) · **Türkçe** · [Italiano](../it/stage-072.md)
 
-# Bölüm 72: Pass While It Surges
+# Bölüm 72: Güçlüyken geç
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

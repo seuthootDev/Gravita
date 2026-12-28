@@ -1,6 +1,6 @@
 [English](../en/stage-086.md) · [한국어](../ko/stage-086.md) · [日本語](../ja/stage-086.md) · [简体中文](../zh_CN/stage-086.md) · **繁體中文** · [Español](../es/stage-086.md) · [Français](../fr/stage-086.md) · [Deutsch](../de/stage-086.md) · [Português (Brasil)](../pt_BR/stage-086.md) · [Русский](../ru/stage-086.md) · [Polski](../pl/stage-086.md) · [Türkçe](../tr/stage-086.md) · [Italiano](../it/stage-086.md)
 
-# 關卡 86: Frozen? Another Door
+# 關卡 86: 凍住就走另一扇門
 
 > 劇透：本頁會展示通關方法。
 

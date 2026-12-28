@@ -1,6 +1,6 @@
 [English](../en/stage-052.md) · [한국어](../ko/stage-052.md) · [日本語](../ja/stage-052.md) · [简体中文](../zh_CN/stage-052.md) · **繁體中文** · [Español](../es/stage-052.md) · [Français](../fr/stage-052.md) · [Deutsch](../de/stage-052.md) · [Português (Brasil)](../pt_BR/stage-052.md) · [Русский](../ru/stage-052.md) · [Polski](../pl/stage-052.md) · [Türkçe](../tr/stage-052.md) · [Italiano](../it/stage-052.md)
 
-# 關卡 52: Between the Rings
+# 關卡 52: 光環之間
 
 > 劇透：本頁會展示通關方法。
 

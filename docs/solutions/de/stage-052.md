@@ -1,6 +1,6 @@
 [English](../en/stage-052.md) · [한국어](../ko/stage-052.md) · [日本語](../ja/stage-052.md) · [简体中文](../zh_CN/stage-052.md) · [繁體中文](../zh_TW/stage-052.md) · [Español](../es/stage-052.md) · [Français](../fr/stage-052.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-052.md) · [Русский](../ru/stage-052.md) · [Polski](../pl/stage-052.md) · [Türkçe](../tr/stage-052.md) · [Italiano](../it/stage-052.md)
 
-# Level 52: Between the Rings
+# Level 52: Zwischen den Ringen
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

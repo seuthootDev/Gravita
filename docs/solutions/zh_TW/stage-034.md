@@ -1,6 +1,6 @@
 [English](../en/stage-034.md) · [한국어](../ko/stage-034.md) · [日本語](../ja/stage-034.md) · [简体中文](../zh_CN/stage-034.md) · **繁體中文** · [Español](../es/stage-034.md) · [Français](../fr/stage-034.md) · [Deutsch](../de/stage-034.md) · [Português (Brasil)](../pt_BR/stage-034.md) · [Русский](../ru/stage-034.md) · [Polski](../pl/stage-034.md) · [Türkçe](../tr/stage-034.md) · [Italiano](../it/stage-034.md)
 
-# 關卡 34: From Sprite to Sun
+# 關卡 34: 從精靈到太陽
 
 > 劇透：本頁會展示通關方法。
 

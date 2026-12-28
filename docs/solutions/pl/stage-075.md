@@ -1,6 +1,6 @@
 [English](../en/stage-075.md) · [한국어](../ko/stage-075.md) · [日本語](../ja/stage-075.md) · [简体中文](../zh_CN/stage-075.md) · [繁體中文](../zh_TW/stage-075.md) · [Español](../es/stage-075.md) · [Français](../fr/stage-075.md) · [Deutsch](../de/stage-075.md) · [Português (Brasil)](../pt_BR/stage-075.md) · [Русский](../ru/stage-075.md) · **Polski** · [Türkçe](../tr/stage-075.md) · [Italiano](../it/stage-075.md)
 
-# Poziom 75: Ride the Wave to the Door
+# Poziom 75: Na fali do drzwi
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

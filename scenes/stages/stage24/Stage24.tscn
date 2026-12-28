@@ -16,7 +16,7 @@ radius = 26.0
 [node name="Stage24" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage24"
-display_name = "Stage 24 — 튕겨 넘기"
+display_name = "S024_NAME"
 fuel_seconds = 0.7
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(40, 76)

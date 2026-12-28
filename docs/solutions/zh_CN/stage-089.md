@@ -1,6 +1,6 @@
 [English](../en/stage-089.md) · [한국어](../ko/stage-089.md) · [日本語](../ja/stage-089.md) · **简体中文** · [繁體中文](../zh_TW/stage-089.md) · [Español](../es/stage-089.md) · [Français](../fr/stage-089.md) · [Deutsch](../de/stage-089.md) · [Português (Brasil)](../pt_BR/stage-089.md) · [Русский](../ru/stage-089.md) · [Polski](../pl/stage-089.md) · [Türkçe](../tr/stage-089.md) · [Italiano](../it/stage-089.md)
 
-# 关卡 89: Not the Door You See
+# 关卡 89: 门不在所见之处
 
 > 剧透：本页会展示通关方法。
 

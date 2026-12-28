@@ -1,6 +1,6 @@
 [English](../en/stage-080.md) · [한국어](../ko/stage-080.md) · [日本語](../ja/stage-080.md) · [简体中文](../zh_CN/stage-080.md) · [繁體中文](../zh_TW/stage-080.md) · [Español](../es/stage-080.md) · [Français](../fr/stage-080.md) · [Deutsch](../de/stage-080.md) · [Português (Brasil)](../pt_BR/stage-080.md) · [Русский](../ru/stage-080.md) · **Polski** · [Türkçe](../tr/stage-080.md) · [Italiano](../it/stage-080.md)
 
-# Poziom 80: From Road to Wind
+# Poziom 80: Z drogi na wiatr
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

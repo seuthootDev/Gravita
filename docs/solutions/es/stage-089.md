@@ -1,6 +1,6 @@
 [English](../en/stage-089.md) · [한국어](../ko/stage-089.md) · [日本語](../ja/stage-089.md) · [简体中文](../zh_CN/stage-089.md) · [繁體中文](../zh_TW/stage-089.md) · **Español** · [Français](../fr/stage-089.md) · [Deutsch](../de/stage-089.md) · [Português (Brasil)](../pt_BR/stage-089.md) · [Русский](../ru/stage-089.md) · [Polski](../pl/stage-089.md) · [Türkçe](../tr/stage-089.md) · [Italiano](../it/stage-089.md)
 
-# Nivel 89: Not the Door You See
+# Nivel 89: No es la puerta que ves
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

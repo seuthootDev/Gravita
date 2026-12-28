@@ -1,6 +1,6 @@
 [English](../en/stage-018.md) · [한국어](../ko/stage-018.md) · [日本語](../ja/stage-018.md) · [简体中文](../zh_CN/stage-018.md) · [繁體中文](../zh_TW/stage-018.md) · [Español](../es/stage-018.md) · [Français](../fr/stage-018.md) · [Deutsch](../de/stage-018.md) · [Português (Brasil)](../pt_BR/stage-018.md) · [Русский](../ru/stage-018.md) · [Polski](../pl/stage-018.md) · [Türkçe](../tr/stage-018.md) · **Italiano**
 
-# Livello 18: Let It Simmer
+# Livello 18: A fuoco lento
 
 > Spoiler: questa pagina mostra come superare il livello.
 

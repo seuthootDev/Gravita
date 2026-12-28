@@ -1,6 +1,6 @@
 [English](../en/stage-088.md) · [한국어](../ko/stage-088.md) · [日本語](../ja/stage-088.md) · [简体中文](../zh_CN/stage-088.md) · **繁體中文** · [Español](../es/stage-088.md) · [Français](../fr/stage-088.md) · [Deutsch](../de/stage-088.md) · [Português (Brasil)](../pt_BR/stage-088.md) · [Русский](../ru/stage-088.md) · [Polski](../pl/stage-088.md) · [Türkçe](../tr/stage-088.md) · [Italiano](../it/stage-088.md)
 
-# 關卡 88: When the Storm Clears
+# 關卡 88: 待風暴散去
 
 > 劇透：本頁會展示通關方法。
 

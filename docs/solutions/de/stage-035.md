@@ -1,6 +1,6 @@
 [English](../en/stage-035.md) · [한국어](../ko/stage-035.md) · [日本語](../ja/stage-035.md) · [简体中文](../zh_CN/stage-035.md) · [繁體中文](../zh_TW/stage-035.md) · [Español](../es/stage-035.md) · [Français](../fr/stage-035.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-035.md) · [Русский](../ru/stage-035.md) · [Polski](../pl/stage-035.md) · [Türkçe](../tr/stage-035.md) · [Italiano](../it/stage-035.md)
 
-# Level 35: Beyond the Wormhole
+# Level 35: Jenseits des Wurmlochs
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

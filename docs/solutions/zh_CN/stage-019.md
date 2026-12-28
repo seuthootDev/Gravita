@@ -1,6 +1,6 @@
 [English](../en/stage-019.md) · [한국어](../ko/stage-019.md) · [日本語](../ja/stage-019.md) · **简体中文** · [繁體中文](../zh_TW/stage-019.md) · [Español](../es/stage-019.md) · [Français](../fr/stage-019.md) · [Deutsch](../de/stage-019.md) · [Português (Brasil)](../pt_BR/stage-019.md) · [Русский](../ru/stage-019.md) · [Polski](../pl/stage-019.md) · [Türkçe](../tr/stage-019.md) · [Italiano](../it/stage-019.md)
 
-# 关卡 19: Frost Brake
+# 关卡 19: 寒霜刹车
 
 > 剧透：本页会展示通关方法。
 

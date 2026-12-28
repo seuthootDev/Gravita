@@ -1,6 +1,6 @@
 [English](../en/stage-021.md) · [한국어](../ko/stage-021.md) · [日本語](../ja/stage-021.md) · **简体中文** · [繁體中文](../zh_TW/stage-021.md) · [Español](../es/stage-021.md) · [Français](../fr/stage-021.md) · [Deutsch](../de/stage-021.md) · [Português (Brasil)](../pt_BR/stage-021.md) · [Русский](../ru/stage-021.md) · [Polski](../pl/stage-021.md) · [Türkçe](../tr/stage-021.md) · [Italiano](../it/stage-021.md)
 
-# 关卡 21: Bend Around
+# 关卡 21: 弯着绕行
 
 > 剧透：本页会展示通关方法。
 

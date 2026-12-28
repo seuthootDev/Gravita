@@ -1,6 +1,6 @@
 [English](../en/stage-055.md) · [한국어](../ko/stage-055.md) · [日本語](../ja/stage-055.md) · [简体中文](../zh_CN/stage-055.md) · [繁體中文](../zh_TW/stage-055.md) · [Español](../es/stage-055.md) · [Français](../fr/stage-055.md) · [Deutsch](../de/stage-055.md) · **Português (Brasil)** · [Русский](../ru/stage-055.md) · [Polski](../pl/stage-055.md) · [Türkçe](../tr/stage-055.md) · [Italiano](../it/stage-055.md)
 
-# Fase 55: Magnetar Route
+# Fase 55: Rota do magnetar
 
 > Spoilers: esta página mostra como passar da fase.
 

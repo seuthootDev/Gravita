@@ -23,7 +23,7 @@ radius = 26.0
 [node name="Stage87" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage87"
-display_name = "Stage 87 — 세진 동안의 주황"
+display_name = "S087_NAME"
 fuel_seconds = 0.75
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(32, 59)
@@ -100,21 +100,21 @@ position = Vector2(636, 564)
 script = ExtResource("pt")
 index = 0
 element = NodePath("../../OrangePlanetM")
-label = "행성 M"
+label = "TESS_LBL_PLANET_M"
 
 [node name="P1" type="Node2D" parent="Room"]
 position = Vector2(732, 420)
 script = ExtResource("pt")
 index = 1
 element = NodePath("../../OrangeMagnet")
-label = "자기장"
+label = "TESS_LBL_MAGNET"
 
 [node name="P2" type="Node2D" parent="Room"]
 position = Vector2(900, 492)
 script = ExtResource("pt")
 index = 2
 element = NodePath("../../OrangeRefl")
-label = "반사판"
+label = "TESS_LBL_REFLECTOR"
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(98.3, 475.3)

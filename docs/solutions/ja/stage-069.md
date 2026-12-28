@@ -1,6 +1,6 @@
 [English](../en/stage-069.md) · [한국어](../ko/stage-069.md) · **日本語** · [简体中文](../zh_CN/stage-069.md) · [繁體中文](../zh_TW/stage-069.md) · [Español](../es/stage-069.md) · [Français](../fr/stage-069.md) · [Deutsch](../de/stage-069.md) · [Português (Brasil)](../pt_BR/stage-069.md) · [Русский](../ru/stage-069.md) · [Polski](../pl/stage-069.md) · [Türkçe](../tr/stage-069.md) · [Italiano](../it/stage-069.md)
 
-# ステージ 69: Step Aside to Receive
+# ステージ 69: よけて受け取る
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

@@ -86,7 +86,7 @@
 | 78 | [Save Room Inside the Lens](stage-078.md) | ✓ | ✓ | ✓ |
 | 79 | [Out of the Zone, Even Dragged](stage-079.md) | ✓ | ✓ | ✓ |
 | 80 | [From Road to Wind](stage-080.md) | ✓ | ✓ | ✓ |
-| 81 | [The Plate That Bends You Past the Wall](stage-081.md) | ✓ | ✓ | ✓ |
+| 81 | [A Plate to Turn Past the Wall](stage-081.md) | ✓ | ✓ | ✓ |
 | 82 | [Weight Across the Black Hole](stage-082.md) | ✓ | ✓ | ✓ |
 | 83 | [Wind at the Road's End](stage-083.md) | ✓ | ✓ | ✓ |
 | 84 | [Which Way to Wind](stage-084.md) | ✓ | ✓ | ✓ |

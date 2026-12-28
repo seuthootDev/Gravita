@@ -1,6 +1,6 @@
 [English](../en/stage-059.md) · [한국어](../ko/stage-059.md) · [日本語](../ja/stage-059.md) · [简体中文](../zh_CN/stage-059.md) · [繁體中文](../zh_TW/stage-059.md) · [Español](../es/stage-059.md) · [Français](../fr/stage-059.md) · [Deutsch](../de/stage-059.md) · [Português (Brasil)](../pt_BR/stage-059.md) · **Русский** · [Polski](../pl/stage-059.md) · [Türkçe](../tr/stage-059.md) · [Italiano](../it/stage-059.md)
 
-# Уровень 59: Push on the Way Out
+# Уровень 59: Толчок сразу на выходе
 
 > Спойлеры: здесь показано, как пройти уровень.
 

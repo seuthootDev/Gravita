@@ -1,6 +1,6 @@
 [English](../en/stage-058.md) · [한국어](../ko/stage-058.md) · [日本語](../ja/stage-058.md) · [简体中文](../zh_CN/stage-058.md) · **繁體中文** · [Español](../es/stage-058.md) · [Français](../fr/stage-058.md) · [Deutsch](../de/stage-058.md) · [Português (Brasil)](../pt_BR/stage-058.md) · [Русский](../ru/stage-058.md) · [Polski](../pl/stage-058.md) · [Türkçe](../tr/stage-058.md) · [Italiano](../it/stage-058.md)
 
-# 關卡 58: Choose Where to Bend
+# 關卡 58: 選好轉彎處
 
 > 劇透：本頁會展示通關方法。
 

@@ -1,6 +1,6 @@
 [English](../en/stage-021.md) · [한국어](../ko/stage-021.md) · **日本語** · [简体中文](../zh_CN/stage-021.md) · [繁體中文](../zh_TW/stage-021.md) · [Español](../es/stage-021.md) · [Français](../fr/stage-021.md) · [Deutsch](../de/stage-021.md) · [Português (Brasil)](../pt_BR/stage-021.md) · [Русский](../ru/stage-021.md) · [Polski](../pl/stage-021.md) · [Türkçe](../tr/stage-021.md) · [Italiano](../it/stage-021.md)
 
-# ステージ 21: Bend Around
+# ステージ 21: 曲がって回る
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

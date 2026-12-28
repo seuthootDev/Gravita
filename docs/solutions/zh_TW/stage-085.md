@@ -1,6 +1,6 @@
 [English](../en/stage-085.md) · [한국어](../ko/stage-085.md) · [日本語](../ja/stage-085.md) · [简体中文](../zh_CN/stage-085.md) · **繁體中文** · [Español](../es/stage-085.md) · [Français](../fr/stage-085.md) · [Deutsch](../de/stage-085.md) · [Português (Brasil)](../pt_BR/stage-085.md) · [Русский](../ru/stage-085.md) · [Polski](../pl/stage-085.md) · [Türkçe](../tr/stage-085.md) · [Italiano](../it/stage-085.md)
 
-# 關卡 85: Place the Door Yourself
+# 關卡 85: 門由我來放
 
 > 劇透：本頁會展示通關方法。
 

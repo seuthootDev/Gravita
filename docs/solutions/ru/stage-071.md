@@ -1,6 +1,6 @@
 [English](../en/stage-071.md) · [한국어](../ko/stage-071.md) · [日本語](../ja/stage-071.md) · [简体中文](../zh_CN/stage-071.md) · [繁體中文](../zh_TW/stage-071.md) · [Español](../es/stage-071.md) · [Français](../fr/stage-071.md) · [Deutsch](../de/stage-071.md) · [Português (Brasil)](../pt_BR/stage-071.md) · **Русский** · [Polski](../pl/stage-071.md) · [Türkçe](../tr/stage-071.md) · [Italiano](../it/stage-071.md)
 
-# Уровень 71: Longer in Tow
+# Уровень 71: С грузом — дольше
 
 > Спойлеры: здесь показано, как пройти уровень.
 

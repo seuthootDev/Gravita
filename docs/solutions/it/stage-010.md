@@ -1,6 +1,6 @@
 [English](../en/stage-010.md) · [한국어](../ko/stage-010.md) · [日本語](../ja/stage-010.md) · [简体中文](../zh_CN/stage-010.md) · [繁體中文](../zh_TW/stage-010.md) · [Español](../es/stage-010.md) · [Français](../fr/stage-010.md) · [Deutsch](../de/stage-010.md) · [Português (Brasil)](../pt_BR/stage-010.md) · [Русский](../ru/stage-010.md) · [Polski](../pl/stage-010.md) · [Türkçe](../tr/stage-010.md) · **Italiano**
 
-# Livello 10: Fork in the Road
+# Livello 10: Il bivio
 
 > Spoiler: questa pagina mostra come superare il livello.
 

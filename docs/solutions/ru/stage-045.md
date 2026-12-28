@@ -1,6 +1,6 @@
 [English](../en/stage-045.md) · [한국어](../ko/stage-045.md) · [日本語](../ja/stage-045.md) · [简体中文](../zh_CN/stage-045.md) · [繁體中文](../zh_TW/stage-045.md) · [Español](../es/stage-045.md) · [Français](../fr/stage-045.md) · [Deutsch](../de/stage-045.md) · [Português (Brasil)](../pt_BR/stage-045.md) · **Русский** · [Polski](../pl/stage-045.md) · [Türkçe](../tr/stage-045.md) · [Italiano](../it/stage-045.md)
 
-# Уровень 45: Only What You Were Given
+# Уровень 45: Только то, что дали
 
 > Спойлеры: здесь показано, как пройти уровень.
 

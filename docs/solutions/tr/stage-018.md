@@ -1,6 +1,6 @@
 [English](../en/stage-018.md) · [한국어](../ko/stage-018.md) · [日本語](../ja/stage-018.md) · [简体中文](../zh_CN/stage-018.md) · [繁體中文](../zh_TW/stage-018.md) · [Español](../es/stage-018.md) · [Français](../fr/stage-018.md) · [Deutsch](../de/stage-018.md) · [Português (Brasil)](../pt_BR/stage-018.md) · [Русский](../ru/stage-018.md) · [Polski](../pl/stage-018.md) · **Türkçe** · [Italiano](../it/stage-018.md)
 
-# Bölüm 18: Let It Simmer
+# Bölüm 18: Demlenmeye bırak
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

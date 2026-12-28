@@ -1,6 +1,6 @@
 [English](../en/stage-056.md) · [한국어](../ko/stage-056.md) · [日本語](../ja/stage-056.md) · [简体中文](../zh_CN/stage-056.md) · [繁體中文](../zh_TW/stage-056.md) · [Español](../es/stage-056.md) · [Français](../fr/stage-056.md) · [Deutsch](../de/stage-056.md) · [Português (Brasil)](../pt_BR/stage-056.md) · [Русский](../ru/stage-056.md) · **Polski** · [Türkçe](../tr/stage-056.md) · [Italiano](../it/stage-056.md)
 
-# Poziom 56: Sooner Than It Looks
+# Poziom 56: Wcześniej, niż się zdaje
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

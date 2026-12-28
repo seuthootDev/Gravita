@@ -1,6 +1,6 @@
 [English](../en/stage-020.md) · [한국어](../ko/stage-020.md) · [日本語](../ja/stage-020.md) · **简体中文** · [繁體中文](../zh_TW/stage-020.md) · [Español](../es/stage-020.md) · [Français](../fr/stage-020.md) · [Deutsch](../de/stage-020.md) · [Português (Brasil)](../pt_BR/stage-020.md) · [Русский](../ru/stage-020.md) · [Polski](../pl/stage-020.md) · [Türkçe](../tr/stage-020.md) · [Italiano](../it/stage-020.md)
 
-# 关卡 20: Over Fire, Into Ice
+# 关卡 20: 越过火，奔向冰
 
 > 剧透：本页会展示通关方法。
 

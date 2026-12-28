@@ -1,6 +1,6 @@
 [English](../en/stage-044.md) · [한국어](../ko/stage-044.md) · [日本語](../ja/stage-044.md) · [简体中文](../zh_CN/stage-044.md) · **繁體中文** · [Español](../es/stage-044.md) · [Français](../fr/stage-044.md) · [Deutsch](../de/stage-044.md) · [Português (Brasil)](../pt_BR/stage-044.md) · [Русский](../ru/stage-044.md) · [Polski](../pl/stage-044.md) · [Türkçe](../tr/stage-044.md) · [Italiano](../it/stage-044.md)
 
-# 關卡 44: Gust at the Wind's End
+# 關卡 44: 風盡處的陣風
 
 > 劇透：本頁會展示通關方法。
 

@@ -1,6 +1,6 @@
 [English](../en/stage-038.md) · [한국어](../ko/stage-038.md) · [日本語](../ja/stage-038.md) · [简体中文](../zh_CN/stage-038.md) · [繁體中文](../zh_TW/stage-038.md) · [Español](../es/stage-038.md) · [Français](../fr/stage-038.md) · [Deutsch](../de/stage-038.md) · [Português (Brasil)](../pt_BR/stage-038.md) · **Русский** · [Polski](../pl/stage-038.md) · [Türkçe](../tr/stage-038.md) · [Italiano](../it/stage-038.md)
 
-# Уровень 38: Leave on Violet
+# Уровень 38: Уходи на фиолетовом
 
 > Спойлеры: здесь показано, как пройти уровень.
 

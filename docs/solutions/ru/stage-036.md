@@ -1,6 +1,6 @@
 [English](../en/stage-036.md) · [한국어](../ko/stage-036.md) · [日本語](../ja/stage-036.md) · [简体中文](../zh_CN/stage-036.md) · [繁體中文](../zh_TW/stage-036.md) · [Español](../es/stage-036.md) · [Français](../fr/stage-036.md) · [Deutsch](../de/stage-036.md) · [Português (Brasil)](../pt_BR/stage-036.md) · **Русский** · [Polski](../pl/stage-036.md) · [Türkçe](../tr/stage-036.md) · [Italiano](../it/stage-036.md)
 
-# Уровень 36: Milky Way Crossing
+# Уровень 36: Переправа Млечного Пути
 
 > Спойлеры: здесь показано, как пройти уровень.
 

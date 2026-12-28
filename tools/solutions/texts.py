@@ -66,17 +66,6 @@ ITEMS = {
     "shield": ["Shield", "보호막", "シールド", "护盾", "護盾", "Escudo", "Bouclier", "Schild", "Escudo", "Щит", "Tarcza", "Kalkan", "Scudo"],
 }
 
-# 1~90 이름은 게임에 한국어만 있다(GameState.SLOT_NAMES). 다른 언어 문서는 이 영어 이름을 쓴다. 91~은 strings.csv.
-EN_NAMES = """First Orbit|Dance of the Moon|Chained Swing-bys|Event Horizon|Wormhole Relay|Turning Point|Meeting the Moon|Share It Out|When the Moon Rises|Fork in the Road
-The Beat|Bounce Back|Fuel Stop|Bounce on the Beat|Back for Fuel|Brushing the Frost|In One Go|Let It Simmer|Frost Brake|Over Fire, Into Ice
-Bend Around|Pick a Direction|Push Without Looking|Bounce Over|Bending in the Fog|Refuel Route|Fuel Left Over|Shortcut Beyond the Fog|Slow Down to Wrap Around|Once More After Fuel
-Skimming the Sun|Refuel Under Lightning|Behind the Storm|From Sprite to Sun|Beyond the Wormhole|Milky Way Crossing|Green Curtain|Leave on Violet|Burn at Periapsis|Wait One Lap
-Riding the Wind|Riding the Gust|Headwind Brake|Gust at the Wind's End|Only What You Were Given|Jet Bounce|Between the Beams|Before the Flash|Bounce, Then Past the Beam|Tower of Lightning
-First Bend|Between the Rings|S-Bend|Two Beats|Magnetar Route|Sooner Than It Looks|Leave as It Cools|Choose Where to Bend|Push on the Way Out|Early and Light
-While the Beam Rests|Through the Lock|Locked, but the Wind Pushes|Release Sets the Bounce|Push Once Refueled|Frozen for a Beat|Empty It to Fill It|As Late as You Stopped|Step Aside to Receive|Finish the Push Outside
-Longer in Tow|Pass While It Surges|While It Weakens|Freeze and the Window Shuts|Ride the Wave to the Door|The Trapped Road|Push Before You Get Off|Save Room Inside the Lens|Out of the Zone, Even Dragged|From Road to Wind
-The Plate That Bends You Past the Wall|Weight Across the Black Hole|Wind at the Road's End|Which Way to Wind|Place the Door Yourself|Frozen? Another Door|Orange While It Surges|When the Storm Clears|Not the Door You See|Return on the Gravity You Chose""".replace("\n", "|").split("|")
-assert len(EN_NAMES) == 90, len(EN_NAMES)
 for _k, _v in list(_T.items()) + list(ITEMS.items()):
     assert len(_v) == 13, (_k, len(_v))
 

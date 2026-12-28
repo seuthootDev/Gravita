@@ -1,6 +1,6 @@
 [English](../en/stage-012.md) · [한국어](../ko/stage-012.md) · [日本語](../ja/stage-012.md) · [简体中文](../zh_CN/stage-012.md) · [繁體中文](../zh_TW/stage-012.md) · [Español](../es/stage-012.md) · [Français](../fr/stage-012.md) · [Deutsch](../de/stage-012.md) · [Português (Brasil)](../pt_BR/stage-012.md) · [Русский](../ru/stage-012.md) · [Polski](../pl/stage-012.md) · **Türkçe** · [Italiano](../it/stage-012.md)
 
-# Bölüm 12: Bounce Back
+# Bölüm 12: Sekme
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

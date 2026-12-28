@@ -1,6 +1,6 @@
 [English](../en/stage-004.md) · [한국어](../ko/stage-004.md) · [日本語](../ja/stage-004.md) · [简体中文](../zh_CN/stage-004.md) · [繁體中文](../zh_TW/stage-004.md) · [Español](../es/stage-004.md) · [Français](../fr/stage-004.md) · [Deutsch](../de/stage-004.md) · [Português (Brasil)](../pt_BR/stage-004.md) · [Русский](../ru/stage-004.md) · **Polski** · [Türkçe](../tr/stage-004.md) · [Italiano](../it/stage-004.md)
 
-# Poziom 4: Event Horizon
+# Poziom 4: Horyzont zdarzeń
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

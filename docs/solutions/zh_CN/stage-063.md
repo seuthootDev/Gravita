@@ -1,6 +1,6 @@
 [English](../en/stage-063.md) · [한국어](../ko/stage-063.md) · [日本語](../ja/stage-063.md) · **简体中文** · [繁體中文](../zh_TW/stage-063.md) · [Español](../es/stage-063.md) · [Français](../fr/stage-063.md) · [Deutsch](../de/stage-063.md) · [Português (Brasil)](../pt_BR/stage-063.md) · [Русский](../ru/stage-063.md) · [Polski](../pl/stage-063.md) · [Türkçe](../tr/stage-063.md) · [Italiano](../it/stage-063.md)
 
-# 关卡 63: Locked, but the Wind Pushes
+# 关卡 63: 锁住了，风仍在推
 
 > 剧透：本页会展示通关方法。
 

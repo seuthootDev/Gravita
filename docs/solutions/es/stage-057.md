@@ -1,6 +1,6 @@
 [English](../en/stage-057.md) · [한국어](../ko/stage-057.md) · [日本語](../ja/stage-057.md) · [简体中文](../zh_CN/stage-057.md) · [繁體中文](../zh_TW/stage-057.md) · **Español** · [Français](../fr/stage-057.md) · [Deutsch](../de/stage-057.md) · [Português (Brasil)](../pt_BR/stage-057.md) · [Русский](../ru/stage-057.md) · [Polski](../pl/stage-057.md) · [Türkçe](../tr/stage-057.md) · [Italiano](../it/stage-057.md)
 
-# Nivel 57: Leave as It Cools
+# Nivel 57: Sal cuando se enfríe
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

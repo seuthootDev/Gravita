@@ -1,6 +1,6 @@
 [English](../en/stage-080.md) · [한국어](../ko/stage-080.md) · [日本語](../ja/stage-080.md) · **简体中文** · [繁體中文](../zh_TW/stage-080.md) · [Español](../es/stage-080.md) · [Français](../fr/stage-080.md) · [Deutsch](../de/stage-080.md) · [Português (Brasil)](../pt_BR/stage-080.md) · [Русский](../ru/stage-080.md) · [Polski](../pl/stage-080.md) · [Türkçe](../tr/stage-080.md) · [Italiano](../it/stage-080.md)
 
-# 关卡 80: From Road to Wind
+# 关卡 80: 从路上换乘风
 
 > 剧透：本页会展示通关方法。
 

@@ -1,6 +1,6 @@
 [English](../en/stage-035.md) · [한국어](../ko/stage-035.md) · [日本語](../ja/stage-035.md) · [简体中文](../zh_CN/stage-035.md) · [繁體中文](../zh_TW/stage-035.md) · [Español](../es/stage-035.md) · [Français](../fr/stage-035.md) · [Deutsch](../de/stage-035.md) · [Português (Brasil)](../pt_BR/stage-035.md) · [Русский](../ru/stage-035.md) · [Polski](../pl/stage-035.md) · **Türkçe** · [Italiano](../it/stage-035.md)
 
-# Bölüm 35: Beyond the Wormhole
+# Bölüm 35: Solucan deliğinin ötesi
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

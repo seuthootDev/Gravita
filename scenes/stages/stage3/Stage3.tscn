@@ -18,7 +18,7 @@ radius = 26.0
 [node name="Stage3" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage3"
-display_name = "Stage 3 — 연쇄 스윙바이"
+display_name = "S003_NAME"
 fuel_seconds = 3.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(150, 274)

@@ -1,6 +1,6 @@
 [English](../en/stage-035.md) · [한국어](../ko/stage-035.md) · [日本語](../ja/stage-035.md) · [简体中文](../zh_CN/stage-035.md) · [繁體中文](../zh_TW/stage-035.md) · [Español](../es/stage-035.md) · [Français](../fr/stage-035.md) · [Deutsch](../de/stage-035.md) · [Português (Brasil)](../pt_BR/stage-035.md) · [Русский](../ru/stage-035.md) · **Polski** · [Türkçe](../tr/stage-035.md) · [Italiano](../it/stage-035.md)
 
-# Poziom 35: Beyond the Wormhole
+# Poziom 35: Po drugiej stronie tunelu
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

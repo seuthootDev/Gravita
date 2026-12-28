@@ -1,6 +1,6 @@
 [English](../en/stage-068.md) · [한국어](../ko/stage-068.md) · [日本語](../ja/stage-068.md) · [简体中文](../zh_CN/stage-068.md) · **繁體中文** · [Español](../es/stage-068.md) · [Français](../fr/stage-068.md) · [Deutsch](../de/stage-068.md) · [Português (Brasil)](../pt_BR/stage-068.md) · [Русский](../ru/stage-068.md) · [Polski](../pl/stage-068.md) · [Türkçe](../tr/stage-068.md) · [Italiano](../it/stage-068.md)
 
-# 關卡 68: As Late as You Stopped
+# 關卡 68: 停多久就晚多久
 
 > 劇透：本頁會展示通關方法。
 

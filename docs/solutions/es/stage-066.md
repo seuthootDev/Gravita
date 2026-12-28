@@ -1,6 +1,6 @@
 [English](../en/stage-066.md) · [한국어](../ko/stage-066.md) · [日本語](../ja/stage-066.md) · [简体中文](../zh_CN/stage-066.md) · [繁體中文](../zh_TW/stage-066.md) · **Español** · [Français](../fr/stage-066.md) · [Deutsch](../de/stage-066.md) · [Português (Brasil)](../pt_BR/stage-066.md) · [Русский](../ru/stage-066.md) · [Polski](../pl/stage-066.md) · [Türkçe](../tr/stage-066.md) · [Italiano](../it/stage-066.md)
 
-# Nivel 66: Frozen for a Beat
+# Nivel 66: Un compás congelado
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

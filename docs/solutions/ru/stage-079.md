@@ -1,6 +1,6 @@
 [English](../en/stage-079.md) · [한국어](../ko/stage-079.md) · [日本語](../ja/stage-079.md) · [简体中文](../zh_CN/stage-079.md) · [繁體中文](../zh_TW/stage-079.md) · [Español](../es/stage-079.md) · [Français](../fr/stage-079.md) · [Deutsch](../de/stage-079.md) · [Português (Brasil)](../pt_BR/stage-079.md) · **Русский** · [Polski](../pl/stage-079.md) · [Türkçe](../tr/stage-079.md) · [Italiano](../it/stage-079.md)
 
-# Уровень 79: Out of the Zone, Even Dragged
+# Уровень 79: Прочь из зоны, хоть и тянет
 
 > Спойлеры: здесь показано, как пройти уровень.
 

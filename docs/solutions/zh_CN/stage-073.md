@@ -1,6 +1,6 @@
 [English](../en/stage-073.md) · [한국어](../ko/stage-073.md) · [日本語](../ja/stage-073.md) · **简体中文** · [繁體中文](../zh_TW/stage-073.md) · [Español](../es/stage-073.md) · [Français](../fr/stage-073.md) · [Deutsch](../de/stage-073.md) · [Português (Brasil)](../pt_BR/stage-073.md) · [Русский](../ru/stage-073.md) · [Polski](../pl/stage-073.md) · [Türkçe](../tr/stage-073.md) · [Italiano](../it/stage-073.md)
 
-# 关卡 73: While It Weakens
+# 关卡 73: 趁它变弱
 
 > 剧透：本页会展示通关方法。
 

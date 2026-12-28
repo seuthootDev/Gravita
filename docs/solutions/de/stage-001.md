@@ -1,6 +1,6 @@
 [English](../en/stage-001.md) · [한국어](../ko/stage-001.md) · [日本語](../ja/stage-001.md) · [简体中文](../zh_CN/stage-001.md) · [繁體中文](../zh_TW/stage-001.md) · [Español](../es/stage-001.md) · [Français](../fr/stage-001.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-001.md) · [Русский](../ru/stage-001.md) · [Polski](../pl/stage-001.md) · [Türkçe](../tr/stage-001.md) · [Italiano](../it/stage-001.md)
 
-# Level 1: First Orbit
+# Level 1: Erste Umlaufbahn
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-082.md) · [한국어](../ko/stage-082.md) · [日本語](../ja/stage-082.md) · [简体中文](../zh_CN/stage-082.md) · [繁體中文](../zh_TW/stage-082.md) · [Español](../es/stage-082.md) · [Français](../fr/stage-082.md) · [Deutsch](../de/stage-082.md) · **Português (Brasil)** · [Русский](../ru/stage-082.md) · [Polski](../pl/stage-082.md) · [Türkçe](../tr/stage-082.md) · [Italiano](../it/stage-082.md)
 
-# Fase 82: Weight Across the Black Hole
+# Fase 82: Peso do outro lado
 
 > Spoilers: esta página mostra como passar da fase.
 

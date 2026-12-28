@@ -1,6 +1,6 @@
 [English](../en/stage-086.md) · [한국어](../ko/stage-086.md) · [日本語](../ja/stage-086.md) · [简体中文](../zh_CN/stage-086.md) · [繁體中文](../zh_TW/stage-086.md) · [Español](../es/stage-086.md) · [Français](../fr/stage-086.md) · [Deutsch](../de/stage-086.md) · **Português (Brasil)** · [Русский](../ru/stage-086.md) · [Polski](../pl/stage-086.md) · [Türkçe](../tr/stage-086.md) · [Italiano](../it/stage-086.md)
 
-# Fase 86: Frozen? Another Door
+# Fase 86: Congelou? Outra porta
 
 > Spoilers: esta página mostra como passar da fase.
 

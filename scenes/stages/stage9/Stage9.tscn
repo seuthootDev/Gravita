@@ -17,7 +17,7 @@ radius = 26.0
 [node name="Stage9" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage9"
-display_name = "Stage 9 — 달이 떠오르면"
+display_name = "S009_NAME"
 fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(700, 754)

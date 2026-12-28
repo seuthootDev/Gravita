@@ -1,6 +1,6 @@
 [English](../en/stage-060.md) · [한국어](../ko/stage-060.md) · [日本語](../ja/stage-060.md) · [简体中文](../zh_CN/stage-060.md) · [繁體中文](../zh_TW/stage-060.md) · [Español](../es/stage-060.md) · [Français](../fr/stage-060.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-060.md) · [Русский](../ru/stage-060.md) · [Polski](../pl/stage-060.md) · [Türkçe](../tr/stage-060.md) · [Italiano](../it/stage-060.md)
 
-# Level 60: Early and Light
+# Level 60: Früh und sanft
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

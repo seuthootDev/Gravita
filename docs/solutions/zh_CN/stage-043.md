@@ -1,6 +1,6 @@
 [English](../en/stage-043.md) · [한국어](../ko/stage-043.md) · [日本語](../ja/stage-043.md) · **简体中文** · [繁體中文](../zh_TW/stage-043.md) · [Español](../es/stage-043.md) · [Français](../fr/stage-043.md) · [Deutsch](../de/stage-043.md) · [Português (Brasil)](../pt_BR/stage-043.md) · [Русский](../ru/stage-043.md) · [Polski](../pl/stage-043.md) · [Türkçe](../tr/stage-043.md) · [Italiano](../it/stage-043.md)
 
-# 关卡 43: Headwind Brake
+# 关卡 43: 逆风刹车
 
 > 剧透：本页会展示通关方法。
 

@@ -1,6 +1,6 @@
 [English](../en/stage-017.md) · [한국어](../ko/stage-017.md) · [日本語](../ja/stage-017.md) · [简体中文](../zh_CN/stage-017.md) · [繁體中文](../zh_TW/stage-017.md) · [Español](../es/stage-017.md) · [Français](../fr/stage-017.md) · [Deutsch](../de/stage-017.md) · **Português (Brasil)** · [Русский](../ru/stage-017.md) · [Polski](../pl/stage-017.md) · [Türkçe](../tr/stage-017.md) · [Italiano](../it/stage-017.md)
 
-# Fase 17: In One Go
+# Fase 17: De uma vez só
 
 > Spoilers: esta página mostra como passar da fase.
 

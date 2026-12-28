@@ -1,6 +1,6 @@
 [English](../en/stage-040.md) · [한국어](../ko/stage-040.md) · [日本語](../ja/stage-040.md) · [简体中文](../zh_CN/stage-040.md) · [繁體中文](../zh_TW/stage-040.md) · [Español](../es/stage-040.md) · [Français](../fr/stage-040.md) · [Deutsch](../de/stage-040.md) · [Português (Brasil)](../pt_BR/stage-040.md) · **Русский** · [Polski](../pl/stage-040.md) · [Türkçe](../tr/stage-040.md) · [Italiano](../it/stage-040.md)
 
-# Уровень 40: Wait One Lap
+# Уровень 40: Потерпи один круг
 
 > Спойлеры: здесь показано, как пройти уровень.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-012.md) · [한국어](../ko/stage-012.md) · [日本語](../ja/stage-012.md) · **简体中文** · [繁體中文](../zh_TW/stage-012.md) · [Español](../es/stage-012.md) · [Français](../fr/stage-012.md) · [Deutsch](../de/stage-012.md) · [Português (Brasil)](../pt_BR/stage-012.md) · [Русский](../ru/stage-012.md) · [Polski](../pl/stage-012.md) · [Türkçe](../tr/stage-012.md) · [Italiano](../it/stage-012.md)
 
-# 关卡 12: Bounce Back
+# 关卡 12: 反弹
 
 > 剧透：本页会展示通关方法。
 

@@ -19,7 +19,7 @@ radius = 26.0
 [node name="Stage68" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage68"
-display_name = "Stage 68 — 멈춘 만큼 늦게"
+display_name = "S068_NAME"
 fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(216, 264)

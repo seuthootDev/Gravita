@@ -1,6 +1,6 @@
 [English](../en/stage-035.md) · [한국어](../ko/stage-035.md) · [日本語](../ja/stage-035.md) · [简体中文](../zh_CN/stage-035.md) · [繁體中文](../zh_TW/stage-035.md) · **Español** · [Français](../fr/stage-035.md) · [Deutsch](../de/stage-035.md) · [Português (Brasil)](../pt_BR/stage-035.md) · [Русский](../ru/stage-035.md) · [Polski](../pl/stage-035.md) · [Türkçe](../tr/stage-035.md) · [Italiano](../it/stage-035.md)
 
-# Nivel 35: Beyond the Wormhole
+# Nivel 35: Más allá del agujero
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

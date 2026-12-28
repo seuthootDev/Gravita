@@ -1,6 +1,6 @@
 [English](../en/stage-082.md) · [한국어](../ko/stage-082.md) · [日本語](../ja/stage-082.md) · [简体中文](../zh_CN/stage-082.md) · [繁體中文](../zh_TW/stage-082.md) · **Español** · [Français](../fr/stage-082.md) · [Deutsch](../de/stage-082.md) · [Português (Brasil)](../pt_BR/stage-082.md) · [Русский](../ru/stage-082.md) · [Polski](../pl/stage-082.md) · [Türkçe](../tr/stage-082.md) · [Italiano](../it/stage-082.md)
 
-# Nivel 82: Weight Across the Black Hole
+# Nivel 82: Peso frente al agujero
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

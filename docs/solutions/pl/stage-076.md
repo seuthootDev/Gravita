@@ -1,6 +1,6 @@
 [English](../en/stage-076.md) · [한국어](../ko/stage-076.md) · [日本語](../ja/stage-076.md) · [简体中文](../zh_CN/stage-076.md) · [繁體中文](../zh_TW/stage-076.md) · [Español](../es/stage-076.md) · [Français](../fr/stage-076.md) · [Deutsch](../de/stage-076.md) · [Português (Brasil)](../pt_BR/stage-076.md) · [Русский](../ru/stage-076.md) · **Polski** · [Türkçe](../tr/stage-076.md) · [Italiano](../it/stage-076.md)
 
-# Poziom 76: The Trapped Road
+# Poziom 76: Droga pełna pułapek
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

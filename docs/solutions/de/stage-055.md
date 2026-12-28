@@ -1,6 +1,6 @@
 [English](../en/stage-055.md) · [한국어](../ko/stage-055.md) · [日本語](../ja/stage-055.md) · [简体中文](../zh_CN/stage-055.md) · [繁體中文](../zh_TW/stage-055.md) · [Español](../es/stage-055.md) · [Français](../fr/stage-055.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-055.md) · [Русский](../ru/stage-055.md) · [Polski](../pl/stage-055.md) · [Türkçe](../tr/stage-055.md) · [Italiano](../it/stage-055.md)
 
-# Level 55: Magnetar Route
+# Level 55: Magnetar-Route
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

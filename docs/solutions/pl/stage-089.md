@@ -1,6 +1,6 @@
 [English](../en/stage-089.md) · [한국어](../ko/stage-089.md) · [日本語](../ja/stage-089.md) · [简体中文](../zh_CN/stage-089.md) · [繁體中文](../zh_TW/stage-089.md) · [Español](../es/stage-089.md) · [Français](../fr/stage-089.md) · [Deutsch](../de/stage-089.md) · [Português (Brasil)](../pt_BR/stage-089.md) · [Русский](../ru/stage-089.md) · **Polski** · [Türkçe](../tr/stage-089.md) · [Italiano](../it/stage-089.md)
 
-# Poziom 89: Not the Door You See
+# Poziom 89: Nie te drzwi, które widzisz
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

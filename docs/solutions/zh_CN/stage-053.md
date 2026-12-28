@@ -1,6 +1,6 @@
 [English](../en/stage-053.md) · [한국어](../ko/stage-053.md) · [日本語](../ja/stage-053.md) · **简体中文** · [繁體中文](../zh_TW/stage-053.md) · [Español](../es/stage-053.md) · [Français](../fr/stage-053.md) · [Deutsch](../de/stage-053.md) · [Português (Brasil)](../pt_BR/stage-053.md) · [Русский](../ru/stage-053.md) · [Polski](../pl/stage-053.md) · [Türkçe](../tr/stage-053.md) · [Italiano](../it/stage-053.md)
 
-# 关卡 53: S-Bend
+# 关卡 53: S形弯
 
 > 剧透：本页会展示通关方法。
 

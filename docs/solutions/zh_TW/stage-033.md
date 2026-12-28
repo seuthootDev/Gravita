@@ -1,6 +1,6 @@
 [English](../en/stage-033.md) · [한국어](../ko/stage-033.md) · [日本語](../ja/stage-033.md) · [简体中文](../zh_CN/stage-033.md) · **繁體中文** · [Español](../es/stage-033.md) · [Français](../fr/stage-033.md) · [Deutsch](../de/stage-033.md) · [Português (Brasil)](../pt_BR/stage-033.md) · [Русский](../ru/stage-033.md) · [Polski](../pl/stage-033.md) · [Türkçe](../tr/stage-033.md) · [Italiano](../it/stage-033.md)
 
-# 關卡 33: Behind the Storm
+# 關卡 33: 緊隨風暴之後
 
 > 劇透：本頁會展示通關方法。
 

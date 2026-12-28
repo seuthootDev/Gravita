@@ -1,6 +1,6 @@
 [English](../en/stage-014.md) · [한국어](../ko/stage-014.md) · [日本語](../ja/stage-014.md) · [简体中文](../zh_CN/stage-014.md) · [繁體中文](../zh_TW/stage-014.md) · [Español](../es/stage-014.md) · [Français](../fr/stage-014.md) · [Deutsch](../de/stage-014.md) · [Português (Brasil)](../pt_BR/stage-014.md) · [Русский](../ru/stage-014.md) · **Polski** · [Türkçe](../tr/stage-014.md) · [Italiano](../it/stage-014.md)
 
-# Poziom 14: Bounce on the Beat
+# Poziom 14: Odbicie w rytmie
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-009.md) · [한국어](../ko/stage-009.md) · [日本語](../ja/stage-009.md) · [简体中文](../zh_CN/stage-009.md) · [繁體中文](../zh_TW/stage-009.md) · [Español](../es/stage-009.md) · [Français](../fr/stage-009.md) · [Deutsch](../de/stage-009.md) · [Português (Brasil)](../pt_BR/stage-009.md) · [Русский](../ru/stage-009.md) · **Polski** · [Türkçe](../tr/stage-009.md) · [Italiano](../it/stage-009.md)
 
-# Poziom 9: When the Moon Rises
+# Poziom 9: Gdy wzejdzie księżyc
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

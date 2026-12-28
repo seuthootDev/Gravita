@@ -1,6 +1,6 @@
 [English](../en/stage-047.md) · [한국어](../ko/stage-047.md) · [日本語](../ja/stage-047.md) · [简体中文](../zh_CN/stage-047.md) · [繁體中文](../zh_TW/stage-047.md) · [Español](../es/stage-047.md) · **Français** · [Deutsch](../de/stage-047.md) · [Português (Brasil)](../pt_BR/stage-047.md) · [Русский](../ru/stage-047.md) · [Polski](../pl/stage-047.md) · [Türkçe](../tr/stage-047.md) · [Italiano](../it/stage-047.md)
 
-# Niveau 47: Between the Beams
+# Niveau 47: Entre les faisceaux
 
 > Spoilers : cette page montre comment réussir le niveau.
 

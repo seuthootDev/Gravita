@@ -1,6 +1,6 @@
 [English](../en/stage-073.md) · [한국어](../ko/stage-073.md) · [日本語](../ja/stage-073.md) · [简体中文](../zh_CN/stage-073.md) · [繁體中文](../zh_TW/stage-073.md) · **Español** · [Français](../fr/stage-073.md) · [Deutsch](../de/stage-073.md) · [Português (Brasil)](../pt_BR/stage-073.md) · [Русский](../ru/stage-073.md) · [Polski](../pl/stage-073.md) · [Türkçe](../tr/stage-073.md) · [Italiano](../it/stage-073.md)
 
-# Nivel 73: While It Weakens
+# Nivel 73: Mientras se debilita
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

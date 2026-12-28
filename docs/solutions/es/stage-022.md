@@ -1,6 +1,6 @@
 [English](../en/stage-022.md) · [한국어](../ko/stage-022.md) · [日本語](../ja/stage-022.md) · [简体中文](../zh_CN/stage-022.md) · [繁體中文](../zh_TW/stage-022.md) · **Español** · [Français](../fr/stage-022.md) · [Deutsch](../de/stage-022.md) · [Português (Brasil)](../pt_BR/stage-022.md) · [Русский](../ru/stage-022.md) · [Polski](../pl/stage-022.md) · [Türkçe](../tr/stage-022.md) · [Italiano](../it/stage-022.md)
 
-# Nivel 22: Pick a Direction
+# Nivel 22: Elige un rumbo
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

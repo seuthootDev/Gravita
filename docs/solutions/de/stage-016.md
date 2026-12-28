@@ -1,6 +1,6 @@
 [English](../en/stage-016.md) · [한국어](../ko/stage-016.md) · [日本語](../ja/stage-016.md) · [简体中文](../zh_CN/stage-016.md) · [繁體中文](../zh_TW/stage-016.md) · [Español](../es/stage-016.md) · [Français](../fr/stage-016.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-016.md) · [Русский](../ru/stage-016.md) · [Polski](../pl/stage-016.md) · [Türkçe](../tr/stage-016.md) · [Italiano](../it/stage-016.md)
 
-# Level 16: Brushing the Frost
+# Level 16: Den Frost streifen
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

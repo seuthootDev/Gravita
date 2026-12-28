@@ -20,7 +20,7 @@ radius = 26.0
 [node name="Stage28" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage28"
-display_name = "Stage 28 — 안개 너머 지름길"
+display_name = "S028_NAME"
 fuel_seconds = 1.0
 world_bounds = Rect2(0, 0, 1728, 756)
 solution_thrust = PackedInt32Array(90, 124, 281, 301)

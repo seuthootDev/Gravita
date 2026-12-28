@@ -1,6 +1,6 @@
 [English](../en/stage-089.md) · [한국어](../ko/stage-089.md) · [日本語](../ja/stage-089.md) · [简体中文](../zh_CN/stage-089.md) · [繁體中文](../zh_TW/stage-089.md) · [Español](../es/stage-089.md) · [Français](../fr/stage-089.md) · [Deutsch](../de/stage-089.md) · [Português (Brasil)](../pt_BR/stage-089.md) · **Русский** · [Polski](../pl/stage-089.md) · [Türkçe](../tr/stage-089.md) · [Italiano](../it/stage-089.md)
 
-# Уровень 89: Not the Door You See
+# Уровень 89: Не та дверь, что видишь
 
 > Спойлеры: здесь показано, как пройти уровень.
 

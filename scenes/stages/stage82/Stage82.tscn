@@ -23,7 +23,7 @@ radius = 26.0
 [node name="Stage82" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage82"
-display_name = "Stage 82 — 블랙홀 반대편에 무게"
+display_name = "S082_NAME"
 fuel_seconds = 0.6
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(60, 87)
@@ -83,21 +83,21 @@ position = Vector2(456, 488)
 script = ExtResource("pt")
 index = 0
 element = NodePath("../../OrangeMagnet")
-label = "자기장"
+label = "TESS_LBL_MAGNET"
 
 [node name="P1" type="Node2D" parent="Room"]
 position = Vector2(664, 408)
 script = ExtResource("pt")
 index = 1
 element = NodePath("../../OrangeRefl")
-label = "반사판"
+label = "TESS_LBL_REFLECTOR"
 
 [node name="P2" type="Node2D" parent="Room"]
 position = Vector2(760, 232)
 script = ExtResource("pt")
 index = 2
 element = NodePath("../../OrangePlanet")
-label = "행성 M"
+label = "TESS_LBL_PLANET_M"
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(158.9, 399.7)

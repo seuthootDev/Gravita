@@ -1,6 +1,6 @@
 [English](../en/stage-034.md) · [한국어](../ko/stage-034.md) · [日本語](../ja/stage-034.md) · [简体中文](../zh_CN/stage-034.md) · [繁體中文](../zh_TW/stage-034.md) · [Español](../es/stage-034.md) · [Français](../fr/stage-034.md) · [Deutsch](../de/stage-034.md) · [Português (Brasil)](../pt_BR/stage-034.md) · **Русский** · [Polski](../pl/stage-034.md) · [Türkçe](../tr/stage-034.md) · [Italiano](../it/stage-034.md)
 
-# Уровень 34: From Sprite to Sun
+# Уровень 34: От спрайта к Солнцу
 
 > Спойлеры: здесь показано, как пройти уровень.
 

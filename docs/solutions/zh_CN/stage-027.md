@@ -1,6 +1,6 @@
 [English](../en/stage-027.md) · [한국어](../ko/stage-027.md) · [日本語](../ja/stage-027.md) · **简体中文** · [繁體中文](../zh_TW/stage-027.md) · [Español](../es/stage-027.md) · [Français](../fr/stage-027.md) · [Deutsch](../de/stage-027.md) · [Português (Brasil)](../pt_BR/stage-027.md) · [Русский](../ru/stage-027.md) · [Polski](../pl/stage-027.md) · [Türkçe](../tr/stage-027.md) · [Italiano](../it/stage-027.md)
 
-# 关卡 27: Fuel Left Over
+# 关卡 27: 留下的燃料
 
 > 剧透：本页会展示通关方法。
 

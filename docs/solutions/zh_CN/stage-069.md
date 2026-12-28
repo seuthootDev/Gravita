@@ -1,6 +1,6 @@
 [English](../en/stage-069.md) · [한국어](../ko/stage-069.md) · [日本語](../ja/stage-069.md) · **简体中文** · [繁體中文](../zh_TW/stage-069.md) · [Español](../es/stage-069.md) · [Français](../fr/stage-069.md) · [Deutsch](../de/stage-069.md) · [Português (Brasil)](../pt_BR/stage-069.md) · [Русский](../ru/stage-069.md) · [Polski](../pl/stage-069.md) · [Türkçe](../tr/stage-069.md) · [Italiano](../it/stage-069.md)
 
-# 关卡 69: Step Aside to Receive
+# 关卡 69: 侧身去接
 
 > 剧透：本页会展示通关方法。
 

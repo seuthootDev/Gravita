@@ -1,6 +1,6 @@
 [English](../en/stage-028.md) · [한국어](../ko/stage-028.md) · [日本語](../ja/stage-028.md) · [简体中文](../zh_CN/stage-028.md) · [繁體中文](../zh_TW/stage-028.md) · [Español](../es/stage-028.md) · **Français** · [Deutsch](../de/stage-028.md) · [Português (Brasil)](../pt_BR/stage-028.md) · [Русский](../ru/stage-028.md) · [Polski](../pl/stage-028.md) · [Türkçe](../tr/stage-028.md) · [Italiano](../it/stage-028.md)
 
-# Niveau 28: Shortcut Beyond the Fog
+# Niveau 28: Raccourci dans la brume
 
 > Spoilers : cette page montre comment réussir le niveau.
 

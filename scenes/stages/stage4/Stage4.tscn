@@ -14,7 +14,7 @@ radius = 26.0
 [node name="Stage4" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage4"
-display_name = "Stage 4 — 사건의 지평선"
+display_name = "S004_NAME"
 fuel_seconds = 2.0
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(100, 190)

@@ -1,6 +1,6 @@
 [English](../en/stage-028.md) · [한국어](../ko/stage-028.md) · [日本語](../ja/stage-028.md) · [简体中文](../zh_CN/stage-028.md) · [繁體中文](../zh_TW/stage-028.md) · [Español](../es/stage-028.md) · [Français](../fr/stage-028.md) · [Deutsch](../de/stage-028.md) · [Português (Brasil)](../pt_BR/stage-028.md) · [Русский](../ru/stage-028.md) · **Polski** · [Türkçe](../tr/stage-028.md) · [Italiano](../it/stage-028.md)
 
-# Poziom 28: Shortcut Beyond the Fog
+# Poziom 28: Skrót za mgłą
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-067.md) · [한국어](../ko/stage-067.md) · [日本語](../ja/stage-067.md) · [简体中文](../zh_CN/stage-067.md) · **繁體中文** · [Español](../es/stage-067.md) · [Français](../fr/stage-067.md) · [Deutsch](../de/stage-067.md) · [Português (Brasil)](../pt_BR/stage-067.md) · [Русский](../ru/stage-067.md) · [Polski](../pl/stage-067.md) · [Türkçe](../tr/stage-067.md) · [Italiano](../it/stage-067.md)
 
-# 關卡 67: Empty It to Fill It
+# 關卡 67: 清空才能裝滿
 
 > 劇透：本頁會展示通關方法。
 

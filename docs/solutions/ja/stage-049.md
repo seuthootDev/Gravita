@@ -1,6 +1,6 @@
 [English](../en/stage-049.md) · [한국어](../ko/stage-049.md) · **日本語** · [简体中文](../zh_CN/stage-049.md) · [繁體中文](../zh_TW/stage-049.md) · [Español](../es/stage-049.md) · [Français](../fr/stage-049.md) · [Deutsch](../de/stage-049.md) · [Português (Brasil)](../pt_BR/stage-049.md) · [Русский](../ru/stage-049.md) · [Polski](../pl/stage-049.md) · [Türkçe](../tr/stage-049.md) · [Italiano](../it/stage-049.md)
 
-# ステージ 49: Bounce, Then Past the Beam
+# ステージ 49: 跳ねてビームの先へ
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

@@ -1,6 +1,6 @@
 [English](../en/stage-051.md) · [한국어](../ko/stage-051.md) · [日本語](../ja/stage-051.md) · [简体中文](../zh_CN/stage-051.md) · [繁體中文](../zh_TW/stage-051.md) · [Español](../es/stage-051.md) · **Français** · [Deutsch](../de/stage-051.md) · [Português (Brasil)](../pt_BR/stage-051.md) · [Русский](../ru/stage-051.md) · [Polski](../pl/stage-051.md) · [Türkçe](../tr/stage-051.md) · [Italiano](../it/stage-051.md)
 
-# Niveau 51: First Bend
+# Niveau 51: Premier coude
 
 > Spoilers : cette page montre comment réussir le niveau.
 

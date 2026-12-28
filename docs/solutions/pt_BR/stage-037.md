@@ -1,6 +1,6 @@
 [English](../en/stage-037.md) · [한국어](../ko/stage-037.md) · [日本語](../ja/stage-037.md) · [简体中文](../zh_CN/stage-037.md) · [繁體中文](../zh_TW/stage-037.md) · [Español](../es/stage-037.md) · [Français](../fr/stage-037.md) · [Deutsch](../de/stage-037.md) · **Português (Brasil)** · [Русский](../ru/stage-037.md) · [Polski](../pl/stage-037.md) · [Türkçe](../tr/stage-037.md) · [Italiano](../it/stage-037.md)
 
-# Fase 37: Green Curtain
+# Fase 37: Cortina verde
 
 > Spoilers: esta página mostra como passar da fase.
 

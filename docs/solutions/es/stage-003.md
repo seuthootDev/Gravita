@@ -1,6 +1,6 @@
 [English](../en/stage-003.md) · [한국어](../ko/stage-003.md) · [日本語](../ja/stage-003.md) · [简体中文](../zh_CN/stage-003.md) · [繁體中文](../zh_TW/stage-003.md) · **Español** · [Français](../fr/stage-003.md) · [Deutsch](../de/stage-003.md) · [Português (Brasil)](../pt_BR/stage-003.md) · [Русский](../ru/stage-003.md) · [Polski](../pl/stage-003.md) · [Türkçe](../tr/stage-003.md) · [Italiano](../it/stage-003.md)
 
-# Nivel 3: Chained Swing-bys
+# Nivel 3: Asistencias en cadena
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

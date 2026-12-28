@@ -1,6 +1,6 @@
 [English](../en/stage-029.md) · [한국어](../ko/stage-029.md) · [日本語](../ja/stage-029.md) · [简体中文](../zh_CN/stage-029.md) · [繁體中文](../zh_TW/stage-029.md) · [Español](../es/stage-029.md) · [Français](../fr/stage-029.md) · [Deutsch](../de/stage-029.md) · [Português (Brasil)](../pt_BR/stage-029.md) · **Русский** · [Polski](../pl/stage-029.md) · [Türkçe](../tr/stage-029.md) · [Italiano](../it/stage-029.md)
 
-# Уровень 29: Slow Down to Wrap Around
+# Уровень 29: Замедлись, чтобы обернуться
 
 > Спойлеры: здесь показано, как пройти уровень.
 

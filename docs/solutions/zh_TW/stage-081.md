@@ -1,6 +1,6 @@
 [English](../en/stage-081.md) · [한국어](../ko/stage-081.md) · [日本語](../ja/stage-081.md) · [简体中文](../zh_CN/stage-081.md) · **繁體中文** · [Español](../es/stage-081.md) · [Français](../fr/stage-081.md) · [Deutsch](../de/stage-081.md) · [Português (Brasil)](../pt_BR/stage-081.md) · [Русский](../ru/stage-081.md) · [Polski](../pl/stage-081.md) · [Türkçe](../tr/stage-081.md) · [Italiano](../it/stage-081.md)
 
-# 關卡 81: The Plate That Bends You Past the Wall
+# 關卡 81: 拐到牆後的反射板
 
 > 劇透：本頁會展示通關方法。
 

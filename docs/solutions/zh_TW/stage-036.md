@@ -1,6 +1,6 @@
 [English](../en/stage-036.md) · [한국어](../ko/stage-036.md) · [日本語](../ja/stage-036.md) · [简体中文](../zh_CN/stage-036.md) · **繁體中文** · [Español](../es/stage-036.md) · [Français](../fr/stage-036.md) · [Deutsch](../de/stage-036.md) · [Português (Brasil)](../pt_BR/stage-036.md) · [Русский](../ru/stage-036.md) · [Polski](../pl/stage-036.md) · [Türkçe](../tr/stage-036.md) · [Italiano](../it/stage-036.md)
 
-# 關卡 36: Milky Way Crossing
+# 關卡 36: 銀河渡口
 
 > 劇透：本頁會展示通關方法。
 

@@ -1,6 +1,6 @@
 [English](../en/stage-003.md) · [한국어](../ko/stage-003.md) · [日本語](../ja/stage-003.md) · [简体中文](../zh_CN/stage-003.md) · [繁體中文](../zh_TW/stage-003.md) · [Español](../es/stage-003.md) · [Français](../fr/stage-003.md) · [Deutsch](../de/stage-003.md) · [Português (Brasil)](../pt_BR/stage-003.md) · [Русский](../ru/stage-003.md) · **Polski** · [Türkçe](../tr/stage-003.md) · [Italiano](../it/stage-003.md)
 
-# Poziom 3: Chained Swing-bys
+# Poziom 3: Łańcuch asyst
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

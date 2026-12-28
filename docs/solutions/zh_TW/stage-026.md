@@ -1,6 +1,6 @@
 [English](../en/stage-026.md) · [한국어](../ko/stage-026.md) · [日本語](../ja/stage-026.md) · [简体中文](../zh_CN/stage-026.md) · **繁體中文** · [Español](../es/stage-026.md) · [Français](../fr/stage-026.md) · [Deutsch](../de/stage-026.md) · [Português (Brasil)](../pt_BR/stage-026.md) · [Русский](../ru/stage-026.md) · [Polski](../pl/stage-026.md) · [Türkçe](../tr/stage-026.md) · [Italiano](../it/stage-026.md)
 
-# 關卡 26: Refuel Route
+# 關卡 26: 加油航線
 
 > 劇透：本頁會展示通關方法。
 

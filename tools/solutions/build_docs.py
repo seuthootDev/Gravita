@@ -5,7 +5,7 @@ import json
 import os
 import re
 
-from texts import EN_NAMES, LANG_NAMES, LANGS, item, t
+from texts import LANG_NAMES, LANGS, item, t
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = "docs/solutions"
@@ -55,7 +55,7 @@ def names():
     src = open("scenes/core/GameState.gd", encoding="utf-8").read()
     slots = re.findall(r'"([^"]*)"', re.search(r"const SLOT_NAMES[^=]*= \[(.*?)\]", src, re.S)[1])
     assert len(slots) == LAST
-    return {l: [(rows[x][head.index(l)] if x in rows else x if l == "ko" else EN_NAMES[i]) for i, x in enumerate(slots)] for l in LANGS}
+    return {l: [rows[x][head.index(l)] for x in slots] for l in LANGS}
 
 
 def bar(lang, link):

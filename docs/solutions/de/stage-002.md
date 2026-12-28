@@ -1,6 +1,6 @@
 [English](../en/stage-002.md) · [한국어](../ko/stage-002.md) · [日本語](../ja/stage-002.md) · [简体中文](../zh_CN/stage-002.md) · [繁體中文](../zh_TW/stage-002.md) · [Español](../es/stage-002.md) · [Français](../fr/stage-002.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-002.md) · [Русский](../ru/stage-002.md) · [Polski](../pl/stage-002.md) · [Türkçe](../tr/stage-002.md) · [Italiano](../it/stage-002.md)
 
-# Level 2: Dance of the Moon
+# Level 2: Tanz des Mondes
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

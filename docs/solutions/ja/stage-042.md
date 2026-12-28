@@ -1,6 +1,6 @@
 [English](../en/stage-042.md) · [한국어](../ko/stage-042.md) · **日本語** · [简体中文](../zh_CN/stage-042.md) · [繁體中文](../zh_TW/stage-042.md) · [Español](../es/stage-042.md) · [Français](../fr/stage-042.md) · [Deutsch](../de/stage-042.md) · [Português (Brasil)](../pt_BR/stage-042.md) · [Русский](../ru/stage-042.md) · [Polski](../pl/stage-042.md) · [Türkçe](../tr/stage-042.md) · [Italiano](../it/stage-042.md)
 
-# ステージ 42: Riding the Gust
+# ステージ 42: 突風に乗る
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

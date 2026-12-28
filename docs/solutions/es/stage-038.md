@@ -1,6 +1,6 @@
 [English](../en/stage-038.md) · [한국어](../ko/stage-038.md) · [日本語](../ja/stage-038.md) · [简体中文](../zh_CN/stage-038.md) · [繁體中文](../zh_TW/stage-038.md) · **Español** · [Français](../fr/stage-038.md) · [Deutsch](../de/stage-038.md) · [Português (Brasil)](../pt_BR/stage-038.md) · [Русский](../ru/stage-038.md) · [Polski](../pl/stage-038.md) · [Türkçe](../tr/stage-038.md) · [Italiano](../it/stage-038.md)
 
-# Nivel 38: Leave on Violet
+# Nivel 38: Sal con el violeta
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

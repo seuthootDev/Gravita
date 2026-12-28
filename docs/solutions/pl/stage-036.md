@@ -1,6 +1,6 @@
 [English](../en/stage-036.md) · [한국어](../ko/stage-036.md) · [日本語](../ja/stage-036.md) · [简体中文](../zh_CN/stage-036.md) · [繁體中文](../zh_TW/stage-036.md) · [Español](../es/stage-036.md) · [Français](../fr/stage-036.md) · [Deutsch](../de/stage-036.md) · [Português (Brasil)](../pt_BR/stage-036.md) · [Русский](../ru/stage-036.md) · **Polski** · [Türkçe](../tr/stage-036.md) · [Italiano](../it/stage-036.md)
 
-# Poziom 36: Milky Way Crossing
+# Poziom 36: Przeprawa Drogi Mlecznej
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

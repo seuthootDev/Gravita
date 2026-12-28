@@ -1,6 +1,6 @@
 [English](../en/stage-001.md) · [한국어](../ko/stage-001.md) · [日本語](../ja/stage-001.md) · [简体中文](../zh_CN/stage-001.md) · [繁體中文](../zh_TW/stage-001.md) · [Español](../es/stage-001.md) · [Français](../fr/stage-001.md) · [Deutsch](../de/stage-001.md) · [Português (Brasil)](../pt_BR/stage-001.md) · **Русский** · [Polski](../pl/stage-001.md) · [Türkçe](../tr/stage-001.md) · [Italiano](../it/stage-001.md)
 
-# Уровень 1: First Orbit
+# Уровень 1: Первая орбита
 
 > Спойлеры: здесь показано, как пройти уровень.
 

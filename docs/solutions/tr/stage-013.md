@@ -1,6 +1,6 @@
 [English](../en/stage-013.md) · [한국어](../ko/stage-013.md) · [日本語](../ja/stage-013.md) · [简体中文](../zh_CN/stage-013.md) · [繁體中文](../zh_TW/stage-013.md) · [Español](../es/stage-013.md) · [Français](../fr/stage-013.md) · [Deutsch](../de/stage-013.md) · [Português (Brasil)](../pt_BR/stage-013.md) · [Русский](../ru/stage-013.md) · [Polski](../pl/stage-013.md) · **Türkçe** · [Italiano](../it/stage-013.md)
 
-# Bölüm 13: Fuel Stop
+# Bölüm 13: Yakıt molası
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

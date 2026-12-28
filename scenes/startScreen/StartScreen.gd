@@ -45,35 +45,36 @@ func _ready() -> void:
 	_build_art()
 
 	var left := VBoxContainer.new()
-	left.position = Vector2(72, 52)  # 메뉴 다섯 줄이 아래 기록 줄과 안 붙게
+	left.position = Vector2(72, 52)  # 메뉴 여섯 줄이 아래 기록 줄과 안 붙게
 	left.add_theme_constant_override("separation", 0)
 	add_child(left)
 	var logo := UiKit.wordmark(64)
 	left.add_child(logo)
-	left.add_child(UiKit.label("중력을 빌려 날아가는 궤도 퍼즐", 16, UiKit.C_MUTED))
+	left.add_child(UiKit.label(tr("UI_TAGLINE"), 16, UiKit.C_MUTED))
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 22)
 	left.add_child(gap)
 
 	var cont := _continue_index()
-	start_button = _menu_item("이어하기", "%d · %s" % [cont + 1, tr(GameState.SLOT_NAMES[cont])], _on_continue.bind(cont))
+	start_button = _menu_item(tr("UI_CONTINUE"), "%d · %s" % [cont + 1, tr(GameState.SLOT_NAMES[cont])], _on_continue.bind(cont))
 	left.add_child(start_button)
-	left.add_child(_menu_item("스테이지 선택", "", GameState.goto_stage_select))
+	left.add_child(_menu_item(tr("UI_STAGE_SELECT"), "", GameState.goto_stage_select))
 	left.add_child(_menu_item(tr("UI_COLLECTION"), "" if GameState.new_unlocks().is_empty() else tr("UI_UNLOCKED") % ", ".join(GameState.new_unlocks()),
 		GameState.goto_rescue_book if GameState.new_unlocks().is_empty() else GameState.goto_ship_dress))
+	left.add_child(_menu_item(tr("UI_SETTINGS"), "", GameState.goto_settings))
 	left.add_child(_menu_item(tr("UI_LICENSES_TITLE"), "", GameState.goto_licenses))
-	quit_button = _menu_item("종료", "", _on_quit_pressed)
+	quit_button = _menu_item(tr("UI_QUIT"), "", _on_quit_pressed)
 	left.add_child(quit_button)
 
-	var foot := UiKit.label("%s   ·   기록 시간 %s" % [GameState.star_text(), _play_time()], 12, UiKit.C_MUTED)
+	var foot := UiKit.label("%s   ·   %s" % [GameState.star_text(), tr("UI_TOTAL_TIME") % _play_time()], 12, UiKit.C_MUTED)
 	add_child(foot)
 	foot.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 20)
 	foot.position.x = 72
-	var keys := UiKit.label("↑↓ 선택    Enter 확인", 12, UiKit.C_MUTED)
+	var keys := UiKit.label(tr("UI_MENU_KEYS"), 12, UiKit.C_MUTED)
 	add_child(keys)
 	keys.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 20)
 
-	start_button.grab_focus()
+	Audio.grab_quietly(start_button)
 	resized.connect(_layout)
 	_layout()
 
@@ -163,7 +164,7 @@ func _menu_item(text: String, sub: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(410, 58)
+	b.custom_minimum_size = Vector2(410, 52)
 	b.add_theme_font_override("font", UiKit.hand_font())
 	b.add_theme_font_size_override("font_size", UiKit.hand_size(22))
 	b.add_theme_color_override("font_color", UiKit.C_TEXT)
@@ -174,7 +175,7 @@ func _menu_item(text: String, sub: String, cb: Callable) -> Button:
 		b.add_theme_stylebox_override(st, flat)
 	var ship := UiKit.icon(load("res://assets/svg/ship/ship.svg"), 46)
 	b.add_child(ship)
-	ship.position = Vector2(0, 6)
+	ship.position = Vector2(0, 3)
 	ship.size = Vector2(46, 46)
 	ship.visible = false
 	var s: Label = null

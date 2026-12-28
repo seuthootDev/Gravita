@@ -17,7 +17,7 @@ radius = 26.0
 [node name="Stage53" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage53"
-display_name = "Stage 53 — S자 꺾임"
+display_name = "S053_NAME"
 fuel_seconds = 0.5
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(130, 157)

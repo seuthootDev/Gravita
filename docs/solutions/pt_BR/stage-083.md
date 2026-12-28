@@ -1,6 +1,6 @@
 [English](../en/stage-083.md) · [한국어](../ko/stage-083.md) · [日本語](../ja/stage-083.md) · [简体中文](../zh_CN/stage-083.md) · [繁體中文](../zh_TW/stage-083.md) · [Español](../es/stage-083.md) · [Français](../fr/stage-083.md) · [Deutsch](../de/stage-083.md) · **Português (Brasil)** · [Русский](../ru/stage-083.md) · [Polski](../pl/stage-083.md) · [Türkçe](../tr/stage-083.md) · [Italiano](../it/stage-083.md)
 
-# Fase 83: Wind at the Road's End
+# Fase 83: Vento no fim da estrada
 
 > Spoilers: esta página mostra como passar da fase.
 

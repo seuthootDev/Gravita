@@ -1,6 +1,6 @@
 [English](../en/stage-064.md) · [한국어](../ko/stage-064.md) · [日本語](../ja/stage-064.md) · [简体中文](../zh_CN/stage-064.md) · [繁體中文](../zh_TW/stage-064.md) · [Español](../es/stage-064.md) · [Français](../fr/stage-064.md) · [Deutsch](../de/stage-064.md) · [Português (Brasil)](../pt_BR/stage-064.md) · [Русский](../ru/stage-064.md) · **Polski** · [Türkçe](../tr/stage-064.md) · [Italiano](../it/stage-064.md)
 
-# Poziom 64: Release Sets the Bounce
+# Poziom 64: Puszczenie nadaje kąt
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

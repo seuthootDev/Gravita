@@ -1,6 +1,6 @@
 [English](../en/stage-051.md) · [한국어](../ko/stage-051.md) · [日本語](../ja/stage-051.md) · [简体中文](../zh_CN/stage-051.md) · [繁體中文](../zh_TW/stage-051.md) · [Español](../es/stage-051.md) · [Français](../fr/stage-051.md) · [Deutsch](../de/stage-051.md) · [Português (Brasil)](../pt_BR/stage-051.md) · [Русский](../ru/stage-051.md) · **Polski** · [Türkçe](../tr/stage-051.md) · [Italiano](../it/stage-051.md)
 
-# Poziom 51: First Bend
+# Poziom 51: Pierwsze załamanie
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

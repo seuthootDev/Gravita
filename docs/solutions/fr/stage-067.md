@@ -1,6 +1,6 @@
 [English](../en/stage-067.md) · [한국어](../ko/stage-067.md) · [日本語](../ja/stage-067.md) · [简体中文](../zh_CN/stage-067.md) · [繁體中文](../zh_TW/stage-067.md) · [Español](../es/stage-067.md) · **Français** · [Deutsch](../de/stage-067.md) · [Português (Brasil)](../pt_BR/stage-067.md) · [Русский](../ru/stage-067.md) · [Polski](../pl/stage-067.md) · [Türkçe](../tr/stage-067.md) · [Italiano](../it/stage-067.md)
 
-# Niveau 67: Empty It to Fill It
+# Niveau 67: Vider pour remplir
 
 > Spoilers : cette page montre comment réussir le niveau.
 

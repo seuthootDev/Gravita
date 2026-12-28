@@ -1,6 +1,6 @@
 [English](../en/stage-056.md) · [한국어](../ko/stage-056.md) · **日本語** · [简体中文](../zh_CN/stage-056.md) · [繁體中文](../zh_TW/stage-056.md) · [Español](../es/stage-056.md) · [Français](../fr/stage-056.md) · [Deutsch](../de/stage-056.md) · [Português (Brasil)](../pt_BR/stage-056.md) · [Русский](../ru/stage-056.md) · [Polski](../pl/stage-056.md) · [Türkçe](../tr/stage-056.md) · [Italiano](../it/stage-056.md)
 
-# ステージ 56: Sooner Than It Looks
+# ステージ 56: 見た目より早く
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

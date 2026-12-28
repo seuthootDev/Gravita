@@ -1,6 +1,6 @@
 [English](../en/stage-047.md) · [한국어](../ko/stage-047.md) · [日本語](../ja/stage-047.md) · [简体中文](../zh_CN/stage-047.md) · [繁體中文](../zh_TW/stage-047.md) · [Español](../es/stage-047.md) · [Français](../fr/stage-047.md) · [Deutsch](../de/stage-047.md) · [Português (Brasil)](../pt_BR/stage-047.md) · [Русский](../ru/stage-047.md) · **Polski** · [Türkçe](../tr/stage-047.md) · [Italiano](../it/stage-047.md)
 
-# Poziom 47: Between the Beams
+# Poziom 47: Między wiązkami
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

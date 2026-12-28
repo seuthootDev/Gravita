@@ -1,6 +1,6 @@
 [English](../en/stage-040.md) · [한국어](../ko/stage-040.md) · [日本語](../ja/stage-040.md) · [简体中文](../zh_CN/stage-040.md) · [繁體中文](../zh_TW/stage-040.md) · [Español](../es/stage-040.md) · [Français](../fr/stage-040.md) · [Deutsch](../de/stage-040.md) · [Português (Brasil)](../pt_BR/stage-040.md) · [Русский](../ru/stage-040.md) · **Polski** · [Türkçe](../tr/stage-040.md) · [Italiano](../it/stage-040.md)
 
-# Poziom 40: Wait One Lap
+# Poziom 40: Przeczekaj okrążenie
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

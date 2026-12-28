@@ -1,6 +1,6 @@
 [English](../en/stage-044.md) · [한국어](../ko/stage-044.md) · **日本語** · [简体中文](../zh_CN/stage-044.md) · [繁體中文](../zh_TW/stage-044.md) · [Español](../es/stage-044.md) · [Français](../fr/stage-044.md) · [Deutsch](../de/stage-044.md) · [Português (Brasil)](../pt_BR/stage-044.md) · [Русский](../ru/stage-044.md) · [Polski](../pl/stage-044.md) · [Türkçe](../tr/stage-044.md) · [Italiano](../it/stage-044.md)
 
-# ステージ 44: Gust at the Wind's End
+# ステージ 44: 風の果ての突風
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

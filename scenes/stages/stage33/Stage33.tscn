@@ -16,7 +16,7 @@ radius = 26.0
 [node name="Stage33" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage33"
-display_name = "Stage 33 — 폭풍 뒤를 따라"
+display_name = "S033_NAME"
 fuel_seconds = 1.03
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(120, 168)

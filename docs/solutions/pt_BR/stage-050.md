@@ -1,6 +1,6 @@
 [English](../en/stage-050.md) · [한국어](../ko/stage-050.md) · [日本語](../ja/stage-050.md) · [简体中文](../zh_CN/stage-050.md) · [繁體中文](../zh_TW/stage-050.md) · [Español](../es/stage-050.md) · [Français](../fr/stage-050.md) · [Deutsch](../de/stage-050.md) · **Português (Brasil)** · [Русский](../ru/stage-050.md) · [Polski](../pl/stage-050.md) · [Türkçe](../tr/stage-050.md) · [Italiano](../it/stage-050.md)
 
-# Fase 50: Tower of Lightning
+# Fase 50: A torre dos raios
 
 > Spoilers: esta página mostra como passar da fase.
 

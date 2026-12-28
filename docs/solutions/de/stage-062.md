@@ -1,6 +1,6 @@
 [English](../en/stage-062.md) · [한국어](../ko/stage-062.md) · [日本語](../ja/stage-062.md) · [简体中文](../zh_CN/stage-062.md) · [繁體中文](../zh_TW/stage-062.md) · [Español](../es/stage-062.md) · [Français](../fr/stage-062.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-062.md) · [Русский](../ru/stage-062.md) · [Polski](../pl/stage-062.md) · [Türkçe](../tr/stage-062.md) · [Italiano](../it/stage-062.md)
 
-# Level 62: Through the Lock
+# Level 62: Zwischen den Sperren
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-031.md) · [한국어](../ko/stage-031.md) · [日本語](../ja/stage-031.md) · [简体中文](../zh_CN/stage-031.md) · **繁體中文** · [Español](../es/stage-031.md) · [Français](../fr/stage-031.md) · [Deutsch](../de/stage-031.md) · [Português (Brasil)](../pt_BR/stage-031.md) · [Русский](../ru/stage-031.md) · [Polski](../pl/stage-031.md) · [Türkçe](../tr/stage-031.md) · [Italiano](../it/stage-031.md)
 
-# 關卡 31: Skimming the Sun
+# 關卡 31: 掠過太陽
 
 > 劇透：本頁會展示通關方法。
 

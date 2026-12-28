@@ -1,6 +1,6 @@
 [English](../en/stage-058.md) · [한국어](../ko/stage-058.md) · [日本語](../ja/stage-058.md) · [简体中文](../zh_CN/stage-058.md) · [繁體中文](../zh_TW/stage-058.md) · [Español](../es/stage-058.md) · [Français](../fr/stage-058.md) · [Deutsch](../de/stage-058.md) · [Português (Brasil)](../pt_BR/stage-058.md) · [Русский](../ru/stage-058.md) · [Polski](../pl/stage-058.md) · **Türkçe** · [Italiano](../it/stage-058.md)
 
-# Bölüm 58: Choose Where to Bend
+# Bölüm 58: Nerede kırılacağını seç
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

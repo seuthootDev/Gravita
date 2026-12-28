@@ -1,6 +1,6 @@
 [English](../en/stage-005.md) · [한국어](../ko/stage-005.md) · [日本語](../ja/stage-005.md) · [简体中文](../zh_CN/stage-005.md) · [繁體中文](../zh_TW/stage-005.md) · [Español](../es/stage-005.md) · [Français](../fr/stage-005.md) · [Deutsch](../de/stage-005.md) · [Português (Brasil)](../pt_BR/stage-005.md) · **Русский** · [Polski](../pl/stage-005.md) · [Türkçe](../tr/stage-005.md) · [Italiano](../it/stage-005.md)
 
-# Уровень 5: Wormhole Relay
+# Уровень 5: Эстафета червоточин
 
 > Спойлеры: здесь показано, как пройти уровень.
 

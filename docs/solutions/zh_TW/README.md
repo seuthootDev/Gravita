@@ -6,96 +6,96 @@
 
 | 關卡 | 名稱 | 星星解答 | 普通解答 | 道具解答 |
 |---:|---|:-:|:-:|:-:|
-| 1 | [First Orbit](stage-001.md) | ✓ | = | ✓ |
-| 2 | [Dance of the Moon](stage-002.md) | ✓ | = | ✓ |
-| 3 | [Chained Swing-bys](stage-003.md) | ✓ | ✓ | ✓ |
-| 4 | [Event Horizon](stage-004.md) | ✓ | = | ✓ |
-| 5 | [Wormhole Relay](stage-005.md) | ✓ | = | ✓ |
-| 6 | [Turning Point](stage-006.md) | ✓ | = | ✓ |
-| 7 | [Meeting the Moon](stage-007.md) | ✓ | = | ✓ |
-| 8 | [Share It Out](stage-008.md) | ✓ | = | ✓ |
-| 9 | [When the Moon Rises](stage-009.md) | ✓ | ✓ | ✓ |
-| 10 | [Fork in the Road](stage-010.md) | ✓ | = | ✓ |
-| 11 | [The Beat](stage-011.md) | ✓ | ✓ | ✓ |
-| 12 | [Bounce Back](stage-012.md) | ✓ | ✓ | ✓ |
-| 13 | [Fuel Stop](stage-013.md) | ✓ | ✓ | ✓ |
-| 14 | [Bounce on the Beat](stage-014.md) | ✓ | ✓ | ✓ |
-| 15 | [Back for Fuel](stage-015.md) | ✓ | ✓ | ✓ |
-| 16 | [Brushing the Frost](stage-016.md) | ✓ | ✓ | ✓ |
-| 17 | [In One Go](stage-017.md) | ✓ | ✓ | ✓ |
-| 18 | [Let It Simmer](stage-018.md) | ✓ | ✓ | ✓ |
-| 19 | [Frost Brake](stage-019.md) | ✓ | ✓ | ✓ |
-| 20 | [Over Fire, Into Ice](stage-020.md) | ✓ | ✓ | ✓ |
-| 21 | [Bend Around](stage-021.md) | ✓ | ✓ | ✓ |
-| 22 | [Pick a Direction](stage-022.md) | ✓ | ✓ | ✓ |
-| 23 | [Push Without Looking](stage-023.md) | ✓ | ✓ | ✓ |
-| 24 | [Bounce Over](stage-024.md) | ✓ | ✓ | – |
-| 25 | [Bending in the Fog](stage-025.md) | ✓ | ✓ | – |
-| 26 | [Refuel Route](stage-026.md) | ✓ | ✓ | ✓ |
-| 27 | [Fuel Left Over](stage-027.md) | ✓ | ✓ | ✓ |
-| 28 | [Shortcut Beyond the Fog](stage-028.md) | ✓ | ✓ | ✓ |
-| 29 | [Slow Down to Wrap Around](stage-029.md) | ✓ | ✓ | ✓ |
-| 30 | [Once More After Fuel](stage-030.md) | ✓ | ✓ | ✓ |
-| 31 | [Skimming the Sun](stage-031.md) | ✓ | ✓ | ✓ |
-| 32 | [Refuel Under Lightning](stage-032.md) | ✓ | ✓ | ✓ |
-| 33 | [Behind the Storm](stage-033.md) | ✓ | ✓ | ✓ |
-| 34 | [From Sprite to Sun](stage-034.md) | ✓ | ✓ | ✓ |
-| 35 | [Beyond the Wormhole](stage-035.md) | ✓ | ✓ | ✓ |
-| 36 | [Milky Way Crossing](stage-036.md) | ✓ | ✓ | ✓ |
-| 37 | [Green Curtain](stage-037.md) | ✓ | ✓ | ✓ |
-| 38 | [Leave on Violet](stage-038.md) | ✓ | ✓ | – |
-| 39 | [Burn at Periapsis](stage-039.md) | ✓ | ✓ | ✓ |
-| 40 | [Wait One Lap](stage-040.md) | ✓ | ✓ | ✓ |
-| 41 | [Riding the Wind](stage-041.md) | ✓ | ✓ | ✓ |
-| 42 | [Riding the Gust](stage-042.md) | ✓ | ✓ | ✓ |
-| 43 | [Headwind Brake](stage-043.md) | ✓ | ✓ | ✓ |
-| 44 | [Gust at the Wind's End](stage-044.md) | ✓ | ✓ | ✓ |
-| 45 | [Only What You Were Given](stage-045.md) | ✓ | ✓ | ✓ |
-| 46 | [Jet Bounce](stage-046.md) | ✓ | ✓ | ✓ |
-| 47 | [Between the Beams](stage-047.md) | ✓ | ✓ | ✓ |
-| 48 | [Before the Flash](stage-048.md) | ✓ | ✓ | ✓ |
-| 49 | [Bounce, Then Past the Beam](stage-049.md) | ✓ | ✓ | ✓ |
-| 50 | [Tower of Lightning](stage-050.md) | ✓ | ✓ | ✓ |
-| 51 | [First Bend](stage-051.md) | ✓ | ✓ | ✓ |
-| 52 | [Between the Rings](stage-052.md) | ✓ | ✓ | ✓ |
-| 53 | [S-Bend](stage-053.md) | ✓ | ✓ | ✓ |
-| 54 | [Two Beats](stage-054.md) | ✓ | ✓ | ✓ |
-| 55 | [Magnetar Route](stage-055.md) | ✓ | ✓ | ✓ |
-| 56 | [Sooner Than It Looks](stage-056.md) | ✓ | ✓ | ✓ |
-| 57 | [Leave as It Cools](stage-057.md) | ✓ | ✓ | ✓ |
-| 58 | [Choose Where to Bend](stage-058.md) | ✓ | ✓ | ✓ |
-| 59 | [Push on the Way Out](stage-059.md) | ✓ | ✓ | ✓ |
-| 60 | [Early and Light](stage-060.md) | ✓ | ✓ | ✓ |
-| 61 | [While the Beam Rests](stage-061.md) | ✓ | ✓ | ✓ |
-| 62 | [Through the Lock](stage-062.md) | ✓ | ✓ | ✓ |
-| 63 | [Locked, but the Wind Pushes](stage-063.md) | ✓ | ✓ | ✓ |
-| 64 | [Release Sets the Bounce](stage-064.md) | ✓ | ✓ | ✓ |
-| 65 | [Push Once Refueled](stage-065.md) | ✓ | ✓ | ✓ |
-| 66 | [Frozen for a Beat](stage-066.md) | ✓ | ✓ | ✓ |
-| 67 | [Empty It to Fill It](stage-067.md) | ✓ | ✓ | ✓ |
-| 68 | [As Late as You Stopped](stage-068.md) | ✓ | ✓ | ✓ |
-| 69 | [Step Aside to Receive](stage-069.md) | ✓ | ✓ | ✓ |
-| 70 | [Finish the Push Outside](stage-070.md) | ✓ | ✓ | ✓ |
-| 71 | [Longer in Tow](stage-071.md) | ✓ | ✓ | ✓ |
-| 72 | [Pass While It Surges](stage-072.md) | ✓ | ✓ | ✓ |
-| 73 | [While It Weakens](stage-073.md) | ✓ | ✓ | ✓ |
-| 74 | [Freeze and the Window Shuts](stage-074.md) | ✓ | ✓ | ✓ |
-| 75 | [Ride the Wave to the Door](stage-075.md) | ✓ | ✓ | ✓ |
-| 76 | [The Trapped Road](stage-076.md) | ✓ | ✓ | ✓ |
-| 77 | [Push Before You Get Off](stage-077.md) | ✓ | ✓ | ✓ |
-| 78 | [Save Room Inside the Lens](stage-078.md) | ✓ | ✓ | ✓ |
-| 79 | [Out of the Zone, Even Dragged](stage-079.md) | ✓ | ✓ | ✓ |
-| 80 | [From Road to Wind](stage-080.md) | ✓ | ✓ | ✓ |
-| 81 | [The Plate That Bends You Past the Wall](stage-081.md) | ✓ | ✓ | ✓ |
-| 82 | [Weight Across the Black Hole](stage-082.md) | ✓ | ✓ | ✓ |
-| 83 | [Wind at the Road's End](stage-083.md) | ✓ | ✓ | ✓ |
-| 84 | [Which Way to Wind](stage-084.md) | ✓ | ✓ | ✓ |
-| 85 | [Place the Door Yourself](stage-085.md) | ✓ | ✓ | ✓ |
-| 86 | [Frozen? Another Door](stage-086.md) | ✓ | ✓ | ✓ |
-| 87 | [Orange While It Surges](stage-087.md) | ✓ | ✓ | ✓ |
-| 88 | [When the Storm Clears](stage-088.md) | ✓ | ✓ | ✓ |
-| 89 | [Not the Door You See](stage-089.md) | ✓ | ✓ | ✓ |
-| 90 | [Return on the Gravity You Chose](stage-090.md) | ✓ | ✓ | ✓ |
+| 1 | [第一條軌道](stage-001.md) | ✓ | = | ✓ |
+| 2 | [月之舞](stage-002.md) | ✓ | = | ✓ |
+| 3 | [連環彈弓](stage-003.md) | ✓ | ✓ | ✓ |
+| 4 | [事件視界](stage-004.md) | ✓ | = | ✓ |
+| 5 | [蟲洞接力](stage-005.md) | ✓ | = | ✓ |
+| 6 | [折返點](stage-006.md) | ✓ | = | ✓ |
+| 7 | [迎月](stage-007.md) | ✓ | = | ✓ |
+| 8 | [分著用](stage-008.md) | ✓ | = | ✓ |
+| 9 | [當月亮升起](stage-009.md) | ✓ | ✓ | ✓ |
+| 10 | [岔路口](stage-010.md) | ✓ | = | ✓ |
+| 11 | [節拍](stage-011.md) | ✓ | ✓ | ✓ |
+| 12 | [反彈](stage-012.md) | ✓ | ✓ | ✓ |
+| 13 | [中途加油](stage-013.md) | ✓ | ✓ | ✓ |
+| 14 | [踩著節拍反彈](stage-014.md) | ✓ | ✓ | ✓ |
+| 15 | [折返加油](stage-015.md) | ✓ | ✓ | ✓ |
+| 16 | [掠過寒霜](stage-016.md) | ✓ | ✓ | ✓ |
+| 17 | [一氣呵成](stage-017.md) | ✓ | ✓ | ✓ |
+| 18 | [慢慢等火候](stage-018.md) | ✓ | ✓ | ✓ |
+| 19 | [寒霜煞車](stage-019.md) | ✓ | ✓ | ✓ |
+| 20 | [越過火，奔向冰](stage-020.md) | ✓ | ✓ | ✓ |
+| 21 | [彎著繞行](stage-021.md) | ✓ | ✓ | ✓ |
+| 22 | [選個方向](stage-022.md) | ✓ | ✓ | ✓ |
+| 23 | [閉著眼推進](stage-023.md) | ✓ | ✓ | ✓ |
+| 24 | [彈跳越過](stage-024.md) | ✓ | ✓ | – |
+| 25 | [霧中轉彎](stage-025.md) | ✓ | ✓ | – |
+| 26 | [加油航線](stage-026.md) | ✓ | ✓ | ✓ |
+| 27 | [留下的燃料](stage-027.md) | ✓ | ✓ | ✓ |
+| 28 | [霧外的捷徑](stage-028.md) | ✓ | ✓ | ✓ |
+| 29 | [慢下來才繞得住](stage-029.md) | ✓ | ✓ | ✓ |
+| 30 | [加油後再來一次](stage-030.md) | ✓ | ✓ | ✓ |
+| 31 | [掠過太陽](stage-031.md) | ✓ | ✓ | ✓ |
+| 32 | [閃電下加油](stage-032.md) | ✓ | ✓ | ✓ |
+| 33 | [緊隨風暴之後](stage-033.md) | ✓ | ✓ | ✓ |
+| 34 | [從精靈到太陽](stage-034.md) | ✓ | ✓ | ✓ |
+| 35 | [蟲洞彼端](stage-035.md) | ✓ | ✓ | ✓ |
+| 36 | [銀河渡口](stage-036.md) | ✓ | ✓ | ✓ |
+| 37 | [綠色帷幕](stage-037.md) | ✓ | ✓ | ✓ |
+| 38 | [趁紫色出發](stage-038.md) | ✓ | ✓ | – |
+| 39 | [近點點火](stage-039.md) | ✓ | ✓ | ✓ |
+| 40 | [忍過一圈](stage-040.md) | ✓ | ✓ | ✓ |
+| 41 | [乘風](stage-041.md) | ✓ | ✓ | ✓ |
+| 42 | [乘上陣風](stage-042.md) | ✓ | ✓ | ✓ |
+| 43 | [逆風煞車](stage-043.md) | ✓ | ✓ | ✓ |
+| 44 | [風盡處的陣風](stage-044.md) | ✓ | ✓ | ✓ |
+| 45 | [只用得到的那些](stage-045.md) | ✓ | ✓ | ✓ |
+| 46 | [噴流彈射](stage-046.md) | ✓ | ✓ | ✓ |
+| 47 | [光束之間](stage-047.md) | ✓ | ✓ | ✓ |
+| 48 | [趕在閃光之前](stage-048.md) | ✓ | ✓ | ✓ |
+| 49 | [彈起，越過光束](stage-049.md) | ✓ | ✓ | ✓ |
+| 50 | [閃電之塔](stage-050.md) | ✓ | ✓ | ✓ |
+| 51 | [第一道彎](stage-051.md) | ✓ | ✓ | ✓ |
+| 52 | [光環之間](stage-052.md) | ✓ | ✓ | ✓ |
+| 53 | [S形彎](stage-053.md) | ✓ | ✓ | ✓ |
+| 54 | [兩拍](stage-054.md) | ✓ | ✓ | ✓ |
+| 55 | [磁星航線](stage-055.md) | ✓ | ✓ | ✓ |
+| 56 | [比看上去更早](stage-056.md) | ✓ | ✓ | ✓ |
+| 57 | [趁冷卻時離開](stage-057.md) | ✓ | ✓ | ✓ |
+| 58 | [選好轉彎處](stage-058.md) | ✓ | ✓ | ✓ |
+| 59 | [一出來就推進](stage-059.md) | ✓ | ✓ | ✓ |
+| 60 | [早一點，輕一點](stage-060.md) | ✓ | ✓ | ✓ |
+| 61 | [趁光束停歇](stage-061.md) | ✓ | ✓ | ✓ |
+| 62 | [封鎖間隙](stage-062.md) | ✓ | ✓ | ✓ |
+| 63 | [鎖住了，風仍在推](stage-063.md) | ✓ | ✓ | ✓ |
+| 64 | [鬆手決定彈角](stage-064.md) | ✓ | ✓ | ✓ |
+| 65 | [一加滿就推進](stage-065.md) | ✓ | ✓ | ✓ |
+| 66 | [凍住一拍](stage-066.md) | ✓ | ✓ | ✓ |
+| 67 | [清空才能裝滿](stage-067.md) | ✓ | ✓ | ✓ |
+| 68 | [停多久就晚多久](stage-068.md) | ✓ | ✓ | ✓ |
+| 69 | [側身去接](stage-069.md) | ✓ | ✓ | ✓ |
+| 70 | [出來後再推完](stage-070.md) | ✓ | ✓ | ✓ |
+| 71 | [拖著就更久](stage-071.md) | ✓ | ✓ | ✓ |
+| 72 | [趁增強時通過](stage-072.md) | ✓ | ✓ | ✓ |
+| 73 | [趁它變弱](stage-073.md) | ✓ | ✓ | ✓ |
+| 74 | [凍住窗口就關上](stage-074.md) | ✓ | ✓ | ✓ |
+| 75 | [乘著波浪到門口](stage-075.md) | ✓ | ✓ | ✓ |
+| 76 | [布滿陷阱的路](stage-076.md) | ✓ | ✓ | ✓ |
+| 77 | [下來之前先推](stage-077.md) | ✓ | ✓ | ✓ |
+| 78 | [在透鏡裡留出空位](stage-078.md) | ✓ | ✓ | ✓ |
+| 79 | [被拉著也要出界](stage-079.md) | ✓ | ✓ | ✓ |
+| 80 | [從路上換乘風](stage-080.md) | ✓ | ✓ | ✓ |
+| 81 | [拐到牆後的反射板](stage-081.md) | ✓ | ✓ | ✓ |
+| 82 | [黑洞對面放重量](stage-082.md) | ✓ | ✓ | ✓ |
+| 83 | [在路盡頭放風](stage-083.md) | ✓ | ✓ | ✓ |
+| 84 | [往哪邊繞](stage-084.md) | ✓ | ✓ | ✓ |
+| 85 | [門由我來放](stage-085.md) | ✓ | ✓ | ✓ |
+| 86 | [凍住就走另一扇門](stage-086.md) | ✓ | ✓ | ✓ |
+| 87 | [增強時的橙色](stage-087.md) | ✓ | ✓ | ✓ |
+| 88 | [待風暴散去](stage-088.md) | ✓ | ✓ | ✓ |
+| 89 | [門不在所見之處](stage-089.md) | ✓ | ✓ | ✓ |
+| 90 | [乘著選好的引力回去](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [輕推進入蒸汽](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [在方向改變之前](stage-092.md) | ✓ | ✓ | ✓ |
 | 93 | [少接能量，奔向膠囊](stage-093.md) | ✓ | ✓ | ✓ |

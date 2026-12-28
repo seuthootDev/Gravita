@@ -1,6 +1,6 @@
 [English](../en/stage-043.md) · [한국어](../ko/stage-043.md) · [日本語](../ja/stage-043.md) · [简体中文](../zh_CN/stage-043.md) · [繁體中文](../zh_TW/stage-043.md) · [Español](../es/stage-043.md) · [Français](../fr/stage-043.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-043.md) · [Русский](../ru/stage-043.md) · [Polski](../pl/stage-043.md) · [Türkçe](../tr/stage-043.md) · [Italiano](../it/stage-043.md)
 
-# Level 43: Headwind Brake
+# Level 43: Gegenwindbremse
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

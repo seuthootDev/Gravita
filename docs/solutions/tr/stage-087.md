@@ -1,6 +1,6 @@
 [English](../en/stage-087.md) · [한국어](../ko/stage-087.md) · [日本語](../ja/stage-087.md) · [简体中文](../zh_CN/stage-087.md) · [繁體中文](../zh_TW/stage-087.md) · [Español](../es/stage-087.md) · [Français](../fr/stage-087.md) · [Deutsch](../de/stage-087.md) · [Português (Brasil)](../pt_BR/stage-087.md) · [Русский](../ru/stage-087.md) · [Polski](../pl/stage-087.md) · **Türkçe** · [Italiano](../it/stage-087.md)
 
-# Bölüm 87: Orange While It Surges
+# Bölüm 87: Güçlüyken turuncu
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

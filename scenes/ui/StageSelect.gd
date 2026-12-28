@@ -15,10 +15,11 @@ const C_ALL_STARS := Color("#FFA047")  ## 별을 다 모은 단원(가는 글씨
 const UNIT_ROW_W := 1072.0  ## 단원 숫자 줄 전체 폭(1152 기준) — 남는 폭을 숫자 사이에 고루 나눈다
 const UNIT_FONT := "ko"  ## 로마 숫자는 모든 언어에서 같은 손글씨(폭이 좁아 29개가 한 줄에 든다)
 const ROMAN := ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
-const UNIT_NAMES := {1: "첫 궤도들", 2: "박자와 반사", 3: "얼음과 불", 4: "자기장의 들판", 5: "큰 하늘", 6: "별의 곁", 7: "하늘의 길", 8: "바람의 길", 9: "번개의 탑", 10: "자석별", 11: "비틀린 빛", 12: "포대의 선", 13: "얼음 탄", 14: "구조 신호", 15: "덫 놓기", 16: "주황 블랙홀", 17: "격자 너머",
-	18: "UNIT18_NAME", 19: "UNIT19_NAME", 20: "UNIT20_NAME", 21: "UNIT21_NAME", 22: "UNIT22_NAME", 23: "UNIT23_NAME",
-	24: "UNIT24_NAME", 25: "UNIT25_NAME", 26: "UNIT26_NAME", 27: "UNIT27_NAME",
-	28: "UNIT28_NAME", 29: "UNIT29_NAME"}  ## 18~ = 번역 키(tr로 보임, ARCHITECTURE "번역")
+const UNIT_NAMES := {1: "UNIT1_NAME", 2: "UNIT2_NAME", 3: "UNIT3_NAME", 4: "UNIT4_NAME", 5: "UNIT5_NAME", 6: "UNIT6_NAME",
+	7: "UNIT7_NAME", 8: "UNIT8_NAME", 9: "UNIT9_NAME", 10: "UNIT10_NAME", 11: "UNIT11_NAME", 12: "UNIT12_NAME",
+	13: "UNIT13_NAME", 14: "UNIT14_NAME", 15: "UNIT15_NAME", 16: "UNIT16_NAME", 17: "UNIT17_NAME", 18: "UNIT18_NAME",
+	19: "UNIT19_NAME", 20: "UNIT20_NAME", 21: "UNIT21_NAME", 22: "UNIT22_NAME", 23: "UNIT23_NAME", 24: "UNIT24_NAME",
+	25: "UNIT25_NAME", 26: "UNIT26_NAME", 27: "UNIT27_NAME", 28: "UNIT28_NAME", 29: "UNIT29_NAME"}  ## 번역 키(tr로 보임, ARCHITECTURE "번역")
 ## 단원별 별자리 모양(사람: "다 M 자라 별로" → 단원마다 다른 모양). 띠 안 비율 좌표, 스테이지 순서.
 ## 한 페이지 = 한 단원이라 모양은 늘 지도 전체 띠에 그린다(T95b).
 const UNIT_SHAPES := {
@@ -91,7 +92,7 @@ var _orbit_t := 0.0
 func _ready() -> void:
 	add_child(ObsBackdrop.new())
 
-	_unit_title = UiKit.top_bar(self, "← 메뉴", GameState.goto_menu, "", GameState.star_text())
+	_unit_title = UiKit.top_bar(self, tr("UI_BOOK_BACK"), GameState.goto_menu, "", GameState.star_text())
 	_unit_label = UiKit.label("", 14, UiKit.C_MUTED, true)
 	_unit_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_unit_label)
@@ -137,7 +138,7 @@ func _ready() -> void:
 	_p_stats = UiKit.label("", 14, UiKit.C_MUTED)
 	info.add_child(_p_stats)
 	_build_units()
-	_p_go = UiKit.button("출발", _go_focused, Vector2(150, 48), true)
+	_p_go = UiKit.button(tr("UI_LAUNCH"), _go_focused, Vector2(150, 48), true)
 	_p_go.focus_mode = Control.FOCUS_NONE
 	add_child(_p_go)
 	_p_go.position = Vector2(view.x - 178, view.y - 68)
@@ -236,14 +237,14 @@ func set_page(p: int, focus_idx := -1) -> void:
 	_style_units()
 	if focus_idx < 0 or focus_idx >= _cells.size() or _page_of(focus_idx) != page:
 		focus_idx = _default_cell(page)
-	_cells[focus_idx].grab_focus()
+	Audio.grab_quietly(_cells[focus_idx])
 
 
 ## 제목 아래 줄: 단원 번호 · 칸 범위 · 별 수. 예) "단원 2  ·  11–15  ·  ★ 3/5"
 func _unit_text(p: int) -> String:
 	var u: Dictionary = GameState.UNITS[p]
 	var r := _page_range(p)
-	return "단원 %d  ·  %d–%d  ·  ★ %d/%d" % [u.unit, r.x + 1, r.y, _count_in(p, GameState.has_star), r.y - r.x]
+	return "%s  ·  %d–%d  ·  ★ %d/%d" % [tr("UI_UNIT") % u.unit, r.x + 1, r.y, _count_in(p, GameState.has_star), r.y - r.x]
 
 
 func _count_in(p: int, has: Callable) -> int:
@@ -298,7 +299,7 @@ func _build_units() -> void:
 	var view := get_viewport_rect().size
 	row.position = Vector2(0, view.y - 106)
 	row.size = Vector2(view.x, UNIT_H)
-	var hint := UiKit.label("←→↑↓ 스테이지    Q / E 단원    Enter 시작    Esc 메뉴", 12, UiKit.C_DIM, true)
+	var hint := UiKit.label(tr("UI_SELECT_HINT"), 12, UiKit.C_DIM, true)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 4)
@@ -438,10 +439,11 @@ func _make_cell(i: int) -> Button:
 	line.add_child(num)
 	if built and GameState.is_cleared(id):
 		line.add_child(UiKit.star_icon(GameState.has_star(id), 18))
-	var nm := UiKit.label(tr(GameState.SLOT_NAMES[i]) if built else "준비 중", 13, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
+	var nm := UiKit.label(tr(GameState.SLOT_NAMES[i]) if built else tr("UI_SOON"), 13, UiKit.C_MUTED if playable else UiKit.C_DIM, true)
 	nm.position = Vector2(0, icon + 39)
 	nm.size.x = CELL_SIZE.x
-	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 이름(다른 언어)은 두 줄
+	nm.add_theme_constant_override("line_spacing", -6)
 	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(nm)
 	for l: Label in [num, nm]:  # 별자리 선이 지나가도 읽히게
@@ -492,11 +494,11 @@ func _style_cell(i: int, on: bool) -> void:
 func _update_panel(i: int) -> void:
 	var id := GameState.slot_id(i)
 	var built := GameState.stage_index(id) >= 0
-	_p_title.text = "%d. %s" % [i + 1, tr(GameState.SLOT_NAMES[i]) if built else "준비 중"]
+	_p_title.text = "%d. %s" % [i + 1, tr(GameState.SLOT_NAMES[i]) if built else tr("UI_SOON")]
 	if not built:
-		_p_stats.text = "아직 만들지 않은 칸"
+		_p_stats.text = tr("UI_SOON")
 	elif not GameState.is_slot_unlocked(i):
-		_p_stats.text = "앞 스테이지를 깨면 열림"
+		_p_stats.text = tr("UI_SLOT_LOCKED")
 	else:
 		var best := GameState.get_best_fuel(id)
 		_p_stats.text = "%s  ·  %s" % [

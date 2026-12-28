@@ -1,6 +1,6 @@
 [English](../en/stage-054.md) · [한국어](../ko/stage-054.md) · **日本語** · [简体中文](../zh_CN/stage-054.md) · [繁體中文](../zh_TW/stage-054.md) · [Español](../es/stage-054.md) · [Français](../fr/stage-054.md) · [Deutsch](../de/stage-054.md) · [Português (Brasil)](../pt_BR/stage-054.md) · [Русский](../ru/stage-054.md) · [Polski](../pl/stage-054.md) · [Türkçe](../tr/stage-054.md) · [Italiano](../it/stage-054.md)
 
-# ステージ 54: Two Beats
+# ステージ 54: 二拍子
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

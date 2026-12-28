@@ -805,9 +805,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
 		return
-	if k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER:
+	if Keys.hit(k, "launch"):
 		launch()
-	elif k.keycode == KEY_R:
+	elif Keys.hit(k, "restart"):
 		GameState.restart_stage()
 	elif k.keycode == KEY_ESCAPE:
 		GameState.goto_stage_select()

@@ -1,6 +1,6 @@
 [English](../en/stage-017.md) · [한국어](../ko/stage-017.md) · [日本語](../ja/stage-017.md) · [简体中文](../zh_CN/stage-017.md) · [繁體中文](../zh_TW/stage-017.md) · **Español** · [Français](../fr/stage-017.md) · [Deutsch](../de/stage-017.md) · [Português (Brasil)](../pt_BR/stage-017.md) · [Русский](../ru/stage-017.md) · [Polski](../pl/stage-017.md) · [Türkçe](../tr/stage-017.md) · [Italiano](../it/stage-017.md)
 
-# Nivel 17: In One Go
+# Nivel 17: De un tirón
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

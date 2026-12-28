@@ -24,7 +24,7 @@ radius = 26.0
 [node name="Stage20" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage20"
-display_name = "Stage 20 — 불 넘어 얼음"
+display_name = "S020_NAME"
 fuel_seconds = 0.9
 world_bounds = Rect2(0, 0, 1832, 648)
 solution_thrust = PackedInt32Array(37, 76)

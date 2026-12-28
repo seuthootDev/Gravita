@@ -1,6 +1,6 @@
 [English](../en/stage-033.md) · [한국어](../ko/stage-033.md) · **日本語** · [简体中文](../zh_CN/stage-033.md) · [繁體中文](../zh_TW/stage-033.md) · [Español](../es/stage-033.md) · [Français](../fr/stage-033.md) · [Deutsch](../de/stage-033.md) · [Português (Brasil)](../pt_BR/stage-033.md) · [Русский](../ru/stage-033.md) · [Polski](../pl/stage-033.md) · [Türkçe](../tr/stage-033.md) · [Italiano](../it/stage-033.md)
 
-# ステージ 33: Behind the Storm
+# ステージ 33: 嵐のあとを追って
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

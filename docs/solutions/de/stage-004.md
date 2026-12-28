@@ -1,6 +1,6 @@
 [English](../en/stage-004.md) · [한국어](../ko/stage-004.md) · [日本語](../ja/stage-004.md) · [简体中文](../zh_CN/stage-004.md) · [繁體中文](../zh_TW/stage-004.md) · [Español](../es/stage-004.md) · [Français](../fr/stage-004.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-004.md) · [Русский](../ru/stage-004.md) · [Polski](../pl/stage-004.md) · [Türkçe](../tr/stage-004.md) · [Italiano](../it/stage-004.md)
 
-# Level 4: Event Horizon
+# Level 4: Ereignishorizont
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

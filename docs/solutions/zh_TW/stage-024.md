@@ -1,6 +1,6 @@
 [English](../en/stage-024.md) · [한국어](../ko/stage-024.md) · [日本語](../ja/stage-024.md) · [简体中文](../zh_CN/stage-024.md) · **繁體中文** · [Español](../es/stage-024.md) · [Français](../fr/stage-024.md) · [Deutsch](../de/stage-024.md) · [Português (Brasil)](../pt_BR/stage-024.md) · [Русский](../ru/stage-024.md) · [Polski](../pl/stage-024.md) · [Türkçe](../tr/stage-024.md) · [Italiano](../it/stage-024.md)
 
-# 關卡 24: Bounce Over
+# 關卡 24: 彈跳越過
 
 > 劇透：本頁會展示通關方法。
 

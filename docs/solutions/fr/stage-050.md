@@ -1,6 +1,6 @@
 [English](../en/stage-050.md) · [한국어](../ko/stage-050.md) · [日本語](../ja/stage-050.md) · [简体中文](../zh_CN/stage-050.md) · [繁體中文](../zh_TW/stage-050.md) · [Español](../es/stage-050.md) · **Français** · [Deutsch](../de/stage-050.md) · [Português (Brasil)](../pt_BR/stage-050.md) · [Русский](../ru/stage-050.md) · [Polski](../pl/stage-050.md) · [Türkçe](../tr/stage-050.md) · [Italiano](../it/stage-050.md)
 
-# Niveau 50: Tower of Lightning
+# Niveau 50: La tour des éclairs
 
 > Spoilers : cette page montre comment réussir le niveau.
 

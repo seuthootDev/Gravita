@@ -1,6 +1,6 @@
 [English](../en/stage-018.md) · [한국어](../ko/stage-018.md) · [日本語](../ja/stage-018.md) · [简体中文](../zh_CN/stage-018.md) · [繁體中文](../zh_TW/stage-018.md) · [Español](../es/stage-018.md) · [Français](../fr/stage-018.md) · [Deutsch](../de/stage-018.md) · **Português (Brasil)** · [Русский](../ru/stage-018.md) · [Polski](../pl/stage-018.md) · [Türkçe](../tr/stage-018.md) · [Italiano](../it/stage-018.md)
 
-# Fase 18: Let It Simmer
+# Fase 18: Em fogo baixo
 
 > Spoilers: esta página mostra como passar da fase.
 

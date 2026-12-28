@@ -1,6 +1,6 @@
 [English](../en/stage-079.md) · [한국어](../ko/stage-079.md) · [日本語](../ja/stage-079.md) · [简体中文](../zh_CN/stage-079.md) · [繁體中文](../zh_TW/stage-079.md) · [Español](../es/stage-079.md) · [Français](../fr/stage-079.md) · [Deutsch](../de/stage-079.md) · **Português (Brasil)** · [Русский](../ru/stage-079.md) · [Polski](../pl/stage-079.md) · [Türkçe](../tr/stage-079.md) · [Italiano](../it/stage-079.md)
 
-# Fase 79: Out of the Zone, Even Dragged
+# Fase 79: Fora da zona, mesmo puxado
 
 > Spoilers: esta página mostra como passar da fase.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-025.md) · [한국어](../ko/stage-025.md) · [日本語](../ja/stage-025.md) · [简体中文](../zh_CN/stage-025.md) · [繁體中文](../zh_TW/stage-025.md) · [Español](../es/stage-025.md) · [Français](../fr/stage-025.md) · [Deutsch](../de/stage-025.md) · [Português (Brasil)](../pt_BR/stage-025.md) · **Русский** · [Polski](../pl/stage-025.md) · [Türkçe](../tr/stage-025.md) · [Italiano](../it/stage-025.md)
 
-# Уровень 25: Bending in the Fog
+# Уровень 25: Поворот в тумане
 
 > Спойлеры: здесь показано, как пройти уровень.
 

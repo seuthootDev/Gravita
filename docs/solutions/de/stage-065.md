@@ -1,6 +1,6 @@
 [English](../en/stage-065.md) · [한국어](../ko/stage-065.md) · [日本語](../ja/stage-065.md) · [简体中文](../zh_CN/stage-065.md) · [繁體中文](../zh_TW/stage-065.md) · [Español](../es/stage-065.md) · [Français](../fr/stage-065.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-065.md) · [Русский](../ru/stage-065.md) · [Polski](../pl/stage-065.md) · [Türkçe](../tr/stage-065.md) · [Italiano](../it/stage-065.md)
 
-# Level 65: Push Once Refueled
+# Level 65: Tanken und sofort los
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

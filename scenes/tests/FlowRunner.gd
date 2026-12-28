@@ -58,7 +58,7 @@ func _ready() -> void:
 	await get_tree().create_timer(0.6).timeout  # HUD.BUTTON_ARM_DELAY(0.4) 이후
 	var btn := _first_button(stage.get_node("HUD"))
 	print("[FLOW] clear panel button: %s" % (btn.text if btn else "none"))
-	_check("clear panel: next stage button", btn != null and btn.text == "다음 스테이지")
+	_check("clear panel: next stage button", btn != null and btn.text == tr("UI_NEXT_STAGE"))
 	btn.pressed.emit()
 
 	await _wait_scene("Stage2")
@@ -117,7 +117,7 @@ func _ready() -> void:
 		await get_tree().create_timer(0.6).timeout
 		btn = _first_button(sl.get_node("HUD"))
 		print("[FLOW] %s clear panel button: %s" % [last_id, btn.text if btn else "none"])
-		_check("%s clear panel button: 스테이지 선택" % last_id, btn != null and btn.text == "스테이지 선택")
+		_check("%s clear panel button: 스테이지 선택" % last_id, btn != null and btn.text == tr("UI_STAGE_SELECT"))
 	_check("after clear: %s cleared + star saved" % last_id, GameState.is_cleared(last_id) and GameState.has_star(last_id))
 	if GameState.UNIT_REWARDS.has(last_id):
 		# T56: 무작위 보상을 없앴다 — 표 그대로 받는다.
@@ -226,7 +226,7 @@ func _check_mid_unit_clear(id: String) -> void:
 	_check("%s clear: unit reward %s in notice + inventory" % [id, want_reward], got)
 	# 다음 칸이 있으면 "다음 스테이지"(HUD) → 다음 단원 첫 칸으로 바로 간다.
 	var btn := _first_button(st.get_node("HUD"))
-	_check("%s clear panel button: 다음 스테이지" % id, btn != null and btn.text == "다음 스테이지")
+	_check("%s clear panel button: 다음 스테이지" % id, btn != null and btn.text == tr("UI_NEXT_STAGE"))
 	var next_id: String = GameState.STAGES[GameState.slot_of(id) + 1].id
 	var next_name: String = String(GameState.STAGES[GameState.slot_of(id) + 1].path).get_file().get_basename()
 	btn.pressed.emit()
@@ -265,11 +265,11 @@ func _check_select_pages() -> void:
 	_key(KEY_E, false)
 	await _frames(2)
 	var shown2 := cells.filter(func(b: Button) -> bool: return b.visible)
-	var p2: bool = sel.page == 1 and shown2.size() == 5 and cells[10].visible and cells[14].visible and not cells[15].visible 		and sel._unit_label.text.contains("단원 2") and not sel._unit_label.text.contains("단원 3")
+	var p2: bool = sel.page == 1 and shown2.size() == 5 and cells[10].visible and cells[14].visible and not cells[15].visible 		and sel._unit_label.text.contains(tr("UI_UNIT") % 2) and not sel._unit_label.text.contains(tr("UI_UNIT") % 3)
 	_key(KEY_Q, true)
 	_key(KEY_Q, false)
 	await _frames(2)
-	_check("select: E -> page 2 (unit 2 only, 5 cells), Q -> page 1", p2 and sel.page == 0 and sel._unit_label.text.contains("단원 1"))
+	_check("select: E -> page 2 (unit 2 only, 5 cells), Q -> page 1", p2 and sel.page == 0 and sel._unit_label.text.contains(tr("UI_UNIT") % 1))
 	# 단원마다 한 페이지: E를 누를 때마다 다음 단원, 마지막(단원 29 · 146–150)에서 E는 그대로.
 	var each := true
 	for p in range(1, 29):
@@ -278,7 +278,7 @@ func _check_select_pages() -> void:
 		await _frames(2)
 		var u: Dictionary = GameState.UNITS[p]
 		var vis := cells.filter(func(b: Button) -> bool: return b.visible)
-		each = each and sel.page == p and vis.size() == int(u.last) - int(u.first) + 1 and vis[0] == cells[int(u.first) - 1] 			and sel._unit_label.text.begins_with("단원 %d " % u.unit)
+		each = each and sel.page == p and vis.size() == int(u.last) - int(u.first) + 1 and vis[0] == cells[int(u.first) - 1] 			and sel._unit_label.text.begins_with(tr("UI_UNIT") % u.unit + " ")
 	_key(KEY_E, true)
 	_key(KEY_E, false)
 	await _frames(2)
@@ -508,7 +508,7 @@ func _check_prep_phase() -> void:
 	# R: frame 0 준비 단계로, 세계 위치까지 같게.
 	ship.global_position = start
 	# 마우스만으로 플레이: 아래 안내 줄의 "R 재시작"·"Esc 메뉴" 글자를 누른다(사람 2026-12-28).
-	var hint_btns: Array[Node] = st.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "R 재시작" or b.text == "Esc 메뉴")
+	var hint_btns: Array[Node] = st.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "R " + tr("UI_RESTART_BIG") or b.text == "Esc " + tr("UI_MENU"))
 	_check("hint: restart and menu are clickable, no focus", hint_btns.size() == 2
 		and hint_btns.all(func(b: Button) -> bool: return b.focus_mode == Control.FOCUS_NONE))
 	var at: Vector2 = (hint_btns[0] as Button).get_global_rect().get_center()
@@ -609,7 +609,7 @@ func _check_items() -> void:
 		await get_tree().process_frame
 		await _click_world(st, st.get_node("BlackHole").global_position + Vector2(10, 0))
 		_check("unit3: ability_off refused on non-ability body, hint says why", not st.arm_item("Planet", "ability_off")
-			and not st.items.has("BlackHole") and str(hud10._hint_override).contains("능력 행성·가스 구름에만"))  # T42: 구름도 대상
+			and not st.items.has("BlackHole") and str(hud10._hint_override) == tr("UI_ITEM_ONLY_ABILITY") % tr("ITEM_ABILITY_OFF"))  # T42: 구름도 대상
 		await _tap(KEY_ESCAPE)
 	# 걸고 R → 해법 대신 [0,30]을 꽂아 실패시킨다.
 	_inject_target = "Stage10"
@@ -698,7 +698,7 @@ func _check_items_unit2() -> void:
 	var hud := st.get_node("HUD")
 	var pulsar := st.get_node("Pulsar") as Node2D
 	_check("unit2: 4+ compact buttons, hint lists names", hud._item_buttons.size() >= 4 and hud._item_compact
-		and str(hud._item_buttons["gravity_off"].text) == "×2" and str(hud._item_hint.text).contains("역중력"))
+		and str(hud._item_buttons["gravity_off"].text) == "×2" and str(hud._item_hint.text).contains(tr("ITEM_GRAVITY_INVERT_SHORT")))
 	await _tap(KEY_3)
 	await _tap(KEY_TAB)
 	_check("unit2: key 3 selects off, cursor on Pulsar", hud._selected == "gravity_off" and hud._targets[hud._cursor] == pulsar)
@@ -734,7 +734,7 @@ func _check_items_unit3() -> void:
 	var k: int = hud._item_keys.find("ability_off")
 	var key := (KEY_1 + k) as Key
 	_check("unit3: %d compact buttons, ability_off key %d x3, hint names it" % [hud._item_buttons.size(), k + 1], hud._item_compact
-		and str(hud._item_buttons["ability_off"].text) == "×3" and str(hud._item_hint.text).contains("무효"))
+		and str(hud._item_buttons["ability_off"].text) == "×3" and str(hud._item_hint.text).contains(tr("ITEM_ABILITY_OFF_SHORT")))
 	await _tap(key)
 	# 고르면 커서가 첫 대상(x 순 = IcePlanet)에 온다.
 	_check("unit3: key selects ability_off, cursor on IcePlanet", hud._selected == "ability_off" and hud._targets[hud._cursor] == ice)

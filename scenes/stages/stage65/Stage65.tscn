@@ -22,7 +22,7 @@ radius = 26.0
 [node name="Stage65" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage65"
-display_name = "Stage 65 — 채우자마자 민다"
+display_name = "S065_NAME"
 fuel_seconds = 0.75
 world_bounds = Rect2(0, 0, 2350, 900)
 solution_thrust = PackedInt32Array(140, 170, 301, 322)

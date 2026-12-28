@@ -1,6 +1,6 @@
 [English](../en/stage-076.md) · [한국어](../ko/stage-076.md) · [日本語](../ja/stage-076.md) · [简体中文](../zh_CN/stage-076.md) · [繁體中文](../zh_TW/stage-076.md) · [Español](../es/stage-076.md) · [Français](../fr/stage-076.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-076.md) · [Русский](../ru/stage-076.md) · [Polski](../pl/stage-076.md) · [Türkçe](../tr/stage-076.md) · [Italiano](../it/stage-076.md)
 
-# Level 76: The Trapped Road
+# Level 76: Der Weg voller Fallen
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

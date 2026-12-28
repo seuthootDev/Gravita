@@ -1,6 +1,6 @@
 [English](../en/stage-053.md) · [한국어](../ko/stage-053.md) · [日本語](../ja/stage-053.md) · [简体中文](../zh_CN/stage-053.md) · [繁體中文](../zh_TW/stage-053.md) · [Español](../es/stage-053.md) · [Français](../fr/stage-053.md) · [Deutsch](../de/stage-053.md) · **Português (Brasil)** · [Русский](../ru/stage-053.md) · [Polski](../pl/stage-053.md) · [Türkçe](../tr/stage-053.md) · [Italiano](../it/stage-053.md)
 
-# Fase 53: S-Bend
+# Fase 53: Curva em S
 
 > Spoilers: esta página mostra como passar da fase.
 

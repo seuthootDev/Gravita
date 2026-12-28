@@ -1,6 +1,6 @@
 [English](../en/stage-003.md) · [한국어](../ko/stage-003.md) · [日本語](../ja/stage-003.md) · [简体中文](../zh_CN/stage-003.md) · **繁體中文** · [Español](../es/stage-003.md) · [Français](../fr/stage-003.md) · [Deutsch](../de/stage-003.md) · [Português (Brasil)](../pt_BR/stage-003.md) · [Русский](../ru/stage-003.md) · [Polski](../pl/stage-003.md) · [Türkçe](../tr/stage-003.md) · [Italiano](../it/stage-003.md)
 
-# 關卡 3: Chained Swing-bys
+# 關卡 3: 連環彈弓
 
 > 劇透：本頁會展示通關方法。
 

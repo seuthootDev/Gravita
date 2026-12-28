@@ -1,6 +1,6 @@
 [English](../en/stage-061.md) · [한국어](../ko/stage-061.md) · [日本語](../ja/stage-061.md) · [简体中文](../zh_CN/stage-061.md) · [繁體中文](../zh_TW/stage-061.md) · [Español](../es/stage-061.md) · **Français** · [Deutsch](../de/stage-061.md) · [Português (Brasil)](../pt_BR/stage-061.md) · [Русский](../ru/stage-061.md) · [Polski](../pl/stage-061.md) · [Türkçe](../tr/stage-061.md) · [Italiano](../it/stage-061.md)
 
-# Niveau 61: While the Beam Rests
+# Niveau 61: Quand le faisceau se repose
 
 > Spoilers : cette page montre comment réussir le niveau.
 

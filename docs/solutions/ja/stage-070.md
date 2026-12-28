@@ -1,6 +1,6 @@
 [English](../en/stage-070.md) · [한국어](../ko/stage-070.md) · **日本語** · [简体中文](../zh_CN/stage-070.md) · [繁體中文](../zh_TW/stage-070.md) · [Español](../es/stage-070.md) · [Français](../fr/stage-070.md) · [Deutsch](../de/stage-070.md) · [Português (Brasil)](../pt_BR/stage-070.md) · [Русский](../ru/stage-070.md) · [Polski](../pl/stage-070.md) · [Türkçe](../tr/stage-070.md) · [Italiano](../it/stage-070.md)
 
-# ステージ 70: Finish the Push Outside
+# ステージ 70: 出てから押し切る
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

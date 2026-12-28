@@ -62,8 +62,7 @@ static func mono() -> Font:
 	return _mono
 
 
-## 한중일 fallback 순서 = 지금 언어의 글꼴 먼저(같은 한자 코드포인트를 그 언어 모양으로). 나머지 언어는 한국어 먼저
-## (1~90 화면 글자가 아직 한국어 — PLAN TL). GameState가 시작·언어 바뀔 때 부른다.
+## 한중일 fallback 순서 = 지금 언어의 글꼴 먼저(같은 한자 코드포인트를 그 언어 모양으로). 나머지 언어는 한국어 먼저. GameState가 시작·언어 바뀔 때 부른다.
 static func apply_locale_fonts() -> void:
 	if _sans == null:
 		_sans = load(FONT_SANS_PATH)
@@ -111,8 +110,7 @@ const _HAND := {
 }
 
 
-static func _hand_key() -> String:
-	var loc := TranslationServer.get_locale()
+static func hand_key(loc := TranslationServer.get_locale()) -> String:
 	if loc.begins_with("ko"):
 		return "ko"
 	if loc.begins_with("ja"):
@@ -125,7 +123,7 @@ static func _hand_key() -> String:
 ## 손글씨 글꼴. 없는 글자 = 나눔손글씨(다른 언어 화면에 남은 한국어) → 고딕.
 static func hand_font(key := "") -> FontVariation:
 	if key == "":
-		key = _hand_key()
+		key = hand_key()
 	if not _hand.has(key):
 		var f := FontVariation.new()
 		f.base_font = load(_HAND[key][0])
@@ -141,7 +139,7 @@ static func hand_font(key := "") -> FontVariation:
 ## 본문 글꼴 기준 크기 -> 손글씨 크기. 작은 글씨는 읽히게 MIN_HAND까지 키운다.
 const MIN_HAND := 14
 static func hand_size(size: int, key := "") -> int:
-	return roundi(maxi(size, MIN_HAND) * float(_HAND[key if key != "" else _hand_key()][1]))
+	return roundi(maxi(size, MIN_HAND) * float(_HAND[key if key != "" else hand_key()][1]))
 
 
 ## 크레딧용 손글씨 라벨(굵은 외곽선). size = 본문 글꼴 기준 크기.

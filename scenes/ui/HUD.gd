@@ -146,8 +146,7 @@ func _build_hud() -> void:
 	var sid0 := str(_stage.get("stage_id")) if _stage else ""
 	var slot := GameState.slot_of(sid0)
 	var dn := str(_stage.get("display_name")) if _stage else ""
-	dn = dn.substr(dn.find("—") + 2) if dn.find("—") >= 0 else dn
-	dn = tr(dn)  # 91~ 이름은 번역 키
+	dn = tr(dn)  # 이름은 번역 키
 	box.add_child(_hud_label(("%d. %s" % [slot + 1, dn]) if slot >= 0 else dn, 20, C_HULL))
 	_fuel_bar = BrushBar.new()
 	_fuel_num = _bar_row(box, tr("UI_FUEL"), _fuel_bar)
@@ -162,18 +161,18 @@ func _build_hud() -> void:
 	var hint := HBoxContainer.new()
 	hint.add_theme_constant_override("separation", 6)
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var keys := UiKit.label("Enter 출발    Space·클릭 추진  ", 13, UiKit.C_MUTED)
+	var keys := UiKit.label("%s %s    %s · %s %s  " % [Keys.text("launch"), tr("UI_LAUNCH"), Keys.text("thrust"), tr("UI_CLICK"), tr("UI_THRUST")], 13, UiKit.C_MUTED)
 	keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_child(keys)
-	hint.add_child(UiKit.text_button("R 재시작", 13, GameState.restart_stage))
-	hint.add_child(UiKit.text_button("Esc 메뉴", 13, GameState.goto_stage_select))
+	hint.add_child(UiKit.text_button("%s %s" % [Keys.text("restart"), tr("UI_RESTART_BIG")], 13, GameState.restart_stage))
+	hint.add_child(UiKit.text_button("Esc " + tr("UI_MENU"), 13, GameState.goto_stage_select))
 	add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE)
 	hint.position = Vector2(24, hint.position.y - 9)
 	_key_hint = hint
 	# T48: 큰 맵 준비 단계에만 둘러보기 키 안내(출발하면 지운다).
 	if _stage and _stage.has_method("is_big_map") and _stage.is_big_map() and not _stage.get("launched"):
-		_look_hint = UiKit.label("휠 확대·축소    드래그·방향키 이동    F 전체 보기", 13, UiKit.C_PERI)
+		_look_hint = UiKit.label(tr("UI_LOOK_HINT") % [Keys.pan_text(), Keys.text("map")], 13, UiKit.C_PERI)
 		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 		_look_hint.position = Vector2(24, _look_hint.position.y - 64)
 		add_child(_look_hint)
@@ -218,9 +217,11 @@ func _build_layer_row() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
 	_layer_box = row
-	var names := ["본 맵", "테서랙트", "본 맵"]
+	var m := tr("UI_LAYER_MAP")
+	var t := tr("UI_LAYER_TESS")
+	var names := [m, t, m]
 	if _stage.has_method("tess_layer_count") and _stage.tess_layer_count() == 5:  # T157 이중 테서랙트: 본 맵 셋에 1/3·2/3·3/3
-		names = ["본 맵 1/3", "테서랙트", "본 맵 2/3", "테서랙트", "본 맵 3/3"]
+		names = [m + " 1/3", t, m + " 2/3", t, m + " 3/3"]
 	for i in names.size():
 		if i > 0:
 			var arrow := _hud_label("›", 15, UiKit.C_MUTED)
@@ -266,7 +267,7 @@ func _on_tess_phase(ph: int) -> void:
 	if GameState.has_any_item() or not GameState.armed_items(sid).is_empty():
 		_build_items()
 	if _look_hint == null and _stage.has_method("is_big_map") and _stage.is_big_map():
-		_look_hint = UiKit.label("휠 확대·축소    드래그·방향키 이동    F 전체 보기", 13, UiKit.C_PERI)
+		_look_hint = UiKit.label(tr("UI_LOOK_HINT") % [Keys.pan_text(), Keys.text("map")], 13, UiKit.C_PERI)
 		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 		_look_hint.position = Vector2(24, _look_hint.position.y - 64)
 		add_child(_look_hint)
@@ -395,7 +396,7 @@ func _build_items() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", UiKit.hand_size(14))
 		b.add_theme_font_override("font", UiKit.hand_font())
-		b.tooltip_text = "%s (%s)  ·  키 %d" % [GameState.ITEMS[item].name, GameState.ITEMS[item].desc, i + 1]
+		b.tooltip_text = "%s (%s)  ·  %d" % [tr(GameState.ITEMS[item].name), tr(GameState.ITEMS[item].desc), i + 1]
 		b.pressed.connect(_on_item_key.bind(item))
 		(ship_row if GameState.is_ship_item(item) else row).add_child(b)
 		_item_buttons[item] = b
@@ -453,8 +454,8 @@ func _set_items_collapsed(v: bool, save := true) -> void:
 			_items_toggle.modulate.a = ITEMS_IDLE_ALPHA
 		else:
 			_items_toggle.modulate.a = 1.0
-		_items_toggle.text = ("▴ 아이템  H" if v else "▾ 접기  H")
-		_items_toggle.tooltip_text = "아이템 창 펼치기 (H)" if v else "아이템 창 접기 — 맵을 가리지 않게 (H)"
+		_items_toggle.text = ("▴ " + tr("UI_ITEMS") if v else "▾ " + tr("UI_ITEMS_FOLD")) + "  " + Keys.text("items")
+		_items_toggle.tooltip_text = tr("UI_ITEMS_SHOW_TIP") if v else tr("UI_ITEMS_HIDE_TIP")
 	if save:
 		GameState.set_pref(PREF_ITEMS_COLLAPSED, v)
 
@@ -489,13 +490,13 @@ func _on_item_key(item: String) -> void:
 		elif _stage.has_ship_item(item):
 			_stage.disarm_ship_item(item)
 		elif not _stage.arm_ship_item(item):
-			_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[item].name
+			_hint_override = tr("UI_ITEM_EMPTY") % tr(GameState.ITEMS[item].name)
 		_refresh_items()
 		return
 	if _selected != item:
 		if GameState.available_count(str(_stage.stage_id), item) <= 0:
 			_selected = ""
-			_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[item].name
+			_hint_override = tr("UI_ITEM_EMPTY") % tr(GameState.ITEMS[item].name)
 		else:
 			_selected = item
 			if _cursor < 0 and not _targets.is_empty():
@@ -518,12 +519,12 @@ func _apply(n: Node2D) -> void:
 		if cur != "":
 			_stage.disarm_item(path)
 		else:
-			_hint_override = "먼저 아이템을 고르세요 (숫자 키 또는 위 버튼)"
+			_hint_override = tr("UI_ITEM_PICK_FIRST")
 	elif not GameState.item_fits(_selected, n):
-		var only := "능력 행성·가스 구름에만" if GameState.ITEMS[_selected].get("target", "") == "ability" else "중력이 있는 천체에만"
-		_hint_override = "%s: %s 걸 수 있습니다" % [GameState.ITEMS[_selected].name, only]
+		var only := tr("UI_ITEM_ONLY_ABILITY") if GameState.ITEMS[_selected].get("target", "") == "ability" else tr("UI_ITEM_ONLY_GRAVITY")
+		_hint_override = only % tr(GameState.ITEMS[_selected].name)
 	elif not _stage.arm_item(path, _selected):
-		_hint_override = "%s: 남은 개수가 없습니다" % GameState.ITEMS[_selected].name
+		_hint_override = tr("UI_ITEM_EMPTY") % tr(GameState.ITEMS[_selected].name)
 	elif GameState.available_count(str(_stage.stage_id), _selected) <= 0:
 		_selected = ""
 	_cursor = _targets.find(n)
@@ -548,7 +549,7 @@ func _pick(world: Vector2) -> Node2D:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var vk := event as InputEventKey
-	if vk and vk.pressed and not vk.echo and vk.keycode == KEY_V and _result_panel != null and is_instance_valid(_result_panel):
+	if vk and vk.pressed and not vk.echo and Keys.hit(vk, "result") and _result_panel != null and is_instance_valid(_result_panel):
 		_toggle_result_panel()
 		get_viewport().set_input_as_handled()
 		return
@@ -573,7 +574,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		idx = k.keycode - KEY_1
 	elif k.keycode >= KEY_KP_1 and k.keycode <= KEY_KP_9:
 		idx = k.keycode - KEY_KP_1
-	if k.keycode == KEY_H:
+	if Keys.hit(k, "items"):
 		_set_items_collapsed(not _items_collapsed)
 	elif idx >= 0 and idx < keys.size():
 		# 접혀 있을 때 숫자 키로 고르면 펼쳐서 무엇을 골랐는지 보이게 한다.
@@ -630,7 +631,7 @@ func _refresh_items() -> void:
 		var left := GameState.available_count(sid, item)
 		var ship_item := GameState.is_ship_item(item)
 		# 사람 2026-12-17: 번호 표시 없음(숫자 키는 그대로 동작, 툴팁에 키). 우주선 아이템도 아이콘 + 개수만.
-		var t := ("×%d" % left) if (_item_compact or ship_item) else ("%s ×%d" % [GameState.ITEMS[item].short, left])
+		var t := ("×%d" % left) if (_item_compact or ship_item) else ("%s ×%d" % [tr(GameState.ITEMS[item].short), left])
 		if b.text != t:
 			b.text = t
 		var sel: bool = _stage.has_ship_item(item) if ship_item else item == _selected
@@ -653,17 +654,17 @@ func _refresh_items() -> void:
 	if hint == "":
 		var body_keys := keys.filter(func(it: String) -> bool: return not GameState.is_ship_item(it))
 		if _selected == "" and body_keys.is_empty():
-			hint = "누르면 우주선에 걸림 · 다시 누르면 해제"
+			hint = tr("UI_ITEM_HINT_SHIP")
 		elif _selected == "" and _item_compact:
 			var names := []
 			for i in keys.size():
 				if not GameState.is_ship_item(keys[i]):
-					names.append(GameState.ITEMS[keys[i]].short)
-			hint = " · ".join(names) + " — 고르고 천체 클릭"
+					names.append(tr(GameState.ITEMS[keys[i]].short))
+			hint = " · ".join(names) + " — " + tr("UI_ITEM_HINT_PICK")
 		elif _selected == "":
-			hint = "고르고 천체 클릭 · 걸린 천체 클릭 = 해제"
+			hint = tr("UI_ITEM_HINT")
 		else:
-			hint = "%s (%s) — 천체 클릭 · Esc 취소" % [GameState.ITEMS[_selected].name, GameState.ITEMS[_selected].desc]
+			hint = tr("UI_ITEM_HINT_SEL") % [tr(GameState.ITEMS[_selected].name), tr(GameState.ITEMS[_selected].desc)]
 	if _item_hint.text != hint:
 		_item_hint.text = hint
 
@@ -678,25 +679,27 @@ func _on_cleared(star: bool, _fuel_ratio: float) -> void:
 		return
 	var panel := _open_panel(tr("UI_CLEARED"), C_HULL, UiKit.star_icon(star, 46))
 	var id := str(_stage.get("stage_id"))
-	panel.add_child(_label("별 획득!" if star else "별을 놓쳤습니다", 16, UiKit.C_STAR if star else UiKit.C_MUTED, true))
+	panel.add_child(_label(tr("UI_STAR_GOT") if star else tr("UI_STAR_MISSED"), 16, UiKit.C_STAR if star else UiKit.C_MUTED, true))
 	panel.add_child(_run_box(id, true))
 	# 단원 끝 첫 클리어 보상(T22): win()이 record_clear를 먼저 부르므로 여기서 last_reward가 채워져 있다.
 	if not GameState.last_reward.is_empty():
 		var parts: PackedStringArray = []
 		for item in GameState.last_reward:
-			parts.append("%s ×%d" % [GameState.ITEMS[item].name if GameState.ITEMS.has(item) else item, GameState.last_reward[item]])
-		panel.add_child(_label("단원 보상  " + "  ·  ".join(parts), 14, UiKit.C_STAR, true))
+			parts.append("%s ×%d" % [tr(GameState.ITEMS[item].name) if GameState.ITEMS.has(item) else item, GameState.last_reward[item]])
+		var reward := _label(tr("UI_UNIT_REWARD") + "  " + "  ·  ".join(parts), 14, UiKit.C_STAR, true)
+		reward.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 긴 언어에서 쪽지가 넓어지지 않게
+		panel.add_child(reward)
 	if not GameState.last_rescue.is_empty():
 		panel.add_child(_rescue_row(GameState.last_rescue))
 	_unlock_row(panel)
 	var buttons: Array[Button] = []
 	if GameState.has_next_stage(id):
-		buttons.append(_button("다음 스테이지", GameState.goto_next_stage, true))
+		buttons.append(_button(tr("UI_NEXT_STAGE"), GameState.goto_next_stage, true))
 	elif GameState.is_final_stage(id):
-		buttons.append(_button("엔딩 보기", GameState.goto_credits, true))
+		buttons.append(_button(tr("UI_SEE_ENDING"), GameState.goto_credits, true))
 	else:
-		buttons.append(_button("스테이지 선택", GameState.goto_stage_select))
-	buttons.append(_button("다시 하기", GameState.restart_stage))
+		buttons.append(_button(tr("UI_STAGE_SELECT"), GameState.goto_stage_select))
+	buttons.append(_button(tr("UI_TRY_AGAIN"), GameState.restart_stage))
 	_add_buttons(panel, buttons)
 
 
@@ -752,7 +755,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var k := event as InputEventKey
 	var mb := event as InputEventMouseButton
-	if (k and k.pressed and k.keycode in [KEY_R, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]) or (mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT):
+	if (k and k.pressed and (Keys.hit(k, "restart") or Keys.hit(k, "launch") or Keys.hit(k, "thrust"))) or (mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT):
 		get_viewport().set_input_as_handled()
 		if not (k and k.echo) and _stage.zodiac.elapsed() >= SIGN_HOLD:
 			_open_sign_card()
@@ -789,7 +792,7 @@ func _on_failed(reason: String) -> void:
 	panel.add_child(why)
 	panel.add_child(_run_box(str(_stage.get("stage_id")), false))
 	_unlock_row(panel)
-	_add_buttons(panel, [_button("다시 하기", GameState.restart_stage, true)] as Array[Button])
+	_add_buttons(panel, [_button(tr("UI_TRY_AGAIN"), GameState.restart_stage, true)] as Array[Button])
 
 
 ## 새로 열린 꾸미기(core/Skins.gd): 한 줄 알림 + 꾸미러 가기. 한 번 보이면 본 것으로 저장한다.
@@ -825,8 +828,8 @@ func _run_box(id: String, cleared: bool) -> VBoxContainer:
 	if cleared:
 		var secs := GameState.get_stat(id, "play_seconds")
 		var att := int(GameState.get_stat(id, "attempts"))
-		figs.add_child(_figure(tr("UI_PLAY_TIME"), _clock(secs), ("시도 %d회" % att) if att > 0 else ""))
-	figs.add_child(_figure(tr("UI_BOOSTER"), tr("UI_SECONDS") % burn, "%d회" % spans.size() if spans.size() > 0 else "안 씀"))
+		figs.add_child(_figure(tr("UI_PLAY_TIME"), _clock(secs), (tr("UI_ATTEMPTS") % att) if att > 0 else ""))
+	figs.add_child(_figure(tr("UI_BOOSTER"), tr("UI_SECONDS") % burn, tr("UI_TIMES") % spans.size() if spans.size() > 0 else tr("UI_UNUSED")))
 	figs.add_child(_figure(tr("UI_FLIGHT"), tr("UI_SECONDS_1") % flight, ""))
 
 	var line := Control.new()
@@ -945,13 +948,13 @@ func _toggle_result_panel() -> void:
 	_result_panel.visible = show
 	_result_dim.visible = show
 	if _result_hint == null:
-		_result_hint = UiKit.button("V 결과 다시 보기", _toggle_result_panel, Vector2(200, 38))
+		_result_hint = UiKit.button("%s  %s" % [Keys.text("result"), tr("UI_SHOW_RESULT")], _toggle_result_panel, Vector2(200, 38))
 		_result_hint.focus_mode = Control.FOCUS_NONE
 		_overlay.add_child(_result_hint)
 		_result_hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 24)
 	_result_hint.visible = not show
 	if show and _result_first != null and not _result_first.disabled:
-		_result_first.grab_focus()
+		Audio.grab_quietly(_result_first)
 
 
 func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
@@ -970,7 +973,9 @@ func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
 		row.add_child(b)
 	buttons = buttons.slice(0, 1) + more
 	if _stage and _stage.get_node_or_null(StageCamera.NAME) != null:
-		panel.add_child(_label("휠·드래그·방향키 둘러보기  ·  F 전체", 12, UiKit.C_MUTED, true))
+		var look := _label(tr("UI_LOOK_HINT") % [Keys.pan_text(), Keys.text("map")], 12, UiKit.C_MUTED, true)
+		look.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		panel.add_child(look)
 	_place_note.call_deferred()
 	get_viewport().size_changed.connect(_place_note)
 	# await 대신 시그널 연결: 0.4초 안에 R로 재시작해 HUD가 해제되면 연결이 끊겨 해제된 객체에서 재개하지 않는다.
@@ -980,7 +985,7 @@ func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
 func _arm_buttons(buttons: Array[Button]) -> void:
 	for b in buttons:
 		b.disabled = false
-	buttons[0].grab_focus()
+	Audio.grab_quietly(buttons[0])
 
 
 # --- 위젯 헬퍼 -------------------------------------------------------------

@@ -1,6 +1,6 @@
 [English](../en/stage-062.md) · [한국어](../ko/stage-062.md) · [日本語](../ja/stage-062.md) · [简体中文](../zh_CN/stage-062.md) · [繁體中文](../zh_TW/stage-062.md) · [Español](../es/stage-062.md) · **Français** · [Deutsch](../de/stage-062.md) · [Português (Brasil)](../pt_BR/stage-062.md) · [Русский](../ru/stage-062.md) · [Polski](../pl/stage-062.md) · [Türkçe](../tr/stage-062.md) · [Italiano](../it/stage-062.md)
 
-# Niveau 62: Through the Lock
+# Niveau 62: Entre les blocages
 
 > Spoilers : cette page montre comment réussir le niveau.
 

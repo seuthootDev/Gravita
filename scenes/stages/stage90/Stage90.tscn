@@ -26,7 +26,7 @@ radius = 26.0
 [node name="Stage90" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage90"
-display_name = "Stage 90 — 고른 중력으로 돌아간다"
+display_name = "S090_NAME"
 fuel_seconds = 0.6
 world_bounds = Rect2(0, 0, 1600, 756)
 solution_thrust = PackedInt32Array(120, 146)
@@ -143,21 +143,21 @@ position = Vector2(804, 540)
 script = ExtResource("pt")
 index = 0
 element = NodePath("../../OrangePlanetL")
-label = "행성 L"
+label = "TESS_LBL_PLANET_L"
 
 [node name="P1" type="Node2D" parent="Room"]
 position = Vector2(972, 468)
 script = ExtResource("pt")
 index = 1
 element = NodePath("../../OrangeWind")
-label = "바람 띠"
+label = "TESS_LBL_WIND"
 
 [node name="P2" type="Node2D" parent="Room"]
 position = Vector2(756, 372)
 script = ExtResource("pt")
 index = 2
 element = NodePath("../../OrangeMagnet")
-label = "자기장"
+label = "TESS_LBL_MAGNET"
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(149.3, 255.5)

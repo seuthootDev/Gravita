@@ -1,6 +1,6 @@
 [English](../en/stage-042.md) · [한국어](../ko/stage-042.md) · [日本語](../ja/stage-042.md) · [简体中文](../zh_CN/stage-042.md) · [繁體中文](../zh_TW/stage-042.md) · [Español](../es/stage-042.md) · [Français](../fr/stage-042.md) · [Deutsch](../de/stage-042.md) · **Português (Brasil)** · [Русский](../ru/stage-042.md) · [Polski](../pl/stage-042.md) · [Türkçe](../tr/stage-042.md) · [Italiano](../it/stage-042.md)
 
-# Fase 42: Riding the Gust
+# Fase 42: Na onda da rajada
 
 > Spoilers: esta página mostra como passar da fase.
 

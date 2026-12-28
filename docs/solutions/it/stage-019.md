@@ -1,6 +1,6 @@
 [English](../en/stage-019.md) · [한국어](../ko/stage-019.md) · [日本語](../ja/stage-019.md) · [简体中文](../zh_CN/stage-019.md) · [繁體中文](../zh_TW/stage-019.md) · [Español](../es/stage-019.md) · [Français](../fr/stage-019.md) · [Deutsch](../de/stage-019.md) · [Português (Brasil)](../pt_BR/stage-019.md) · [Русский](../ru/stage-019.md) · [Polski](../pl/stage-019.md) · [Türkçe](../tr/stage-019.md) · **Italiano**
 
-# Livello 19: Frost Brake
+# Livello 19: Freno di brina
 
 > Spoiler: questa pagina mostra come superare il livello.
 

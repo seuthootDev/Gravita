@@ -1,6 +1,6 @@
 [English](../en/stage-043.md) · [한국어](../ko/stage-043.md) · [日本語](../ja/stage-043.md) · [简体中文](../zh_CN/stage-043.md) · [繁體中文](../zh_TW/stage-043.md) · [Español](../es/stage-043.md) · **Français** · [Deutsch](../de/stage-043.md) · [Português (Brasil)](../pt_BR/stage-043.md) · [Русский](../ru/stage-043.md) · [Polski](../pl/stage-043.md) · [Türkçe](../tr/stage-043.md) · [Italiano](../it/stage-043.md)
 
-# Niveau 43: Headwind Brake
+# Niveau 43: Freiner face au vent
 
 > Spoilers : cette page montre comment réussir le niveau.
 

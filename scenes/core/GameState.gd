@@ -8,6 +8,7 @@ const MENU_SCENE := "res://scenes/startScreen/StartScreen.tscn"
 const SELECT_SCENE := "res://scenes/ui/StageSelect.tscn"
 const CREDITS_SCENE := "res://scenes/ui/Credits.tscn"  # TC: 150 클리어 → 엔딩 크레딧 → 메뉴(옛 ui/Ending을 대신함)
 const RESCUE_BOOK_SCENE := "res://scenes/ui/RescueBook.tscn"
+const SETTINGS_SCENE := "res://scenes/ui/Settings.tscn"
 const LICENSES_SCENE := "res://scenes/ui/Licenses.tscn"  # TCc: 메뉴 "크레딧/라이선스"
 const Rescues := preload("res://scenes/core/Rescues.gd")
 const Zodiac := preload("res://scenes/core/Zodiac.gd")
@@ -17,17 +18,17 @@ const SHIP_DRESS_SCENE := "res://scenes/ui/ShipDress.tscn"
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
 ## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage150)을 클리어하면 엔딩(T160).
-## 91~ 칸 이름은 번역 키(`assets/i18n/strings.csv`, 보여 줄 때 tr() — ARCHITECTURE "번역"). 91~100 키는 T131(스테이지는 T132a~j), 101~110 키는 T135(스테이지는 T137a~j), 111~120 키는 T140(스테이지는 T142a~j), 121~130 키는 T146(스테이지는 T147a~j), 131~140 키는 T150(스테이지는 T152a~j), 141~149 키는 T155(스테이지는 T156a~e·T158a~d), 150 키는 T160(스테이지는 T162).
+## 칸 이름 = 번역 키(`assets/i18n/strings.csv`, 보여 줄 때 tr() — ARCHITECTURE "번역").
 const SLOT_COUNT := 150
-const SLOT_NAMES: Array[String] = ["첫 궤도", "달의 춤", "연쇄 스윙바이", "사건의 지평선", "웜홀 릴레이", "반환점", "달맞이", "나눠 쓰기", "달이 떠오르면", "갈림길",
-	"박자", "되튕김", "중간 급유", "박자 반사", "되돌아 급유", "서리 스침", "단숨에", "뜸 들이기", "서리 제동", "불 넘어 얼음",
-	"휘어 돌기", "방향 고르기", "눈 감고 밀기", "튕겨 넘기", "안개 속 휘기", "급유 항로", "남겨 둔 연료", "안개 너머 지름길", "늦춰야 감긴다", "급유 뒤 한 번 더",
-	"태양 스침", "번개 아래 급유", "폭풍 뒤를 따라", "요정에서 태양으로", "웜홀 너머", "은하수 건널목", "초록 커튼", "보라에 떠나기", "근점 점화", "한 바퀴 참았다가",
-	"바람 타기", "돌풍 타기", "맞바람 제동", "바람 끝 돌풍", "받은 만큼만", "제트 튕김", "빔 사이로", "섬광 전에", "튕기고 빔 너머", "번개의 탑",
-	"첫 꺾임", "링 사이로", "S자 꺾임", "두 박자", "자석별 항로", "보이는 것보다 먼저", "식을 때 떠나기", "꺾일 자리 고르기", "나오자마자 밀기", "일찍 조금만",
-	"빔이 쉬는 틈", "잠김 사이로", "잠겨도 바람이 민다", "떼는 순간이 튕길 각", "채우자마자 민다", "얼어서 한 박자", "비워야 채운다", "멈춘 만큼 늦게", "비켜서 받는다", "나와서 마저 민다",
-	"끌면 더 길게", "세진 동안 지난다", "약해진 틈에", "얼면 창이 닫힌다", "파도 타고 문으로", "덫이 깔린 길로", "내리기 전에 민다", "렌즈 속에서 비워 둔다", "끌려도 영역 밖으로", "길에서 바람으로 갈아탄다",
-	"벽 뒤로 꺾을 판", "블랙홀 반대편에 무게", "길 끝에 바람을", "돌려 감을 쪽", "문을 내가 놓는다", "얼면 다른 문", "세진 동안의 주황", "폭풍이 걷히면", "보이는 곳이 아닌 문", "고른 중력으로 돌아간다",
+const SLOT_NAMES: Array[String] = ["S001_NAME", "S002_NAME", "S003_NAME", "S004_NAME", "S005_NAME", "S006_NAME", "S007_NAME", "S008_NAME", "S009_NAME", "S010_NAME",
+	"S011_NAME", "S012_NAME", "S013_NAME", "S014_NAME", "S015_NAME", "S016_NAME", "S017_NAME", "S018_NAME", "S019_NAME", "S020_NAME",
+	"S021_NAME", "S022_NAME", "S023_NAME", "S024_NAME", "S025_NAME", "S026_NAME", "S027_NAME", "S028_NAME", "S029_NAME", "S030_NAME",
+	"S031_NAME", "S032_NAME", "S033_NAME", "S034_NAME", "S035_NAME", "S036_NAME", "S037_NAME", "S038_NAME", "S039_NAME", "S040_NAME",
+	"S041_NAME", "S042_NAME", "S043_NAME", "S044_NAME", "S045_NAME", "S046_NAME", "S047_NAME", "S048_NAME", "S049_NAME", "S050_NAME",
+	"S051_NAME", "S052_NAME", "S053_NAME", "S054_NAME", "S055_NAME", "S056_NAME", "S057_NAME", "S058_NAME", "S059_NAME", "S060_NAME",
+	"S061_NAME", "S062_NAME", "S063_NAME", "S064_NAME", "S065_NAME", "S066_NAME", "S067_NAME", "S068_NAME", "S069_NAME", "S070_NAME",
+	"S071_NAME", "S072_NAME", "S073_NAME", "S074_NAME", "S075_NAME", "S076_NAME", "S077_NAME", "S078_NAME", "S079_NAME", "S080_NAME",
+	"S081_NAME", "S082_NAME", "S083_NAME", "S084_NAME", "S085_NAME", "S086_NAME", "S087_NAME", "S088_NAME", "S089_NAME", "S090_NAME",
 	"S091_NAME", "S092_NAME", "S093_NAME", "S094_NAME", "S095_NAME", "S096_NAME", "S097_NAME", "S098_NAME", "S099_NAME", "S100_NAME",
 	"S101_NAME", "S102_NAME", "S103_NAME", "S104_NAME", "S105_NAME", "S106_NAME", "S107_NAME", "S108_NAME", "S109_NAME", "S110_NAME",
 	"S111_NAME", "S112_NAME", "S113_NAME", "S114_NAME", "S115_NAME", "S116_NAME", "S117_NAME", "S118_NAME", "S119_NAME", "S120_NAME",
@@ -71,7 +72,7 @@ const UNITS: Array[Dictionary] = [
 ## 다음 은하를 넣을 때 그 은하의 STAGES·SLOT_NAMES·UNITS 묶음을 여기 항목에 단다(지금 표들은 우리은하 몫).
 const DEFAULT_GALAXY := "milkyway"
 const GALAXIES: Array[Dictionary] = [
-	{"id": "milkyway", "name": "우리은하", "first": 1, "last": SLOT_COUNT, "theme": "milkyway"},
+	{"id": "milkyway", "name": "Milky Way", "first": 1, "last": SLOT_COUNT, "theme": "milkyway"},
 ]
 const GalaxyTheme := preload("res://scenes/core/GalaxyTheme.gd")
 const SKY_MATERIAL := "res://materials/starfield_bg.tres"
@@ -79,96 +80,96 @@ const SKY_MATERIAL := "res://materials/starfield_bg.tres"
 ## 스테이지 목록. 순서 = 해금 순서. T4~T8에서 항목을 추가한다.
 ## icon = 선택 화면 자전 아이콘 종류(SpinPlanet.KINDS, 그 판의 핵심 천체 — UI 개편 2026-12-08).
 const STAGES: Array[Dictionary] = [
-	{"id": "stage1", "icon": "rocky", "name": "Stage 1 — 첫 궤도", "path": "res://scenes/stages/stage1/Stage1.tscn"},
-	{"id": "stage2", "icon": "gas", "name": "Stage 2 — 달의 춤", "path": "res://scenes/stages/stage2/Stage2.tscn"},
-	{"id": "stage3", "icon": "ice", "name": "Stage 3 — 연쇄 스윙바이", "path": "res://scenes/stages/stage3/Stage3.tscn"},
-	{"id": "stage4", "icon": "blackhole", "name": "Stage 4 — 사건의 지평선", "path": "res://scenes/stages/stage4/Stage4.tscn"},
-	{"id": "stage5", "icon": "volcanic", "name": "Stage 5 — 웜홀 릴레이", "path": "res://scenes/stages/stage5/Stage5.tscn"},
-	{"id": "stage6", "icon": "gas", "name": "Stage 6 — 반환점", "path": "res://scenes/stages/stage6/Stage6.tscn"},
-	{"id": "stage7", "icon": "rocky", "name": "Stage 7 — 달맞이", "path": "res://scenes/stages/stage7/Stage7.tscn"},
-	{"id": "stage8", "icon": "toxic", "name": "Stage 8 — 나눠 쓰기", "path": "res://scenes/stages/stage8/Stage8.tscn"},
-	{"id": "stage9", "icon": "ice", "name": "Stage 9 — 달이 떠오르면", "path": "res://scenes/stages/stage9/Stage9.tscn"},
-	{"id": "stage10", "icon": "blackhole", "name": "Stage 10 — 갈림길", "path": "res://scenes/stages/stage10/Stage10.tscn"},
-	{"id": "stage11", "icon": "pulsar", "name": "Stage 11 — 박자", "path": "res://scenes/stages/stage11/Stage11.tscn"},
-	{"id": "stage12", "icon": "rocky", "name": "Stage 12 — 되튕김", "path": "res://scenes/stages/stage12/Stage12.tscn"},
-	{"id": "stage13", "icon": "ringed", "name": "Stage 13 — 중간 급유", "path": "res://scenes/stages/stage13/Stage13.tscn"},
-	{"id": "stage14", "icon": "pulsar", "name": "Stage 14 — 박자 반사", "path": "res://scenes/stages/stage14/Stage14.tscn"},
-	{"id": "stage15", "icon": "gas", "name": "Stage 15 — 되돌아 급유", "path": "res://scenes/stages/stage15/Stage15.tscn"},
-	{"id": "stage16", "icon": "frost", "name": "Stage 16 — 서리 스침", "path": "res://scenes/stages/stage16/Stage16.tscn"},
-	{"id": "stage17", "icon": "blaze", "name": "Stage 17 — 단숨에", "path": "res://scenes/stages/stage17/Stage17.tscn"},
-	{"id": "stage18", "icon": "blaze", "name": "Stage 18 — 뜸 들이기", "path": "res://scenes/stages/stage18/Stage18.tscn"},
-	{"id": "stage19", "icon": "frost", "name": "Stage 19 — 서리 제동", "path": "res://scenes/stages/stage19/Stage19.tscn"},
-	{"id": "stage20", "icon": "frost", "name": "Stage 20 — 불 넘어 얼음", "path": "res://scenes/stages/stage20/Stage20.tscn"},
-	{"id": "stage21", "icon": "magnet", "name": "Stage 21 — 휘어 돌기", "path": "res://scenes/stages/stage21/Stage21.tscn"},
-	{"id": "stage22", "icon": "magnet", "name": "Stage 22 — 방향 고르기", "path": "res://scenes/stages/stage22/Stage22.tscn"},
-	{"id": "stage23", "icon": "cloud", "name": "Stage 23 — 눈 감고 밀기", "path": "res://scenes/stages/stage23/Stage23.tscn"},
-	{"id": "stage24", "icon": "magnet", "name": "Stage 24 — 튕겨 넘기", "path": "res://scenes/stages/stage24/Stage24.tscn"},
-	{"id": "stage25", "icon": "cloud", "name": "Stage 25 — 안개 속 휘기", "path": "res://scenes/stages/stage25/Stage25.tscn"},
-	{"id": "stage26", "icon": "magnet", "name": "Stage 26 — 급유 항로", "path": "res://scenes/stages/stage26/Stage26.tscn"},
-	{"id": "stage27", "icon": "blaze", "name": "Stage 27 — 남겨 둔 연료", "path": "res://scenes/stages/stage27/Stage27.tscn"},
-	{"id": "stage28", "icon": "toxic", "name": "Stage 28 — 안개 너머 지름길", "path": "res://scenes/stages/stage28/Stage28.tscn"},
-	{"id": "stage29", "icon": "blackhole", "name": "Stage 29 — 늦춰야 감긴다", "path": "res://scenes/stages/stage29/Stage29.tscn"},
-	{"id": "stage30", "icon": "magnet", "name": "Stage 30 — 급유 뒤 한 번 더", "path": "res://scenes/stages/stage30/Stage30.tscn"},
-	{"id": "stage31", "icon": "sun", "name": "Stage 31 — 태양 스침", "path": "res://scenes/stages/stage31/Stage31.tscn"},
-	{"id": "stage32", "icon": "sprite", "name": "Stage 32 — 번개 아래 급유", "path": "res://scenes/stages/stage32/Stage32.tscn"},
-	{"id": "stage33", "icon": "sun", "name": "Stage 33 — 폭풍 뒤를 따라", "path": "res://scenes/stages/stage33/Stage33.tscn"},
-	{"id": "stage34", "icon": "sprite", "name": "Stage 34 — 요정에서 태양으로", "path": "res://scenes/stages/stage34/Stage34.tscn"},
-	{"id": "stage35", "icon": "sun", "name": "Stage 35 — 웜홀 너머", "path": "res://scenes/stages/stage35/Stage35.tscn"},
-	{"id": "stage36", "icon": "ringed", "name": "Stage 36 — 은하수 건널목", "path": "res://scenes/stages/stage36/Stage36.tscn"},
-	{"id": "stage37", "icon": "toxic", "name": "Stage 37 — 초록 커튼", "path": "res://scenes/stages/stage37/Stage37.tscn"},
-	{"id": "stage38", "icon": "ice", "name": "Stage 38 — 보라에 떠나기", "path": "res://scenes/stages/stage38/Stage38.tscn"},
-	{"id": "stage39", "icon": "blackhole", "name": "Stage 39 — 근점 점화", "path": "res://scenes/stages/stage39/Stage39.tscn"},
-	{"id": "stage40", "icon": "volcanic", "name": "Stage 40 — 한 바퀴 참았다가", "path": "res://scenes/stages/stage40/Stage40.tscn"},
-	{"id": "stage41", "icon": "gas", "name": "Stage 41 — 바람 타기", "path": "res://scenes/stages/stage41/Stage41.tscn"},
-	{"id": "stage42", "icon": "frb", "name": "Stage 42 — 돌풍 타기", "path": "res://scenes/stages/stage42/Stage42.tscn"},
-	{"id": "stage43", "icon": "rocky", "name": "Stage 43 — 맞바람 제동", "path": "res://scenes/stages/stage43/Stage43.tscn"},
-	{"id": "stage44", "icon": "frb", "name": "Stage 44 — 바람 끝 돌풍", "path": "res://scenes/stages/stage44/Stage44.tscn"},
-	{"id": "stage45", "icon": "frb", "name": "Stage 45 — 받은 만큼만", "path": "res://scenes/stages/stage45/Stage45.tscn"},
-	{"id": "stage46", "icon": "jet_blue", "name": "Stage 46 — 제트 튕김", "path": "res://scenes/stages/stage46/Stage46.tscn"},
-	{"id": "stage47", "icon": "jet_giant", "name": "Stage 47 — 빔 사이로", "path": "res://scenes/stages/stage47/Stage47.tscn"},
-	{"id": "stage48", "icon": "jet_tgf", "name": "Stage 48 — 섬광 전에", "path": "res://scenes/stages/stage48/Stage48.tscn"},
-	{"id": "stage49", "icon": "jet_giant", "name": "Stage 49 — 튕기고 빔 너머", "path": "res://scenes/stages/stage49/Stage49.tscn"},
-	{"id": "stage50", "icon": "jet_tgf", "name": "Stage 50 — 번개의 탑", "path": "res://scenes/stages/stage50/Stage50.tscn"},
-	{"id": "stage51", "icon": "magnetar", "name": "Stage 51 — 첫 꺾임", "path": "res://scenes/stages/stage51/Stage51.tscn"},
-	{"id": "stage52", "icon": "magnetar", "name": "Stage 52 — 링 사이로", "path": "res://scenes/stages/stage52/Stage52.tscn"},
-	{"id": "stage53", "icon": "magnetar", "name": "Stage 53 — S자 꺾임", "path": "res://scenes/stages/stage53/Stage53.tscn"},
-	{"id": "stage54", "icon": "magnetar", "name": "Stage 54 — 두 박자", "path": "res://scenes/stages/stage54/Stage54.tscn"},
-	{"id": "stage55", "icon": "magnetar", "name": "Stage 55 — 자석별 항로", "path": "res://scenes/stages/stage55/Stage55.tscn"},
-	{"id": "stage56", "icon": "ringed", "name": "Stage 56 — 보이는 것보다 먼저", "path": "res://scenes/stages/stage56/Stage56.tscn"},
-	{"id": "stage57", "icon": "blaze", "name": "Stage 57 — 식을 때 떠나기", "path": "res://scenes/stages/stage57/Stage57.tscn"},
-	{"id": "stage58", "icon": "magnetar", "name": "Stage 58 — 꺾일 자리 고르기", "path": "res://scenes/stages/stage58/Stage58.tscn"},
-	{"id": "stage59", "icon": "jet_giant", "name": "Stage 59 — 나오자마자 밀기", "path": "res://scenes/stages/stage59/Stage59.tscn"},
-	{"id": "stage60", "icon": "magnetar", "name": "Stage 60 — 일찍 조금만", "path": "res://scenes/stages/stage60/Stage60.tscn"},
-	{"id": "stage61", "icon": "rocky", "name": "Stage 61 — 빔이 쉬는 틈", "path": "res://scenes/stages/stage61/Stage61.tscn"},
-	{"id": "stage62", "icon": "jet_tgf", "name": "Stage 62 — 잠김 사이로", "path": "res://scenes/stages/stage62/Stage62.tscn"},
-	{"id": "stage63", "icon": "gas", "name": "Stage 63 — 잠겨도 바람이 민다", "path": "res://scenes/stages/stage63/Stage63.tscn"},
-	{"id": "stage64", "icon": "magnet", "name": "Stage 64 — 떼는 순간이 튕길 각", "path": "res://scenes/stages/stage64/Stage64.tscn"},
-	{"id": "stage65", "icon": "jet_blue", "name": "Stage 65 — 채우자마자 민다", "path": "res://scenes/stages/stage65/Stage65.tscn"},
-	{"id": "stage66", "icon": "pulsar", "name": "Stage 66 — 얼어서 한 박자", "path": "res://scenes/stages/stage66/Stage66.tscn"},
-	{"id": "stage67", "icon": "blaze", "name": "Stage 67 — 비워야 채운다", "path": "res://scenes/stages/stage67/Stage67.tscn"},
-	{"id": "stage68", "icon": "frost", "name": "Stage 68 — 멈춘 만큼 늦게", "path": "res://scenes/stages/stage68/Stage68.tscn"},
-	{"id": "stage69", "icon": "magnetar", "name": "Stage 69 — 비켜서 받는다", "path": "res://scenes/stages/stage69/Stage69.tscn"},
-	{"id": "stage70", "icon": "blackhole", "name": "Stage 70 — 나와서 마저 민다", "path": "res://scenes/stages/stage70/Stage70.tscn"},
-	{"id": "stage71", "icon": "frost", "name": "Stage 71 — 끌면 더 길게", "path": "res://scenes/stages/stage71/Stage71.tscn"},
-	{"id": "stage72", "icon": "jet_blue", "name": "Stage 72 — 세진 동안 지난다", "path": "res://scenes/stages/stage72/Stage72.tscn"},
-	{"id": "stage73", "icon": "blaze", "name": "Stage 73 — 약해진 틈에", "path": "res://scenes/stages/stage73/Stage73.tscn"},
-	{"id": "stage74", "icon": "blackhole", "name": "Stage 74 — 얼면 창이 닫힌다", "path": "res://scenes/stages/stage74/Stage74.tscn"},
-	{"id": "stage75", "icon": "frb", "name": "Stage 75 — 파도 타고 문으로", "path": "res://scenes/stages/stage75/Stage75.tscn"},
-	{"id": "stage76", "icon": "magnet", "name": "Stage 76 — 덫이 깔린 길로", "path": "res://scenes/stages/stage76/Stage76.tscn"},
-	{"id": "stage77", "icon": "ice", "name": "Stage 77 — 내리기 전에 민다", "path": "res://scenes/stages/stage77/Stage77.tscn"},
-	{"id": "stage78", "icon": "ringed", "name": "Stage 78 — 렌즈 속에서 비워 둔다", "path": "res://scenes/stages/stage78/Stage78.tscn"},
-	{"id": "stage79", "icon": "magnetar", "name": "Stage 79 — 끌려도 영역 밖으로", "path": "res://scenes/stages/stage79/Stage79.tscn"},
-	{"id": "stage80", "icon": "jet_blue", "name": "Stage 80 — 길에서 바람으로 갈아탄다", "path": "res://scenes/stages/stage80/Stage80.tscn"},
-	{"id": "stage81", "icon": "blackhole", "name": "Stage 81 — 벽 뒤로 꺾을 판", "path": "res://scenes/stages/stage81/Stage81.tscn"},
-	{"id": "stage82", "icon": "blackhole", "name": "Stage 82 — 블랙홀 반대편에 무게", "path": "res://scenes/stages/stage82/Stage82.tscn"},
-	{"id": "stage83", "icon": "gas", "name": "Stage 83 — 길 끝에 바람을", "path": "res://scenes/stages/stage83/Stage83.tscn"},
-	{"id": "stage84", "icon": "magnetar", "name": "Stage 84 — 돌려 감을 쪽", "path": "res://scenes/stages/stage84/Stage84.tscn"},
-	{"id": "stage85", "icon": "blackhole", "name": "Stage 85 — 문을 내가 놓는다", "path": "res://scenes/stages/stage85/Stage85.tscn"},
-	{"id": "stage86", "icon": "blackhole", "name": "Stage 86 — 얼면 다른 문", "path": "res://scenes/stages/stage86/Stage86.tscn"},
-	{"id": "stage87", "icon": "blackhole", "name": "Stage 87 — 세진 동안의 주황", "path": "res://scenes/stages/stage87/Stage87.tscn"},
-	{"id": "stage88", "icon": "blackhole", "name": "Stage 88 — 폭풍이 걷히면", "path": "res://scenes/stages/stage88/Stage88.tscn"},
-	{"id": "stage89", "icon": "blackhole", "name": "Stage 89 — 보이는 곳이 아닌 문", "path": "res://scenes/stages/stage89/Stage89.tscn"},
-	{"id": "stage90", "icon": "blackhole", "name": "Stage 90 — 고른 중력으로 돌아간다", "path": "res://scenes/stages/stage90/Stage90.tscn"},
+	{"id": "stage1", "icon": "rocky", "name": "S001_NAME", "path": "res://scenes/stages/stage1/Stage1.tscn"},
+	{"id": "stage2", "icon": "gas", "name": "S002_NAME", "path": "res://scenes/stages/stage2/Stage2.tscn"},
+	{"id": "stage3", "icon": "ice", "name": "S003_NAME", "path": "res://scenes/stages/stage3/Stage3.tscn"},
+	{"id": "stage4", "icon": "blackhole", "name": "S004_NAME", "path": "res://scenes/stages/stage4/Stage4.tscn"},
+	{"id": "stage5", "icon": "volcanic", "name": "S005_NAME", "path": "res://scenes/stages/stage5/Stage5.tscn"},
+	{"id": "stage6", "icon": "gas", "name": "S006_NAME", "path": "res://scenes/stages/stage6/Stage6.tscn"},
+	{"id": "stage7", "icon": "rocky", "name": "S007_NAME", "path": "res://scenes/stages/stage7/Stage7.tscn"},
+	{"id": "stage8", "icon": "toxic", "name": "S008_NAME", "path": "res://scenes/stages/stage8/Stage8.tscn"},
+	{"id": "stage9", "icon": "ice", "name": "S009_NAME", "path": "res://scenes/stages/stage9/Stage9.tscn"},
+	{"id": "stage10", "icon": "blackhole", "name": "S010_NAME", "path": "res://scenes/stages/stage10/Stage10.tscn"},
+	{"id": "stage11", "icon": "pulsar", "name": "S011_NAME", "path": "res://scenes/stages/stage11/Stage11.tscn"},
+	{"id": "stage12", "icon": "rocky", "name": "S012_NAME", "path": "res://scenes/stages/stage12/Stage12.tscn"},
+	{"id": "stage13", "icon": "ringed", "name": "S013_NAME", "path": "res://scenes/stages/stage13/Stage13.tscn"},
+	{"id": "stage14", "icon": "pulsar", "name": "S014_NAME", "path": "res://scenes/stages/stage14/Stage14.tscn"},
+	{"id": "stage15", "icon": "gas", "name": "S015_NAME", "path": "res://scenes/stages/stage15/Stage15.tscn"},
+	{"id": "stage16", "icon": "frost", "name": "S016_NAME", "path": "res://scenes/stages/stage16/Stage16.tscn"},
+	{"id": "stage17", "icon": "blaze", "name": "S017_NAME", "path": "res://scenes/stages/stage17/Stage17.tscn"},
+	{"id": "stage18", "icon": "blaze", "name": "S018_NAME", "path": "res://scenes/stages/stage18/Stage18.tscn"},
+	{"id": "stage19", "icon": "frost", "name": "S019_NAME", "path": "res://scenes/stages/stage19/Stage19.tscn"},
+	{"id": "stage20", "icon": "frost", "name": "S020_NAME", "path": "res://scenes/stages/stage20/Stage20.tscn"},
+	{"id": "stage21", "icon": "magnet", "name": "S021_NAME", "path": "res://scenes/stages/stage21/Stage21.tscn"},
+	{"id": "stage22", "icon": "magnet", "name": "S022_NAME", "path": "res://scenes/stages/stage22/Stage22.tscn"},
+	{"id": "stage23", "icon": "cloud", "name": "S023_NAME", "path": "res://scenes/stages/stage23/Stage23.tscn"},
+	{"id": "stage24", "icon": "magnet", "name": "S024_NAME", "path": "res://scenes/stages/stage24/Stage24.tscn"},
+	{"id": "stage25", "icon": "cloud", "name": "S025_NAME", "path": "res://scenes/stages/stage25/Stage25.tscn"},
+	{"id": "stage26", "icon": "magnet", "name": "S026_NAME", "path": "res://scenes/stages/stage26/Stage26.tscn"},
+	{"id": "stage27", "icon": "blaze", "name": "S027_NAME", "path": "res://scenes/stages/stage27/Stage27.tscn"},
+	{"id": "stage28", "icon": "toxic", "name": "S028_NAME", "path": "res://scenes/stages/stage28/Stage28.tscn"},
+	{"id": "stage29", "icon": "blackhole", "name": "S029_NAME", "path": "res://scenes/stages/stage29/Stage29.tscn"},
+	{"id": "stage30", "icon": "magnet", "name": "S030_NAME", "path": "res://scenes/stages/stage30/Stage30.tscn"},
+	{"id": "stage31", "icon": "sun", "name": "S031_NAME", "path": "res://scenes/stages/stage31/Stage31.tscn"},
+	{"id": "stage32", "icon": "sprite", "name": "S032_NAME", "path": "res://scenes/stages/stage32/Stage32.tscn"},
+	{"id": "stage33", "icon": "sun", "name": "S033_NAME", "path": "res://scenes/stages/stage33/Stage33.tscn"},
+	{"id": "stage34", "icon": "sprite", "name": "S034_NAME", "path": "res://scenes/stages/stage34/Stage34.tscn"},
+	{"id": "stage35", "icon": "sun", "name": "S035_NAME", "path": "res://scenes/stages/stage35/Stage35.tscn"},
+	{"id": "stage36", "icon": "ringed", "name": "S036_NAME", "path": "res://scenes/stages/stage36/Stage36.tscn"},
+	{"id": "stage37", "icon": "toxic", "name": "S037_NAME", "path": "res://scenes/stages/stage37/Stage37.tscn"},
+	{"id": "stage38", "icon": "ice", "name": "S038_NAME", "path": "res://scenes/stages/stage38/Stage38.tscn"},
+	{"id": "stage39", "icon": "blackhole", "name": "S039_NAME", "path": "res://scenes/stages/stage39/Stage39.tscn"},
+	{"id": "stage40", "icon": "volcanic", "name": "S040_NAME", "path": "res://scenes/stages/stage40/Stage40.tscn"},
+	{"id": "stage41", "icon": "gas", "name": "S041_NAME", "path": "res://scenes/stages/stage41/Stage41.tscn"},
+	{"id": "stage42", "icon": "frb", "name": "S042_NAME", "path": "res://scenes/stages/stage42/Stage42.tscn"},
+	{"id": "stage43", "icon": "rocky", "name": "S043_NAME", "path": "res://scenes/stages/stage43/Stage43.tscn"},
+	{"id": "stage44", "icon": "frb", "name": "S044_NAME", "path": "res://scenes/stages/stage44/Stage44.tscn"},
+	{"id": "stage45", "icon": "frb", "name": "S045_NAME", "path": "res://scenes/stages/stage45/Stage45.tscn"},
+	{"id": "stage46", "icon": "jet_blue", "name": "S046_NAME", "path": "res://scenes/stages/stage46/Stage46.tscn"},
+	{"id": "stage47", "icon": "jet_giant", "name": "S047_NAME", "path": "res://scenes/stages/stage47/Stage47.tscn"},
+	{"id": "stage48", "icon": "jet_tgf", "name": "S048_NAME", "path": "res://scenes/stages/stage48/Stage48.tscn"},
+	{"id": "stage49", "icon": "jet_giant", "name": "S049_NAME", "path": "res://scenes/stages/stage49/Stage49.tscn"},
+	{"id": "stage50", "icon": "jet_tgf", "name": "S050_NAME", "path": "res://scenes/stages/stage50/Stage50.tscn"},
+	{"id": "stage51", "icon": "magnetar", "name": "S051_NAME", "path": "res://scenes/stages/stage51/Stage51.tscn"},
+	{"id": "stage52", "icon": "magnetar", "name": "S052_NAME", "path": "res://scenes/stages/stage52/Stage52.tscn"},
+	{"id": "stage53", "icon": "magnetar", "name": "S053_NAME", "path": "res://scenes/stages/stage53/Stage53.tscn"},
+	{"id": "stage54", "icon": "magnetar", "name": "S054_NAME", "path": "res://scenes/stages/stage54/Stage54.tscn"},
+	{"id": "stage55", "icon": "magnetar", "name": "S055_NAME", "path": "res://scenes/stages/stage55/Stage55.tscn"},
+	{"id": "stage56", "icon": "ringed", "name": "S056_NAME", "path": "res://scenes/stages/stage56/Stage56.tscn"},
+	{"id": "stage57", "icon": "blaze", "name": "S057_NAME", "path": "res://scenes/stages/stage57/Stage57.tscn"},
+	{"id": "stage58", "icon": "magnetar", "name": "S058_NAME", "path": "res://scenes/stages/stage58/Stage58.tscn"},
+	{"id": "stage59", "icon": "jet_giant", "name": "S059_NAME", "path": "res://scenes/stages/stage59/Stage59.tscn"},
+	{"id": "stage60", "icon": "magnetar", "name": "S060_NAME", "path": "res://scenes/stages/stage60/Stage60.tscn"},
+	{"id": "stage61", "icon": "rocky", "name": "S061_NAME", "path": "res://scenes/stages/stage61/Stage61.tscn"},
+	{"id": "stage62", "icon": "jet_tgf", "name": "S062_NAME", "path": "res://scenes/stages/stage62/Stage62.tscn"},
+	{"id": "stage63", "icon": "gas", "name": "S063_NAME", "path": "res://scenes/stages/stage63/Stage63.tscn"},
+	{"id": "stage64", "icon": "magnet", "name": "S064_NAME", "path": "res://scenes/stages/stage64/Stage64.tscn"},
+	{"id": "stage65", "icon": "jet_blue", "name": "S065_NAME", "path": "res://scenes/stages/stage65/Stage65.tscn"},
+	{"id": "stage66", "icon": "pulsar", "name": "S066_NAME", "path": "res://scenes/stages/stage66/Stage66.tscn"},
+	{"id": "stage67", "icon": "blaze", "name": "S067_NAME", "path": "res://scenes/stages/stage67/Stage67.tscn"},
+	{"id": "stage68", "icon": "frost", "name": "S068_NAME", "path": "res://scenes/stages/stage68/Stage68.tscn"},
+	{"id": "stage69", "icon": "magnetar", "name": "S069_NAME", "path": "res://scenes/stages/stage69/Stage69.tscn"},
+	{"id": "stage70", "icon": "blackhole", "name": "S070_NAME", "path": "res://scenes/stages/stage70/Stage70.tscn"},
+	{"id": "stage71", "icon": "frost", "name": "S071_NAME", "path": "res://scenes/stages/stage71/Stage71.tscn"},
+	{"id": "stage72", "icon": "jet_blue", "name": "S072_NAME", "path": "res://scenes/stages/stage72/Stage72.tscn"},
+	{"id": "stage73", "icon": "blaze", "name": "S073_NAME", "path": "res://scenes/stages/stage73/Stage73.tscn"},
+	{"id": "stage74", "icon": "blackhole", "name": "S074_NAME", "path": "res://scenes/stages/stage74/Stage74.tscn"},
+	{"id": "stage75", "icon": "frb", "name": "S075_NAME", "path": "res://scenes/stages/stage75/Stage75.tscn"},
+	{"id": "stage76", "icon": "magnet", "name": "S076_NAME", "path": "res://scenes/stages/stage76/Stage76.tscn"},
+	{"id": "stage77", "icon": "ice", "name": "S077_NAME", "path": "res://scenes/stages/stage77/Stage77.tscn"},
+	{"id": "stage78", "icon": "ringed", "name": "S078_NAME", "path": "res://scenes/stages/stage78/Stage78.tscn"},
+	{"id": "stage79", "icon": "magnetar", "name": "S079_NAME", "path": "res://scenes/stages/stage79/Stage79.tscn"},
+	{"id": "stage80", "icon": "jet_blue", "name": "S080_NAME", "path": "res://scenes/stages/stage80/Stage80.tscn"},
+	{"id": "stage81", "icon": "blackhole", "name": "S081_NAME", "path": "res://scenes/stages/stage81/Stage81.tscn"},
+	{"id": "stage82", "icon": "blackhole", "name": "S082_NAME", "path": "res://scenes/stages/stage82/Stage82.tscn"},
+	{"id": "stage83", "icon": "gas", "name": "S083_NAME", "path": "res://scenes/stages/stage83/Stage83.tscn"},
+	{"id": "stage84", "icon": "magnetar", "name": "S084_NAME", "path": "res://scenes/stages/stage84/Stage84.tscn"},
+	{"id": "stage85", "icon": "blackhole", "name": "S085_NAME", "path": "res://scenes/stages/stage85/Stage85.tscn"},
+	{"id": "stage86", "icon": "blackhole", "name": "S086_NAME", "path": "res://scenes/stages/stage86/Stage86.tscn"},
+	{"id": "stage87", "icon": "blackhole", "name": "S087_NAME", "path": "res://scenes/stages/stage87/Stage87.tscn"},
+	{"id": "stage88", "icon": "blackhole", "name": "S088_NAME", "path": "res://scenes/stages/stage88/Stage88.tscn"},
+	{"id": "stage89", "icon": "blackhole", "name": "S089_NAME", "path": "res://scenes/stages/stage89/Stage89.tscn"},
+	{"id": "stage90", "icon": "blackhole", "name": "S090_NAME", "path": "res://scenes/stages/stage90/Stage90.tscn"},
 	{"id": "stage91", "icon": "blaze", "name": "S091_NAME", "path": "res://scenes/stages/stage91/Stage91.tscn"},
 	{"id": "stage92", "icon": "blackhole", "name": "S092_NAME", "path": "res://scenes/stages/stage92/Stage92.tscn"},
 	{"id": "stage93", "icon": "sprite", "name": "S093_NAME", "path": "res://scenes/stages/stage93/Stage93.tscn"},
@@ -233,18 +234,18 @@ const STAGES: Array[Dictionary] = [
 
 ## 실패 사유 코드 → HUD 문구 (docs/ARCHITECTURE.md 표와 같아야 한다).
 const FAIL_TEXT := {
-	"PLANET_COLLISION": "행성에 충돌했습니다",
-	"MOON_COLLISION": "위성에 충돌했습니다",
-	"HAZARD": "장애물에 부딪혔습니다",
-	"BLACK_HOLE": "블랙홀에 빨려 들어갔습니다",
-	"MAP_OUT": "우주 미아가 되었습니다",
-	"PULSAR_COLLISION": "펄서에 충돌했습니다",
-	"HEAT": "과열로 폭발했습니다",
-	"CORONA": "태양 코로나에 타 버렸습니다",
-	"STORM": "플라즈마 폭풍에 휩쓸렸습니다",
-	"JET": "자이언트 제트 빔에 맞았습니다",
-	"SGR": "마그네타 폭발 링에 휩쓸렸습니다",
-	"LASER": "레이저 포대에 맞았습니다",
+	"PLANET_COLLISION": "FAIL_PLANET",
+	"MOON_COLLISION": "FAIL_MOON",
+	"HAZARD": "FAIL_HAZARD",
+	"BLACK_HOLE": "FAIL_BLACK_HOLE",
+	"MAP_OUT": "FAIL_MAP_OUT",
+	"PULSAR_COLLISION": "FAIL_PULSAR",
+	"HEAT": "FAIL_HEAT",
+	"CORONA": "FAIL_CORONA",
+	"STORM": "FAIL_STORM",
+	"JET": "FAIL_JET",
+	"SGR": "FAIL_SGR",
+	"LASER": "FAIL_LASER",
 	"COMET": "FAIL_COMET",  # T141a: 새 사유는 번역 키(fail_text가 tr)
 	"DISK": "FAIL_DISK",
 	"COLLAPSE": "FAIL_COLLAPSE",  # T161a 붕괴 블랙홀 시간 초과
@@ -254,25 +255,25 @@ const FAIL_TEXT := {
 ## 아이템(T19). 준비 단계에 중력원(gravity_source) 하나에 하나씩 걸면 그 판 동안 그 천체 중력에 mult를 곱한다.
 ## 표 순서 = 화면 순서 = 숫자 키(1, 2, ...). icon·color는 T20 화면(아이템 바·걸린 천체 링)이 쓴다.
 const ITEMS := {
-## short = 압축 버튼(3종 이상) 안내 줄 이름, desc = 고를 때 안내 줄에 보이는 효과.
-	"gravity_up": {"name": "중력 강화", "short": "강화", "desc": "당김 ×1.5", "mult": 1.5,
+## name·short·desc = 번역 키(보여 줄 때 tr()). short = 압축 버튼(3종 이상) 안내 줄 이름, desc = 고를 때 안내 줄에 보이는 효과.
+	"gravity_up": {"name": "ITEM_GRAVITY_UP", "short": "ITEM_GRAVITY_UP_SHORT", "desc": "ITEM_GRAVITY_UP_DESC", "mult": 1.5,
 		"icon": "res://assets/svg/ui/item_gravity_up.svg", "color": Color("#FF4D5E")},
-	"gravity_down": {"name": "중력 약화", "short": "약화", "desc": "당김 ×0.5", "mult": 0.5,
+	"gravity_down": {"name": "ITEM_GRAVITY_DOWN", "short": "ITEM_GRAVITY_DOWN_SHORT", "desc": "ITEM_GRAVITY_DOWN_DESC", "mult": 0.5,
 		"icon": "res://assets/svg/ui/item_gravity_down.svg", "color": Color("#4FD1FF")},
 	# T29 단원 2 아이템. 펄서에도 걸린다(꺼진 동안은 0 × 배율 = 0).
-	"gravity_off": {"name": "중력 제거", "short": "제거", "desc": "당김 없음", "mult": 0.0,
+	"gravity_off": {"name": "ITEM_GRAVITY_OFF", "short": "ITEM_GRAVITY_OFF_SHORT", "desc": "ITEM_GRAVITY_OFF_DESC", "mult": 0.0,
 		"icon": "res://assets/svg/ui/item_gravity_off.svg", "color": Color("#9AA4B2")},
-	"gravity_invert": {"name": "역중력", "short": "역중력", "desc": "밀어냄", "mult": -1.0,
+	"gravity_invert": {"name": "ITEM_GRAVITY_INVERT", "short": "ITEM_GRAVITY_INVERT_SHORT", "desc": "ITEM_GRAVITY_INVERT_DESC", "mult": -1.0,
 		"icon": "res://assets/svg/ui/item_gravity_invert.svg", "color": Color("#FF6FD8")},
 	# T36 단원 3 아이템. target "ability" = 능력 행성(얼음·화염)에만 걸린다. 배율 1(중력 그대로), 효과는 StageBase가
 	# 그 행성의 ability_on을 끈다(능력 판정·특수 효과 함께). target이 없으면 모든 중력원(item_fits).
-	"ability_off": {"name": "능력 무효", "short": "무효", "desc": "능력만 끔", "mult": 1.0, "target": "ability",
+	"ability_off": {"name": "ITEM_ABILITY_OFF", "short": "ITEM_ABILITY_OFF_SHORT", "desc": "ITEM_ABILITY_OFF_DESC", "mult": 1.0, "target": "ability",
 		"icon": "res://assets/svg/ui/item_ability_off.svg", "color": Color("#B8F04A")},
 	# T56 우주선 아이템. target "ship" = 천체가 아니라 우주선에 건다(아이템 바 버튼·숫자 키로 바로, 종류마다 하나).
 	# 건 아이템 사전에서 키 = ship_key(id)("@" + id). 효과는 StageBase(_apply_ship_items·보호막). 표 끝에 붙여 기존 숫자 키를 지킨다.
-	"fuel_boost": {"name": "연료 1.5배", "short": "연료", "desc": "탱크 ×1.5", "mult": 1.0, "target": "ship",
+	"fuel_boost": {"name": "ITEM_FUEL_BOOST", "short": "ITEM_FUEL_BOOST_SHORT", "desc": "ITEM_FUEL_BOOST_DESC", "mult": 1.0, "target": "ship",
 		"icon": "res://assets/svg/ui/item_fuel_boost.svg", "color": Color("#FFB547")},
-	"shield": {"name": "보호막", "short": "보호막", "desc": "충돌 1회 통과", "mult": 1.0, "target": "ship",
+	"shield": {"name": "ITEM_SHIELD", "short": "ITEM_SHIELD_SHORT", "desc": "ITEM_SHIELD_DESC", "mult": 1.0, "target": "ship",
 		"icon": "res://assets/svg/ui/item_shield.svg", "color": Color("#A9B3FF")},
 }
 ## 우주선 아이템 키 접두사(T56). 노드 경로는 "@"로 시작하지 않는다.
@@ -341,6 +342,8 @@ var _armed := {}  # 스테이지 루트 기준 노드 경로(String) -> 아이�
 func _ready() -> void:
 	apply_theme()
 	load_progress()
+	TranslationServer.set_locale(locale())
+	Keys.load_prefs()
 	UiKit.apply_locale_fonts()
 	_quiet_window()
 
@@ -875,6 +878,20 @@ func set_pref(key: String, value: Variant) -> void:
 	_cfg.save(SAVE_PATH)
 
 
+## 게임 언어(strings.csv 머리줄과 같은 순서). 설정 화면에서 고르고, 고른 적이 없으면 영어(사람 2026-12-28).
+const LOCALES: Array[String] = ["en", "ko", "ja", "zh_CN", "zh_TW", "es", "fr", "de", "pt_BR", "ru", "pl", "tr", "it"]
+
+
+func locale() -> String:
+	var l := str(get_pref("locale", LOCALES[0]))
+	return l if l in LOCALES else LOCALES[0]
+
+
+func set_locale(l: String) -> void:
+	set_pref("locale", l)
+	TranslationServer.set_locale(l)
+
+
 func reset_progress() -> void:
 	_cfg = ConfigFile.new()
 	clear_armed()
@@ -919,6 +936,12 @@ func goto_ship_dress() -> void:
 	current_stage_id = ""
 	clear_armed()
 	get_tree().change_scene_to_file(SHIP_DRESS_SCENE)
+
+
+func goto_settings() -> void:
+	current_stage_id = ""
+	clear_armed()
+	get_tree().change_scene_to_file(SETTINGS_SCENE)
 
 
 func goto_licenses() -> void:

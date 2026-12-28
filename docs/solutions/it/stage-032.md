@@ -1,6 +1,6 @@
 [English](../en/stage-032.md) · [한국어](../ko/stage-032.md) · [日本語](../ja/stage-032.md) · [简体中文](../zh_CN/stage-032.md) · [繁體中文](../zh_TW/stage-032.md) · [Español](../es/stage-032.md) · [Français](../fr/stage-032.md) · [Deutsch](../de/stage-032.md) · [Português (Brasil)](../pt_BR/stage-032.md) · [Русский](../ru/stage-032.md) · [Polski](../pl/stage-032.md) · [Türkçe](../tr/stage-032.md) · **Italiano**
 
-# Livello 32: Refuel Under Lightning
+# Livello 32: Il pieno sotto i fulmini
 
 > Spoiler: questa pagina mostra come superare il livello.
 

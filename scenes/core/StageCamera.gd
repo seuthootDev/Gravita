@@ -143,7 +143,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		set_view(zoom.x, position - mm.relative / zoom.x)
 		return
 	var k := event as InputEventKey
-	if k and k.pressed and not k.echo and k.keycode == KEY_F:
+	if k and k.pressed and not k.echo and Keys.hit(k, "map"):
 		fit_view()
 		get_viewport().set_input_as_handled()
 
@@ -160,8 +160,8 @@ func _physics_process(delta: float) -> void:
 		if not _can_look():
 			return
 		var dir := Vector2(
-			float(Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_LEFT)),
-			float(Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_UP)))
+			float(Keys.down("pan_right")) - float(Keys.down("pan_left")),
+			float(Keys.down("pan_down")) - float(Keys.down("pan_up")))
 		if dir != Vector2.ZERO:
 			set_view(zoom.x, position + dir * PAN_SPEED * delta / zoom.x)
 		return

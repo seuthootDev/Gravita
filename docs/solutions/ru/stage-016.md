@@ -1,6 +1,6 @@
 [English](../en/stage-016.md) · [한국어](../ko/stage-016.md) · [日本語](../ja/stage-016.md) · [简体中文](../zh_CN/stage-016.md) · [繁體中文](../zh_TW/stage-016.md) · [Español](../es/stage-016.md) · [Français](../fr/stage-016.md) · [Deutsch](../de/stage-016.md) · [Português (Brasil)](../pt_BR/stage-016.md) · **Русский** · [Polski](../pl/stage-016.md) · [Türkçe](../tr/stage-016.md) · [Italiano](../it/stage-016.md)
 
-# Уровень 16: Brushing the Frost
+# Уровень 16: Вскользь по инею
 
 > Спойлеры: здесь показано, как пройти уровень.
 

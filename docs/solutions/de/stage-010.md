@@ -1,6 +1,6 @@
 [English](../en/stage-010.md) · [한국어](../ko/stage-010.md) · [日本語](../ja/stage-010.md) · [简体中文](../zh_CN/stage-010.md) · [繁體中文](../zh_TW/stage-010.md) · [Español](../es/stage-010.md) · [Français](../fr/stage-010.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-010.md) · [Русский](../ru/stage-010.md) · [Polski](../pl/stage-010.md) · [Türkçe](../tr/stage-010.md) · [Italiano](../it/stage-010.md)
 
-# Level 10: Fork in the Road
+# Level 10: Die Weggabelung
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-024.md) · [한국어](../ko/stage-024.md) · [日本語](../ja/stage-024.md) · [简体中文](../zh_CN/stage-024.md) · [繁體中文](../zh_TW/stage-024.md) · [Español](../es/stage-024.md) · [Français](../fr/stage-024.md) · [Deutsch](../de/stage-024.md) · **Português (Brasil)** · [Русский](../ru/stage-024.md) · [Polski](../pl/stage-024.md) · [Türkçe](../tr/stage-024.md) · [Italiano](../it/stage-024.md)
 
-# Fase 24: Bounce Over
+# Fase 24: Por cima no ricochete
 
 > Spoilers: esta página mostra como passar da fase.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-014.md) · [한국어](../ko/stage-014.md) · [日本語](../ja/stage-014.md) · [简体中文](../zh_CN/stage-014.md) · [繁體中文](../zh_TW/stage-014.md) · **Español** · [Français](../fr/stage-014.md) · [Deutsch](../de/stage-014.md) · [Português (Brasil)](../pt_BR/stage-014.md) · [Русский](../ru/stage-014.md) · [Polski](../pl/stage-014.md) · [Türkçe](../tr/stage-014.md) · [Italiano](../it/stage-014.md)
 
-# Nivel 14: Bounce on the Beat
+# Nivel 14: Rebota al compás
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

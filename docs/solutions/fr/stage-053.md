@@ -1,6 +1,6 @@
 [English](../en/stage-053.md) · [한국어](../ko/stage-053.md) · [日本語](../ja/stage-053.md) · [简体中文](../zh_CN/stage-053.md) · [繁體中文](../zh_TW/stage-053.md) · [Español](../es/stage-053.md) · **Français** · [Deutsch](../de/stage-053.md) · [Português (Brasil)](../pt_BR/stage-053.md) · [Русский](../ru/stage-053.md) · [Polski](../pl/stage-053.md) · [Türkçe](../tr/stage-053.md) · [Italiano](../it/stage-053.md)
 
-# Niveau 53: S-Bend
+# Niveau 53: Virage en S
 
 > Spoilers : cette page montre comment réussir le niveau.
 

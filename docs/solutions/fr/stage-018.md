@@ -1,6 +1,6 @@
 [English](../en/stage-018.md) · [한국어](../ko/stage-018.md) · [日本語](../ja/stage-018.md) · [简体中文](../zh_CN/stage-018.md) · [繁體中文](../zh_TW/stage-018.md) · [Español](../es/stage-018.md) · **Français** · [Deutsch](../de/stage-018.md) · [Português (Brasil)](../pt_BR/stage-018.md) · [Русский](../ru/stage-018.md) · [Polski](../pl/stage-018.md) · [Türkçe](../tr/stage-018.md) · [Italiano](../it/stage-018.md)
 
-# Niveau 18: Let It Simmer
+# Niveau 18: Laisser mijoter
 
 > Spoilers : cette page montre comment réussir le niveau.
 

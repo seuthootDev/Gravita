@@ -1,6 +1,6 @@
 [English](../en/stage-063.md) · [한국어](../ko/stage-063.md) · [日本語](../ja/stage-063.md) · [简体中文](../zh_CN/stage-063.md) · [繁體中文](../zh_TW/stage-063.md) · [Español](../es/stage-063.md) · **Français** · [Deutsch](../de/stage-063.md) · [Português (Brasil)](../pt_BR/stage-063.md) · [Русский](../ru/stage-063.md) · [Polski](../pl/stage-063.md) · [Türkçe](../tr/stage-063.md) · [Italiano](../it/stage-063.md)
 
-# Niveau 63: Locked, but the Wind Pushes
+# Niveau 63: Bloqué, mais le vent pousse
 
 > Spoilers : cette page montre comment réussir le niveau.
 

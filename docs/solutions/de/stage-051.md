@@ -1,6 +1,6 @@
 [English](../en/stage-051.md) · [한국어](../ko/stage-051.md) · [日本語](../ja/stage-051.md) · [简体中文](../zh_CN/stage-051.md) · [繁體中文](../zh_TW/stage-051.md) · [Español](../es/stage-051.md) · [Français](../fr/stage-051.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-051.md) · [Русский](../ru/stage-051.md) · [Polski](../pl/stage-051.md) · [Türkçe](../tr/stage-051.md) · [Italiano](../it/stage-051.md)
 
-# Level 51: First Bend
+# Level 51: Erster Knick
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

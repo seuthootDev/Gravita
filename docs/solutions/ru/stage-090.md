@@ -1,6 +1,6 @@
 [English](../en/stage-090.md) · [한국어](../ko/stage-090.md) · [日本語](../ja/stage-090.md) · [简体中文](../zh_CN/stage-090.md) · [繁體中文](../zh_TW/stage-090.md) · [Español](../es/stage-090.md) · [Français](../fr/stage-090.md) · [Deutsch](../de/stage-090.md) · [Português (Brasil)](../pt_BR/stage-090.md) · **Русский** · [Polski](../pl/stage-090.md) · [Türkçe](../tr/stage-090.md) · [Italiano](../it/stage-090.md)
 
-# Уровень 90: Return on the Gravity You Chose
+# Уровень 90: Назад на своей гравитации
 
 > Спойлеры: здесь показано, как пройти уровень.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-023.md) · [한국어](../ko/stage-023.md) · [日本語](../ja/stage-023.md) · [简体中文](../zh_CN/stage-023.md) · [繁體中文](../zh_TW/stage-023.md) · [Español](../es/stage-023.md) · [Français](../fr/stage-023.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-023.md) · [Русский](../ru/stage-023.md) · [Polski](../pl/stage-023.md) · [Türkçe](../tr/stage-023.md) · [Italiano](../it/stage-023.md)
 
-# Level 23: Push Without Looking
+# Level 23: Blind schieben
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-040.md) · [한국어](../ko/stage-040.md) · [日本語](../ja/stage-040.md) · [简体中文](../zh_CN/stage-040.md) · [繁體中文](../zh_TW/stage-040.md) · [Español](../es/stage-040.md) · [Français](../fr/stage-040.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-040.md) · [Русский](../ru/stage-040.md) · [Polski](../pl/stage-040.md) · [Türkçe](../tr/stage-040.md) · [Italiano](../it/stage-040.md)
 
-# Level 40: Wait One Lap
+# Level 40: Eine Runde warten
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

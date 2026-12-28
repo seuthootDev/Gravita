@@ -1,6 +1,6 @@
 [English](../en/stage-066.md) · [한국어](../ko/stage-066.md) · [日本語](../ja/stage-066.md) · **简体中文** · [繁體中文](../zh_TW/stage-066.md) · [Español](../es/stage-066.md) · [Français](../fr/stage-066.md) · [Deutsch](../de/stage-066.md) · [Português (Brasil)](../pt_BR/stage-066.md) · [Русский](../ru/stage-066.md) · [Polski](../pl/stage-066.md) · [Türkçe](../tr/stage-066.md) · [Italiano](../it/stage-066.md)
 
-# 关卡 66: Frozen for a Beat
+# 关卡 66: 冻住一拍
 
 > 剧透：本页会展示通关方法。
 

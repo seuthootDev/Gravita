@@ -1,6 +1,6 @@
 [English](../en/stage-048.md) · [한국어](../ko/stage-048.md) · **日本語** · [简体中文](../zh_CN/stage-048.md) · [繁體中文](../zh_TW/stage-048.md) · [Español](../es/stage-048.md) · [Français](../fr/stage-048.md) · [Deutsch](../de/stage-048.md) · [Português (Brasil)](../pt_BR/stage-048.md) · [Русский](../ru/stage-048.md) · [Polski](../pl/stage-048.md) · [Türkçe](../tr/stage-048.md) · [Italiano](../it/stage-048.md)
 
-# ステージ 48: Before the Flash
+# ステージ 48: 閃光の前に
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

@@ -1,6 +1,6 @@
 [English](../en/stage-023.md) · [한국어](../ko/stage-023.md) · [日本語](../ja/stage-023.md) · [简体中文](../zh_CN/stage-023.md) · [繁體中文](../zh_TW/stage-023.md) · [Español](../es/stage-023.md) · [Français](../fr/stage-023.md) · [Deutsch](../de/stage-023.md) · [Português (Brasil)](../pt_BR/stage-023.md) · [Русский](../ru/stage-023.md) · **Polski** · [Türkçe](../tr/stage-023.md) · [Italiano](../it/stage-023.md)
 
-# Poziom 23: Push Without Looking
+# Poziom 23: Pchnij na ślepo
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-083.md) · [한국어](../ko/stage-083.md) · [日本語](../ja/stage-083.md) · [简体中文](../zh_CN/stage-083.md) · [繁體中文](../zh_TW/stage-083.md) · [Español](../es/stage-083.md) · [Français](../fr/stage-083.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-083.md) · [Русский](../ru/stage-083.md) · [Polski](../pl/stage-083.md) · [Türkçe](../tr/stage-083.md) · [Italiano](../it/stage-083.md)
 
-# Level 83: Wind at the Road's End
+# Level 83: Wind am Ende des Weges
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

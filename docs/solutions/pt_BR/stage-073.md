@@ -1,6 +1,6 @@
 [English](../en/stage-073.md) · [한국어](../ko/stage-073.md) · [日本語](../ja/stage-073.md) · [简体中文](../zh_CN/stage-073.md) · [繁體中文](../zh_TW/stage-073.md) · [Español](../es/stage-073.md) · [Français](../fr/stage-073.md) · [Deutsch](../de/stage-073.md) · **Português (Brasil)** · [Русский](../ru/stage-073.md) · [Polski](../pl/stage-073.md) · [Türkçe](../tr/stage-073.md) · [Italiano](../it/stage-073.md)
 
-# Fase 73: While It Weakens
+# Fase 73: Enquanto enfraquece
 
 > Spoilers: esta página mostra como passar da fase.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-069.md) · [한국어](../ko/stage-069.md) · [日本語](../ja/stage-069.md) · [简体中文](../zh_CN/stage-069.md) · [繁體中文](../zh_TW/stage-069.md) · [Español](../es/stage-069.md) · [Français](../fr/stage-069.md) · [Deutsch](../de/stage-069.md) · **Português (Brasil)** · [Русский](../ru/stage-069.md) · [Polski](../pl/stage-069.md) · [Türkçe](../tr/stage-069.md) · [Italiano](../it/stage-069.md)
 
-# Fase 69: Step Aside to Receive
+# Fase 69: Desvie para receber
 
 > Spoilers: esta página mostra como passar da fase.
 

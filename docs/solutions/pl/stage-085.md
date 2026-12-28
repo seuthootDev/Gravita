@@ -1,6 +1,6 @@
 [English](../en/stage-085.md) · [한국어](../ko/stage-085.md) · [日本語](../ja/stage-085.md) · [简体中文](../zh_CN/stage-085.md) · [繁體中文](../zh_TW/stage-085.md) · [Español](../es/stage-085.md) · [Français](../fr/stage-085.md) · [Deutsch](../de/stage-085.md) · [Português (Brasil)](../pt_BR/stage-085.md) · [Русский](../ru/stage-085.md) · **Polski** · [Türkçe](../tr/stage-085.md) · [Italiano](../it/stage-085.md)
 
-# Poziom 85: Place the Door Yourself
+# Poziom 85: Drzwi stawiasz ty
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-054.md) · [한국어](../ko/stage-054.md) · [日本語](../ja/stage-054.md) · [简体中文](../zh_CN/stage-054.md) · [繁體中文](../zh_TW/stage-054.md) · [Español](../es/stage-054.md) · [Français](../fr/stage-054.md) · [Deutsch](../de/stage-054.md) · **Português (Brasil)** · [Русский](../ru/stage-054.md) · [Polski](../pl/stage-054.md) · [Türkçe](../tr/stage-054.md) · [Italiano](../it/stage-054.md)
 
-# Fase 54: Two Beats
+# Fase 54: Dois tempos
 
 > Spoilers: esta página mostra como passar da fase.
 

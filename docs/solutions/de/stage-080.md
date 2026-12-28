@@ -1,6 +1,6 @@
 [English](../en/stage-080.md) · [한국어](../ko/stage-080.md) · [日本語](../ja/stage-080.md) · [简体中文](../zh_CN/stage-080.md) · [繁體中文](../zh_TW/stage-080.md) · [Español](../es/stage-080.md) · [Français](../fr/stage-080.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-080.md) · [Русский](../ru/stage-080.md) · [Polski](../pl/stage-080.md) · [Türkçe](../tr/stage-080.md) · [Italiano](../it/stage-080.md)
 
-# Level 80: From Road to Wind
+# Level 80: Von der Straße in den Wind
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

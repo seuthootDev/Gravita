@@ -1,6 +1,6 @@
 [English](../en/stage-058.md) · [한국어](../ko/stage-058.md) · [日本語](../ja/stage-058.md) · [简体中文](../zh_CN/stage-058.md) · [繁體中文](../zh_TW/stage-058.md) · [Español](../es/stage-058.md) · **Français** · [Deutsch](../de/stage-058.md) · [Português (Brasil)](../pt_BR/stage-058.md) · [Русский](../ru/stage-058.md) · [Polski](../pl/stage-058.md) · [Türkçe](../tr/stage-058.md) · [Italiano](../it/stage-058.md)
 
-# Niveau 58: Choose Where to Bend
+# Niveau 58: Choisir où tourner
 
 > Spoilers : cette page montre comment réussir le niveau.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-077.md) · [한국어](../ko/stage-077.md) · [日本語](../ja/stage-077.md) · [简体中文](../zh_CN/stage-077.md) · [繁體中文](../zh_TW/stage-077.md) · **Español** · [Français](../fr/stage-077.md) · [Deutsch](../de/stage-077.md) · [Português (Brasil)](../pt_BR/stage-077.md) · [Русский](../ru/stage-077.md) · [Polski](../pl/stage-077.md) · [Türkçe](../tr/stage-077.md) · [Italiano](../it/stage-077.md)
 
-# Nivel 77: Push Before You Get Off
+# Nivel 77: Empuja antes de bajar
 
 > Spoilers: esta página muestra cómo superar el nivel.
 

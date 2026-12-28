@@ -1,6 +1,6 @@
 [English](../en/stage-082.md) · [한국어](../ko/stage-082.md) · [日本語](../ja/stage-082.md) · [简体中文](../zh_CN/stage-082.md) · [繁體中文](../zh_TW/stage-082.md) · [Español](../es/stage-082.md) · [Français](../fr/stage-082.md) · [Deutsch](../de/stage-082.md) · [Português (Brasil)](../pt_BR/stage-082.md) · **Русский** · [Polski](../pl/stage-082.md) · [Türkçe](../tr/stage-082.md) · [Italiano](../it/stage-082.md)
 
-# Уровень 82: Weight Across the Black Hole
+# Уровень 82: Вес напротив чёрной дыры
 
 > Спойлеры: здесь показано, как пройти уровень.
 

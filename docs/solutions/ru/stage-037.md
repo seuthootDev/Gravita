@@ -1,6 +1,6 @@
 [English](../en/stage-037.md) · [한국어](../ko/stage-037.md) · [日本語](../ja/stage-037.md) · [简体中文](../zh_CN/stage-037.md) · [繁體中文](../zh_TW/stage-037.md) · [Español](../es/stage-037.md) · [Français](../fr/stage-037.md) · [Deutsch](../de/stage-037.md) · [Português (Brasil)](../pt_BR/stage-037.md) · **Русский** · [Polski](../pl/stage-037.md) · [Türkçe](../tr/stage-037.md) · [Italiano](../it/stage-037.md)
 
-# Уровень 37: Green Curtain
+# Уровень 37: Зелёный занавес
 
 > Спойлеры: здесь показано, как пройти уровень.
 

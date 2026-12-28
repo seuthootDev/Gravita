@@ -1,6 +1,6 @@
 [English](../en/stage-028.md) · [한국어](../ko/stage-028.md) · [日本語](../ja/stage-028.md) · [简体中文](../zh_CN/stage-028.md) · [繁體中文](../zh_TW/stage-028.md) · [Español](../es/stage-028.md) · [Français](../fr/stage-028.md) · [Deutsch](../de/stage-028.md) · [Português (Brasil)](../pt_BR/stage-028.md) · **Русский** · [Polski](../pl/stage-028.md) · [Türkçe](../tr/stage-028.md) · [Italiano](../it/stage-028.md)
 
-# Уровень 28: Shortcut Beyond the Fog
+# Уровень 28: Короткий путь за туманом
 
 > Спойлеры: здесь показано, как пройти уровень.
 

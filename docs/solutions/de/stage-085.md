@@ -1,6 +1,6 @@
 [English](../en/stage-085.md) · [한국어](../ko/stage-085.md) · [日本語](../ja/stage-085.md) · [简体中文](../zh_CN/stage-085.md) · [繁體中文](../zh_TW/stage-085.md) · [Español](../es/stage-085.md) · [Français](../fr/stage-085.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-085.md) · [Русский](../ru/stage-085.md) · [Polski](../pl/stage-085.md) · [Türkçe](../tr/stage-085.md) · [Italiano](../it/stage-085.md)
 
-# Level 85: Place the Door Yourself
+# Level 85: Setz die Tür selbst
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

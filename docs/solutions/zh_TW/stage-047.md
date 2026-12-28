@@ -1,6 +1,6 @@
 [English](../en/stage-047.md) · [한국어](../ko/stage-047.md) · [日本語](../ja/stage-047.md) · [简体中文](../zh_CN/stage-047.md) · **繁體中文** · [Español](../es/stage-047.md) · [Français](../fr/stage-047.md) · [Deutsch](../de/stage-047.md) · [Português (Brasil)](../pt_BR/stage-047.md) · [Русский](../ru/stage-047.md) · [Polski](../pl/stage-047.md) · [Türkçe](../tr/stage-047.md) · [Italiano](../it/stage-047.md)
 
-# 關卡 47: Between the Beams
+# 關卡 47: 光束之間
 
 > 劇透：本頁會展示通關方法。
 

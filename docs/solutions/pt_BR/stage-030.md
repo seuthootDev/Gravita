@@ -1,6 +1,6 @@
 [English](../en/stage-030.md) · [한국어](../ko/stage-030.md) · [日本語](../ja/stage-030.md) · [简体中文](../zh_CN/stage-030.md) · [繁體中文](../zh_TW/stage-030.md) · [Español](../es/stage-030.md) · [Français](../fr/stage-030.md) · [Deutsch](../de/stage-030.md) · **Português (Brasil)** · [Русский](../ru/stage-030.md) · [Polski](../pl/stage-030.md) · [Türkçe](../tr/stage-030.md) · [Italiano](../it/stage-030.md)
 
-# Fase 30: Once More After Fuel
+# Fase 30: Mais uma após abastecer
 
 > Spoilers: esta página mostra como passar da fase.
 

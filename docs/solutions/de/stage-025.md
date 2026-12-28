@@ -1,6 +1,6 @@
 [English](../en/stage-025.md) · [한국어](../ko/stage-025.md) · [日本語](../ja/stage-025.md) · [简体中文](../zh_CN/stage-025.md) · [繁體中文](../zh_TW/stage-025.md) · [Español](../es/stage-025.md) · [Français](../fr/stage-025.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-025.md) · [Русский](../ru/stage-025.md) · [Polski](../pl/stage-025.md) · [Türkçe](../tr/stage-025.md) · [Italiano](../it/stage-025.md)
 
-# Level 25: Bending in the Fog
+# Level 25: Kurve im Nebel
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

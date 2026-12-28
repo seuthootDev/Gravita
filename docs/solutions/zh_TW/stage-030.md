@@ -1,6 +1,6 @@
 [English](../en/stage-030.md) · [한국어](../ko/stage-030.md) · [日本語](../ja/stage-030.md) · [简体中文](../zh_CN/stage-030.md) · **繁體中文** · [Español](../es/stage-030.md) · [Français](../fr/stage-030.md) · [Deutsch](../de/stage-030.md) · [Português (Brasil)](../pt_BR/stage-030.md) · [Русский](../ru/stage-030.md) · [Polski](../pl/stage-030.md) · [Türkçe](../tr/stage-030.md) · [Italiano](../it/stage-030.md)
 
-# 關卡 30: Once More After Fuel
+# 關卡 30: 加油後再來一次
 
 > 劇透：本頁會展示通關方法。
 

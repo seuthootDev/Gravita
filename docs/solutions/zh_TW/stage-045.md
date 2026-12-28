@@ -1,6 +1,6 @@
 [English](../en/stage-045.md) · [한국어](../ko/stage-045.md) · [日本語](../ja/stage-045.md) · [简体中文](../zh_CN/stage-045.md) · **繁體中文** · [Español](../es/stage-045.md) · [Français](../fr/stage-045.md) · [Deutsch](../de/stage-045.md) · [Português (Brasil)](../pt_BR/stage-045.md) · [Русский](../ru/stage-045.md) · [Polski](../pl/stage-045.md) · [Türkçe](../tr/stage-045.md) · [Italiano](../it/stage-045.md)
 
-# 關卡 45: Only What You Were Given
+# 關卡 45: 只用得到的那些
 
 > 劇透：本頁會展示通關方法。
 

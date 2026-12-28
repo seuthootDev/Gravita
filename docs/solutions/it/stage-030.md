@@ -1,6 +1,6 @@
 [English](../en/stage-030.md) · [한국어](../ko/stage-030.md) · [日本語](../ja/stage-030.md) · [简体中文](../zh_CN/stage-030.md) · [繁體中文](../zh_TW/stage-030.md) · [Español](../es/stage-030.md) · [Français](../fr/stage-030.md) · [Deutsch](../de/stage-030.md) · [Português (Brasil)](../pt_BR/stage-030.md) · [Русский](../ru/stage-030.md) · [Polski](../pl/stage-030.md) · [Türkçe](../tr/stage-030.md) · **Italiano**
 
-# Livello 30: Once More After Fuel
+# Livello 30: Ancora una dopo il pieno
 
 > Spoiler: questa pagina mostra come superare il livello.
 

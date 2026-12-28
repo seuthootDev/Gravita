@@ -1,6 +1,6 @@
 [English](../en/stage-074.md) · [한국어](../ko/stage-074.md) · [日本語](../ja/stage-074.md) · [简体中文](../zh_CN/stage-074.md) · [繁體中文](../zh_TW/stage-074.md) · [Español](../es/stage-074.md) · **Français** · [Deutsch](../de/stage-074.md) · [Português (Brasil)](../pt_BR/stage-074.md) · [Русский](../ru/stage-074.md) · [Polski](../pl/stage-074.md) · [Türkçe](../tr/stage-074.md) · [Italiano](../it/stage-074.md)
 
-# Niveau 74: Freeze and the Window Shuts
+# Niveau 74: Gelé, la fenêtre se ferme
 
 > Spoilers : cette page montre comment réussir le niveau.
 

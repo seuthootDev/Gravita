@@ -1,6 +1,6 @@
 [English](../en/stage-077.md) · [한국어](../ko/stage-077.md) · [日本語](../ja/stage-077.md) · [简体中文](../zh_CN/stage-077.md) · **繁體中文** · [Español](../es/stage-077.md) · [Français](../fr/stage-077.md) · [Deutsch](../de/stage-077.md) · [Português (Brasil)](../pt_BR/stage-077.md) · [Русский](../ru/stage-077.md) · [Polski](../pl/stage-077.md) · [Türkçe](../tr/stage-077.md) · [Italiano](../it/stage-077.md)
 
-# 關卡 77: Push Before You Get Off
+# 關卡 77: 下來之前先推
 
 > 劇透：本頁會展示通關方法。
 

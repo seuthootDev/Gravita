@@ -1,6 +1,6 @@
 [English](../en/stage-087.md) · [한국어](../ko/stage-087.md) · [日本語](../ja/stage-087.md) · [简体中文](../zh_CN/stage-087.md) · [繁體中文](../zh_TW/stage-087.md) · [Español](../es/stage-087.md) · [Français](../fr/stage-087.md) · [Deutsch](../de/stage-087.md) · [Português (Brasil)](../pt_BR/stage-087.md) · [Русский](../ru/stage-087.md) · **Polski** · [Türkçe](../tr/stage-087.md) · [Italiano](../it/stage-087.md)
 
-# Poziom 87: Orange While It Surges
+# Poziom 87: Pomarańcz, póki silne
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

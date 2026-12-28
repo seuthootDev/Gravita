@@ -1,6 +1,6 @@
 [English](../en/stage-019.md) · [한국어](../ko/stage-019.md) · **日本語** · [简体中文](../zh_CN/stage-019.md) · [繁體中文](../zh_TW/stage-019.md) · [Español](../es/stage-019.md) · [Français](../fr/stage-019.md) · [Deutsch](../de/stage-019.md) · [Português (Brasil)](../pt_BR/stage-019.md) · [Русский](../ru/stage-019.md) · [Polski](../pl/stage-019.md) · [Türkçe](../tr/stage-019.md) · [Italiano](../it/stage-019.md)
 
-# ステージ 19: Frost Brake
+# ステージ 19: 霜でブレーキ
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 

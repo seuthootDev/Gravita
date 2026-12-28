@@ -6,96 +6,96 @@
 
 | ステージ | 名前 | スター解答 | 通常の解答 | アイテム解答 |
 |---:|---|:-:|:-:|:-:|
-| 1 | [First Orbit](stage-001.md) | ✓ | = | ✓ |
-| 2 | [Dance of the Moon](stage-002.md) | ✓ | = | ✓ |
-| 3 | [Chained Swing-bys](stage-003.md) | ✓ | ✓ | ✓ |
-| 4 | [Event Horizon](stage-004.md) | ✓ | = | ✓ |
-| 5 | [Wormhole Relay](stage-005.md) | ✓ | = | ✓ |
-| 6 | [Turning Point](stage-006.md) | ✓ | = | ✓ |
-| 7 | [Meeting the Moon](stage-007.md) | ✓ | = | ✓ |
-| 8 | [Share It Out](stage-008.md) | ✓ | = | ✓ |
-| 9 | [When the Moon Rises](stage-009.md) | ✓ | ✓ | ✓ |
-| 10 | [Fork in the Road](stage-010.md) | ✓ | = | ✓ |
-| 11 | [The Beat](stage-011.md) | ✓ | ✓ | ✓ |
-| 12 | [Bounce Back](stage-012.md) | ✓ | ✓ | ✓ |
-| 13 | [Fuel Stop](stage-013.md) | ✓ | ✓ | ✓ |
-| 14 | [Bounce on the Beat](stage-014.md) | ✓ | ✓ | ✓ |
-| 15 | [Back for Fuel](stage-015.md) | ✓ | ✓ | ✓ |
-| 16 | [Brushing the Frost](stage-016.md) | ✓ | ✓ | ✓ |
-| 17 | [In One Go](stage-017.md) | ✓ | ✓ | ✓ |
-| 18 | [Let It Simmer](stage-018.md) | ✓ | ✓ | ✓ |
-| 19 | [Frost Brake](stage-019.md) | ✓ | ✓ | ✓ |
-| 20 | [Over Fire, Into Ice](stage-020.md) | ✓ | ✓ | ✓ |
-| 21 | [Bend Around](stage-021.md) | ✓ | ✓ | ✓ |
-| 22 | [Pick a Direction](stage-022.md) | ✓ | ✓ | ✓ |
-| 23 | [Push Without Looking](stage-023.md) | ✓ | ✓ | ✓ |
-| 24 | [Bounce Over](stage-024.md) | ✓ | ✓ | – |
-| 25 | [Bending in the Fog](stage-025.md) | ✓ | ✓ | – |
-| 26 | [Refuel Route](stage-026.md) | ✓ | ✓ | ✓ |
-| 27 | [Fuel Left Over](stage-027.md) | ✓ | ✓ | ✓ |
-| 28 | [Shortcut Beyond the Fog](stage-028.md) | ✓ | ✓ | ✓ |
-| 29 | [Slow Down to Wrap Around](stage-029.md) | ✓ | ✓ | ✓ |
-| 30 | [Once More After Fuel](stage-030.md) | ✓ | ✓ | ✓ |
-| 31 | [Skimming the Sun](stage-031.md) | ✓ | ✓ | ✓ |
-| 32 | [Refuel Under Lightning](stage-032.md) | ✓ | ✓ | ✓ |
-| 33 | [Behind the Storm](stage-033.md) | ✓ | ✓ | ✓ |
-| 34 | [From Sprite to Sun](stage-034.md) | ✓ | ✓ | ✓ |
-| 35 | [Beyond the Wormhole](stage-035.md) | ✓ | ✓ | ✓ |
-| 36 | [Milky Way Crossing](stage-036.md) | ✓ | ✓ | ✓ |
-| 37 | [Green Curtain](stage-037.md) | ✓ | ✓ | ✓ |
-| 38 | [Leave on Violet](stage-038.md) | ✓ | ✓ | – |
-| 39 | [Burn at Periapsis](stage-039.md) | ✓ | ✓ | ✓ |
-| 40 | [Wait One Lap](stage-040.md) | ✓ | ✓ | ✓ |
-| 41 | [Riding the Wind](stage-041.md) | ✓ | ✓ | ✓ |
-| 42 | [Riding the Gust](stage-042.md) | ✓ | ✓ | ✓ |
-| 43 | [Headwind Brake](stage-043.md) | ✓ | ✓ | ✓ |
-| 44 | [Gust at the Wind's End](stage-044.md) | ✓ | ✓ | ✓ |
-| 45 | [Only What You Were Given](stage-045.md) | ✓ | ✓ | ✓ |
-| 46 | [Jet Bounce](stage-046.md) | ✓ | ✓ | ✓ |
-| 47 | [Between the Beams](stage-047.md) | ✓ | ✓ | ✓ |
-| 48 | [Before the Flash](stage-048.md) | ✓ | ✓ | ✓ |
-| 49 | [Bounce, Then Past the Beam](stage-049.md) | ✓ | ✓ | ✓ |
-| 50 | [Tower of Lightning](stage-050.md) | ✓ | ✓ | ✓ |
-| 51 | [First Bend](stage-051.md) | ✓ | ✓ | ✓ |
-| 52 | [Between the Rings](stage-052.md) | ✓ | ✓ | ✓ |
-| 53 | [S-Bend](stage-053.md) | ✓ | ✓ | ✓ |
-| 54 | [Two Beats](stage-054.md) | ✓ | ✓ | ✓ |
-| 55 | [Magnetar Route](stage-055.md) | ✓ | ✓ | ✓ |
-| 56 | [Sooner Than It Looks](stage-056.md) | ✓ | ✓ | ✓ |
-| 57 | [Leave as It Cools](stage-057.md) | ✓ | ✓ | ✓ |
-| 58 | [Choose Where to Bend](stage-058.md) | ✓ | ✓ | ✓ |
-| 59 | [Push on the Way Out](stage-059.md) | ✓ | ✓ | ✓ |
-| 60 | [Early and Light](stage-060.md) | ✓ | ✓ | ✓ |
-| 61 | [While the Beam Rests](stage-061.md) | ✓ | ✓ | ✓ |
-| 62 | [Through the Lock](stage-062.md) | ✓ | ✓ | ✓ |
-| 63 | [Locked, but the Wind Pushes](stage-063.md) | ✓ | ✓ | ✓ |
-| 64 | [Release Sets the Bounce](stage-064.md) | ✓ | ✓ | ✓ |
-| 65 | [Push Once Refueled](stage-065.md) | ✓ | ✓ | ✓ |
-| 66 | [Frozen for a Beat](stage-066.md) | ✓ | ✓ | ✓ |
-| 67 | [Empty It to Fill It](stage-067.md) | ✓ | ✓ | ✓ |
-| 68 | [As Late as You Stopped](stage-068.md) | ✓ | ✓ | ✓ |
-| 69 | [Step Aside to Receive](stage-069.md) | ✓ | ✓ | ✓ |
-| 70 | [Finish the Push Outside](stage-070.md) | ✓ | ✓ | ✓ |
-| 71 | [Longer in Tow](stage-071.md) | ✓ | ✓ | ✓ |
-| 72 | [Pass While It Surges](stage-072.md) | ✓ | ✓ | ✓ |
-| 73 | [While It Weakens](stage-073.md) | ✓ | ✓ | ✓ |
-| 74 | [Freeze and the Window Shuts](stage-074.md) | ✓ | ✓ | ✓ |
-| 75 | [Ride the Wave to the Door](stage-075.md) | ✓ | ✓ | ✓ |
-| 76 | [The Trapped Road](stage-076.md) | ✓ | ✓ | ✓ |
-| 77 | [Push Before You Get Off](stage-077.md) | ✓ | ✓ | ✓ |
-| 78 | [Save Room Inside the Lens](stage-078.md) | ✓ | ✓ | ✓ |
-| 79 | [Out of the Zone, Even Dragged](stage-079.md) | ✓ | ✓ | ✓ |
-| 80 | [From Road to Wind](stage-080.md) | ✓ | ✓ | ✓ |
-| 81 | [The Plate That Bends You Past the Wall](stage-081.md) | ✓ | ✓ | ✓ |
-| 82 | [Weight Across the Black Hole](stage-082.md) | ✓ | ✓ | ✓ |
-| 83 | [Wind at the Road's End](stage-083.md) | ✓ | ✓ | ✓ |
-| 84 | [Which Way to Wind](stage-084.md) | ✓ | ✓ | ✓ |
-| 85 | [Place the Door Yourself](stage-085.md) | ✓ | ✓ | ✓ |
-| 86 | [Frozen? Another Door](stage-086.md) | ✓ | ✓ | ✓ |
-| 87 | [Orange While It Surges](stage-087.md) | ✓ | ✓ | ✓ |
-| 88 | [When the Storm Clears](stage-088.md) | ✓ | ✓ | ✓ |
-| 89 | [Not the Door You See](stage-089.md) | ✓ | ✓ | ✓ |
-| 90 | [Return on the Gravity You Chose](stage-090.md) | ✓ | ✓ | ✓ |
+| 1 | [はじめての軌道](stage-001.md) | ✓ | = | ✓ |
+| 2 | [月のダンス](stage-002.md) | ✓ | = | ✓ |
+| 3 | [連続スイングバイ](stage-003.md) | ✓ | ✓ | ✓ |
+| 4 | [事象の地平面](stage-004.md) | ✓ | = | ✓ |
+| 5 | [ワームホールリレー](stage-005.md) | ✓ | = | ✓ |
+| 6 | [折り返し点](stage-006.md) | ✓ | = | ✓ |
+| 7 | [月を迎えて](stage-007.md) | ✓ | = | ✓ |
+| 8 | [分けて使う](stage-008.md) | ✓ | = | ✓ |
+| 9 | [月が昇ったら](stage-009.md) | ✓ | ✓ | ✓ |
+| 10 | [分かれ道](stage-010.md) | ✓ | = | ✓ |
+| 11 | [拍子](stage-011.md) | ✓ | ✓ | ✓ |
+| 12 | [跳ね返り](stage-012.md) | ✓ | ✓ | ✓ |
+| 13 | [途中給油](stage-013.md) | ✓ | ✓ | ✓ |
+| 14 | [拍子に合わせて反射](stage-014.md) | ✓ | ✓ | ✓ |
+| 15 | [戻って給油](stage-015.md) | ✓ | ✓ | ✓ |
+| 16 | [霜をかすめて](stage-016.md) | ✓ | ✓ | ✓ |
+| 17 | [一気に](stage-017.md) | ✓ | ✓ | ✓ |
+| 18 | [じっくり待つ](stage-018.md) | ✓ | ✓ | ✓ |
+| 19 | [霜でブレーキ](stage-019.md) | ✓ | ✓ | ✓ |
+| 20 | [炎を越えて氷へ](stage-020.md) | ✓ | ✓ | ✓ |
+| 21 | [曲がって回る](stage-021.md) | ✓ | ✓ | ✓ |
+| 22 | [向きを選ぶ](stage-022.md) | ✓ | ✓ | ✓ |
+| 23 | [目を閉じて押す](stage-023.md) | ✓ | ✓ | ✓ |
+| 24 | [跳ねて越える](stage-024.md) | ✓ | ✓ | – |
+| 25 | [霧の中で曲がる](stage-025.md) | ✓ | ✓ | – |
+| 26 | [給油の航路](stage-026.md) | ✓ | ✓ | ✓ |
+| 27 | [残しておいた燃料](stage-027.md) | ✓ | ✓ | ✓ |
+| 28 | [霧の向こうの近道](stage-028.md) | ✓ | ✓ | ✓ |
+| 29 | [遅くすれば巻きつく](stage-029.md) | ✓ | ✓ | ✓ |
+| 30 | [給油してもう一度](stage-030.md) | ✓ | ✓ | ✓ |
+| 31 | [太陽をかすめて](stage-031.md) | ✓ | ✓ | ✓ |
+| 32 | [稲妻の下で給油](stage-032.md) | ✓ | ✓ | ✓ |
+| 33 | [嵐のあとを追って](stage-033.md) | ✓ | ✓ | ✓ |
+| 34 | [妖精から太陽へ](stage-034.md) | ✓ | ✓ | ✓ |
+| 35 | [ワームホールの彼方](stage-035.md) | ✓ | ✓ | ✓ |
+| 36 | [天の川の踏切](stage-036.md) | ✓ | ✓ | ✓ |
+| 37 | [緑のカーテン](stage-037.md) | ✓ | ✓ | ✓ |
+| 38 | [紫のうちに発つ](stage-038.md) | ✓ | ✓ | – |
+| 39 | [近点で点火](stage-039.md) | ✓ | ✓ | ✓ |
+| 40 | [一周がまんして](stage-040.md) | ✓ | ✓ | ✓ |
+| 41 | [風に乗る](stage-041.md) | ✓ | ✓ | ✓ |
+| 42 | [突風に乗る](stage-042.md) | ✓ | ✓ | ✓ |
+| 43 | [向かい風ブレーキ](stage-043.md) | ✓ | ✓ | ✓ |
+| 44 | [風の果ての突風](stage-044.md) | ✓ | ✓ | ✓ |
+| 45 | [もらった分だけ](stage-045.md) | ✓ | ✓ | ✓ |
+| 46 | [ジェットで跳ねる](stage-046.md) | ✓ | ✓ | ✓ |
+| 47 | [ビームの間を](stage-047.md) | ✓ | ✓ | ✓ |
+| 48 | [閃光の前に](stage-048.md) | ✓ | ✓ | ✓ |
+| 49 | [跳ねてビームの先へ](stage-049.md) | ✓ | ✓ | ✓ |
+| 50 | [稲妻の塔](stage-050.md) | ✓ | ✓ | ✓ |
+| 51 | [はじめての曲がり](stage-051.md) | ✓ | ✓ | ✓ |
+| 52 | [リングの間を](stage-052.md) | ✓ | ✓ | ✓ |
+| 53 | [S字カーブ](stage-053.md) | ✓ | ✓ | ✓ |
+| 54 | [二拍子](stage-054.md) | ✓ | ✓ | ✓ |
+| 55 | [磁石星の航路](stage-055.md) | ✓ | ✓ | ✓ |
+| 56 | [見た目より早く](stage-056.md) | ✓ | ✓ | ✓ |
+| 57 | [冷めたら発つ](stage-057.md) | ✓ | ✓ | ✓ |
+| 58 | [曲がる場所を選ぶ](stage-058.md) | ✓ | ✓ | ✓ |
+| 59 | [出たらすぐ押す](stage-059.md) | ✓ | ✓ | ✓ |
+| 60 | [早めに少しだけ](stage-060.md) | ✓ | ✓ | ✓ |
+| 61 | [ビームが休む間に](stage-061.md) | ✓ | ✓ | ✓ |
+| 62 | [ロックの合間に](stage-062.md) | ✓ | ✓ | ✓ |
+| 63 | [ロック中も風が押す](stage-063.md) | ✓ | ✓ | ✓ |
+| 64 | [離す瞬間が角度を決める](stage-064.md) | ✓ | ✓ | ✓ |
+| 65 | [補給したらすぐ押す](stage-065.md) | ✓ | ✓ | ✓ |
+| 66 | [凍って一拍](stage-066.md) | ✓ | ✓ | ✓ |
+| 67 | [空けてこそ満ちる](stage-067.md) | ✓ | ✓ | ✓ |
+| 68 | [止まった分だけ遅く](stage-068.md) | ✓ | ✓ | ✓ |
+| 69 | [よけて受け取る](stage-069.md) | ✓ | ✓ | ✓ |
+| 70 | [出てから押し切る](stage-070.md) | ✓ | ✓ | ✓ |
+| 71 | [引けばもっと長く](stage-071.md) | ✓ | ✓ | ✓ |
+| 72 | [強まる間に通り抜ける](stage-072.md) | ✓ | ✓ | ✓ |
+| 73 | [弱まった隙に](stage-073.md) | ✓ | ✓ | ✓ |
+| 74 | [凍れば窓が閉じる](stage-074.md) | ✓ | ✓ | ✓ |
+| 75 | [波に乗って扉へ](stage-075.md) | ✓ | ✓ | ✓ |
+| 76 | [罠の敷かれた道へ](stage-076.md) | ✓ | ✓ | ✓ |
+| 77 | [降りる前に押す](stage-077.md) | ✓ | ✓ | ✓ |
+| 78 | [レンズの中で空けておく](stage-078.md) | ✓ | ✓ | ✓ |
+| 79 | [引かれても領域の外へ](stage-079.md) | ✓ | ✓ | ✓ |
+| 80 | [道から風へ乗り換え](stage-080.md) | ✓ | ✓ | ✓ |
+| 81 | [壁の裏へ曲げる板](stage-081.md) | ✓ | ✓ | ✓ |
+| 82 | [ブラックホールの向かいに重みを](stage-082.md) | ✓ | ✓ | ✓ |
+| 83 | [道の果てに風を](stage-083.md) | ✓ | ✓ | ✓ |
+| 84 | [どちらへ巻くか](stage-084.md) | ✓ | ✓ | ✓ |
+| 85 | [扉は自分で置く](stage-085.md) | ✓ | ✓ | ✓ |
+| 86 | [凍ったら別の扉](stage-086.md) | ✓ | ✓ | ✓ |
+| 87 | [強まる間のオレンジ](stage-087.md) | ✓ | ✓ | ✓ |
+| 88 | [嵐が去ったら](stage-088.md) | ✓ | ✓ | ✓ |
+| 89 | [見える所にはない扉](stage-089.md) | ✓ | ✓ | ✓ |
+| 90 | [選んだ重力で帰る](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [短く押して湯気の中へ](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [向きが変わる前に](stage-092.md) | ✓ | ✓ | ✓ |
 | 93 | [少し受けてカプセルへ](stage-093.md) | ✓ | ✓ | ✓ |

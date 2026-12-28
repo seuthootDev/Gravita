@@ -1,6 +1,6 @@
 [English](../en/stage-084.md) · [한국어](../ko/stage-084.md) · [日本語](../ja/stage-084.md) · [简体中文](../zh_CN/stage-084.md) · [繁體中文](../zh_TW/stage-084.md) · [Español](../es/stage-084.md) · [Français](../fr/stage-084.md) · [Deutsch](../de/stage-084.md) · [Português (Brasil)](../pt_BR/stage-084.md) · [Русский](../ru/stage-084.md) · **Polski** · [Türkçe](../tr/stage-084.md) · [Italiano](../it/stage-084.md)
 
-# Poziom 84: Which Way to Wind
+# Poziom 84: W którą stronę skręcić
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

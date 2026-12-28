@@ -1,6 +1,6 @@
 [English](../en/stage-036.md) · [한국어](../ko/stage-036.md) · [日本語](../ja/stage-036.md) · [简体中文](../zh_CN/stage-036.md) · [繁體中文](../zh_TW/stage-036.md) · [Español](../es/stage-036.md) · **Français** · [Deutsch](../de/stage-036.md) · [Português (Brasil)](../pt_BR/stage-036.md) · [Русский](../ru/stage-036.md) · [Polski](../pl/stage-036.md) · [Türkçe](../tr/stage-036.md) · [Italiano](../it/stage-036.md)
 
-# Niveau 36: Milky Way Crossing
+# Niveau 36: Traversée de la Voie lactée
 
 > Spoilers : cette page montre comment réussir le niveau.
 

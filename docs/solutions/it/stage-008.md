@@ -1,6 +1,6 @@
 [English](../en/stage-008.md) · [한국어](../ko/stage-008.md) · [日本語](../ja/stage-008.md) · [简体中文](../zh_CN/stage-008.md) · [繁體中文](../zh_TW/stage-008.md) · [Español](../es/stage-008.md) · [Français](../fr/stage-008.md) · [Deutsch](../de/stage-008.md) · [Português (Brasil)](../pt_BR/stage-008.md) · [Русский](../ru/stage-008.md) · [Polski](../pl/stage-008.md) · [Türkçe](../tr/stage-008.md) · **Italiano**
 
-# Livello 8: Share It Out
+# Livello 8: Dividilo bene
 
 > Spoiler: questa pagina mostra come superare il livello.
 

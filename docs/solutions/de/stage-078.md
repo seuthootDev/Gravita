@@ -1,6 +1,6 @@
 [English](../en/stage-078.md) · [한국어](../ko/stage-078.md) · [日本語](../ja/stage-078.md) · [简体中文](../zh_CN/stage-078.md) · [繁體中文](../zh_TW/stage-078.md) · [Español](../es/stage-078.md) · [Français](../fr/stage-078.md) · **Deutsch** · [Português (Brasil)](../pt_BR/stage-078.md) · [Русский](../ru/stage-078.md) · [Polski](../pl/stage-078.md) · [Türkçe](../tr/stage-078.md) · [Italiano](../it/stage-078.md)
 
-# Level 78: Save Room Inside the Lens
+# Level 78: In der Linse Platz lassen
 
 > Spoiler: Diese Seite zeigt, wie man das Level schafft.
 

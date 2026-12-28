@@ -1,6 +1,6 @@
 [English](../en/stage-059.md) · [한국어](../ko/stage-059.md) · [日本語](../ja/stage-059.md) · [简体中文](../zh_CN/stage-059.md) · [繁體中文](../zh_TW/stage-059.md) · [Español](../es/stage-059.md) · [Français](../fr/stage-059.md) · [Deutsch](../de/stage-059.md) · **Português (Brasil)** · [Русский](../ru/stage-059.md) · [Polski](../pl/stage-059.md) · [Türkçe](../tr/stage-059.md) · [Italiano](../it/stage-059.md)
 
-# Fase 59: Push on the Way Out
+# Fase 59: Empurre ao sair
 
 > Spoilers: esta página mostra como passar da fase.
 

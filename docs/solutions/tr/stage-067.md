@@ -1,6 +1,6 @@
 [English](../en/stage-067.md) · [한국어](../ko/stage-067.md) · [日本語](../ja/stage-067.md) · [简体中文](../zh_CN/stage-067.md) · [繁體中文](../zh_TW/stage-067.md) · [Español](../es/stage-067.md) · [Français](../fr/stage-067.md) · [Deutsch](../de/stage-067.md) · [Português (Brasil)](../pt_BR/stage-067.md) · [Русский](../ru/stage-067.md) · [Polski](../pl/stage-067.md) · **Türkçe** · [Italiano](../it/stage-067.md)
 
-# Bölüm 67: Empty It to Fill It
+# Bölüm 67: Doldurmak için boşalt
 
 > Spoiler: bu sayfa bölümün nasıl geçileceğini gösterir.
 

@@ -1,6 +1,6 @@
 [English](../en/stage-090.md) · [한국어](../ko/stage-090.md) · [日本語](../ja/stage-090.md) · [简体中文](../zh_CN/stage-090.md) · **繁體中文** · [Español](../es/stage-090.md) · [Français](../fr/stage-090.md) · [Deutsch](../de/stage-090.md) · [Português (Brasil)](../pt_BR/stage-090.md) · [Русский](../ru/stage-090.md) · [Polski](../pl/stage-090.md) · [Türkçe](../tr/stage-090.md) · [Italiano](../it/stage-090.md)
 
-# 關卡 90: Return on the Gravity You Chose
+# 關卡 90: 乘著選好的引力回去
 
 > 劇透：本頁會展示通關方法。
 

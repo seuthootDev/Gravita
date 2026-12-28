@@ -1,6 +1,6 @@
 [English](../en/stage-067.md) · [한국어](../ko/stage-067.md) · [日本語](../ja/stage-067.md) · [简体中文](../zh_CN/stage-067.md) · [繁體中文](../zh_TW/stage-067.md) · [Español](../es/stage-067.md) · [Français](../fr/stage-067.md) · [Deutsch](../de/stage-067.md) · [Português (Brasil)](../pt_BR/stage-067.md) · **Русский** · [Polski](../pl/stage-067.md) · [Türkçe](../tr/stage-067.md) · [Italiano](../it/stage-067.md)
 
-# Уровень 67: Empty It to Fill It
+# Уровень 67: Опустоши, чтобы наполнить
 
 > Спойлеры: здесь показано, как пройти уровень.
 

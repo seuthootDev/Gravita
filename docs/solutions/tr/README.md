@@ -6,96 +6,96 @@
 
 | Bölüm | Ad | Yıldızlı çözüm | Normal çözüm | Eşyalı çözüm |
 |---:|---|:-:|:-:|:-:|
-| 1 | [First Orbit](stage-001.md) | ✓ | = | ✓ |
-| 2 | [Dance of the Moon](stage-002.md) | ✓ | = | ✓ |
-| 3 | [Chained Swing-bys](stage-003.md) | ✓ | ✓ | ✓ |
-| 4 | [Event Horizon](stage-004.md) | ✓ | = | ✓ |
-| 5 | [Wormhole Relay](stage-005.md) | ✓ | = | ✓ |
-| 6 | [Turning Point](stage-006.md) | ✓ | = | ✓ |
-| 7 | [Meeting the Moon](stage-007.md) | ✓ | = | ✓ |
-| 8 | [Share It Out](stage-008.md) | ✓ | = | ✓ |
-| 9 | [When the Moon Rises](stage-009.md) | ✓ | ✓ | ✓ |
-| 10 | [Fork in the Road](stage-010.md) | ✓ | = | ✓ |
-| 11 | [The Beat](stage-011.md) | ✓ | ✓ | ✓ |
-| 12 | [Bounce Back](stage-012.md) | ✓ | ✓ | ✓ |
-| 13 | [Fuel Stop](stage-013.md) | ✓ | ✓ | ✓ |
-| 14 | [Bounce on the Beat](stage-014.md) | ✓ | ✓ | ✓ |
-| 15 | [Back for Fuel](stage-015.md) | ✓ | ✓ | ✓ |
-| 16 | [Brushing the Frost](stage-016.md) | ✓ | ✓ | ✓ |
-| 17 | [In One Go](stage-017.md) | ✓ | ✓ | ✓ |
-| 18 | [Let It Simmer](stage-018.md) | ✓ | ✓ | ✓ |
-| 19 | [Frost Brake](stage-019.md) | ✓ | ✓ | ✓ |
-| 20 | [Over Fire, Into Ice](stage-020.md) | ✓ | ✓ | ✓ |
-| 21 | [Bend Around](stage-021.md) | ✓ | ✓ | ✓ |
-| 22 | [Pick a Direction](stage-022.md) | ✓ | ✓ | ✓ |
-| 23 | [Push Without Looking](stage-023.md) | ✓ | ✓ | ✓ |
-| 24 | [Bounce Over](stage-024.md) | ✓ | ✓ | – |
-| 25 | [Bending in the Fog](stage-025.md) | ✓ | ✓ | – |
-| 26 | [Refuel Route](stage-026.md) | ✓ | ✓ | ✓ |
-| 27 | [Fuel Left Over](stage-027.md) | ✓ | ✓ | ✓ |
-| 28 | [Shortcut Beyond the Fog](stage-028.md) | ✓ | ✓ | ✓ |
-| 29 | [Slow Down to Wrap Around](stage-029.md) | ✓ | ✓ | ✓ |
-| 30 | [Once More After Fuel](stage-030.md) | ✓ | ✓ | ✓ |
-| 31 | [Skimming the Sun](stage-031.md) | ✓ | ✓ | ✓ |
-| 32 | [Refuel Under Lightning](stage-032.md) | ✓ | ✓ | ✓ |
-| 33 | [Behind the Storm](stage-033.md) | ✓ | ✓ | ✓ |
-| 34 | [From Sprite to Sun](stage-034.md) | ✓ | ✓ | ✓ |
-| 35 | [Beyond the Wormhole](stage-035.md) | ✓ | ✓ | ✓ |
-| 36 | [Milky Way Crossing](stage-036.md) | ✓ | ✓ | ✓ |
-| 37 | [Green Curtain](stage-037.md) | ✓ | ✓ | ✓ |
-| 38 | [Leave on Violet](stage-038.md) | ✓ | ✓ | – |
-| 39 | [Burn at Periapsis](stage-039.md) | ✓ | ✓ | ✓ |
-| 40 | [Wait One Lap](stage-040.md) | ✓ | ✓ | ✓ |
-| 41 | [Riding the Wind](stage-041.md) | ✓ | ✓ | ✓ |
-| 42 | [Riding the Gust](stage-042.md) | ✓ | ✓ | ✓ |
-| 43 | [Headwind Brake](stage-043.md) | ✓ | ✓ | ✓ |
-| 44 | [Gust at the Wind's End](stage-044.md) | ✓ | ✓ | ✓ |
-| 45 | [Only What You Were Given](stage-045.md) | ✓ | ✓ | ✓ |
-| 46 | [Jet Bounce](stage-046.md) | ✓ | ✓ | ✓ |
-| 47 | [Between the Beams](stage-047.md) | ✓ | ✓ | ✓ |
-| 48 | [Before the Flash](stage-048.md) | ✓ | ✓ | ✓ |
-| 49 | [Bounce, Then Past the Beam](stage-049.md) | ✓ | ✓ | ✓ |
-| 50 | [Tower of Lightning](stage-050.md) | ✓ | ✓ | ✓ |
-| 51 | [First Bend](stage-051.md) | ✓ | ✓ | ✓ |
-| 52 | [Between the Rings](stage-052.md) | ✓ | ✓ | ✓ |
-| 53 | [S-Bend](stage-053.md) | ✓ | ✓ | ✓ |
-| 54 | [Two Beats](stage-054.md) | ✓ | ✓ | ✓ |
-| 55 | [Magnetar Route](stage-055.md) | ✓ | ✓ | ✓ |
-| 56 | [Sooner Than It Looks](stage-056.md) | ✓ | ✓ | ✓ |
-| 57 | [Leave as It Cools](stage-057.md) | ✓ | ✓ | ✓ |
-| 58 | [Choose Where to Bend](stage-058.md) | ✓ | ✓ | ✓ |
-| 59 | [Push on the Way Out](stage-059.md) | ✓ | ✓ | ✓ |
-| 60 | [Early and Light](stage-060.md) | ✓ | ✓ | ✓ |
-| 61 | [While the Beam Rests](stage-061.md) | ✓ | ✓ | ✓ |
-| 62 | [Through the Lock](stage-062.md) | ✓ | ✓ | ✓ |
-| 63 | [Locked, but the Wind Pushes](stage-063.md) | ✓ | ✓ | ✓ |
-| 64 | [Release Sets the Bounce](stage-064.md) | ✓ | ✓ | ✓ |
-| 65 | [Push Once Refueled](stage-065.md) | ✓ | ✓ | ✓ |
-| 66 | [Frozen for a Beat](stage-066.md) | ✓ | ✓ | ✓ |
-| 67 | [Empty It to Fill It](stage-067.md) | ✓ | ✓ | ✓ |
-| 68 | [As Late as You Stopped](stage-068.md) | ✓ | ✓ | ✓ |
-| 69 | [Step Aside to Receive](stage-069.md) | ✓ | ✓ | ✓ |
-| 70 | [Finish the Push Outside](stage-070.md) | ✓ | ✓ | ✓ |
-| 71 | [Longer in Tow](stage-071.md) | ✓ | ✓ | ✓ |
-| 72 | [Pass While It Surges](stage-072.md) | ✓ | ✓ | ✓ |
-| 73 | [While It Weakens](stage-073.md) | ✓ | ✓ | ✓ |
-| 74 | [Freeze and the Window Shuts](stage-074.md) | ✓ | ✓ | ✓ |
-| 75 | [Ride the Wave to the Door](stage-075.md) | ✓ | ✓ | ✓ |
-| 76 | [The Trapped Road](stage-076.md) | ✓ | ✓ | ✓ |
-| 77 | [Push Before You Get Off](stage-077.md) | ✓ | ✓ | ✓ |
-| 78 | [Save Room Inside the Lens](stage-078.md) | ✓ | ✓ | ✓ |
-| 79 | [Out of the Zone, Even Dragged](stage-079.md) | ✓ | ✓ | ✓ |
-| 80 | [From Road to Wind](stage-080.md) | ✓ | ✓ | ✓ |
-| 81 | [The Plate That Bends You Past the Wall](stage-081.md) | ✓ | ✓ | ✓ |
-| 82 | [Weight Across the Black Hole](stage-082.md) | ✓ | ✓ | ✓ |
-| 83 | [Wind at the Road's End](stage-083.md) | ✓ | ✓ | ✓ |
-| 84 | [Which Way to Wind](stage-084.md) | ✓ | ✓ | ✓ |
-| 85 | [Place the Door Yourself](stage-085.md) | ✓ | ✓ | ✓ |
-| 86 | [Frozen? Another Door](stage-086.md) | ✓ | ✓ | ✓ |
-| 87 | [Orange While It Surges](stage-087.md) | ✓ | ✓ | ✓ |
-| 88 | [When the Storm Clears](stage-088.md) | ✓ | ✓ | ✓ |
-| 89 | [Not the Door You See](stage-089.md) | ✓ | ✓ | ✓ |
-| 90 | [Return on the Gravity You Chose](stage-090.md) | ✓ | ✓ | ✓ |
+| 1 | [İlk yörünge](stage-001.md) | ✓ | = | ✓ |
+| 2 | [Ayın dansı](stage-002.md) | ✓ | = | ✓ |
+| 3 | [Zincirleme sapanlar](stage-003.md) | ✓ | ✓ | ✓ |
+| 4 | [Olay ufku](stage-004.md) | ✓ | = | ✓ |
+| 5 | [Solucan deliği bayrağı](stage-005.md) | ✓ | = | ✓ |
+| 6 | [Dönüş noktası](stage-006.md) | ✓ | = | ✓ |
+| 7 | [Ayı karşılarken](stage-007.md) | ✓ | = | ✓ |
+| 8 | [Bölerek kullan](stage-008.md) | ✓ | = | ✓ |
+| 9 | [Ay doğunca](stage-009.md) | ✓ | ✓ | ✓ |
+| 10 | [Yol ayrımı](stage-010.md) | ✓ | = | ✓ |
+| 11 | [Ritim](stage-011.md) | ✓ | ✓ | ✓ |
+| 12 | [Sekme](stage-012.md) | ✓ | ✓ | ✓ |
+| 13 | [Yakıt molası](stage-013.md) | ✓ | ✓ | ✓ |
+| 14 | [Ritimle sek](stage-014.md) | ✓ | ✓ | ✓ |
+| 15 | [Yakıt için geri dön](stage-015.md) | ✓ | ✓ | ✓ |
+| 16 | [Ayazı sıyırmak](stage-016.md) | ✓ | ✓ | ✓ |
+| 17 | [Tek solukta](stage-017.md) | ✓ | ✓ | ✓ |
+| 18 | [Demlenmeye bırak](stage-018.md) | ✓ | ✓ | ✓ |
+| 19 | [Ayaz freni](stage-019.md) | ✓ | ✓ | ✓ |
+| 20 | [Ateşi aşıp buza](stage-020.md) | ✓ | ✓ | ✓ |
+| 21 | [Kıvrılarak dön](stage-021.md) | ✓ | ✓ | ✓ |
+| 22 | [Yönünü seç](stage-022.md) | ✓ | ✓ | ✓ |
+| 23 | [Gözü kapalı it](stage-023.md) | ✓ | ✓ | ✓ |
+| 24 | [Sekerek aş](stage-024.md) | ✓ | ✓ | – |
+| 25 | [Siste kıvrılmak](stage-025.md) | ✓ | ✓ | – |
+| 26 | [Yakıt rotası](stage-026.md) | ✓ | ✓ | ✓ |
+| 27 | [Saklanan yakıt](stage-027.md) | ✓ | ✓ | ✓ |
+| 28 | [Sisin ardındaki kestirme](stage-028.md) | ✓ | ✓ | ✓ |
+| 29 | [Sarılmak için yavaşla](stage-029.md) | ✓ | ✓ | ✓ |
+| 30 | [Yakıttan sonra bir daha](stage-030.md) | ✓ | ✓ | ✓ |
+| 31 | [Güneşi sıyırmak](stage-031.md) | ✓ | ✓ | ✓ |
+| 32 | [Şimşek altında yakıt](stage-032.md) | ✓ | ✓ | ✓ |
+| 33 | [Fırtınanın ardından](stage-033.md) | ✓ | ✓ | ✓ |
+| 34 | [Periden güneşe](stage-034.md) | ✓ | ✓ | ✓ |
+| 35 | [Solucan deliğinin ötesi](stage-035.md) | ✓ | ✓ | ✓ |
+| 36 | [Samanyolu geçidi](stage-036.md) | ✓ | ✓ | ✓ |
+| 37 | [Yeşil perde](stage-037.md) | ✓ | ✓ | ✓ |
+| 38 | [Morda yola çık](stage-038.md) | ✓ | ✓ | – |
+| 39 | [Enberide ateşle](stage-039.md) | ✓ | ✓ | ✓ |
+| 40 | [Bir tur bekle](stage-040.md) | ✓ | ✓ | ✓ |
+| 41 | [Rüzgâra binmek](stage-041.md) | ✓ | ✓ | ✓ |
+| 42 | [Boraya binmek](stage-042.md) | ✓ | ✓ | ✓ |
+| 43 | [Karşı rüzgâr freni](stage-043.md) | ✓ | ✓ | ✓ |
+| 44 | [Rüzgârın sonundaki bora](stage-044.md) | ✓ | ✓ | ✓ |
+| 45 | [Yalnızca verilen kadar](stage-045.md) | ✓ | ✓ | ✓ |
+| 46 | [Jetten sekme](stage-046.md) | ✓ | ✓ | ✓ |
+| 47 | [Işınların arasından](stage-047.md) | ✓ | ✓ | ✓ |
+| 48 | [Parlamadan önce](stage-048.md) | ✓ | ✓ | ✓ |
+| 49 | [Sek, ışını geç](stage-049.md) | ✓ | ✓ | ✓ |
+| 50 | [Şimşek kulesi](stage-050.md) | ✓ | ✓ | ✓ |
+| 51 | [İlk kırılma](stage-051.md) | ✓ | ✓ | ✓ |
+| 52 | [Halkaların arasından](stage-052.md) | ✓ | ✓ | ✓ |
+| 53 | [S virajı](stage-053.md) | ✓ | ✓ | ✓ |
+| 54 | [İki vuruş](stage-054.md) | ✓ | ✓ | ✓ |
+| 55 | [Magnetar rotası](stage-055.md) | ✓ | ✓ | ✓ |
+| 56 | [Göründüğünden erken](stage-056.md) | ✓ | ✓ | ✓ |
+| 57 | [Soğurken ayrıl](stage-057.md) | ✓ | ✓ | ✓ |
+| 58 | [Nerede kırılacağını seç](stage-058.md) | ✓ | ✓ | ✓ |
+| 59 | [Çıkar çıkmaz it](stage-059.md) | ✓ | ✓ | ✓ |
+| 60 | [Erken ve az](stage-060.md) | ✓ | ✓ | ✓ |
+| 61 | [Işın dinlenirken](stage-061.md) | ✓ | ✓ | ✓ |
+| 62 | [Kilitlerin arasından](stage-062.md) | ✓ | ✓ | ✓ |
+| 63 | [Kilitli ama rüzgâr iter](stage-063.md) | ✓ | ✓ | ✓ |
+| 64 | [Bıraktığın an açı belli](stage-064.md) | ✓ | ✓ | ✓ |
+| 65 | [Doldur doldurmaz it](stage-065.md) | ✓ | ✓ | ✓ |
+| 66 | [Bir vuruş donuk](stage-066.md) | ✓ | ✓ | ✓ |
+| 67 | [Doldurmak için boşalt](stage-067.md) | ✓ | ✓ | ✓ |
+| 68 | [Durduğun kadar geç](stage-068.md) | ✓ | ✓ | ✓ |
+| 69 | [Kenara çekil, al](stage-069.md) | ✓ | ✓ | ✓ |
+| 70 | [İtişi dışarıda bitir](stage-070.md) | ✓ | ✓ | ✓ |
+| 71 | [Çekerken daha uzun](stage-071.md) | ✓ | ✓ | ✓ |
+| 72 | [Güçlüyken geç](stage-072.md) | ✓ | ✓ | ✓ |
+| 73 | [Zayıflamışken](stage-073.md) | ✓ | ✓ | ✓ |
+| 74 | [Donarsan pencere kapanır](stage-074.md) | ✓ | ✓ | ✓ |
+| 75 | [Dalgayla kapıya](stage-075.md) | ✓ | ✓ | ✓ |
+| 76 | [Tuzaklı yol](stage-076.md) | ✓ | ✓ | ✓ |
+| 77 | [İnmeden önce it](stage-077.md) | ✓ | ✓ | ✓ |
+| 78 | [Mercekte yer bırak](stage-078.md) | ✓ | ✓ | ✓ |
+| 79 | [Çekilsen de alandan çık](stage-079.md) | ✓ | ✓ | ✓ |
+| 80 | [Yoldan rüzgâra geç](stage-080.md) | ✓ | ✓ | ✓ |
+| 81 | [Duvarın ardına bir levha](stage-081.md) | ✓ | ✓ | ✓ |
+| 82 | [Kara deliğin karşısına ağırlık](stage-082.md) | ✓ | ✓ | ✓ |
+| 83 | [Yolun sonuna rüzgâr](stage-083.md) | ✓ | ✓ | ✓ |
+| 84 | [Ne yana sarmalı](stage-084.md) | ✓ | ✓ | ✓ |
+| 85 | [Kapıyı sen koy](stage-085.md) | ✓ | ✓ | ✓ |
+| 86 | [Dondun mu? Başka kapı](stage-086.md) | ✓ | ✓ | ✓ |
+| 87 | [Güçlüyken turuncu](stage-087.md) | ✓ | ✓ | ✓ |
+| 88 | [Fırtına dinince](stage-088.md) | ✓ | ✓ | ✓ |
+| 89 | [Gördüğün kapı değil](stage-089.md) | ✓ | ✓ | ✓ |
+| 90 | [Seçtiğin çekimle dön](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Buhara kısa bir itiş](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Alan dönmeden önce](stage-092.md) | ✓ | ✓ | ✓ |
 | 93 | [Az al, kapsülü yakala](stage-093.md) | ✓ | ✓ | ✓ |

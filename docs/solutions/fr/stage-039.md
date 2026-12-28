@@ -1,6 +1,6 @@
 [English](../en/stage-039.md) · [한국어](../ko/stage-039.md) · [日本語](../ja/stage-039.md) · [简体中文](../zh_CN/stage-039.md) · [繁體中文](../zh_TW/stage-039.md) · [Español](../es/stage-039.md) · **Français** · [Deutsch](../de/stage-039.md) · [Português (Brasil)](../pt_BR/stage-039.md) · [Русский](../ru/stage-039.md) · [Polski](../pl/stage-039.md) · [Türkçe](../tr/stage-039.md) · [Italiano](../it/stage-039.md)
 
-# Niveau 39: Burn at Periapsis
+# Niveau 39: Poussée au périapse
 
 > Spoilers : cette page montre comment réussir le niveau.
 

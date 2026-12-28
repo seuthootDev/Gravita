@@ -1,6 +1,6 @@
 [English](../en/stage-058.md) · [한국어](../ko/stage-058.md) · [日本語](../ja/stage-058.md) · [简体中文](../zh_CN/stage-058.md) · [繁體中文](../zh_TW/stage-058.md) · [Español](../es/stage-058.md) · [Français](../fr/stage-058.md) · [Deutsch](../de/stage-058.md) · [Português (Brasil)](../pt_BR/stage-058.md) · **Русский** · [Polski](../pl/stage-058.md) · [Türkçe](../tr/stage-058.md) · [Italiano](../it/stage-058.md)
 
-# Уровень 58: Choose Where to Bend
+# Уровень 58: Выбери место излома
 
 > Спойлеры: здесь показано, как пройти уровень.
 

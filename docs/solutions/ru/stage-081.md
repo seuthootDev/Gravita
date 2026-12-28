@@ -1,6 +1,6 @@
 [English](../en/stage-081.md) · [한국어](../ko/stage-081.md) · [日本語](../ja/stage-081.md) · [简体中文](../zh_CN/stage-081.md) · [繁體中文](../zh_TW/stage-081.md) · [Español](../es/stage-081.md) · [Français](../fr/stage-081.md) · [Deutsch](../de/stage-081.md) · [Português (Brasil)](../pt_BR/stage-081.md) · **Русский** · [Polski](../pl/stage-081.md) · [Türkçe](../tr/stage-081.md) · [Italiano](../it/stage-081.md)
 
-# Уровень 81: The Plate That Bends You Past the Wall
+# Уровень 81: Плита, чтобы зайти за стену
 
 > Спойлеры: здесь показано, как пройти уровень.
 

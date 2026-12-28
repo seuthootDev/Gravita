@@ -1,6 +1,6 @@
 [English](../en/stage-082.md) · [한국어](../ko/stage-082.md) · [日本語](../ja/stage-082.md) · [简体中文](../zh_CN/stage-082.md) · **繁體中文** · [Español](../es/stage-082.md) · [Français](../fr/stage-082.md) · [Deutsch](../de/stage-082.md) · [Português (Brasil)](../pt_BR/stage-082.md) · [Русский](../ru/stage-082.md) · [Polski](../pl/stage-082.md) · [Türkçe](../tr/stage-082.md) · [Italiano](../it/stage-082.md)
 
-# 關卡 82: Weight Across the Black Hole
+# 關卡 82: 黑洞對面放重量
 
 > 劇透：本頁會展示通關方法。
 

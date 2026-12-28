@@ -97,6 +97,7 @@ var _cache := {}
 var _last_f := {}
 var _scene: Node
 var _focus_quiet_until := 0
+var _focus_silent := false
 var _zone_p := {}
 var _zone_amt := {}
 var _zone_target := {}
@@ -106,6 +107,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_bus("Music")
 	_ensure_bus("SFX")
+	for bus in BUSES:
+		_apply_volume(bus)
 	for i in 2:
 		var p := AudioStreamPlayer.new()
 		p.bus = "Music"
@@ -134,6 +137,24 @@ func _ready() -> void:
 		_zone_target[z] = 0.0
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 	get_tree().node_added.connect(_on_node_added)
+
+
+## 음량 설정(설정 화면): 저장 키 "vol_<버스>" 0~1, 처음 1 = 맞춰 둔 크기 그대로. 귀에 고르게 들리게 제곱으로 줄인다.
+const BUSES: Array[String] = ["Master", "Music", "SFX"]
+
+
+func volume(bus: String) -> float:
+	return clampf(float(GameState.get_pref("vol_" + bus, 1.0)), 0.0, 1.0)
+
+
+func set_volume(bus: String, v: float) -> void:
+	GameState.set_pref("vol_" + bus, clampf(v, 0.0, 1.0))
+	_apply_volume(bus)
+
+
+func _apply_volume(bus: String) -> void:
+	var v := volume(bus)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(v * v) if v > 0.0 else -80.0)
 
 
 func _ensure_bus(name: String) -> void:
@@ -302,8 +323,18 @@ func _update_zones(delta: float) -> void:
 
 # ---------- UI ----------
 
+## 고르는 소리는 사람이 옮길 때만(사람 2026-12-28). 게임이 스스로 고르는 버튼(화면을 열 때·단원을 넘길 때·결과 쪽지)은 이걸로 소리 없이.
+func grab_quietly(c: Control) -> void:
+	_focus_silent = true
+	c.grab_focus()
+	_focus_silent = false
+	# 새로 보인 버튼이 멈춰 있는 마우스 아래면 곧바로 또 골라진다 — 그 소리도 없이.
+	_focus_quiet_until = maxi(_focus_quiet_until, Engine.get_process_frames() + 3)
+
+
 func _on_focus_changed(_c: Control) -> void:
-	if Engine.get_process_frames() < _focus_quiet_until:
+	# 새 화면의 _ready는 _process가 화면 바뀜을 알아채기 전에 돈다.
+	if _focus_silent or get_tree().current_scene != _scene or Engine.get_process_frames() < _focus_quiet_until:
 		return
 	sfx("ui_move")
 

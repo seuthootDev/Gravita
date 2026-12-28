@@ -15,7 +15,7 @@ radius = 26.0
 [node name="Stage32" type="Node2D"]
 script = ExtResource("1")
 stage_id = "stage32"
-display_name = "Stage 32 — 번개 아래 급유"
+display_name = "S032_NAME"
 fuel_seconds = 0.3
 world_bounds = Rect2(0, 0, 1152, 648)
 solution_thrust = PackedInt32Array(0, 14, 240, 256)

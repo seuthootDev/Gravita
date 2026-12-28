@@ -1,6 +1,6 @@
 [English](../en/stage-082.md) · [한국어](../ko/stage-082.md) · [日本語](../ja/stage-082.md) · [简体中文](../zh_CN/stage-082.md) · [繁體中文](../zh_TW/stage-082.md) · [Español](../es/stage-082.md) · [Français](../fr/stage-082.md) · [Deutsch](../de/stage-082.md) · [Português (Brasil)](../pt_BR/stage-082.md) · [Русский](../ru/stage-082.md) · **Polski** · [Türkçe](../tr/stage-082.md) · [Italiano](../it/stage-082.md)
 
-# Poziom 82: Weight Across the Black Hole
+# Poziom 82: Ciężar naprzeciw dziury
 
 > Spoilery: ta strona pokazuje, jak przejść poziom.
 

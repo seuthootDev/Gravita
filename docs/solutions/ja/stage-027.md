@@ -1,6 +1,6 @@
 [English](../en/stage-027.md) · [한국어](../ko/stage-027.md) · **日本語** · [简体中文](../zh_CN/stage-027.md) · [繁體中文](../zh_TW/stage-027.md) · [Español](../es/stage-027.md) · [Français](../fr/stage-027.md) · [Deutsch](../de/stage-027.md) · [Português (Brasil)](../pt_BR/stage-027.md) · [Русский](../ru/stage-027.md) · [Polski](../pl/stage-027.md) · [Türkçe](../tr/stage-027.md) · [Italiano](../it/stage-027.md)
 
-# ステージ 27: Fuel Left Over
+# ステージ 27: 残しておいた燃料
 
 > ネタバレ注意: このページにはステージの解き方が載っています。
 
