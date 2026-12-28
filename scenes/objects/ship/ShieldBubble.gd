@@ -35,7 +35,12 @@ func _draw() -> void:
 	if break_frame < 0:
 		return
 	var age := frame - break_frame
-	if state == 2 and posmod(frame, 8) < 4:
+	if state == 2 and color != COLOR:  # 외계 친구의 보호막: 버티는 동안 그 친구 색 막이 꽉 차 보인다
+		var p := 0.5 + 0.5 * sin(frame * 0.45)
+		draw_circle(c, RADIUS, Color(color, 0.16 + 0.08 * p))
+		draw_arc(c, RADIUS, 0.0, TAU, 48, Color(color, 0.75 + 0.2 * p), 2.0, true)
+		draw_arc(c, RADIUS + 3.5, 0.0, TAU, 48, Color(color, 0.22), 3.5, true)
+	elif state == 2 and posmod(frame, 8) < 4:
 		draw_arc(c, RADIUS, 0.0, TAU, 32, Color(color, 0.28), 1.0, true)
 	if age < 0 or age >= SHARD_FRAMES:
 		return

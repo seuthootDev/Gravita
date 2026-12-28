@@ -38,8 +38,8 @@
 |---|---|---|
 | `ship/ship.svg` | 64×40 | 기수가 **+X(오른쪽)**를 향한 소형 우주선. 동체 `hull`, 창 `accent` |
 | `ship/flame.svg` | 48×24 | 엔진 불꽃(왼쪽으로 뻗음). ship 뒤에 붙인다. 깜빡임은 코드로(scale/alpha) |
-| `ship/hull_swallow.svg`·`hull_manta.svg` | 64×40 | 스킨 몸체(별 60·120). 윤곽이 상자를 벗어나지 않게. 다른 안 = `_candidates/hull_shark.svg`·`hull_beetle.svg` |
-| `ship/flame_blue·violet·white·gold.svg` | 48×24 | 스킨 불꽃(별 30·90·150)과 성좌의 빛 불꽃 |
+| `ship/hull_shark.svg`·`hull_manta.svg` | 64×40 | 스킨 몸체(별 60·120). 윤곽이 상자를 벗어나지 않게. 다른 안 = `_candidates/hull_swallow.svg`·`hull_beetle.svg` |
+| `ship/flame_blue·violet·white.svg` | 48×24 | 스킨 불꽃(별 30·90·150) |
 | `ship/big/*.svg` | 같은 그림 | 꾸미기 화면 미리보기(가져오기 배율 6). **원본과 내용이 같아야 한다**(RewardRunner `skins`가 확인) |
 | `planets/rocky.svg` | 256×256 | 청록 암석 행성 `#3BA7A0` / `#1E5F6B` |
 | `planets/gas.svg` | 256×256 | 띠 무늬 가스 행성 `#E0A96D` / `#9C5B3B` |

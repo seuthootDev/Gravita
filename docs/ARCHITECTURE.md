@@ -52,7 +52,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - **능력 무효(T36):** `ability_off`(`mult` 1 = 중력 그대로, 표 `target: "ability"`). 대상 규칙은 `GameState.item_fits(item, node)` 한 곳(target 없음 = 모든 중력원, `"ability"` = `is_ice`가 있는 능력 행성) — StageBase `arm_item`과 HUD(거절 이유 안내)가 같이 쓴다. 효과는 `StageBase._rebuild_item_mult`가 걸린 행성의 `ability_on=false`(판정·특수 효과 함께, T30)로 낸다. 아이템이 끈 것만 기억해 다시 켜므로 테스트가 직접 끈 행성은 건드리지 않는다. 보상 = Stage 20 첫 클리어 3개. 5종이면 바 제목 "아이템"을 숨겨 바 왼쪽 끝을 x≈688에 둔다(Stage 9 별 630,468).
 - **보상(2026-12-28, 설계 `docs/superpowers/specs/2026-12-28-rewards-zodiac-skins-design.md`):** 표 셋 = `core/Rescues.gd`(구조 → 서로 다른 아이템 `ITEM_N` 2 + `BONUS_N` 1), `core/Zodiac.gd`(황도 12궁 자리·별·선·문양), `core/Skins.gd`(몸체·불꽃·성좌의 빛·펫과 열림 조건). 저장·조건 = `GameState`(`record_sign`·`has_sign`, `skin`·`set_skin`·`is_skin_open`, `new_unlocks`·`mark_unlocks_seen`). 전부 리플레이 모드에서는 읽지도 쓰지도 않는다.
   - **황도 12궁:** 표에 있는 스테이지에만 `StageBase`가 `ZodiacSpot`(보기만)을 붙인다 — 씬은 안 건드린다. 판정 = `StageBase._check_sign`(적분 뒤, 피날레·접촉·위험 판정 전), 처음 닿으면 저장 → `_finish()` → `sign_found`(실패도 클리어도 아님, 아이템 안 씀) → HUD가 연출 뒤 카드. 자리를 옮기면 `docs/tasks/zodiac-reach.json`(닿는 조작)도 다시 재고 `RewardRunner`를 돌린다. 저장 해법이 자리를 지나면 안 된다.
-  - **꾸미기:** `Skins.dress(선체, 불꽃, 고른 것)` 하나를 게임·크레딧·미리보기가 같이 쓴다. 성좌의 빛 = 선체 스프라이트의 자식 `ShipAura` + 금빛 재질이라 숨김·렌즈·둘째 상을 따라간다. 충돌은 그대로.
+  - **꾸미기:** `Skins.dress(선체, 불꽃, 고른 것)` 하나를 게임·크레딧·미리보기가 같이 쓴다. 성좌의 빛 = 선체 스프라이트의 자식 `ShipAura`(은백색 오라, 몸체 색은 그대로)라 숨김·렌즈·둘째 상을 따라간다. 충돌은 그대로.
   - **펫:** `Pet.gd`(그림만) + `StageBase.pet_roll(종류)`. 씨앗 = 스테이지 + 시도 횟수, 한 판에 성공 한 번. 입력이 리플레이면 없다(시험은 `set_pet`으로 넣는다).
   - **시험:** `scenes/tests/RewardRunner.tscn`(인자 = 묶음 이름, 없으면 전부). 진행도 파일을 지우므로 `APPDATA`를 따로 둔다.
 - **단원 2 오브젝트(T23):** 수치는 모두 `BodyClass`(`PULSAR` 한 줄, `REFLECTOR_*`, `CHARGER_*`). 스테이지는 위치·길이·회전·주기만 정한다.

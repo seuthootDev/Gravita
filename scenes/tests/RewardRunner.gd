@@ -153,7 +153,7 @@ func _stars(n: int) -> void:
 
 
 func _t_skins() -> void:
-	for c in [["flame", "blue", 30], ["hull", "swallow", 60], ["flame", "violet", 90], ["hull", "manta", 120], ["flame", "white", 150]]:
+	for c in [["flame", "blue", 30], ["hull", "shark", 60], ["flame", "violet", 90], ["hull", "manta", 120], ["flame", "white", 150]]:
 		_stars(c[2] - 1)
 		var before: bool = GameState.is_skin_open(c[0], c[1])
 		GameState.set_skin(c[0], c[1])
@@ -164,8 +164,8 @@ func _t_skins() -> void:
 	_check("chosen hull is worn", GameState.skin("hull") == "manta")
 	_stars(10)
 	_check("a saved but locked skin falls back to default", GameState.skin("hull") == "")
-	_check("need text: next number only", GameState.skin_need_text("flame", "blue").contains("30") and GameState.skin_need_text("hull", "swallow").contains("???")
-		and not GameState.skin_need_text("hull", "swallow").contains("60"))
+	_check("need text: next number only", GameState.skin_need_text("flame", "blue").contains("30") and GameState.skin_need_text("hull", "shark").contains("???")
+		and not GameState.skin_need_text("hull", "shark").contains("60"))
 	_stars(130)
 	_check("need text: last tier hides the stage total", GameState.skin_need_text("flame", "white").contains("???"))
 	GameState._cfg.set_value(GameState.sec("stage150"), "cleared", true)
@@ -191,7 +191,8 @@ func _t_skins() -> void:
 	await get_tree().physics_frame
 	var hull: Sprite2D = s.ship.get_node("ShipSprite")
 	_check("ship wears the choice in a stage", hull.texture.resource_path.contains("manta") and hull.has_node("ShipAura")
-		and s.ship.booster_sprite.texture.resource_path.contains("gold"))
+		and s.ship.booster_sprite.texture.resource_path.contains("blue"))
+	_check("the light keeps the hull's own colours", hull.material == null and hull.self_modulate == Color.WHITE)
 	s.free()
 	GameState.replay_mode = true
 	s = load(GameState.STAGES[0].path).instantiate()
@@ -230,7 +231,7 @@ func _t_screens() -> void:
 	_stars(60)
 	d._turn(0, 1)
 	d._turn(0, -1)
-	_check("dress: open hull is worn at once", d._hull.material == null and GameState.skin("hull") == "swallow")
+	_check("dress: open hull is worn at once", d._hull.material == null and GameState.skin("hull") == "shark")
 	d._reset()
 	_check("dress: reset", GameState.skin("hull") == "" and d._at.hull == 0)
 	d.free()
@@ -252,6 +253,7 @@ func _pet_reset(s: Node, attempt: int) -> void:
 	s._pet_done = false
 	s._pet_rolled = {}
 	s._pet_shield = false
+	s._heat_guard_until = -1
 	s.shield_state = 0
 	s.finished = false
 	s.launched = true
@@ -300,7 +302,7 @@ func _t_pet() -> void:
 		_check("pet blocks %s" % reason, not s.finished and s.shield_state == s.Shield.BROKEN and s.ship.shield_color == s.pet.color)
 	s.game_over("PLANET_COLLISION")
 	_check("the pet's shield does not save from a planet", s.finished)
-	for reason in ["PLANET_COLLISION", "PULSAR_COLLISION", "CORONA", "JET", "DISK", "FLARE", "BLACK_HOLE", "COLLAPSE", "MAP_OUT", "HEAT"]:
+	for reason in ["PLANET_COLLISION", "PULSAR_COLLISION", "CORONA", "JET", "DISK", "FLARE", "BLACK_HOLE", "COLLAPSE", "MAP_OUT"]:
 		_pet_reset(s, ok_a)
 		s.game_over(reason)
 		_check("pet does not block %s" % reason, s.finished and s._pet_rolled.is_empty())
@@ -315,6 +317,35 @@ func _t_pet() -> void:
 	_pet_reset(s, no_a)
 	s.set_pet("")
 	_check("no pet, no help", not s.pet_roll("fuel") and s.pet == null)
+	s.free()
+	# 과열(화염 행성·붉은 요정은 같은 열 게이지): 약 0.5초 버텨 준다. 그 안에 나가면 살고, 머물면 터진다.
+	s = _pet_stage(31)
+	var hot := Node2D.new()
+	hot.set_script(preload("res://scenes/tests/HotZone.gd"))
+	s.add_child(hot)
+	s._heat_on = true
+	for leave in [true, false]:
+		_pet_reset(s, ok_a if s.stage_id == "stage31" else 0)
+		s.heat = 0.999
+		hot.inside = true
+		var held := 0
+		for i in 60:
+			s.frame += 1
+			if leave and i == 20:
+				hot.inside = false
+			s._apply_abilities()
+			if s.finished:
+				break
+			held += 1
+		if leave:
+			_check("pet holds back the heat, leaving in time survives", not s.finished and s.heat < 1.0 and s.shield_state == s.Shield.BROKEN)
+		else:
+			_check("staying in the heat still explodes after about 0.5 s (%d frames)" % held, s.finished and held >= 28 and held <= 34)
+	_pet_reset(s, no_a)
+	s._heat_guard_until = -1
+	s.heat = 0.999
+	s._apply_abilities()
+	_check("heat without the pet's luck explodes at once", s.finished)
 	s.free()
 	# 실제 비행: 연료를 다 쓰면 15%가 한 번 찬다.
 	s = _pet_stage(1)

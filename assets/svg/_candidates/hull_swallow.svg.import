@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp82en5s5aji7"
-path="res://.godot/imported/flame_gold.svg-d1d67548d2d78f39f893d7a8e16c8d16.ctex"
+uid="uid://con0jd57dl8fi"
+path="res://.godot/imported/hull_swallow.svg-369f765b3cbd7c60ae25aa4e2297f7e7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/svg/ship/big/flame_gold.svg"
-dest_files=["res://.godot/imported/flame_gold.svg-d1d67548d2d78f39f893d7a8e16c8d16.ctex"]
+source_file="res://assets/svg/_candidates/hull_swallow.svg"
+dest_files=["res://.godot/imported/hull_swallow.svg-369f765b3cbd7c60ae25aa4e2297f7e7.ctex"]
 
 [params]
 
@@ -38,6 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=6.0
+svg/scale=1.0
 editor/scale_with_editor_scale=false
 editor/convert_colors_with_editor_theme=false

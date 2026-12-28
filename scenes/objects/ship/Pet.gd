@@ -73,4 +73,18 @@ func _draw() -> void:
 		return
 	var u := 1.0 - _cheer / CHEER_SEC
 	for c: Vector2 in ([Vector2.ZERO, ship.ghost_shift] if ship.ghost_on else [Vector2.ZERO]):
+		draw_circle(c, 15.0, Color(color, 0.22 * (1.0 - u)))
 		draw_arc(c, 14.0 + 24.0 * u, 0.0, TAU, 40, Color(color, 0.8 * (1.0 - u)), 2.0, true)
+		# 도움이 건너가는 빛: 펫 → 우주선으로 휘어 흐르는 그 친구 색 알갱이와 옅은 줄기.
+		var to: Vector2 = c + ship.global_position + ship.lens_offset - global_position
+		var mid: Vector2 = (c + to) * 0.5 + (to - c).orthogonal() * 0.35
+		var pts := PackedVector2Array()
+		for i in 17:
+			var q := i / 16.0
+			pts.append(c.lerp(mid, q).lerp(mid.lerp(to, q), q))
+		draw_polyline(pts, Color(color, 0.35 * (1.0 - u)), 3.0, true)
+		for i in 6:
+			var q := u * 2.2 - i * 0.14
+			if q > 0.0 and q < 1.0:
+				draw_circle(c.lerp(mid, q).lerp(mid.lerp(to, q), q), 3.0 - 0.3 * i, Color(color.lerp(Color.WHITE, 0.25), 0.95))
+		draw_arc(to, 26.0 - 6.0 * u, 0.0, TAU, 40, Color(color, 0.55 * sin(u * PI)), 2.0, true)

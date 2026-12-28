@@ -179,6 +179,7 @@ var pet: Node2D = null
 var pet_fueled := false
 var _pet_done := false
 var _pet_rolled := {}
+var _heat_guard_until := -1  # 이 프레임 전까지 과열을 버틴다(_pet_cools)
 var _pet_shield := false  # 지금 깨진 보호막이 친구 것인가(PET_BLOCKS만 막음)
 var _shield_areas: Array[Area2D] = []
 ## 플레이 기록(T38): 아직 GameState에 넘기지 않은, 이 씬에 머문 물리 프레임 수(준비 단계·결과 뒤 포함).
@@ -902,7 +903,7 @@ func _apply_abilities() -> void:
 		cloud_frames += 1
 	ship.set_cloaked(hidden)
 	ship.show_ability(frost, heat, mag, fr)
-	if heat >= 1.0 and not finished:
+	if heat >= 1.0 and not finished and not _pet_cools():
 		ship.explode()
 		game_over("HEAT")
 
@@ -1230,6 +1231,28 @@ func pet_roll(kind: String) -> bool:
 	return _pet_done
 
 
+## 과열(화염 행성·붉은 요정 공통 열 게이지): 외계 친구의 보호막이 SHIELD_GRACE(0.5초) 동안 버텨 준다. 그 안에 열 영역을 못 벗어나면 터진다.
+## 아이템 보호막은 열을 막지 않으므로 남아 있어도 그대로 둔다.
+func _pet_cools() -> bool:
+	if frame < _heat_guard_until:
+		return true
+	if not pet_roll("shield"):
+		return false
+	_heat_guard_until = frame + SHIELD_GRACE
+	if shield_state != Shield.READY:
+		_pet_shield_up()
+	return true
+
+
+func _pet_shield_up() -> void:
+	shield_state = Shield.BROKEN
+	shield_break_frame = frame
+	_shield_last_in = frame
+	_pet_shield = true
+	ship.shield_color = GameState.Skins.find("pet", pet_id).color
+	ship.show_shield(shield_state, frame, shield_break_frame)
+
+
 ## 보호막이 막는 위험물인가: 행성 몸체(PlanetGravity: 중력원 Area2D, death_reason 없음) 또는 막는 사유의 ObstacleHazard.
 func _shield_blocks_area(area: Area2D) -> bool:
 	var r = area.get("death_reason")
@@ -1283,12 +1306,7 @@ func _shield_absorbs(reason: String) -> bool:
 	# 아이템 보호막이 없거나 다 쓴 뒤: 외계 친구.
 	if not PET_BLOCKS.has(reason) or not pet_roll("shield"):
 		return false
-	shield_state = Shield.BROKEN
-	shield_break_frame = frame
-	_shield_last_in = frame
-	_pet_shield = true
-	ship.shield_color = GameState.Skins.find("pet", pet_id).color
-	ship.show_shield(shield_state, frame, shield_break_frame)
+	_pet_shield_up()
 	return true
 
 

@@ -11,7 +11,7 @@ const Rescues := preload("res://scenes/core/Rescues.gd")
 const LIST := {
 	"hull": [
 		{"id": "", "name": "SKIN_DEFAULT", "file": "ship.svg", "need": []},
-		{"id": "swallow", "name": "SKIN_HULL2", "file": "hull_swallow.svg", "need": ["stars", 60]},
+		{"id": "shark", "name": "SKIN_HULL2", "file": "hull_shark.svg", "need": ["stars", 60]},
 		{"id": "manta", "name": "SKIN_HULL3", "file": "hull_manta.svg", "need": ["stars", 120]},
 	],
 	"flame": [
@@ -40,23 +40,8 @@ const LIST := {
 		{"id": "longneck", "name": "CREATURE_12", "need": ["rescues", 12], "color": Color("#FF9FC0")},
 	],
 }
-const AURA_FLAME := "flame_gold.svg"
-## 성좌의 빛 세기(약함 0.6 · 보통 1.0 · 강함 1.5, 기본 = 보통). 몸체 금빛 물들이기도 이 값을 따른다.
+## 성좌의 빛 세기(약함 0.6 · 보통 1.0 · 강함 1.5). 은백색 오라만 두르고 몸체·불꽃 색은 고른 그대로(사람 2026-12-28).
 const AURA_STRENGTH := 1.0
-const GILD := "shader_type canvas_item;
-uniform float amount = 0.75;
-varying vec4 tint;
-void vertex() {
-	tint = COLOR;
-}
-void fragment() {
-	vec4 c = texture(TEXTURE, UV);
-	float l = dot(c.rgb, vec3(0.30, 0.55, 0.15));
-	vec3 gold = mix(vec3(0.30, 0.17, 0.04), vec3(1.0, 0.80, 0.36), smoothstep(0.02, 0.62, l));
-	gold = mix(gold, vec3(1.0, 0.97, 0.86), smoothstep(0.62, 1.0, l));
-	COLOR = vec4(mix(c.rgb, gold, amount), c.a) * tint;
-}"
-static var _gild: Shader
 
 
 static func find(part: String, id: String) -> Dictionary:
@@ -83,24 +68,26 @@ static func pet_texture(id: String) -> Texture2D:
 	return _pets[id]
 
 
-static func _gild_material(strength: float) -> ShaderMaterial:
-	if _gild == null:
-		_gild = Shader.new()
-		_gild.code = GILD
-	var m := ShaderMaterial.new()
-	m.shader = _gild
-	m.set_shader_parameter("amount", minf(0.78 * strength, 1.0))
-	return m
-
-
 ## 고른 몸체·불꽃·성좌의 빛을 선체·불꽃 스프라이트에 입힌다. sel = {hull, flame, aura}. 게임·크레딧·미리보기가 같이 쓴다.
 ## 성좌의 빛은 선체 스프라이트의 자식이라 숨김·렌즈 어긋남·둘째 상을 그대로 따라간다.
 static func dress(hull: Sprite2D, flame: Sprite2D, sel: Dictionary, big := false, strength := AURA_STRENGTH) -> void:
 	var on: bool = sel.get("aura", "") != ""
 	hull.texture = texture(find("hull", sel.get("hull", "")).file, big)
-	flame.texture = texture(AURA_FLAME if on else find("flame", sel.get("flame", "")).file, big)
-	hull.material = _gild_material(strength) if on else null
+	flame.texture = texture(find("flame", sel.get("flame", "")).file, big)
+	hull.material = null
 	flame.material = null
+	flame.self_modulate.a = 1.0
+	var blaze := flame.get_node_or_null("ShipBlaze")
+	if blaze != null:
+		flame.remove_child(blaze)
+		blaze.queue_free()
+	if sel.get("flame", "") == "white":  # 흰 불꽃: 그림 대신 타들어 가는 꼬리
+		flame.self_modulate.a = 0.0
+		blaze = Node2D.new()
+		blaze.set_script(load("res://scenes/objects/ship/ShipBlaze.gd"))
+		blaze.name = "ShipBlaze"
+		flame.add_child(blaze)
+		blaze.setup(flame.texture.get_width() / 48.0)
 	var aura := hull.get_node_or_null("ShipAura")
 	if aura != null:
 		hull.remove_child(aura)

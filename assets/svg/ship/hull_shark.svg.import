@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0spghewrhsn"
-path="res://.godot/imported/hull_swallow.svg-c763869c53d4d9c893550f7f63cb23b2.ctex"
+uid="uid://dkyt37svw2qrk"
+path="res://.godot/imported/hull_shark.svg-dc87e39095127bd326a085dcb1138177.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/svg/ship/hull_swallow.svg"
-dest_files=["res://.godot/imported/hull_swallow.svg-c763869c53d4d9c893550f7f63cb23b2.ctex"]
+source_file="res://assets/svg/ship/hull_shark.svg"
+dest_files=["res://.godot/imported/hull_shark.svg-dc87e39095127bd326a085dcb1138177.ctex"]
 
 [params]
 

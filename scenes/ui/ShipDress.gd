@@ -158,10 +158,11 @@ func _refresh() -> void:
 	Skins.dress(_hull, _flame, sel, true)
 	if locked.hull:
 		_hull.material = RescueBook.shade_material()
-	if locked.flame and sel.aura == "":
+	if locked.flame:
+		_flame.self_modulate.a = 1.0
+		if _flame.has_node("ShipBlaze"):  # 잠긴 흰 불꽃은 실루엣만
+			_flame.get_node("ShipBlaze").visible = false
 		_flame.material = RescueBook.shade_material()
-	if sel.aura != "":  # 성좌의 빛을 켜면 불꽃은 금빛 — 고른 불꽃은 쉬는 중
-		_values.flame.add_theme_color_override("font_color", UiKit.C_DIM)
 	_help.visible = _part == Skins.PARTS.find("pet")
 	_pet.visible = sel.pet != ""
 	if _pet.visible:
