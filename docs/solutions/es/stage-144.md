@@ -10,6 +10,8 @@
 
 ![Solución con estrella](../gif/stage144_star.gif)
 
+![Ruta](../path/stage144_star.webp)
+
 | Paso | Inicio | Duración |
 |---|---|---|
 | Mapa 1: Lanzar | 2.90 s | |
@@ -27,5 +29,7 @@ Igual que la solución con estrella.
 Aún no disponible.
 
 Los tiempos cuentan desde que se abre el nivel (o mapa). Los GIF van a velocidad 1,5x.
+
+En la imagen de la ruta, la línea blanca de puntos es el vuelo y el naranja marca cada impulso. Solo muestra el último mapa.
 
 [← 143](stage-143.md) · [Todos los niveles](README.md) · [145 →](stage-145.md)

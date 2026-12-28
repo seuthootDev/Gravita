@@ -10,6 +10,8 @@
 
 ![Lösung mit Stern](../gif/stage095_star.gif)
 
+![Flugbahn](../path/stage095_star.webp)
+
 | Schritt | Start | Dauer |
 |---|---|---|
 | Start | 7.00 s | |
@@ -18,6 +20,8 @@
 ## Normale Lösung
 
 ![Normale Lösung](../gif/stage095_normal.gif)
+
+![Flugbahn](../path/stage095_normal.webp)
 
 | Schritt | Start | Dauer |
 |---|---|---|
@@ -30,11 +34,15 @@
 
 ![Lösung mit Item](../gif/stage095_item.gif)
 
+![Flugbahn](../path/stage095_item.webp)
+
 | Schritt | Start | Dauer |
 |---|---|---|
 | Start | 7.00 s | |
 | Schub | 0.00 s | 0.00 s |
 
 Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte). GIFs laufen mit 1,5-facher Geschwindigkeit.
+
+Im Bild der Flugbahn ist die weiße Strichlinie der Flug, Orange markiert jeden Schub.
 
 [← 94](stage-094.md) · [Alle Level](README.md) · [96 →](stage-096.md)

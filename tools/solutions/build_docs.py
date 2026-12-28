@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = "docs/solutions"
 # GIF 자리(문서 폴더 docs/solutions/<언어>/ 기준). 다른 곳에 올리면 이 줄만 주소로 바꾼다.
 GIF_BASE = "../gif/"
+PATH_BASE = "../path/"  # 결과 화면 경로 사진
 LAST = 150
 
 
@@ -103,8 +104,8 @@ def stage_page(n, e, nm, lang):
                     used.append(item(v, lang))
             o.append("**%s:** %s." % (t("used", lang), ", ".join(used)) + ("" if all(k.startswith("@") for k in s["items"]) else " " + t("ring", lang)))
             o.append("")
-        o += ["![%s](%sstage%03d_%s.gif)" % (t(kind, lang), GIF_BASE, n, kind), "", steps(s, e["before"], lang)]
-    o += ["", t("time_note", lang), "", nav]
+        o += ["![%s](%sstage%03d_%s.gif)" % (t(kind, lang), GIF_BASE, n, kind), "", "![%s](%sstage%03d_%s.webp)" % (t("route", lang), PATH_BASE, n, kind), "", steps(s, e["before"], lang)]
+    o += ["", t("time_note", lang), "", t("route_note", lang) + (" " + t("route_last", lang) if e["before"] else ""), "", nav]
     write("%s/%s/%s" % (OUT, lang, page), "\n".join(o))
 
 

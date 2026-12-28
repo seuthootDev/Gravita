@@ -10,6 +10,8 @@
 
 ![Solução com estrela](../gif/stage142_star.gif)
 
+![Rota](../path/stage142_star.webp)
+
 | Passo | Início | Duração |
 |---|---|---|
 | Mapa 1: Lançar | 2.83 s | |
@@ -21,6 +23,8 @@
 ## Solução normal
 
 ![Solução normal](../gif/stage142_normal.gif)
+
+![Rota](../path/stage142_normal.webp)
 
 | Passo | Início | Duração |
 |---|---|---|
@@ -35,5 +39,7 @@
 Ainda não disponível.
 
 Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+
+Na imagem da rota, a linha branca pontilhada é o voo e o laranja marca cada impulso. Mostra apenas o último mapa.
 
 [← 141](stage-141.md) · [Todas as fases](README.md) · [143 →](stage-143.md)

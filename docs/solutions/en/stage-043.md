@@ -10,6 +10,8 @@
 
 ![Star solution](../gif/stage043_star.gif)
 
+![Route](../path/stage043_star.webp)
+
 | Step | Start | Length |
 |---|---|---|
 | Launch | 0.00 s | |
@@ -18,6 +20,8 @@
 ## Normal solution
 
 ![Normal solution](../gif/stage043_normal.gif)
+
+![Route](../path/stage043_normal.webp)
 
 | Step | Start | Length |
 |---|---|---|
@@ -30,11 +34,15 @@
 
 ![Item solution](../gif/stage043_item.gif)
 
+![Route](../path/stage043_item.webp)
+
 | Step | Start | Length |
 |---|---|---|
 | Launch | 0.00 s | |
 | Boost | 0.00 s | 1.20 s |
 
 Times count from the moment the stage (or map) opens. GIFs play at 1.5x speed.
+
+In the route picture, the white dotted line is the flight and orange marks each boost.
 
 [← 42](stage-042.md) · [All stages](README.md) · [44 →](stage-044.md)

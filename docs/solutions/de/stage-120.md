@@ -10,6 +10,8 @@
 
 ![Lösung mit Stern](../gif/stage120_star.gif)
 
+![Flugbahn](../path/stage120_star.webp)
+
 | Schritt | Start | Dauer |
 |---|---|---|
 | Start | 7.20 s | |
@@ -19,6 +21,8 @@
 ## Normale Lösung
 
 ![Normale Lösung](../gif/stage120_normal.gif)
+
+![Flugbahn](../path/stage120_normal.webp)
 
 | Schritt | Start | Dauer |
 |---|---|---|
@@ -32,6 +36,8 @@
 
 ![Lösung mit Item](../gif/stage120_item.gif)
 
+![Flugbahn](../path/stage120_item.webp)
+
 | Schritt | Start | Dauer |
 |---|---|---|
 | Start | 1.20 s | |
@@ -39,5 +45,7 @@
 | Schub 2 | 4.92 s | 0.15 s |
 
 Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte). GIFs laufen mit 1,5-facher Geschwindigkeit.
+
+Im Bild der Flugbahn ist die weiße Strichlinie der Flug, Orange markiert jeden Schub.
 
 [← 119](stage-119.md) · [Alle Level](README.md) · [121 →](stage-121.md)

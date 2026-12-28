@@ -10,6 +10,8 @@
 
 ![Yıldızlı çözüm](../gif/stage129_star.gif)
 
+![Rota](../path/stage129_star.webp)
+
 | Adım | Başlangıç | Süre |
 |---|---|---|
 | Harita 1: Fırlat | 0.45 sn | |
@@ -22,6 +24,8 @@
 ## Normal çözüm
 
 ![Normal çözüm](../gif/stage129_normal.gif)
+
+![Rota](../path/stage129_normal.webp)
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
@@ -37,5 +41,7 @@
 Henüz yok.
 
 Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+Rota resminde beyaz noktalı çizgi uçuşu, turuncu itişleri gösterir. Yalnızca son haritayı gösterir.
 
 [← 128](stage-128.md) · [Tüm bölümler](README.md) · [130 →](stage-130.md)

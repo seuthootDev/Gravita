@@ -10,6 +10,8 @@
 
 ![Solución con estrella](../gif/stage132_star.gif)
 
+![Ruta](../path/stage132_star.webp)
+
 | Paso | Inicio | Duración |
 |---|---|---|
 | Lanzar | 4.33 s | |
@@ -19,6 +21,8 @@
 ## Solución normal
 
 ![Solución normal](../gif/stage132_normal.gif)
+
+![Ruta](../path/stage132_normal.webp)
 
 | Paso | Inicio | Duración |
 |---|---|---|
@@ -32,6 +36,8 @@
 
 ![Solución con objeto](../gif/stage132_item.gif)
 
+![Ruta](../path/stage132_item.webp)
+
 | Paso | Inicio | Duración |
 |---|---|---|
 | Lanzar | 2.87 s | |
@@ -39,5 +45,7 @@
 | Impulso 2 | 4.87 s | 0.42 s |
 
 Los tiempos cuentan desde que se abre el nivel (o mapa). Los GIF van a velocidad 1,5x.
+
+En la imagen de la ruta, la línea blanca de puntos es el vuelo y el naranja marca cada impulso.
 
 [← 131](stage-131.md) · [Todos los niveles](README.md) · [133 →](stage-133.md)

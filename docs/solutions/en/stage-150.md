@@ -10,6 +10,8 @@
 
 ![Star solution](../gif/stage150_star.gif)
 
+![Route](../path/stage150_star.webp)
+
 | Step | Start | Length |
 |---|---|---|
 | Map 1: Launch | 2.98 s | |
@@ -29,5 +31,7 @@ Same as the star solution.
 Not found yet.
 
 Times count from the moment the stage (or map) opens. GIFs play at 1.5x speed.
+
+In the route picture, the white dotted line is the flight and orange marks each boost. It shows the last map only.
 
 [← 149](stage-149.md) · [All stages](README.md)

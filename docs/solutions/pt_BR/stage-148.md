@@ -10,6 +10,8 @@
 
 ![Solução com estrela](../gif/stage148_star.gif)
 
+![Rota](../path/stage148_star.webp)
+
 | Passo | Início | Duração |
 |---|---|---|
 | Mapa 1: Lançar | 0.40 s | |
@@ -31,6 +33,8 @@ Igual à solução com estrela.
 
 ![Solução com item](../gif/stage148_item.gif)
 
+![Rota](../path/stage148_item.webp)
+
 | Passo | Início | Duração |
 |---|---|---|
 | Mapa 1: Lançar | 0.40 s | |
@@ -43,5 +47,7 @@ Igual à solução com estrela.
 | Mapa 3: Impulso | 3.57 s | 0.38 s |
 
 Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+
+Na imagem da rota, a linha branca pontilhada é o voo e o laranja marca cada impulso. Mostra apenas o último mapa.
 
 [← 147](stage-147.md) · [Todas as fases](README.md) · [149 →](stage-149.md)

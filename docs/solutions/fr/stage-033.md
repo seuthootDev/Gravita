@@ -10,6 +10,8 @@
 
 ![Solution avec étoile](../gif/stage033_star.gif)
 
+![Trajet](../path/stage033_star.webp)
+
 | Étape | Début | Durée |
 |---|---|---|
 | Départ | 2.00 s | |
@@ -18,6 +20,8 @@
 ## Solution normale
 
 ![Solution normale](../gif/stage033_normal.gif)
+
+![Trajet](../path/stage033_normal.webp)
 
 | Étape | Début | Durée |
 |---|---|---|
@@ -30,11 +34,15 @@
 
 ![Solution avec objet](../gif/stage033_item.gif)
 
+![Trajet](../path/stage033_item.webp)
+
 | Étape | Début | Durée |
 |---|---|---|
 | Départ | 2.00 s | |
 | Poussée | 2.00 s | 1.03 s |
 
 Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+Sur l'image du trajet, la ligne blanche en pointillés est le vol et l'orange indique chaque poussée.
 
 [← 32](stage-032.md) · [Tous les niveaux](README.md) · [34 →](stage-034.md)

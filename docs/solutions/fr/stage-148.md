@@ -10,6 +10,8 @@
 
 ![Solution avec étoile](../gif/stage148_star.gif)
 
+![Trajet](../path/stage148_star.webp)
+
 | Étape | Début | Durée |
 |---|---|---|
 | Carte 1: Départ | 0.40 s | |
@@ -31,6 +33,8 @@ Identique à la solution avec étoile.
 
 ![Solution avec objet](../gif/stage148_item.gif)
 
+![Trajet](../path/stage148_item.webp)
+
 | Étape | Début | Durée |
 |---|---|---|
 | Carte 1: Départ | 0.40 s | |
@@ -43,5 +47,7 @@ Identique à la solution avec étoile.
 | Carte 3: Poussée | 3.57 s | 0.38 s |
 
 Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+
+Sur l'image du trajet, la ligne blanche en pointillés est le vol et l'orange indique chaque poussée. Elle ne montre que la dernière carte.
 
 [← 147](stage-147.md) · [Tous les niveaux](README.md) · [149 →](stage-149.md)

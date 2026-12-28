@@ -10,6 +10,8 @@
 
 ![Rozwiązanie z gwiazdką](../gif/stage115_star.gif)
 
+![Trasa](../path/stage115_star.webp)
+
 | Krok | Początek | Długość |
 |---|---|---|
 | Start | 0.77 s | |
@@ -18,6 +20,8 @@
 ## Zwykłe rozwiązanie
 
 ![Zwykłe rozwiązanie](../gif/stage115_normal.gif)
+
+![Trasa](../path/stage115_normal.webp)
 
 | Krok | Początek | Długość |
 |---|---|---|
@@ -30,11 +34,15 @@
 
 ![Rozwiązanie z przedmiotem](../gif/stage115_item.gif)
 
+![Trasa](../path/stage115_item.webp)
+
 | Krok | Początek | Długość |
 |---|---|---|
 | Start | 1.67 s | |
 | Ciąg | 2.17 s | 0.57 s |
 
 Czas liczony jest od otwarcia poziomu (lub mapy). GIF-y mają prędkość 1,5x.
+
+Na obrazku trasy biała przerywana linia to lot, a pomarańczowy oznacza ciąg.
 
 [← 114](stage-114.md) · [Wszystkie poziomy](README.md) · [116 →](stage-116.md)

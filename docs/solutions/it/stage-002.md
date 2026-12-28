@@ -10,6 +10,8 @@
 
 ![Soluzione con stella](../gif/stage002_star.gif)
 
+![Rotta](../path/stage002_star.webp)
+
 | Passo | Inizio | Durata |
 |---|---|---|
 | Lancio | 0.00 s | |
@@ -25,11 +27,15 @@ Uguale alla soluzione con stella.
 
 ![Soluzione con oggetto](../gif/stage002_item.gif)
 
+![Rotta](../path/stage002_item.webp)
+
 | Passo | Inizio | Durata |
 |---|---|---|
 | Lancio | 0.00 s | |
 | Spinta | 0.00 s | 2.00 s |
 
 I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+
+Nell'immagine della rotta la linea bianca tratteggiata è il volo, l'arancione indica ogni spinta.
 
 [← 1](stage-001.md) · [Tutti i livelli](README.md) · [3 →](stage-003.md)

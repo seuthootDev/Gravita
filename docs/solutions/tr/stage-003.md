@@ -10,6 +10,8 @@
 
 ![Yıldızlı çözüm](../gif/stage003_star.gif)
 
+![Rota](../path/stage003_star.webp)
+
 | Adım | Başlangıç | Süre |
 |---|---|---|
 | Fırlat | 0.00 sn | |
@@ -18,6 +20,8 @@
 ## Normal çözüm
 
 ![Normal çözüm](../gif/stage003_normal.gif)
+
+![Rota](../path/stage003_normal.webp)
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
@@ -30,11 +34,15 @@
 
 ![Eşyalı çözüm](../gif/stage003_item.gif)
 
+![Rota](../path/stage003_item.webp)
+
 | Adım | Başlangıç | Süre |
 |---|---|---|
 | Fırlat | 0.00 sn | |
 | İtiş | 0.00 sn | 2.25 sn |
 
 Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+
+Rota resminde beyaz noktalı çizgi uçuşu, turuncu itişleri gösterir.
 
 [← 2](stage-002.md) · [Tüm bölümler](README.md) · [4 →](stage-004.md)

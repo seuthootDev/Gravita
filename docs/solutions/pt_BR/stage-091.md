@@ -10,6 +10,8 @@
 
 ![Solução com estrela](../gif/stage091_star.gif)
 
+![Rota](../path/stage091_star.webp)
+
 | Passo | Início | Duração |
 |---|---|---|
 | Lançar | 1.92 s | |
@@ -19,6 +21,8 @@
 ## Solução normal
 
 ![Solução normal](../gif/stage091_normal.gif)
+
+![Rota](../path/stage091_normal.webp)
 
 | Passo | Início | Duração |
 |---|---|---|
@@ -32,6 +36,8 @@
 
 ![Solução com item](../gif/stage091_item.gif)
 
+![Rota](../path/stage091_item.webp)
+
 | Passo | Início | Duração |
 |---|---|---|
 | Lançar | 0.50 s | |
@@ -39,5 +45,7 @@
 | Impulso 2 | 6.27 s | 0.62 s |
 
 Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+
+Na imagem da rota, a linha branca pontilhada é o voo e o laranja marca cada impulso.
 
 [← 90](stage-090.md) · [Todas as fases](README.md) · [92 →](stage-092.md)
