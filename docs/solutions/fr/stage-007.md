@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](../gif/stage007_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage007_star.gif)
 
 ![Trajet](../path/stage007_star.webp)
 
@@ -25,7 +25,7 @@ Identique à la solution avec étoile.
 
 **Objet:** Gravité affaiblie. L'anneau dans le GIF indique la cible.
 
-![Solution avec objet](../gif/stage007_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage007_item.gif)
 
 ![Trajet](../path/stage007_item.webp)
 

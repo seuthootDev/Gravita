@@ -1,12 +1,19 @@
+![Gravita](../../docs/readme/banner.webp)
+
 [English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md)
 
 # Gravita
 
 **Ein 2D-Physikrätsel: Durchquere das All fast ohne Treibstoff.**
 
-![Gravita](../../docs/readme/play.gif)
-
 Dein Schiff hat nur für wenige Sekunden Treibstoff. Starte im richtigen Moment, lass Planeten, Monde und Schwarze Löcher deine Bahn krümmen und nutze deine kurzen Schübe dort, wo sie zählen.
+
+<p align="center">
+<img src="../../docs/readme/play1.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play2.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play3.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play4.gif" width="49%" alt="Gravita">
+</p>
 
 ## Das steckt drin
 

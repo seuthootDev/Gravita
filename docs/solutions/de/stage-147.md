@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](../gif/stage147_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage147_star.gif)
 
 ![Flugbahn](../path/stage147_star.webp)
 
@@ -23,7 +23,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](../gif/stage147_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage147_normal.gif)
 
 ![Flugbahn](../path/stage147_normal.webp)
 
@@ -40,7 +40,7 @@
 
 **Item:** Schwächere Schwerkraft. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](../gif/stage147_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage147_item.gif)
 
 ![Flugbahn](../path/stage147_item.webp)
 

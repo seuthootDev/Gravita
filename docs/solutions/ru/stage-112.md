@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](../gif/stage112_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage112_star.gif)
 
 ![Маршрут](../path/stage112_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Обычное решение
 
-![Обычное решение](../gif/stage112_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage112_normal.gif)
 
 ![Маршрут](../path/stage112_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Предмет:** Без гравитации. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](../gif/stage112_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage112_item.gif)
 
 ![Маршрут](../path/stage112_item.webp)
 

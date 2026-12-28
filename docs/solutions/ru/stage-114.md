@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](../gif/stage114_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage114_star.gif)
 
 ![Маршрут](../path/stage114_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Обычное решение
 
-![Обычное решение](../gif/stage114_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage114_normal.gif)
 
 ![Маршрут](../path/stage114_normal.webp)
 

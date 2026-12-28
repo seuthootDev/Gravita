@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](../gif/stage135_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage135_star.gif)
 
 ![Rota](../path/stage135_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal çözüm
 
-![Normal çözüm](../gif/stage135_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage135_normal.gif)
 
 ![Rota](../path/stage135_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Eşya:** Yetenek kapalı. GIF'teki halka hedefi gösterir.
 
-![Eşyalı çözüm](../gif/stage135_item.gif)
+![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage135_item.gif)
 
 ![Rota](../path/stage135_item.webp)
 

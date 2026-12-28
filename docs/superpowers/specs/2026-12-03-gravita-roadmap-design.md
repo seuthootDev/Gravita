@@ -35,7 +35,7 @@
 - 개발은 루프 엔지니어링으로 한다. 이 문서는 새 `docs/PLAN.md` 태스크(T10~)의 원본이다.
 - 에셋은 사람이 고른다. 나머지 체크포인트는 스크린샷으로 자체 리뷰한다.
 - 에디터가 켜진 동안 headless `--import` 금지(루프 규칙 15).
-- Godot 실행 파일: `C:\Users\user\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 화면이 필요한 녹화는 `--write-movie <파일>.avi --fixed-fps 60`으로 한다(2026-12-03 확인).
+- Godot 실행 파일: `~\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`. 화면이 필요한 녹화는 `--write-movie <파일>.avi --fixed-fps 60`으로 한다(2026-12-03 확인).
 
 ## 4. 접근 방식 (사람이 A를 골랐다)
 - **A. 공통 시스템 먼저, 그다음 콘텐츠 — 채택.** 6~10을 처음부터 최종 규칙(출발 타이밍·별)으로 만들어 다시 고칠 일이 없다. 출발 버튼 뒤에 플레이 테스트를 해야 맵을 읽을 시간이 있다.

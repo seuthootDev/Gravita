@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](../gif/stage089_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage089_star.gif)
 
 ![Маршрут](../path/stage089_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Обычное решение
 
-![Обычное решение](../gif/stage089_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage089_normal.gif)
 
 ![Маршрут](../path/stage089_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Предмет:** Ослабление гравитации. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](../gif/stage089_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage089_item.gif)
 
 ![Маршрут](../path/stage089_item.webp)
 

@@ -1,12 +1,19 @@
+![Gravita](../../docs/readme/banner.webp)
+
 [English](../../README.md) · **한국어** · [日本語](README.ja.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md)
 
 # Gravita
 
 **거의 없는 연료로 우주를 건너는 2D 물리 퍼즐.**
 
-![Gravita](../../docs/readme/play.gif)
-
 우주선의 연료는 몇 초뿐입니다. 알맞은 순간에 출발해 행성과 위성, 블랙홀의 중력으로 길을 휘고, 짧은 추진은 가장 중요한 순간에 쓰세요.
+
+<p align="center">
+<img src="../../docs/readme/play1.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play2.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play3.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play4.gif" width="49%" alt="Gravita">
+</p>
 
 ## 들어 있는 것
 

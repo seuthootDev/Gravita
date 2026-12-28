@@ -3,7 +3,7 @@ run(path, cands, max_frames) → [(win, star, reason, frames)]. cands = [{L, thr
 탐색 예: plane.py(밀기 길이 × 다음 밀기 시작 지도), an.py(한 번 밀기 시작 × 길이 지도), sstar.py(별 위치 옮기며 길이 띠).
 """
 import json, subprocess, sys, os
-GODOT = "C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"
+GODOT = os.environ.get("GODOT") or os.path.expanduser("~/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def run(path, cands, mx=3000, tag="a", timeout=280):
     fn = os.path.join(ROOT, "_tmp", f"try_{tag}.json")

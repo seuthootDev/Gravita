@@ -8,7 +8,7 @@
 
 ## Rozwiązanie z gwiazdką
 
-![Rozwiązanie z gwiazdką](../gif/stage092_star.gif)
+![Rozwiązanie z gwiazdką](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage092_star.gif)
 
 ![Trasa](../path/stage092_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Zwykłe rozwiązanie
 
-![Zwykłe rozwiązanie](../gif/stage092_normal.gif)
+![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage092_normal.gif)
 
 ![Trasa](../path/stage092_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Przedmiot:** Słabsza grawitacja. Pierścień na GIF-ie oznacza cel.
 
-![Rozwiązanie z przedmiotem](../gif/stage092_item.gif)
+![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage092_item.gif)
 
 ![Trasa](../path/stage092_item.webp)
 

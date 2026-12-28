@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](../gif/stage028_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage028_star.gif)
 
 ![Маршрут](../path/stage028_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Обычное решение
 
-![Обычное решение](../gif/stage028_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage028_normal.gif)
 
 ![Маршрут](../path/stage028_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Предмет:** Обратная гравитация. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](../gif/stage028_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage028_item.gif)
 
 ![Маршрут](../path/stage028_item.webp)
 

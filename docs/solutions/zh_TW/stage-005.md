@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](../gif/stage005_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage005_star.gif)
 
 ![航線](../path/stage005_star.webp)
 
@@ -25,7 +25,7 @@
 
 **道具:** 引力減弱. 用在 GIF 中帶圓環的天體上。
 
-![道具解答](../gif/stage005_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage005_item.gif)
 
 ![航線](../path/stage005_item.webp)
 

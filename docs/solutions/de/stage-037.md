@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](../gif/stage037_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage037_star.gif)
 
 ![Flugbahn](../path/stage037_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](../gif/stage037_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage037_normal.gif)
 
 ![Flugbahn](../path/stage037_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Item:** Keine Schwerkraft. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](../gif/stage037_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage037_item.gif)
 
 ![Flugbahn](../path/stage037_item.webp)
 

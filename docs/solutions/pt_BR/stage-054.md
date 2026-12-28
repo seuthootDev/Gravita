@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](../gif/stage054_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage054_star.gif)
 
 ![Rota](../path/stage054_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Solução normal
 
-![Solução normal](../gif/stage054_normal.gif)
+![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage054_normal.gif)
 
 ![Rota](../path/stage054_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Item:** Gravidade invertida. O anel no GIF marca o alvo.
 
-![Solução com item](../gif/stage054_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage054_item.gif)
 
 ![Rota](../path/stage054_item.webp)
 

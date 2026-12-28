@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage072_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage072_star.gif)
 
 ![경로](../path/stage072_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## 일반 해답
 
-![일반 해답](../gif/stage072_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage072_normal.gif)
 
 ![경로](../path/stage072_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **아이템:** 중력 강화. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](../gif/stage072_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage072_item.gif)
 
 ![경로](../path/stage072_item.webp)
 

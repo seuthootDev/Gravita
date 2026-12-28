@@ -8,7 +8,7 @@
 
 ## Rozwiązanie z gwiazdką
 
-![Rozwiązanie z gwiazdką](../gif/stage066_star.gif)
+![Rozwiązanie z gwiazdką](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage066_star.gif)
 
 ![Trasa](../path/stage066_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Zwykłe rozwiązanie
 
-![Zwykłe rozwiązanie](../gif/stage066_normal.gif)
+![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage066_normal.gif)
 
 ![Trasa](../path/stage066_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Przedmiot:** Brak grawitacji. Pierścień na GIF-ie oznacza cel.
 
-![Rozwiązanie z przedmiotem](../gif/stage066_item.gif)
+![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage066_item.gif)
 
 ![Trasa](../path/stage066_item.webp)
 

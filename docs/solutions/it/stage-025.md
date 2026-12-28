@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](../gif/stage025_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage025_star.gif)
 
 ![Rotta](../path/stage025_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](../gif/stage025_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage025_normal.gif)
 
 ![Rotta](../path/stage025_normal.webp)
 

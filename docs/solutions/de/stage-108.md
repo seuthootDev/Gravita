@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](../gif/stage108_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_star.gif)
 
 ![Flugbahn](../path/stage108_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](../gif/stage108_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_normal.gif)
 
 ![Flugbahn](../path/stage108_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Item:** Schild.
 
-![Lösung mit Item](../gif/stage108_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_item.gif)
 
 ![Flugbahn](../path/stage108_item.webp)
 

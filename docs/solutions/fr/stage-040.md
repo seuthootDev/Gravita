@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](../gif/stage040_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage040_star.gif)
 
 ![Trajet](../path/stage040_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Solution normale
 
-![Solution normale](../gif/stage040_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage040_normal.gif)
 
 ![Trajet](../path/stage040_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Objet:** Gravité inversée. L'anneau dans le GIF indique la cible.
 
-![Solution avec objet](../gif/stage040_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage040_item.gif)
 
 ![Trajet](../path/stage040_item.webp)
 

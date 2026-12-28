@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](../gif/stage035_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_star.gif)
 
 ![Rota](../path/stage035_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal çözüm
 
-![Normal çözüm](../gif/stage035_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_normal.gif)
 
 ![Rota](../path/stage035_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Eşya:** Yakıt x1,5.
 
-![Eşyalı çözüm](../gif/stage035_item.gif)
+![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_item.gif)
 
 ![Rota](../path/stage035_item.webp)
 

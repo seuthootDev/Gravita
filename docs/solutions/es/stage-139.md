@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](../gif/stage139_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage139_star.gif)
 
 ![Ruta](../path/stage139_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Solución normal
 
-![Solución normal](../gif/stage139_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage139_normal.gif)
 
 ![Ruta](../path/stage139_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Objeto:** Habilidad anulada. El anillo del GIF marca el objetivo.
 
-![Solución con objeto](../gif/stage139_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage139_item.gif)
 
 ![Ruta](../path/stage139_item.webp)
 

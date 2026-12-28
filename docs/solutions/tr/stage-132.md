@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](../gif/stage132_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage132_star.gif)
 
 ![Rota](../path/stage132_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal çözüm
 
-![Normal çözüm](../gif/stage132_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage132_normal.gif)
 
 ![Rota](../path/stage132_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Eşya:** Zayıf yer çekimi. GIF'teki halka hedefi gösterir.
 
-![Eşyalı çözüm](../gif/stage132_item.gif)
+![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage132_item.gif)
 
 ![Rota](../path/stage132_item.webp)
 

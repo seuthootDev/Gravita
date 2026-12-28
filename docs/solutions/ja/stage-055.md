@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](../gif/stage055_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_star.gif)
 
 ![軌跡](../path/stage055_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 通常の解答
 
-![通常の解答](../gif/stage055_normal.gif)
+![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_normal.gif)
 
 ![軌跡](../path/stage055_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **アイテム:** 重力除去. GIFでリングが付いた天体に使います。
 
-![アイテム解答](../gif/stage055_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_item.gif)
 
 ![軌跡](../path/stage055_item.webp)
 

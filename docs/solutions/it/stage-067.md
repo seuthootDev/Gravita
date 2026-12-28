@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](../gif/stage067_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_star.gif)
 
 ![Rotta](../path/stage067_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](../gif/stage067_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_normal.gif)
 
 ![Rotta](../path/stage067_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Oggetto:** Carburante x1,5.
 
-![Soluzione con oggetto](../gif/stage067_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_item.gif)
 
 ![Rotta](../path/stage067_item.webp)
 

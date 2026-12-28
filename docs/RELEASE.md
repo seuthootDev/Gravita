@@ -41,9 +41,9 @@
 - **글꼴(제3자, SIL OFL 1.1):** Noto Sans·Noto Sans Mono(Copyright 2022 The Noto Project Authors, `assets/fonts/OFL.txt`) · Noto Sans KR·JP·SC·TC(Copyright 2014-2021 Adobe, Reserved Font Name 'Source', `assets/fonts/OFL-CJK.txt`). 서브셋 = 수정판이지만 이름에 'Source'를 안 써서 OFL 그대로 배포 가능. 크레딧 손글씨 = Nanum Pen Script·Caveat·Yomogi·Long Cang·LXGW WenKai TC(`assets/fonts/OFL-Hand.txt`), 'Nanum'이 예약 이름이라 서브셋 이름을 "Gravita Hand"로 바꿈. 표 = `assets/fonts/README.md`.
 
 ## 4. 출시 전 체크리스트
-- [ ] `GameState.dev_unlock_all = false` (개발 중 전 칸 해금 끄기, PROGRESS 사람 메모 2026-12-05)
-- [ ] 라이선스 파일: 루트 `LICENSE`(GPL-3.0 전문), `assets/LICENSE`(CC BY-NC-SA 4.0), README에 라이선스 표·이름/로고 권리 문구, 제3자 고지(Godot 등)
-- [ ] README·해답 문서(영어 기본 + 12개 언어): 글을 고치면 `python tools/solutions/build_docs.py`로 다시 만든다(결과 파일은 직접 고치지 않음). README의 라이선스 링크 두 개(`LICENSE`, `assets/LICENSE`)는 위 파일을 넣어야 열린다. 해답 GIF 올릴 곳을 정하면 `build_docs.py`의 `GIF_BASE`를 맞춘다. 원어민 검수 = 권장
+- [x] 전 칸 해금 끄기(2026-12-28): 기본 꺼짐. 프로젝트 폴더에 빈 파일 `dev_unlock`(git 제외)이 있고 에디터용 Godot일 때만 켜진다. 내보낸 빌드는 늘 잠김
+- [x] 라이선스 파일(2026-12-28, 제3자 고지 = 루트 `NOTICE.md`): 루트 `LICENSE`(GPL-3.0 전문), `assets/LICENSE`(CC BY-NC-SA 4.0), README에 라이선스 표·이름/로고 권리 문구, 제3자 고지(Godot 등)
+- [ ] README·해답 문서(영어 기본 + 12개 언어): 글을 고치면 `python tools/solutions/build_docs.py`로 다시 만든다(결과 파일은 직접 고치지 않음). 해답 GIF = Cloudinary(사람 결정 2026-12-28): `python tools/solutions/upload_gifs.py`로 올리고 `build_docs.py`의 `GIF_BASE`에 적힌 주소에서 보인다(키 = 환경 변수 `CLOUDINARY_URL`, 저장소에 넣지 않는다). 경로 사진은 저장소 `docs/solutions/path/`. 원어민 검수 = 권장
 - [ ] 스팀 가격 정책 다시 확인 (Steamworks 문서: 최저가·할인 규칙·지역 가격 — 정책이 자주 바뀜)
 - [ ] 스팀 등록비 $100, 세금 정보(W-8BEN 등) 제출
 - [ ] 지역 가격: 스팀 추천 지역 가격 적용 여부 결정
@@ -58,7 +58,7 @@
 - **빌드·업로드 (2026-12-14 INBOX, 프리셋 = `export_presets.cfg` "Windows Desktop", 설명 = `docs/tasks/INBOX-export.md`)** — 🧑 = 사람 할 일
   - [ ] 🧑 내보내기 템플릿 설치: 에디터 메뉴 Editor → Manage Export Templates → **4.7.2.stable**(에디터 버전과 정확히 같게, 지금 미설치)
   - [ ] 버전 올리기: 프리셋 `application/file_version`·`product_version` 0.9.0.0 → 1.0.0.0
-  - [ ] `GameState.dev_unlock_all = false`인 커밋에서 빌드(위 첫 줄과 같은 커밋)
+  - [x] 전 칸 해금은 내보낸 빌드에서 늘 꺼짐(위 첫 줄)
   - [ ] Windows 빌드: Project → Export → Windows Desktop → `build/windows/Gravita.exe` + `Gravita.pck`(Export With Debug 끔). macOS = 선택 안 함(공증 비용). **Linux = 추천(스팀덱 네이티브)**: 같은 필터로 "Linux" 프리셋 하나 더 — 안 하면 스팀덱은 Proton으로 Windows 빌드 실행
   - [ ] 출시 빌드에 개발 도구 없음(2026-12-14 INBOX): 에디터 Project Settings → Plugins에 **Release Strip 켜짐** 확인 후 내보내기 → pck에 `addons/godot_ai`·`addons/loop_sync`·`addons/release_strip` 파일 0개 · 실행 시 autoload 누락 오류 0 (확인 방법 = `docs/tasks/INBOX-release-strip.md`, `bash loop/checks.sh` C18)
   - [ ] 내보낸 exe 스모크: 메뉴 → 스테이지 하나 클리어 → 다시 켜서 저장 남음 → 언어 바꿔 한중일 글자 → 소리. 150 마감 QA는 exe로 처음부터 엔딩 크레딧까지

@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage142_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage142_star.gif)
 
 ![경로](../path/stage142_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## 일반 해답
 
-![일반 해답](../gif/stage142_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage142_normal.gif)
 
 ![경로](../path/stage142_normal.webp)
 

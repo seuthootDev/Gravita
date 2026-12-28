@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](../gif/stage049_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage049_star.gif)
 
 ![Маршрут](../path/stage049_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Обычное решение
 
-![Обычное решение](../gif/stage049_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage049_normal.gif)
 
 ![Маршрут](../path/stage049_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Предмет:** Усиление гравитации. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](../gif/stage049_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage049_item.gif)
 
 ![Маршрут](../path/stage049_item.webp)
 

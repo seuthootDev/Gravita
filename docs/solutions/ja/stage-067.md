@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](../gif/stage067_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_star.gif)
 
 ![軌跡](../path/stage067_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 通常の解答
 
-![通常の解答](../gif/stage067_normal.gif)
+![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_normal.gif)
 
 ![軌跡](../path/stage067_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **アイテム:** 燃料1.5倍.
 
-![アイテム解答](../gif/stage067_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_item.gif)
 
 ![軌跡](../path/stage067_item.webp)
 

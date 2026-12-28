@@ -8,7 +8,7 @@
 
 ## Rozwiązanie z gwiazdką
 
-![Rozwiązanie z gwiazdką](../gif/stage087_star.gif)
+![Rozwiązanie z gwiazdką](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_star.gif)
 
 ![Trasa](../path/stage087_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Zwykłe rozwiązanie
 
-![Zwykłe rozwiązanie](../gif/stage087_normal.gif)
+![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_normal.gif)
 
 ![Trasa](../path/stage087_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Przedmiot:** Tarcza.
 
-![Rozwiązanie z przedmiotem](../gif/stage087_item.gif)
+![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_item.gif)
 
 ![Trasa](../path/stage087_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](../gif/stage108_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_star.gif)
 
 ![Rota](../path/stage108_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Normal çözüm
 
-![Normal çözüm](../gif/stage108_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_normal.gif)
 
 ![Rota](../path/stage108_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Eşya:** Kalkan.
 
-![Eşyalı çözüm](../gif/stage108_item.gif)
+![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_item.gif)
 
 ![Rota](../path/stage108_item.webp)
 

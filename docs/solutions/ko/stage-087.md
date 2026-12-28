@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage087_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_star.gif)
 
 ![경로](../path/stage087_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## 일반 해답
 
-![일반 해답](../gif/stage087_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_normal.gif)
 
 ![경로](../path/stage087_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **아이템:** 보호막.
 
-![아이템 해답](../gif/stage087_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_item.gif)
 
 ![경로](../path/stage087_item.webp)
 

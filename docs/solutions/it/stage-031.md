@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](../gif/stage031_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_star.gif)
 
 ![Rotta](../path/stage031_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](../gif/stage031_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_normal.gif)
 
 ![Rotta](../path/stage031_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Oggetto:** Scudo.
 
-![Soluzione con oggetto](../gif/stage031_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_item.gif)
 
 ![Rotta](../path/stage031_item.webp)
 

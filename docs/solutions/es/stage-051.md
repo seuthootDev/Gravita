@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](../gif/stage051_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage051_star.gif)
 
 ![Ruta](../path/stage051_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Solución normal
 
-![Solución normal](../gif/stage051_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage051_normal.gif)
 
 ![Ruta](../path/stage051_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Objeto:** Escudo.
 
-![Solución con objeto](../gif/stage051_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage051_item.gif)
 
 ![Ruta](../path/stage051_item.webp)
 

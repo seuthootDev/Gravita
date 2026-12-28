@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](../gif/stage067_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_star.gif)
 
 ![Маршрут](../path/stage067_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Обычное решение
 
-![Обычное решение](../gif/stage067_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_normal.gif)
 
 ![Маршрут](../path/stage067_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Предмет:** Топливо x1,5.
 
-![Решение с предметом](../gif/stage067_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_item.gif)
 
 ![Маршрут](../path/stage067_item.webp)
 

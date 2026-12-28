@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](../gif/stage081_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage081_star.gif)
 
 ![Ruta](../path/stage081_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Solución normal
 
-![Solución normal](../gif/stage081_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage081_normal.gif)
 
 ![Ruta](../path/stage081_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Objeto:** Gravedad débil. El anillo del GIF marca el objetivo.
 
-![Solución con objeto](../gif/stage081_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage081_item.gif)
 
 ![Ruta](../path/stage081_item.webp)
 

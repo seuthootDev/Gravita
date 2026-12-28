@@ -1,12 +1,19 @@
+![Gravita](../../docs/readme/banner.webp)
+
 [English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md)
 
 # Gravita
 
 **Un puzle de física 2D sobre cruzar el espacio casi sin combustible.**
 
-![Gravita](../../docs/readme/play.gif)
-
 Tu nave solo lleva unos segundos de combustible. Lánzate en el momento justo, deja que planetas, lunas y agujeros negros curven tu ruta y gasta tus breves impulsos donde más importan.
+
+<p align="center">
+<img src="../../docs/readme/play1.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play2.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play3.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play4.gif" width="49%" alt="Gravita">
+</p>
 
 ## Qué incluye
 

@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](../gif/stage094_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage094_star.gif)
 
 ![Route](../path/stage094_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Normal solution
 
-![Normal solution](../gif/stage094_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage094_normal.gif)
 
 ![Route](../path/stage094_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Item:** Reversed Gravity. The ring in the GIF marks the target.
 
-![Item solution](../gif/stage094_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage094_item.gif)
 
 ![Route](../path/stage094_item.webp)
 

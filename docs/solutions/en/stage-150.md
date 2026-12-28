@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](../gif/stage150_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage150_star.gif)
 
 ![Route](../path/stage150_star.webp)
 

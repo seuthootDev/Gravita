@@ -20,3 +20,6 @@ tools/fonts/src/*.ttf
 build/
 loop/QUIET_WINDOW
 loop/LOOP_ACTIVE
+
+# 이 컴퓨터에서만 전 스테이지 열기(GameState.dev_unlock_all)
+/dev_unlock

@@ -1,12 +1,19 @@
+![Gravita](../../docs/readme/banner.webp)
+
 [English](../../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt_BR.md) · **Русский** · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md)
 
 # Gravita
 
 **2D-головоломка с физикой: пересеките космос почти без топлива.**
 
-![Gravita](../../docs/readme/play.gif)
-
 Топлива у корабля всего на несколько секунд. Стартуйте в нужный момент, позвольте планетам, лунам и чёрным дырам изгибать путь и тратьте короткую тягу там, где она важнее всего.
+
+<p align="center">
+<img src="../../docs/readme/play1.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play2.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play3.gif" width="49%" alt="Gravita">
+<img src="../../docs/readme/play4.gif" width="49%" alt="Gravita">
+</p>
 
 ## Что внутри
 

@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](../gif/stage090_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_star.gif)
 
 ![Rotta](../path/stage090_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](../gif/stage090_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_normal.gif)
 
 ![Rotta](../path/stage090_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Oggetto:** Abilità annullata. L'anello nella GIF indica il bersaglio.
 
-![Soluzione con oggetto](../gif/stage090_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_item.gif)
 
 ![Rotta](../path/stage090_item.webp)
 

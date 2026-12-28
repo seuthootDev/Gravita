@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](../gif/stage148_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage148_star.gif)
 
 ![Rota](../path/stage148_star.webp)
 
@@ -31,7 +31,7 @@ Igual à solução com estrela.
 
 **Item:** Habilidade anulada. O anel no GIF marca o alvo.
 
-![Solução com item](../gif/stage148_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage148_item.gif)
 
 ![Rota](../path/stage148_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](../gif/stage142_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage142_star.gif)
 
 ![航線](../path/stage142_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## 普通解答
 
-![普通解答](../gif/stage142_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage142_normal.gif)
 
 ![航線](../path/stage142_normal.webp)
 

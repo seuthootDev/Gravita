@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](../gif/stage144_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage144_star.gif)
 
 ![軌跡](../path/stage144_star.webp)
 

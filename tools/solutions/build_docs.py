@@ -9,8 +9,8 @@ from texts import EN_NAMES, LANG_NAMES, LANGS, item, t
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = "docs/solutions"
-# GIF 자리(문서 폴더 docs/solutions/<언어>/ 기준). 다른 곳에 올리면 이 줄만 주소로 바꾼다.
-GIF_BASE = "../gif/"
+# GIF 자리 = Cloudinary(upload_gifs.py가 올린다). 다른 곳으로 옮기면 이 줄만 바꾼다.
+GIF_BASE = "https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/"
 PATH_BASE = "../path/"  # 결과 화면 경로 사진
 LAST = 150
 
@@ -123,7 +123,9 @@ def readme(lang):
     root = "" if top else "../../"
     link = lambda l: root + "README.md" if l == "en" else ("docs/readme/" if top else "") + "README.%s.md" % l
     T = lambda k: t(k, lang)
-    o = [bar(lang, link), "", "# Gravita", "", "**%s**" % T("tagline"), "", "![Gravita](%sdocs/readme/play.gif)" % root, "", T("about"), "",
+    pic = lambda i: '<img src="%sdocs/readme/play%d.gif" width="49%%" alt="Gravita">' % (root, i)
+    o = ["![Gravita](%sdocs/readme/banner.webp)" % root, "", bar(lang, link), "", "# Gravita", "", "**%s**" % T("tagline"), "", T("about"), "",
+         '<p align="center">', pic(1), pic(2), pic(3), pic(4), "</p>", "",
          "## " + T("features_h"), ""] + ["- " + T("f%d" % i) for i in range(1, 6)]
     o += ["", "## " + T("controls_h"), "", "| | |", "|---|---|", "| %s | `Enter` |" % T("launch"), "| %s | %s |" % (T("boost"), T("k_boost")),
           "| %s | `R` |" % T("restart"), "| %s | `Esc` |" % T("menu")]

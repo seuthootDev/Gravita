@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](../gif/stage035_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_star.gif)
 
 ![Ruta](../path/stage035_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Solución normal
 
-![Solución normal](../gif/stage035_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_normal.gif)
 
 ![Ruta](../path/stage035_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Objeto:** Combustible x1,5.
 
-![Solución con objeto](../gif/stage035_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_item.gif)
 
 ![Ruta](../path/stage035_item.webp)
 

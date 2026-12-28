@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](../gif/stage067_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_star.gif)
 
 ![Route](../path/stage067_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal solution
 
-![Normal solution](../gif/stage067_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_normal.gif)
 
 ![Route](../path/stage067_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Fuel x1.5.
 
-![Item solution](../gif/stage067_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_item.gif)
 
 ![Route](../path/stage067_item.webp)
 

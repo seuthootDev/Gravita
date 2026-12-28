@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](../gif/stage084_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage084_star.gif)
 
 ![Rotta](../path/stage084_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](../gif/stage084_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage084_normal.gif)
 
 ![Rotta](../path/stage084_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Oggetto:** Gravità forte. L'anello nella GIF indica il bersaglio.
 
-![Soluzione con oggetto](../gif/stage084_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage084_item.gif)
 
 ![Rotta](../path/stage084_item.webp)
 

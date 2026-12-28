@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](../gif/stage076_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage076_star.gif)
 
 ![Маршрут](../path/stage076_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Обычное решение
 
-![Обычное решение](../gif/stage076_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage076_normal.gif)
 
 ![Маршрут](../path/stage076_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Предмет:** Щит.
 
-![Решение с предметом](../gif/stage076_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage076_item.gif)
 
 ![Маршрут](../path/stage076_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](../gif/stage084_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage084_star.gif)
 
 ![航线](../path/stage084_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## 普通解答
 
-![普通解答](../gif/stage084_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage084_normal.gif)
 
 ![航线](../path/stage084_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **道具:** 引力增强. 用在 GIF 中带圆环的天体上。
 
-![道具解答](../gif/stage084_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage084_item.gif)
 
 ![航线](../path/stage084_item.webp)
 

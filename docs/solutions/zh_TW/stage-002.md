@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](../gif/stage002_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage002_star.gif)
 
 ![航線](../path/stage002_star.webp)
 
@@ -25,7 +25,7 @@
 
 **道具:** 引力增強. 用在 GIF 中帶圓環的天體上。
 
-![道具解答](../gif/stage002_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage002_item.gif)
 
 ![航線](../path/stage002_item.webp)
 

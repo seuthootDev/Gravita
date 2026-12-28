@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage148_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage148_star.gif)
 
 ![경로](../path/stage148_star.webp)
 
@@ -31,7 +31,7 @@
 
 **아이템:** 능력 무효. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](../gif/stage148_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage148_item.gif)
 
 ![경로](../path/stage148_item.webp)
 

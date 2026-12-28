@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](../gif/stage004_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage004_star.gif)
 
 ![Rota](../path/stage004_star.webp)
 
@@ -25,7 +25,7 @@ Igual à solução com estrela.
 
 **Item:** Gravidade fraca. O anel no GIF marca o alvo.
 
-![Solução com item](../gif/stage004_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage004_item.gif)
 
 ![Rota](../path/stage004_item.webp)
 

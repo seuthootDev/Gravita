@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](../gif/stage066_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage066_star.gif)
 
 ![Rotta](../path/stage066_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](../gif/stage066_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage066_normal.gif)
 
 ![Rotta](../path/stage066_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Oggetto:** Senza gravità. L'anello nella GIF indica il bersaglio.
 
-![Soluzione con oggetto](../gif/stage066_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage066_item.gif)
 
 ![Rotta](../path/stage066_item.webp)
 

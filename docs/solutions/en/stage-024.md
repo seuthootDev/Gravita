@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](../gif/stage024_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage024_star.gif)
 
 ![Route](../path/stage024_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Normal solution
 
-![Normal solution](../gif/stage024_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage024_normal.gif)
 
 ![Route](../path/stage024_normal.webp)
 

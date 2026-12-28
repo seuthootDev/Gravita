@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage067_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_star.gif)
 
 ![경로](../path/stage067_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 일반 해답
 
-![일반 해답](../gif/stage067_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_normal.gif)
 
 ![경로](../path/stage067_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **아이템:** 연료 1.5배.
 
-![아이템 해답](../gif/stage067_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_item.gif)
 
 ![경로](../path/stage067_item.webp)
 

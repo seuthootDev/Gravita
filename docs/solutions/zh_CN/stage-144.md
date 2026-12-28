@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](../gif/stage144_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage144_star.gif)
 
 ![航线](../path/stage144_star.webp)
 

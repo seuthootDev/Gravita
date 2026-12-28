@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](../gif/stage028_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage028_star.gif)
 
 ![Flugbahn](../path/stage028_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](../gif/stage028_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage028_normal.gif)
 
 ![Flugbahn](../path/stage028_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Umgekehrte Schwerkraft. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](../gif/stage028_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage028_item.gif)
 
 ![Flugbahn](../path/stage028_item.webp)
 

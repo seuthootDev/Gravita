@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](../gif/stage035_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_star.gif)
 
 ![Flugbahn](../path/stage035_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](../gif/stage035_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_normal.gif)
 
 ![Flugbahn](../path/stage035_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Treibstoff x1,5.
 
-![Lösung mit Item](../gif/stage035_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_item.gif)
 
 ![Flugbahn](../path/stage035_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](../gif/stage037_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage037_star.gif)
 
 ![Ruta](../path/stage037_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Solución normal
 
-![Solución normal](../gif/stage037_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage037_normal.gif)
 
 ![Ruta](../path/stage037_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Objeto:** Sin gravedad. El anillo del GIF marca el objetivo.
 
-![Solución con objeto](../gif/stage037_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage037_item.gif)
 
 ![Ruta](../path/stage037_item.webp)
 

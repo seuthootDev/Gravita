@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](../gif/stage129_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage129_star.gif)
 
 ![軌跡](../path/stage129_star.webp)
 
@@ -23,7 +23,7 @@
 
 ## 通常の解答
 
-![通常の解答](../gif/stage129_normal.gif)
+![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage129_normal.gif)
 
 ![軌跡](../path/stage129_normal.webp)
 

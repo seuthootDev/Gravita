@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage134_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage134_star.gif)
 
 ![경로](../path/stage134_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## 일반 해답
 
-![일반 해답](../gif/stage134_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage134_normal.gif)
 
 ![경로](../path/stage134_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **아이템:** 중력 약화. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](../gif/stage134_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage134_item.gif)
 
 ![경로](../path/stage134_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage110_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage110_star.gif)
 
 ![경로](../path/stage110_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## 일반 해답
 
-![일반 해답](../gif/stage110_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage110_normal.gif)
 
 ![경로](../path/stage110_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **아이템:** 능력 무효. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](../gif/stage110_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage110_item.gif)
 
 ![경로](../path/stage110_item.webp)
 

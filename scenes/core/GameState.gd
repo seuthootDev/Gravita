@@ -314,8 +314,9 @@ const UNIT_REWARDS := {
 const INVENTORY_SECTION := "inventory"
 
 ## 개발 중 전 칸 해금(2026-12-05 사람 지시). true면 선택 화면에서 클리어와 무관하게 모든 칸을 고를 수 있다.
-## 클리어 기록·별·단원 보상은 그대로 저장된다. 출시 전에 false로 돌린다(PROGRESS BACKLOG). FlowRunner는 해금 검사를 위해 끈다.
-var dev_unlock_all := true
+## 클리어 기록·별·단원 보상은 그대로 저장된다. FlowRunner는 해금 검사를 위해 끈다.
+## 2026-12-28: 기본은 꺼짐. 프로젝트 폴더에 빈 파일 `dev_unlock`(git 제외)이 있고 에디터용 Godot으로 돌릴 때만 켜진다 — 받은 사람과 내보낸 빌드는 늘 잠김.
+var dev_unlock_all := OS.has_feature("editor") and FileAccess.file_exists("res://dev_unlock")
 ## ReplayRunner가 켠다. 켜져 있으면 저장하지 않고 키 입력을 무시한다.
 var replay_mode := false
 var current_stage_id := ""

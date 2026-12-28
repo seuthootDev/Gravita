@@ -1,10 +1,11 @@
 """Concise clear jingles in C major (stage music Seaside = C major), soft timbres, short tails."""
-import sys, os, html, importlib.util, shutil
+import sys, os, html, importlib.util, pathlib, shutil
 import numpy as np
 OUT = sys.argv[1]
 spec = importlib.util.spec_from_file_location("m", os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_sfx.py"))
 sys.argv = [sys.argv[0], OUT]; m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 SR = m.SR
+MUSIC = pathlib.Path(__file__).resolve().parents[2].joinpath("assets/audio/music/stage_seaside_endless_waves.ogg").as_uri()
 N = lambda name: 440.0 * 2 ** ((dict(C=-9, D=-7, E=-5, F=-4, G=-2, A=0, B=2)[name[0]] + 12 * (int(name[1]) - 4)) / 12)
 
 def pluck(f, d=0.5, tau=0.18, bright=0.35):
@@ -60,5 +61,5 @@ rows += "".join(f'<tr><td><b>{html.escape(t)}</b><br><span>{html.escape(d)}</spa
 open(os.path.join(OUT, "clear_v2.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>클리어 소리 시안 2</title>
 <style>body{{background:#0b0b16;color:#dfe2f5;font-family:system-ui,'Malgun Gothic',sans-serif;max-width:860px;margin:40px auto;padding:0 20px}}td{{padding:14px 10px;border-bottom:1px solid #22243a}}span{{color:#9aa0c0;font-size:14px}}code{{color:#8f97ff;font-size:12px}}audio{{width:300px}}</style></head><body>
 <h1 style="font-weight:300">클리어 소리 — 간결한 시안</h1><p style="color:#9aa0c0">스테이지 배경음악(Seaside)이 다장조라 합성 시안은 모두 다장조 음으로 맞췄습니다. 배경음악을 틀어 놓고 함께 들어 보세요.</p>
-<p><audio controls loop src="file:///C:/Users/user/Desktop/PersonalProject/gravita/assets/audio/music/stage_seaside_endless_waves.ogg"></audio> ← 배경음악(반복)</p><table>{rows}</table></body></html>""")
+<p><audio controls loop src="{MUSIC}"></audio> ← 배경음악(반복)</p><table>{rows}</table></body></html>""")
 print("ok")

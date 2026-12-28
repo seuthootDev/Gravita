@@ -13,7 +13,7 @@ import json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-GODOT = "C:/Users/user/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"
+GODOT = os.environ.get("GODOT") or os.path.expanduser("~/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe")
 RES = os.path.join(ROOT, "tools", "robust", "results.jsonl")
 DOC = os.path.join(ROOT, "docs", "stages", "robustness.md")
 FULL = os.path.join(ROOT, "docs", "robustness-table.md")

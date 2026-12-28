@@ -16,4 +16,4 @@ def plot(lay, wins, out):
     ax.legend(); fig.savefig(out,dpi=60)
 if __name__=='__main__':
     lay=dict(ship=(140,120),v0=(200,0),fuel=0.5,vmax=1200,bh=[(680,270)],planets=[dict(p=(400,480),cls=1)],G=(140,440))
-    plot(lay,[(0,0),(0,30),(60,90),(95,125),(122,152),(150,180)],'C:/Users/user/AppData/Local/Temp/p8.png')
+    plot(lay,[(0,0),(0,30),(60,90),(95,125),(122,152),(150,180)],__import__('tempfile').gettempdir()+'/p8.png')

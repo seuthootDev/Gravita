@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](../gif/stage055_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_star.gif)
 
 ![경로](../path/stage055_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 일반 해답
 
-![일반 해답](../gif/stage055_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_normal.gif)
 
 ![경로](../path/stage055_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **아이템:** 중력 제거. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](../gif/stage055_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_item.gif)
 
 ![경로](../path/stage055_item.webp)
 

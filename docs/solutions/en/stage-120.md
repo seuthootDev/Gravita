@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](../gif/stage120_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage120_star.gif)
 
 ![Route](../path/stage120_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal solution
 
-![Normal solution](../gif/stage120_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage120_normal.gif)
 
 ![Route](../path/stage120_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Ability Off. The ring in the GIF marks the target.
 
-![Item solution](../gif/stage120_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage120_item.gif)
 
 ![Route](../path/stage120_item.webp)
 

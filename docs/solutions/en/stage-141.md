@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](../gif/stage141_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage141_star.gif)
 
 ![Route](../path/stage141_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal solution
 
-![Normal solution](../gif/stage141_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage141_normal.gif)
 
 ![Route](../path/stage141_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Weaker Gravity. The ring in the GIF marks the target.
 
-![Item solution](../gif/stage141_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage141_item.gif)
 
 ![Route](../path/stage141_item.webp)
 

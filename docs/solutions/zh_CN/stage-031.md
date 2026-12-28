@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](../gif/stage031_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_star.gif)
 
 ![航线](../path/stage031_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## 普通解答
 
-![普通解答](../gif/stage031_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_normal.gif)
 
 ![航线](../path/stage031_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **道具:** 护盾.
 
-![道具解答](../gif/stage031_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_item.gif)
 
 ![航线](../path/stage031_item.webp)
 
