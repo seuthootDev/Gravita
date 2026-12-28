@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage055_star.gif)
 
 ![Flugbahn](../path/stage055_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage055_normal.gif)
 
 ![Flugbahn](../path/stage055_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Keine Schwerkraft. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage055_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage055_item.gif)
 
 ![Flugbahn](../path/stage055_item.webp)
 
@@ -43,7 +43,7 @@
 | Start | 3.33 s | |
 | Schub | 3.33 s | 0.75 s |
 
-Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte). GIFs laufen mit 1,5-facher Geschwindigkeit.
+Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 
 Im Bild der Flugbahn ist die weiße Strichlinie der Flug, Orange markiert jeden Schub.
 

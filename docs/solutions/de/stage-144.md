@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage144_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage144_star.gif)
 
 ![Flugbahn](../path/stage144_star.webp)
 
@@ -28,7 +28,7 @@ Gleich wie die Lösung mit Stern.
 
 Noch nicht vorhanden.
 
-Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte). GIFs laufen mit 1,5-facher Geschwindigkeit.
+Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 
 Im Bild der Flugbahn ist die weiße Strichlinie der Flug, Orange markiert jeden Schub. Es zeigt nur die letzte Karte.
 

@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage085_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage085_star.gif)
 
 ![Rota](../path/stage085_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Solução normal
 
-![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage085_normal.gif)
+![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage085_normal.gif)
 
 ![Rota](../path/stage085_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Item:** Gravidade fraca. O anel no GIF marca o alvo.
 
-![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage085_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage085_item.gif)
 
 ![Rota](../path/stage085_item.webp)
 
@@ -49,7 +49,7 @@
 | Mapa 2: Lançar | 0.50 s | |
 | Mapa 2: Impulso | 0.50 s | 0.70 s |
 
-Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+Os tempos contam a partir da abertura da fase (ou do mapa).
 
 Na imagem da rota, a linha branca pontilhada é o voo e o laranja marca cada impulso. Mostra apenas o último mapa.
 

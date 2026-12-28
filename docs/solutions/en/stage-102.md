@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage102_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage102_star.gif)
 
 ![Route](../path/stage102_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Normal solution
 
-![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage102_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage102_normal.gif)
 
 ![Route](../path/stage102_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Item:** No Gravity. The ring in the GIF marks the target.
 
-![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage102_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage102_item.gif)
 
 ![Route](../path/stage102_item.webp)
 
@@ -41,7 +41,7 @@
 | Launch | 0.00 s | |
 | Boost | 1.53 s | 0.37 s |
 
-Times count from the moment the stage (or map) opens. GIFs play at 1.5x speed.
+Times count from the moment the stage (or map) opens.
 
 In the route picture, the white dotted line is the flight and orange marks each boost.
 

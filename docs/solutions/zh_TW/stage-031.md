@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage031_star.gif)
 
 ![航線](../path/stage031_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage031_normal.gif)
 
 ![航線](../path/stage031_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **道具:** 護盾.
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage031_item.gif)
 
 ![航線](../path/stage031_item.webp)
 
@@ -41,7 +41,7 @@
 | 出發 | 0.00 秒 | |
 | 推進 | 0.00 秒 | 1.67 秒 |
 
-時間從關卡（或地圖）開啟時算起。GIF 為 1.5 倍速。
+時間從關卡（或地圖）開啟時算起。
 
 航線圖中，白色虛線是飛行路徑，橙色是推進路段。
 

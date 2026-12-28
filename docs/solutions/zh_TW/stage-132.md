@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage132_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage132_star.gif)
 
 ![航線](../path/stage132_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage132_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage132_normal.gif)
 
 ![航線](../path/stage132_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **道具:** 引力減弱. 用在 GIF 中帶圓環的天體上。
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage132_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage132_item.gif)
 
 ![航線](../path/stage132_item.webp)
 
@@ -44,7 +44,7 @@
 | 推進 1 | 3.83 秒 | 0.27 秒 |
 | 推進 2 | 4.87 秒 | 0.42 秒 |
 
-時間從關卡（或地圖）開啟時算起。GIF 為 1.5 倍速。
+時間從關卡（或地圖）開啟時算起。
 
 航線圖中，白色虛線是飛行路徑，橙色是推進路段。
 

@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage025_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage025_star.gif)
 
 ![航線](../path/stage025_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage025_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage025_normal.gif)
 
 ![航線](../path/stage025_normal.webp)
 
@@ -32,7 +32,7 @@
 
 尚無。
 
-時間從關卡（或地圖）開啟時算起。GIF 為 1.5 倍速。
+時間從關卡（或地圖）開啟時算起。
 
 航線圖中，白色虛線是飛行路徑，橙色是推進路段。
 

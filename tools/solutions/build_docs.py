@@ -10,7 +10,7 @@ from texts import LANG_NAMES, LANGS, item, t
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = "docs/solutions"
 # GIF 자리 = Cloudinary(upload_gifs.py가 올린다). 다른 곳으로 옮기면 이 줄만 바꾼다.
-GIF_BASE = "https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/"
+GIF_BASE = "https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/"  # v3 = 1배속, 게임 화면 전체(1152x648). GIF를 바꿔 올리면 숫자를 올린다(옛 그림이 캐시에 남지 않게)
 PATH_BASE = "../path/"  # 결과 화면 경로 사진
 LAST = 150
 
@@ -118,6 +118,9 @@ def index_page(data, nm, lang):
     write("%s/%s/README.md" % (OUT, lang), "\n".join(o))
 
 
+RELEASE = "https://github.com/seuthootDev/Gravita/releases/latest"
+
+
 def readme(lang):
     top = lang == "en"
     root = "" if top else "../../"
@@ -127,8 +130,9 @@ def readme(lang):
     o = ["![Gravita](%sdocs/readme/banner.webp)" % root, "", bar(lang, link), "", "# Gravita", "", "**%s**" % T("tagline"), "", T("about"), "",
          '<p align="center">', pic(1), pic(2), pic(3), pic(4), "</p>", "",
          "## " + T("features_h"), ""] + ["- " + T("f%d" % i) for i in range(1, 6)]
+    o += ["", "## " + T("dl_h"), "", "1. " + T("dl1") % RELEASE, "2. " + T("dl2"), "", T("dl3")]
     o += ["", "## " + T("controls_h"), "", "| | |", "|---|---|", "| %s | `Enter` |" % T("launch"), "| %s | %s |" % (T("boost"), T("k_boost")),
-          "| %s | `R` |" % T("restart"), "| %s | `Esc` |" % T("menu")]
+          "| %s | `R` |" % T("restart"), "| %s | `Esc` |" % T("menu"), "", T("set_note")]
     o += ["", "## " + T("run_h"), ""] + ["%d. %s" % (i, T("run%d" % i)) for i in (1, 2, 3)]
     o += ["", "## " + T("stuck_h"), "", T("stuck") % ("%sdocs/solutions/%s/README.md" % (root, lang))]
     o += ["", "## " + T("license_h"), "", "| | |", "|---|---|", "| %s | [GPL-3.0](%sLICENSE) |" % (T("l_code"), root),

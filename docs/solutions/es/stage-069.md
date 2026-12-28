@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage069_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage069_star.gif)
 
 ![Ruta](../path/stage069_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Solución normal
 
-![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage069_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage069_normal.gif)
 
 ![Ruta](../path/stage069_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Objeto:** Gravedad débil. El anillo del GIF marca el objetivo.
 
-![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage069_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage069_item.gif)
 
 ![Ruta](../path/stage069_item.webp)
 
@@ -43,7 +43,7 @@
 | Lanzar | 3.58 s | |
 | Impulso | 3.97 s | 0.70 s |
 
-Los tiempos cuentan desde que se abre el nivel (o mapa). Los GIF van a velocidad 1,5x.
+Los tiempos cuentan desde que se abre el nivel (o mapa).
 
 En la imagen de la ruta, la línea blanca de puntos es el vuelo y el naranja marca cada impulso.
 

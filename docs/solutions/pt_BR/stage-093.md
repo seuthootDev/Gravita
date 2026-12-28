@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_star.gif)
 
 ![Rota](../path/stage093_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Solução normal
 
-![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_normal.gif)
+![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_normal.gif)
 
 ![Rota](../path/stage093_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Item:** Escudo.
 
-![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_item.gif)
 
 ![Rota](../path/stage093_item.webp)
 
@@ -47,7 +47,7 @@
 | Impulso 2 | 8.72 s | 0.32 s |
 | Impulso 3 | 11.25 s | 1.32 s |
 
-Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+Os tempos contam a partir da abertura da fase (ou do mapa).
 
 Na imagem da rota, a linha branca pontilhada é o voo e o laranja marca cada impulso.
 

@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage103_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage103_star.gif)
 
 ![Rota](../path/stage103_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Solução normal
 
-![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage103_normal.gif)
+![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage103_normal.gif)
 
 ![Rota](../path/stage103_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Item:** Habilidade anulada. O anel no GIF marca o alvo.
 
-![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage103_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage103_item.gif)
 
 ![Rota](../path/stage103_item.webp)
 
@@ -41,7 +41,7 @@
 | Lançar | 0.27 s | |
 | Impulso | 0.73 s | 0.33 s |
 
-Os tempos contam a partir da abertura da fase (ou do mapa). Os GIFs estão em velocidade 1,5x.
+Os tempos contam a partir da abertura da fase (ou do mapa).
 
 Na imagem da rota, a linha branca pontilhada é o voo e o laranja marca cada impulso.
 

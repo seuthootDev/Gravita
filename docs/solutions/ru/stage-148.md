@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage148_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage148_star.gif)
 
 ![Маршрут](../path/stage148_star.webp)
 
@@ -31,7 +31,7 @@
 
 **Предмет:** Без способности. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage148_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage148_item.gif)
 
 ![Маршрут](../path/stage148_item.webp)
 
@@ -46,7 +46,7 @@
 | Карта 3: Старт | 1.47 с | |
 | Карта 3: Тяга | 3.57 с | 0.38 с |
 
-Время считается с открытия уровня (или карты). GIF ускорены в 1,5 раза.
+Время считается с открытия уровня (или карты).
 
 На картинке маршрута белый пунктир — полёт, оранжевым отмечена тяга. Показана только последняя карта.
 

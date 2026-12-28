@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage067_star.gif)
 
 ![Rotta](../path/stage067_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage067_normal.gif)
 
 ![Rotta](../path/stage067_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Oggetto:** Carburante x1,5.
 
-![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage067_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage067_item.gif)
 
 ![Rotta](../path/stage067_item.webp)
 
@@ -44,7 +44,7 @@
 | Spinta 1 | 2.27 s | 0.55 s |
 | Spinta 2 | 3.02 s | 0.03 s |
 
-I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+I tempi partono dall'apertura del livello (o della mappa).
 
 Nell'immagine della rotta la linea bianca tratteggiata è il volo, l'arancione indica ogni spinta.
 

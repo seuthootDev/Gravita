@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage031_star.gif)
 
 ![Rota](../path/stage031_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Normal çözüm
 
-![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage031_normal.gif)
 
 ![Rota](../path/stage031_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Eşya:** Kalkan.
 
-![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage031_item.gif)
+![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage031_item.gif)
 
 ![Rota](../path/stage031_item.webp)
 
@@ -41,7 +41,7 @@
 | Fırlat | 0.00 sn | |
 | İtiş | 0.00 sn | 1.67 sn |
 
-Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+Süreler bölüm (veya harita) açıldığı andan sayılır.
 
 Rota resminde beyaz noktalı çizgi uçuşu, turuncu itişleri gösterir.
 

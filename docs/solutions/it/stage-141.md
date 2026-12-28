@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage141_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage141_star.gif)
 
 ![Rotta](../path/stage141_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage141_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage141_normal.gif)
 
 ![Rotta](../path/stage141_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
 
-![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage141_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage141_item.gif)
 
 ![Rotta](../path/stage141_item.webp)
 
@@ -44,7 +44,7 @@
 | Spinta 1 | 2.00 s | 0.38 s |
 | Spinta 2 | 5.50 s | 0.07 s |
 
-I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+I tempi partono dall'apertura del livello (o della mappa).
 
 Nell'immagine della rotta la linea bianca tratteggiata è il volo, l'arancione indica ogni spinta.
 

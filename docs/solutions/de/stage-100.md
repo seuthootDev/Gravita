@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage100_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage100_star.gif)
 
 ![Flugbahn](../path/stage100_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage100_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage100_normal.gif)
 
 ![Flugbahn](../path/stage100_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Item:** Fähigkeit aus. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage100_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage100_item.gif)
 
 ![Flugbahn](../path/stage100_item.webp)
 
@@ -41,7 +41,7 @@
 | Start | 2.20 s | |
 | Schub | 3.20 s | 0.92 s |
 
-Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte). GIFs laufen mit 1,5-facher Geschwindigkeit.
+Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 
 Im Bild der Flugbahn ist die weiße Strichlinie der Flug, Orange markiert jeden Schub.
 

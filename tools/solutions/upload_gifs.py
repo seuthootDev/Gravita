@@ -1,7 +1,7 @@
 """해답 GIF를 Cloudinary에 올린다. 프로젝트 폴더에서:
   set CLOUDINARY_URL=cloudinary://<API Key>:<API Secret>@<Cloud name>   (키는 파일에 적지 않는다)
   python tools/solutions/upload_gifs.py [개수]     바뀐 GIF만 올린다(개수를 주면 그만큼만 시험)
-다 올리면 build_docs.py의 GIF_BASE를 찍어 준 주소로 바꾸고 문서를 다시 만든다."""
+다 올리면 build_docs.py의 GIF_BASE 주소에서 v 숫자를 하나 올리고 문서를 다시 만든다."""
 import glob
 import hashlib
 import json
@@ -20,7 +20,7 @@ FOLDER = "gravita"
 
 
 def upload(path, key, secret, cloud):
-    p = {"overwrite": "true", "public_id": FOLDER + "/" + os.path.basename(path)[:-4], "timestamp": str(int(time.time()))}
+    p = {"invalidate": "true", "overwrite": "true", "public_id": FOLDER + "/" + os.path.basename(path)[:-4], "timestamp": str(int(time.time()))}
     sign = hashlib.sha1(("&".join("%s=%s" % kv for kv in sorted(p.items())) + secret).encode()).hexdigest()
     p.update(api_key=key, signature=sign)
     b = uuid.uuid4().hex

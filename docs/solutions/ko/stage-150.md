@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage150_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage150_star.gif)
 
 ![경로](../path/stage150_star.webp)
 
@@ -30,7 +30,7 @@
 
 아직 없습니다.
 
-시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다. GIF는 1.5배속입니다.
+시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다.
 
 경로 사진에서 흰 점선은 날아간 길, 주황색은 추진한 구간입니다. 마지막 본 맵만 나옵니다.
 

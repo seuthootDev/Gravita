@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage006_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage006_star.gif)
 
 ![Flugbahn](../path/stage006_star.webp)
 
@@ -25,7 +25,7 @@ Gleich wie die Lösung mit Stern.
 
 **Item:** Schwächere Schwerkraft. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage006_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage006_item.gif)
 
 ![Flugbahn](../path/stage006_item.webp)
 
@@ -34,7 +34,7 @@ Gleich wie die Lösung mit Stern.
 | Start | 1.83 s | |
 | Schub | 1.83 s | 0.85 s |
 
-Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte). GIFs laufen mit 1,5-facher Geschwindigkeit.
+Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 
 Im Bild der Flugbahn ist die weiße Strichlinie der Flug, Orange markiert jeden Schub.
 

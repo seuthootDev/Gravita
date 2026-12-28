@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage034_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage034_star.gif)
 
 ![Rota](../path/stage034_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal çözüm
 
-![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage034_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage034_normal.gif)
 
 ![Rota](../path/stage034_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Eşya:** Zayıf yer çekimi. GIF'teki halka hedefi gösterir.
 
-![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage034_item.gif)
+![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage034_item.gif)
 
 ![Rota](../path/stage034_item.webp)
 
@@ -43,7 +43,7 @@
 | Fırlat | 0.00 sn | |
 | İtiş | 0.00 sn | 0.10 sn |
 
-Süreler bölüm (veya harita) açıldığı andan sayılır. GIF'ler 1,5x hızdadır.
+Süreler bölüm (veya harita) açıldığı andan sayılır.
 
 Rota resminde beyaz noktalı çizgi uçuşu, turuncu itişleri gösterir.
 

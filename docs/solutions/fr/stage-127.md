@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage127_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage127_star.gif)
 
 ![Trajet](../path/stage127_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Solution normale
 
-![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage127_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage127_normal.gif)
 
 ![Trajet](../path/stage127_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Objet:** Pouvoir annulé. L'anneau dans le GIF indique la cible.
 
-![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage127_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage127_item.gif)
 
 ![Trajet](../path/stage127_item.webp)
 
@@ -44,7 +44,7 @@
 | Poussée 1 | 7.55 s | 0.42 s |
 | Poussée 2 | 12.43 s | 0.57 s |
 
-Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+Les temps partent de l'ouverture du niveau (ou de la carte).
 
 Sur l'image du trajet, la ligne blanche en pointillés est le vol et l'orange indique chaque poussée.
 

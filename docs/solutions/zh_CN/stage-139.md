@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage139_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage139_star.gif)
 
 ![航线](../path/stage139_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage139_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage139_normal.gif)
 
 ![航线](../path/stage139_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **道具:** 能力失效. 用在 GIF 中带圆环的天体上。
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage139_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage139_item.gif)
 
 ![航线](../path/stage139_item.webp)
 
@@ -50,7 +50,7 @@
 | 地图 2: 出发 | 0.83 秒 | |
 | 地图 2: 推进 | 1.58 秒 | 0.73 秒 |
 
-时间从关卡（或地图）打开时算起。GIF 为 1.5 倍速。
+时间从关卡（或地图）打开时算起。
 
 航线图中，白色虚线是飞行路径，橙色是推进路段。 仅显示最后一张地图。
 

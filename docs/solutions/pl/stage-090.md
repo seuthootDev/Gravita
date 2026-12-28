@@ -8,7 +8,7 @@
 
 ## Rozwiązanie z gwiazdką
 
-![Rozwiązanie z gwiazdką](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_star.gif)
+![Rozwiązanie z gwiazdką](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage090_star.gif)
 
 ![Trasa](../path/stage090_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Zwykłe rozwiązanie
 
-![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_normal.gif)
+![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage090_normal.gif)
 
 ![Trasa](../path/stage090_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Przedmiot:** Zdolność wyłączona. Pierścień na GIF-ie oznacza cel.
 
-![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_item.gif)
+![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage090_item.gif)
 
 ![Trasa](../path/stage090_item.webp)
 
@@ -50,7 +50,7 @@
 | Mapa 2: Start | 0.50 s | |
 | Mapa 2: Ciąg | 1.50 s | 0.43 s |
 
-Czas liczony jest od otwarcia poziomu (lub mapy). GIF-y mają prędkość 1,5x.
+Czas liczony jest od otwarcia poziomu (lub mapy).
 
 Na obrazku trasy biała przerywana linia to lot, a pomarańczowy oznacza ciąg. Pokazuje tylko ostatnią mapę.
 

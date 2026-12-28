@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage004_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage004_star.gif)
 
 ![Trajet](../path/stage004_star.webp)
 
@@ -25,7 +25,7 @@ Identique à la solution avec étoile.
 
 **Objet:** Gravité affaiblie. L'anneau dans le GIF indique la cible.
 
-![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage004_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage004_item.gif)
 
 ![Trajet](../path/stage004_item.webp)
 
@@ -34,7 +34,7 @@ Identique à la solution avec étoile.
 | Départ | 0.00 s | |
 | Poussée | 0.00 s | 1.00 s |
 
-Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+Les temps partent de l'ouverture du niveau (ou de la carte).
 
 Sur l'image du trajet, la ligne blanche en pointillés est le vol et l'orange indique chaque poussée.
 

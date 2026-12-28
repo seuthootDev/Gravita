@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage149_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage149_star.gif)
 
 ![軌跡](../path/stage149_star.webp)
 
@@ -30,7 +30,7 @@
 
 **アイテム:** 重力弱化. GIFでリングが付いた天体に使います。
 
-![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage149_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage149_item.gif)
 
 ![軌跡](../path/stage149_item.webp)
 
@@ -44,7 +44,7 @@
 | マップ 3: 発進 | 0.93 秒 | |
 | マップ 3: ブースト | 2.43 秒 | 0.08 秒 |
 
-時間はステージ(またはマップ)が開いた瞬間から数えます。GIFは1.5倍速です。
+時間はステージ(またはマップ)が開いた瞬間から数えます。
 
 軌跡の画像では、白い点線が飛んだ道、オレンジがブースト区間です。 最後のマップのみです。
 

@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage142_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage142_star.gif)
 
 ![Rotta](../path/stage142_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage142_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage142_normal.gif)
 
 ![Rotta](../path/stage142_normal.webp)
 
@@ -38,7 +38,7 @@
 
 Non ancora disponibile.
 
-I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+I tempi partono dall'apertura del livello (o della mappa).
 
 Nell'immagine della rotta la linea bianca tratteggiata è il volo, l'arancione indica ogni spinta. Mostra solo l'ultima mappa.
 

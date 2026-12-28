@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage035_star.gif)
 
 ![Trajet](../path/stage035_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Solution normale
 
-![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage035_normal.gif)
 
 ![Trajet](../path/stage035_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Objet:** Carburant x1,5.
 
-![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage035_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage035_item.gif)
 
 ![Trajet](../path/stage035_item.webp)
 
@@ -43,7 +43,7 @@
 | Départ | 0.00 s | |
 | Poussée | 0.00 s | 0.68 s |
 
-Les temps partent de l'ouverture du niveau (ou de la carte). Les GIF sont en vitesse 1,5x.
+Les temps partent de l'ouverture du niveau (ou de la carte).
 
 Sur l'image du trajet, la ligne blanche en pointillés est le vol et l'orange indique chaque poussée.
 

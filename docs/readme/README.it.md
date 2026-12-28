@@ -23,6 +23,13 @@ La tua nave ha carburante solo per pochi secondi. Parti al momento giusto, lasci
 - Creature da salvare, costellazioni da trovare e aspetti per la nave
 - Giocabile in 13 lingue
 
+## Scarica
+
+1. Scarica il file zip dall'[ultima versione](https://github.com/seuthootDev/Gravita/releases/latest) (Windows 10 a 64 bit o successivo).
+2. Estrailo e avvia `Gravita.exe`.
+
+Il gioco non ha una firma digitale, quindi Windows può mostrare un avviso. Scegli **Ulteriori informazioni**, poi **Esegui comunque**.
+
 ## Comandi
 
 | | |
@@ -31,6 +38,8 @@ La tua nave ha carburante solo per pochi secondi. Parti al momento giusto, lasci
 | Spinta | `Space` o tasto sinistro del mouse (tieni premuto) |
 | Ricomincia | `R` |
 | Menu | `Esc` |
+
+Lingua, volume e tasti si possono cambiare nelle impostazioni.
 
 ## Avvio dai sorgenti
 

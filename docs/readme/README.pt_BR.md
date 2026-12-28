@@ -23,6 +23,13 @@ Sua nave tem só alguns segundos de combustível. Lance na hora certa, deixe pla
 - Criaturas para resgatar, constelações para achar e visuais para a nave
 - Disponível em 13 idiomas
 
+## Baixar
+
+1. Baixe o arquivo zip da [versão mais recente](https://github.com/seuthootDev/Gravita/releases/latest) (Windows 10 de 64 bits ou posterior).
+2. Extraia e execute `Gravita.exe`.
+
+O jogo não tem assinatura de código, então o Windows pode mostrar um aviso. Escolha **Mais informações** e depois **Executar assim mesmo**.
+
 ## Controles
 
 | | |
@@ -31,6 +38,8 @@ Sua nave tem só alguns segundos de combustível. Lance na hora certa, deixe pla
 | Impulso | `Space` ou botão esquerdo do mouse (segurar) |
 | Reiniciar | `R` |
 | Menu | `Esc` |
+
+O idioma, o volume e as teclas podem ser alterados nas configurações.
 
 ## Executar pelo código-fonte
 

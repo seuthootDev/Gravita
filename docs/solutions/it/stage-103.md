@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage103_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage103_star.gif)
 
 ![Rotta](../path/stage103_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage103_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage103_normal.gif)
 
 ![Rotta](../path/stage103_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Oggetto:** Abilità annullata. L'anello nella GIF indica il bersaglio.
 
-![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage103_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage103_item.gif)
 
 ![Rotta](../path/stage103_item.webp)
 
@@ -41,7 +41,7 @@
 | Lancio | 0.27 s | |
 | Spinta | 0.73 s | 0.33 s |
 
-I tempi partono dall'apertura del livello (o della mappa). Le GIF sono a velocità 1,5x.
+I tempi partono dall'apertura del livello (o della mappa).
 
 Nell'immagine della rotta la linea bianca tratteggiata è il volo, l'arancione indica ogni spinta.
 

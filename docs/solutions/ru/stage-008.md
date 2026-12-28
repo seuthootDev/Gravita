@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage008_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage008_star.gif)
 
 ![Маршрут](../path/stage008_star.webp)
 
@@ -26,7 +26,7 @@
 
 **Предмет:** Усиление гравитации. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage008_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage008_item.gif)
 
 ![Маршрут](../path/stage008_item.webp)
 
@@ -35,7 +35,7 @@
 | Старт | 0.00 с | |
 | Тяга | 0.00 с | 1.75 с |
 
-Время считается с открытия уровня (или карты). GIF ускорены в 1,5 раза.
+Время считается с открытия уровня (или карты).
 
 На картинке маршрута белый пунктир — полёт, оранжевым отмечена тяга.
 

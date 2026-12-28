@@ -23,6 +23,13 @@ Votre vaisseau n'a que quelques secondes de carburant. Partez au bon moment, lai
 - Des créatures à sauver, des constellations à trouver et des apparences pour le vaisseau
 - Jouable en 13 langues
 
+## Télécharger
+
+1. Téléchargez le fichier zip de la [dernière version](https://github.com/seuthootDev/Gravita/releases/latest) (Windows 10 64 bits ou ultérieur).
+2. Extrayez-le et lancez `Gravita.exe`.
+
+Le jeu n'est pas signé, Windows peut donc afficher un avertissement. Choisissez **Informations complémentaires**, puis **Exécuter quand même**.
+
 ## Commandes
 
 | | |
@@ -31,6 +38,8 @@ Votre vaisseau n'a que quelques secondes de carburant. Partez au bon moment, lai
 | Poussée | `Space` ou clic gauche (maintenir) |
 | Recommencer | `R` |
 | Menu | `Esc` |
+
+La langue, le volume et les touches se changent dans les paramètres.
 
 ## Lancer depuis les sources
 

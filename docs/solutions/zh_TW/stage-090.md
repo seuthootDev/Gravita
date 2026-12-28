@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage090_star.gif)
 
 ![航線](../path/stage090_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage090_normal.gif)
 
 ![航線](../path/stage090_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **道具:** 能力失效. 用在 GIF 中帶圓環的天體上。
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage090_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage090_item.gif)
 
 ![航線](../path/stage090_item.webp)
 
@@ -50,7 +50,7 @@
 | 地圖 2: 出發 | 0.50 秒 | |
 | 地圖 2: 推進 | 1.50 秒 | 0.43 秒 |
 
-時間從關卡（或地圖）開啟時算起。GIF 為 1.5 倍速。
+時間從關卡（或地圖）開啟時算起。
 
 航線圖中，白色虛線是飛行路徑，橙色是推進路段。 僅顯示最後一張地圖。
 

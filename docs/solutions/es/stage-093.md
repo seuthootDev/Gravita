@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_star.gif)
 
 ![Ruta](../path/stage093_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Solución normal
 
-![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_normal.gif)
 
 ![Ruta](../path/stage093_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Objeto:** Escudo.
 
-![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_item.gif)
 
 ![Ruta](../path/stage093_item.webp)
 
@@ -47,7 +47,7 @@
 | Impulso 2 | 8.72 s | 0.32 s |
 | Impulso 3 | 11.25 s | 1.32 s |
 
-Los tiempos cuentan desde que se abre el nivel (o mapa). Los GIF van a velocidad 1,5x.
+Los tiempos cuentan desde que se abre el nivel (o mapa).
 
 En la imagen de la ruta, la línea blanca de puntos es el vuelo y el naranja marca cada impulso.
 

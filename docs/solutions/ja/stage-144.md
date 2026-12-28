@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage144_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage144_star.gif)
 
 ![軌跡](../path/stage144_star.webp)
 
@@ -28,7 +28,7 @@
 
 まだありません。
 
-時間はステージ(またはマップ)が開いた瞬間から数えます。GIFは1.5倍速です。
+時間はステージ(またはマップ)が開いた瞬間から数えます。
 
 軌跡の画像では、白い点線が飛んだ道、オレンジがブースト区間です。 最後のマップのみです。
 

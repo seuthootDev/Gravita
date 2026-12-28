@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage146_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage146_star.gif)
 
 ![Route](../path/stage146_star.webp)
 
@@ -31,7 +31,7 @@ Same as the star solution.
 
 **Item:** Ability Off. The ring in the GIF marks the target.
 
-![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage146_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage146_item.gif)
 
 ![Route](../path/stage146_item.webp)
 
@@ -46,7 +46,7 @@ Same as the star solution.
 | Map 3: Launch | 2.00 s | |
 | Map 3: Boost | 2.30 s | 0.80 s |
 
-Times count from the moment the stage (or map) opens. GIFs play at 1.5x speed.
+Times count from the moment the stage (or map) opens.
 
 In the route picture, the white dotted line is the flight and orange marks each boost. It shows the last map only.
 

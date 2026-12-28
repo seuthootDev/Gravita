@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage006_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage006_star.gif)
 
 ![航线](../path/stage006_star.webp)
 
@@ -25,7 +25,7 @@
 
 **道具:** 引力减弱. 用在 GIF 中带圆环的天体上。
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage006_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage006_item.gif)
 
 ![航线](../path/stage006_item.webp)
 
@@ -34,7 +34,7 @@
 | 出发 | 1.83 秒 | |
 | 推进 | 1.83 秒 | 0.85 秒 |
 
-时间从关卡（或地图）打开时算起。GIF 为 1.5 倍速。
+时间从关卡（或地图）打开时算起。
 
 航线图中，白色虚线是飞行路径，橙色是推进路段。
 

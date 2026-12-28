@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage149_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage149_star.gif)
 
 ![Маршрут](../path/stage149_star.webp)
 
@@ -30,7 +30,7 @@
 
 **Предмет:** Ослабление гравитации. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage149_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage149_item.gif)
 
 ![Маршрут](../path/stage149_item.webp)
 
@@ -44,7 +44,7 @@
 | Карта 3: Старт | 0.93 с | |
 | Карта 3: Тяга | 2.43 с | 0.08 с |
 
-Время считается с открытия уровня (или карты). GIF ускорены в 1,5 раза.
+Время считается с открытия уровня (или карты).
 
 На картинке маршрута белый пунктир — полёт, оранжевым отмечена тяга. Показана только последняя карта.
 

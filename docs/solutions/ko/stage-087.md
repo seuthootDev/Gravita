@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage087_star.gif)
 
 ![경로](../path/stage087_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## 일반 해답
 
-![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage087_normal.gif)
 
 ![경로](../path/stage087_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **아이템:** 보호막.
 
-![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage087_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage087_item.gif)
 
 ![경로](../path/stage087_item.webp)
 
@@ -47,7 +47,7 @@
 | 본 맵 2: 출발 | 4.17 초 | |
 | 본 맵 2: 추진 | 4.17 초 | 0.52 초 |
 
-시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다. GIF는 1.5배속입니다.
+시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다.
 
 경로 사진에서 흰 점선은 날아간 길, 주황색은 추진한 구간입니다. 마지막 본 맵만 나옵니다.
 

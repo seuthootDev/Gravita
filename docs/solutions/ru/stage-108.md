@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage108_star.gif)
 
 ![Маршрут](../path/stage108_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Обычное решение
 
-![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage108_normal.gif)
 
 ![Маршрут](../path/stage108_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Предмет:** Щит.
 
-![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage108_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage108_item.gif)
 
 ![Маршрут](../path/stage108_item.webp)
 
@@ -50,7 +50,7 @@
 | Карта 2: Старт | 4.07 с | |
 | Карта 2: Тяга | 4.07 с | 0.12 с |
 
-Время считается с открытия уровня (или карты). GIF ускорены в 1,5 раза.
+Время считается с открытия уровня (или карты).
 
 На картинке маршрута белый пунктир — полёт, оранжевым отмечена тяга. Показана только последняя карта.
 

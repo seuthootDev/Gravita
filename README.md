@@ -23,6 +23,13 @@ Your ship carries only a few seconds of fuel. Launch at the right moment, let pl
 - Creatures to rescue, constellations to find, and looks for your ship
 - Playable in 13 languages
 
+## Download
+
+1. Download the zip file from the [latest release](https://github.com/seuthootDev/Gravita/releases/latest) (64-bit Windows 10 or later).
+2. Extract it and run `Gravita.exe`.
+
+The game is not code-signed, so Windows may show a warning. Choose **More info**, then **Run anyway**.
+
 ## Controls
 
 | | |
@@ -31,6 +38,8 @@ Your ship carries only a few seconds of fuel. Launch at the right moment, let pl
 | Boost | `Space` or left mouse button (hold) |
 | Restart | `R` |
 | Menu | `Esc` |
+
+Language, volume and keys can be changed in Settings.
 
 ## Run from source
 

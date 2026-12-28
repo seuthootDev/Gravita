@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage146_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage146_star.gif)
 
 ![경로](../path/stage146_star.webp)
 
@@ -31,7 +31,7 @@
 
 **아이템:** 능력 무효. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage146_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage146_item.gif)
 
 ![경로](../path/stage146_item.webp)
 
@@ -46,7 +46,7 @@
 | 본 맵 3: 출발 | 2.00 초 | |
 | 본 맵 3: 추진 | 2.30 초 | 0.80 초 |
 
-시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다. GIF는 1.5배속입니다.
+시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다.
 
 경로 사진에서 흰 점선은 날아간 길, 주황색은 추진한 구간입니다. 마지막 본 맵만 나옵니다.
 

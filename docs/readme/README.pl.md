@@ -23,6 +23,13 @@ Twój statek ma paliwo tylko na kilka sekund. Wystartuj w odpowiedniej chwili, p
 - Istoty do uratowania, gwiazdozbiory do odnalezienia i wyglądy statku
 - Dostępna w 13 językach
 
+## Pobierz
+
+1. Pobierz plik zip z [najnowszego wydania](https://github.com/seuthootDev/Gravita/releases/latest) (64-bitowy Windows 10 lub nowszy).
+2. Rozpakuj go i uruchom `Gravita.exe`.
+
+Gra nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie. Wybierz **Więcej informacji**, a potem **Uruchom mimo to**.
+
 ## Sterowanie
 
 | | |
@@ -31,6 +38,8 @@ Twój statek ma paliwo tylko na kilka sekund. Wystartuj w odpowiedniej chwili, p
 | Ciąg | `Space` lub lewy przycisk myszy (przytrzymaj) |
 | Od nowa | `R` |
 | Menu | `Esc` |
+
+Język, głośność i klawisze można zmienić w ustawieniach.
 
 ## Uruchamianie ze źródeł
 

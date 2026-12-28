@@ -23,6 +23,13 @@ Geminin yalnızca birkaç saniyelik yakıtı var. Doğru anda fırlat, gezegenle
 - Kurtarılacak canlılar, bulunacak takımyıldızlar ve gemi görünümleri
 - 13 dilde oynanabilir
 
+## İndir
+
+1. [Son sürümden](https://github.com/seuthootDev/Gravita/releases/latest) zip dosyasını indirin (64 bit Windows 10 veya üzeri).
+2. Arşivi açıp `Gravita.exe` dosyasını çalıştırın.
+
+Oyunun kod imzası yok, bu yüzden Windows bir uyarı gösterebilir. **Ek bilgi**, ardından **Yine de çalıştır** seçeneğini seçin.
+
 ## Kontroller
 
 | | |
@@ -31,6 +38,8 @@ Geminin yalnızca birkaç saniyelik yakıtı var. Doğru anda fırlat, gezegenle
 | İtiş | `Space` veya sol fare düğmesi (basılı tut) |
 | Yeniden başlat | `R` |
 | Menü | `Esc` |
+
+Dil, ses düzeyi ve tuşlar ayarlardan değiştirilebilir.
 
 ## Kaynaktan çalıştırma
 

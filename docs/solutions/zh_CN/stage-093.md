@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_star.gif)
 
 ![航线](../path/stage093_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_normal.gif)
 
 ![航线](../path/stage093_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **道具:** 护盾.
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage093_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage093_item.gif)
 
 ![航线](../path/stage093_item.webp)
 
@@ -47,7 +47,7 @@
 | 推进 2 | 8.72 秒 | 0.32 秒 |
 | 推进 3 | 11.25 秒 | 1.32 秒 |
 
-时间从关卡（或地图）打开时算起。GIF 为 1.5 倍速。
+时间从关卡（或地图）打开时算起。
 
 航线图中，白色虚线是飞行路径，橙色是推进路段。
 

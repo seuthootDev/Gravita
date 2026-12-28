@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage092_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage092_star.gif)
 
 ![경로](../path/stage092_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 일반 해답
 
-![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage092_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage092_normal.gif)
 
 ![경로](../path/stage092_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **아이템:** 중력 약화. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage092_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage092_item.gif)
 
 ![경로](../path/stage092_item.webp)
 
@@ -43,7 +43,7 @@
 | 출발 | 1.50 초 | |
 | 추진 | 1.75 초 | 1.20 초 |
 
-시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다. GIF는 1.5배속입니다.
+시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다.
 
 경로 사진에서 흰 점선은 날아간 길, 주황색은 추진한 구간입니다.
 

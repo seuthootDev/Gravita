@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage002_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage002_star.gif)
 
 ![Route](../path/stage002_star.webp)
 
@@ -25,7 +25,7 @@ Same as the star solution.
 
 **Item:** Stronger Gravity. The ring in the GIF marks the target.
 
-![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage002_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage002_item.gif)
 
 ![Route](../path/stage002_item.webp)
 
@@ -34,7 +34,7 @@ Same as the star solution.
 | Launch | 0.00 s | |
 | Boost | 0.00 s | 2.00 s |
 
-Times count from the moment the stage (or map) opens. GIFs play at 1.5x speed.
+Times count from the moment the stage (or map) opens.
 
 In the route picture, the white dotted line is the flight and orange marks each boost.
 

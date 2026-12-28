@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage127_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage127_star.gif)
 
 ![軌跡](../path/stage127_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 通常の解答
 
-![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage127_normal.gif)
+![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage127_normal.gif)
 
 ![軌跡](../path/stage127_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **アイテム:** 能力無効. GIFでリングが付いた天体に使います。
 
-![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/gravita/stage127_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage127_item.gif)
 
 ![軌跡](../path/stage127_item.webp)
 
@@ -44,7 +44,7 @@
 | ブースト 1 | 7.55 秒 | 0.42 秒 |
 | ブースト 2 | 12.43 秒 | 0.57 秒 |
 
-時間はステージ(またはマップ)が開いた瞬間から数えます。GIFは1.5倍速です。
+時間はステージ(またはマップ)が開いた瞬間から数えます。
 
 軌跡の画像では、白い点線が飛んだ道、オレンジがブースト区間です。
 

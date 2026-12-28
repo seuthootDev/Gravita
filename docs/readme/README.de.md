@@ -23,6 +23,13 @@ Dein Schiff hat nur für wenige Sekunden Treibstoff. Starte im richtigen Moment,
 - Wesen zum Retten, Sternbilder zum Finden und Looks für dein Schiff
 - Spielbar in 13 Sprachen
 
+## Herunterladen
+
+1. Lade die Zip-Datei der [neuesten Version](https://github.com/seuthootDev/Gravita/releases/latest) herunter (Windows 10, 64 Bit, oder neuer).
+2. Entpacke sie und starte `Gravita.exe`.
+
+Das Spiel ist nicht signiert, daher kann Windows eine Warnung anzeigen. Wähle **Weitere Informationen** und dann **Trotzdem ausführen**.
+
 ## Steuerung
 
 | | |
@@ -31,6 +38,8 @@ Dein Schiff hat nur für wenige Sekunden Treibstoff. Starte im richtigen Moment,
 | Schub | `Space` oder linke Maustaste (halten) |
 | Neustart | `R` |
 | Menü | `Esc` |
+
+Sprache, Lautstärke und Tasten lassen sich in den Einstellungen ändern.
 
 ## Aus dem Quellcode starten
 
