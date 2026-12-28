@@ -23,7 +23,7 @@ Audio="*res://scenes/core/Audio.gd"
 
 [editor_plugins]
 
-enabled=["res://addons/curved_lines_2d/plugin.cfg", "res://addons/easystatemachine/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/loop_sync/plugin.cfg", "res://addons/release_strip/plugin.cfg"]
+enabled=["res://addons/curved_lines_2d/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/loop_sync/plugin.cfg", "res://addons/release_strip/plugin.cfg"]
 
 [gui]
 
