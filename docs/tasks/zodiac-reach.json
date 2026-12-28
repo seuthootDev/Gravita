@@ -1,0 +1,14 @@
+[
+  {"stage": 9, "sign": "cancer", "at": [660, 560], "launch": 395, "thrust": [449, 505]},
+  {"stage": 17, "sign": "taurus", "at": [620, 180], "launch": 234, "thrust": [337, 366, 412, 413]},
+  {"stage": 31, "sign": "leo", "at": [740, 280], "launch": 70, "thrust": [90, 133]},
+  {"stage": 40, "sign": "aquarius", "at": [2340, 550], "launch": 200, "thrust": [625, 647, 1213, 1225]},
+  {"stage": 52, "sign": "libra", "at": [1060, 260], "launch": 104, "thrust": [203, 260]},
+  {"stage": 63, "sign": "sagittarius", "at": [1020, 420], "launch": 226, "thrust": [329, 334, 496, 524]},
+  {"stage": 79, "sign": "scorpio", "at": [1060, 230], "launch": 180, "thrust": [199, 235, 350, 359]},
+  {"stage": 92, "sign": "virgo", "at": [860, 420], "launch": 396, "thrust": [415, 452]},
+  {"stage": 102, "sign": "capricorn", "at": [700, 400], "launch": 164, "thrust": [187, 235, 384, 393]},
+  {"stage": 111, "sign": "aries", "at": [880, 680], "launch": 146, "thrust": [217, 237, 401, 411]},
+  {"stage": 122, "sign": "pisces", "at": [520, 680], "launch": 458, "thrust": [584, 596]},
+  {"stage": 138, "sign": "gemini", "at": [680, 700], "launch": 381, "thrust": [464, 490, 533, 538]}
+]
