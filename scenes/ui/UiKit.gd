@@ -254,6 +254,39 @@ static func top_bar(parent: Control, back: String, cb: Callable, title: String, 
 	return t
 
 
+## 수집품 화면 셋(구조 도감·황도 12궁·우주선 꾸미기)의 탭 줄. current = 지금 화면 번호. Q·E = collection_key.
+static func collection_tabs(parent: Control, current: int) -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 26)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(row)
+	row.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	row.offset_top = 14
+	var names := ["UI_BOOK_TITLE", "UI_ZODIAC", "UI_DRESS"]
+	for i in names.size():
+		if i > 0:
+			row.add_child(label("·", 18, C_DIM))
+		var b := text_button(parent.tr(names[i]), 21 if i == current else 16, collection_go.bind(i))
+		b.add_theme_color_override("font_color", C_PEACH if i == current else C_MUTED)
+		b.disabled = i == current
+		b.add_theme_color_override("font_disabled_color", C_PEACH)
+		b.add_theme_stylebox_override("disabled", StyleBoxEmpty.new())
+		row.add_child(b)
+
+
+static func collection_go(i: int) -> void:
+	[GameState.goto_rescue_book, GameState.goto_zodiac_book, GameState.goto_ship_dress][i].call()
+
+
+static func collection_key(parent: Control, event: InputEvent, current: int) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo or not (k.keycode in [KEY_Q, KEY_E]):
+		return
+	parent.get_viewport().set_input_as_handled()
+	collection_go(posmod(current + (1 if k.keycode == KEY_E else -1), 3))
+
+
 static func box(fill: Color, border: Color, border_w: int, radius: int) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = fill

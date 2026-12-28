@@ -98,6 +98,12 @@ func _ready() -> void:
 	_unit_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_unit_label.offset_top = 56
 
+	var dress := UiKit.text_button(tr("UI_DRESS") + "  C", 13, GameState.goto_ship_dress)
+	dress.add_theme_color_override("font_color", UiKit.C_MUTED)
+	add_child(dress)
+	dress.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 24)
+	dress.offset_top = 52
+
 	# 지도: 화면 가운데. 칸 이름이 아래로 붙으므로 아래쪽은 단원 숫자 줄까지 여백을 둔다.
 	var view := get_viewport_rect().size
 	_map = Control.new()
@@ -197,7 +203,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		GameState.goto_menu()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var k := (event as InputEventKey).keycode
-		if k == KEY_Q or k == KEY_PAGEUP:
+		if k == KEY_C:
+			get_viewport().set_input_as_handled()
+			GameState.goto_ship_dress()
+		elif k == KEY_Q or k == KEY_PAGEUP:
 			get_viewport().set_input_as_handled()
 			_turn(-1)
 		elif k == KEY_E or k == KEY_PAGEDOWN:

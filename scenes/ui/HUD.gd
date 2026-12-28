@@ -686,6 +686,7 @@ func _on_cleared(star: bool, _fuel_ratio: float) -> void:
 		panel.add_child(_label("단원 보상  " + "  ·  ".join(parts), 14, UiKit.C_STAR, true))
 	if not GameState.last_rescue.is_empty():
 		panel.add_child(_rescue_row(GameState.last_rescue))
+	_unlock_row(panel)
 	var buttons: Array[Button] = []
 	if GameState.has_next_stage(id):
 		buttons.append(_button("다음 스테이지", GameState.goto_next_stage, true))
@@ -769,6 +770,7 @@ func _open_sign_card() -> void:
 	myth.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(myth)
 	panel.add_child(_label("%d / %d" % [GameState.sign_count(), GameState.Zodiac.LIST.size()], 16, UiKit.C_STAR, true))
+	_unlock_row(panel)
 	_add_buttons(panel, [_button(tr("UI_RESTART_BIG"), GameState.restart_stage, true)] as Array[Button])
 
 
@@ -778,7 +780,21 @@ func _on_failed(reason: String) -> void:
 	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(why)
 	panel.add_child(_run_box(str(_stage.get("stage_id")), false))
+	_unlock_row(panel)
 	_add_buttons(panel, [_button("다시 하기", GameState.restart_stage, true)] as Array[Button])
+
+
+## 새로 열린 꾸미기(core/Skins.gd): 한 줄 알림 + 꾸미러 가기. 한 번 보이면 본 것으로 저장한다.
+func _unlock_row(panel: VBoxContainer) -> void:
+	var names := GameState.new_unlocks()
+	if names.is_empty():
+		return
+	GameState.mark_unlocks_seen()
+	var l := _label(tr("UI_UNLOCKED") % ", ".join(names), 16, UiKit.C_STAR, true)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(l)
+	var b := UiKit.text_button(tr("UI_DRESS_GO") + " →", 14, GameState.goto_ship_dress)
+	panel.add_child(b)
 
 
 ## 결과 쪽지 기록(사람 2026-12-08: 플레이 시간 + 부스터를 얼마나·언제 썼는지). 2026-12-28: 구간 숫자 목록·최고 속도는 뺌.

@@ -12,7 +12,7 @@ func _ready() -> void:
 	GameState.dev_unlock_all = false
 	await get_tree().process_frame
 	var only := OS.get_cmdline_user_args()
-	for part in ["rescue", "zodiac", "zodiac2", "zodiac3", "sign_rules", "sign_card"]:
+	for part in ["rescue", "zodiac", "zodiac2", "zodiac3", "sign_rules", "sign_card", "skins", "screens"]:
 		if only.is_empty() or part in only:
 			GameState.replay_mode = false
 			GameState.reset_progress()
@@ -123,6 +123,97 @@ func _t_sign_card() -> void:
 	_check("only one card opens", hud._result_panel == first and hud._sign_wait == -1)
 	_check("the flight stays stopped", s.finished and s.frame == s.flight_trail.size() + s.launched_at_frame)
 	s.free()
+
+
+# --- 스킨 --------------------------------------------------------------------
+
+func _stars(n: int) -> void:
+	for i in GameState.SLOT_COUNT:
+		GameState._cfg.set_value(GameState.sec(GameState.slot_id(i)), "star", i < n)
+
+
+func _t_skins() -> void:
+	for c in [["flame", "blue", 30], ["hull", "swallow", 60], ["flame", "violet", 90], ["hull", "manta", 120], ["flame", "white", 150]]:
+		_stars(c[2] - 1)
+		var before: bool = GameState.is_skin_open(c[0], c[1])
+		GameState.set_skin(c[0], c[1])
+		var kept: bool = GameState.skin(c[0]) != c[1]
+		_stars(c[2])
+		_check("%s opens at %d stars, not %d" % [c[1], c[2], c[2] - 1], not before and kept and GameState.is_skin_open(c[0], c[1]))
+	GameState.set_skin("hull", "manta")
+	_check("chosen hull is worn", GameState.skin("hull") == "manta")
+	_stars(10)
+	_check("a saved but locked skin falls back to default", GameState.skin("hull") == "")
+	_check("need text: next number only", GameState.skin_need_text("flame", "blue").contains("30") and GameState.skin_need_text("hull", "swallow").contains("???")
+		and not GameState.skin_need_text("hull", "swallow").contains("60"))
+	_stars(130)
+	_check("need text: last tier hides the stage total", GameState.skin_need_text("flame", "white").contains("???"))
+	GameState._cfg.set_value(GameState.sec("stage150"), "cleared", true)
+	_check("need text: last tier after stage 150", GameState.skin_need_text("flame", "white").contains("150"))
+	_stars(0)
+	for k in 12:
+		_check("aura closed with %d signs" % k, not GameState.is_skin_open("aura", "on"))
+		GameState.record_sign(GameState.Zodiac.LIST[k].stage)
+	_check("aura open with 12 signs", GameState.is_skin_open("aura", "on"))
+	_check("aura is never worn by itself", GameState.skin("aura") == "")
+	_check("notice lists the aura", GameState.new_unlocks().size() == 1)
+	GameState.mark_unlocks_seen()
+	_check("notice comes once", GameState.new_unlocks().is_empty())
+	for k in 12:
+		_check("pet closed with %d rescues" % k, not GameState.is_skin_open("pet", "jelly"))
+		GameState._cfg.set_value(GameState.sec(GameState.Rescues.LIST[k].stage), "rescued", true)
+	_check("pet open with 12 rescues, one notice", GameState.is_skin_open("pet", "jelly") and GameState.new_unlocks().size() == 1)
+	_stars(150)
+	for p in [["hull", "manta"], ["flame", "blue"], ["aura", "on"]]:
+		GameState.set_skin(p[0], p[1])
+	var s: Node = load(GameState.STAGES[0].path).instantiate()
+	add_child(s)
+	await get_tree().physics_frame
+	var hull: Sprite2D = s.ship.get_node("ShipSprite")
+	_check("ship wears the choice in a stage", hull.texture.resource_path.contains("manta") and hull.has_node("ShipAura")
+		and s.ship.booster_sprite.texture.resource_path.contains("gold"))
+	s.free()
+	GameState.replay_mode = true
+	s = load(GameState.STAGES[0].path).instantiate()
+	add_child(s)
+	await get_tree().physics_frame
+	hull = s.ship.get_node("ShipSprite")
+	_check("replay mode shows the default ship", hull.texture.resource_path.ends_with("ship.svg") and not hull.has_node("ShipAura")
+		and s.ship.booster_sprite.texture.resource_path.ends_with("flame.svg"))
+	s.free()
+	GameState.replay_mode = false
+	GameState.set_skin("hull", "")
+	GameState.set_skin("aura", "")
+	_check("back to default", GameState.skin("hull") == "" and GameState.skin("aura") == "")
+	for part in ["hull", "flame"]:
+		for e in GameState.Skins.LIST[part]:
+			_check("preview art = game art: %s" % e.file, FileAccess.get_file_as_string("res://assets/svg/ship/" + e.file) == FileAccess.get_file_as_string("res://assets/svg/ship/big/" + e.file))
+
+
+func _t_screens() -> void:
+	var z: Node = load(GameState.ZODIAC_BOOK_SCENE).instantiate()
+	add_child(z)
+	z._show_info(0)
+	_check("sign of a locked stage hides even the myth", z._p_myth.text == "???" and z._p_name.text == "???" and not z._p_info.visible)
+	for i in 9:
+		GameState._cfg.set_value(GameState.sec(GameState.slot_id(i)), "cleared", true)
+	z._show_info(0)
+	_check("open stage: myth only, no name or number", z._p_myth.text != "???" and z._p_name.text == "???" and not z._p_info.visible)
+	GameState.record_sign("stage9")
+	z._show_info(0)
+	_check("found: name and stage number", z._p_name.text == tr("SIGN_CANCER") and z._p_info.text.contains("9"))
+	z.free()
+	var d: Node = load(GameState.SHIP_DRESS_SCENE).instantiate()
+	add_child(d)
+	d._turn(0, 1)
+	_check("dress: locked hull is shown as a shade and not saved", d._hull.material != null and GameState.skin("hull") == "" and d._values.hull.text.contains("???"))
+	_stars(60)
+	d._turn(0, 1)
+	d._turn(0, -1)
+	_check("dress: open hull is worn at once", d._hull.material == null and GameState.skin("hull") == "swallow")
+	d._reset()
+	_check("dress: reset", GameState.skin("hull") == "" and d._at.hull == 0)
+	d.free()
 
 
 ## 한 판을 날리고 끝을 돌려준다: end = WIN / 실패 사유 / SIGN / TIME, events = 끝 시그널 수(1이어야 함).

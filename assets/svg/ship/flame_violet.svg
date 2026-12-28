@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24">
+<!-- gravita: flame_violet, 48x24, 원점=중심, 오른쪽 끝이 노즐 -->
+<defs>
+<linearGradient id="f" x1="1" y1="0" x2="0" y2="0">
+<stop offset="0" stop-color="#C99BFF"/><stop offset="0.6" stop-color="#7A35F0" stop-opacity="0.85"/><stop offset="1" stop-color="#7A35F0" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="c" x1="1" y1="0" x2="0" y2="0">
+<stop offset="0" stop-color="#F7ECFF"/><stop offset="1" stop-color="#C99BFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M48 12 C40 1 20 3 1 12 C20 21 40 23 48 12 Z" fill="url(#f)"/>
+<path d="M48 12 C42 6.5 32 7.5 20 12 C32 16.5 42 17.5 48 12 Z" fill="url(#c)"/>
+</svg>

@@ -11,6 +11,9 @@ const RESCUE_BOOK_SCENE := "res://scenes/ui/RescueBook.tscn"
 const LICENSES_SCENE := "res://scenes/ui/Licenses.tscn"  # TCc: 메뉴 "크레딧/라이선스"
 const Rescues := preload("res://scenes/core/Rescues.gd")
 const Zodiac := preload("res://scenes/core/Zodiac.gd")
+const Skins := preload("res://scenes/core/Skins.gd")
+const ZODIAC_BOOK_SCENE := "res://scenes/ui/ZodiacBook.tscn"
+const SHIP_DRESS_SCENE := "res://scenes/ui/ShipDress.tscn"
 
 ## 스테이지 선택 화면의 칸 수와 칸 이름. 칸 i의 id는 slot_id(i) = "stage<i+1>".
 ## STAGES에 아직 없는 칸은 선택 화면에서 "준비 중"으로 보인다. 마지막 칸(stage150)을 클리어하면 엔딩(T160).
@@ -580,6 +583,100 @@ func record_sign(id: String) -> void:
 	_cfg.save(SAVE_PATH)
 
 
+# --- 우주선 꾸미기(core/Skins.gd) -----------------------------------------
+
+const SKIN_SECTION := "skins"
+
+
+## 조건을 실제로 채웠는가(개발용 전 칸 해금과 무관 — 알림은 이것만 본다).
+func _skin_met(e: Dictionary) -> bool:
+	if e.is_empty():
+		return false
+	if e.need.is_empty():
+		return true
+	match e.need[0]:
+		"stars":
+			return total_stars() >= e.need[1]
+		"signs":
+			return sign_count() >= e.need[1]
+		"rescues":
+			return rescue_count() >= e.need[1]
+	return false
+
+
+## 고를 수 있는가. 개발용 전 칸 해금(dev_unlock_all) 동안은 모두 열어 본다.
+func is_skin_open(part: String, id: String) -> bool:
+	var e := Skins.find(part, id)
+	return not e.is_empty() and (dev_unlock_all or _skin_met(e))
+
+
+## 지금 입은 것의 id("" = 기본). 리플레이 모드·잠긴 것·모르는 값은 기본.
+func skin(part: String) -> String:
+	if replay_mode:
+		return ""
+	var id := str(_cfg.get_value(sec(SKIN_SECTION), part, ""))
+	return id if is_skin_open(part, id) else ""
+
+
+func skins() -> Dictionary:
+	var out := {}
+	for part: String in Skins.PARTS:
+		out[part] = skin(part)
+	return out
+
+
+func set_skin(part: String, id: String) -> void:
+	if replay_mode or not is_skin_open(part, id):
+		return
+	_cfg.set_value(sec(SKIN_SECTION), part, id)
+	_cfg.save(SAVE_PATH)
+
+
+## 잠긴 항목의 조건 글. 별은 다음 하나만 숫자, 그 뒤는 ???(전체 칸 수를 짐작하지 못하게). 마지막(전체 칸 수와 같은 수)은 끝까지 깨기 전엔 ???.
+func skin_need_text(part: String, id: String) -> String:
+	var e := Skins.find(part, id)
+	match e.need[0]:
+		"signs":
+			return tr("UI_NEED_SIGNS")
+		"rescues":
+			return tr("UI_NEED_RESCUES")
+	var next := 1 << 30
+	for p: String in Skins.PARTS:
+		for x: Dictionary in Skins.LIST[p]:
+			if not x.need.is_empty() and x.need[0] == "stars" and x.need[1] > total_stars():
+				next = mini(next, x.need[1])
+	var shown: bool = e.need[1] == next and (next < SLOT_COUNT or is_cleared(slot_id(SLOT_COUNT - 1)))
+	return tr("UI_NEED_STARS") % (str(e.need[1]) if shown else "???")
+
+
+## 새로 열렸는데 아직 알리지 않은 것의 이름들. 펫은 열두 줄을 한 이름으로 묶는다.
+func new_unlocks() -> PackedStringArray:
+	var out: PackedStringArray = []
+	if replay_mode:
+		return out
+	var seen: PackedStringArray = _cfg.get_value(sec(SKIN_SECTION), "seen", PackedStringArray())
+	for part: String in Skins.PARTS:
+		for e: Dictionary in Skins.LIST[part]:
+			if e.need.is_empty() or seen.has(part + "/" + e.id) or not _skin_met(e):
+				continue
+			var nm := tr(e.name) if part in ["hull", "flame"] else tr(Skins.PART_NAMES[part])
+			if not out.has(nm):
+				out.append(nm)
+	return out
+
+
+func mark_unlocks_seen() -> void:
+	if replay_mode or new_unlocks().is_empty():
+		return
+	var seen: PackedStringArray = []
+	for part: String in Skins.PARTS:
+		for e: Dictionary in Skins.LIST[part]:
+			if not e.need.is_empty() and _skin_met(e):
+				seen.append(part + "/" + e.id)
+	_cfg.set_value(sec(SKIN_SECTION), "seen", seen)
+	_cfg.save(SAVE_PATH)
+
+
 func get_best_fuel(id: String) -> float:
 	return float(_cfg.get_value(sec(id), "best_fuel", 0.0))
 
@@ -802,6 +899,18 @@ func goto_rescue_book() -> void:
 	current_stage_id = ""
 	clear_armed()
 	get_tree().change_scene_to_file(RESCUE_BOOK_SCENE)
+
+
+func goto_zodiac_book() -> void:
+	current_stage_id = ""
+	clear_armed()
+	get_tree().change_scene_to_file(ZODIAC_BOOK_SCENE)
+
+
+func goto_ship_dress() -> void:
+	current_stage_id = ""
+	clear_armed()
+	get_tree().change_scene_to_file(SHIP_DRESS_SCENE)
 
 
 func goto_licenses() -> void:

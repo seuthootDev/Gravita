@@ -38,6 +38,7 @@ func _ready() -> void:
 	rotation = 0.0
 	fuel_remaining = fuel_max
 	_booster_base_scale = booster_sprite.scale
+	GameState.Skins.dress($ShipSprite, booster_sprite, GameState.skins())  # 보기만(리플레이는 늘 기본)
 	_set_hull_capsule($BodyCollision)
 	_set_circle($Reach/ReachShape, BodyClass.SHIP_REACH_RADIUS)
 
@@ -286,6 +287,7 @@ func set_ghost(on: bool, world_off: Vector2, _turn := 0.0) -> void:
 				g.set(p.name, src.get(p.name))
 		g.visible = src.visible
 		g.modulate = src.modulate
+		g.self_modulate = src.self_modulate
 		g.scale = src.scale
 		g.position = src.position + d
 		g.rotation = src.rotation

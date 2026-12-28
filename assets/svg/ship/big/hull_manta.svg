@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40">
+<!-- gravita: hull_manta, 64x40, 원점=중심, 기수=+X -->
+<defs>
+<linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#8FF0DC"/><stop offset="0.5" stop-color="#3FB8AE"/><stop offset="1" stop-color="#1F6E78"/>
+</linearGradient>
+</defs>
+<rect x="4" y="15.5" width="8" height="9" rx="2" fill="#4A5570" stroke="#7D8AA6" stroke-width="1.2"/>
+<path d="M61 20 C55 13.6 49 11.6 42 7 C33 1.4 19 0.8 6 4 C13 8.6 15 13.6 12 20 C15 26.4 13 31.4 6 36 C19 39.2 33 38.6 42 33 C49 28.4 55 26.4 61 20 Z" fill="url(#hull)" stroke="#D6FFF6" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M57 17.2 L62.4 14.6 M57 22.8 L62.4 25.4" stroke="#8FF0DC" stroke-width="2" stroke-linecap="round"/>
+<path d="M40 11.5 C32 8 23 7 14 7.4 M40 28.5 C32 32 23 33 14 32.6" fill="none" stroke="#0B2A33" stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round"/>
+<g fill="#F4FFD8"><circle cx="34" cy="11.6" r="1.4"/><circle cx="28" cy="9.8" r="1.2"/><circle cx="22" cy="9" r="1"/><circle cx="34" cy="28.4" r="1.4"/><circle cx="28" cy="30.2" r="1.2"/><circle cx="22" cy="31" r="1"/></g>
+<ellipse cx="45" cy="18.6" rx="6.6" ry="3.9" fill="#4FD1FF" stroke="#BFF0FF" stroke-width="1.2"/>
+<ellipse cx="43.2" cy="17.3" rx="2.6" ry="1.2" fill="#FFFFFF" fill-opacity="0.75"/>
+</svg>

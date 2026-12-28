@@ -1,0 +1,80 @@
+extends RefCounted
+
+## 우주선 꾸미기 표(설계 docs/superpowers/specs/2026-12-28-rewards-zodiac-skins-design.md 4·5절). 전부 보기용 — 충돌·물리와 무관(펫 능력만 StageBase).
+## 고른 값·열림 조건·저장 = GameState(skin·is_skin_open·set_skin). 리플레이 모드는 늘 기본 모습.
+## name = 번역 키, need = [조건, 수]: stars = 별 수, signs = 황도 12궁 모두, rescues = 구조 12마리 모두. 첫 줄 = 기본.
+## big = 꾸미기 화면 미리보기용 같은 그림(가져오기 배율만 큼).
+const PARTS := ["hull", "flame", "aura", "pet"]
+const PART_NAMES := {"hull": "UI_DRESS_HULL", "flame": "UI_DRESS_FLAME", "aura": "UI_DRESS_AURA", "pet": "UI_DRESS_PET"}
+const DIR := "res://assets/svg/ship/"
+const Rescues := preload("res://scenes/core/Rescues.gd")
+const LIST := {
+	"hull": [
+		{"id": "", "name": "SKIN_DEFAULT", "file": "ship.svg", "need": []},
+		{"id": "swallow", "name": "SKIN_HULL2", "file": "hull_swallow.svg", "need": ["stars", 60]},
+		{"id": "manta", "name": "SKIN_HULL3", "file": "hull_manta.svg", "need": ["stars", 120]},
+	],
+	"flame": [
+		{"id": "", "name": "SKIN_DEFAULT", "file": "flame.svg", "need": []},
+		{"id": "blue", "name": "SKIN_BLUE", "file": "flame_blue.svg", "need": ["stars", 30]},
+		{"id": "violet", "name": "SKIN_VIOLET", "file": "flame_violet.svg", "need": ["stars", 90]},
+		{"id": "white", "name": "SKIN_WHITE", "file": "flame_white.svg", "need": ["stars", 150]},
+	],
+	"aura": [
+		{"id": "", "name": "UI_OFF", "need": []},
+		{"id": "on", "name": "UI_ON", "need": ["signs", 12]},
+	],
+	"pet": [
+		{"id": "", "name": "UI_NONE", "need": []},
+		{"id": "sprout", "name": "CREATURE_01", "need": ["rescues", 12], "color": Color("#8EE07A")},
+		{"id": "twins", "name": "CREATURE_02", "need": ["rescues", 12], "color": Color("#FFB3C7")},
+		{"id": "cyclops", "name": "CREATURE_03", "need": ["rescues", 12], "color": Color("#FFA25C")},
+		{"id": "peepers", "name": "CREATURE_04", "need": ["rescues", 12], "color": Color("#7FE0E8")},
+		{"id": "foxtail", "name": "CREATURE_05", "need": ["rescues", 12], "color": Color("#FF8A5C")},
+		{"id": "jelly", "name": "CREATURE_06", "need": ["rescues", 12], "color": Color("#F29BE6")},
+		{"id": "crystal", "name": "CREATURE_07", "need": ["rescues", 12], "color": Color("#7CF0C0")},
+		{"id": "snail", "name": "CREATURE_08", "need": ["rescues", 12], "color": Color("#F2D06B")},
+		{"id": "moth", "name": "CREATURE_09", "need": ["rescues", 12], "color": Color("#F7E6B0")},
+		{"id": "star", "name": "CREATURE_10", "need": ["rescues", 12], "color": Color("#FFE05C")},
+		{"id": "spiky", "name": "CREATURE_11", "need": ["rescues", 12], "color": Color("#FF7A8A")},
+		{"id": "longneck", "name": "CREATURE_12", "need": ["rescues", 12], "color": Color("#B7E35C")},
+	],
+}
+const AURA_FLAME := "flame_gold.svg"
+## 성좌의 빛 세기(약함 0.6 · 보통 1.0 · 강함 1.5, 기본 = 보통). 몸체 금빛 물들이기도 이 값을 따른다.
+const AURA_STRENGTH := 1.0
+const AURA_GOLD := Color(1.0, 0.86, 0.52)
+
+
+static func find(part: String, id: String) -> Dictionary:
+	for e: Dictionary in LIST[part]:
+		if e.id == id:
+			return e
+	return {}
+
+
+static func texture(file: String, big := false) -> Texture2D:
+	return load(DIR + ("big/" if big else "") + file)
+
+
+static func pet_texture(id: String) -> Texture2D:
+	return load(Rescues.DIR + id + ".svg")
+
+
+## 고른 몸체·불꽃·성좌의 빛을 선체·불꽃 스프라이트에 입힌다. sel = {hull, flame, aura}. 게임·크레딧·미리보기가 같이 쓴다.
+## 성좌의 빛은 선체 스프라이트의 자식이라 숨김·렌즈 어긋남·둘째 상을 그대로 따라간다.
+static func dress(hull: Sprite2D, flame: Sprite2D, sel: Dictionary, big := false, strength := AURA_STRENGTH) -> void:
+	var on: bool = sel.get("aura", "") != ""
+	hull.texture = texture(find("hull", sel.get("hull", "")).file, big)
+	flame.texture = texture(AURA_FLAME if on else find("flame", sel.get("flame", "")).file, big)
+	hull.self_modulate = Color.WHITE.lerp(AURA_GOLD, minf(0.75 * strength, 1.0)) if on else Color.WHITE
+	var aura := hull.get_node_or_null("ShipAura")
+	if aura != null:
+		hull.remove_child(aura)
+		aura.queue_free()
+	if on:
+		aura = Node2D.new()
+		aura.set_script(load("res://scenes/objects/ship/ShipAura.gd"))
+		aura.name = "ShipAura"
+		hull.add_child(aura)
+		aura.setup(hull.texture, strength)

@@ -59,7 +59,8 @@ func _ready() -> void:
 	start_button = _menu_item("이어하기", "%d · %s" % [cont + 1, tr(GameState.SLOT_NAMES[cont])], _on_continue.bind(cont))
 	left.add_child(start_button)
 	left.add_child(_menu_item("스테이지 선택", "", GameState.goto_stage_select))
-	left.add_child(_menu_item(tr("UI_BOOK_TITLE"), "%d / %d" % [GameState.rescue_count(), GameState.Rescues.LIST.size()], GameState.goto_rescue_book))
+	left.add_child(_menu_item(tr("UI_COLLECTION"), "" if GameState.new_unlocks().is_empty() else tr("UI_UNLOCKED") % ", ".join(GameState.new_unlocks()),
+		GameState.goto_rescue_book if GameState.new_unlocks().is_empty() else GameState.goto_ship_dress))
 	left.add_child(_menu_item(tr("UI_LICENSES_TITLE"), "", GameState.goto_licenses))
 	quit_button = _menu_item("종료", "", _on_quit_pressed)
 	left.add_child(quit_button)

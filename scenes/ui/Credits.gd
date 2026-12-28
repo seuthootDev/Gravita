@@ -5,8 +5,6 @@ extends Node2D
 ## 모든 움직임은 자체 프레임 시계 _f(_physics_process, 빨리 감기면 한 물리 프레임에 FAST_STEP) — 실제 시간을 쓰지 않는다.
 ## 회상 비행(TCb) = world 안 우주선 뒤 _parade(CreditParade.gd, 기믹 표·지나가는 프레임 기준점은 거기). 문장이 나타나는 프레임 = sentence_start.
 
-const SHIP_TEX := preload("res://assets/svg/ship/ship.svg")
-const FLAME_TEX := preload("res://assets/svg/ship/flame.svg")
 const EARTH_TEX := preload("res://assets/svg/planets/earth.svg")
 
 ## 시 줄 키(초안 영어판 원문 = en). 한 묶음 = 한 문장(사람 2026-12-28: 스크롤 대신 한 문장씩 나타났다 사라짐).
@@ -60,7 +58,6 @@ const LICENSE_GAP := 60.0      # 카드 아래 → 라이선스 열 첫 줄
 const PARADE_TINT := Color(0.86, 0.86, 0.92, 1.0)  # 회상 기믹은 살짝 어둡게(글·우주선이 앞)
 const PARADE_TINT_CARD := Color(0.42, 0.42, 0.5, 1.0)  # 카드 동안은 더 어둡게(카드 글이 기믹 위에 놓임)
 
-var ship_texture: Texture2D = SHIP_TEX  # TS(우주선 스킨)가 여기에 고른 스킨을 넣는다
 var speed_mult := 1                     # 테스트(FlowRunner)가 크게 줘서 빨리 감음
 var card_style := CARD_STYLE            # 스크린샷 도구가 _ready 전에 "b"로 바꿔 (나)를 찍음
 
@@ -121,13 +118,12 @@ func _ready() -> void:
 	_ship = Node2D.new()
 	_world.add_child(_ship)
 	_flame = Sprite2D.new()
-	_flame.texture = FLAME_TEX
 	_flame.position = Vector2(-31, 0)
 	_flame.scale = Vector2(0.6, 0.6)
 	_ship.add_child(_flame)
 	_ship_sprite = Sprite2D.new()
-	_ship_sprite.texture = ship_texture
 	_ship_sprite.scale = Vector2(0.6, 0.6)
+	GameState.Skins.dress(_ship_sprite, _flame, GameState.skins())  # 고른 꾸미기 그대로
 	_ship.add_child(_ship_sprite)
 	_cam = Camera2D.new()
 	_world.add_child(_cam)

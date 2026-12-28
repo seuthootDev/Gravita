@@ -24,7 +24,8 @@ func _ready() -> void:
 
 	var n := GameState.rescue_count()
 	var all := n == Rescues.LIST.size()
-	UiKit.top_bar(self, tr("UI_BOOK_BACK"), GameState.goto_menu, tr("UI_BOOK_DONE" if all else "UI_BOOK_TITLE"), "%d / %d" % [n, Rescues.LIST.size()])
+	UiKit.top_bar(self, tr("UI_BOOK_BACK"), GameState.goto_menu, "", "%d / %d" % [n, Rescues.LIST.size()])
+	UiKit.collection_tabs(self, 0)
 
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
@@ -60,7 +61,7 @@ func _ready() -> void:
 	_p_item = _wrapped(13, UiKit.C_PEACH)
 	pv.add_child(_p_item)
 	var how := _wrapped(12, UiKit.C_MUTED)
-	how.text = tr("UI_BOOK_HOW")
+	how.text = tr("UI_BOOK_DONE" if all else "UI_BOOK_HOW")
 	pv.add_child(how)
 
 	var hint := UiKit.label(tr("UI_BOOK_HINT"), 12, UiKit.C_MUTED)
@@ -75,6 +76,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		GameState.goto_menu()
+	else:
+		UiKit.collection_key(self, event, 0)
 
 
 func _is_saved(i: int) -> bool:
