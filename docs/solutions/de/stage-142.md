@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage142_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage142_star.gif)
 
 ![Flugbahn](../path/stage142_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage142_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage142_normal.gif)
 
 ![Flugbahn](../path/stage142_normal.webp)
 

@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage100_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage100_star.gif)
 
 ![Маршрут](../path/stage100_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Обычное решение
 
-![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage100_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage100_normal.gif)
 
 ![Маршрут](../path/stage100_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Предмет:** Без способности. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage100_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage100_item.gif)
 
 ![Маршрут](../path/stage100_item.webp)
 

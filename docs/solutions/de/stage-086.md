@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage086_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage086_star.gif)
 
 ![Flugbahn](../path/stage086_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage086_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage086_normal.gif)
 
 ![Flugbahn](../path/stage086_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Item:** Schild.
 
-![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage086_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage086_item.gif)
 
 ![Flugbahn](../path/stage086_item.webp)
 

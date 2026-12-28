@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage038_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage038_star.gif)
 
 ![Trajet](../path/stage038_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Solution normale
 
-![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage038_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage038_normal.gif)
 
 ![Trajet](../path/stage038_normal.webp)
 

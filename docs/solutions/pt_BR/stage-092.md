@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage092_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage092_star.gif)
 
 ![Rota](../path/stage092_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Solução normal
 
-![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage092_normal.gif)
+![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage092_normal.gif)
 
 ![Rota](../path/stage092_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Gravidade fraca. O anel no GIF marca o alvo.
 
-![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage092_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage092_item.gif)
 
 ![Rota](../path/stage092_item.webp)
 

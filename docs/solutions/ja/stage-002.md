@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage002_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage002_star.gif)
 
 ![軌跡](../path/stage002_star.webp)
 
@@ -25,7 +25,7 @@
 
 **アイテム:** 重力強化. GIFでリングが付いた天体に使います。
 
-![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage002_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage002_item.gif)
 
 ![軌跡](../path/stage002_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage035_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage035_star.gif)
 
 ![航线](../path/stage035_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage035_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage035_normal.gif)
 
 ![航线](../path/stage035_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **道具:** 燃料 1.5 倍.
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage035_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage035_item.gif)
 
 ![航线](../path/stage035_item.webp)
 

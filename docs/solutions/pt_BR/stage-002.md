@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage002_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage002_star.gif)
 
 ![Rota](../path/stage002_star.webp)
 
@@ -25,7 +25,7 @@ Igual à solução com estrela.
 
 **Item:** Gravidade forte. O anel no GIF marca o alvo.
 
-![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage002_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage002_item.gif)
 
 ![Rota](../path/stage002_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage087_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage087_star.gif)
 
 ![軌跡](../path/stage087_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## 通常の解答
 
-![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage087_normal.gif)
+![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage087_normal.gif)
 
 ![軌跡](../path/stage087_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **アイテム:** シールド.
 
-![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/stage087_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage087_item.gif)
 
 ![軌跡](../path/stage087_item.webp)
 

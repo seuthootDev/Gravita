@@ -10,7 +10,7 @@ from texts import LANG_NAMES, LANGS, item, t
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = "docs/solutions"
 # GIF 자리 = Cloudinary(upload_gifs.py가 올린다). 다른 곳으로 옮기면 이 줄만 바꾼다.
-GIF_BASE = "https://res.cloudinary.com/dvnfrjqcr/image/upload/v3/gravita/"  # v3 = 1배속, 게임 화면 전체(1152x648). GIF를 바꿔 올리면 숫자를 올린다(옛 그림이 캐시에 남지 않게)
+GIF_BASE = "https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/"  # v4 = 1배속, 게임 화면 전체, 영어 UI 포함. GIF를 바꿔 올리면 숫자를 올린다(옛 그림이 캐시에 남지 않게)
 PATH_BASE = "../path/"  # 결과 화면 경로 사진
 LAST = 150
 
