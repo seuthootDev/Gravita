@@ -76,6 +76,11 @@ func finish_reveal() -> void:
 	_show(1.0)
 
 
+## 연출이 시작된 뒤 지난 시간(초).
+func elapsed() -> float:
+	return _t * REVEAL_SEC
+
+
 func is_revealing() -> bool:
 	return _playing
 

@@ -196,6 +196,7 @@ func _follow_finale(ship_pos: Vector2, hole: Node2D, delta: float) -> void:
 	position = clamp_center(position.lerp(r.get_center(), w), z)
 
 
+## 결과(별자리 카드는 HUD가 연출 뒤에 부른다): 전체 보기로 물러나고 둘러보기를 켠다.
 func _on_result() -> void:
 	_follow_f = -1
 	_result_f = 0

@@ -743,15 +743,18 @@ func _dim_world(v: float) -> void:
 	_stage.zodiac.modulate = Color(1.0 / v, 1.0 / v, 1.0 / v, 1.0)
 
 
-## 연출 중 아무 키(R·Enter·Space)나 클릭 = 카드로 건너뛴다. Esc는 평소대로 나간다.
+## 연출 중 R·Enter·Space·왼쪽 클릭 = 카드로 건너뛴다. 추진하던 손이 바로 건너뛰지 않게 처음 SIGN_HOLD초는 삼키기만 한다.
+const SIGN_HOLD := 0.4
+
+
 func _input(event: InputEvent) -> void:
 	if _sign_wait < 0:
 		return
 	var k := event as InputEventKey
 	var mb := event as InputEventMouseButton
-	if (k and k.pressed and k.keycode != KEY_ESCAPE) or (mb and mb.pressed):
+	if (k and k.pressed and k.keycode in [KEY_R, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]) or (mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT):
 		get_viewport().set_input_as_handled()
-		if not (k and k.echo):
+		if not (k and k.echo) and _stage.zodiac.elapsed() >= SIGN_HOLD:
 			_open_sign_card()
 
 
@@ -762,6 +765,9 @@ func _open_sign_card() -> void:
 	_sign_wait = -1
 	_sign_card = true
 	_stage.zodiac.finish_reveal()
+	var cam := _stage.get_node_or_null(StageCamera.NAME)
+	if cam:
+		cam._on_result()
 	var key: String = GameState.Zodiac.LIST[i].key
 	var glyph := Control.new()
 	glyph.custom_minimum_size = Vector2(44, 44)
@@ -919,6 +925,9 @@ func _place_note() -> void:
 	var sz := _result_panel.size
 	if _sign_card:  # 별자리 카드: 방금 찾은 별자리에서 가장 먼 구석
 		var at: Vector2 = _stage.zodiac.get_global_transform_with_canvas().origin
+		var cam := _stage.get_node_or_null(StageCamera.NAME)
+		if cam:  # 큰 맵은 곧 전체 보기로 물러난다 — 그때 자리로 고른다
+			at = cam.result_canvas_xform() * _stage.zodiac.global_position
 		var best := -1.0
 		for c: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
 			var p := Vector2.ONE * NOTE_MARGIN + (view - sz - Vector2.ONE * NOTE_MARGIN * 2.0) * c

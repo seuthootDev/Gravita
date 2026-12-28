@@ -40,7 +40,7 @@ func cheer() -> void:
 
 
 func _goal() -> Vector2:
-	return ship.global_position + ship.lens_offset + Vector2(-BACK, -SIDE).rotated(ship.rotation)
+	return ship.global_position + ship.lens_offset + Vector2(-BACK, -SIDE).rotated(ship.rotation + ship.lens_turn)
 
 
 func _process(delta: float) -> void:

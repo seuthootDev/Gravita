@@ -45,12 +45,16 @@ const AURA_FLAME := "flame_gold.svg"
 const AURA_STRENGTH := 1.0
 const GILD := "shader_type canvas_item;
 uniform float amount = 0.75;
+varying vec4 tint;
+void vertex() {
+	tint = COLOR;
+}
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float l = dot(c.rgb, vec3(0.30, 0.55, 0.15));
 	vec3 gold = mix(vec3(0.30, 0.17, 0.04), vec3(1.0, 0.80, 0.36), smoothstep(0.02, 0.62, l));
 	gold = mix(gold, vec3(1.0, 0.97, 0.86), smoothstep(0.62, 1.0, l));
-	COLOR = vec4(mix(c.rgb, gold, amount), c.a);
+	COLOR = vec4(mix(c.rgb, gold, amount), c.a) * tint;
 }"
 static var _gild: Shader
 

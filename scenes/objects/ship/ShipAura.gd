@@ -9,8 +9,12 @@ render_mode blend_add, unshaded;
 uniform sampler2D hull : filter_linear;
 uniform vec4 gold : source_color = vec4(1.0, 0.80, 0.38, 1.0);
 uniform float strength = 1.0;
+varying vec4 tint;
 const vec2 BOX = vec2(96.0, 72.0);
 const vec2 HULL = vec2(64.0, 40.0);
+void vertex() {
+	tint = COLOR;
+}
 float body(vec2 p) {
 	vec2 uv = p / HULL + 0.5;
 	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
@@ -30,7 +34,7 @@ void fragment() {
 	a = a / 24.0;
 	float out_side = 1.0 - body(p);
 	float breath = 0.78 + 0.22 * sin(TIME * 3.7);
-	COLOR = vec4(gold.rgb * a * out_side * breath * 1.25 * strength, 1.0);
+	COLOR = vec4(gold.rgb * a * out_side * breath * 1.25 * strength * tint.rgb * tint.a, 1.0);
 }"
 
 static var _shader: Shader

@@ -116,12 +116,32 @@ func _t_sign_card() -> void:
 	Input.parse_input_event(k)
 	for i in 3:
 		await get_tree().process_frame
+	_check("a tap right at the find does not skip the reveal", hud._result_panel == null and s.zodiac.is_revealing())
+	for i in 30:
+		await get_tree().physics_frame
+	k = k.duplicate()
+	Input.parse_input_event(k)
+	for i in 3:
+		await get_tree().process_frame
 	var first: Control = hud._result_panel
 	_check("a key skips to the card", first != null and not s.zodiac.is_revealing())
 	for i in 150:
 		await get_tree().physics_frame
 	_check("only one card opens", hud._result_panel == first and hud._sign_wait == -1)
 	_check("the flight stays stopped", s.finished and s.frame == s.flight_trail.size() + s.launched_at_frame)
+	s.free()
+	# 큰 맵: 카드가 뜨면 전체 보기로 물러나고 둘러볼 수 있다.
+	r = JSON.parse_string(FileAccess.get_file_as_string("res://docs/tasks/zodiac-reach.json"))[3]
+	s = load(GameState.STAGES[GameState.stage_index("stage40")].path).instantiate()
+	s.input = ThrustInput.replay(PackedInt32Array(r.thrust), int(r.launch))
+	add_child(s)
+	while not s.finished:
+		await get_tree().physics_frame
+	for i in 180:
+		await get_tree().physics_frame
+	var cam: Node = s.get_node("StageCamera")
+	_check("big map: the player can look around after the card", s.get_node("HUD")._result_panel != null and cam._can_look()
+		and is_equal_approx(cam.zoom.x, cam.fit_zoom))
 	s.free()
 
 
@@ -252,6 +272,11 @@ func _attempt(s: Node, kind: String, want: bool, other := "", other_want := fals
 
 func _t_pet() -> void:
 	var s := _pet_stage(31)
+	s.ship.rotation = 0.3
+	s.ship.lens_turn = 0.9
+	var back: Vector2 = s.pet._goal() - s.ship.global_position
+	s.ship.lens_turn = 0.0
+	_check("pet follows the drawn heading inside a lens ring", absf(angle_difference(back.angle(), (s.pet._goal() - s.ship.global_position).angle() + 0.9)) < 0.01)
 	for kind in ["fuel", "shield"]:
 		var hits := 0
 		var same := true
