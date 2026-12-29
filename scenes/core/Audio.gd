@@ -78,6 +78,8 @@ const MUSIC_TRACK_DB := {
 }
 const THRUST_DB := -12.0
 const FADE := 0.8
+## 다른 곡에 갔다 오면 멈춘 자리부터 잇는 곡(사람 2026-12-30: 테서랙트 방·메뉴에 갔다 와도 스테이지 곡이 처음부터 나오지 않게).
+const RESUME: Array[String] = ["stage"]
 ## 같은 효과음은 이 프레임 수 안에 한 번만(시계 대신 프레임 수 — checks.sh 결정성 규칙).
 const SAME_SFX_GAP_F := 4
 const FOCUS_QUIET_F := 15
@@ -87,6 +89,8 @@ var _music_key := ""
 var _music_idx := 0
 var _music: Array[AudioStreamPlayer] = []
 var _music_cur := 0
+var _music_pos := {}  # RESUME 곡이 멈춘 자리(초)
+var _fades := {}  # 플레이어 → 진행 중인 페이드
 var _pool: Array[AudioStreamPlayer] = []
 var _pool_i := 0
 var _thrust: AudioStreamPlayer
@@ -186,31 +190,42 @@ func _load(path: String, loop := false) -> AudioStream:
 func play_music(key: String) -> void:
 	if key == _music_key or not MUSIC.has(key):
 		return
+	_keep_music_pos()
 	_music_key = key
 	_music_idx = 0
-	_crossfade(MUSIC[key][0], MUSIC[key].size() == 1)
+	_crossfade(MUSIC[key][0], MUSIC[key].size() == 1, float(_music_pos.get(key, 0.0)))
+
+
+func _keep_music_pos() -> void:
+	if _music_key in RESUME and _music[_music_cur].playing:
+		_music_pos[_music_key] = _music[_music_cur].get_playback_position()
 
 
 func stop_music() -> void:
+	_keep_music_pos()
 	_music_key = ""
 	for p in _music:
 		_fade(p, -80.0, FADE, true)
 
 
-func _crossfade(path: String, loop: bool) -> void:
+func _crossfade(path: String, loop: bool, from := 0.0) -> void:
 	var old := _music[_music_cur]
 	_music_cur = 1 - _music_cur
 	var p := _music[_music_cur]
 	p.stream = _load(path, loop)
 	p.volume_db = -40.0
-	p.play()
+	p.play(from)
 	_fade(p, float(MUSIC_TRACK_DB.get(path, -12.0)), FADE, false)
 	if old.playing:
 		_fade(old, -80.0, FADE, true)
 
 
 func _fade(p: AudioStreamPlayer, db: float, sec: float, stop_after: bool) -> void:
+	# 앞 페이드를 끊는다: 0.8초 안에 곡이 다시 바뀌면 옛 페이드 끝의 stop이 새 곡을 꺼 버린다.
+	if _fades.has(p) and _fades[p].is_valid():
+		_fades[p].kill()
 	var tw := create_tween()
+	_fades[p] = tw
 	tw.tween_property(p, "volume_db", db, sec)
 	if stop_after:
 		tw.tween_callback(p.stop)
