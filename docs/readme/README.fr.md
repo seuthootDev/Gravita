@@ -30,6 +30,10 @@ Votre vaisseau n'a que quelques secondes de carburant. Partez au bon moment, lai
 
 Le jeu n'est pas signé, Windows peut donc afficher un avertissement. Choisissez **Informations complémentaires**, puis **Exécuter quand même**.
 
+## Soutenir
+
+Gravita est gratuit. Si le jeu vous plaît, vous pouvez soutenir son développement sur [GitHub Sponsors](https://github.com/sponsors/seuthootDev).
+
 ## Commandes
 
 | | |

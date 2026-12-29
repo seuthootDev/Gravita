@@ -30,6 +30,10 @@
 
 코드 서명이 없어 Windows 경고가 뜰 수 있습니다. **추가 정보**를 누른 뒤 **실행**을 누르세요.
 
+## 후원
+
+Gravita는 무료입니다. 재미있게 즐기셨다면 [GitHub Sponsors](https://github.com/sponsors/seuthootDev)에서 개발을 후원할 수 있습니다.
+
 ## 조작
 
 | | |

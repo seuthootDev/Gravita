@@ -1,2 +1,6 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+
+# GitHub language bar: count the game itself, not build tools or third-party add-ons.
+tools/** linguist-detectable=false
+addons/** linguist-vendored

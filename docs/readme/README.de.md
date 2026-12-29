@@ -30,6 +30,10 @@ Dein Schiff hat nur für wenige Sekunden Treibstoff. Starte im richtigen Moment,
 
 Das Spiel ist nicht signiert, daher kann Windows eine Warnung anzeigen. Wähle **Weitere Informationen** und dann **Trotzdem ausführen**.
 
+## Unterstützen
+
+Gravita ist kostenlos. Wenn es dir gefällt, kannst du die Entwicklung über [GitHub Sponsors](https://github.com/sponsors/seuthootDev) unterstützen.
+
 ## Steuerung
 
 | | |

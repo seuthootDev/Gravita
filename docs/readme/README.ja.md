@@ -30,6 +30,10 @@
 
 コード署名がないため、Windows の警告が出ることがあります。**詳細情報**、**実行** の順に選んでください。
 
+## 支援
+
+Gravita は無料です。気に入っていただけたら、[GitHub Sponsors](https://github.com/sponsors/seuthootDev) で開発を支援できます。
+
 ## 操作方法
 
 | | |

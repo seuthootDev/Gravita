@@ -30,6 +30,10 @@ Twój statek ma paliwo tylko na kilka sekund. Wystartuj w odpowiedniej chwili, p
 
 Gra nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie. Wybierz **Więcej informacji**, a potem **Uruchom mimo to**.
 
+## Wsparcie
+
+Gravita jest darmowa. Jeśli ci się podoba, możesz wesprzeć jej rozwój na [GitHub Sponsors](https://github.com/sponsors/seuthootDev).
+
 ## Sterowanie
 
 | | |

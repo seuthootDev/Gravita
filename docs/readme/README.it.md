@@ -30,6 +30,10 @@ La tua nave ha carburante solo per pochi secondi. Parti al momento giusto, lasci
 
 Il gioco non ha una firma digitale, quindi Windows può mostrare un avviso. Scegli **Ulteriori informazioni**, poi **Esegui comunque**.
 
+## Sostieni il gioco
+
+Gravita è gratuito. Se ti piace, puoi sostenerne lo sviluppo su [GitHub Sponsors](https://github.com/sponsors/seuthootDev).
+
 ## Comandi
 
 | | |

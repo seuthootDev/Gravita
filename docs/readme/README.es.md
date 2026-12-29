@@ -30,6 +30,10 @@ Tu nave solo lleva unos segundos de combustible. Lánzate en el momento justo, d
 
 El juego no tiene firma de código, así que Windows puede mostrar un aviso. Elige **Más información** y luego **Ejecutar de todas formas**.
 
+## Apoyar
+
+Gravita es gratis. Si te gusta, puedes apoyar su desarrollo en [GitHub Sponsors](https://github.com/sponsors/seuthootDev).
+
 ## Controles
 
 | | |

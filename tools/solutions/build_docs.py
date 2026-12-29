@@ -119,6 +119,7 @@ def index_page(data, nm, lang):
 
 
 RELEASE = "https://github.com/seuthootDev/Gravita/releases/latest"
+SPONSOR = "https://github.com/sponsors/seuthootDev"
 
 
 def readme(lang):
@@ -131,6 +132,7 @@ def readme(lang):
          '<p align="center">', pic(1), pic(2), pic(3), pic(4), "</p>", "",
          "## " + T("features_h"), ""] + ["- " + T("f%d" % i) for i in range(1, 6)]
     o += ["", "## " + T("dl_h"), "", "1. " + T("dl1") % RELEASE, "2. " + T("dl2"), "", T("dl3")]
+    o += ["", "## " + T("sup_h"), "", T("sup") % SPONSOR]
     o += ["", "## " + T("controls_h"), "", "| | |", "|---|---|", "| %s | `Enter` |" % T("launch"), "| %s | %s |" % (T("boost"), T("k_boost")),
           "| %s | `R` |" % T("restart"), "| %s | `Esc` |" % T("menu"), "", T("set_note")]
     o += ["", "## " + T("run_h"), ""] + ["%d. %s" % (i, T("run%d" % i)) for i in (1, 2, 3)]

@@ -30,6 +30,10 @@ Your ship carries only a few seconds of fuel. Launch at the right moment, let pl
 
 The game is not code-signed, so Windows may show a warning. Choose **More info**, then **Run anyway**.
 
+## Support
+
+Gravita is free. If you enjoy it, you can support its development on [GitHub Sponsors](https://github.com/sponsors/seuthootDev).
+
 ## Controls
 
 | | |

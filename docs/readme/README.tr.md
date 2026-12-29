@@ -30,6 +30,10 @@ Geminin yalnızca birkaç saniyelik yakıtı var. Doğru anda fırlat, gezegenle
 
 Oyunun kod imzası yok, bu yüzden Windows bir uyarı gösterebilir. **Ek bilgi**, ardından **Yine de çalıştır** seçeneğini seçin.
 
+## Destek
+
+Gravita ücretsizdir. Beğendiyseniz geliştirilmesini [GitHub Sponsors](https://github.com/sponsors/seuthootDev) üzerinden destekleyebilirsiniz.
+
 ## Kontroller
 
 | | |

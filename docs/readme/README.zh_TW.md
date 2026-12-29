@@ -30,6 +30,10 @@
 
 遊戲沒有程式碼簽章，Windows 可能會顯示警告。請選擇**其他資訊**，再選擇**仍要執行**。
 
+## 贊助
+
+Gravita 是免費的。如果你喜歡它，可以在 [GitHub Sponsors](https://github.com/sponsors/seuthootDev) 上贊助開發。
+
 ## 操作方式
 
 | | |
