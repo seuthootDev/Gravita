@@ -116,11 +116,17 @@ else pass "stage scenes use size classes only"; fi
 # picture while the file looks right. Fix: write the same content once with filesystem_manage(write_text).
 # Skipped when .godot/ is absent (fresh checkout).
 if [ -d .godot/imported ]; then
-  stale=""
-  for f in assets/svg/*/*.svg; do
-    d=$(grep '^dest_files=' "$f.import" 2>/dev/null | cut -d'"' -f2 | sed 's#^res://##')
-    if [ -z "$d" ] || [ ! -f "$d" ] || [ "$f" -nt "$d" ]; then stale="$stale $f"; fi
-  done
+  stale=$(python - <<'PY'
+# one process for all files (three per file took minutes on Windows)
+import glob,os,re
+for f in sorted(glob.glob('assets/svg/*/*.svg')):
+    f=f.replace(os.sep,'/')
+    try: m=re.search(r'^dest_files=[^"\n]*"(?:res://)?([^"]*)"',open(f+'.import',encoding='utf8').read(),re.M)
+    except OSError: m=None
+    d=m.group(1) if m else ''
+    if not d or not os.path.isfile(d) or os.stat(f).st_mtime_ns>os.stat(d).st_mtime_ns: print(' '+f,end='')
+PY
+)
   if [ -n "$stale" ]; then
     bad "SVG not (re)imported:$stale" "rewrite it via filesystem_manage(write_text) so the editor imports it"
   else pass "all SVGs imported and up to date"; fi
@@ -131,8 +137,9 @@ fi
 names=$(awk '/^const SLOT_NAMES/{f=1} f{print} f&&/\]$/{exit}' scenes/core/GameState.gd | grep -o '"[^"]*"' | tr '
 ' '|')
 blank=""
+IFS='|' read -r -d '' -a name_list <<< "$names"
 for n in $(grep -oE '\{"id": "stage[0-9]+"' scenes/core/GameState.gd | grep -oE '[0-9]+'); do
-  nm=$(echo "$names" | cut -d'|' -f"$n")
+  nm=${name_list[$((n - 1))]}
   [ "$nm" = '""' ] || [ -z "$nm" ] && blank="$blank stage$n"
 done
 if [ -n "$blank" ]; then
