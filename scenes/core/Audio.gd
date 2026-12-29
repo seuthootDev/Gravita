@@ -1,15 +1,15 @@
 extends Node
 
 ## 사운드(2026-12-13 사람 결정 — 곡·효과음 표 = docs/feedback/INBOX "배경음악 역할 확정"·"효과음 장면별 확정", 출처 = assets/audio/CREDITS.md).
-## 배경음악: 메뉴(게임 밖 화면 전체, 화면을 오가도 이어서) / 스테이지(Seaside 두 판 번갈아) / 테서랙트 방 / 하드 스테이지.
+## 배경음악: 메뉴(게임 밖 화면 전체, 화면을 오가도 이어서) / 스테이지(먹먹한 우주 배경) / 테서랙트 방 / 마지막 150.
 ## 효과음: sfx(key) 한 번 재생, 추진은 thrust(on) 반복. 게임 상태는 읽기만 한다(물리·리플레이 결정성과 무관 — StageAudio가 듣는다).
 ## 소리 크기 = "Music"·"SFX" 버스(여기서 만든다).
 
 const MUSIC := {
 	"menu": ["res://assets/audio/music/menu_synthwave_4k.mp3"],
-	"stage": ["res://assets/audio/music/stage_seaside_endless_waves.ogg", "res://assets/audio/music/stage_seaside_coral_reef.ogg"],
+	"stage": ["res://assets/audio/music/stage_helmet.ogg"],  # 헬멧 안처럼 먹먹한 바탕 + 가끔 음(사람 2026-12-29, 직접 합성)
 	"tess": ["res://assets/audio/music/tess_ludum_dare_32_05.ogg"],
-	"hard": ["res://assets/audio/music/hard_pondering_the_cosmos.mp3"],
+	"final": ["res://assets/audio/music/hard_pondering_the_cosmos.mp3"],  # 150 전용(사람 2026-12-29: 141~149는 일반 곡)
 	"credits": ["res://assets/audio/music/menu_synthwave_4k.mp3"],  # TC: 크레딧 곡 자리 — 사람이 곡을 고르면 이 파일만 바꿈(지금은 메뉴 곡 임시, ASSETS 대기)
 }
 const CREDITS_SCENE := "res://scenes/ui/Credits.tscn"
@@ -71,13 +71,10 @@ const SFX_DB := {
 ## 곡별 크기(dB, 곡마다 소리 크기가 달라 ≈ −26 LUFS로 맞춤).
 const MUSIC_TRACK_DB := {
 	"res://assets/audio/music/menu_synthwave_4k.mp3": -8.0,
-	"res://assets/audio/music/stage_seaside_endless_waves.ogg": -12.5,
-	"res://assets/audio/music/stage_seaside_coral_reef.ogg": -12.5,
+	"res://assets/audio/music/stage_helmet.ogg": -8.0,
 	"res://assets/audio/music/tess_ludum_dare_32_05.ogg": -11.0,
 	"res://assets/audio/music/hard_pondering_the_cosmos.mp3": -8.0,
 }
-## 하드 스테이지 배경음악을 쓰는 스테이지 id = 최종 구간 141~150(사람 결정 2026-12-14. 이중 테서랙트는 146~150만, 2026-12-21). 아직 없는 스테이지라 지금은 효과 없음.
-const HARD_STAGES: Array[String] = ["stage141", "stage142", "stage143", "stage144", "stage145", "stage146", "stage147", "stage148", "stage149", "stage150"]
 const THRUST_DB := -12.0
 const FADE := 0.8
 ## 같은 효과음은 이 프레임 수 안에 한 번만(시계 대신 프레임 수 — checks.sh 결정성 규칙).
@@ -218,7 +215,7 @@ func _fade(p: AudioStreamPlayer, db: float, sec: float, stop_after: bool) -> voi
 		tw.tween_callback(p.stop)
 
 
-## 곡이 여러 판(Seaside)이면 끝날 때 다음 판으로 넘어간다(한 판이면 루프라 끝나지 않는다).
+## 곡이 여러 판이면 끝날 때 다음 판으로 넘어간다(한 판이면 루프라 끝나지 않는다).
 func _on_music_finished(p: AudioStreamPlayer) -> void:
 	if p != _music[_music_cur] or _music_key == "":
 		return
@@ -232,7 +229,7 @@ func _on_music_finished(p: AudioStreamPlayer) -> void:
 	p.play()
 
 
-## 화면에 맞는 곡: 스테이지 씬이면 스테이지(하드 목록이면 하드), 그 밖은 메뉴. 테서랙트 방은 StageAudio가 바꾼다.
+## 화면에 맞는 곡: 스테이지 씬이면 스테이지(150이면 final), 그 밖은 메뉴. 테서랙트 방은 StageAudio가 바꾼다.
 func _process(delta: float) -> void:
 	_update_zones(delta)
 	var sc := get_tree().current_scene
@@ -264,7 +261,7 @@ func attach_stage(stage: Node) -> void:
 
 
 func stage_music_key(stage_id: String) -> String:
-	return "hard" if HARD_STAGES.has(stage_id) else "stage"
+	return "final" if GameState.is_final_stage(stage_id) else "stage"
 
 
 # ---------- 효과음 ----------

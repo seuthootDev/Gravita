@@ -18,9 +18,11 @@ The name "Gravita" and its logo: all rights reserved."""
 
 const MUSIC := """"Synthwave 4k" — The Cynic Project · cynicmusic.com · pixelsphere.org (OpenGameArt). Used with attribution. Menu and ending.
 
-"Week 26 - Seaside" and "Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle (abstractionmusic.com). CC0. Stages and tesseract rooms.
+"Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle (abstractionmusic.com). CC0. Tesseract rooms.
 
-"Pondering the Cosmos" — Ruskerdax (OpenGameArt). Public domain. Hard stages."""
+Normal stage music was synthesized for this game.
+
+"Pondering the Cosmos" — Ruskerdax (OpenGameArt). Public domain. Final stage."""
 
 const SOUND := """Kenney — Sci-Fi Sounds (kenney.nl). CC0. Thrust, crash, laser, enemy shot, shield, capsule.
 

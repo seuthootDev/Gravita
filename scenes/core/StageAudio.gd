@@ -81,7 +81,8 @@ func _on_tess_phase(ph: int) -> void:
 		return
 	if ph == TESS_ROOM:
 		Audio.sfx("tess_in")
-		Audio.play_music("tess")
+		if Audio.stage_music_key(str(st.stage_id)) != "final":  # 150은 방에서도 한 곡이 이어진다
+			Audio.play_music("tess")
 	elif ph != TESS_ROOM and _phase == TESS_ROOM:  # T157: 이중 MAIN2(phase = MAIN1)로 나올 때도
 		Audio.sfx("tess_out")
 		Audio.play_music(Audio.stage_music_key(str(st.stage_id)))

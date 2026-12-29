@@ -6,9 +6,9 @@
 | 파일 | 쓰는 곳 | 원곡 | 라이선스 | 크레딧 |
 |---|---|---|---|---|
 | `menu_synthwave_4k.mp3` | 메뉴(홈·스테이지 선택·엔딩) | "Synthwave 4k" — The Cynic Project (OpenGameArt) | **출처 표기 필요** (페이지 라이선스 칸 출시 전 재확인) | **The Cynic Project / cynicmusic.com / pixelsphere.org** |
-| `stage_seaside_endless_waves.ogg`, `stage_seaside_coral_reef.ogg` | 일반 스테이지(두 판 번갈아) | "Week 26 - Seaside" — Abstraction / Tallbeard Studios, Music Loop Bundle | CC0 | 의무 아님 — "Music: Abstraction / Tallbeard Studios" 권장 |
-| `tess_ludum_dare_32_05.ogg` | 테서랙트 방 | "Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle | CC0 | 위와 같음 |
-| `hard_pondering_the_cosmos.mp3` | 하드 스테이지(범위 미정 — `Audio.HARD_STAGES`) | "Pondering the Cosmos" — Ruskerdax (OpenGameArt) | 퍼블릭 도메인 | 의무 아님 — "Music: Ruskerdax" 권장 |
+| `stage_helmet.ogg` | 일반 스테이지(1~149) | 직접 합성(`tools/sfx/make_vacuum.py` vacuum_f) | 자체 제작 | — |
+| `tess_ludum_dare_32_05.ogg` | 테서랙트 방 | "Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle | CC0 | 의무 아님 — "Music: Abstraction / Tallbeard Studios" 권장 |
+| `hard_pondering_the_cosmos.mp3` | Stage 150(테서랙트 방 포함) | "Pondering the Cosmos" — Ruskerdax (OpenGameArt) | 퍼블릭 도메인 | 의무 아님 — "Music: Ruskerdax" 권장 |
 
 Tallbeard 라이선스 원문: `music/Tallbeard_LICENSE.txt`(CC0; NFT·AI 학습 용도는 작가가 지지하지 않음 — 게임 사용은 해당 없음).
 
