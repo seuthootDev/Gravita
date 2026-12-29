@@ -55,6 +55,8 @@ var _top_box: Control
 var _key_hint: Control
 ## T126a 테서랙트 층 표시(위 가운데 "본 맵 · 테서랙트 · 본 맵", 지금 층 밝게). 테서랙트 스테이지만.
 var _layer_box: Control
+var _layer_now := 0
+var _layer_short := false  # 자리가 모자라 지금 층만 글자로
 var _layer_labels: Array[Label] = []
 const C_TESS := Color(1.0, 0.70, 0.36)
 ## 클릭 판정: 중심에서 몸체 반경 + PICK_PAD 안(최소 PICK_MIN).
@@ -210,10 +212,6 @@ func _bar_row(box: VBoxContainer, text: String, bar: BrushBar) -> Label:
 func _build_layer_row() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	row.anchor_left = 0.5
-	row.anchor_right = 0.5
-	row.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	row.offset_top = 14
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
 	_layer_box = row
@@ -227,16 +225,36 @@ func _build_layer_row() -> void:
 			var arrow := _hud_label("›", 15, UiKit.C_MUTED)
 			row.add_child(arrow)
 		var l := _hud_label(("■  " if i % 2 == 1 else "●  ") + names[i], 14, UiKit.C_MUTED)
+		l.set_meta("full", l.text)
 		row.add_child(l)
 		_layer_labels.append(l)
 	_show_layer(0)
+	get_viewport().size_changed.connect(_place_layer_row)
+
+
+## 층 표시 줄은 위 가운데. 긴 스테이지 이름과 겹치면 이름 오른쪽으로 밀고, 그래도 넘치면 지금 층만 글자로 쓴다(이중 테서랙트 146~).
+func _place_layer_row() -> void:
+	var vw := get_viewport().get_visible_rect().size.x
+	_layer_box.reset_size()
+	var w := _layer_box.size.x
+	var x := (vw - w) * 0.5
+	var from := _top_box.position.x + (_top_box.get_child(0) as Control).get_minimum_size().x + 28.0
+	if maxf(x, from) + w > vw - 24.0 and not _layer_short:
+		_layer_short = true
+		_show_layer(_layer_now)
+		return
+	_layer_box.position = Vector2(maxf(x, from), 14.0)
 
 
 func _show_layer(ph: int) -> void:
+	_layer_now = ph
 	for i in _layer_labels.size():
 		var on := i == ph
+		var full: String = _layer_labels[i].get_meta("full")
+		_layer_labels[i].text = full if on or not _layer_short else full.left(1)
 		_layer_labels[i].add_theme_color_override("font_color", C_TESS if on else Color(UiKit.C_MUTED, 0.7))
-		_layer_labels[i].add_theme_font_size_override("font_size", UiKit.hand_size(15 if on else 14))
+		_layer_labels[i].add_theme_font_size_override("font_size", UiKit.hand_size(15 if on else (9 if _layer_short else 14)))
+	_place_layer_row.call_deferred()
 
 
 ## 테서랙트 본 맵 1 아이템 바(force_point로 바로 본 맵 2가 됐으면 _on_tess_phase가 이미 만들었다).
@@ -792,7 +810,9 @@ func _on_failed(reason: String) -> void:
 	panel.add_child(why)
 	panel.add_child(_run_box(str(_stage.get("stage_id")), false))
 	_unlock_row(panel)
-	_add_buttons(panel, [_button(tr("UI_TRY_AGAIN"), GameState.restart_stage, true)] as Array[Button])
+	var id := str(_stage.get("stage_id"))
+	var solution: Button = _button(tr("UI_SOLUTION"), GameState.open_solution.bind(id)) if GameState.solution_ready(id) else null
+	_add_buttons(panel, [_button(tr("UI_TRY_AGAIN"), GameState.restart_stage, true)] as Array[Button], solution)
 
 
 ## 새로 열린 꾸미기(core/Skins.gd): 한 줄 알림 + 꾸미러 가기. 한 번 보이면 본 것으로 저장한다.
@@ -957,7 +977,7 @@ func _toggle_result_panel() -> void:
 		Audio.grab_quietly(_result_first)
 
 
-func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
+func _add_buttons(panel: VBoxContainer, buttons: Array[Button], last: Button = null) -> void:
 	# 첫 버튼은 한 줄 가득, 나머지는 "궤적 보기"와 나란히.
 	_result_first = buttons[0]
 	buttons[0].disabled = true
@@ -967,6 +987,8 @@ func _add_buttons(panel: VBoxContainer, buttons: Array[Button]) -> void:
 	panel.add_child(row)
 	var more: Array[Button] = buttons.slice(1)
 	more.append(_button(tr("UI_SHOW_PATH"), _toggle_result_panel))
+	if last:
+		more.append(last)
 	for b in more:
 		b.disabled = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL

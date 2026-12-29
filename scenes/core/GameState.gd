@@ -887,6 +887,23 @@ func locale() -> String:
 	return l if l in LOCALES else LOCALES[0]
 
 
+## 해답 문서(GitHub, 게임 언어). 실패 쪽지 = SOLUTION_TRIES번 출발한 뒤부터, 스테이지 선택 = 깬 칸도(사람 2026-12-30).
+const SOLUTION_URL := "https://github.com/seuthootDev/Gravita/blob/main/docs/solutions/%s/stage-%03d.md"
+const SOLUTION_TRIES := 5
+
+
+func solution_url(id: String) -> String:
+	return SOLUTION_URL % [locale(), slot_of(id) + 1]
+
+
+func solution_ready(id: String, or_cleared := false) -> bool:
+	return slot_of(id) >= 0 and (int(get_stat(id, "attempts")) >= SOLUTION_TRIES or (or_cleared and is_cleared(id)))
+
+
+func open_solution(id: String) -> void:
+	OS.shell_open(solution_url(id))
+
+
 func set_locale(l: String) -> void:
 	set_pref("locale", l)
 	TranslationServer.set_locale(l)

@@ -86,6 +86,7 @@ var _focus_i := -1
 var _p_title: Label
 var _p_stats: Label
 var _p_go: Button
+var _p_solution: Button  # 해답 문서 링크(깼거나 여러 번 해 본 칸만)
 var _orbit_t := 0.0
 
 
@@ -137,6 +138,11 @@ func _ready() -> void:
 	info.add_child(_p_title)
 	_p_stats = UiKit.label("", 14, UiKit.C_MUTED)
 	info.add_child(_p_stats)
+	_p_solution = UiKit.text_button(tr("UI_SOLUTION"), 14, func() -> void: GameState.open_solution(GameState.slot_id(_focus_i)))
+	_p_solution.add_theme_color_override("font_color", UiKit.C_PERI)
+	for st in ["normal", "hover", "pressed", "focus"]:  # 줄 높이를 늘리지 않게(아래 키 안내와 붙는다)
+		_p_solution.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	info.add_child(_p_solution)
 	_build_units()
 	_p_go = UiKit.button(tr("UI_LAUNCH"), _go_focused, Vector2(150, 48), true)
 	_p_go.focus_mode = Control.FOCUS_NONE
@@ -505,6 +511,7 @@ func _update_panel(i: int) -> void:
 			tr("UI_BEST_FUEL") % (("%d%%" % roundi(best * 100.0)) if GameState.is_cleared(id) else "–"),
 			tr("UI_ATTEMPTS") % int(GameState.get_stat(id, "attempts"))]
 	_p_go.disabled = _cells[i].disabled
+	_p_solution.visible = built and GameState.is_slot_unlocked(i) and GameState.solution_ready(id, true)
 
 
 func _go_focused() -> void:

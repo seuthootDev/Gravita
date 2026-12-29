@@ -465,6 +465,12 @@ func _check_stats() -> void:
 	await _wait_scene("StageSelect")
 	GameState.replay_mode = false
 	_check("stats: replay mode not counted", GameState.get_stat(id, "attempts") == 3.0 and GameState.get_stat(id, "play_seconds") == t2)
+	# 해답 링크: 깬 칸은 선택 화면에서 바로, 실패 쪽지는 다섯 번 출발한 뒤부터.
+	_check("solution link: 3 launches -> select only", GameState.solution_ready(id, true) and not GameState.solution_ready(id) and not GameState.solution_ready("stage149", true))
+	GameState.record_launch(id)
+	GameState.record_launch(id)
+	_check("solution link: 5 launches -> fail note too", GameState.solution_ready(id) and GameState.solution_url(id).ends_with("/%s/stage-004.md" % GameState.locale()))
+	GameState._cfg.set_value(GameState.sec(id), "attempts", 3)
 	print("[FLOW] stats checked (stage4): attempts=%d play_seconds=%.2f first_clear=%d/%.2f" % [
 		GameState.get_stat(id, "attempts"), GameState.get_stat(id, "play_seconds"),
 		GameState.get_stat(id, "first_clear_attempts"), fcs])
