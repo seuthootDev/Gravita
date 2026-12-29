@@ -98,7 +98,7 @@
 | 90 | [Powrót na swojej grawitacji](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Krótkie pchnięcie w parę](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Zanim pole się odwróci](stage-092.md) | ✓ | ✓ | ✓ |
-| 93 | [Weź mniej, złap kapsułę](stage-093.md) | ✓ | ✓ | ✓ |
+| 93 | [Weź mniej i odleć](stage-093.md) | ✓ | ✓ | ✓ |
 | 94 | [Przenieś to za burzę](stage-094.md) | ✓ | ✓ | ✓ |
 | 95 | [Później, wewnątrz soczewki](stage-095.md) | ✓ | ✓ | ✓ |
 | 96 | [Zamarznij i przepuść wiązkę](stage-096.md) | ✓ | ✓ | ✓ |

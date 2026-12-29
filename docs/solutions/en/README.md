@@ -98,7 +98,7 @@
 | 90 | [Return on the Gravity You Chose](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [A Short Push into the Steam](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Before the Field Turns](stage-092.md) | ✓ | ✓ | ✓ |
-| 93 | [Take Less, Catch the Capsule](stage-093.md) | ✓ | ✓ | ✓ |
+| 93 | [Take Less, Then Leave](stage-093.md) | ✓ | ✓ | ✓ |
 | 94 | [Carry It Past the Storm](stage-094.md) | ✓ | ✓ | ✓ |
 | 95 | [Late, Inside the Lens](stage-095.md) | ✓ | ✓ | ✓ |
 | 96 | [Freeze to Let the Beam Pass](stage-096.md) | ✓ | ✓ | ✓ |

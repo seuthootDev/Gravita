@@ -98,7 +98,7 @@
 | 90 | [Volte na sua gravidade](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Um empurrão curto no vapor](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Antes que o campo vire](stage-092.md) | ✓ | ✓ | ✓ |
-| 93 | [Pegue menos, alcance a cápsula](stage-093.md) | ✓ | ✓ | ✓ |
+| 93 | [Pegue menos e parta](stage-093.md) | ✓ | ✓ | ✓ |
 | 94 | [Leve além da tempestade](stage-094.md) | ✓ | ✓ | ✓ |
 | 95 | [Tarde, dentro da lente](stage-095.md) | ✓ | ✓ | ✓ |
 | 96 | [Congele e deixe o raio passar](stage-096.md) | ✓ | ✓ | ✓ |

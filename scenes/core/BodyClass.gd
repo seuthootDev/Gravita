@@ -88,7 +88,7 @@ const HEAT_COOL := 0.3
 ## 열 오름 = HEAT_RATE × LAVA_HEAT(식힘 같음), 감속 = ICE_DRAG × LN2_DRAG. 겹치면 센 값 하나(프레임당 한 번).
 ## 능력 무효면 능력 꺼짐(원본에 무효를 쓴 것과 같음 (INBOX 2026-12-22 09:20)). 시뮬 sim34 상단과 같아야 한다.
 const STRONG_ZONE := 1.3
-const LAVA_HEAT := 2.0
+const LAVA_HEAT := 1.7  # 사람 2026-12-30: 2.0 → 1.7(가득 차기 0.83 → 0.98초)
 const LN2_DRAG := 2.0
 ## 자기장(T42, 단원 4): 영역(몸체 + MAG_MARGIN) 안이면 매 프레임 속도를 spin × MAG_TURN × DT 라디안 돌린다
 ## (속력 그대로, spin 1 = 화면에서 시계, −1 = 반시계). 여러 영역이 겹치면 각을 더한다.

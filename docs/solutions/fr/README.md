@@ -98,7 +98,7 @@
 | 90 | [Revenir par sa gravité](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Une courte poussée dans la vapeur](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Avant que le champ tourne](stage-092.md) | ✓ | ✓ | ✓ |
-| 93 | [Prends moins, attrape la capsule](stage-093.md) | ✓ | ✓ | ✓ |
+| 93 | [Prends moins, puis pars](stage-093.md) | ✓ | ✓ | ✓ |
 | 94 | [Porte-le au-delà de la tempête](stage-094.md) | ✓ | ✓ | ✓ |
 | 95 | [En retard, dans la lentille](stage-095.md) | ✓ | ✓ | ✓ |
 | 96 | [Gèle et laisse passer le rayon](stage-096.md) | ✓ | ✓ | ✓ |

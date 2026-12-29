@@ -75,7 +75,7 @@ position = Vector2(90.0, 459.3)
 initial_velocity = Vector2(241.0, 0.0)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1384.2, 529.3)
+position = Vector2(1384, 620)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]

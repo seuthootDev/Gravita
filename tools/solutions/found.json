@@ -55,7 +55,7 @@
 "86": {"item": {"launch": 120, "thrust": [120, 168], "items": {"@shield": "shield"}}},
 "87": {"item": {"launch": 250, "thrust": [250, 281], "items": {"@shield": "shield"}}},
 "92": {"item": {"launch": 90, "thrust": [105, 177], "items": {"BlackHole": "gravity_down"}}},
-"93": {"item": {"launch": 258, "thrust": [258, 290, 523, 542, 675, 754], "items": {"@shield": "shield"}}},
+"93": {"item": {"launch": 76, "thrust": [76, 100], "items": {"@shield": "shield"}}},
 "94": {"item": {"launch": 63, "thrust": [349, 396], "items": {"JetPlanet": "gravity_invert"}}},
 "96": {"item": {"launch": 0, "thrust": [0, 41], "items": {"PlanetM": "gravity_up"}}},
 "97": {"item": {"launch": 120, "thrust": [120, 145], "items": {"BlackHole": "gravity_off"}}},

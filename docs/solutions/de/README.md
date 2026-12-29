@@ -98,7 +98,7 @@
 | 90 | [Zurück mit deiner Schwerkraft](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Kurzer Schub in den Dampf](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Bevor das Feld dreht](stage-092.md) | ✓ | ✓ | ✓ |
-| 93 | [Weniger tanken, Kapsel fangen](stage-093.md) | ✓ | ✓ | ✓ |
+| 93 | [Weniger tanken, dann los](stage-093.md) | ✓ | ✓ | ✓ |
 | 94 | [Trag es hinter den Sturm](stage-094.md) | ✓ | ✓ | ✓ |
 | 95 | [Spät, in der Linse](stage-095.md) | ✓ | ✓ | ✓ |
 | 96 | [Einfrieren, Strahl vorbeilassen](stage-096.md) | ✓ | ✓ | ✓ |

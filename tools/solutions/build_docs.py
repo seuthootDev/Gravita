@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = "docs/solutions"
 # GIF 자리 = Cloudinary(upload_gifs.py가 올린다). 다른 곳으로 옮기면 이 줄만 바꾼다.
 GIF_BASE = "https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/"  # v4 = 1배속, 게임 화면 전체, 영어 UI 포함. GIF를 바꿔 올리면 숫자를 올린다(옛 그림이 캐시에 남지 않게)
+GIF_NEW = {93: "v5", 101: "v5"}  # 이 스테이지 GIF만 다시 올렸을 때(2026-12-30 배치 바꿈) — GIF_BASE 숫자를 올리면 비운다
 PATH_BASE = "../path/"  # 결과 화면 경로 사진
 LAST = 150
 
@@ -104,7 +105,7 @@ def stage_page(n, e, nm, lang):
                     used.append(item(v, lang))
             o.append("**%s:** %s." % (t("used", lang), ", ".join(used)) + ("" if all(k.startswith("@") for k in s["items"]) else " " + t("ring", lang)))
             o.append("")
-        o += ["![%s](%sstage%03d_%s.gif)" % (t(kind, lang), GIF_BASE, n, kind), "", "![%s](%sstage%03d_%s.webp)" % (t("route", lang), PATH_BASE, n, kind), "", steps(s, e["before"], lang)]
+        o += ["![%s](%sstage%03d_%s.gif)" % (t(kind, lang), GIF_BASE.replace("/v4/", "/%s/" % GIF_NEW.get(n, "v4")), n, kind), "", "![%s](%sstage%03d_%s.webp)" % (t("route", lang), PATH_BASE, n, kind), "", steps(s, e["before"], lang)]
     o += ["", t("time_note", lang), "", t("route_note", lang) + (" " + t("route_last", lang) if e["before"] else ""), "", nav]
     write("%s/%s/%s" % (OUT, lang, page), "\n".join(o))
 

@@ -98,7 +98,7 @@
 | 90 | [Torna con la tua gravità](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Una breve spinta nel vapore](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Prima che il campo giri](stage-092.md) | ✓ | ✓ | ✓ |
-| 93 | [Prendi meno, afferra la capsula](stage-093.md) | ✓ | ✓ | ✓ |
+| 93 | [Prendi meno e parti](stage-093.md) | ✓ | ✓ | ✓ |
 | 94 | [Portalo oltre la tempesta](stage-094.md) | ✓ | ✓ | ✓ |
 | 95 | [Tardi, dentro la lente](stage-095.md) | ✓ | ✓ | ✓ |
 | 96 | [Congelati e lascia passare il raggio](stage-096.md) | ✓ | ✓ | ✓ |

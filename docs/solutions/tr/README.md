@@ -98,7 +98,7 @@
 | 90 | [Seçtiğin çekimle dön](stage-090.md) | ✓ | ✓ | ✓ |
 | 91 | [Buhara kısa bir itiş](stage-091.md) | ✓ | ✓ | ✓ |
 | 92 | [Alan dönmeden önce](stage-092.md) | ✓ | ✓ | ✓ |
-| 93 | [Az al, kapsülü yakala](stage-093.md) | ✓ | ✓ | ✓ |
+| 93 | [Az al, sonra ayrıl](stage-093.md) | ✓ | ✓ | ✓ |
 | 94 | [Fırtınanın ötesine taşı](stage-094.md) | ✓ | ✓ | ✓ |
 | 95 | [Geç, merceğin içinde](stage-095.md) | ✓ | ✓ | ✓ |
 | 96 | [Don ve ışını geçir](stage-096.md) | ✓ | ✓ | ✓ |
