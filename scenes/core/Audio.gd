@@ -42,6 +42,9 @@ const SFX := {
 	"jet": "res://assets/audio/sfx/jet.wav",
 	"frb": "res://assets/audio/sfx/frb.wav",
 	"deploy": "res://assets/audio/sfx/deploy.wav",
+	# 붕괴 블랙홀(150, 2026-12-30 사람 선택): 기믹이 빨려 듦 / 급격 팽창
+	"bh_swallow": "res://assets/audio/sfx/bh_swallow.wav",
+	"bh_surge": "res://assets/audio/sfx/bh_surge.wav",
 }
 ## 영역 안에 있는 동안 반복(zone(key, 0~1)로 크기를 정하면 서서히 따라간다).
 const ZONES := {
@@ -67,6 +70,7 @@ const SFX_DB := {
 	"laser": -13.0, "shell": -11.0, "swingby": -13.0,
 	"launch": -10.0, "ui_confirm": -10.0, "ui_move": -16.0, "ui_back": -12.0, "item": -12.0,
 	"reflect": -8.0, "road_in": -3.5, "road_out": -3.0, "capsule": -4.0, "tgf": -15.0, "jet": -13.0, "frb": -6.0, "deploy": -6.0,
+	"bh_swallow": -7.0, "bh_surge": -2.0,
 }
 ## 곡별 크기(dB, 곡마다 소리 크기가 달라 ≈ −26 LUFS로 맞춤).
 const MUSIC_TRACK_DB := {
@@ -282,19 +286,21 @@ func stage_music_key(stage_id: String) -> String:
 
 # ---------- 효과음 ----------
 
-func sfx(key: String, db := 0.0) -> void:
+## from = 파일의 이 자리(초)부터. 돌려주는 값 = 그 소리를 내는 플레이어(안 냈으면 null).
+func sfx(key: String, db := 0.0, from := 0.0) -> AudioStreamPlayer:
 	if not SFX.has(key):
-		return
+		return null
 	var now := Engine.get_process_frames()
 	var path: String = SFX[key]
 	if now - int(_last_f.get(path, -1000)) < SAME_SFX_GAP_F:
-		return
+		return null
 	_last_f[path] = now
 	var p := _pool[_pool_i]
 	_pool_i = (_pool_i + 1) % POOL
 	p.stream = _load(path)
 	p.volume_db = float(SFX_DB.get(key, 0.0)) + db
-	p.play()
+	p.play(from)
+	return p
 
 
 ## 추진(누르는 동안): 켜면 반복 재생을 올리고, 끄면 짧게 내린다.

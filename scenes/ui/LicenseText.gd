@@ -26,7 +26,7 @@ const SOUND := """Kenney — Sci-Fi Sounds (kenney.nl). CC0. Thrust, crash, lase
 
 rubberduck — 60 CC0 Sci-Fi SFX (OpenGameArt). CC0. Swing-by, soft fail, star, wormhole, tesseract in/out, menu, items, star road.
 
-All other sounds (clear chord, buttons, refuel, freeze, seal, reflector, jet, FRB, deploy, zone loops) were synthesized for this game."""
+All other sounds (clear chord, buttons, refuel, freeze, seal, reflector, jet, FRB, deploy, zone loops, black hole) were synthesized for this game."""
 
 const GODOT_NOTICE := "This game uses Godot Engine, available under the following license:"
 

@@ -49,6 +49,17 @@ var _deploy_on := {}
 var _wind := 0
 var _cloud := 0
 var _gun := 0
+## 붕괴 블랙홀(150). 삼킴 소리는 "쿵"이 그림이 사라지는 순간(COLLAPSE_SWALLOW_F 뒤)에 오게 앞을 조금 건너뛴다.
+## 팽창 소리는 SURGE_LEAD_F 동안 차오르다 터진다 → 그만큼 먼저 틀어 터지는 때를 팽창 시작에 맞춘다.
+const SWALLOW_FROM := 0.15
+const SWALLOW_GAP_F := 12
+const SWALLOW_FAR_DB := -8.0  # 화면 밖
+const SURGE_LEAD_F := 76
+var _gone := {}
+var _gone_last := -1000
+var _prev_f := 0
+var _surge_on := false
+var _surge_p: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -74,6 +85,8 @@ func _on_cleared(_star_got: bool, _ratio: float) -> void:
 func _on_failed(reason: String) -> void:
 	Audio.thrust(false)
 	Audio.sfx("fail_soft" if SOFT_FAILS.has(reason) else "crash")
+	if _surge_p != null and _surge_p.stream != null and _surge_p.stream.resource_path == Audio.SFX["bh_surge"]:
+		_surge_p.stop()
 
 
 func _on_tess_phase(ph: int) -> void:
@@ -101,6 +114,12 @@ func _physics_process(_delta: float) -> void:
 			Audio.zones_off()
 		return
 	var f: int = st.frame
+	if f < _prev_f:  # 층이 바뀌면 frame이 0부터 다시 센다 → 간격 재기도 처음부터(안 그러면 앞 층의 번호를 넘을 때까지 조용하다)
+		_gone_last = -1000
+		_swing_last = -1000
+		_refuel_last = -1000
+		_turret_last = -1000
+	_prev_f = f
 	var ship: Node2D = st.ship
 	# 추진: 이번 프레임에 연료를 쓰며 밀었는가(StageBase가 남기는 flight_burn).
 	var burn: PackedByteArray = st.flight_burn
@@ -120,6 +139,7 @@ func _physics_process(_delta: float) -> void:
 	_check_swing(f, ship)
 	_check_turrets(f, ship)
 	_check_gimmicks(f, ship)
+	_check_collapse(f)
 
 
 func _hit(field: String, mine: String, key: String) -> void:
@@ -127,6 +147,31 @@ func _hit(field: String, mine: String, key: String) -> void:
 	if v > int(get(mine)):
 		Audio.sfx(key)
 	set(mine, v)
+
+
+## 붕괴 블랙홀: 새로 삼켜진 것이 생긴 순간 · 피날레에서 급격히 커지기 직전.
+func _check_collapse(f: int) -> void:
+	var holes := get_tree().get_nodes_in_group(st.COLLAPSE_GROUP)
+	if holes.is_empty():
+		return
+	var gone: Dictionary = st._swallowed
+	for n in gone:
+		if _gone.has(n) or not is_instance_valid(n):
+			continue
+		var at := int(gone[n][0])
+		if at < f - 2 or at < 2 or f - _gone_last < SWALLOW_GAP_F:  # 층을 열 때 이미 안에 있던 것·한꺼번에 삼켜진 것
+			continue
+		var on_screen := get_viewport().get_visible_rect().has_point((n as Node2D).get_global_transform_with_canvas().origin)
+		Audio.sfx("bh_swallow", 0.0 if on_screen else SWALLOW_FAR_DB, SWALLOW_FROM)
+		_gone_last = f
+	_gone = gone.duplicate()
+	var after: float = holes[0].surge_after_seconds
+	var riding: bool = st.finale_active and st.finale != null and st.finale.ride
+	if not riding or after <= 0.0:
+		_surge_on = false
+	elif not _surge_on and f - int(st._finale_enter_frame) >= roundi(after * 60.0) - SURGE_LEAD_F:
+		_surge_on = true
+		_surge_p = Audio.sfx("bh_surge")
 
 
 ## 급유(정거장·요정): 연료가 늘기 시작한 순간(잠깐 쉬었다 다시 늘면 다시).
