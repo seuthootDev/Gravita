@@ -21,5 +21,3 @@ These keep their own licenses. The two licenses above do not apply to them.
 | Music and sound effects in `assets/audio` that were not made for this game | Listed one by one in [`assets/audio/CREDITS.md`](assets/audio/CREDITS.md) |
 | `addons/curved_lines_2d` | MIT, see its `LICENSE` |
 | `addons/godot_ai` | MIT, see its `LICENSE` |
-
-Menu music: "Synthwave 4k" by The Cynic Project / cynicmusic.com / pixelsphere.org

@@ -5,8 +5,9 @@
 ## 배경음악 (`music/`)
 | 파일 | 쓰는 곳 | 원곡 | 라이선스 | 크레딧 |
 |---|---|---|---|---|
-| `menu_synthwave_4k.mp3` | 메뉴(홈·스테이지 선택·엔딩) | "Synthwave 4k" — The Cynic Project (OpenGameArt) | **출처 표기 필요** (페이지 라이선스 칸 출시 전 재확인) | **The Cynic Project / cynicmusic.com / pixelsphere.org** |
-| `stage_helmet.ogg` | 일반 스테이지(1~149) | 직접 합성(`tools/sfx/make_vacuum.py` vacuum_f) | 자체 제작 | — |
+| `credits_rise.ogg` | 엔딩 크레딧 | 직접 합성(`tools/sfx/make_credits.py`) | 자체 제작 | — |
+| `menu_quiet.ogg` | 메뉴(홈·스테이지 선택 등) | 직접 합성(`tools/sfx/make_music.py` menu_quiet) | 자체 제작 | — |
+| `stage_quiet.ogg` | 일반 스테이지(1~149) | 직접 합성(`tools/sfx/make_music.py` stage_quiet) | 자체 제작 | — |
 | `tess_ludum_dare_32_05.ogg` | 테서랙트 방 | "Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle | CC0 | 의무 아님 — "Music: Abstraction / Tallbeard Studios" 권장 |
 | `hard_pondering_the_cosmos.mp3` | Stage 150(테서랙트 방 포함) | "Pondering the Cosmos" — Ruskerdax (OpenGameArt) | 퍼블릭 도메인 | 의무 아님 — "Music: Ruskerdax" 권장 |
 

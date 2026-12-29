@@ -184,7 +184,6 @@ func _make_card() -> VBoxContainer:
 	for line in [
 		"%s — Abstraction" % tr("CREDITS_MUSIC"),
 		"Tallbeard Studios · Ruskerdax",
-		"The Cynic Project · cynicmusic.com · pixelsphere.org",
 		"%s — Kenney · rubberduck" % tr("CREDITS_SOUND"),
 		"%s — Godot Engine" % tr("CREDITS_ENGINE"),
 	]:

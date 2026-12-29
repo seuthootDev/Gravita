@@ -52,7 +52,7 @@
 - [x] GitHub 푸시(2026-12-28 사람 결정: 스팀 페이지를 기다리지 않고 먼저 푸시, 실행 파일은 Releases에 공개: v0.9.0, 창 크기 수정 v0.9.1). 크게 알리는 것은 스팀 출시 예정 페이지가 열린 뒤
 - [x] 언어(2026-12-28: 화면 글자 전부 번역 + 설정 화면, 원어민 검수만 남음. 2026-12-14 사람 결정): 기본 = 영어 + 13개 언어 설정(en·ko·ja·zh_CN·zh_TW·es·fr·de·pt_BR·ru·pl·tr·it, PLAN TL). 번역은 루프가 만들고 그대로 낸다 — **원어민 검수는 출시를 막지 않는 권장 항목**: 확인을 권하는 곳은 엔딩 크레딧의 시적인 글(과 말장난 스테이지 이름이 있으면 그것)만, 사람이 나중에 아는 사람·커뮤니티에 부탁하고 출시 뒤 피드백으로 고침 (`assets/i18n/strings.csv`)
 - [ ] 13개 언어 글꼴 포함·시스템 대체 없이 확인: `bash loop/checks.sh` C17 통과(번역 최종본 뒤 `python tools/fonts/subset.py` 다시) + 내보낸 빌드를 한중일 글꼴 없는 PC(또는 VM)에서 13개 언어 화면 네모 0 · 메뉴 "크레딧/라이선스" 화면에 글꼴 OFL 두 문서(`assets/fonts/OFL*.txt`)
-- [ ] 엔딩 크레딧(PLAN TC): 만든 사람 = `seuthootDev` 하나 · 카드 Music 줄에 "The Cynic Project / cynicmusic.com / pixelsphere.org" · 나머지 라이선스 원문은 메뉴 "크레딧/라이선스" 화면에 이 문서 3절과 `assets/audio/CREDITS.md` 전부 · 크레딧 곡(사람이 고름) · 카드 두 판(카드만 / 카드 뒤 라이선스 스크롤) 중 사람이 고름 — **2026-12-28 TC 구현됨**(카드·메뉴 화면 `ui/Licenses`·두 판 `Credits.CARD_STYLE`, 글 = `ui/LicenseText.gd`). 남은 것: 크레딧 곡·카드 판 사람 선택, 출시 전 음원 페이지 라이선스 칸 재확인
+- [ ] 엔딩 크레딧(PLAN TC): 만든 사람 = `seuthootDev` 하나 · 카드 Music 줄 = Abstraction / Tallbeard Studios · Ruskerdax(The Cynic Project 곡은 2026-12-30에 뺌) · 나머지 라이선스 원문은 메뉴 "크레딧/라이선스" 화면에 이 문서 3절과 `assets/audio/CREDITS.md` 전부 · 크레딧 곡(사람이 고름) · 카드 두 판(카드만 / 카드 뒤 라이선스 스크롤) 중 사람이 고름 — **2026-12-28 TC 구현됨**(카드·메뉴 화면 `ui/Licenses`·두 판 `Credits.CARD_STYLE`, 글 = `ui/LicenseText.gd`). 크레딧 곡 = `credits_rise.ogg`(2026-12-30 사람 승인). 남은 것: 카드 판 사람 선택, 출시 전 음원 페이지 라이선스 칸 재확인
 - [ ] 은하 준비(5절): 저장 키 은하 구분 + 은하 테마 데이터 → PLAN T105
 - [ ] 저장소 정리: `logs/`·임시 시뮬 파일(`tools/stage_sim/_tmp/`) 등 공개하지 않을 것 확인
 - **빌드·업로드 (2026-12-14 INBOX, 프리셋 = `export_presets.cfg` "Windows Desktop", 설명 = `docs/tasks/INBOX-export.md`)** — 🧑 = 사람 할 일

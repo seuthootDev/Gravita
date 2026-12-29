@@ -6,11 +6,11 @@ extends Node
 ## 소리 크기 = "Music"·"SFX" 버스(여기서 만든다).
 
 const MUSIC := {
-	"menu": ["res://assets/audio/music/menu_synthwave_4k.mp3"],
-	"stage": ["res://assets/audio/music/stage_helmet.ogg"],  # 헬멧 안처럼 먹먹한 바탕 + 가끔 음(사람 2026-12-29, 직접 합성)
+	"menu": ["res://assets/audio/music/menu_quiet.ogg"],  # 조용한 건반(사람 2026-12-29, 직접 합성)
+	"stage": ["res://assets/audio/music/stage_quiet.ogg"],  # 먹먹한 건반 화음 드문드문(사람 2026-12-29, 직접 합성 — 낮게 깔리는 바탕은 게임에서 안 들려 뺌)
 	"tess": ["res://assets/audio/music/tess_ludum_dare_32_05.ogg"],
 	"final": ["res://assets/audio/music/hard_pondering_the_cosmos.mp3"],  # 150 전용(사람 2026-12-29: 141~149는 일반 곡)
-	"credits": ["res://assets/audio/music/menu_synthwave_4k.mp3"],  # TC: 크레딧 곡 자리 — 사람이 곡을 고르면 이 파일만 바꿈(지금은 메뉴 곡 임시, ASSETS 대기)
+	"credits": ["res://assets/audio/music/credits_rise.ogg"],  # 조용히 시작해 끝에 웅장(사람 2026-12-29, 직접 합성 — 절정 = 카드, Credits.gd 시간에 맞춤)
 }
 const CREDITS_SCENE := "res://scenes/ui/Credits.tscn"
 const SFX := {
@@ -70,8 +70,9 @@ const SFX_DB := {
 }
 ## 곡별 크기(dB, 곡마다 소리 크기가 달라 ≈ −26 LUFS로 맞춤).
 const MUSIC_TRACK_DB := {
-	"res://assets/audio/music/menu_synthwave_4k.mp3": -8.0,
-	"res://assets/audio/music/stage_helmet.ogg": -8.0,
+	"res://assets/audio/music/menu_quiet.ogg": -3.0,
+	"res://assets/audio/music/credits_rise.ogg": -2.0,
+	"res://assets/audio/music/stage_quiet.ogg": 0.0,
 	"res://assets/audio/music/tess_ludum_dare_32_05.ogg": -11.0,
 	"res://assets/audio/music/hard_pondering_the_cosmos.mp3": -8.0,
 }

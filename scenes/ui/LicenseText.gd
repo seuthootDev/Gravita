@@ -16,11 +16,9 @@ Code (scripts, tools): GNU General Public License v3.0 (GPL-3.0).
 Art and level data (assets/, stage scenes): Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0).
 The name "Gravita" and its logo: all rights reserved."""
 
-const MUSIC := """"Synthwave 4k" — The Cynic Project · cynicmusic.com · pixelsphere.org (OpenGameArt). Used with attribution. Menu and ending.
+const MUSIC := """"Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle (abstractionmusic.com). CC0. Tesseract rooms.
 
-"Ludum Dare 32 05" — Abstraction / Tallbeard Studios, Music Loop Bundle (abstractionmusic.com). CC0. Tesseract rooms.
-
-Normal stage music was synthesized for this game.
+Menu, normal stage and ending music were synthesized for this game.
 
 "Pondering the Cosmos" — Ruskerdax (OpenGameArt). Public domain. Final stage."""
 
