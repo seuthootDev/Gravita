@@ -139,12 +139,13 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 
 
-## 음량 설정(설정 화면): 저장 키 "vol_<버스>" 0~1, 처음 1 = 맞춰 둔 크기 그대로. 귀에 고르게 들리게 제곱으로 줄인다.
+## 음량 설정(설정 화면): 저장 키 "vol_<버스>" 0~1, 1 = 맞춰 둔 크기 그대로. 처음 값 = DEFAULT_VOLUME(배경음은 조금 작게, 사람 2026-12-29). 귀에 고르게 들리게 제곱으로 줄인다.
 const BUSES: Array[String] = ["Master", "Music", "SFX"]
+const DEFAULT_VOLUME := {"Music": 0.7}  # 없는 버스 = 1
 
 
 func volume(bus: String) -> float:
-	return clampf(float(GameState.get_pref("vol_" + bus, 1.0)), 0.0, 1.0)
+	return clampf(float(GameState.get_pref("vol_" + bus, DEFAULT_VOLUME.get(bus, 1.0))), 0.0, 1.0)
 
 
 func set_volume(bus: String, v: float) -> void:

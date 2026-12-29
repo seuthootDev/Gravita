@@ -67,9 +67,10 @@ func _ready() -> void:
 
 	# 음량: ←로 5%, 버스에 반영, 0이면 안 들림.
 	var bar: VolumeBar = s._bars["Music"]
+	_check("volume: music starts at 70%, others at 100%", is_equal_approx(bar.value, 0.7) and is_equal_approx(s._bars["SFX"].value, 1.0) and is_equal_approx(s._bars["Master"].value, 1.0))
 	bar.grab_focus()
 	await _tap(KEY_LEFT)
-	_check("volume: left = 95%% (%s)" % bar.value, is_equal_approx(bar.value, 0.95) and is_equal_approx(_saved("vol_Music", 1.0), 0.95)
+	_check("volume: left = 65%% (%s)" % bar.value, is_equal_approx(bar.value, 0.65) and is_equal_approx(_saved("vol_Music", 1.0), 0.65)
 		and AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) < -0.5)
 	Audio.set_volume("Music", 0.0)
 	_check("volume: 0 = silent", AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) <= -80.0)
@@ -97,10 +98,14 @@ func _ready() -> void:
 	var st := await _scene("Stage1")
 	_check("hud shows the new keys", _labels(st).any(func(t: String) -> bool: return t.begins_with("R 출발") and t.contains("X")))
 	_hold(KEY_SPACE, true)
+	for i in 2:  # 넣은 키는 다음 프레임에 반영된다
+		await get_tree().process_frame
 	await get_tree().physics_frame
 	_check("game: Space no longer thrusts", not st.input.is_thrusting(st.frame))
 	_hold(KEY_SPACE, false)
 	_hold(KEY_X, true)
+	for i in 2:  # 넣은 키는 다음 프레임에 반영된다
+		await get_tree().process_frame
 	await get_tree().physics_frame
 	_check("game: X thrusts", st.input.is_thrusting(st.frame))
 	_hold(KEY_X, false)
