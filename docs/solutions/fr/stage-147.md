@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage147_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_star.gif)
 
 ![Trajet](../path/stage147_star.webp)
 
@@ -23,7 +23,7 @@
 
 ## Solution normale
 
-![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage147_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_normal.gif)
 
 ![Trajet](../path/stage147_normal.webp)
 
@@ -40,7 +40,7 @@
 
 **Objet:** Gravité affaiblie. L'anneau dans le GIF indique la cible.
 
-![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage147_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_item.gif)
 
 ![Trajet](../path/stage147_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage108_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage108_star.gif)
 
 ![Trajet](../path/stage108_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Solution normale
 
-![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage108_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage108_normal.gif)
 
 ![Trajet](../path/stage108_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Objet:** Bouclier.
 
-![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage108_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage108_item.gif)
 
 ![Trajet](../path/stage108_item.webp)
 

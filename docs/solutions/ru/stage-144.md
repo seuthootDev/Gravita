@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage144_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage144_star.gif)
 
 ![Маршрут](../path/stage144_star.webp)
 

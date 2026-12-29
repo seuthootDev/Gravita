@@ -8,7 +8,7 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage098_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage098_star.gif)
 
 ![Rotta](../path/stage098_star.webp)
 
@@ -21,7 +21,7 @@
 
 ## Soluzione normale
 
-![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage098_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage098_normal.gif)
 
 ![Rotta](../path/stage098_normal.webp)
 
@@ -36,7 +36,7 @@
 
 **Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
 
-![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage098_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage098_item.gif)
 
 ![Rotta](../path/stage098_item.webp)
 

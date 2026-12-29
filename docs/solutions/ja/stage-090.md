@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage090_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage090_star.gif)
 
 ![軌跡](../path/stage090_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## 通常の解答
 
-![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage090_normal.gif)
+![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage090_normal.gif)
 
 ![軌跡](../path/stage090_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **アイテム:** 能力無効. GIFでリングが付いた天体に使います。
 
-![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage090_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage090_item.gif)
 
 ![軌跡](../path/stage090_item.webp)
 

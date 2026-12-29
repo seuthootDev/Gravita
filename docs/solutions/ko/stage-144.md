@@ -8,7 +8,7 @@
 
 ## 별 해답
 
-![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage144_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage144_star.gif)
 
 ![경로](../path/stage144_star.webp)
 

@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 SRC = "exports/solutions"
 DONE = SRC + "/uploaded.json"
 FOLDER = "gravita"
+LIMIT = 5 * 1024 * 1024  # GitHub는 이보다 큰 바깥 그림을 안 보여 준다(404 Content length exceeded)
 
 
 def upload(path, key, secret, cloud):
@@ -46,6 +47,9 @@ def main():
         sys.exit("CLOUDINARY_URL이 없거나 모양이 다릅니다: cloudinary://<API Key>:<API Secret>@<Cloud name>")
     done = json.load(open(DONE)) if os.path.exists(DONE) else {}
     md5 = {f: hashlib.md5(open(f, "rb").read()).hexdigest() for f in sorted(glob.glob(SRC + "/stage*.gif"))}
+    big = [os.path.basename(f) for f in md5 if os.path.getsize(f) > LIMIT]
+    if big:
+        sys.exit("5MB를 넘는 GIF(GitHub 문서에 안 보임): " + ", ".join(big))
     todo = [f for f in md5 if done.get(os.path.basename(f)) != md5[f]][:int(sys.argv[1]) if len(sys.argv) > 1 else None]
     print("올릴 것 %d개 / 전체 %d개" % (len(todo), len(md5)))
     bad = 0

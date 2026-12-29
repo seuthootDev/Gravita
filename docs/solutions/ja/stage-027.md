@@ -8,7 +8,7 @@
 
 ## スター解答
 
-![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage027_star.gif)
+![スター解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage027_star.gif)
 
 ![軌跡](../path/stage027_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 通常の解答
 
-![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage027_normal.gif)
+![通常の解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage027_normal.gif)
 
 ![軌跡](../path/stage027_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **アイテム:** 重力弱化. GIFでリングが付いた天体に使います。
 
-![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage027_item.gif)
+![アイテム解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage027_item.gif)
 
 ![軌跡](../path/stage027_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage125_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage125_star.gif)
 
 ![Trajet](../path/stage125_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Solution normale
 
-![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage125_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage125_normal.gif)
 
 ![Trajet](../path/stage125_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Objet:** Pouvoir annulé. L'anneau dans le GIF indique la cible.
 
-![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage125_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage125_item.gif)
 
 ![Trajet](../path/stage125_item.webp)
 

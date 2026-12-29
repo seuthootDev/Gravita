@@ -8,7 +8,7 @@
 
 ## Solução com estrela
 
-![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage050_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage050_star.gif)
 
 ![Rota](../path/stage050_star.webp)
 
@@ -19,7 +19,7 @@
 
 ## Solução normal
 
-![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage050_normal.gif)
+![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage050_normal.gif)
 
 ![Rota](../path/stage050_normal.webp)
 
@@ -32,7 +32,7 @@
 
 **Item:** Habilidade anulada. O anel no GIF marca o alvo.
 
-![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage050_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage050_item.gif)
 
 ![Rota](../path/stage050_item.webp)
 
