@@ -56,7 +56,7 @@ tools/stage_sim/     해법 탐색용 Python 복제 시뮬 (T5)
   - **펫:** `Pet.gd`(그림만) + `StageBase.pet_roll(종류)`. 씨앗 = 스테이지 + 시도 횟수, 한 판에 성공 한 번. 입력이 리플레이면 없다(시험은 `set_pet`으로 넣는다).
   - **시험:** `scenes/tests/RewardRunner.tscn`(인자 = 묶음 이름, 없으면 전부). 진행도 파일을 지우므로 `APPDATA`를 따로 둔다.
 - **단원 2 오브젝트(T23):** 수치는 모두 `BodyClass`(`PULSAR` 한 줄, `REFLECTOR_*`, `CHARGER_*`). 스테이지는 위치·길이·회전·주기만 정한다.
-  - `Pulsar`: `gravity_source`. 켜짐 = `posmod(frame + round(phase×60), on_f + off_f) < on_f`(export `on_seconds`·`off_seconds`·`phase_seconds`, 프레임 정수 판단). 꺼지면 가속 0, 코어 KillZone(`PULSAR_COLLISION`)은 늘. 영향권 링은 스스로 그린다(켜짐 실선 맥동 / 꺼짐 흐린 점선) — 펄서에 `GravityViz`를 붙이지 않는다.
+  - `Pulsar`: `gravity_source`. 켜짐 = `posmod(frame + round(phase×60), on_f + off_f) < on_f`(export `on_seconds`·`off_seconds`·`phase_seconds`, 프레임 정수 판단). 꺼지면 가속 0, 코어 KillZone(`PULSAR_COLLISION`)은 늘. 영향권 링은 스스로 그린다(켜짐 실선 맥동 / 꺼짐 흐린 점선), 코어 둘레 고리(`_draw_countdown`)가 켜짐 동안 줄고 꺼짐 동안 차올라 남은 때를 보임 — 펄서에 `GravityViz`를 붙이지 않는다.
   - `Reflector`: 노드 x축 선분(`length`, `rotation`). 선체 캡슐 축과의 거리 < 5 + 4이고 다가오면 반사 ×0.9 + 밀어내기 + 회전 = 속도. 죽지 않는다.
   - `ChargeStation`: 중심 거리 < 20 + Reach 18이면 연료 += 지급량 × 0.3(상한 지급량), 한 판 한 번, 빈 그림.
   - 테스트: `scenes/tests/objects/T23_*.tscn` + `ReplayRunner.OBJECT_TESTS`(기대 결과·프레임 = `tools/stage_sim/t23.py`, `remove`로 메커니즘 끄기). 새 오브젝트도 테스트 씬 + 이 표로 엔진 = 시뮬을 증명한다. 키(T30·T42): `thrust`, `ability_off`(노드 직접 끔), `props`(노드 속성 덮어쓰기), `items`(`stage.items`로 아이템 길 그대로), `hidden`(기대 `cloud_frames`).

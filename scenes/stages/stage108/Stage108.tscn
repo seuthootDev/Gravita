@@ -153,28 +153,12 @@ dash_len = 4.0
 gap_len = 9.0
 width = 1.5
 
-[node name="MoonOrbit2" type="Node2D" parent="Room/RoomPlanet"]
-z_index = -1
-script = ExtResource("4")
-radius = 164.79
-dash_color = Color(0.85, 0.87, 0.91, 0.22)
-dash_len = 4.0
-gap_len = 9.0
-width = 1.5
-
 [node name="RoomMoon1" parent="Room" instance=ExtResource("moon")]
 size_class = 1
 orbit_target = NodePath("../RoomPlanet")
 orbit_radius = 114.85
 orbit_speed = 3.1415927
 phase_rad = 5.0188
-
-[node name="RoomMoon2" parent="Room" instance=ExtResource("moon")]
-size_class = 2
-orbit_target = NodePath("../RoomPlanet")
-orbit_radius = 164.79
-orbit_speed = -1.5707963
-phase_rad = 5.5138
 
 [node name="P0" type="Node2D" parent="Room"]
 position = Vector2(708.0, 132.0)

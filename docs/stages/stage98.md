@@ -38,6 +38,7 @@
   - **구조 캡슐:** 선택 — 넣지 않음(보상 기대 설계 금지 [T118a], 레이저·건 박자만으로 판단이 섬).
 
 ## 구현 결과 (마감 시 작성)
+- **2026-12-30 사람 — 방 달 둘 → 하나(어려움).** 안쪽(R 103.6) 달만 남김(이 문서의 "달 둘"은 옛 배치). 들어가는 때를 고루 훑은 답 포인트 성공률(밀기 ±4f 흔들림) 50 → 51%. 저장된 해법·틀린 포인트 실패는 그대로(리플레이).
 - **만든 것:** `scenes/stages/stage98/Stage98.tscn`(1440×756, 연료 0.8 · 탱크 1 1.0, 우주선 (193.7,368.8) v (130.5,−32.7), `Magnetar` S spin 1 (518.9,173.4), `PlanetM` Rocky M (1037.1,117.6), `Pulsar` (1047,247) 켜짐 2 · 꺼짐 3 · 위상 1.4306, `TurretLaser` (337.5,287.2) 149.33° reach 160 주기 150 위상 4.1993, `TurretGun` (1206.6,111.4) 177.91° reach 119.7 주기 300 위상 3.4184 → PlanetM, `OrangeHole` (1219.1,179.5), 오렌지 `OrangePlanetL` Ringed L (673.1,293.3) · `OrangeRefl` (458,277.3) rot −2.554 · `OrangeMagnet` S spin −1 (512.4,413.8), `Room` (+4000,0) 진입 (134.8,247.3) v (145.5,87.1), `RoomPlanet` Ice S (517.2,386.4) + `RoomMoon1` M R 103.6 w 1.2566 ph 5.215 · `RoomMoon2` S R 167.3 w −2.5133 ph 5.8401 + 궤도 선 둘, P0 ● (780,468) 행성 L · P1 ▲ (972,132) 반사판 · P2 ◆ (876,324) 자기장, `tess_answer` 2, Goal (732,132), 별 (646,160)). `GameState` STAGES 98(아이콘 `blackhole`), `strings.csv` `TESS_LBL_PLANET_L`·`TESS_LBL_MAGNET` + 글꼴 서브셋, `robust.py` MAX_STAGE 98. 엔진 변경 없음. 탐색·확인 `tools/stage_sim/t132h*.py`(배치 `t132h_lay.py`, 확인 `t132h_x.py m1|m2|sum|wrong`).
 
 | 항목 (sim33) | 값 |

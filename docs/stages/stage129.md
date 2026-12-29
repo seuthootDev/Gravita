@@ -28,6 +28,7 @@
 - 스크린샷 확인: 테두리·헤일로·글자 잘림 없음. 붉은 방의 포인트 이름이 강화판 이름으로 읽힘. 별이 Goal 바로 오른쪽(80px)이지만 두 그림이 겹치지 않음. 준비 단계 아이템 바가 거대 플레어 마그네타를 가림(결함 아님).
 
 ## 구현 결과
+- **2026-12-30 사람 — 방 달 둘 → 하나(어려움).** 안쪽(R 130.06) 달만 남김(이 문서의 "달 둘"은 옛 배치). 들어가는 때를 고루 훑은 답 포인트 성공률(밀기 ±4f 흔들림) 58 → 100%. 저장된 해법·틀린 포인트 실패는 그대로(리플레이).
 ![](../screenshots/T147i-stage129.png)
 ![붉은 방](../screenshots/T147i-stage129-room.png)
 - 씬 `scenes/stages/stage129/Stage129.tscn` ← `tools/stage_sim/t147i_scene.py`(본 맵 `t147i_c.json`, 방 `t147i_room.json`의 6번째, 틀린 요소 `t147i_wr.json`). 1600×756, `max_speed` 368, 연료 0.41 · 테서랙트 탱크 0.4. `GameState.STAGES` stage129(`blackhole`), `robust.py` MAX_STAGE 129, 번역 키 셋 × 13언어 + 글꼴 서브셋. 새 에셋·게임 코드 없음.

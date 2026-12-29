@@ -5,6 +5,10 @@ extends Node2D
 ## 세기·영향권·코어 반경은 BodyClass.PULSAR 한 줄(스테이지에서 덮어쓰지 않는다). 코어 충돌은 늘 켜져 있다.
 ## 영향권 링은 스스로 그린다: 켜짐 = 밝게 맥동, 꺼짐 = 흐린 점선. 모든 연출은 sim_tick(t)으로만.
 
+## 남은 때 고리: 반지름·굵기.
+const COUNT_R := 48.0
+const COUNT_W := 6.0
+
 @export var on_seconds := 2.0
 @export var off_seconds := 2.0
 ## 시작 위상(초). frame 0이 주기의 어디인지.
@@ -22,6 +26,7 @@ var item_off := false:
 		item_off = v
 		queue_redraw()
 var _pulse := 0.0
+var _k := 0  # 주기 안 프레임(0 = 켜지는 순간)
 @onready var _sprite: Sprite2D = get_node_or_null("Sprite2D")
 
 
@@ -65,6 +70,7 @@ func sim_tick(t: float) -> void:
 func _update(frame: int) -> void:
 	is_on = on_at(frame)
 	var k := posmod(frame + frames_of(phase_seconds), maxi(1, on_frames() + off_frames()))
+	_k = k
 	_pulse = 0.5 + 0.5 * sin(k * 0.21) if is_on else 0.0
 	if _sprite:
 		_sprite.rotation = frame * 0.05
@@ -98,6 +104,20 @@ func _draw() -> void:
 		while a < TAU:
 			draw_arc(Vector2.ZERO, r, a, minf(a + dash / r, TAU), 4, Color(c, 0.28), 1.5, true)
 			a += step
+	if not item_off:
+		_draw_countdown(c)
+
+
+## 남은 때(2026-12-30 사람 "펄서가 어렵다"): 코어 둘레 고리가 켜짐 동안 줄고 꺼짐 동안 차오른다. 다 차면 켜지고 다 비면 꺼진다.
+func _draw_countdown(c: Color) -> void:
+	var on_f := on_frames()
+	var off_f := off_frames()
+	if on_f <= 0 or off_f <= 0:
+		return
+	draw_arc(Vector2.ZERO, COUNT_R, 0.0, TAU, 48, Color(c, 0.16), COUNT_W, true)
+	var u := 1.0 - float(_k) / on_f if is_on else float(_k - on_f) / off_f
+	if u > 0.0:
+		draw_arc(Vector2.ZERO, COUNT_R, -PI / 2.0, -PI / 2.0 + TAU * u, 48, Color(c.lightened(0.35), 1.0 if is_on else 0.6), COUNT_W, true)
 
 
 ## 영향권 링 색(PulsarMs가 덮어씀).
