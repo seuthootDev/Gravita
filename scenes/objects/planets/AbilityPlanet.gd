@@ -146,6 +146,9 @@ const C_MGR_S := Color(1.0, 0.55, 0.92)  # 거대 플레어 마그네타 자기�
 const C_JET_BLACK := Color(0.03, 0.015, 0.01)  # T161h 장식 제트: 검은 기둥(가장자리·번개 외곽 = COLLAPSE_ACC)
 const C_JET_HOT_C := Color(1.0, 0.89, 0.75)  # T161h 장식 제트 심·예고 뿌리: 연주황
 const C_SGR_C := Color(0.95, 0.42, 0.1)  # T161b 붕괴 마그네타 SGR 링·거대 링 바깥 겹: 짙은 주황(거대 링 심은 COLLAPSE_ACC)
+const SGR_COUNT_W := 5.0  # 마그네타 남은 때 고리 굵기 · 자기장 테두리에서 띄움
+const SGR_COUNT_GAP := 7.0
+const C_SGR_COUNT := Color(0.68, 0.6, 1.0)
 const BOLTS := 7
 const CRYSTALS := 8
 const EMBERS := 10
@@ -727,6 +730,7 @@ func _draw_magnetar_front(ci: CanvasItem) -> void:
 	var k := sgr_age(f)
 	var rb := body_radius
 	var csg: Color = (C_SGR_C if hyper else C_SGR_S) if f_strong() else C_SGR  # T161b 붕괴 마그네타: 짙은 주황
+	_draw_sgr_countdown(f, k, csg, ci)
 	var warn_k := BodyClass.SGR_PERIOD_F - BodyClass.SGR_WARN_F
 	if k >= warn_k:
 		var u := float(k - warn_k) / BodyClass.SGR_WARN_F  # 0 → 1
@@ -746,6 +750,20 @@ func _draw_magnetar_front(ci: CanvasItem) -> void:
 		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 72, Color(csg, 0.18 + 0.12 * fade), w * 2.0, true)
 		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 72, Color(csg, 0.35 + 0.3 * fade), w, true)
 		ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 72, Color(C_SGR_HOT, 0.6 + 0.35 * fade), 2.5, true)
+
+
+## 다음 폭풍까지 남은 때(2026-12-30 사람, 펄서 고리와 같은 뜻): 자기장 테두리 바로 바깥 고리가 터진 순간부터 차올라 다 차면 터진다.
+## 평소 연보라(폭풍 색이면 고리가 위험해 보임), 터지기 SGR_WARN_F 전부터 폭풍 색. 다음 차례가 거대 링이면 거대 링 색으로 더 굵게. 그림만.
+func _draw_sgr_countdown(f: int, k: int, csg: Color, ci: CanvasItem) -> void:
+	var big := flare_cycle(f + BodyClass.SGR_PERIOD_F - k)
+	var c: Color = (BodyClass.COLLAPSE_ACC if hyper else C_FLARE) if big else (C_JET_HOT_C if hyper else C_SGR_COUNT)
+	if k >= BodyClass.SGR_PERIOD_F - BodyClass.SGR_WARN_F and not big:
+		c = csg.lightened(0.25)
+	var w := SGR_COUNT_W * (1.6 if big else 1.0)
+	var r := body_radius + BodyClass.MGR_MARGIN + SGR_COUNT_GAP
+	ci.draw_arc(Vector2.ZERO, r, 0.0, TAU, 72, Color(c, 0.16), w, true)
+	if k > 0:
+		ci.draw_arc(Vector2.ZERO, r, -PI / 2.0, -PI / 2.0 + TAU * k / BodyClass.SGR_PERIOD_F, 72, Color(c, 0.85), w, true)
 
 
 ## 거대 플레어 마그네타(T145b) 그림: 거대 링 끝 점선, 다음 차례가 거대 링이면 FLARE_WARN_F 프레임 전부터 부푸는 몸체 + 번쩍임,
