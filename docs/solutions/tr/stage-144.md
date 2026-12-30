@@ -14,9 +14,9 @@
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Harita 1: Fırlat | 2.90 sn | |
-| Harita 1: İtiş 1 | 3.80 sn | 0.13 sn |
-| Harita 1: İtiş 2 | 12.45 sn | 0.43 sn |
+| Harita 1: Fırlat | 1.78 sn | |
+| Harita 1: İtiş 1 | 2.05 sn | 0.50 sn |
+| Harita 1: İtiş 2 | 4.45 sn | 0.43 sn |
 | Harita 2: Fırlat | 0.97 sn | |
 | Harita 2: İtiş | 3.47 sn | 0.48 sn |
 

@@ -115,7 +115,7 @@ func _process(delta: float) -> void:
 			fc = GameState.Skins.find("pet", _stage.pet_id).color  # 외계 친구가 채워 준 연료
 		_fuel_bar.color = fc
 		_set_num(_fuel_num, tr("UI_SECONDS") % _stage.ship.fuel_remaining, C_DANGER if r < 0.25 else C_HULL)
-		_set_num(_speed_num, (tr("UI_SPEED") % roundi(_stage.ship.velocity.length())) if _stage.launched else "", C_HULL)
+		_refresh_speed()
 		if _heat_bar:
 			var h: float = _stage.heat
 			_heat_bar.value = h
@@ -123,6 +123,17 @@ func _process(delta: float) -> void:
 			_set_num(_heat_num, "%d%%" % roundi(h * 100.0), C_DANGER if h >= 0.7 else C_HULL)
 	if not _marks.is_empty():
 		_refresh_items()
+
+
+## "속도 400 / 424". 최고 속도에 닿으면 살구색 + "최고 속도"(2026-12-31: 한계가 있다는 것이 보이게).
+func _refresh_speed() -> void:
+	if not _stage.launched:
+		_set_num(_speed_num, "", C_HULL)
+		return
+	var ship: Node = _stage.ship
+	var t := tr("UI_SPEED") % [roundi(ship.velocity.length()), roundi(ship.max_speed)]
+	var top: bool = ship.cap_level > 0.0
+	_set_num(_speed_num, t + ("  " + tr("UI_SPEED_MAX") if top else ""), UiKit.C_PEACH if top else C_HULL)
 
 
 func _set_num(l: Label, text: String, color: Color) -> void:

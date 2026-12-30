@@ -22,6 +22,11 @@ var _sparks: Node2D = null
 var _shield: Node2D = null
 var _lock: Node2D = null
 var _ice: Node2D = null
+var _cap: Node2D = null
+## 최고 속도에 닿은 프레임인가(HUD·SpeedCap이 읽는다, 보이기만). cap_level은 깜빡이지 않게 천천히 꺼진다.
+var at_cap := false
+var cap_level := 0.0
+const CAP_FADE := 1.0 / 12.0
 const SHIELD_PASS_Z := 4
 var shield_color := Color("#A9B3FF")  # 외계 친구가 막으면 StageBase가 그 색으로 바꾼다
 var _booster_base_scale := Vector2.ONE
@@ -101,13 +106,15 @@ func sim_step(dt: float, thrust_requested: bool, frame: int) -> void:
 		a += Vector2.RIGHT.rotated(rotation) * (thrust_accel * tow_mult)
 
 	velocity += a * dt
-	if velocity.length() > max_speed:
+	at_cap = velocity.length() > max_speed
+	if at_cap:
 		velocity = velocity.normalized() * max_speed
 	# 속도가 거의 0이면 회전을 유지한다(재시작 직후 스냅 방지).
 	if velocity.length_squared() > 1.0:
 		rotation = velocity.angle()
 	position += velocity * dt
 
+	_show_cap(thrusting)
 	_update_booster(thrusting, frame)
 
 
@@ -143,6 +150,8 @@ func ride_step(dt: float, thrust_requested: bool, frame: int) -> void:
 		dir = sm[1]
 	velocity = dir * ride_speed
 	rotation = dir.angle()
+	at_cap = ride_speed >= max_speed
+	_show_cap(thrusting)
 	_update_booster(thrusting, frame)
 
 
@@ -153,10 +162,34 @@ func _update_booster(on: bool, frame: int) -> void:
 		var k := 1.0 + 0.12 * sin(frame * 1.7) + 0.06 * sin(frame * 4.3)
 		booster_sprite.scale = Vector2(_booster_base_scale.x * k, _booster_base_scale.y * (2.0 - k))
 		booster_sprite.modulate.a = 0.85 + 0.15 * sin(frame * 2.9)
+		if at_cap:  # 더 빨라지지 않는 추진: 불꽃이 짧고 흐리다
+			booster_sprite.scale *= Vector2(0.6, 0.8)
+			booster_sprite.modulate.a *= 0.55
+
+
+## 최고 속도 표시(2026-12-31, 보이기만): SpeedCap 참고.
+func _show_cap(thrusting: bool) -> void:
+	cap_level = 1.0 if at_cap else maxf(0.0, cap_level - CAP_FADE)
+	if _cap == null:
+		if cap_level <= 0.0:
+			return
+		_cap = Node2D.new()
+		_cap.set_script(preload("res://scenes/objects/ship/SpeedCap.gd"))
+		_cap.z_index = 1
+		add_child(_cap)
+	_cap.set_state(0.0 if cloaked else cap_level, at_cap and thrusting)
+
+
+func _clear_cap() -> void:
+	at_cap = false
+	cap_level = 0.0
+	if _cap:
+		_cap.set_state(0.0, false)
 
 
 ## 피날레(T85) 자동 비행 연출: 연료와 상관없이 불꽃만 켠다.
 func set_booster(on: bool, frame: int) -> void:
+	_clear_cap()
 	_update_booster(on, frame)
 
 

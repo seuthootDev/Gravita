@@ -14,14 +14,14 @@
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Harita 1: Fırlat | 0.93 sn | |
-| Harita 1: İtiş 1 | 2.43 sn | 0.45 sn |
-| Harita 1: İtiş 2 | 5.73 sn | 0.13 sn |
-| Harita 2: Fırlat | 1.60 sn | |
-| Harita 2: İtiş 1 | 3.10 sn | 0.78 sn |
-| Harita 2: İtiş 2 | 4.98 sn | 0.13 sn |
-| Harita 3: Fırlat | 1.73 sn | |
-| Harita 3: İtiş | 4.13 sn | 0.38 sn |
+| Harita 1: Fırlat | 0.67 sn | |
+| Harita 1: İtiş 1 | 1.00 sn | 0.47 sn |
+| Harita 1: İtiş 2 | 4.33 sn | 0.13 sn |
+| Harita 2: Fırlat | 0.70 sn | |
+| Harita 2: İtiş 1 | 2.38 sn | 0.57 sn |
+| Harita 2: İtiş 2 | 4.13 sn | 0.13 sn |
+| Harita 3: Fırlat | 0.80 sn | |
+| Harita 3: İtiş | 2.63 sn | 0.58 sn |
 
 ## Normal çözüm
 
@@ -37,14 +37,14 @@ Yıldızlı çözümle aynı.
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Harita 1: Fırlat | 0.93 sn | |
-| Harita 1: İtiş 1 | 2.43 sn | 0.45 sn |
-| Harita 1: İtiş 2 | 5.73 sn | 0.13 sn |
-| Harita 2: Fırlat | 1.60 sn | |
-| Harita 2: İtiş 1 | 3.10 sn | 0.78 sn |
-| Harita 2: İtiş 2 | 4.98 sn | 0.13 sn |
-| Harita 3: Fırlat | 2.00 sn | |
-| Harita 3: İtiş | 2.30 sn | 0.80 sn |
+| Harita 1: Fırlat | 0.67 sn | |
+| Harita 1: İtiş 1 | 1.00 sn | 0.47 sn |
+| Harita 1: İtiş 2 | 4.33 sn | 0.13 sn |
+| Harita 2: Fırlat | 0.70 sn | |
+| Harita 2: İtiş 1 | 2.38 sn | 0.57 sn |
+| Harita 2: İtiş 2 | 4.13 sn | 0.13 sn |
+| Harita 3: Fırlat | 3.83 sn | |
+| Harita 3: İtiş | 5.25 sn | 0.57 sn |
 
 Süreler bölüm (veya harita) açıldığı andan sayılır.
 

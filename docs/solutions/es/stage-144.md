@@ -14,9 +14,9 @@
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Mapa 1: Lanzar | 2.90 s | |
-| Mapa 1: Impulso 1 | 3.80 s | 0.13 s |
-| Mapa 1: Impulso 2 | 12.45 s | 0.43 s |
+| Mapa 1: Lanzar | 1.78 s | |
+| Mapa 1: Impulso 1 | 2.05 s | 0.50 s |
+| Mapa 1: Impulso 2 | 4.45 s | 0.43 s |
 | Mapa 2: Lanzar | 0.97 s | |
 | Mapa 2: Impulso | 3.47 s | 0.48 s |
 

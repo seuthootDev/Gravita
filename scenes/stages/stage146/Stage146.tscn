@@ -34,17 +34,17 @@ display_name = "S146_NAME"
 fuel_seconds = 0.87
 world_bounds = Rect2(0, 0, 1600, 900)
 max_speed = 411.0
-solution_thrust = PackedInt32Array(248, 271)
-launch_frame = 104
-item_solution_thrust = PackedInt32Array(138, 186)
-item_launch_frame = 120
+solution_thrust = PackedInt32Array(158, 193)
+launch_frame = 48
+item_solution_thrust = PackedInt32Array(315, 349)
+item_launch_frame = 230
 item_solution_items = {
-"Lava": "ability_off"
+"Ln2Planet": "ability_off"
 }
-tess_solution = {"launch_frame": 56, "thrust": [146, 173, 344, 352]}
-tess_fuel_seconds = 0.75
+tess_solution = {"launch_frame": 40, "thrust": [60, 88, 260, 268]}
+tess_fuel_seconds = 0.85
 tess_answer = 0
-tess_solution_b = {"launch_frame": 96, "thrust": [186, 233, 299, 307]}
+tess_solution_b = {"launch_frame": 42, "thrust": [143, 177, 248, 256]}
 tess_answer_b = 0
 tess_fuel_seconds_b = 1.05
 
@@ -70,45 +70,45 @@ size_class = 1
 script = ExtResource("4")
 
 [node name="PulsarMs" parent="." instance=ExtResource("ms")]
-position = Vector2(474.1, 533.9)
+position = Vector2(421.7, 527.6)
 on_seconds = 1.0
 off_seconds = 1.0
-phase_seconds = 0.12
+phase_seconds = 0.257
 
 [node name="CarringtonStorm" parent="." instance=ExtResource("car")]
 position = Vector2(845.2, 228.8)
 radius = 82.7
 flip_seconds = 2.0
-phase_seconds = 2.33
+phase_seconds = 2.11
 
 [node name="BoostReflector" parent="." instance=ExtResource("boost")]
-position = Vector2(1273.9, 118.8)
-rotation = 1.009
+position = Vector2(1242.4, 106.9)
+rotation = 0.965
 length = 129.0
 
 [node name="Comet1" parent="." instance=ExtResource("comet")]
-position = Vector2(419.41, 1072.0)
+position = Vector2(476.81, 1072.0)
 drift_velocity = Vector2(-6.886, -103.667)
 drift_period = 12.0
-drift_phase = 3.17
+drift_phase = 1.34
 
 [node name="Comet2" parent="." instance=ExtResource("comet")]
-position = Vector2(419.41, 1072.0)
+position = Vector2(476.81, 1072.0)
 drift_velocity = Vector2(-6.886, -103.667)
 drift_period = 12.0
-drift_phase = 7.17
+drift_phase = 5.34
 
 [node name="Comet3" parent="." instance=ExtResource("comet")]
-position = Vector2(419.41, 1072.0)
+position = Vector2(476.81, 1072.0)
 drift_velocity = Vector2(-6.886, -103.667)
 drift_period = 12.0
-drift_phase = 11.17
+drift_phase = 9.34
 
 [node name="OrangeHole" parent="." instance=ExtResource("hole")]
-position = Vector2(894.8, 805.0)
+position = Vector2(829.9, 762.0)
 
 [node name="OrangeHoleB" parent="." instance=ExtResource("hole")]
-position = Vector2(942.9, 215.6)
+position = Vector2(962.5, 207.3)
 room_id = 1
 
 [node name="OrangeWormIn" parent="." instance=ExtResource("4w")]
@@ -147,12 +147,12 @@ spin = -1
 script = ExtResource("4")
 
 [node name="OrangeWind" parent="." instance=ExtResource("wind")]
-position = Vector2(502.5, 201.0)
+position = Vector2(499.6, 192.2)
 rotation = -2.258456
 size = Vector2(144.0, 106.0)
 
 [node name="OrangeWormBIn" parent="." instance=ExtResource("4w")]
-position = Vector2(502.5, 201.0)
+position = Vector2(499.6, 192.2)
 partner_path = NodePath("../OrangeWormBOut")
 arrival_offset = Vector2(0, 0)
 
@@ -174,7 +174,7 @@ b_path = NodePath("../OrangeWormBOut")
 pair_style = 1
 
 [node name="OrangeMagnetB" parent="." instance=ExtResource("magnet")]
-position = Vector2(502.5, 201.0)
+position = Vector2(499.6, 192.2)
 size_class = 1
 spin = -1
 
@@ -257,7 +257,7 @@ position = Vector2(129.6, 709.4)
 initial_velocity = Vector2(274.4, 1.4)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1148.8, 384.1)
+position = Vector2(1209.8, 182.1)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -268,7 +268,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1154.9, 93.8)
+position = Vector2(1067.0, 87.6)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

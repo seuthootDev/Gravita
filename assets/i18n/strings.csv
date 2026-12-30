@@ -255,7 +255,8 @@ CREDITS_HINT_SKIP,Esc: skip,Esc: 건너뛰기,Esc：スキップ,Esc：跳过,Es
 UI_LICENSES_TITLE,Credits & Licenses,크레딧 · 라이선스,クレジット・ライセンス,制作人员与许可,製作人員與授權,Créditos y licencias,Crédits et licences,Credits & Lizenzen,Créditos e licenças,Авторы и лицензии,Twórcy i licencje,Emeği geçenler ve lisanslar,Crediti e licenze
 CREDITS_FONTS,Fonts,글꼴,フォント,字体,字型,Fuentes,Polices,Schriften,Fontes,Шрифты,Czcionki,Yazı tipleri,Caratteri
 UI_FUEL,Fuel,연료,燃料,燃料,燃料,Combustible,Carburant,Treibstoff,Combustível,Топливо,Paliwo,Yakıt,Carburante
-UI_SPEED,Speed %d,속도 %d,速度 %d,速度 %d,速度 %d,Velocidad %d,Vitesse %d,Tempo %d,Velocidade %d,Скорость %d,Prędkość %d,Hız %d,Velocità %d
+UI_SPEED,Speed %d / %d,속도 %d / %d,速度 %d / %d,速度 %d / %d,速度 %d / %d,Velocidad %d / %d,Vitesse %d / %d,Tempo %d / %d,Velocidade %d / %d,Скорость %d / %d,Prędkość %d / %d,Hız %d / %d,Velocità %d / %d
+UI_SPEED_MAX,Top speed!,최고 속도!,最高速度！,最高速度！,最高速度！,¡Velocidad máxima!,Vitesse max !,Höchsttempo!,Velocidade máxima!,Макс. скорость!,Maks. prędkość!,Azami hız!,Velocità massima!
 UI_HEAT,Heat,열기,熱,热量,熱量,Calor,Chaleur,Hitze,Calor,Нагрев,Ciepło,Isı,Calore
 UI_SHIP,Ship,우주선,宇宙船,飞船,飛船,Nave,Vaisseau,Schiff,Nave,Корабль,Statek,Gemi,Nave
 UI_SECONDS,%.2fs,%.2f초,%.2f秒,%.2f秒,%.2f秒,%.2f s,%.2f s,%.2f s,%.2f s,%.2f с,%.2f s,%.2f sn,%.2f s

@@ -14,9 +14,9 @@
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Start | 0.15 s | |
-| Schub 1 | 1.57 s | 0.28 s |
-| Schub 2 | 2.95 s | 0.10 s |
+| Start | 2.93 s | |
+| Schub 1 | 4.48 s | 0.25 s |
+| Schub 2 | 6.88 s | 0.20 s |
 
 ## Normale Lösung
 
@@ -26,9 +26,9 @@
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Start | 4.20 s | |
-| Schub 1 | 5.53 s | 0.30 s |
-| Schub 2 | 7.38 s | 0.18 s |
+| Start | 2.85 s | |
+| Schub 1 | 4.18 s | 0.28 s |
+| Schub 2 | 5.78 s | 0.18 s |
 
 ## Lösung mit Item
 
@@ -40,9 +40,9 @@
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Start | 3.90 s | |
-| Schub 1 | 5.38 s | 0.30 s |
-| Schub 2 | 8.63 s | 0.15 s |
+| Start | 2.13 s | |
+| Schub 1 | 3.55 s | 0.22 s |
+| Schub 2 | 7.68 s | 0.13 s |
 
 Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 

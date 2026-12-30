@@ -14,9 +14,9 @@
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Lanzar | 0.15 s | |
-| Impulso 1 | 1.57 s | 0.28 s |
-| Impulso 2 | 2.95 s | 0.10 s |
+| Lanzar | 2.93 s | |
+| Impulso 1 | 4.48 s | 0.25 s |
+| Impulso 2 | 6.88 s | 0.20 s |
 
 ## Solución normal
 
@@ -26,9 +26,9 @@
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Lanzar | 4.20 s | |
-| Impulso 1 | 5.53 s | 0.30 s |
-| Impulso 2 | 7.38 s | 0.18 s |
+| Lanzar | 2.85 s | |
+| Impulso 1 | 4.18 s | 0.28 s |
+| Impulso 2 | 5.78 s | 0.18 s |
 
 ## Solución con objeto
 
@@ -40,9 +40,9 @@
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Lanzar | 3.90 s | |
-| Impulso 1 | 5.38 s | 0.30 s |
-| Impulso 2 | 8.63 s | 0.15 s |
+| Lanzar | 2.13 s | |
+| Impulso 1 | 3.55 s | 0.22 s |
+| Impulso 2 | 7.68 s | 0.13 s |
 
 Los tiempos cuentan desde que se abre el nivel (o mapa).
 

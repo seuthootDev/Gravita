@@ -1,10 +1,11 @@
+# 2026-12-31: 퍼즐 = t156e_c.json(lead에서 포대 셋·혜성·연료만 바꿔 출발 창을 넓힘).
 # T156e Stage 145 전체 배치(셋째 바퀴, INBOX 2026-12-26 00:00 ③ (C)): 퍼즐 t156e_lead.json[0](임시 Goal = 은하수 길 문) + 피날레 t156e_fin_7.json[0].
 # 피날레 틀(초대질량 (0,0))을 rot만큼 돌려(t156e_fin 상자와 같은 회전) 오른쪽에 놓고, 은하수 길 = [퍼즐 G, (중간점), 피날레 B_, E_]. 피날레 영역 = B_(vmax = v).
 # python t156e_lay.py → 기본 해법·넓은 표본(퍼즐만 vs 전체)·피날레 든 것 중 Goal·피날레 요소 하나씩 빼기·방치    env OX OY(피날레 옮김)
 import os, sys, json, copy, math, time, numpy as np
 import t156e_g as g, t156e_fin as FN
 WM = int(os.environ.get('WM', 2660)); HM = 756; MID = json.loads(os.environ.get('MID', 'null'))
-def load(cf='t156e_lead.json', rf='t156e_fin_7.json', j=0):
+def load(cf='t156e_c.json', rf='t156e_fin_7.json', j=0):
     o, l, S = json.load(open(cf))[0]; return l, S, json.load(open(rf))[j]
 def rot(R):
     c, s = math.cos(math.radians(R['rot'])), math.sin(math.radians(R['rot'])); return lambda p: (p[0]*c + p[1]*s, -p[0]*s + p[1]*c)

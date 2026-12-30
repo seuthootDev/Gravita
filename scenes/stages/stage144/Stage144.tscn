@@ -35,7 +35,7 @@ world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 397.0
 solution_thrust = PackedInt32Array(208, 237)
 launch_frame = 58
-tess_solution = {"launch_frame": 174, "thrust": [228, 236, 747, 773]}
+tess_solution = {"launch_frame": 107, "thrust": [123, 153, 267, 293]}
 tess_fuel_seconds = 1.28
 tess_answer = 1
 
@@ -84,13 +84,13 @@ steady_spin = -1
 tail_dir_deg = 41.1
 
 [node name="Ring" parent="." instance=ExtResource("ring")]
-position = Vector2(385.9, 348.6)
+position = Vector2(400.0, 300.0)
 radii = Vector2(120.0, 120.0)
 shift = Vector2(0.0, -40.0)
 turn_deg = 30.0
 
 [node name="OrangeHole" parent="." instance=ExtResource("hole")]
-position = Vector2(399.4, 515.8)
+position = Vector2(688.8, 110.2)
 
 [node name="OrangeHurricane" parent="." instance=ExtResource("hurr")]
 position = Vector2(111.6, 493.2)

@@ -2,9 +2,9 @@
 # 층 1·2 = 본 맵 밀기 하나 + 방 밀기 하나(같은 탱크, A2/B2). 확인: 이중 리플레이, 9조합(층 3 격자), 틀린 a로 층 2 문 B 0.
 # python t158a_dbl.py [save] -> t158a_D.json (씬 생성기 입력)
 import sys, json, copy, numpy as np, sim42, sim43, t158a_g as g, t158b_room as R
-o, l, _ = json.load(open('t158a_lead4.json'))[0]; l = copy.deepcopy(l); l['fu'] = [0.75, 1.05, l['fu'][2]]
+o, l, _ = json.load(open('t158a_lead5.json'))[0]; l = copy.deepcopy(l)  # 2026-12-31 lead5 = 세 층 출발 창을 함께 넓힘(펄서·혜성·블랙홀·Goal 자리, 층 1 연료 0.85)
 RM = json.load(open('t158b_room_461.json')); rA, rB = RM[0], RM[9]; FR = 16; OA = (4000., 0.); OB = (4000., 2000.)
-SOL = [(56, 90, 27), (96, 90, 47), (104, 144, 23)]  # 층별 기본 해법 (L, A, N) — A는 출발 뒤 프레임(_t158a_chk·_t158a_bands)
+SOL = [(40, 20, 28), (42, 101, 34), (48, 110, 35)]  # 층별 기본 해법 (L, A, N) — A는 출발 뒤 프레임(_t158a_chk·_t158a_bands)
 wi, wo = l['WA']; pb = l['WB_']['p']
 EA = [dict(worm=[dict(p=tuple(wi), partner=1, off=(0., 0.)), dict(p=tuple(wo), partner=-1, exit=True, off=(0., 0.))]),
       dict(refl=[dict(p=(wi[0], wi[1] - 70.), ang=0.0, len=110.0)]),  # 틀린 자리 = _t158a_wrong.py 훑기(층 2 문 B 0 · 층 3 Goal 0)

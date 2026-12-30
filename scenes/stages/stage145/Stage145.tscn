@@ -27,15 +27,15 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage145"
 display_name = "S145_NAME"
-fuel_seconds = 0.38
+fuel_seconds = 0.396
 world_bounds = Rect2(0, 0, 2660, 756)
 max_speed = 472.0
-solution_thrust = PackedInt32Array(332, 350, 443, 454)
-launch_frame = 252
-star_solution_thrust = PackedInt32Array(94, 111, 177, 183)
-star_launch_frame = 9
-item_solution_thrust = PackedInt32Array(323, 341, 518, 527)
-item_launch_frame = 234
+solution_thrust = PackedInt32Array(251, 268, 347, 358)
+launch_frame = 171
+star_solution_thrust = PackedInt32Array(269, 284, 413, 425)
+star_launch_frame = 176
+item_solution_thrust = PackedInt32Array(213, 226, 461, 469)
+item_launch_frame = 128
 item_solution_items = {
 "RapidLaser": "ability_off"
 }
@@ -56,25 +56,25 @@ fan_dir_deg = 109.9
 script = ExtResource("4")
 
 [node name="RapidLaser" parent="." instance=ExtResource("rapid")]
-position = Vector2(186.4, 562.2)
-aim_deg = 273.6
+position = Vector2(202.9, 577.5)
+aim_deg = 251.71
 reach = 205.1
 period_frames = 240
-phase_seconds = 1.5
+phase_seconds = 0.2874
 
 [node name="Cryo" parent="." instance=ExtResource("cryo")]
-position = Vector2(323.2, 547.4)
-aim_deg = 211.87
+position = Vector2(303.1, 550.2)
+aim_deg = 207.35
 reach = 334.3
 period_frames = 240
-phase_seconds = 1.6
+phase_seconds = 1.7486
 
 [node name="GunRev" parent="." instance=ExtResource("gunrev")]
 position = Vector2(734.5, 84.4)
 aim_deg = 161.36
 reach = 141.2
 period_frames = 240
-phase_seconds = 0.708
+phase_seconds = 2.1692
 target = NodePath("../PlanetL")
 
 [node name="BlueGiant" parent="." instance=ExtResource("giant")]
@@ -82,22 +82,22 @@ position = Vector2(1179.5, 253.4)
 phase_seconds = 2.43
 
 [node name="Comet1" parent="." instance=ExtResource("comet")]
-position = Vector2(1073.59, 928.0)
+position = Vector2(1017.59, 928.0)
 drift_velocity = Vector2(-7.214, -91.667)
 drift_period = 12.0
-drift_phase = 11.33
+drift_phase = 7.86
 
 [node name="Comet2" parent="." instance=ExtResource("comet")]
-position = Vector2(1073.59, 928.0)
+position = Vector2(1017.59, 928.0)
 drift_velocity = Vector2(-7.214, -91.667)
 drift_period = 12.0
-drift_phase = 15.33
+drift_phase = 11.86
 
 [node name="Comet3" parent="." instance=ExtResource("comet")]
-position = Vector2(1073.59, 928.0)
+position = Vector2(1017.59, 928.0)
 drift_velocity = Vector2(-7.214, -91.667)
 drift_period = 12.0
-drift_phase = 19.33
+drift_phase = 15.86
 
 [node name="BoostReflector" parent="." instance=ExtResource("boost")]
 position = Vector2(1253.9, 543.4)
@@ -153,7 +153,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1110.0, 626.0)
+position = Vector2(912.0, 610.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

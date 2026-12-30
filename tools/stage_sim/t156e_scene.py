@@ -2,8 +2,8 @@
 # 세 박자(연사·극저온·역중력건 → 행성 L) → 거대 요정 → 청색 거성 → 혜성 흐름 → 가속 반사판 → 은하수 길 문 → 피날레(초대질량 나선 + 가속 반사판 Z + 자기꼬리) → Goal.
 import os, sys, json, math, numpy as np, sim42, t156e_lay as Y, t156e_g as g
 l0, S0, R = Y.load(); l = Y.full(l0, R); C = g.full(l)
-SOL = json.loads(os.environ.get('SOL', '[252, 80, 18, 93, 11]')); STAR = json.loads(os.environ.get('STAR', '[9, 85, 17, 66, 6]')); SP = tuple(json.loads(os.environ.get('SP', '[1110.0, 626.0]')))
-ITEM = json.loads(os.environ.get('ITEM', '[234, 89, 18, 177, 9]'))
+SOL = json.loads(os.environ.get('SOL', '[171, 80, 17, 79, 11]')); STAR = json.loads(os.environ.get('STAR', '[176, 93, 15, 129, 12]')); SP = tuple(json.loads(os.environ.get('SP', '[912.0, 610.0]')))
+ITEM = json.loads(os.environ.get('ITEM', '[128, 85, 13, 235, 8]'))
 def ab(s): L, a, n, gp, m = s; return L, [L+a, L+a+n, L+a+n+gp, L+a+n+gp+m]
 def one(m, s, **kw): L, t = ab(s); q = sim42.run(dict(m, star=SP), [t[0]], [t[1]], A2=[t[2]], B2=[t[3]], L=L, maxf=L + 1500, **kw); return int(q['res'][0]), int(q['fr'][0]), round(float(1 - q['used'][0]), 3), bool(q['got'][0])
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
