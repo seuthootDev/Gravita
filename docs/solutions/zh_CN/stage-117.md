@@ -8,41 +8,41 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![航线](../path/stage117_star.webp)
 
 | 操作 | 开始 | 时长 |
 |---|---|---|
-| 出发 | 1.87 秒 | |
-| 推进 1 | 2.07 秒 | 0.20 秒 |
-| 推进 2 | 4.87 秒 | 0.45 秒 |
+| 出发 | 0.93 秒 | |
+| 推进 1 | 2.53 秒 | 0.38 秒 |
+| 推进 2 | 4.10 秒 | 0.17 秒 |
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![航线](../path/stage117_normal.webp)
 
 | 操作 | 开始 | 时长 |
 |---|---|---|
-| 出发 | 1.80 秒 | |
-| 推进 1 | 2.30 秒 | 0.13 秒 |
-| 推进 2 | 4.43 秒 | 0.25 秒 |
+| 出发 | 0.95 秒 | |
+| 推进 1 | 2.02 秒 | 0.22 秒 |
+| 推进 2 | 3.83 秒 | 0.45 秒 |
 
 ## 道具解答
 
 **道具:** 能力失效. 用在 GIF 中带圆环的天体上。
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![航线](../path/stage117_item.webp)
 
 | 操作 | 开始 | 时长 |
 |---|---|---|
-| 出发 | 3.20 秒 | |
-| 推进 1 | 5.10 秒 | 0.30 秒 |
-| 推进 2 | 6.40 秒 | 0.45 秒 |
+| 出发 | 3.87 秒 | |
+| 推进 1 | 5.08 秒 | 0.17 秒 |
+| 推进 2 | 6.60 秒 | 0.65 秒 |
 
 时间从关卡（或地图）打开时算起。
 

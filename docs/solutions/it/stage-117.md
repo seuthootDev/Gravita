@@ -8,41 +8,41 @@
 
 ## Soluzione con stella
 
-![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Soluzione con stella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Rotta](../path/stage117_star.webp)
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Lancio | 1.87 s | |
-| Spinta 1 | 2.07 s | 0.20 s |
-| Spinta 2 | 4.87 s | 0.45 s |
+| Lancio | 0.93 s | |
+| Spinta 1 | 2.53 s | 0.38 s |
+| Spinta 2 | 4.10 s | 0.17 s |
 
 ## Soluzione normale
 
-![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Rotta](../path/stage117_normal.webp)
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Lancio | 1.80 s | |
-| Spinta 1 | 2.30 s | 0.13 s |
-| Spinta 2 | 4.43 s | 0.25 s |
+| Lancio | 0.95 s | |
+| Spinta 1 | 2.02 s | 0.22 s |
+| Spinta 2 | 3.83 s | 0.45 s |
 
 ## Soluzione con oggetto
 
 **Oggetto:** Abilità annullata. L'anello nella GIF indica il bersaglio.
 
-![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Rotta](../path/stage117_item.webp)
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Lancio | 3.20 s | |
-| Spinta 1 | 5.10 s | 0.30 s |
-| Spinta 2 | 6.40 s | 0.45 s |
+| Lancio | 3.87 s | |
+| Spinta 1 | 5.08 s | 0.17 s |
+| Spinta 2 | 6.60 s | 0.65 s |
 
 I tempi partono dall'apertura del livello (o della mappa).
 

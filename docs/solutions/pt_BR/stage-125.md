@@ -14,9 +14,9 @@
 
 | Passo | Início | Duração |
 |---|---|---|
-| Lançar | 8.17 s | |
-| Impulso 1 | 9.07 s | 0.33 s |
-| Impulso 2 | 11.33 s | 0.33 s |
+| Lançar | 4.18 s | |
+| Impulso 1 | 4.97 s | 0.38 s |
+| Impulso 2 | 7.62 s | 0.27 s |
 
 ## Solução normal
 
@@ -26,9 +26,9 @@
 
 | Passo | Início | Duração |
 |---|---|---|
-| Lançar | 4.17 s | |
-| Impulso 1 | 5.13 s | 0.27 s |
-| Impulso 2 | 7.80 s | 0.42 s |
+| Lançar | 4.23 s | |
+| Impulso 1 | 5.15 s | 0.35 s |
+| Impulso 2 | 7.38 s | 0.43 s |
 
 ## Solução com item
 
@@ -40,9 +40,9 @@
 
 | Passo | Início | Duração |
 |---|---|---|
-| Lançar | 2.17 s | |
-| Impulso 1 | 3.57 s | 0.12 s |
-| Impulso 2 | 5.53 s | 0.20 s |
+| Lançar | 11.35 s | |
+| Impulso 1 | 12.28 s | 0.28 s |
+| Impulso 2 | 13.85 s | 0.12 s |
 
 Os tempos contam a partir da abertura da fase (ou do mapa).
 

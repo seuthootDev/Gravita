@@ -8,41 +8,41 @@
 
 ## Star solution
 
-![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Route](../path/stage117_star.webp)
 
 | Step | Start | Length |
 |---|---|---|
-| Launch | 1.87 s | |
-| Boost 1 | 2.07 s | 0.20 s |
-| Boost 2 | 4.87 s | 0.45 s |
+| Launch | 0.93 s | |
+| Boost 1 | 2.53 s | 0.38 s |
+| Boost 2 | 4.10 s | 0.17 s |
 
 ## Normal solution
 
-![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Route](../path/stage117_normal.webp)
 
 | Step | Start | Length |
 |---|---|---|
-| Launch | 1.80 s | |
-| Boost 1 | 2.30 s | 0.13 s |
-| Boost 2 | 4.43 s | 0.25 s |
+| Launch | 0.95 s | |
+| Boost 1 | 2.02 s | 0.22 s |
+| Boost 2 | 3.83 s | 0.45 s |
 
 ## Item solution
 
 **Item:** Ability Off. The ring in the GIF marks the target.
 
-![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Route](../path/stage117_item.webp)
 
 | Step | Start | Length |
 |---|---|---|
-| Launch | 3.20 s | |
-| Boost 1 | 5.10 s | 0.30 s |
-| Boost 2 | 6.40 s | 0.45 s |
+| Launch | 3.87 s | |
+| Boost 1 | 5.08 s | 0.17 s |
+| Boost 2 | 6.60 s | 0.65 s |
 
 Times count from the moment the stage (or map) opens.
 

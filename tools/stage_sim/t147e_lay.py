@@ -1,8 +1,8 @@
 # T147e Stage 125 전체 배치: 퍼즐 t147e_c.json(t147e_o_7[0]을 아이템 방치 WIN 0이 되게 흔든 것) + 웜홀 → 은하수 길 문 → 번개 사다리 t147e_fin2_21.json[3]. 평가 python t147e_lay.py
 import json, copy, math, os, numpy as np, t147e_g as g
 _o, _l, _S = json.load(open('t147e_c.json'))[0]; _F = json.load(open('t147e_fin2_21.json'))[3]
-FUEL = .8; O = (float(os.environ.get('OX', 1640)), float(os.environ.get('OY', 225))); RL = 110; STORMS = [(1100, 50), (1440, 255)]  # 고정 폭풍 = 위쪽 샛길 · 출구로 바로 드는 샛길 막기
-SOL = (250, 59, 22, 141, 15)
+FUEL = 0.75; O = (float(os.environ.get('OX', 1640)), float(os.environ.get('OY', 225))); RL = 110; STORMS = [(1100, 50), (1440, 255)]  # 고정 폭풍 = 위쪽 샛길 · 출구로 바로 드는 샛길 막기
+SOL = (254, 55, 21, 113, 26)
 mv = lambda p: (round(p[0] + O[0], 1), round(p[1] + O[1], 1))
 def base(fin=True):
     l = copy.deepcopy(_l); l['fuel'] = FUEL

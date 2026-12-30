@@ -8,41 +8,41 @@
 
 ## Solução com estrela
 
-![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Solução com estrela](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Rota](../path/stage117_star.webp)
 
 | Passo | Início | Duração |
 |---|---|---|
-| Lançar | 1.87 s | |
-| Impulso 1 | 2.07 s | 0.20 s |
-| Impulso 2 | 4.87 s | 0.45 s |
+| Lançar | 0.93 s | |
+| Impulso 1 | 2.53 s | 0.38 s |
+| Impulso 2 | 4.10 s | 0.17 s |
 
 ## Solução normal
 
-![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Rota](../path/stage117_normal.webp)
 
 | Passo | Início | Duração |
 |---|---|---|
-| Lançar | 1.80 s | |
-| Impulso 1 | 2.30 s | 0.13 s |
-| Impulso 2 | 4.43 s | 0.25 s |
+| Lançar | 0.95 s | |
+| Impulso 1 | 2.02 s | 0.22 s |
+| Impulso 2 | 3.83 s | 0.45 s |
 
 ## Solução com item
 
 **Item:** Habilidade anulada. O anel no GIF marca o alvo.
 
-![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Rota](../path/stage117_item.webp)
 
 | Passo | Início | Duração |
 |---|---|---|
-| Lançar | 3.20 s | |
-| Impulso 1 | 5.10 s | 0.30 s |
-| Impulso 2 | 6.40 s | 0.45 s |
+| Lançar | 3.87 s | |
+| Impulso 1 | 5.08 s | 0.17 s |
+| Impulso 2 | 6.60 s | 0.65 s |
 
 Os tempos contam a partir da abertura da fase (ou do mapa).
 

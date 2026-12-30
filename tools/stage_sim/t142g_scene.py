@@ -1,7 +1,7 @@
 # T142g: t142g_final.json → scenes/stages/stage117/Stage117.tscn
 import json, os
 l = json.load(open('t142g_final.json'))
-SOL = (108, [138, 146, 266, 281]); STAR = (112, [124, 136, 292, 319]); ITEM = (192, [306, 324, 384, 411])  # 아이템 = 마그네타 능력 무효(t142g_rb.py)
+SOL = (57, [121, 134, 230, 257]); STAR = (56, [152, 175, 246, 256]); ITEM = (232, [305, 315, 396, 435])  # 아이템 = 마그네타 능력 무효. 2026-12-30 쉽게 다시 맞춘 배치
 def v(p): return f"Vector2({round(p[0], 2)}, {round(p[1], 2)})"
 def ta(t): return "PackedInt32Array(" + ", ".join(str(x) for x in t) + ")"
 spr, ps, mgr = l['planets']; geo, car = l['geo']; pu = l['pulsar'][0]

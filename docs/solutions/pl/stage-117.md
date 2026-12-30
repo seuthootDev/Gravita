@@ -8,41 +8,41 @@
 
 ## Rozwiązanie z gwiazdką
 
-![Rozwiązanie z gwiazdką](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Rozwiązanie z gwiazdką](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Trasa](../path/stage117_star.webp)
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Start | 1.87 s | |
-| Ciąg 1 | 2.07 s | 0.20 s |
-| Ciąg 2 | 4.87 s | 0.45 s |
+| Start | 0.93 s | |
+| Ciąg 1 | 2.53 s | 0.38 s |
+| Ciąg 2 | 4.10 s | 0.17 s |
 
 ## Zwykłe rozwiązanie
 
-![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Trasa](../path/stage117_normal.webp)
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Start | 1.80 s | |
-| Ciąg 1 | 2.30 s | 0.13 s |
-| Ciąg 2 | 4.43 s | 0.25 s |
+| Start | 0.95 s | |
+| Ciąg 1 | 2.02 s | 0.22 s |
+| Ciąg 2 | 3.83 s | 0.45 s |
 
 ## Rozwiązanie z przedmiotem
 
 **Przedmiot:** Zdolność wyłączona. Pierścień na GIF-ie oznacza cel.
 
-![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Trasa](../path/stage117_item.webp)
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Start | 3.20 s | |
-| Ciąg 1 | 5.10 s | 0.30 s |
-| Ciąg 2 | 6.40 s | 0.45 s |
+| Start | 3.87 s | |
+| Ciąg 1 | 5.08 s | 0.17 s |
+| Ciąg 2 | 6.60 s | 0.65 s |
 
 Czas liczony jest od otwarcia poziomu (lub mapy).
 

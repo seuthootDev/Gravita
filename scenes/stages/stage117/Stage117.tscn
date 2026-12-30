@@ -21,57 +21,57 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage117"
 display_name = "S117_NAME"
-fuel_seconds = 0.26
+fuel_seconds = 0.24
 world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 466.0
-solution_thrust = PackedInt32Array(138, 146, 266, 281)
-launch_frame = 108
-star_solution_thrust = PackedInt32Array(124, 136, 292, 319)
-star_launch_frame = 112
-item_solution_thrust = PackedInt32Array(306, 324, 384, 411)
-item_launch_frame = 192
+solution_thrust = PackedInt32Array(121, 134, 230, 257)
+launch_frame = 57
+star_solution_thrust = PackedInt32Array(152, 175, 246, 256)
+star_launch_frame = 56
+item_solution_thrust = PackedInt32Array(305, 315, 396, 435)
+item_launch_frame = 232
 item_solution_items = {
 "Magnetar": "ability_off"
 }
 
 [node name="GeoStorm" parent="." instance=ExtResource("geo")]
-position = Vector2(314.7, 228.4)
-radius = 72.5
-flip_seconds = 1.25
-phase_seconds = 1.78
+position = Vector2(321.3, 278.2)
+radius = 58.0
+flip_seconds = 2.5
+phase_seconds = 2.45
 
 [node name="CarringtonStorm" parent="." instance=ExtResource("car")]
-position = Vector2(516.2, 196.4)
-radius = 83.0
+position = Vector2(517.6, 188.5)
+radius = 83.9
 flip_seconds = 1.0
-phase_seconds = 0.28
+phase_seconds = 0.27
 
 [node name="SpritePlanet" parent="." instance=ExtResource("sprite")]
 size_class = 1
-fan_dir_deg = -109.2
-position = Vector2(724.9, 252.7)
+fan_dir_deg = -120.0
+position = Vector2(735.4, 252.1)
 
 [node name="GravityViz" type="Node2D" parent="SpritePlanet"]
 script = ExtResource("4")
 
 [node name="PulsarMs" parent="." instance=ExtResource("ms")]
-position = Vector2(567.0, 634.0)
+position = Vector2(559.2, 638.3)
 on_seconds = 1.0
 off_seconds = 1.5
 phase_seconds = 1.49
 
 [node name="PlanetS" parent="." instance=ExtResource("rocky")]
 size_class = 0
-position = Vector2(864.9, 496.2)
+position = Vector2(824.7, 515.0)
 
 [node name="GravityViz" type="Node2D" parent="PlanetS"]
 script = ExtResource("4")
 
 [node name="Magnetar" parent="." instance=ExtResource("mgr")]
 size_class = 0
-position = Vector2(1035.1, 461.1)
+position = Vector2(1039.8, 459.6)
 spin = -1
-sgr_phase = 1.86
+sgr_phase = 1.96
 
 [node name="GravityViz" type="Node2D" parent="Magnetar"]
 script = ExtResource("4")
@@ -81,7 +81,7 @@ position = Vector2(90.0, 244.8)
 initial_velocity = Vector2(158.43, -13.59)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1194.7, 460.5)
+position = Vector2(1203.5, 461.4)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -92,7 +92,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(689.5, 118.6)
+position = Vector2(771.0, 85.7)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

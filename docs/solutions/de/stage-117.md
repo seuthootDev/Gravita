@@ -8,41 +8,41 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Flugbahn](../path/stage117_star.webp)
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Start | 1.87 s | |
-| Schub 1 | 2.07 s | 0.20 s |
-| Schub 2 | 4.87 s | 0.45 s |
+| Start | 0.93 s | |
+| Schub 1 | 2.53 s | 0.38 s |
+| Schub 2 | 4.10 s | 0.17 s |
 
 ## Normale Lösung
 
-![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Flugbahn](../path/stage117_normal.webp)
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Start | 1.80 s | |
-| Schub 1 | 2.30 s | 0.13 s |
-| Schub 2 | 4.43 s | 0.25 s |
+| Start | 0.95 s | |
+| Schub 1 | 2.02 s | 0.22 s |
+| Schub 2 | 3.83 s | 0.45 s |
 
 ## Lösung mit Item
 
 **Item:** Fähigkeit aus. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Flugbahn](../path/stage117_item.webp)
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Start | 3.20 s | |
-| Schub 1 | 5.10 s | 0.30 s |
-| Schub 2 | 6.40 s | 0.45 s |
+| Start | 3.87 s | |
+| Schub 1 | 5.08 s | 0.17 s |
+| Schub 2 | 6.60 s | 0.65 s |
 
 Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 

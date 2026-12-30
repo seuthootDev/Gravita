@@ -14,9 +14,9 @@
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Lancio | 8.17 s | |
-| Spinta 1 | 9.07 s | 0.33 s |
-| Spinta 2 | 11.33 s | 0.33 s |
+| Lancio | 4.18 s | |
+| Spinta 1 | 4.97 s | 0.38 s |
+| Spinta 2 | 7.62 s | 0.27 s |
 
 ## Soluzione normale
 
@@ -26,9 +26,9 @@
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Lancio | 4.17 s | |
-| Spinta 1 | 5.13 s | 0.27 s |
-| Spinta 2 | 7.80 s | 0.42 s |
+| Lancio | 4.23 s | |
+| Spinta 1 | 5.15 s | 0.35 s |
+| Spinta 2 | 7.38 s | 0.43 s |
 
 ## Soluzione con oggetto
 
@@ -40,9 +40,9 @@
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Lancio | 2.17 s | |
-| Spinta 1 | 3.57 s | 0.12 s |
-| Spinta 2 | 5.53 s | 0.20 s |
+| Lancio | 11.35 s | |
+| Spinta 1 | 12.28 s | 0.28 s |
+| Spinta 2 | 13.85 s | 0.12 s |
 
 I tempi partono dall'apertura del livello (o della mappa).
 

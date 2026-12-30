@@ -28,21 +28,21 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage125"
 display_name = "S125_NAME"
-fuel_seconds = 0.8
+fuel_seconds = 0.75
 world_bounds = Rect2(0, 0, 2140, 756)
 max_speed = 441.0
-solution_thrust = PackedInt32Array(308, 324, 468, 493)
-launch_frame = 250
-star_solution_thrust = PackedInt32Array(544, 564, 680, 700)
-star_launch_frame = 490
-item_solution_thrust = PackedInt32Array(214, 221, 332, 344)
-item_launch_frame = 130
+solution_thrust = PackedInt32Array(309, 330, 443, 469)
+launch_frame = 254
+star_solution_thrust = PackedInt32Array(298, 321, 457, 473)
+star_launch_frame = 251
+item_solution_thrust = PackedInt32Array(737, 754, 831, 838)
+item_launch_frame = 681
 item_solution_items = {
 "SuperJet": "ability_off"
 }
 
 [node name="FrbRep" parent="." instance=ExtResource("frbrep")]
-position = Vector2(145.5, 231.8)
+position = Vector2(138.1, 257.9)
 size_class = 0
 burst_phase = 1.78
 
@@ -50,43 +50,43 @@ burst_phase = 1.78
 script = ExtResource("4")
 
 [node name="SuperJet" parent="." instance=ExtResource("super")]
-position = Vector2(358.1, 533.3)
+position = Vector2(366.0, 606.0)
 size_class = 0
-jet_dir_deg = -86.3
-jet_phase = 1.66
+jet_dir_deg = -94.0
+jet_phase = 0.4
 
 [node name="GravityViz" type="Node2D" parent="SuperJet"]
 script = ExtResource("4")
 
 [node name="StrongJet" parent="." instance=ExtResource("sjet")]
-position = Vector2(468.5, 271.6)
+position = Vector2(478.0, 293.2)
 size_class = 0
-jet_dir_deg = 90.7
+jet_dir_deg = 90.4
 
 [node name="GravityViz" type="Node2D" parent="StrongJet"]
 script = ExtResource("4")
 
 [node name="StrongTgf" parent="." instance=ExtResource("stgf")]
-position = Vector2(809.6, 272.2)
+position = Vector2(837.9, 289.8)
 size_class = 1
-jet_phase = 2.32
+jet_phase = 2.08
 
 [node name="GravityViz" type="Node2D" parent="StrongTgf"]
 script = ExtResource("4")
 
 [node name="ReflectorBoost" parent="." instance=ExtResource("boost")]
-position = Vector2(834.5, 100.3)
-rotation = 0.0985
-length = 102.2
+position = Vector2(865.3, 91.2)
+rotation = 0.1048
+length = 91.8
 
 [node name="CarringtonStorm" parent="." instance=ExtResource("car")]
-position = Vector2(1043.3, 548.1)
-radius = 86.9
+position = Vector2(1048.9, 543.3)
+radius = 88.7
 flip_seconds = 4.0
 phase_seconds = 3.1
 
 [node name="Hurricane" parent="." instance=ExtResource("hurr")]
-position = Vector2(1443.4, 572.2)
+position = Vector2(1460.2, 580.8)
 spin = 1
 
 [node name="StormTop" parent="." instance=ExtResource("storm")]
@@ -188,7 +188,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(951.1, 401.5)
+position = Vector2(959.6, 417.1)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

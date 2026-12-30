@@ -8,41 +8,41 @@
 
 ## Solución con estrella
 
-![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Ruta](../path/stage117_star.webp)
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Lanzar | 1.87 s | |
-| Impulso 1 | 2.07 s | 0.20 s |
-| Impulso 2 | 4.87 s | 0.45 s |
+| Lanzar | 0.93 s | |
+| Impulso 1 | 2.53 s | 0.38 s |
+| Impulso 2 | 4.10 s | 0.17 s |
 
 ## Solución normal
 
-![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Solución normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Ruta](../path/stage117_normal.webp)
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Lanzar | 1.80 s | |
-| Impulso 1 | 2.30 s | 0.13 s |
-| Impulso 2 | 4.43 s | 0.25 s |
+| Lanzar | 0.95 s | |
+| Impulso 1 | 2.02 s | 0.22 s |
+| Impulso 2 | 3.83 s | 0.45 s |
 
 ## Solución con objeto
 
 **Objeto:** Habilidad anulada. El anillo del GIF marca el objetivo.
 
-![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Solución con objeto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Ruta](../path/stage117_item.webp)
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Lanzar | 3.20 s | |
-| Impulso 1 | 5.10 s | 0.30 s |
-| Impulso 2 | 6.40 s | 0.45 s |
+| Lanzar | 3.87 s | |
+| Impulso 1 | 5.08 s | 0.17 s |
+| Impulso 2 | 6.60 s | 0.65 s |
 
 Los tiempos cuentan desde que se abre el nivel (o mapa).
 

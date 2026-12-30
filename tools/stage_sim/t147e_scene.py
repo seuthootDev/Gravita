@@ -1,6 +1,6 @@
 # T147e: t147e_lay.py → scenes/stages/stage125/Stage125.tscn (퍼즐 → 웜홀 → 은하수 길 문 → 번개 사다리 → Goal). 값은 배치에서 그대로.
 import os, t147e_lay as LY, t147e_g as g
-l = LY.base(); SOL = [250, 58, 16, 144, 25]; STAR = [490, 54, 20, 116, 20]; ITEM = [130, 84, 7, 111, 12]; SP = (951.1, 401.5)
+l = LY.base(); SOL = [254, 55, 21, 113, 26]; STAR = [251, 47, 23, 136, 16]; ITEM = [681, 56, 17, 77, 7]; SP = (959.6, 417.1)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n, gp, m = s; A = L + a; return f"PackedInt32Array({A}, {A+n}, {A+n+gp}, {A+n+gp+m})"
 def nd(n, res, pos, **kw): return f'[node name="{n}" parent="." instance=ExtResource("{res}")]\nposition = {v(pos)}\n' + ''.join(f'{k} = {x}\n' for k, x in kw.items()) + '\n'

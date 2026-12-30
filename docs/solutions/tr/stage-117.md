@@ -8,41 +8,41 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Rota](../path/stage117_star.webp)
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Fırlat | 1.87 sn | |
-| İtiş 1 | 2.07 sn | 0.20 sn |
-| İtiş 2 | 4.87 sn | 0.45 sn |
+| Fırlat | 0.93 sn | |
+| İtiş 1 | 2.53 sn | 0.38 sn |
+| İtiş 2 | 4.10 sn | 0.17 sn |
 
 ## Normal çözüm
 
-![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Rota](../path/stage117_normal.webp)
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Fırlat | 1.80 sn | |
-| İtiş 1 | 2.30 sn | 0.13 sn |
-| İtiş 2 | 4.43 sn | 0.25 sn |
+| Fırlat | 0.95 sn | |
+| İtiş 1 | 2.02 sn | 0.22 sn |
+| İtiş 2 | 3.83 sn | 0.45 sn |
 
 ## Eşyalı çözüm
 
 **Eşya:** Yetenek kapalı. GIF'teki halka hedefi gösterir.
 
-![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Rota](../path/stage117_item.webp)
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Fırlat | 3.20 sn | |
-| İtiş 1 | 5.10 sn | 0.30 sn |
-| İtiş 2 | 6.40 sn | 0.45 sn |
+| Fırlat | 3.87 sn | |
+| İtiş 1 | 5.08 sn | 0.17 sn |
+| İtiş 2 | 6.60 sn | 0.65 sn |
 
 Süreler bölüm (veya harita) açıldığı andan sayılır.
 

@@ -8,41 +8,41 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Маршрут](../path/stage117_star.webp)
 
 | Шаг | Начало | Длина |
 |---|---|---|
-| Старт | 1.87 с | |
-| Тяга 1 | 2.07 с | 0.20 с |
-| Тяга 2 | 4.87 с | 0.45 с |
+| Старт | 0.93 с | |
+| Тяга 1 | 2.53 с | 0.38 с |
+| Тяга 2 | 4.10 с | 0.17 с |
 
 ## Обычное решение
 
-![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Обычное решение](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Маршрут](../path/stage117_normal.webp)
 
 | Шаг | Начало | Длина |
 |---|---|---|
-| Старт | 1.80 с | |
-| Тяга 1 | 2.30 с | 0.13 с |
-| Тяга 2 | 4.43 с | 0.25 с |
+| Старт | 0.95 с | |
+| Тяга 1 | 2.02 с | 0.22 с |
+| Тяга 2 | 3.83 с | 0.45 с |
 
 ## Решение с предметом
 
 **Предмет:** Без способности. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Маршрут](../path/stage117_item.webp)
 
 | Шаг | Начало | Длина |
 |---|---|---|
-| Старт | 3.20 с | |
-| Тяга 1 | 5.10 с | 0.30 с |
-| Тяга 2 | 6.40 с | 0.45 с |
+| Старт | 3.87 с | |
+| Тяга 1 | 5.08 с | 0.17 с |
+| Тяга 2 | 6.60 с | 0.65 с |
 
 Время считается с открытия уровня (или карты).
 

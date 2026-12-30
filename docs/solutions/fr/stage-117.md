@@ -8,41 +8,41 @@
 
 ## Solution avec étoile
 
-![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![Solution avec étoile](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![Trajet](../path/stage117_star.webp)
 
 | Étape | Début | Durée |
 |---|---|---|
-| Départ | 1.87 s | |
-| Poussée 1 | 2.07 s | 0.20 s |
-| Poussée 2 | 4.87 s | 0.45 s |
+| Départ | 0.93 s | |
+| Poussée 1 | 2.53 s | 0.38 s |
+| Poussée 2 | 4.10 s | 0.17 s |
 
 ## Solution normale
 
-![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![Solution normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![Trajet](../path/stage117_normal.webp)
 
 | Étape | Début | Durée |
 |---|---|---|
-| Départ | 1.80 s | |
-| Poussée 1 | 2.30 s | 0.13 s |
-| Poussée 2 | 4.43 s | 0.25 s |
+| Départ | 0.95 s | |
+| Poussée 1 | 2.02 s | 0.22 s |
+| Poussée 2 | 3.83 s | 0.45 s |
 
 ## Solution avec objet
 
 **Objet:** Pouvoir annulé. L'anneau dans le GIF indique la cible.
 
-![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![Solution avec objet](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![Trajet](../path/stage117_item.webp)
 
 | Étape | Début | Durée |
 |---|---|---|
-| Départ | 3.20 s | |
-| Poussée 1 | 5.10 s | 0.30 s |
-| Poussée 2 | 6.40 s | 0.45 s |
+| Départ | 3.87 s | |
+| Poussée 1 | 5.08 s | 0.17 s |
+| Poussée 2 | 6.60 s | 0.65 s |
 
 Les temps partent de l'ouverture du niveau (ou de la carte).
 

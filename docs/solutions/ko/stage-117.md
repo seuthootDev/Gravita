@@ -8,41 +8,41 @@
 
 ## 별 해답
 
-![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_star.gif)
+![별 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_star.gif)
 
 ![경로](../path/stage117_star.webp)
 
 | 조작 | 시작 | 길이 |
 |---|---|---|
-| 출발 | 1.87 초 | |
-| 추진 1 | 2.07 초 | 0.20 초 |
-| 추진 2 | 4.87 초 | 0.45 초 |
+| 출발 | 0.93 초 | |
+| 추진 1 | 2.53 초 | 0.38 초 |
+| 추진 2 | 4.10 초 | 0.17 초 |
 
 ## 일반 해답
 
-![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_normal.gif)
+![일반 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_normal.gif)
 
 ![경로](../path/stage117_normal.webp)
 
 | 조작 | 시작 | 길이 |
 |---|---|---|
-| 출발 | 1.80 초 | |
-| 추진 1 | 2.30 초 | 0.13 초 |
-| 추진 2 | 4.43 초 | 0.25 초 |
+| 출발 | 0.95 초 | |
+| 추진 1 | 2.02 초 | 0.22 초 |
+| 추진 2 | 3.83 초 | 0.45 초 |
 
 ## 아이템 해답
 
 **아이템:** 능력 무효. GIF에서 링이 둘린 천체에 겁니다.
 
-![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage117_item.gif)
+![아이템 해답](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage117_item.gif)
 
 ![경로](../path/stage117_item.webp)
 
 | 조작 | 시작 | 길이 |
 |---|---|---|
-| 출발 | 3.20 초 | |
-| 추진 1 | 5.10 초 | 0.30 초 |
-| 추진 2 | 6.40 초 | 0.45 초 |
+| 출발 | 3.87 초 | |
+| 추진 1 | 5.08 초 | 0.17 초 |
+| 추진 2 | 6.60 초 | 0.65 초 |
 
 시간은 스테이지(또는 본 맵)가 열린 순간부터 셉니다.
 
