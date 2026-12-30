@@ -25,58 +25,58 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage130"
 display_name = "S130_NAME"
-fuel_seconds = 0.24
+fuel_seconds = 0.25
 world_bounds = Rect2(0, 0, 2160, 756)
 max_speed = 370.0
-solution_thrust = PackedInt32Array(341, 355, 438, 448)
-launch_frame = 246
-star_solution_thrust = PackedInt32Array(586, 599, 658, 670)
-star_launch_frame = 480
-item_solution_thrust = PackedInt32Array(563, 577, 701, 711)
-item_launch_frame = 465
+solution_thrust = PackedInt32Array(375, 393, 404, 422)
+launch_frame = 237
+star_solution_thrust = PackedInt32Array(339, 351, 452, 470)
+star_launch_frame = 233
+item_solution_thrust = PackedInt32Array(628, 644, 664, 682)
+item_launch_frame = 492
 item_solution_items = {
 "StrongTgf": "ability_off"
 }
 
 [node name="StrongTgf" parent="." instance=ExtResource("stgf")]
-position = Vector2(283.1, 637.9)
+position = Vector2(286.6, 636.2)
 size_class = 0
-jet_phase = 3.91
+jet_phase = 2.2
 
 [node name="GravityViz" type="Node2D" parent="StrongTgf"]
 script = ExtResource("4")
 
 [node name="SuperJet" parent="." instance=ExtResource("super")]
-position = Vector2(495.3, 493.0)
+position = Vector2(492.9, 484.8)
 size_class = 0
-jet_dir_deg = 120.1
-jet_phase = 0.78
+jet_dir_deg = 113.3
+jet_phase = 0.82
 
 [node name="GravityViz" type="Node2D" parent="SuperJet"]
 script = ExtResource("4")
 
 [node name="GiantSprite" parent="." instance=ExtResource("gsp")]
-position = Vector2(787.4, 540.7)
+position = Vector2(767.9, 547.1)
 size_class = 0
-fan_dir_deg = 51.0
+fan_dir_deg = 59.7
 
 [node name="GravityViz" type="Node2D" parent="GiantSprite"]
 script = ExtResource("4")
 
 [node name="Magtail" parent="." instance=ExtResource("tail")]
-position = Vector2(853.2, 325.0)
+position = Vector2(834.4, 332.0)
 size_class = 1
 spin = -1
-tail_dir_deg = 149.5
+tail_dir_deg = 150.2
 
 [node name="GravityViz" type="Node2D" parent="Magtail"]
 script = ExtResource("4")
 
 [node name="FlareMagnetar" parent="." instance=ExtResource("mgf")]
-position = Vector2(1051.7, 94.3)
+position = Vector2(1115.2, 63.0)
 size_class = 0
 spin = 1
-sgr_phase = 4.26
+sgr_phase = 4.04
 
 [node name="GravityViz" type="Node2D" parent="FlareMagnetar"]
 script = ExtResource("4")
@@ -91,12 +91,12 @@ position = Vector2(1368.0, 105.0)
 position = Vector2(1160.0, 275.0)
 
 [node name="WormIn" parent="." instance=ExtResource("4w")]
-position = Vector2(910.1, 650.8)
+position = Vector2(944.3, 634.8)
 partner_path = NodePath("../WormOut")
 arrival_offset = Vector2(0, 0)
 
 [node name="WormOut" parent="." instance=ExtResource("4w")]
-position = Vector2(538.4, 225.6)
+position = Vector2(538.6, 272.8)
 partner_path = NodePath("../WormIn")
 arrival_offset = Vector2(0, 0)
 
@@ -188,7 +188,7 @@ script = ExtResource("4")
 
 [node name="Ship" parent="." instance=ExtResource("2")]
 position = Vector2(91.6, 486.4)
-initial_velocity = Vector2(196.7, 12.3)
+initial_velocity = Vector2(198.93, 12.28)
 
 [node name="Goal" type="Area2D" parent="."]
 position = Vector2(1941.8, 68.4)
@@ -202,7 +202,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(820.0, 653.0)
+position = Vector2(620.0, 698.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

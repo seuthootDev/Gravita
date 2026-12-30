@@ -14,9 +14,9 @@
 
 | Step | Start | Length |
 |---|---|---|
-| Launch | 8.00 s | |
-| Boost 1 | 9.77 s | 0.22 s |
-| Boost 2 | 10.97 s | 0.20 s |
+| Launch | 3.88 s | |
+| Boost 1 | 5.65 s | 0.20 s |
+| Boost 2 | 7.53 s | 0.30 s |
 
 ## Normal solution
 
@@ -26,9 +26,9 @@
 
 | Step | Start | Length |
 |---|---|---|
-| Launch | 4.10 s | |
-| Boost 1 | 5.68 s | 0.23 s |
-| Boost 2 | 7.30 s | 0.17 s |
+| Launch | 3.95 s | |
+| Boost 1 | 6.25 s | 0.30 s |
+| Boost 2 | 6.73 s | 0.30 s |
 
 ## Item solution
 
@@ -40,9 +40,9 @@
 
 | Step | Start | Length |
 |---|---|---|
-| Launch | 7.75 s | |
-| Boost 1 | 9.38 s | 0.23 s |
-| Boost 2 | 11.68 s | 0.17 s |
+| Launch | 8.20 s | |
+| Boost 1 | 10.47 s | 0.27 s |
+| Boost 2 | 11.07 s | 0.30 s |
 
 Times count from the moment the stage (or map) opens.
 

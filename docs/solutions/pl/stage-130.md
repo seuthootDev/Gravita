@@ -14,9 +14,9 @@
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Start | 8.00 s | |
-| Ciąg 1 | 9.77 s | 0.22 s |
-| Ciąg 2 | 10.97 s | 0.20 s |
+| Start | 3.88 s | |
+| Ciąg 1 | 5.65 s | 0.20 s |
+| Ciąg 2 | 7.53 s | 0.30 s |
 
 ## Zwykłe rozwiązanie
 
@@ -26,9 +26,9 @@
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Start | 4.10 s | |
-| Ciąg 1 | 5.68 s | 0.23 s |
-| Ciąg 2 | 7.30 s | 0.17 s |
+| Start | 3.95 s | |
+| Ciąg 1 | 6.25 s | 0.30 s |
+| Ciąg 2 | 6.73 s | 0.30 s |
 
 ## Rozwiązanie z przedmiotem
 
@@ -40,9 +40,9 @@
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Start | 7.75 s | |
-| Ciąg 1 | 9.38 s | 0.23 s |
-| Ciąg 2 | 11.68 s | 0.17 s |
+| Start | 8.20 s | |
+| Ciąg 1 | 10.47 s | 0.27 s |
+| Ciąg 2 | 11.07 s | 0.30 s |
 
 Czas liczony jest od otwarcia poziomu (lub mapy).
 

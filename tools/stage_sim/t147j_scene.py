@@ -1,6 +1,6 @@
 # T147j: t147j_lay.base() → scenes/stages/stage130/Stage130.tscn (퍼즐 → 불안정 웜홀 1 → 은하수 길·자기꼬리 셋 → 불안정 웜홀 2 → Goal). 값은 배치에서 그대로.
 import os, t147j_lay as LY
-l = LY.base(); SOL = [246, 95, 14, 83, 10]; STAR = [480, 106, 13, 59, 12]; ITEM = [465, 98, 14, 124, 10]; SP = (820., 653.)
+l = LY.base(); SOL = [237, 138, 18, 11, 18]; STAR = [233, 106, 12, 101, 18]; ITEM = [492, 136, 16, 20, 18]; SP = (620., 698.)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n, gp, m = s; A = L + a; return f"PackedInt32Array({A}, {A+n}, {A+n+gp}, {A+n+gp+m})"
 def nd(n, res, pos, **kw): return f'[node name="{n}" parent="." instance=ExtResource("{res}")]\nposition = {v(pos)}\n' + ''.join(f'{k} = {x}\n' for k, x in kw.items()) + '\n'

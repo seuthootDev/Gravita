@@ -14,9 +14,9 @@
 
 | Étape | Début | Durée |
 |---|---|---|
-| Départ | 8.00 s | |
-| Poussée 1 | 9.77 s | 0.22 s |
-| Poussée 2 | 10.97 s | 0.20 s |
+| Départ | 3.88 s | |
+| Poussée 1 | 5.65 s | 0.20 s |
+| Poussée 2 | 7.53 s | 0.30 s |
 
 ## Solution normale
 
@@ -26,9 +26,9 @@
 
 | Étape | Début | Durée |
 |---|---|---|
-| Départ | 4.10 s | |
-| Poussée 1 | 5.68 s | 0.23 s |
-| Poussée 2 | 7.30 s | 0.17 s |
+| Départ | 3.95 s | |
+| Poussée 1 | 6.25 s | 0.30 s |
+| Poussée 2 | 6.73 s | 0.30 s |
 
 ## Solution avec objet
 
@@ -40,9 +40,9 @@
 
 | Étape | Début | Durée |
 |---|---|---|
-| Départ | 7.75 s | |
-| Poussée 1 | 9.38 s | 0.23 s |
-| Poussée 2 | 11.68 s | 0.17 s |
+| Départ | 8.20 s | |
+| Poussée 1 | 10.47 s | 0.27 s |
+| Poussée 2 | 11.07 s | 0.30 s |
 
 Les temps partent de l'ouverture du niveau (ou de la carte).
 

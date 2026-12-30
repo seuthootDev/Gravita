@@ -14,9 +14,9 @@
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Fırlat | 8.00 sn | |
-| İtiş 1 | 9.77 sn | 0.22 sn |
-| İtiş 2 | 10.97 sn | 0.20 sn |
+| Fırlat | 3.88 sn | |
+| İtiş 1 | 5.65 sn | 0.20 sn |
+| İtiş 2 | 7.53 sn | 0.30 sn |
 
 ## Normal çözüm
 
@@ -26,9 +26,9 @@
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Fırlat | 4.10 sn | |
-| İtiş 1 | 5.68 sn | 0.23 sn |
-| İtiş 2 | 7.30 sn | 0.17 sn |
+| Fırlat | 3.95 sn | |
+| İtiş 1 | 6.25 sn | 0.30 sn |
+| İtiş 2 | 6.73 sn | 0.30 sn |
 
 ## Eşyalı çözüm
 
@@ -40,9 +40,9 @@
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Fırlat | 7.75 sn | |
-| İtiş 1 | 9.38 sn | 0.23 sn |
-| İtiş 2 | 11.68 sn | 0.17 sn |
+| Fırlat | 8.20 sn | |
+| İtiş 1 | 10.47 sn | 0.27 sn |
+| İtiş 2 | 11.07 sn | 0.30 sn |
 
 Süreler bölüm (veya harita) açıldığı andan sayılır.
 
