@@ -23,6 +23,7 @@ b += nd('BlackHoleSm', 'smbh', SM['p'], disk_phase_deg=SM['phase'])
 b += nd('Unstable', '4w', W[0]['p'], partner_path=NP('UnstableExitA'), arrival_offset=v(W[0]['off']), unstable='true', partner_b_path=NP('UnstableExitB'), arrival_offset_b=v(W[0]['off_b']), swap_phase=W[0]['ph']) \
     + nd('UnstableExitA', '4w', W[1]['p'], portal_tint='Color(0.36, 0.92, 0.95, 1)', exit_only='true', beat_source=NP('Unstable')) \
     + nd('UnstableExitB', '4w', W[2]['p'], portal_tint='Color(3.2, 0.5, 0.86, 1)', exit_only='true', beat_source=NP('Unstable'), beat_slot=1)
+for i, a_ in enumerate(B.get('ast', [])): b += nd(f'Asteroid{i+1}', 'ast', a_['p'], drift_velocity=v(a_['v']))  # 2026-12-31 사람: 맵 1에서 곧장 Goal로 가는 길을 막는 멈춘 소행성
 b += nd('RedHole', 'hole', D['holeA']) + nd('RedHoleB', 'hole', D['holeB'], room_id=1)
 EA, EB = D['elemsA'], D['elemsB']
 ra = EA[0]['refl'][0]; b += nd('RedBoost', 'boost', ra['p'], rotation=ra['ang'], length=float(ra['len']))
@@ -57,7 +58,7 @@ EXT = [('Script', 'res://scenes/stages/StageBase.gd', '1'), (PSn, 'res://scenes/
        (PSn, so+'Turret_Cryo.tscn', 'cryo'), (PSn, so+'Turret_DeployStrong.tscn', 'deps'), (PSn, so+'WindBelt_Solar.tscn', 'solar'), (PSn, so+'BlueGiant.tscn', 'giant'),
        (PSn, so+'BlackHole_Sm.tscn', 'smbh'), (PSn, so+'Reflector_Boost.tscn', 'boost'), (PSn, so+'BlackHole_Orange.tscn', 'hole'), (PSn, so+'WormholeEndpoint.tscn', '4w'),
        ('Script', so+'TesseractRoom.gd', 'room'), ('Script', so+'TesseractPoint.gd', 'pt'),
-       ('Script', 'res://scenes/stages/stage1/GravityViz.gd', '4'), ('Texture2D', 'res://assets/svg/ui/goal.svg', '5'), ('Material', 'res://materials/starfield_bg.tres', '6'), (PSn, so+'StarPickup.tscn', 'star'), (PSn, 'res://scenes/ui/HUD.tscn', 'hud')]
+       ('Script', 'res://scenes/stages/stage1/GravityViz.gd', '4'), ('Texture2D', 'res://assets/svg/ui/goal.svg', '5'), ('Material', 'res://materials/starfield_bg.tres', '6'), (PSn, so+'Obstacle_Asteroid.tscn', 'ast'), (PSn, so+'StarPickup.tscn', 'star'), (PSn, 'res://scenes/ui/HUD.tscn', 'hud')]
 def tsol(s, rc, cf):  # 본 맵 밀기 + 방 밀기(방 들어간 프레임 cf + 방 답 가운데 A·N) — t158d_dbl.layer와 같은 절대 프레임
     L, a, n = s
     if n == 0: return '{"launch_frame": %d, "thrust": [%d, %d]}' % (L, cf+rc[1], cf+rc[1]+rc[2])

@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scenes/stages/stage1/GravityViz.gd" id="4"]
 [ext_resource type="Texture2D" path="res://assets/svg/ui/goal.svg" id="5"]
 [ext_resource type="Material" path="res://materials/starfield_bg.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_Asteroid.tscn" id="ast"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/StarPickup.tscn" id="star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
 
@@ -99,6 +100,18 @@ portal_tint = Color(3.2, 0.5, 0.86, 1)
 exit_only = true
 beat_source = NodePath("../Unstable")
 beat_slot = 1
+
+[node name="Asteroid1" parent="." instance=ExtResource("ast")]
+position = Vector2(1072.0, 192.0)
+drift_velocity = Vector2(0.0, 0.0)
+
+[node name="Asteroid2" parent="." instance=ExtResource("ast")]
+position = Vector2(1056.0, 168.0)
+drift_velocity = Vector2(0.0, 0.0)
+
+[node name="Asteroid3" parent="." instance=ExtResource("ast")]
+position = Vector2(1024.0, 160.0)
+drift_velocity = Vector2(0.0, 0.0)
 
 [node name="RedHole" parent="." instance=ExtResource("hole")]
 position = Vector2(1174.3, 286.3)
