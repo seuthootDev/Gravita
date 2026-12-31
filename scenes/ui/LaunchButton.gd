@@ -7,6 +7,8 @@ extends Button
 const W := 172.0
 const H := 50.0
 
+var _key: Label
+
 
 func _init() -> void:
 	focus_mode = Control.FOCUS_NONE
@@ -23,4 +25,11 @@ func _init() -> void:
 	var text_w := UiKit.hand_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.hand_size(20)).x
 	custom_minimum_size.x = maxf(W, 30.0 + text_w + 16.0 + key.get_minimum_size().x + 24.0)
 	add_child(key)
+	_key = key
 	key.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 24)
+
+
+## 키를 바꾼 뒤(스테이지 안 설정).
+func refresh_key() -> void:
+	_key.text = Keys.text("launch")
+	_key.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 24)

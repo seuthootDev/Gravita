@@ -42,6 +42,7 @@ Gravita é gratuito. Se você gostar, pode apoiar o desenvolvimento no [GitHub S
 | Impulso | `Space` ou botão esquerdo do mouse (segurar) |
 | Reiniciar | `R` |
 | Menu | `Esc` |
+| Tela cheia | `F11` |
 
 O idioma, o volume e as teclas podem ser alterados nas configurações.
 

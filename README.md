@@ -42,6 +42,7 @@ Gravita is free. If you enjoy it, you can support its development on [GitHub Spo
 | Boost | `Space` or left mouse button (hold) |
 | Restart | `R` |
 | Menu | `Esc` |
+| Fullscreen | `F11` |
 
 Language, volume and keys can be changed in Settings.
 

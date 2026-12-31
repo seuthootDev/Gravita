@@ -814,7 +814,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif Keys.hit(k, "restart"):
 		GameState.restart_stage()
 	elif k.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		open_menu()
+
+
+## Esc·"Esc 메뉴": 판을 멈추고 메뉴(PauseMenu). 끝난 판은 멈출 것이 없으니 바로 스테이지 선택.
+func open_menu() -> void:
+	if finished:
 		GameState.goto_stage_select()
+	else:
+		PauseMenu.open(self)
 
 
 ## 능력 행성(T30): 서리 영역이면 속도를 깎고(프레임당 한 번), 열 영역이면 열이 쌓이고 밖이면 식는다.

@@ -42,6 +42,7 @@ Gravita jest darmowa. Jeśli ci się podoba, możesz wesprzeć jej rozwój na [G
 | Ciąg | `Space` lub lewy przycisk myszy (przytrzymaj) |
 | Od nowa | `R` |
 | Menu | `Esc` |
+| Pełny ekran | `F11` |
 
 Język, głośność i klawisze można zmienić w ustawieniach.
 

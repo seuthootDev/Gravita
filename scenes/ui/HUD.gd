@@ -170,6 +170,34 @@ func _build_hud() -> void:
 		_heat_bar = BrushBar.new()
 		_heat_num = _bar_row(box, tr("UI_HEAT"), _heat_bar)
 
+	_build_key_hint()
+	# T48: 큰 맵 준비 단계에만 둘러보기 키 안내(출발하면 지운다).
+	if _stage and _stage.has_method("is_big_map") and _stage.is_big_map() and not _stage.get("launched"):
+		_look_hint = UiKit.label(_look_text(), 13, UiKit.C_PERI)
+		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		_look_hint.position = Vector2(24, _look_hint.position.y - 64)
+		add_child(_look_hint)
+
+
+func _look_text() -> String:
+	return tr("UI_LOOK_HINT") % [Keys.pan_text(), Keys.text("map")]
+
+
+## 스테이지 안 설정에서 키를 바꾸고 돌아왔을 때 화면에 적힌 키를 다시 쓴다.
+func refresh_keys() -> void:
+	_key_hint.free()
+	_build_key_hint()
+	if _look_hint:
+		_look_hint.text = _look_text()
+	if _items_toggle:
+		_set_items_collapsed(_items_collapsed, false)
+	if _prep:
+		for b in _prep.find_children("*", "Button", true, false):
+			if b is LaunchButton:
+				b.refresh_key()
+
+
+func _build_key_hint() -> void:
 	# 재시작·메뉴는 눌러도 된다(마우스만으로 플레이 — 사람 2026-12-28).
 	var hint := HBoxContainer.new()
 	hint.add_theme_constant_override("separation", 6)
@@ -178,17 +206,11 @@ func _build_hud() -> void:
 	keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_child(keys)
 	hint.add_child(UiKit.text_button("%s %s" % [Keys.text("restart"), tr("UI_RESTART_BIG")], 13, GameState.restart_stage))
-	hint.add_child(UiKit.text_button("Esc " + tr("UI_MENU"), 13, GameState.goto_stage_select))
+	hint.add_child(UiKit.text_button("Esc " + tr("UI_MENU"), 13, _stage.open_menu if _stage and _stage.has_method("open_menu") else GameState.goto_stage_select))
 	add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE)
 	hint.position = Vector2(24, hint.position.y - 9)
 	_key_hint = hint
-	# T48: 큰 맵 준비 단계에만 둘러보기 키 안내(출발하면 지운다).
-	if _stage and _stage.has_method("is_big_map") and _stage.is_big_map() and not _stage.get("launched"):
-		_look_hint = UiKit.label(tr("UI_LOOK_HINT") % [Keys.pan_text(), Keys.text("map")], 13, UiKit.C_PERI)
-		_look_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-		_look_hint.position = Vector2(24, _look_hint.position.y - 64)
-		add_child(_look_hint)
 
 
 ## T96f: Goal을 가릴 수 있는 HUD 컨트롤의 화면 사각형(GoalArrow가 매 프레임 읽는다, 좌표 하드코딩 없음).

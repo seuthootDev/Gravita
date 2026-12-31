@@ -2,7 +2,7 @@ class_name Keys
 extends RefCounted
 
 ## 사용자가 바꿀 수 있는 키(설정 화면, 사람 2026-12-28). 동작 → 키 하나, 저장 = GameState pref "keys"(처음과 다른 것만).
-## 바꿀 수 없는 키: Esc(뒤로)·숫자(아이템)·Tab·Backspace·Delete·조합 키. 메뉴 화면의 방향키·Enter도 그대로.
+## 바꿀 수 없는 키: Esc(뒤로)·F11(전체 화면)·숫자(아이템)·Tab·Backspace·Delete·조합 키. 메뉴 화면의 방향키·Enter도 그대로.
 
 const DEFAULTS := {
 	"thrust": KEY_SPACE, "launch": KEY_ENTER, "restart": KEY_R, "items": KEY_H, "map": KEY_F, "result": KEY_V,
@@ -14,7 +14,7 @@ const LABELS := {
 	"result": "UI_SHOW_RESULT", "pan_left": "UI_PAN_LEFT", "pan_right": "UI_PAN_RIGHT", "pan_up": "UI_PAN_UP", "pan_down": "UI_PAN_DOWN",
 }
 const RESERVED: Array[int] = [KEY_NONE, KEY_UNKNOWN, KEY_ESCAPE, KEY_TAB, KEY_BACKTAB, KEY_BACKSPACE, KEY_DELETE,
-	KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META, KEY_CAPSLOCK, KEY_NUMLOCK, KEY_SCROLLLOCK, KEY_PRINT, KEY_MENU]
+	KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META, KEY_CAPSLOCK, KEY_NUMLOCK, KEY_SCROLLLOCK, KEY_PRINT, KEY_MENU, KEY_F11]
 const ARROWS := {KEY_LEFT: "←", KEY_RIGHT: "→", KEY_UP: "↑", KEY_DOWN: "↓"}
 const PREF := "keys"
 

@@ -1,6 +1,7 @@
 extends Control
 
 ## 설정(사람 2026-12-28): 언어 13개 · 음량 셋 · 키 바꾸기. 고르면 바로 적용되고 저장된다.
+## 스테이지 안(PauseMenu)에서도 연다(in_stage): 언어 없이(HUD 글자는 이미 만들어져 있다), 뒤로 = closed 신호.
 ## 키보드: 방향키 이동, Enter 고르기, 음량 줄에서 ←→ = 크기, Esc 메뉴. 키 줄에서 Enter를 누른 뒤 새 키를 누른다(Esc 취소).
 
 const LEFT_X := 72.0
@@ -10,7 +11,11 @@ const RIGHT_W := 460.0
 const TOP := 78.0
 const VOLUMES := {"Master": "UI_VOL_MASTER", "Music": "UI_VOL_MUSIC", "SFX": "UI_VOL_SFX"}
 
+signal closed
+
+var in_stage := false
 var _root: Control
+var _full_value: Label
 var _lang_btns := {}  # 언어 -> Button
 var _bars := {}  # 버스 -> VolumeBar
 var _key_btns := {}  # 동작 -> Button
@@ -21,7 +26,15 @@ var _listen := ""  # 새 키를 기다리는 동작
 func _ready() -> void:
 	add_child(ObsBackdrop.new())
 	_build()
-	Audio.grab_quietly(_lang_btns[GameState.locale()])
+	GameState.fullscreen_changed.connect(_on_fullscreen_changed)
+	Audio.grab_quietly(_bars["Master"] if in_stage else _lang_btns[GameState.locale()])
+
+
+func _back() -> void:
+	if in_stage:
+		closed.emit()
+	else:
+		GameState.goto_menu()
 
 
 func _build() -> void:
@@ -29,20 +42,23 @@ func _build() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	UiKit.top_bar(_root, tr("UI_BOOK_BACK"), GameState.goto_menu, tr("UI_SETTINGS"))
+	UiKit.top_bar(_root, tr("UI_BOOK_BACK"), _back, tr("UI_SETTINGS"))
 	var left := _column(LEFT_X, LEFT_W)
-	_head(left, "UI_LANGUAGE")
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 9)
-	grid.add_theme_constant_override("v_separation", 7)
-	left.add_child(grid)
-	for l in GameState.LOCALES:
-		grid.add_child(_lang_button(l))
-	_gap(left, 14)
+	if not in_stage:
+		_head(left, "UI_LANGUAGE")
+		var grid := GridContainer.new()
+		grid.columns = 3
+		grid.add_theme_constant_override("h_separation", 9)
+		grid.add_theme_constant_override("v_separation", 7)
+		left.add_child(grid)
+		for l in GameState.LOCALES:
+			grid.add_child(_lang_button(l))
+		_gap(left, 6)
 	_head(left, "UI_SOUND")
 	for bus in VOLUMES:
 		left.add_child(_volume_row(bus))
+	_gap(left, 4)
+	left.add_child(_full_row())
 	var right := _column(RIGHT_X, RIGHT_W)
 	right.add_theme_constant_override("separation", 5)
 	_head(right, "UI_KEYBOARD")
@@ -133,12 +149,36 @@ func _percent(v: float) -> String:
 	return "%d%%" % roundi(v * 100.0)
 
 
+# --- 화면 -------------------------------------------------------------------
+
+func _full_row() -> Button:
+	var r := _value_row(tr("UI_FULLSCREEN") + "  (F11)", _on_off(), func() -> void: GameState.set_fullscreen(not GameState.fullscreen()), LEFT_W)
+	_full_value = r[1]
+	return r[0]
+
+
+func _on_fullscreen_changed(_on: bool) -> void:
+	_full_value.text = _on_off()
+
+
+func _on_off() -> String:
+	return tr("UI_ON") if GameState.fullscreen() else tr("UI_OFF")
+
+
 # --- 키 ---------------------------------------------------------------------
 
 func _key_row(a: String) -> Button:
-	var b := UiKit.button("", _on_key_row.bind(a), Vector2(RIGHT_W, 36))
-	var cap := UiKit.label(tr(Keys.LABELS[a]), 15, UiKit.C_TEXT)
-	var val := UiKit.label(Keys.text(a), 15, UiKit.C_PEACH)
+	var r := _value_row(tr(Keys.LABELS[a]), Keys.text(a), _on_key_row.bind(a), RIGHT_W)
+	_key_btns[a] = r[0]
+	_key_labels[a] = r[1]
+	return r[0]
+
+
+## 왼쪽 이름, 오른쪽 값이 있는 줄 버튼. [버튼, 값 라벨]
+func _value_row(caption: String, value: String, cb: Callable, w: float) -> Array:
+	var b := UiKit.button("", cb, Vector2(w, 36))
+	var cap := UiKit.label(caption, 15, UiKit.C_TEXT)
+	var val := UiKit.label(value, 15, UiKit.C_PEACH)
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	for l: Label in [cap, val]:
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -148,9 +188,7 @@ func _key_row(a: String) -> Button:
 		l.offset_left = 16
 		l.offset_right = -16
 	val.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_key_btns[a] = b
-	_key_labels[a] = val
-	return b
+	return [b, val]
 
 
 func _refresh_keys() -> void:
@@ -197,4 +235,4 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		GameState.goto_menu()
+		_back()

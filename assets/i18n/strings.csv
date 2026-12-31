@@ -404,6 +404,7 @@ UI_SOUND,Sound,소리,サウンド,声音,聲音,Sonido,Son,Ton,Som,Звук,Dź
 UI_VOL_MASTER,Overall,전체,全体,总音量,總音量,General,Général,Gesamt,Geral,Общая,Całość,Genel,Generale
 UI_VOL_MUSIC,Music,음악,音楽,音乐,音樂,Música,Musique,Musik,Música,Музыка,Muzyka,Müzik,Musica
 UI_VOL_SFX,Effects,효과음,効果音,音效,音效,Efectos,Effets,Effekte,Efeitos,Эффекты,Efekty,Efektler,Effetti
+UI_FULLSCREEN,Fullscreen,전체 화면,フルスクリーン,全屏,全螢幕,Pantalla completa,Plein écran,Vollbild,Tela cheia,Полный экран,Pełny ekran,Tam ekran,Schermo intero
 UI_KEYBOARD,Keyboard,키보드,キーボード,键盘,鍵盤,Teclado,Clavier,Tastatur,Teclado,Клавиатура,Klawiatura,Klavye,Tastiera
 UI_WHOLE_MAP,Whole map,전체 보기,全体表示,查看全图,檢視全圖,Mapa entero,Carte entière,Ganze Karte,Mapa inteiro,Вся карта,Cała mapa,Tüm harita,Mappa intera
 UI_PAN_LEFT,View left,화면 왼쪽,視点を左へ,视角左移,視角左移,Vista izquierda,Vue à gauche,Ansicht links,Visão à esquerda,Обзор влево,Widok w lewo,Görüş sola,Vista a sinistra

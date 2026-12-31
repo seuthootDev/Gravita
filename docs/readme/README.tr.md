@@ -42,6 +42,7 @@ Gravita ücretsizdir. Beğendiyseniz geliştirilmesini [GitHub Sponsors](https:/
 | İtiş | `Space` veya sol fare düğmesi (basılı tut) |
 | Yeniden başlat | `R` |
 | Menü | `Esc` |
+| Tam ekran | `F11` |
 
 Dil, ses düzeyi ve tuşlar ayarlardan değiştirilebilir.
 

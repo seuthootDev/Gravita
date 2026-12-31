@@ -42,6 +42,7 @@ Gravita ist kostenlos. Wenn es dir gefällt, kannst du die Entwicklung über [Gi
 | Schub | `Space` oder linke Maustaste (halten) |
 | Neustart | `R` |
 | Menü | `Esc` |
+| Vollbild | `F11` |
 
 Sprache, Lautstärke und Tasten lassen sich in den Einstellungen ändern.
 

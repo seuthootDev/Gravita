@@ -136,7 +136,7 @@ def readme(lang):
     o += ["", "## " + T("dl_h"), "", "1. " + T("dl1") % RELEASE, "2. " + T("dl2"), "", T("dl3")]
     o += ["", "## " + T("sup_h"), "", T("sup") % SPONSOR]
     o += ["", "## " + T("controls_h"), "", "| | |", "|---|---|", "| %s | `Enter` |" % T("launch"), "| %s | %s |" % (T("boost"), T("k_boost")),
-          "| %s | `R` |" % T("restart"), "| %s | `Esc` |" % T("menu"), "", T("set_note")]
+          "| %s | `R` |" % T("restart"), "| %s | `Esc` |" % T("menu"), "| %s | `F11` |" % T("fullscreen"), "", T("set_note")]
     o += ["", "## " + T("run_h"), ""] + ["%d. %s" % (i, T("run%d" % i)) for i in (1, 2, 3)]
     o += ["", "## " + T("stuck_h"), "", T("stuck") % ("%sdocs/solutions/%s/README.md" % (root, lang))]
     o += ["", "## " + T("license_h"), "", "| | |", "|---|---|", "| %s | [GPL-3.0](%sLICENSE) |" % (T("l_code"), root),

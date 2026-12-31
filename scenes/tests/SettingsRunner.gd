@@ -118,6 +118,8 @@ func _ready() -> void:
 		await get_tree().process_frame
 	_check("game: Enter restarts", not is_instance_id_valid(id) and not get_tree().current_scene.launched)
 
+	await _pause_menu()
+
 	Keys.reset()
 	_check("keys: default", Keys.DEFAULTS.keys().all(func(a: String) -> bool: return Keys.code(a) == Keys.DEFAULTS[a]) and Keys.pan_text() == "←→↑↓")
 	GameState.set_pref("keys", {"thrust": KEY_R, "launch": KEY_ESCAPE, "nope": 3, "map": "x"})
@@ -128,6 +130,80 @@ func _ready() -> void:
 	GameState.reset_progress()
 	print("[SET] DONE ok=%s" % _ok)
 	get_tree().quit(0 if _ok else 1)
+
+
+## 스테이지 안 메뉴: 비행 중 Esc = 그 프레임에 멈춤, 설정에서 바꾼 소리·키가 그 자리에서 듣고, 이어 하면 다음 프레임부터.
+func _pause_menu() -> void:
+	Keys.reset()
+	GameState.goto_stage("stage3")
+	var st := await _scene("Stage3")
+	await _tap(KEY_ENTER)
+	for i in 10:
+		await get_tree().physics_frame
+	await _tap(KEY_ESCAPE)
+	var m: PauseMenu = st.get_node_or_null("PauseMenu")
+	var f: int = st.frame
+	var pos: Vector2 = st.ship.global_position
+	for i in 30:
+		await get_tree().physics_frame
+	_check("pause: Esc in flight freezes the frame", m != null and get_tree().paused and st.launched and f > 0 and st.frame == f and st.ship.global_position == pos)
+	for i in 4:
+		await _tap(KEY_DOWN)
+	var own := get_viewport().gui_get_focus_owner() as Button
+	_check("pause: arrows stay inside the menu", own != null and own.text == tr("UI_CONTINUE"))
+	await _tap(KEY_R)
+	_check("pause: stage keys do nothing", get_tree().current_scene == st and st.get_node_or_null("PauseMenu") == m)
+	await _tap(KEY_DOWN)
+	await _tap(KEY_DOWN)
+	await _tap(KEY_ENTER)
+	var s: Control = m._settings
+	_check("pause: settings open over the stage, no language", s != null and s._lang_btns.is_empty() and s._bars["Master"].has_focus() and not st.get_node("HUD").visible)
+	await _tap(KEY_LEFT)
+	_check("pause: volume changes", is_equal_approx(Audio.volume("Master"), 0.95))
+	await _tap(KEY_F11)
+	_check("F11: on, saved, row follows", _saved("fullscreen", false) == true and s._full_value.text == tr("UI_ON"))
+	s._full_value.get_parent().pressed.emit()
+	_check("fullscreen row: off", _saved("fullscreen", true) == false and s._full_value.text == tr("UI_OFF"))
+	s._key_btns["restart"].pressed.emit()
+	await _tap(KEY_T)
+	s._key_btns["restart"].pressed.emit()
+	await _tap(KEY_ESCAPE)
+	_check("pause: Esc while waiting for a key only cancels", m._settings == s and Keys.code("restart") == KEY_T)
+	await _tap(KEY_ESCAPE)
+	await get_tree().process_frame
+	_check("pause: Esc goes back to the menu, still frozen", m._settings == null and m._box.visible and get_tree().paused and st.frame == f)
+	_check("pause: hud shows the new key", st.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b.text == "T " + tr("UI_RESTART_BIG")))
+	await _tap(KEY_ESCAPE)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_check("pause: resumes from the same frame", not get_tree().paused and st.frame > f and st.frame <= f + 5 and st.ship.global_position.distance_to(pos) < 60.0)
+	_check("pause: menu is gone", not is_instance_valid(m) and st.get_node("HUD").visible)
+	await _tap(KEY_ESCAPE)
+	var id := st.get_instance_id()
+	_menu_button(st, "UI_RESTART_BIG").pressed.emit()
+	for i in 10:
+		await get_tree().process_frame
+	_check("pause: restart unfreezes", not is_instance_id_valid(id) and not get_tree().paused)
+	# 준비 단계: Enter로 "이어하기"를 골라도 출발하지 않는다.
+	st = await _scene("Stage3")
+	await _tap(KEY_ESCAPE)
+	await _tap(KEY_ENTER)
+	for i in 3:
+		await get_tree().physics_frame
+	_check("pause: Enter on Continue does not launch", not get_tree().paused and not st.launched)
+	await _tap(KEY_ESCAPE)
+	_menu_button(st, "UI_STAGE_SELECT").pressed.emit()
+	await _scene("StageSelect")
+	_check("pause: stage select unfreezes", not get_tree().paused)
+	Audio.set_volume("Master", 1.0)
+
+
+func _menu_button(st: Node, key: String) -> Button:
+	for b in st.get_node("PauseMenu").find_children("*", "Button", true, false):
+		if b.text == tr(key):
+			return b
+	return null
+
 
 
 func _check(what: String, ok: bool) -> void:

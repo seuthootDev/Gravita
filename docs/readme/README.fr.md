@@ -42,6 +42,7 @@ Gravita est gratuit. Si le jeu vous plaît, vous pouvez soutenir son développem
 | Poussée | `Space` ou clic gauche (maintenir) |
 | Recommencer | `R` |
 | Menu | `Esc` |
+| Plein écran | `F11` |
 
 La langue, le volume et les touches se changent dans les paramètres.
 

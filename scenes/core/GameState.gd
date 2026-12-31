@@ -345,6 +345,9 @@ func _ready() -> void:
 	TranslationServer.set_locale(locale())
 	Keys.load_prefs()
 	UiKit.apply_locale_fonts()
+	process_mode = Node.PROCESS_MODE_ALWAYS  # 스테이지를 멈춘 동안에도 F11
+	if fullscreen():
+		_apply_fullscreen()
 	_quiet_window()
 
 
@@ -907,6 +910,44 @@ func open_solution(id: String) -> void:
 func set_locale(l: String) -> void:
 	set_pref("locale", l)
 	TranslationServer.set_locale(l)
+
+
+## 전체 화면(사람 2026-12-31): 설정 또는 F11·Alt+Enter. 처음 = 창. 에디터에 박힌 창과 headless는 바꾸지 않는다.
+signal fullscreen_changed(on: bool)
+var _window_mode := DisplayServer.WINDOW_MODE_WINDOWED  # 전체 화면을 끄면 돌아갈 창 상태와 자리
+var _window_rect := Rect2i()
+
+
+func fullscreen() -> bool:
+	return bool(get_pref("fullscreen", false))
+
+
+func set_fullscreen(on: bool) -> void:
+	set_pref("fullscreen", on)
+	_apply_fullscreen()
+	fullscreen_changed.emit(on)
+
+
+func _apply_fullscreen() -> void:
+	if DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor():
+		return
+	if fullscreen():
+		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+			_window_mode = DisplayServer.window_get_mode()
+			_window_rect = Rect2i(DisplayServer.window_get_position(), DisplayServer.window_get_size())
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
+	DisplayServer.window_set_mode(_window_mode)
+	if _window_mode == DisplayServer.WINDOW_MODE_WINDOWED and _window_rect.has_area():
+		DisplayServer.window_set_size(_window_rect.size)
+		DisplayServer.window_set_position(_window_rect.position)
+
+
+func _input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k and k.pressed and not k.echo and (k.keycode == KEY_F11 or (k.alt_pressed and k.keycode in [KEY_ENTER, KEY_KP_ENTER])):
+		get_viewport().set_input_as_handled()
+		set_fullscreen(not fullscreen())
 
 
 func reset_progress() -> void:
