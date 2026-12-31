@@ -17,8 +17,8 @@
 | Mappa 1: Lancio | 1.78 s | |
 | Mappa 1: Spinta 1 | 2.05 s | 0.50 s |
 | Mappa 1: Spinta 2 | 4.45 s | 0.43 s |
-| Mappa 2: Lancio | 0.97 s | |
-| Mappa 2: Spinta | 3.47 s | 0.48 s |
+| Mappa 2: Lancio | 2.90 s | |
+| Mappa 2: Spinta | 3.83 s | 0.45 s |
 
 ## Soluzione normale
 

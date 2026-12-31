@@ -17,8 +17,8 @@
 | Mapa 1: Start | 1.78 s | |
 | Mapa 1: Ciąg 1 | 2.05 s | 0.50 s |
 | Mapa 1: Ciąg 2 | 4.45 s | 0.43 s |
-| Mapa 2: Start | 0.97 s | |
-| Mapa 2: Ciąg | 3.47 s | 0.48 s |
+| Mapa 2: Start | 2.90 s | |
+| Mapa 2: Ciąg | 3.83 s | 0.45 s |
 
 ## Zwykłe rozwiązanie
 

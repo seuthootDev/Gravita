@@ -17,8 +17,8 @@
 | Carte 1: Départ | 1.78 s | |
 | Carte 1: Poussée 1 | 2.05 s | 0.50 s |
 | Carte 1: Poussée 2 | 4.45 s | 0.43 s |
-| Carte 2: Départ | 0.97 s | |
-| Carte 2: Poussée | 3.47 s | 0.48 s |
+| Carte 2: Départ | 2.90 s | |
+| Carte 2: Poussée | 3.83 s | 0.45 s |
 
 ## Solution normale
 

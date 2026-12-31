@@ -17,8 +17,8 @@
 | Harita 1: Fırlat | 1.78 sn | |
 | Harita 1: İtiş 1 | 2.05 sn | 0.50 sn |
 | Harita 1: İtiş 2 | 4.45 sn | 0.43 sn |
-| Harita 2: Fırlat | 0.97 sn | |
-| Harita 2: İtiş | 3.47 sn | 0.48 sn |
+| Harita 2: Fırlat | 2.90 sn | |
+| Harita 2: İtiş | 3.83 sn | 0.45 sn |
 
 ## Normal çözüm
 

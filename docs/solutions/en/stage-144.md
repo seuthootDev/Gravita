@@ -17,8 +17,8 @@
 | Map 1: Launch | 1.78 s | |
 | Map 1: Boost 1 | 2.05 s | 0.50 s |
 | Map 1: Boost 2 | 4.45 s | 0.43 s |
-| Map 2: Launch | 0.97 s | |
-| Map 2: Boost | 3.47 s | 0.48 s |
+| Map 2: Launch | 2.90 s | |
+| Map 2: Boost | 3.83 s | 0.45 s |
 
 ## Normal solution
 

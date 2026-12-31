@@ -30,20 +30,20 @@ radius = 26.0
 script = ExtResource("1")
 stage_id = "stage144"
 display_name = "S144_NAME"
-fuel_seconds = 0.64
+fuel_seconds = 0.55
 world_bounds = Rect2(0, 0, 1600, 756)
 max_speed = 397.0
-solution_thrust = PackedInt32Array(208, 237)
-launch_frame = 58
+solution_thrust = PackedInt32Array(230, 257)
+launch_frame = 174
 tess_solution = {"launch_frame": 107, "thrust": [123, 153, 267, 293]}
 tess_fuel_seconds = 1.28
 tess_answer = 1
 
 [node name="Magtail" parent="." instance=ExtResource("tail")]
-position = Vector2(935.1, 364.2)
+position = Vector2(963.5, 369.2)
 size_class = 2
 spin = -1
-tail_dir_deg = -95.1
+tail_dir_deg = -95.6
 
 [node name="GravityViz" type="Node2D" parent="Magtail"]
 script = ExtResource("4")
@@ -57,31 +57,31 @@ jet_dir_deg = 60.8
 script = ExtResource("4")
 
 [node name="Lava" parent="." instance=ExtResource("lava")]
-position = Vector2(1116.7, 122.9)
+position = Vector2(1275.9, 259.8)
 size_class = 1
 
 [node name="GravityViz" type="Node2D" parent="Lava"]
 script = ExtResource("4")
 
 [node name="PlanetS" parent="." instance=ExtResource("rock")]
-position = Vector2(968.6, 71.6)
+position = Vector2(907.6, 83.2)
 size_class = 0
 
 [node name="GravityViz" type="Node2D" parent="PlanetS"]
 script = ExtResource("4")
 
 [node name="DeployStrong" parent="." instance=ExtResource("deps")]
-position = Vector2(902.7, 309.2)
-aim_deg = 163.85
-reach = 257.4
+position = Vector2(903.0, 312.2)
+aim_deg = 165.19
+reach = 260.0
 period_frames = 480
-phase_seconds = 0.8487
+phase_seconds = 5.2492
 
 [node name="Payload" parent="DeployStrong" instance=ExtResource("magz")]
-position = Vector2(-247.24, 71.6)
+position = Vector2(-251.36, 66.46)
 radius = 52.0
 steady_spin = -1
-tail_dir_deg = 41.1
+tail_dir_deg = 69.2
 
 [node name="Ring" parent="." instance=ExtResource("ring")]
 position = Vector2(400.0, 300.0)
@@ -99,15 +99,15 @@ spin = 1
 
 [node name="OrangeCarrington" parent="." instance=ExtResource("car")]
 position = Vector2(251.4, 353.7)
-radius = 81.9
+radius = 83.0
 flip_seconds = 4.0
-phase_seconds = 0.22
+phase_seconds = 5.54
 
 [node name="OrangePulsarMs" parent="." instance=ExtResource("ms")]
-position = Vector2(305.9, 168.9)
-on_seconds = 1.0
-off_seconds = 1.0
-phase_seconds = 0.16
+position = Vector2(348.3, 100.0)
+on_seconds = 4.0
+off_seconds = 4.0
+phase_seconds = 1.422
 
 [node name="OrangeSprite" parent="." instance=ExtResource("gsp")]
 position = Vector2(419.5, 314.6)
@@ -190,7 +190,7 @@ position = Vector2(114.1, 351.7)
 initial_velocity = Vector2(225.5, 9.8)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1108.1, 311.1)
+position = Vector2(1049.0, 547.8)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -201,7 +201,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(781.0, 313.2)
+position = Vector2(745.0, 591.0)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

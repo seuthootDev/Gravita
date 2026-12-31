@@ -1,9 +1,9 @@
-# T156d: t156d_m5.json(= m4에서 본 맵 1 블랙홀·링 자리만 바꿈, 2026-12-31) ← t156d_m4.json(본 맵 = 둘째 바퀴 p_r2[0] + 넷째 바퀴 펄서 없는 본 맵 1 블랙홀·링) + t156d_room.json[0](방) + t156d_wr.json(● 허리케인 4번 · ◆ 거대 요정 3번)
+# T156d: t156d_m6.json(= m5에서 본 맵 2 박자·포대·행성·Goal을 다시 맞춤, 2026-12-31) ← t156d_m5.json(= m4에서 본 맵 1 블랙홀·링 자리만 바꿈, 2026-12-31) ← t156d_m4.json(본 맵 = 둘째 바퀴 p_r2[0] + 넷째 바퀴 펄서 없는 본 맵 1 블랙홀·링) + t156d_room.json[0](방) + t156d_wr.json(● 허리케인 4번 · ◆ 거대 요정 3번)
 # → scenes/stages/stage144/Stage144.tscn (강화 테서랙트, 틀 = t152i_scene·t156b_scene). 답 ▲ = 캐링턴 + 밀리초 펄서(둘 다 본 맵 2에만, INBOX 12-26 00:00 ② (B) 변형).
 # python t156d_scene.py [write] [chk]
 import json, math, os, sys, copy, numpy as np, t156d_mv, t156d_g as g
-o, l, S_ = json.load(open('t156d_m5.json'))[0]; R = json.load(open('t156d_room.json'))[0]; cf = R['cfg']; wr = json.load(open('t156d_wr.json')); HU = wr['0'][4][1]; SPR = wr['1'][3][1]
-SOL = [58, 150, 29]; STAR = None; SP = (781.0, 313.2)      # 넷째 바퀴 _t156d_sol (L, A, N) · 다섯째 바퀴 별 = 기본 길 위(t156d_star8, INBOX 12-26 22:30 ②: 기본 해법 = 별 해법 → 별 해법 export 없음, ReplayRunner가 기본 해법의 별을 잼)
+o, l, S_ = json.load(open('t156d_m6.json'))[0]; R = json.load(open('t156d_room.json'))[0]; cf = R['cfg']; wr = json.load(open('t156d_wr.json')); HU = wr['0'][4][1]; SPR = wr['1'][3][1]
+SOL = [174, 56, 27]; STAR = None; SP = (745.0, 591.0)      # 넷째 바퀴 _t156d_sol (L, A, N) · 다섯째 바퀴 별 = 기본 길 위(t156d_star8, INBOX 12-26 22:30 ②: 기본 해법 = 별 해법 → 별 해법 export 없음, ReplayRunner가 기본 해법의 별을 잼)
 _, TL, TA, TN, CORE, _f, RN, _b = R['b']; RA = 12; TL, TA, TN, CORE = 107, 16, 30, 255  # 2026-12-31: 블랙홀을 위로 옮겨 돌지 않고 바로 듦(m5). 코어 % 240 = 15는 옛것과 같아 방 달 박자 그대로
 #                   # 본 맵 1 (L, A, N) → 코어 frame → 방 밀기 코어 + 12부터 RN (t156d_join, 달 위상 S)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"

@@ -17,8 +17,8 @@
 | Karte 1: Start | 1.78 s | |
 | Karte 1: Schub 1 | 2.05 s | 0.50 s |
 | Karte 1: Schub 2 | 4.45 s | 0.43 s |
-| Karte 2: Start | 0.97 s | |
-| Karte 2: Schub | 3.47 s | 0.48 s |
+| Karte 2: Start | 2.90 s | |
+| Karte 2: Schub | 3.83 s | 0.45 s |
 
 ## Normale Lösung
 

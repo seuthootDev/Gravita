@@ -1,7 +1,7 @@
 # T156d 다섯째 바퀴(INBOX 2026-12-26 22:30 ②): 별을 기본 해법 길 위에 → 기본 해법 = 별 해법.
 # 기본 해법 궤적 위 자리마다 L·A·N ±9 이웃의 "이김 & 별 먹음" 연속 띠(세 축 최소)를 잼. python t156d_star8.py → t156d_star8.json
 import json, math, numpy as np, t156d_mv, t156d_g as g
-o, l, S = json.load(open('t156d_m4.json'))[0]; SOL = [58, 150, 29]; R_ = g.M.STAR_R; BD = np.arange(-9, 10)
+o, l, S = json.load(open('t156d_m6.json'))[0]; SOL = [174, 56, 27]; R_ = g.M.STAR_R; BD = np.arange(-9, 10)
 P = []
 for k in range(3):
     for d in BD:
