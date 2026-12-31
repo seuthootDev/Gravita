@@ -14,31 +14,20 @@
 
 | Passo | Início | Duração |
 |---|---|---|
-| Mapa 1: Lançar | 3.65 s | |
-| Mapa 1: Impulso | 10.23 s | 0.07 s |
-| Mapa 2: Lançar | 2.97 s | |
-| Mapa 2: Impulso | 8.50 s | 0.10 s |
-| Mapa 3: Lançar | 3.30 s | |
-| Mapa 3: Impulso | 4.35 s | 0.40 s |
+| Mapa 1: Lançar | 1.20 s | |
+| Mapa 1: Impulso | 7.00 s | 0.07 s |
+| Mapa 2: Lançar | 0.52 s | |
+| Mapa 2: Impulso | 6.42 s | 0.10 s |
+| Mapa 3: Lançar | 1.25 s | |
+| Mapa 3: Impulso | 1.90 s | 0.40 s |
 
 ## Solução normal
 
-![Solução normal](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_normal.gif)
-
-![Rota](../path/stage147_normal.webp)
-
-| Passo | Início | Duração |
-|---|---|---|
-| Mapa 1: Lançar | 3.65 s | |
-| Mapa 1: Impulso | 10.23 s | 0.07 s |
-| Mapa 2: Lançar | 2.97 s | |
-| Mapa 2: Impulso | 8.50 s | 0.10 s |
-| Mapa 3: Lançar | 2.87 s | |
-| Mapa 3: Impulso | 3.87 s | 0.40 s |
+Igual à solução com estrela.
 
 ## Solução com item
 
-**Item:** Gravidade fraca. O anel no GIF marca o alvo.
+**Item:** Habilidade anulada. O anel no GIF marca o alvo.
 
 ![Solução com item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_item.gif)
 
@@ -46,12 +35,12 @@
 
 | Passo | Início | Duração |
 |---|---|---|
-| Mapa 1: Lançar | 3.65 s | |
-| Mapa 1: Impulso | 10.23 s | 0.07 s |
-| Mapa 2: Lançar | 2.97 s | |
-| Mapa 2: Impulso | 8.50 s | 0.10 s |
-| Mapa 3: Lançar | 3.13 s | |
-| Mapa 3: Impulso | 5.98 s | 0.23 s |
+| Mapa 1: Lançar | 1.20 s | |
+| Mapa 1: Impulso | 7.00 s | 0.07 s |
+| Mapa 2: Lançar | 0.52 s | |
+| Mapa 2: Impulso | 6.42 s | 0.10 s |
+| Mapa 3: Lançar | 0.53 s | |
+| Mapa 3: Impulso | 2.03 s | 0.32 s |
 
 Os tempos contam a partir da abertura da fase (ou do mapa).
 

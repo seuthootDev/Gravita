@@ -33,26 +33,24 @@ display_name = "S147_NAME"
 fuel_seconds = 0.55
 world_bounds = Rect2(0, 0, 1600, 900)
 max_speed = 437.0
-solution_thrust = PackedInt32Array(232, 256)
-launch_frame = 172
-star_solution_thrust = PackedInt32Array(261, 285)
-star_launch_frame = 198
-item_solution_thrust = PackedInt32Array(359, 373)
-item_launch_frame = 188
+solution_thrust = PackedInt32Array(114, 138)
+launch_frame = 75
+item_solution_thrust = PackedInt32Array(122, 141)
+item_launch_frame = 32
 item_solution_items = {
-"PlanetL": "gravity_down"
+"FrbRep": "ability_off"
 }
-tess_solution = {"launch_frame": 219, "thrust": [614, 618]}
+tess_solution = {"launch_frame": 72, "thrust": [420, 424]}
 tess_fuel_seconds = 0.3
 tess_answer = 0
-tess_solution_b = {"launch_frame": 178, "thrust": [510, 516]}
+tess_solution_b = {"launch_frame": 31, "thrust": [385, 391]}
 tess_answer_b = 0
 tess_fuel_seconds_b = 0.3
 
 [node name="FrbRep" parent="." instance=ExtResource("frbrep")]
 position = Vector2(339.4, 107.1)
 size_class = 0
-burst_phase = 2.92
+burst_phase = 9.0867
 
 [node name="GravityViz" type="Node2D" parent="FrbRep"]
 script = ExtResource("4")
@@ -85,32 +83,32 @@ position = Vector2(556.7, 676.7)
 aim_deg = 330.22
 reach = 183.2
 period_frames = 240
-phase_seconds = 0.21
+phase_seconds = 2.3767
 target = NodePath("../PlanetL")
 
 [node name="CarringtonStorm" parent="." instance=ExtResource("car")]
 position = Vector2(401.4, 295.7)
 radius = 89.0
 flip_seconds = 4.0
-phase_seconds = 0.82
+phase_seconds = 6.987
 
 [node name="Comet1" parent="." instance=ExtResource("comet")]
 position = Vector2(673.68, -172.0)
 drift_velocity = Vector2(16.419, 103.667)
 drift_period = 12.0
-drift_phase = 8.1
+drift_phase = 2.267
 
 [node name="Comet2" parent="." instance=ExtResource("comet")]
 position = Vector2(673.68, -172.0)
 drift_velocity = Vector2(16.419, 103.667)
 drift_period = 12.0
-drift_phase = 12.1
+drift_phase = 6.267
 
 [node name="Comet3" parent="." instance=ExtResource("comet")]
 position = Vector2(673.68, -172.0)
 drift_velocity = Vector2(16.419, 103.667)
 drift_period = 12.0
-drift_phase = 16.1
+drift_phase = 10.267
 
 [node name="OrangeHole" parent="." instance=ExtResource("hole")]
 position = Vector2(1083.1, 83.1)
@@ -120,7 +118,7 @@ position = Vector2(272.5, 700.9)
 room_id = 1
 
 [node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
-position = Vector2(964.0, 696.6)
+position = Vector2(972.7, 405.0)
 size_class = 1
 spin = -1
 
@@ -128,17 +126,17 @@ spin = -1
 script = ExtResource("4")
 
 [node name="OrangeRefl" parent="." instance=ExtResource("refl")]
-position = Vector2(964.0, 696.6)
+position = Vector2(972.7, 405.0)
 rotation = 0.785398
 length = 110.0
 
 [node name="OrangeWind" parent="." instance=ExtResource("wind")]
-position = Vector2(964.0, 696.6)
+position = Vector2(972.7, 405.0)
 rotation = 1.570796
 size = Vector2(150.0, 90.0)
 
 [node name="OrangeWormIn" parent="." instance=ExtResource("4w")]
-position = Vector2(354.6, 804.3)
+position = Vector2(739.8, 144.1)
 partner_path = NodePath("../OrangeWormOut")
 arrival_offset = Vector2(0, 0)
 
@@ -146,7 +144,7 @@ arrival_offset = Vector2(0, 0)
 texture = ExtResource("4a")
 
 [node name="OrangeWormOut" parent="." instance=ExtResource("4w")]
-position = Vector2(1111.4, 654.8)
+position = Vector2(974.5, 588.6)
 exit_only = true
 arrival_offset = Vector2(0, 0)
 
@@ -160,12 +158,12 @@ b_path = NodePath("../OrangeWormOut")
 pair_style = 1
 
 [node name="OrangeReflB" parent="." instance=ExtResource("refl")]
-position = Vector2(354.6, 804.3)
+position = Vector2(739.8, 144.1)
 rotation = 1.571
 length = 80.0
 
 [node name="OrangeWindB" parent="." instance=ExtResource("wind")]
-position = Vector2(354.6, 804.3)
+position = Vector2(739.8, 144.1)
 rotation = 4.712389
 size = Vector2(150.0, 90.0)
 
@@ -244,7 +242,7 @@ position = Vector2(152.1, 319.9)
 initial_velocity = Vector2(202.1, -19.6)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(899.1, 795.9)
+position = Vector2(1364.0, 364.0)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -255,7 +253,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(500.0, 320.0)
+position = Vector2(1177.6, 485.3)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

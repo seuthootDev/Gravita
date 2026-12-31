@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/BlackHole_Orange.tscn" id="hole"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/PlasmaHurricane.tscn" id="hurr"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/GeoStorm_Carrington.tscn" id="car"]
-[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar_Ms.tscn" id="ms"]
+[ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Pulsar.tscn" id="pulsar"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_SpriteGiant.tscn" id="gsp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_NaturalSatellite.tscn" id="moon"]
 [ext_resource type="Script" path="res://scenes/objects/space_objects/TesseractRoom.gd" id="room"]
@@ -103,10 +103,10 @@ radius = 83.0
 flip_seconds = 4.0
 phase_seconds = 5.54
 
-[node name="OrangePulsarMs" parent="." instance=ExtResource("ms")]
+[node name="OrangePulsar" parent="." instance=ExtResource("pulsar")]
 position = Vector2(348.3, 100.0)
-on_seconds = 4.0
-off_seconds = 4.0
+on_seconds = 2.0
+off_seconds = 2.0
 phase_seconds = 1.422
 
 [node name="OrangeSprite" parent="." instance=ExtResource("gsp")]
@@ -175,9 +175,9 @@ position = Vector2(852.0, 156.0)
 script = ExtResource("pt")
 index = 1
 element = NodePath("../../OrangeCarrington")
-elements = Array[NodePath]([NodePath("../../OrangePulsarMs")])
+elements = Array[NodePath]([NodePath("../../OrangePulsar")])
 label = "TESS_LBL_CARRINGTON"
-label2 = "TESS_LBL_PULSAR_MS"
+label2 = "TESS_LBL_PULSAR"
 
 [node name="P2" type="Node2D" parent="Room"]
 position = Vector2(444.0, 492.0)

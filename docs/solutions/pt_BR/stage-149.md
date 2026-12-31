@@ -14,13 +14,13 @@
 
 | Passo | Início | Duração |
 |---|---|---|
-| Mapa 1: Lançar | 4.58 s | |
-| Mapa 1: Impulso | 13.48 s | 0.07 s |
-| Mapa 2: Lançar | 5.00 s | |
-| Mapa 2: Impulso 1 | 6.20 s | 0.10 s |
-| Mapa 2: Impulso 2 | 13.05 s | 0.10 s |
-| Mapa 3: Lançar | 0.33 s | |
-| Mapa 3: Impulso | 4.75 s | 0.30 s |
+| Mapa 1: Lançar | 0.45 s | |
+| Mapa 1: Impulso | 8.18 s | 0.07 s |
+| Mapa 2: Lançar | 0.45 s | |
+| Mapa 2: Impulso 1 | 4.30 s | 0.22 s |
+| Mapa 2: Impulso 2 | 7.95 s | 0.10 s |
+| Mapa 3: Lançar | 0.40 s | |
+| Mapa 3: Impulso | 4.67 s | 0.27 s |
 
 ## Solução normal
 
@@ -36,13 +36,13 @@ Igual à solução com estrela.
 
 | Passo | Início | Duração |
 |---|---|---|
-| Mapa 1: Lançar | 4.58 s | |
-| Mapa 1: Impulso | 13.48 s | 0.07 s |
-| Mapa 2: Lançar | 5.00 s | |
-| Mapa 2: Impulso 1 | 6.20 s | 0.10 s |
-| Mapa 2: Impulso 2 | 13.05 s | 0.10 s |
-| Mapa 3: Lançar | 0.93 s | |
-| Mapa 3: Impulso | 2.43 s | 0.08 s |
+| Mapa 1: Lançar | 0.45 s | |
+| Mapa 1: Impulso | 8.18 s | 0.07 s |
+| Mapa 2: Lançar | 0.45 s | |
+| Mapa 2: Impulso 1 | 4.30 s | 0.22 s |
+| Mapa 2: Impulso 2 | 7.95 s | 0.10 s |
+| Mapa 3: Lançar | 0.27 s | |
+| Mapa 3: Impulso | 2.10 s | 0.12 s |
 
 Os tempos contam a partir da abertura da fase (ou do mapa).
 

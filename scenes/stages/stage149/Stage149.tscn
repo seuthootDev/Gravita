@@ -30,22 +30,22 @@ display_name = "S149_NAME"
 fuel_seconds = 0.42
 world_bounds = Rect2(0, 0, 1600, 900)
 max_speed = 418.0
-solution_thrust = PackedInt32Array(285, 303)
-launch_frame = 20
-item_solution_thrust = PackedInt32Array(146, 151)
-item_launch_frame = 56
+solution_thrust = PackedInt32Array(280, 296)
+launch_frame = 24
+item_solution_thrust = PackedInt32Array(126, 133)
+item_launch_frame = 16
 item_solution_items = {
 "BlueGiant": "gravity_down"
 }
-tess_solution = {"launch_frame": 275, "thrust": [809, 813]}
+tess_solution = {"launch_frame": 27, "thrust": [491, 495]}
 tess_fuel_seconds = 0.3
 tess_answer = 0
-tess_solution_b = {"launch_frame": 300, "thrust": [372, 378, 783, 789]}
+tess_solution_b = {"launch_frame": 27, "thrust": [258, 271, 477, 483]}
 tess_answer_b = 0
 tess_fuel_seconds_b = 0.59
 
 [node name="PlanetM" parent="." instance=ExtResource("rock")]
-position = Vector2(750.9, 490.2)
+position = Vector2(736.5, 480.2)
 size_class = 1
 
 [node name="GravityViz" type="Node2D" parent="PlanetM"]
@@ -56,14 +56,14 @@ position = Vector2(704.9, 757.6)
 aim_deg = 198.91
 reach = 359.5
 period_frames = 240
-phase_seconds = 3.397
+phase_seconds = 3.5408
 
 [node name="DeployStrong" parent="." instance=ExtResource("deps")]
 position = Vector2(1048.6, 751.7)
 aim_deg = 256.83
 reach = 221.7
 period_frames = 360
-phase_seconds = 5.953
+phase_seconds = 5.7658
 
 [node name="Payload" parent="DeployStrong" instance=ExtResource("solar")]
 position = Vector2(-50.51, -215.87)
@@ -71,45 +71,45 @@ rotation = 0.23911
 size = Vector2(229.0, 117.0)
 
 [node name="BlueGiant" parent="." instance=ExtResource("giant")]
-position = Vector2(1300.0, 700.0)
-phase_seconds = 1.16
+position = Vector2(1298.2, 695.8)
+phase_seconds = 0.921
 
 [node name="BlackHoleSm" parent="." instance=ExtResource("smbh")]
-position = Vector2(480.0, 240.0)
-disk_phase_deg = 127.3
+position = Vector2(464.8, 265.2)
+disk_phase_deg = 120.23
 
 [node name="Unstable" parent="." instance=ExtResource("4w")]
-position = Vector2(815.0, 285.0)
+position = Vector2(794.0, 293.3)
 partner_path = NodePath("../UnstableExitA")
 arrival_offset = Vector2(0.0, 0.0)
 unstable = true
 partner_b_path = NodePath("../UnstableExitB")
 arrival_offset_b = Vector2(0.0, 0.0)
-swap_phase = 13
+swap_phase = 210
 
 [node name="UnstableExitA" parent="." instance=ExtResource("4w")]
-position = Vector2(1316.1, 502.7)
+position = Vector2(1323.7, 484.2)
 portal_tint = Color(0.36, 0.92, 0.95, 1)
 exit_only = true
 beat_source = NodePath("../Unstable")
 
 [node name="UnstableExitB" parent="." instance=ExtResource("4w")]
-position = Vector2(905.6, 765.9)
+position = Vector2(871.7, 752.0)
 portal_tint = Color(3.2, 0.5, 0.86, 1)
 exit_only = true
 beat_source = NodePath("../Unstable")
 beat_slot = 1
 
 [node name="RedHole" parent="." instance=ExtResource("hole")]
-position = Vector2(1499.6, 181.4)
+position = Vector2(1174.3, 286.3)
 
 [node name="RedHoleB" parent="." instance=ExtResource("hole")]
-position = Vector2(500.0, 300.0)
+position = Vector2(668.5, 327.3)
 room_id = 1
 
 [node name="RedBoost" parent="." instance=ExtResource("boost")]
-position = Vector2(902.5, 587.7)
-rotation = -1.3507
+position = Vector2(888.7, 589.1)
+rotation = -1.367
 length = 148.0
 
 [node name="RedSolarA" parent="." instance=ExtResource("solar")]
@@ -126,8 +126,8 @@ spin = 1
 script = ExtResource("4")
 
 [node name="RedSolar" parent="." instance=ExtResource("solar")]
-position = Vector2(852.9, 411.7)
-rotation = -0.581195
+position = Vector2(886.5, 471.6)
+rotation = -0.603884
 size = Vector2(171.0, 123.0)
 
 [node name="RedBoostB" parent="." instance=ExtResource("boost")]
@@ -219,7 +219,7 @@ position = Vector2(84.2, 636.3)
 initial_velocity = Vector2(240.2, 21.4)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(1020.0, 100.0)
+position = Vector2(1020.0, 220.0)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -230,7 +230,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1195.7, 287.7)
+position = Vector2(471.9, 670.8)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

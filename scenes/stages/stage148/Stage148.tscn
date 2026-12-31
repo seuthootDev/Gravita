@@ -35,17 +35,17 @@ display_name = "S148_NAME"
 fuel_seconds = 0.89
 world_bounds = Rect2(0, 0, 1600, 900)
 max_speed = 408.0
-solution_thrust = PackedInt32Array(518, 556)
-launch_frame = 286
-item_solution_thrust = PackedInt32Array(214, 237)
-item_launch_frame = 88
+solution_thrust = PackedInt32Array(240, 277)
+launch_frame = 115
+item_solution_thrust = PackedInt32Array(120, 159)
+item_launch_frame = 0
 item_solution_items = {
 "StrongTgf": "ability_off"
 }
-tess_solution = {"launch_frame": 24, "thrust": [48, 84, 425, 431]}
+tess_solution = {"launch_frame": 44, "thrust": [63, 85, 271, 277]}
 tess_fuel_seconds = 1.0
 tess_answer = 0
-tess_solution_b = {"launch_frame": 8, "thrust": [36, 54, 442, 447]}
+tess_solution_b = {"launch_frame": 39, "thrust": [47, 67, 430, 435]}
 tess_answer_b = 0
 tess_fuel_seconds_b = 0.62
 
@@ -57,10 +57,10 @@ size_class = 1
 script = ExtResource("4")
 
 [node name="FlareMagnetar" parent="." instance=ExtResource("mgf")]
-position = Vector2(766.9, 682.5)
+position = Vector2(780.4, 704.8)
 size_class = 1
 spin = -1
-sgr_phase = 24.5967
+sgr_phase = 25.6045
 
 [node name="GravityViz" type="Node2D" parent="FlareMagnetar"]
 script = ExtResource("4")
@@ -68,7 +68,7 @@ script = ExtResource("4")
 [node name="StrongTgf" parent="." instance=ExtResource("stgf")]
 position = Vector2(1043.6, 549.3)
 size_class = 0
-jet_phase = 12.1287
+jet_phase = 13.5016
 
 [node name="GravityViz" type="Node2D" parent="StrongTgf"]
 script = ExtResource("4")
@@ -78,51 +78,51 @@ position = Vector2(50.6, 419.2)
 aim_deg = 358.34
 reach = 506.9
 period_frames = 240
-phase_seconds = 13.9777
+phase_seconds = 2.0006
 
 [node name="TurretBurst" parent="." instance=ExtResource("burst")]
 position = Vector2(150.7, 531.3)
 aim_deg = 318.12
 reach = 217.7
 period_frames = 240
-phase_seconds = 15.8557
+phase_seconds = 3.4686
 
 [node name="DarkNebula" parent="." instance=ExtResource("neb")]
-position = Vector2(915.64, 100.95)
+position = Vector2(1182.29, 483.37)
 radius = 52.0
 travel = Vector2(-39.4, 7.1)
 drift_phase = 0.0
 
 [node name="Ring" parent="." instance=ExtResource("ring")]
-position = Vector2(1139.57, 252.39)
+position = Vector2(1111.42, 676.72)
 radii = Vector2(110.0, 110.0)
 shift = Vector2(0.0, -40.0)
 turn_deg = 30.0
 
 [node name="RedHole" parent="." instance=ExtResource("hole")]
-position = Vector2(600.0, 680.0)
+position = Vector2(602.7, 408.0)
 
 [node name="OrangeHoleB" parent="." instance=ExtResource("hole")]
-position = Vector2(1400.2, 238.1)
+position = Vector2(1262.9, 353.3)
 room_id = 1
 
 [node name="RedHurricane" parent="." instance=ExtResource("hurr")]
-position = Vector2(833.72, 227.1)
+position = Vector2(858.33, 203.73)
 orbit_target = NodePath("../PlanetM")
 use_orbit = true
-orbit_radius = 138.6
+orbit_radius = 122.5
 orbit_speed = 0.523599
-phase_rad = 3.347189
+phase_rad = 3.576995
 radius = 51.6
 spin = 1
 
 [node name="RedBoost" parent="." instance=ExtResource("boost")]
-position = Vector2(1108.0, 255.4)
+position = Vector2(1091.9, 255.4)
 rotation = 0.785398
 length = 110.0
 
 [node name="RedMagnet" parent="." instance=ExtResource("magnet")]
-position = Vector2(969.4, 394.0)
+position = Vector2(969.4, 377.9)
 size_class = 0
 spin = 1
 
@@ -130,7 +130,7 @@ spin = 1
 script = ExtResource("4")
 
 [node name="OrangeWormIn" parent="." instance=ExtResource("4w")]
-position = Vector2(463.1, 388.2)
+position = Vector2(340.0, 420.0)
 partner_path = NodePath("../OrangeWormOut")
 arrival_offset = Vector2(0, 0)
 
@@ -138,7 +138,7 @@ arrival_offset = Vector2(0, 0)
 texture = ExtResource("4a")
 
 [node name="OrangeWormOut" parent="." instance=ExtResource("4w")]
-position = Vector2(1000.0, 640.0)
+position = Vector2(940.0, 740.0)
 exit_only = true
 arrival_offset = Vector2(0, 0)
 
@@ -152,12 +152,12 @@ b_path = NodePath("../OrangeWormOut")
 pair_style = 1
 
 [node name="OrangeRefl" parent="." instance=ExtResource("refl")]
-position = Vector2(463.1, 388.2)
+position = Vector2(340.0, 420.0)
 rotation = 1.571
 length = 80.0
 
 [node name="OrangeMagnet" parent="." instance=ExtResource("magnet")]
-position = Vector2(463.1, 388.2)
+position = Vector2(340.0, 420.0)
 size_class = 1
 spin = -1
 
@@ -240,7 +240,7 @@ position = Vector2(156.2, 399.2)
 initial_velocity = Vector2(198.5, 3.4)
 
 [node name="Goal" type="Area2D" parent="."]
-position = Vector2(631.4, 141.8)
+position = Vector2(1220.0, 220.0)
 collision_layer = 0
 
 [node name="Sprite" type="Sprite2D" parent="Goal"]
@@ -251,7 +251,7 @@ texture = ExtResource("5")
 shape = SubResource("CircleShape2D_1")
 
 [node name="StarPickup" parent="." instance=ExtResource("star")]
-position = Vector2(1133.4, 517.1)
+position = Vector2(1092.1, 695.4)
 
 [node name="BG" type="CanvasLayer" parent="."]
 layer = -1000

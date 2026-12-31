@@ -152,7 +152,7 @@
 | 144 | [Tür des kippenden Windes](stage-144.md) | ✓ | = | – |
 | 145 | [Alle drei Takte überstehen](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [Der erste Raum öffnet die zweite Tür](stage-146.md) | ✓ | = | ✓ |
-| 147 | [Welche Tür zuerst](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [Welche Tür zuerst](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Rote Tür, dann orange Tür](stage-148.md) | ✓ | = | ✓ |
 | 149 | [Zwei rote Räume, eine Reihenfolge](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Schneller als der Kollaps](stage-150.md) | ✓ | = | – |

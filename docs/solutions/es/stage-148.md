@@ -14,14 +14,14 @@
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Mapa 1: Lanzar | 0.40 s | |
-| Mapa 1: Impulso 1 | 0.80 s | 0.60 s |
-| Mapa 1: Impulso 2 | 7.08 s | 0.10 s |
-| Mapa 2: Lanzar | 0.13 s | |
-| Mapa 2: Impulso 1 | 0.60 s | 0.30 s |
-| Mapa 2: Impulso 2 | 7.37 s | 0.08 s |
-| Mapa 3: Lanzar | 4.77 s | |
-| Mapa 3: Impulso | 8.63 s | 0.63 s |
+| Mapa 1: Lanzar | 0.73 s | |
+| Mapa 1: Impulso 1 | 1.05 s | 0.37 s |
+| Mapa 1: Impulso 2 | 4.52 s | 0.10 s |
+| Mapa 2: Lanzar | 0.65 s | |
+| Mapa 2: Impulso 1 | 0.78 s | 0.33 s |
+| Mapa 2: Impulso 2 | 7.17 s | 0.08 s |
+| Mapa 3: Lanzar | 1.92 s | |
+| Mapa 3: Impulso | 4.00 s | 0.62 s |
 
 ## Solución normal
 
@@ -37,14 +37,14 @@ Igual que la solución con estrella.
 
 | Paso | Inicio | Duración |
 |---|---|---|
-| Mapa 1: Lanzar | 0.40 s | |
-| Mapa 1: Impulso 1 | 0.80 s | 0.60 s |
-| Mapa 1: Impulso 2 | 7.08 s | 0.10 s |
-| Mapa 2: Lanzar | 0.13 s | |
-| Mapa 2: Impulso 1 | 0.60 s | 0.30 s |
-| Mapa 2: Impulso 2 | 7.37 s | 0.08 s |
-| Mapa 3: Lanzar | 1.47 s | |
-| Mapa 3: Impulso | 3.57 s | 0.38 s |
+| Mapa 1: Lanzar | 0.73 s | |
+| Mapa 1: Impulso 1 | 1.05 s | 0.37 s |
+| Mapa 1: Impulso 2 | 4.52 s | 0.10 s |
+| Mapa 2: Lanzar | 0.65 s | |
+| Mapa 2: Impulso 1 | 0.78 s | 0.33 s |
+| Mapa 2: Impulso 2 | 7.17 s | 0.08 s |
+| Mapa 3: Lanzar | 0.00 s | |
+| Mapa 3: Impulso | 2.00 s | 0.65 s |
 
 Los tiempos cuentan desde que se abre el nivel (o mapa).
 

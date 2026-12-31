@@ -14,31 +14,20 @@
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Harita 1: Fırlat | 3.65 sn | |
-| Harita 1: İtiş | 10.23 sn | 0.07 sn |
-| Harita 2: Fırlat | 2.97 sn | |
-| Harita 2: İtiş | 8.50 sn | 0.10 sn |
-| Harita 3: Fırlat | 3.30 sn | |
-| Harita 3: İtiş | 4.35 sn | 0.40 sn |
+| Harita 1: Fırlat | 1.20 sn | |
+| Harita 1: İtiş | 7.00 sn | 0.07 sn |
+| Harita 2: Fırlat | 0.52 sn | |
+| Harita 2: İtiş | 6.42 sn | 0.10 sn |
+| Harita 3: Fırlat | 1.25 sn | |
+| Harita 3: İtiş | 1.90 sn | 0.40 sn |
 
 ## Normal çözüm
 
-![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_normal.gif)
-
-![Rota](../path/stage147_normal.webp)
-
-| Adım | Başlangıç | Süre |
-|---|---|---|
-| Harita 1: Fırlat | 3.65 sn | |
-| Harita 1: İtiş | 10.23 sn | 0.07 sn |
-| Harita 2: Fırlat | 2.97 sn | |
-| Harita 2: İtiş | 8.50 sn | 0.10 sn |
-| Harita 3: Fırlat | 2.87 sn | |
-| Harita 3: İtiş | 3.87 sn | 0.40 sn |
+Yıldızlı çözümle aynı.
 
 ## Eşyalı çözüm
 
-**Eşya:** Zayıf yer çekimi. GIF'teki halka hedefi gösterir.
+**Eşya:** Yetenek kapalı. GIF'teki halka hedefi gösterir.
 
 ![Eşyalı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_item.gif)
 
@@ -46,12 +35,12 @@
 
 | Adım | Başlangıç | Süre |
 |---|---|---|
-| Harita 1: Fırlat | 3.65 sn | |
-| Harita 1: İtiş | 10.23 sn | 0.07 sn |
-| Harita 2: Fırlat | 2.97 sn | |
-| Harita 2: İtiş | 8.50 sn | 0.10 sn |
-| Harita 3: Fırlat | 3.13 sn | |
-| Harita 3: İtiş | 5.98 sn | 0.23 sn |
+| Harita 1: Fırlat | 1.20 sn | |
+| Harita 1: İtiş | 7.00 sn | 0.07 sn |
+| Harita 2: Fırlat | 0.52 sn | |
+| Harita 2: İtiş | 6.42 sn | 0.10 sn |
+| Harita 3: Fırlat | 0.53 sn | |
+| Harita 3: İtiş | 2.03 sn | 0.32 sn |
 
 Süreler bölüm (veya harita) açıldığı andan sayılır.
 

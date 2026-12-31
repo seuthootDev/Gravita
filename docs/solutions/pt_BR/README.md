@@ -152,7 +152,7 @@
 | 144 | [A porta do vento que vira](stage-144.md) | ✓ | = | – |
 | 145 | [Passe pelas três batidas](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [A primeira sala abre a segunda porta](stage-146.md) | ✓ | = | ✓ |
-| 147 | [Qual porta primeiro](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [Qual porta primeiro](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Porta vermelha, depois laranja](stage-148.md) | ✓ | = | ✓ |
 | 149 | [Duas salas vermelhas, uma ordem](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Mais rápido que o colapso](stage-150.md) | ✓ | = | – |

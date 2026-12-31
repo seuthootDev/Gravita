@@ -14,31 +14,20 @@
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Karte 1: Start | 3.65 s | |
-| Karte 1: Schub | 10.23 s | 0.07 s |
-| Karte 2: Start | 2.97 s | |
-| Karte 2: Schub | 8.50 s | 0.10 s |
-| Karte 3: Start | 3.30 s | |
-| Karte 3: Schub | 4.35 s | 0.40 s |
+| Karte 1: Start | 1.20 s | |
+| Karte 1: Schub | 7.00 s | 0.07 s |
+| Karte 2: Start | 0.52 s | |
+| Karte 2: Schub | 6.42 s | 0.10 s |
+| Karte 3: Start | 1.25 s | |
+| Karte 3: Schub | 1.90 s | 0.40 s |
 
 ## Normale Lösung
 
-![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_normal.gif)
-
-![Flugbahn](../path/stage147_normal.webp)
-
-| Schritt | Start | Dauer |
-|---|---|---|
-| Karte 1: Start | 3.65 s | |
-| Karte 1: Schub | 10.23 s | 0.07 s |
-| Karte 2: Start | 2.97 s | |
-| Karte 2: Schub | 8.50 s | 0.10 s |
-| Karte 3: Start | 2.87 s | |
-| Karte 3: Schub | 3.87 s | 0.40 s |
+Gleich wie die Lösung mit Stern.
 
 ## Lösung mit Item
 
-**Item:** Schwächere Schwerkraft. Der Ring im GIF markiert das Ziel.
+**Item:** Fähigkeit aus. Der Ring im GIF markiert das Ziel.
 
 ![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_item.gif)
 
@@ -46,12 +35,12 @@
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Karte 1: Start | 3.65 s | |
-| Karte 1: Schub | 10.23 s | 0.07 s |
-| Karte 2: Start | 2.97 s | |
-| Karte 2: Schub | 8.50 s | 0.10 s |
-| Karte 3: Start | 3.13 s | |
-| Karte 3: Schub | 5.98 s | 0.23 s |
+| Karte 1: Start | 1.20 s | |
+| Karte 1: Schub | 7.00 s | 0.07 s |
+| Karte 2: Start | 0.52 s | |
+| Karte 2: Schub | 6.42 s | 0.10 s |
+| Karte 3: Start | 0.53 s | |
+| Karte 3: Schub | 2.03 s | 0.32 s |
 
 Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 

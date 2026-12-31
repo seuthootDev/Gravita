@@ -152,7 +152,7 @@
 | 144 | [Drzwi odwracającego się wiatru](stage-144.md) | ✓ | = | – |
 | 145 | [Przetrwaj wszystkie trzy takty](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [Pierwszy pokój otwiera drugie drzwi](stage-146.md) | ✓ | = | ✓ |
-| 147 | [Które drzwi najpierw](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [Które drzwi najpierw](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Czerwone drzwi, potem pomarańczowe](stage-148.md) | ✓ | = | ✓ |
 | 149 | [Dwa czerwone pokoje, jedna kolejność](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Szybciej niż zapaść](stage-150.md) | ✓ | = | – |

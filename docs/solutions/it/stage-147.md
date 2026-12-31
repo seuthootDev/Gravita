@@ -14,31 +14,20 @@
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Mappa 1: Lancio | 3.65 s | |
-| Mappa 1: Spinta | 10.23 s | 0.07 s |
-| Mappa 2: Lancio | 2.97 s | |
-| Mappa 2: Spinta | 8.50 s | 0.10 s |
-| Mappa 3: Lancio | 3.30 s | |
-| Mappa 3: Spinta | 4.35 s | 0.40 s |
+| Mappa 1: Lancio | 1.20 s | |
+| Mappa 1: Spinta | 7.00 s | 0.07 s |
+| Mappa 2: Lancio | 0.52 s | |
+| Mappa 2: Spinta | 6.42 s | 0.10 s |
+| Mappa 3: Lancio | 1.25 s | |
+| Mappa 3: Spinta | 1.90 s | 0.40 s |
 
 ## Soluzione normale
 
-![Soluzione normale](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_normal.gif)
-
-![Rotta](../path/stage147_normal.webp)
-
-| Passo | Inizio | Durata |
-|---|---|---|
-| Mappa 1: Lancio | 3.65 s | |
-| Mappa 1: Spinta | 10.23 s | 0.07 s |
-| Mappa 2: Lancio | 2.97 s | |
-| Mappa 2: Spinta | 8.50 s | 0.10 s |
-| Mappa 3: Lancio | 2.87 s | |
-| Mappa 3: Spinta | 3.87 s | 0.40 s |
+Uguale alla soluzione con stella.
 
 ## Soluzione con oggetto
 
-**Oggetto:** Gravità debole. L'anello nella GIF indica il bersaglio.
+**Oggetto:** Abilità annullata. L'anello nella GIF indica il bersaglio.
 
 ![Soluzione con oggetto](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_item.gif)
 
@@ -46,12 +35,12 @@
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Mappa 1: Lancio | 3.65 s | |
-| Mappa 1: Spinta | 10.23 s | 0.07 s |
-| Mappa 2: Lancio | 2.97 s | |
-| Mappa 2: Spinta | 8.50 s | 0.10 s |
-| Mappa 3: Lancio | 3.13 s | |
-| Mappa 3: Spinta | 5.98 s | 0.23 s |
+| Mappa 1: Lancio | 1.20 s | |
+| Mappa 1: Spinta | 7.00 s | 0.07 s |
+| Mappa 2: Lancio | 0.52 s | |
+| Mappa 2: Spinta | 6.42 s | 0.10 s |
+| Mappa 3: Lancio | 0.53 s | |
+| Mappa 3: Spinta | 2.03 s | 0.32 s |
 
 I tempi partono dall'apertura del livello (o della mappa).
 

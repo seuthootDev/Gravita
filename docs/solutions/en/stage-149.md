@@ -14,13 +14,13 @@
 
 | Step | Start | Length |
 |---|---|---|
-| Map 1: Launch | 4.58 s | |
-| Map 1: Boost | 13.48 s | 0.07 s |
-| Map 2: Launch | 5.00 s | |
-| Map 2: Boost 1 | 6.20 s | 0.10 s |
-| Map 2: Boost 2 | 13.05 s | 0.10 s |
-| Map 3: Launch | 0.33 s | |
-| Map 3: Boost | 4.75 s | 0.30 s |
+| Map 1: Launch | 0.45 s | |
+| Map 1: Boost | 8.18 s | 0.07 s |
+| Map 2: Launch | 0.45 s | |
+| Map 2: Boost 1 | 4.30 s | 0.22 s |
+| Map 2: Boost 2 | 7.95 s | 0.10 s |
+| Map 3: Launch | 0.40 s | |
+| Map 3: Boost | 4.67 s | 0.27 s |
 
 ## Normal solution
 
@@ -36,13 +36,13 @@ Same as the star solution.
 
 | Step | Start | Length |
 |---|---|---|
-| Map 1: Launch | 4.58 s | |
-| Map 1: Boost | 13.48 s | 0.07 s |
-| Map 2: Launch | 5.00 s | |
-| Map 2: Boost 1 | 6.20 s | 0.10 s |
-| Map 2: Boost 2 | 13.05 s | 0.10 s |
-| Map 3: Launch | 0.93 s | |
-| Map 3: Boost | 2.43 s | 0.08 s |
+| Map 1: Launch | 0.45 s | |
+| Map 1: Boost | 8.18 s | 0.07 s |
+| Map 2: Launch | 0.45 s | |
+| Map 2: Boost 1 | 4.30 s | 0.22 s |
+| Map 2: Boost 2 | 7.95 s | 0.10 s |
+| Map 3: Launch | 0.27 s | |
+| Map 3: Boost | 2.10 s | 0.12 s |
 
 Times count from the moment the stage (or map) opens.
 

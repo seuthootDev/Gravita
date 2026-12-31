@@ -1,9 +1,9 @@
 # T158b: t158b_lead3.json[0](본 맵) + t158b_D.json(방 A·B·층 1·2 해법, t158b_dbl.py) + t158b_star.json + t158b_item.json -> scenes/stages/stage147/Stage147.tscn
 # (이중 테서랙트 일반 2 병렬, 틀 = t156b_scene.py + T157_Tess2 + Stage114 오렌지 요소). python t158b_scene.py [write] [chk]
 import json, math, os, sys, t158b_g as g
-o, l, _ = json.load(open('t158b_lead3.json'))[0]; DD = json.load(open('t158b_D.json')); D = DD['D']
-ST = json.load(open('t158b_star.json'))[int(os.environ.get('STI', 2))]; SP = tuple(ST['p']); STAR = tuple(ST['star'])
-SOL = (172, 60, 24); ITEM = tuple(json.load(open('t158b_item.json'))['sol'])   # 행성 L 약화(gravity_down)
+DD = json.load(open('t158b_D2.json')); D = DD['D']   # 2026-12-31 쉽게 고침(출발 여유·대기·비행 시간): 본 맵도 D2에서 읽음
+l = dict(D['base'], planets=D['base']['planets'][:-2], HA=D['holeA'], HB=D['holeB'])
+SP = tuple(DD['star']); SOL = STAR = tuple(DD['sol3']); ITEM = (32, 90, 19)   # 별 = 기본 길 위, 반복 FRB 무력화(ability_off)
 s1, s2 = DD['s1'], DD['s2']
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n = s; return f"PackedInt32Array({L+a}, {L+a+n})"
@@ -16,7 +16,7 @@ b = nd('FrbRep', 'frbrep', FR['p'], size_class=FR['cls'], burst_phase=FR['phase'
 b += nd('Magtail', 'tail', MT['p'], size_class=MT['cls'], spin=MT['spin'], tail_dir_deg=MT['tail']) + viz('Magtail') + nd('PlanetS', 'rock', PS['p'], size_class=0) + viz('PlanetS')
 b += nd('GunRev', 'gunrev', GU['p'], aim_deg=round(GU['aim'] % 360, 2), reach=GU['reach'], period_frames=GU['period'], phase_seconds=GU['phase'], target=NP('PlanetL'))
 b += nd('CarringtonStorm', 'car', GE['p'], radius=float(GE['r']), flip_seconds=GE['flip'], phase_seconds=GE['phase'])
-for k, q in enumerate(g.comets(l['cs'])): b += nd(f'Comet{k+1}', 'comet', q['p'], drift_velocity=f"Vector2({q['v'][0]}, {q['v'][1]})", drift_period=q['period'], drift_phase=q['phase'])
+for k, q in enumerate(l['comet']): b += nd(f'Comet{k+1}', 'comet', q['p'], drift_velocity=f"Vector2({q['v'][0]}, {q['v'][1]})", drift_period=q['period'], drift_phase=q['phase'])
 b += nd('OrangeHole', 'hole', l['HA']) + nd('OrangeHoleB', 'hole', l['HB'], room_id=1)
 EA, EB = D['elemsA'], D['elemsB']; mg = EA[0]['planets'][0]; ra = EA[1]['refl'][0]; wa = EA[2]['wind'][0]; wi, wo = EB[0]['worm']; rb = EB[1]['refl'][0]; wb = EB[2]['wind'][0]
 b += nd('OrangeMagnet', 'magnet', mg['p'], size_class=mg['cls'], spin=mg['spin']) + viz('OrangeMagnet')
@@ -66,12 +66,10 @@ world_bounds = Rect2(0, 0, {l['wb'][2]}, {l['wb'][3]})
 max_speed = {l['vmax']}
 solution_thrust = {thr(SOL)}
 launch_frame = {SOL[0]}
-star_solution_thrust = {thr(STAR)}
-star_launch_frame = {STAR[0]}
 item_solution_thrust = {thr(ITEM)}
 item_launch_frame = {ITEM[0]}
 item_solution_items = {{
-"PlanetL": "gravity_down"
+"FrbRep": "ability_off"
 }}
 tess_solution = {tsol(s1)}
 tess_fuel_seconds = {round(D['fuel1'], 4)}
@@ -95,8 +93,9 @@ mouse_filter = 2
 [node name="HUD" parent="." instance=ExtResource("hud")]
 '''
 if 'chk' in sys.argv:
-    for nm, s_ in (('base', SOL), ('star', STAR)):
-        q = g.go(dict(l, star=SP), [[s_[0]], [s_[1]], [s_[2]]], 3); print(nm, int(q['res'][0]), 'fuel left %.3f' % q['fuel'][0], 'star', bool(q['got'][0]))
+    import sim42, sim43; m3 = dict(sim43.main3(D, 0, 0), star=SP); li = dict(m3, planets=[dict(FR, item='ability_off')] + m3['planets'][1:])
+    for nm, s_, q_ in (('base', SOL, m3), ('item', ITEM, li), ('item without', ITEM, m3)):
+        L, a, n = s_; q = sim42.run(q_, [L+a], [L+a+n], L=L, maxf=3000); print(nm, int(q['res'][0]), 'fuel left %.3f' % q['fuel'][0], 'star', bool(q['got'][0]))
 if 'write' in sys.argv:
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scenes', 'stages', 'stage147', 'Stage147.tscn')
     os.makedirs(os.path.dirname(out), exist_ok=True); open(out, 'w', encoding='utf-8', newline='\n').write(s); print('wrote', os.path.normpath(out))

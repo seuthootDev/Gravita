@@ -14,13 +14,13 @@
 
 | Étape | Début | Durée |
 |---|---|---|
-| Carte 1: Départ | 4.58 s | |
-| Carte 1: Poussée | 13.48 s | 0.07 s |
-| Carte 2: Départ | 5.00 s | |
-| Carte 2: Poussée 1 | 6.20 s | 0.10 s |
-| Carte 2: Poussée 2 | 13.05 s | 0.10 s |
-| Carte 3: Départ | 0.33 s | |
-| Carte 3: Poussée | 4.75 s | 0.30 s |
+| Carte 1: Départ | 0.45 s | |
+| Carte 1: Poussée | 8.18 s | 0.07 s |
+| Carte 2: Départ | 0.45 s | |
+| Carte 2: Poussée 1 | 4.30 s | 0.22 s |
+| Carte 2: Poussée 2 | 7.95 s | 0.10 s |
+| Carte 3: Départ | 0.40 s | |
+| Carte 3: Poussée | 4.67 s | 0.27 s |
 
 ## Solution normale
 
@@ -36,13 +36,13 @@ Identique à la solution avec étoile.
 
 | Étape | Début | Durée |
 |---|---|---|
-| Carte 1: Départ | 4.58 s | |
-| Carte 1: Poussée | 13.48 s | 0.07 s |
-| Carte 2: Départ | 5.00 s | |
-| Carte 2: Poussée 1 | 6.20 s | 0.10 s |
-| Carte 2: Poussée 2 | 13.05 s | 0.10 s |
-| Carte 3: Départ | 0.93 s | |
-| Carte 3: Poussée | 2.43 s | 0.08 s |
+| Carte 1: Départ | 0.45 s | |
+| Carte 1: Poussée | 8.18 s | 0.07 s |
+| Carte 2: Départ | 0.45 s | |
+| Carte 2: Poussée 1 | 4.30 s | 0.22 s |
+| Carte 2: Poussée 2 | 7.95 s | 0.10 s |
+| Carte 3: Départ | 0.27 s | |
+| Carte 3: Poussée | 2.10 s | 0.12 s |
 
 Les temps partent de l'ouverture du niveau (ou de la carte).
 

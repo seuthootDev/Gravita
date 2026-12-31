@@ -14,31 +14,20 @@
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Mapa 1: Start | 3.65 s | |
-| Mapa 1: Ciąg | 10.23 s | 0.07 s |
-| Mapa 2: Start | 2.97 s | |
-| Mapa 2: Ciąg | 8.50 s | 0.10 s |
-| Mapa 3: Start | 3.30 s | |
-| Mapa 3: Ciąg | 4.35 s | 0.40 s |
+| Mapa 1: Start | 1.20 s | |
+| Mapa 1: Ciąg | 7.00 s | 0.07 s |
+| Mapa 2: Start | 0.52 s | |
+| Mapa 2: Ciąg | 6.42 s | 0.10 s |
+| Mapa 3: Start | 1.25 s | |
+| Mapa 3: Ciąg | 1.90 s | 0.40 s |
 
 ## Zwykłe rozwiązanie
 
-![Zwykłe rozwiązanie](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_normal.gif)
-
-![Trasa](../path/stage147_normal.webp)
-
-| Krok | Początek | Długość |
-|---|---|---|
-| Mapa 1: Start | 3.65 s | |
-| Mapa 1: Ciąg | 10.23 s | 0.07 s |
-| Mapa 2: Start | 2.97 s | |
-| Mapa 2: Ciąg | 8.50 s | 0.10 s |
-| Mapa 3: Start | 2.87 s | |
-| Mapa 3: Ciąg | 3.87 s | 0.40 s |
+Takie samo jak rozwiązanie z gwiazdką.
 
 ## Rozwiązanie z przedmiotem
 
-**Przedmiot:** Słabsza grawitacja. Pierścień na GIF-ie oznacza cel.
+**Przedmiot:** Zdolność wyłączona. Pierścień na GIF-ie oznacza cel.
 
 ![Rozwiązanie z przedmiotem](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_item.gif)
 
@@ -46,12 +35,12 @@
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Mapa 1: Start | 3.65 s | |
-| Mapa 1: Ciąg | 10.23 s | 0.07 s |
-| Mapa 2: Start | 2.97 s | |
-| Mapa 2: Ciąg | 8.50 s | 0.10 s |
-| Mapa 3: Start | 3.13 s | |
-| Mapa 3: Ciąg | 5.98 s | 0.23 s |
+| Mapa 1: Start | 1.20 s | |
+| Mapa 1: Ciąg | 7.00 s | 0.07 s |
+| Mapa 2: Start | 0.52 s | |
+| Mapa 2: Ciąg | 6.42 s | 0.10 s |
+| Mapa 3: Start | 0.53 s | |
+| Mapa 3: Ciąg | 2.03 s | 0.32 s |
 
 Czas liczony jest od otwarcia poziomu (lub mapy).
 

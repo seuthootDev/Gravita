@@ -152,7 +152,7 @@
 | 144 | [La porta del vento che si inverte](stage-144.md) | ✓ | = | – |
 | 145 | [Supera tutti e tre i battiti](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [La prima stanza apre la seconda porta](stage-146.md) | ✓ | = | ✓ |
-| 147 | [Quale porta prima](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [Quale porta prima](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Porta rossa, poi arancione](stage-148.md) | ✓ | = | ✓ |
 | 149 | [Due stanze rosse, un ordine](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Più veloce del collasso](stage-150.md) | ✓ | = | – |

@@ -152,7 +152,7 @@
 | 144 | [La puerta del viento que se invierte](stage-144.md) | ✓ | = | – |
 | 145 | [Supera los tres compases](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [La primera sala abre la segunda puerta](stage-146.md) | ✓ | = | ✓ |
-| 147 | [¿Qué puerta primero?](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [¿Qué puerta primero?](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Puerta roja, luego naranja](stage-148.md) | ✓ | = | ✓ |
 | 149 | [Dos salas rojas, un orden](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Más rápido que el colapso](stage-150.md) | ✓ | = | – |

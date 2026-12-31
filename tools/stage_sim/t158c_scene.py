@@ -3,9 +3,9 @@
 # 별 = 층 3 기본 해법 길 위(t158c_star8, INBOX 12-26 22:30 ②·22:45 → 별 해법 export 없음). 아이템 = 강화 TGF 능력 무효 (88,126,23), _t158c_item.py.
 # 링 = 기본 해법 밀기 시작 자리(판단 ⑤), 성운 = 출구 뒤 길 일부(보기만). python t158c_scene.py [write] [chk]
 import json, os, sys, copy, math, sim42, sim43
-J = json.load(open('t158c_D.json')); D = J['D']; SOLS = J['sol']; cA, cB = J['cA'], J['cB']; CF = J['cf']
-SP = tuple(json.loads(os.environ.get('SP148', '[1133.4, 517.1]'))); STAR = None
-SOL = tuple(SOLS[2]); ITEM = (88, 126, 23)
+J = json.load(open('t158c_D2.json')); D = J['D']; SOLS = J['sol']; cA, cB = J['cA'], J['cB']; CF = J['cf']
+SP = tuple(json.loads(os.environ.get('SP148', '[1092.1, 695.4]'))); STAR = None
+SOL = tuple(SOLS[2]); ITEM = (0, 120, 39)
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n = s; return f"PackedInt32Array({L+a}, {L+a+n})"
 def nd(n, res, pos, par='.', **kw): return f'[node name="{n}" parent="{par}" instance=ExtResource("{res}")]\nposition = {v(pos)}\n' + ''.join(f'{k} = {x}\n' for k, x in kw.items()) + '\n'
@@ -20,7 +20,7 @@ RINGP = pos(a);  # trace는 출발 기준 프레임
 ex = D['elemsB'][0]['worm'][1]['p']
 kex = next(f for f in range(len(tr)) if math.hypot(tr[f][0][0] - ex[0], tr[f][1][0] - ex[1]) < 24); CLR = [TG['p'], ex, SP, B['G']] + [p['p'] for p in B['planets'][:2]]  # 성운이 몸체·별·출구를 가리지 않게(셋째 바퀴 스크린샷: TGF 위에 겹침)
 RC = (RINGP[0], RINGP[1] - 40)  # 링 그림 가운데(shift)
-NEBP = next(pos(f) for f in range(a, len(tr)) if math.dist(pos(f), RC) > 250 and math.dist(pos(f), B['G']) > 200)  # 링 뒤·Goal 앞 길 일부(셋째 바퀴 스크린샷: TGF·링과 겹치지 않게)
+NEBP = max((pos(f) for f in range(kex, len(tr))), key=lambda p: min(math.dist(p, q) for q in CLR + [RC, D['holeB'], D['holeA']]))  # 링 뒤·Goal 앞 길 일부(셋째 바퀴 스크린샷: TGF·링과 겹치지 않게)
 b = nd('PlanetM', 'rock', PM['p'], size_class=1) + viz('PlanetM')
 b += nd('FlareMagnetar', 'mgf', MG['p'], size_class=MG['cls'], spin=MG['spin'], sgr_phase=round(MG['phase'], 4)) + viz('FlareMagnetar')
 b += nd('StrongTgf', 'stgf', TG['p'], size_class=TG['cls'], jet_phase=round(TG['phase'], 4)) + viz('StrongTgf')

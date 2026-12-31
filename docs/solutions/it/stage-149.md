@@ -14,13 +14,13 @@
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Mappa 1: Lancio | 4.58 s | |
-| Mappa 1: Spinta | 13.48 s | 0.07 s |
-| Mappa 2: Lancio | 5.00 s | |
-| Mappa 2: Spinta 1 | 6.20 s | 0.10 s |
-| Mappa 2: Spinta 2 | 13.05 s | 0.10 s |
-| Mappa 3: Lancio | 0.33 s | |
-| Mappa 3: Spinta | 4.75 s | 0.30 s |
+| Mappa 1: Lancio | 0.45 s | |
+| Mappa 1: Spinta | 8.18 s | 0.07 s |
+| Mappa 2: Lancio | 0.45 s | |
+| Mappa 2: Spinta 1 | 4.30 s | 0.22 s |
+| Mappa 2: Spinta 2 | 7.95 s | 0.10 s |
+| Mappa 3: Lancio | 0.40 s | |
+| Mappa 3: Spinta | 4.67 s | 0.27 s |
 
 ## Soluzione normale
 
@@ -36,13 +36,13 @@ Uguale alla soluzione con stella.
 
 | Passo | Inizio | Durata |
 |---|---|---|
-| Mappa 1: Lancio | 4.58 s | |
-| Mappa 1: Spinta | 13.48 s | 0.07 s |
-| Mappa 2: Lancio | 5.00 s | |
-| Mappa 2: Spinta 1 | 6.20 s | 0.10 s |
-| Mappa 2: Spinta 2 | 13.05 s | 0.10 s |
-| Mappa 3: Lancio | 0.93 s | |
-| Mappa 3: Spinta | 2.43 s | 0.08 s |
+| Mappa 1: Lancio | 0.45 s | |
+| Mappa 1: Spinta | 8.18 s | 0.07 s |
+| Mappa 2: Lancio | 0.45 s | |
+| Mappa 2: Spinta 1 | 4.30 s | 0.22 s |
+| Mappa 2: Spinta 2 | 7.95 s | 0.10 s |
+| Mappa 3: Lancio | 0.27 s | |
+| Mappa 3: Spinta | 2.10 s | 0.12 s |
 
 I tempi partono dall'apertura del livello (o della mappa).
 

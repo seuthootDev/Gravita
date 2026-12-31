@@ -14,14 +14,14 @@
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Karte 1: Start | 0.40 s | |
-| Karte 1: Schub 1 | 0.80 s | 0.60 s |
-| Karte 1: Schub 2 | 7.08 s | 0.10 s |
-| Karte 2: Start | 0.13 s | |
-| Karte 2: Schub 1 | 0.60 s | 0.30 s |
-| Karte 2: Schub 2 | 7.37 s | 0.08 s |
-| Karte 3: Start | 4.77 s | |
-| Karte 3: Schub | 8.63 s | 0.63 s |
+| Karte 1: Start | 0.73 s | |
+| Karte 1: Schub 1 | 1.05 s | 0.37 s |
+| Karte 1: Schub 2 | 4.52 s | 0.10 s |
+| Karte 2: Start | 0.65 s | |
+| Karte 2: Schub 1 | 0.78 s | 0.33 s |
+| Karte 2: Schub 2 | 7.17 s | 0.08 s |
+| Karte 3: Start | 1.92 s | |
+| Karte 3: Schub | 4.00 s | 0.62 s |
 
 ## Normale Lösung
 
@@ -37,14 +37,14 @@ Gleich wie die Lösung mit Stern.
 
 | Schritt | Start | Dauer |
 |---|---|---|
-| Karte 1: Start | 0.40 s | |
-| Karte 1: Schub 1 | 0.80 s | 0.60 s |
-| Karte 1: Schub 2 | 7.08 s | 0.10 s |
-| Karte 2: Start | 0.13 s | |
-| Karte 2: Schub 1 | 0.60 s | 0.30 s |
-| Karte 2: Schub 2 | 7.37 s | 0.08 s |
-| Karte 3: Start | 1.47 s | |
-| Karte 3: Schub | 3.57 s | 0.38 s |
+| Karte 1: Start | 0.73 s | |
+| Karte 1: Schub 1 | 1.05 s | 0.37 s |
+| Karte 1: Schub 2 | 4.52 s | 0.10 s |
+| Karte 2: Start | 0.65 s | |
+| Karte 2: Schub 1 | 0.78 s | 0.33 s |
+| Karte 2: Schub 2 | 7.17 s | 0.08 s |
+| Karte 3: Start | 0.00 s | |
+| Karte 3: Schub | 2.00 s | 0.65 s |
 
 Die Zeiten zählen ab dem Öffnen des Levels (oder der Karte).
 

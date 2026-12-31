@@ -14,13 +14,13 @@
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Mapa 1: Start | 4.58 s | |
-| Mapa 1: Ciąg | 13.48 s | 0.07 s |
-| Mapa 2: Start | 5.00 s | |
-| Mapa 2: Ciąg 1 | 6.20 s | 0.10 s |
-| Mapa 2: Ciąg 2 | 13.05 s | 0.10 s |
-| Mapa 3: Start | 0.33 s | |
-| Mapa 3: Ciąg | 4.75 s | 0.30 s |
+| Mapa 1: Start | 0.45 s | |
+| Mapa 1: Ciąg | 8.18 s | 0.07 s |
+| Mapa 2: Start | 0.45 s | |
+| Mapa 2: Ciąg 1 | 4.30 s | 0.22 s |
+| Mapa 2: Ciąg 2 | 7.95 s | 0.10 s |
+| Mapa 3: Start | 0.40 s | |
+| Mapa 3: Ciąg | 4.67 s | 0.27 s |
 
 ## Zwykłe rozwiązanie
 
@@ -36,13 +36,13 @@ Takie samo jak rozwiązanie z gwiazdką.
 
 | Krok | Początek | Długość |
 |---|---|---|
-| Mapa 1: Start | 4.58 s | |
-| Mapa 1: Ciąg | 13.48 s | 0.07 s |
-| Mapa 2: Start | 5.00 s | |
-| Mapa 2: Ciąg 1 | 6.20 s | 0.10 s |
-| Mapa 2: Ciąg 2 | 13.05 s | 0.10 s |
-| Mapa 3: Start | 0.93 s | |
-| Mapa 3: Ciąg | 2.43 s | 0.08 s |
+| Mapa 1: Start | 0.45 s | |
+| Mapa 1: Ciąg | 8.18 s | 0.07 s |
+| Mapa 2: Start | 0.45 s | |
+| Mapa 2: Ciąg 1 | 4.30 s | 0.22 s |
+| Mapa 2: Ciąg 2 | 7.95 s | 0.10 s |
+| Mapa 3: Start | 0.27 s | |
+| Mapa 3: Ciąg | 2.10 s | 0.12 s |
 
 Czas liczony jest od otwarcia poziomu (lub mapy).
 

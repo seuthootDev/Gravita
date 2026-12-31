@@ -152,7 +152,7 @@
 | 144 | [La porte du vent qui s'inverse](stage-144.md) | ✓ | = | – |
 | 145 | [Passer les trois temps](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [La première salle ouvre la seconde porte](stage-146.md) | ✓ | = | ✓ |
-| 147 | [Quelle porte d'abord](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [Quelle porte d'abord](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Porte rouge, puis porte orange](stage-148.md) | ✓ | = | ✓ |
 | 149 | [Deux salles rouges, un seul ordre](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Plus vite que l'effondrement](stage-150.md) | ✓ | = | – |

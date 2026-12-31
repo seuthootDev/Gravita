@@ -3,8 +3,8 @@
 # 강화 TGF 뺌(INBOX 12-26 22:45 (C)). 별 = 층 3 기본 해법 길 위(t158d_star8 → 기본 = 별 해법, 별 해법 export 없음). 아이템 = 청색 거성 약화(_t158d_item.py sun 0, ITEM=gravity_down).
 # python t158d_scene.py [write] [chk]
 import json, os, sys, copy, math, sim42, sim43
-J = json.load(open('t158d_D.json')); D = J['D']; SOLS = J['sol']; cA, cB = J['cA'], J['cB']; CF = J['cf']
-SP = tuple(json.loads(os.environ.get('SP149', '[1195.7, 287.7]'))); SOL = tuple(SOLS[2]); ITEM = tuple(json.loads(os.environ.get('IT149', '[56, 90, 5]')))
+J = json.load(open('t158d_D2.json')); D = J['D']; SOLS = J['sol']; cA, cB = J['cA'], J['cB']; CF = J['cf']
+SP = tuple(json.loads(os.environ.get('SP149', '[471.9, 670.8]'))); SOL = tuple(SOLS[2]); ITEM = tuple(json.loads(os.environ.get('IT149', '[16, 110, 7]')))
 def v(p): return f"Vector2({round(float(p[0]), 2)}, {round(float(p[1]), 2)})"
 def thr(s): L, a, n = s; return f"PackedInt32Array({L+a}, {L+a+n})"
 def nd(n, res, pos, par='.', **kw): return f'[node name="{n}" parent="{par}" instance=ExtResource("{res}")]\nposition = {v(pos)}\n' + ''.join(f'{k} = {x}\n' for k, x in kw.items()) + '\n'

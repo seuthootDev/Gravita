@@ -14,31 +14,20 @@
 
 | Step | Start | Length |
 |---|---|---|
-| Map 1: Launch | 3.65 s | |
-| Map 1: Boost | 10.23 s | 0.07 s |
-| Map 2: Launch | 2.97 s | |
-| Map 2: Boost | 8.50 s | 0.10 s |
-| Map 3: Launch | 3.30 s | |
-| Map 3: Boost | 4.35 s | 0.40 s |
+| Map 1: Launch | 1.20 s | |
+| Map 1: Boost | 7.00 s | 0.07 s |
+| Map 2: Launch | 0.52 s | |
+| Map 2: Boost | 6.42 s | 0.10 s |
+| Map 3: Launch | 1.25 s | |
+| Map 3: Boost | 1.90 s | 0.40 s |
 
 ## Normal solution
 
-![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_normal.gif)
-
-![Route](../path/stage147_normal.webp)
-
-| Step | Start | Length |
-|---|---|---|
-| Map 1: Launch | 3.65 s | |
-| Map 1: Boost | 10.23 s | 0.07 s |
-| Map 2: Launch | 2.97 s | |
-| Map 2: Boost | 8.50 s | 0.10 s |
-| Map 3: Launch | 2.87 s | |
-| Map 3: Boost | 3.87 s | 0.40 s |
+Same as the star solution.
 
 ## Item solution
 
-**Item:** Weaker Gravity. The ring in the GIF marks the target.
+**Item:** Ability Off. The ring in the GIF marks the target.
 
 ![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage147_item.gif)
 
@@ -46,12 +35,12 @@
 
 | Step | Start | Length |
 |---|---|---|
-| Map 1: Launch | 3.65 s | |
-| Map 1: Boost | 10.23 s | 0.07 s |
-| Map 2: Launch | 2.97 s | |
-| Map 2: Boost | 8.50 s | 0.10 s |
-| Map 3: Launch | 3.13 s | |
-| Map 3: Boost | 5.98 s | 0.23 s |
+| Map 1: Launch | 1.20 s | |
+| Map 1: Boost | 7.00 s | 0.07 s |
+| Map 2: Launch | 0.52 s | |
+| Map 2: Boost | 6.42 s | 0.10 s |
+| Map 3: Launch | 0.53 s | |
+| Map 3: Boost | 2.03 s | 0.32 s |
 
 Times count from the moment the stage (or map) opens.
 

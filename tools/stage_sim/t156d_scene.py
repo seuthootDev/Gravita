@@ -22,16 +22,16 @@ b += nd('Payload', 'magz', rel(DP_), 'DeployStrong', radius=float(d['r']), stead
 b += nd('Ring', 'ring', RG['p'], radii=v((RG['r'], RG['r'])), shift='Vector2(0.0, -40.0)', turn_deg=30.0)
 b += nd('OrangeHole', 'hole', l['O_']) + nd('OrangeHurricane', 'hurr', HU['p'], radius=float(HU['r']), spin=HU['spin'])
 b += nd('OrangeCarrington', 'car', GE['p'], radius=GE['r'], flip_seconds=GE['flip'], phase_seconds=GE['phase'])
-b += nd('OrangePulsarMs', 'ms', PU['p'], on_seconds=PU['on'], off_seconds=PU['off'], phase_seconds=PU['phase'])
+b += nd('OrangePulsar', 'ms', PU['p'], on_seconds=PU['on']/2, off_seconds=PU['off']/2, phase_seconds=PU['phase'])
 b += nd('OrangeSprite', 'gsp', SPR['p'], size_class=SPR['cls'], fan_dir_deg=round(SPR['fan'] % 360, 1)) + viz('OrangeSprite')
 b += f'[node name="Room" type="Node2D" parent="."]\nposition = Vector2(4000, 0)\nscript = ExtResource("room")\nstrong = true\nentry_pos = {v(cf["entry"])}\nentry_vel = {v(cf["vel"])}\n\n' + nd('RoomPlanet', 'rock', cf['pc'], 'Room', size_class=cf['pcls']) + viz('Room/RoomPlanet')
 for i, m in enumerate(cf['moons']):
     b += f'[node name="MoonOrbit{i+1}" type="Node2D" parent="Room/RoomPlanet"]\nz_index = -1\nscript = ExtResource("4")\nradius = {round(m["R"], 2)}\ndash_color = Color(0.85, 0.87, 0.91, 0.22)\ndash_len = 4.0\ngap_len = 9.0\nwidth = 1.5\n\n'
     b += f'[node name="RoomMoon{i+1}" parent="Room" instance=ExtResource("moon")]\nsize_class = {m["cls"]}\norbit_target = NodePath("../RoomPlanet")\norbit_radius = {round(m["R"], 2)}\norbit_speed = {round(m["w"], 7)}\nphase_rad = {round((m["ph"] + m["w"]*R["S"]/60) % (2*math.pi), 4)}\n\n'
 # 방 점 번호 = 게임 ●(0)·▲(1)·◆(2). 시뮬 방 표는 [w1, w2, ans] 순(t137h_join.pt_lay) → 답 자리 ans를 ▲(1)에
-for i, (p, el, lb) in enumerate(((R['w1'], ['OrangeHurricane'], 'TESS_LBL_HURRICANE'), (R['ans'], ['OrangeCarrington', 'OrangePulsarMs'], 'TESS_LBL_CARRINGTON'), (R['w2'], ['OrangeSprite'], 'TESS_LBL_SPRITE_GIANT'))):
+for i, (p, el, lb) in enumerate(((R['w1'], ['OrangeHurricane'], 'TESS_LBL_HURRICANE'), (R['ans'], ['OrangeCarrington', 'OrangePulsar'], 'TESS_LBL_CARRINGTON'), (R['w2'], ['OrangeSprite'], 'TESS_LBL_SPRITE_GIANT'))):
     ex = '' if len(el) == 1 else 'elements = Array[NodePath]([' + ', '.join(f'NodePath("../../{e}")' for e in el[1:]) + '])\n'
-    b += f'[node name="P{i}" type="Node2D" parent="Room"]\nposition = {v(p)}\nscript = ExtResource("pt")\nindex = {i}\nelement = NodePath("../../{el[0]}")\n{ex}label = "{lb}"\n{'label2 = "TESS_LBL_PULSAR_MS"' + chr(10) if len(el) > 1 else ""}\n'
+    b += f'[node name="P{i}" type="Node2D" parent="Room"]\nposition = {v(p)}\nscript = ExtResource("pt")\nindex = {i}\nelement = NodePath("../../{el[0]}")\n{ex}label = "{lb}"\n{'label2 = "TESS_LBL_PULSAR"' + chr(10) if len(el) > 1 else ""}\n'
 b += nd('Ship', '2', l['ship'], initial_velocity=v(l['v0'])) + f'''[node name="Goal" type="Area2D" parent="."]
 position = {v(l['G'])}
 collision_layer = 0
@@ -47,7 +47,7 @@ shape = SubResource("CircleShape2D_1")
 so = 'res://scenes/objects/space_objects/'; pl = 'res://scenes/objects/planets/'; PS = 'PackedScene'
 EXT = [('Script', 'res://scenes/stages/StageBase.gd', '1'), (PS, 'res://scenes/objects/ship/Ship_Player.tscn', '2'), (PS, pl+'Planet_Magtail.tscn', 'tail'), (PS, pl+'Planet_JetBlueStrong.tscn', 'sjet'),
        (PS, pl+'Planet_Lava.tscn', 'lava'), (PS, pl+'Planet_Rocky.tscn', 'rock'), (PS, so+'Turret_DeployStrong.tscn', 'deps'), (PS, so+'MagtailZone.tscn', 'magz'), (PS, so+'EinsteinRing.tscn', 'ring'),
-       (PS, so+'BlackHole_Orange.tscn', 'hole'), (PS, so+'PlasmaHurricane.tscn', 'hurr'), (PS, so+'GeoStorm_Carrington.tscn', 'car'), (PS, so+'Pulsar_Ms.tscn', 'ms'), (PS, pl+'Planet_SpriteGiant.tscn', 'gsp'),
+       (PS, so+'BlackHole_Orange.tscn', 'hole'), (PS, so+'PlasmaHurricane.tscn', 'hurr'), (PS, so+'GeoStorm_Carrington.tscn', 'car'), (PS, so+'Pulsar.tscn', 'ms'), (PS, pl+'Planet_SpriteGiant.tscn', 'gsp'),
        (PS, so+'Obstacle_NaturalSatellite.tscn', 'moon'), ('Script', so+'TesseractRoom.gd', 'room'), ('Script', so+'TesseractPoint.gd', 'pt'),
        ('Script', 'res://scenes/stages/stage1/GravityViz.gd', '4'), ('Texture2D', 'res://assets/svg/ui/goal.svg', '5'), ('Material', 'res://materials/starfield_bg.tres', '6'), (PS, so+'StarPickup.tscn', 'star'), (PS, 'res://scenes/ui/HUD.tscn', 'hud')]
 s = '[gd_scene format=3]\n\n' + ''.join(f'[ext_resource type="{t}" path="{p}" id="{i}"]\n' for t, p, i in EXT) + f'''

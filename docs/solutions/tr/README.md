@@ -152,7 +152,7 @@
 | 144 | [Dönen rüzgârın kapısı](stage-144.md) | ✓ | = | – |
 | 145 | [Üç vuruşu da geç](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [İlk oda ikinci kapıyı açar](stage-146.md) | ✓ | = | ✓ |
-| 147 | [Önce hangi kapı](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [Önce hangi kapı](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Kırmızı kapı, sonra turuncu](stage-148.md) | ✓ | = | ✓ |
 | 149 | [İki kırmızı oda, tek sıra](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Çöküşten önce](stage-150.md) | ✓ | = | – |

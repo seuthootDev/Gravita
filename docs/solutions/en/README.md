@@ -152,7 +152,7 @@
 | 144 | [Door of the Flipping Wind](stage-144.md) | ✓ | = | – |
 | 145 | [Clear All Three Beats](stage-145.md) | ✓ | ✓ | ✓ |
 | 146 | [The First Room Opens the Second Door](stage-146.md) | ✓ | = | ✓ |
-| 147 | [Which Door First](stage-147.md) | ✓ | ✓ | ✓ |
+| 147 | [Which Door First](stage-147.md) | ✓ | = | ✓ |
 | 148 | [Red Door, Then Orange Door](stage-148.md) | ✓ | = | ✓ |
 | 149 | [Two Red Rooms, One Order](stage-149.md) | ✓ | = | ✓ |
 | 150 | [Outrun the Collapse](stage-150.md) | ✓ | = | – |
