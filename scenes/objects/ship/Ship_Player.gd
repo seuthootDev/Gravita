@@ -156,15 +156,12 @@ func ride_step(dt: float, thrust_requested: bool, frame: int) -> void:
 
 
 func _update_booster(on: bool, frame: int) -> void:
-	booster_sprite.visible = on and not cloaked
+	booster_sprite.visible = on and not cloaked and not at_cap  # 최고 속도에서는 불꽃 대신 연기(SpeedCap)
 	if on:
 		# 물리 프레임 기반 깜빡임(결정적).
 		var k := 1.0 + 0.12 * sin(frame * 1.7) + 0.06 * sin(frame * 4.3)
 		booster_sprite.scale = Vector2(_booster_base_scale.x * k, _booster_base_scale.y * (2.0 - k))
 		booster_sprite.modulate.a = 0.85 + 0.15 * sin(frame * 2.9)
-		if at_cap:  # 더 빨라지지 않는 추진: 불꽃이 짧고 흐리다
-			booster_sprite.scale *= Vector2(0.6, 0.8)
-			booster_sprite.modulate.a *= 0.55
 
 
 ## 최고 속도 표시(2026-12-31, 보이기만): SpeedCap 참고.
@@ -177,14 +174,14 @@ func _show_cap(thrusting: bool) -> void:
 		_cap.set_script(preload("res://scenes/objects/ship/SpeedCap.gd"))
 		_cap.z_index = 1
 		add_child(_cap)
-	_cap.set_state(0.0 if cloaked else cap_level, at_cap and thrusting)
+	_cap.step(0.0 if cloaked else cap_level, at_cap and thrusting and not cloaked, global_position, velocity)
 
 
 func _clear_cap() -> void:
 	at_cap = false
 	cap_level = 0.0
 	if _cap:
-		_cap.set_state(0.0, false)
+		_cap.clear()
 
 
 ## 피날레(T85) 자동 비행 연출: 연료와 상관없이 불꽃만 켠다.
@@ -194,6 +191,7 @@ func set_booster(on: bool, frame: int) -> void:
 
 
 func stop_booster() -> void:
+	_clear_cap()
 	booster_sprite.visible = false
 
 
