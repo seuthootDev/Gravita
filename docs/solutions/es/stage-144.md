@@ -8,7 +8,7 @@
 
 ## Solución con estrella
 
-![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage144_star.gif)
+![Solución con estrella](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage144_star.gif)
 
 ![Ruta](../path/stage144_star.webp)
 

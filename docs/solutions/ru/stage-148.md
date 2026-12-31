@@ -8,7 +8,7 @@
 
 ## Решение со звездой
 
-![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage148_star.gif)
+![Решение со звездой](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage148_star.gif)
 
 ![Маршрут](../path/stage148_star.webp)
 
@@ -31,7 +31,7 @@
 
 **Предмет:** Без способности. Кольцо на GIF отмечает цель.
 
-![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage148_item.gif)
+![Решение с предметом](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage148_item.gif)
 
 ![Маршрут](../path/stage148_item.webp)
 

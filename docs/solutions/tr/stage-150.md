@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage150_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage150_star.gif)
 
 ![Rota](../path/stage150_star.webp)
 

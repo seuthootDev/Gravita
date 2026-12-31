@@ -8,7 +8,7 @@
 
 ## Yıldızlı çözüm
 
-![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage114_star.gif)
+![Yıldızlı çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage114_star.gif)
 
 ![Rota](../path/stage114_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Normal çözüm
 
-![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage114_normal.gif)
+![Normal çözüm](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage114_normal.gif)
 
 ![Rota](../path/stage114_normal.webp)
 

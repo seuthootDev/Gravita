@@ -8,7 +8,7 @@
 
 ## 星星解答
 
-![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage145_star.gif)
+![星星解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage145_star.gif)
 
 ![航線](../path/stage145_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## 普通解答
 
-![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage145_normal.gif)
+![普通解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage145_normal.gif)
 
 ![航線](../path/stage145_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **道具:** 能力失效. 用在 GIF 中帶圓環的天體上。
 
-![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage145_item.gif)
+![道具解答](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage145_item.gif)
 
 ![航線](../path/stage145_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## Lösung mit Stern
 
-![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage139_star.gif)
+![Lösung mit Stern](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage139_star.gif)
 
 ![Flugbahn](../path/stage139_star.webp)
 
@@ -22,7 +22,7 @@
 
 ## Normale Lösung
 
-![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage139_normal.gif)
+![Normale Lösung](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage139_normal.gif)
 
 ![Flugbahn](../path/stage139_normal.webp)
 
@@ -38,7 +38,7 @@
 
 **Item:** Fähigkeit aus. Der Ring im GIF markiert das Ziel.
 
-![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v4/gravita/stage139_item.gif)
+![Lösung mit Item](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage139_item.gif)
 
 ![Flugbahn](../path/stage139_item.webp)
 

@@ -8,7 +8,7 @@
 
 ## Star solution
 
-![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage093_star.gif)
+![Star solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage093_star.gif)
 
 ![Route](../path/stage093_star.webp)
 
@@ -20,7 +20,7 @@
 
 ## Normal solution
 
-![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage093_normal.gif)
+![Normal solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage093_normal.gif)
 
 ![Route](../path/stage093_normal.webp)
 
@@ -34,7 +34,7 @@
 
 **Item:** Shield.
 
-![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v5/gravita/stage093_item.gif)
+![Item solution](https://res.cloudinary.com/dvnfrjqcr/image/upload/v6/gravita/stage093_item.gif)
 
 ![Route](../path/stage093_item.webp)
 
