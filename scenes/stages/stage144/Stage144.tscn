@@ -177,6 +177,7 @@ index = 1
 element = NodePath("../../OrangeCarrington")
 elements = Array[NodePath]([NodePath("../../OrangePulsarMs")])
 label = "TESS_LBL_CARRINGTON"
+label2 = "TESS_LBL_PULSAR_MS"
 
 [node name="P2" type="Node2D" parent="Room"]
 position = Vector2(444.0, 492.0)

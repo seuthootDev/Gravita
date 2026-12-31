@@ -13,6 +13,8 @@ const C_POINT := Color(1.0, 0.72, 0.38)
 @export var elements: Array[NodePath] = []
 ## 방에 적는 요소 이름(예: "반사판").
 @export var label := ""
+## 답 하나가 기믹 둘을 만들 때 둘째 이름(144 밀리초 펄서, 86 위성). 첫 이름 아랫줄에 "+ 이름"(사람 2026-12-31).
+@export var label2 := ""
 ## T161d 초강화 이중 테서랙트: 검은 원 + 붕괴 주황 ACC 고리(TesseractRoom.hyper가 켬, 판정 그대로).
 var hyper := false
 
@@ -56,7 +58,12 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, r, 0, TAU, 48, Color(cp, 0.9), 3.5 if hyper else 2.5, true)
 	draw_symbol(self, Vector2.ZERO, index, 10.0, Color(1, 0.93, 0.82))
 	if label != "":
-		var txt := tr(label)  # T132d: 91~ 칸은 번역 키(TESS_LBL_*), 옛 칸은 글자 그대로(키가 없으면 tr이 그대로 돌려줌)
-		var f := ThemeDB.fallback_font
-		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		draw_string(f, Vector2(-w * 0.5, r + 22), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(cp, 0.85))
+		_draw_name(tr(label), r + 22, Color(cp, 0.85))  # T132d: 91~ 칸은 번역 키(TESS_LBL_*), 옛 칸은 글자 그대로(키가 없으면 tr이 그대로 돌려줌)
+		if label2 != "":
+			_draw_name("+ " + tr(label2), r + 41, Color(cp, 0.85))
+
+
+func _draw_name(txt: String, y: float, col: Color) -> void:
+	var f := ThemeDB.fallback_font
+	var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	draw_string(f, Vector2(-w * 0.5, y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)

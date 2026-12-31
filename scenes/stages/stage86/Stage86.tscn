@@ -113,6 +113,7 @@ index = 0
 element = NodePath("../../OrangePlanetS")
 elements = Array[NodePath]([NodePath("../../OrangeMoon")])
 label = "TESS_LBL_PLANET_S"
+label2 = "TESS_LBL_MOON"
 
 [node name="P1" type="Node2D" parent="Room"]
 position = Vector2(828, 444)

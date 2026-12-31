@@ -31,7 +31,7 @@ for i, m in enumerate(cf['moons']):
 # 방 점 번호 = 게임 ●(0)·▲(1)·◆(2). 시뮬 방 표는 [w1, w2, ans] 순(t137h_join.pt_lay) → 답 자리 ans를 ▲(1)에
 for i, (p, el, lb) in enumerate(((R['w1'], ['OrangeHurricane'], 'TESS_LBL_HURRICANE'), (R['ans'], ['OrangeCarrington', 'OrangePulsarMs'], 'TESS_LBL_CARRINGTON'), (R['w2'], ['OrangeSprite'], 'TESS_LBL_SPRITE_GIANT'))):
     ex = '' if len(el) == 1 else 'elements = Array[NodePath]([' + ', '.join(f'NodePath("../../{e}")' for e in el[1:]) + '])\n'
-    b += f'[node name="P{i}" type="Node2D" parent="Room"]\nposition = {v(p)}\nscript = ExtResource("pt")\nindex = {i}\nelement = NodePath("../../{el[0]}")\n{ex}label = "{lb}"\n\n'
+    b += f'[node name="P{i}" type="Node2D" parent="Room"]\nposition = {v(p)}\nscript = ExtResource("pt")\nindex = {i}\nelement = NodePath("../../{el[0]}")\n{ex}label = "{lb}"\n{'label2 = "TESS_LBL_PULSAR_MS"' + chr(10) if len(el) > 1 else ""}\n'
 b += nd('Ship', '2', l['ship'], initial_velocity=v(l['v0'])) + f'''[node name="Goal" type="Area2D" parent="."]
 position = {v(l['G'])}
 collision_layer = 0
