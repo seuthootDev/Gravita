@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/stages/StageBase.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ship/Ship_Player.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Rocky.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planets/Planet_Collapse.tscn" id="rock"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/CollapseHole.tscn" id="ch"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/Obstacle_CometCollapse.tscn" id="cc"]
 [ext_resource type="PackedScene" path="res://scenes/objects/space_objects/TidalGiant.tscn" id="tg"]
@@ -33,6 +33,7 @@ display_name = "S150_NAME"
 fuel_seconds = 0.57
 world_bounds = Rect2(0, 0, 2800, 1000)
 max_speed = 388.0
+collapse_theme = true
 solution_thrust = PackedInt32Array(109, 140)
 launch_frame = 51
 tess_solution = {"launch_frame": 179, "thrust": [481, 486]}

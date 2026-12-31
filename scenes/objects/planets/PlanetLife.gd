@@ -8,6 +8,7 @@ const SHADER := preload("res://scenes/objects/planets/planet_life.gdshader")
 ## 텍스처 파일 이름 → [구름 색, 자전 속도, 구름 세기, 얼룩 세기, 무늬 크기]
 const KINDS := {
 	"rocky": [Color(0.95, 0.92, 0.85), 0.07, 0.16, 0.20, 3.2],
+	"rocky_collapse": [Color(1.0, 0.62, 0.3), 0.06, 0.12, 0.14, 3.2],
 	"gas": [Color(1.0, 0.95, 0.85), 0.14, 0.26, 0.14, 2.0],
 	"ice": [Color(1, 1, 1), 0.08, 0.30, 0.10, 2.6],
 	"volcanic": [Color(1.0, 0.55, 0.25), 0.06, 0.18, 0.22, 3.0],

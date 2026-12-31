@@ -60,7 +60,7 @@ shape = SubResource("CircleShape2D_1")
 
 ''' + nd('StarPickup', 'star', SP)
 so = 'res://scenes/objects/space_objects/'; pl = 'res://scenes/objects/planets/'; PSn = 'PackedScene'
-EXT = [('Script', 'res://scenes/stages/StageBase.gd', '1'), (PSn, 'res://scenes/objects/ship/Ship_Player.tscn', '2'), (PSn, pl+'Planet_Rocky.tscn', 'rock'),
+EXT = [('Script', 'res://scenes/stages/StageBase.gd', '1'), (PSn, 'res://scenes/objects/ship/Ship_Player.tscn', '2'), (PSn, pl+'Planet_Collapse.tscn', 'rock'),
        (PSn, so+'CollapseHole.tscn', 'ch'), (PSn, so+'Obstacle_CometCollapse.tscn', 'cc'), (PSn, so+'TidalGiant.tscn', 'tg'), (PSn, pl+'Planet_SpriteBlack.tscn', 'spr'),
        (PSn, pl+'Planet_MagnetarCollapse.tscn', 'mgc'), (PSn, so+'WormholeEndpoint_Collapse.tscn', 'wc'), (PSn, so+'PlasmaHurricane_Collapse.tscn', 'hu'), (PSn, pl+'Planet_JetCollapse.tscn', 'jet'),
        (PSn, so+'Reflector_Hyper.tscn', 'rh'), (PSn, so+'WindBelt_Accretion.tscn', 'acc'), (PSn, so+'BlackHole_Orange.tscn', 'hole'), (PSn, so+'FinaleZone.tscn', 'fz'),
@@ -82,6 +82,7 @@ display_name = "S150_NAME"
 fuel_seconds = {l3['fu3']}
 world_bounds = Rect2(0, 0, {l1['wb'][2]}, {l1['wb'][3]})
 max_speed = {l1['vmax']}
+collapse_theme = true
 solution_thrust = PackedInt32Array({s3[0] + s3[1]}, {s3[0] + s3[1] + s3[2]})
 launch_frame = {s3[0]}
 tess_solution = {tsol((s1[0], 0, 0), s1[1:3], J['core_f'])}

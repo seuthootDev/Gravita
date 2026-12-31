@@ -74,6 +74,8 @@ enum Shield { NONE, READY, BROKEN, SPENT }
 @export var star_launch_frame := 0
 ## 우주선 속도 상한. Stage 1~5는 410(T13c). 블랙홀 가속 스테이지에서만 올린다.
 @export var max_speed := 410.0
+## 초강화 테마(150, 사람 2026-12-31): 모든 중력장 링을 붕괴 주황으로(보이기만, 반경·굵기는 등급 그대로).
+@export var collapse_theme := false
 ## 아이템 해법(T56, 선택): 아이템 지름길 스테이지가 아이템을 걸고 WIN하는 입력. items = {노드 경로 또는 "@우주선 아이템": 아이템 id}.
 ## 게임 플레이에는 쓰이지 않는다. ReplayRunner가 `<id> ITEM` 줄로 돌린다.
 @export var item_solution_thrust := PackedInt32Array()
@@ -260,6 +262,8 @@ func _ready() -> void:
 	_heat_on = has_heat_planet()
 	_lenses = get_tree().get_nodes_in_group(LENS_GROUP)
 	SteamVeil.attach_all(self)
+	if collapse_theme:
+		_orange_fields(self, true)
 	for c in get_children():
 		if c.is_in_group("finale_zone"):
 			finale = c
